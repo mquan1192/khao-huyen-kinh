@@ -1,0 +1,3 @@
+profile: BAZI_TIMING_OVERLAY_K2
+policy: keep 大運 and 流年 evaluations independently traceable before composition
+forbidden: universal zodiac-year claims, deterministic events, probability labels

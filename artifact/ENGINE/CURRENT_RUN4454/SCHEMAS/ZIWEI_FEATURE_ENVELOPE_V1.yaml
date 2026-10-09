@@ -1,0 +1,9 @@
+schema_id: ZIWEI_FEATURE_ENVELOPE_V1
+status: NEW_KNOWLEDGE_CANDIDATE
+required: [method_id, adapter_version, profile_id, epistemic_class, features, provenance]
+constraints:
+  epistemic_class: TRADITIONAL_RULE
+  probability_fields_allowed: false
+  profile_id_required: true
+  witness_or_method_provenance_required: true
+purpose: feed profile-preserving Ziwei categorical features into generic Sequence/Experiment Engine

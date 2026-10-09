@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8804_TIANCAI_TIANSHOU_SOURCE_LAYER",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8754,
+  "run_range": "8755-8804",
+  "current_pointer": 8804,
+  "next_pointer": 8805,
+  "phase": "C7_TIANCAI_TIANSHOU_SOURCE_LAYER",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

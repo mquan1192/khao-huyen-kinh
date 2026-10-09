@@ -1,0 +1,19 @@
+status: C26_ZIWEI_VERSION_PROFILE_READY
+through_run: 14604
+capability_state: PARTIAL_PROFILE_SPECIFIC
+profiles:
+  IZTRO_MAIN_OBSERVED_2026_09_12:
+    台輔: 午加時序_順行
+    封誥: 寅加時序_順行
+    evidence: current GitHub src/star/location.ts getTimelyStarIndex
+    executable: true
+  PRIOR_DOC_REVERSE_FROM_YIN:
+    item: 封誥
+    evidence: preserved prior documentation claim
+    executable: false
+    reason: exact versioned documentation passage not rebound in C26
+  JIELAN_1581:
+    executable: false
+    reason: direct primary/facsimile rule-body page still not recovered
+resolution: DOC_CODE_DRIFT_PRESERVED_AS_VERSIONED_PROFILES
+canonical_promotion: false

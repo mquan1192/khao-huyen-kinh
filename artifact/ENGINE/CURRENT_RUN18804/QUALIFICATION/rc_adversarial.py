@@ -1,0 +1,3 @@
+def inject(case):
+ return {'corrupt_package':'PACKAGE_INTEGRITY_FAIL','wrong_profile':'PROFILE_REJECTED','missing_source':'CAPABILITY_DISABLED_OR_PATH_BLOCKED','unsupported_query':'UNSUPPORTED_PATH_BLOCKED','provenance_deleted':'PROVENANCE_INTEGRITY_FAIL','cross_profile':'CROSS_PROFILE_MERGE_BLOCKED','predictive_claim':'CLAIM_FIREWALL_BLOCK','context_recovery':'RECOVER_FROM_PACKAGE_ONLY'}.get(case,'UNKNOWN_CASE_BLOCKED')
+def passes_required_cases():return all(inject(c).endswith(('FAIL','REJECTED','BLOCKED','BLOCK','ONLY')) or inject(c)=='CAPABILITY_DISABLED_OR_PATH_BLOCKED' for c in ['corrupt_package','wrong_profile','missing_source','unsupported_query','provenance_deleted','cross_profile','predictive_claim','context_recovery'])

@@ -1,0 +1,3 @@
+# CONTEXT GUARDIAN CHECKPOINT — RUN38954
+
+Acceptance completed: `CHECKPOINT_DUE → HANDOFF_REQUIRED → HANDOFF_VERIFIED → SAFE`. Candidate fresh gates: checksum 5637/5637; static 1082/134/840; regression 4513 + 8 + 10 = 4531/4531 PASS; W2 30/30 PASS. Frozen Run38954 keeps Run38955 UNOPENED.

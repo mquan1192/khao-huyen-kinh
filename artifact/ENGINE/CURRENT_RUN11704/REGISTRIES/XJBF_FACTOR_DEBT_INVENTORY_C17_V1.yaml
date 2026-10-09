@@ -1,0 +1,101 @@
+status: C17_XJBF_54_FACTOR_INVENTORY_V1
+baseline_run: 4204
+registry_factor_count: 129
+baseline_materialized: 75
+baseline_unresolved: 54
+source_rule_extracted_candidates:
+- 伐日
+- 四擊
+- 兵吉
+- 咸池
+- 大時
+- 大煞
+- 天倉
+- 天后
+- 天吏
+- 天火
+- 天賊
+- 天馬
+- 專日
+- 普護
+- 月虛
+- 歸忌
+- 福生
+- 續世
+- 聖心
+- 觸水龍
+- 遊禍
+- 重日
+- 陽徳
+- 隂徳
+- 驛馬
+- 鳴吠
+- 鳴吠對
+- 兵禁
+- 益後
+- 除神
+source_rule_extracted_count: 30
+preserved_unresolved_after_candidate_materialization:
+- 不將
+- 伏社日
+- 八風
+- 六儀
+- 兵寶
+- 兵福
+- 厭對
+- 吉期
+- 土府
+- 土王用事後
+- 地火
+- 大耗
+- 天喜
+- 天巫
+- 天狗
+- 天醫
+- 小耗
+- 招搖
+- 死氣
+- 死神
+- 生氣
+- 福徳
+- 血忌
+- 血支
+preserved_unresolved_count: 24
+policy:
+- SOURCE_PRESENT_DOES_NOT_EQUAL_EXECUTABLE_RULE
+- 宜忌 alone is not used to infer 起例
+- Aliases are materialized only where the source explicitly equates them.
+- No empirical claim.
+source_map:
+  卷五:
+  - 四擊
+  - 專日
+  - 伐日
+  - 觸水龍
+  - 重日
+  - 除神
+  - 鳴吠
+  - 鳴吠對
+  卷六:
+  - 驛馬
+  - 天后
+  - 月虛
+  - 大時
+  - 咸池
+  - 遊禍
+  - 天吏
+  - 兵吉
+  - 天倉
+  - 天賊
+  - 普護
+  - 福生
+  - 聖心
+  - 益後
+  - 續世
+  - 陽徳
+  - 隂徳
+  - 天馬
+  - 兵禁
+  - 大煞
+  - 歸忌
+  - 天火

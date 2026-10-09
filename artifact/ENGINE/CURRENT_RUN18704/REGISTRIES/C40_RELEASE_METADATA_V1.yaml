@@ -1,0 +1,11 @@
+name: KHAO_HUYEN_KINH
+version: 0.9.0-rc1
+artifact_class: STANDALONE_RESEARCH_DESIGN_RELEASE_CANDIDATE
+baseline_run: 17654
+release_through_run: 18854
+public_contract: '1.0'
+canonical_promotion: false
+predictive_claim: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+python_requirement: '>=3.11'
+build_reproducibility: CHECKSUMMED_FRESH_UNZIP_REQUIRED

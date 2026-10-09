@@ -1,0 +1,1 @@
+Cold-boot verified FULL Run28454. Continue approved horizon Run26655–32054 from Run28455/LR-L Feng Shui V2. Preserve V0.x policy, Context Guardian, all LR-K source/profile boundaries and blockers. GPT Chat is primary; use Work only if Chat cannot safely process facsimile/PDF/table/site geometry/dataset. Return verified delta for Chat fresh-merge.

@@ -1,0 +1,45 @@
+status: D1_FACTOR_EXECUTION_AUDIT_RUN21304
+baseline_run: 21254
+inventory_labels: 129
+rule_body_inventory: 129/129
+legacy_end_to_end_engine_declared_coverage: 75/129
+registry_v4_materialized_count: 105
+registry_v4_status_counts:
+  MATERIALIZED_PARTIAL_V1: 42
+  MATERIALIZED_XJBF_V3: 31
+  NOT_MATERIALIZED: 24
+  MATERIALIZED_XJBF_C17_V4: 30
+  MATERIALIZED_CONTEXTUAL_V3: 2
+v4_not_materialized_labels:
+- 不將
+- 伏社日
+- 八風
+- 六儀
+- 兵寶
+- 兵福
+- 厭對
+- 吉期
+- 土府
+- 土王用事後
+- 地火
+- 大耗
+- 天喜
+- 天巫
+- 天狗
+- 天醫
+- 小耗
+- 招搖
+- 死氣
+- 死神
+- 生氣
+- 福徳
+- 血忌
+- 血支
+later_rule_body_additions:
+  c23_materialized_to_128: 23
+  c26_fushe_rule_body: 129th
+finding: RULE_BODY_MATERIALIZED_DOES_NOT_EQUAL_UNIFIED_EXECUTABLE_FACTOR_PIPELINE
+d1_goal: materialize one fail-closed unified factor envelope with explicit required
+  inputs and profile provenance
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

@@ -1,0 +1,26 @@
+run: 33254
+long_run: LR-Q
+phase: Q1_PERSONALIZATION_FOUNDATION
+active_line: V0.22.x-DEV
+state: CHECKPOINT_DUE
+scope:
+  - personal_input_quality_and_provenance
+  - bazi_ziwei_profile_preserving_timing_synthesis
+  - liuyao_question_and_dynamic_line_routing
+  - privacy_minimized_consultation_trace
+hard_boundaries:
+  profile_majority_vote: false
+  universalize_incompatible_profiles: false
+  auto_infer_liuyao_useful_kin_from_question_type: false
+  raw_personal_input_persistence_default: false
+  empirical_forecast_claim: false
+  guaranteed_outcome: false
+preserved_external_debts:
+  - CALENDAR_TABLE_BYTES
+  - JIELAN_1581_DIRECT_PRIMARY
+  - TRACH_NHAT_FULL_60_DAY_HOUR_TABLE
+  - SAN_HE_EXECUTABLE_PROFILE
+  - XUAN_KONG_EPOCH_FLYING_STAR
+  - REAL_IMMUTABLE_SEQUENCE_DATASET
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_Q_Q2_RUN33255

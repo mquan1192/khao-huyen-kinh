@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9404_DLR_SPECIAL_CONTINUATION",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9354,
+  "run_range": "9355-9404",
+  "current_pointer": 9404,
+  "next_pointer": 9405,
+  "phase": "C9_DLR_SPECIAL_PATH_CLOSURE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

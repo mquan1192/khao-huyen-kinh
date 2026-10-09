@@ -1,0 +1,10 @@
+run: 39854
+active_line: V0.25.x-DEV
+inherits: CURRENT_RUN39554/REGISTRIES/CAPABILITY_MATRIX_V25_RUN39554.yaml
+x1_release_robustness: CLOSED_VERIFIED
+x2_release_engineering: QUALIFIED_PENDING_FULL_CHECKPOINT
+six_external_debts_remain_excluded: true
+release_candidate_engineering_ready_for_x3: true
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

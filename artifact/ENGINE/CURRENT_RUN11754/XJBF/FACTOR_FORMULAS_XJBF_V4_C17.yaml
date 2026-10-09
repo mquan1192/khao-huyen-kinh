@@ -1,0 +1,662 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+profile_id: XJBF_SIKU_EDITORIAL_FACTOR_PROFILE_V4_C17
+work: 欽定協紀辨方書
+epistemic_class: TRADITIONAL_RULE
+execution_policy:
+  preserve_variants: true
+  no_silent_fill: true
+  month_boundary_external_profile_required: true
+factors:
+- factor: 專日
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 戊辰
+  - 己丑
+  - 戊戌
+  - 丙午
+  - 壬子
+  - 甲寅
+  - 乙卯
+  - 丁巳
+  - 己未
+  - 庚申
+  - 辛酉
+  - 癸亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 寶義制專伐日
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 伐日
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 庚午
+  - 丙子
+  - 戊寅
+  - 己卯
+  - 辛巳
+  - 癸未
+  - 甲申
+  - 乙酉
+  - 丁亥
+  - 壬辰
+  - 癸丑
+  - 壬戌
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 寶義制專伐日
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 觸水龍
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 丙子
+  - 癸未
+  - 癸丑
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 觸水龍
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 重日
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 己亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 重日
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 鳴吠
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 甲午
+  - 丙午
+  - 庚午
+  - 壬午
+  - 甲申
+  - 丙申
+  - 庚申
+  - 壬申
+  - 乙酉
+  - 丁酉
+  - 己酉
+  - 辛酉
+  - 癸酉
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 鳴吠
+    text_layer: SIKU_EDITORIAL_TEXT
+  note: Uses 協紀 corrected/editorial set, not silently normalized from corrupted 通書
+    reading.
+- factor: 鳴吠對
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: SEXAGENARY_SET
+  rule:
+  - 丙子
+  - 庚子
+  - 壬子
+  - 甲寅
+  - 丙寅
+  - 庚寅
+  - 壬寅
+  - 乙卯
+  - 丁卯
+  - 辛卯
+  - 癸卯
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 鳴吠對
+    text_layer: SIKU_EDITORIAL_TEXT
+  note: Uses 協紀 corrected/editorial set.
+- factor: 除神
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: DAY_BRANCH_SET
+  rule:
+  - 申
+  - 酉
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 五離・除神
+    text_layer: SIKU_EDITORIAL_TEXT
+  note: Explicit alias/location with 五離; kept as separate registry label.
+- factor: 四擊
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 戌
+    2: 戌
+    3: 戌
+    4: 丑
+    5: 丑
+    6: 丑
+    7: 辰
+    8: 辰
+    9: 辰
+    10: 未
+    11: 未
+    12: 未
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 5
+    section: 四擊
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 驛馬
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 申
+    2: 巳
+    3: 寅
+    4: 亥
+    5: 申
+    6: 巳
+    7: 寅
+    8: 亥
+    9: 申
+    10: 巳
+    11: 寅
+    12: 亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 驛馬（天后）
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天后
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 申
+    2: 巳
+    3: 寅
+    4: 亥
+    5: 申
+    6: 巳
+    7: 寅
+    8: 亥
+    9: 申
+    10: 巳
+    11: 寅
+    12: 亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 驛馬（天后）
+    text_layer: SIKU_EDITORIAL_TEXT
+  note: Explicitly co-located with 驛馬 in the source profile.
+- factor: 月虛
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 丑
+    2: 戌
+    3: 未
+    4: 辰
+    5: 丑
+    6: 戌
+    7: 未
+    8: 辰
+    9: 丑
+    10: 戌
+    11: 未
+    12: 辰
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 月煞（月虛）
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 大時
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 卯
+    2: 子
+    3: 酉
+    4: 午
+    5: 卯
+    6: 子
+    7: 酉
+    8: 午
+    9: 卯
+    10: 子
+    11: 酉
+    12: 午
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 大時（咸池）
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 咸池
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 卯
+    2: 子
+    3: 酉
+    4: 午
+    5: 卯
+    6: 子
+    7: 酉
+    8: 午
+    9: 卯
+    10: 子
+    11: 酉
+    12: 午
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 大時（咸池）
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 遊禍
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 巳
+    2: 寅
+    3: 亥
+    4: 申
+    5: 巳
+    6: 寅
+    7: 亥
+    8: 申
+    9: 巳
+    10: 寅
+    11: 亥
+    12: 申
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 遊禍
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天吏
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 酉
+    2: 午
+    3: 卯
+    4: 子
+    5: 酉
+    6: 午
+    7: 卯
+    8: 子
+    9: 酉
+    10: 午
+    11: 卯
+    12: 子
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 天吏
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 兵吉
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_SET
+  rule:
+    1:
+    - 子
+    - 丑
+    - 寅
+    - 卯
+    2:
+    - 亥
+    - 子
+    - 丑
+    - 寅
+    3:
+    - 戌
+    - 亥
+    - 子
+    - 丑
+    4:
+    - 酉
+    - 戌
+    - 亥
+    - 子
+    5:
+    - 申
+    - 酉
+    - 戌
+    - 亥
+    6:
+    - 未
+    - 申
+    - 酉
+    - 戌
+    7:
+    - 午
+    - 未
+    - 申
+    - 酉
+    8:
+    - 巳
+    - 午
+    - 未
+    - 申
+    9:
+    - 辰
+    - 巳
+    - 午
+    - 未
+    10:
+    - 卯
+    - 辰
+    - 巳
+    - 午
+    11:
+    - 寅
+    - 卯
+    - 辰
+    - 巳
+    12:
+    - 丑
+    - 寅
+    - 卯
+    - 辰
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 兵吉
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天倉
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 寅
+    2: 丑
+    3: 子
+    4: 亥
+    5: 戌
+    6: 酉
+    7: 申
+    8: 未
+    9: 午
+    10: 巳
+    11: 辰
+    12: 卯
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 天倉
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天賊
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 丑
+    2: 子
+    3: 亥
+    4: 戌
+    5: 酉
+    6: 申
+    7: 未
+    8: 午
+    9: 巳
+    10: 辰
+    11: 卯
+    12: 寅
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 天賊
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 普護
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 申
+    2: 寅
+    3: 酉
+    4: 卯
+    5: 戌
+    6: 辰
+    7: 亥
+    8: 巳
+    9: 子
+    10: 午
+    11: 丑
+    12: 未
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 普護
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 福生
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 酉
+    2: 卯
+    3: 戌
+    4: 辰
+    5: 亥
+    6: 巳
+    7: 子
+    8: 午
+    9: 丑
+    10: 未
+    11: 寅
+    12: 申
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 福生
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 聖心
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 亥
+    2: 巳
+    3: 子
+    4: 午
+    5: 丑
+    6: 未
+    7: 寅
+    8: 申
+    9: 卯
+    10: 酉
+    11: 辰
+    12: 戌
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 聖心
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 益後
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 子
+    2: 午
+    3: 丑
+    4: 未
+    5: 寅
+    6: 申
+    7: 卯
+    8: 酉
+    9: 辰
+    10: 戌
+    11: 巳
+    12: 亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 益後
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 續世
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 丑
+    2: 未
+    3: 寅
+    4: 申
+    5: 卯
+    6: 酉
+    7: 辰
+    8: 戌
+    9: 巳
+    10: 亥
+    11: 午
+    12: 子
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 續世
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 陽徳
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 戌
+    2: 子
+    3: 寅
+    4: 辰
+    5: 午
+    6: 申
+    7: 戌
+    8: 子
+    9: 寅
+    10: 辰
+    11: 午
+    12: 申
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 陽徳
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 隂徳
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 酉
+    2: 未
+    3: 巳
+    4: 卯
+    5: 丑
+    6: 亥
+    7: 酉
+    8: 未
+    9: 巳
+    10: 卯
+    11: 丑
+    12: 亥
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 隂徳
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天馬
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 午
+    2: 申
+    3: 戌
+    4: 子
+    5: 寅
+    6: 辰
+    7: 午
+    8: 申
+    9: 戌
+    10: 子
+    11: 寅
+    12: 辰
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 天馬
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 兵禁
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 寅
+    2: 子
+    3: 戌
+    4: 申
+    5: 午
+    6: 辰
+    7: 寅
+    8: 子
+    9: 戌
+    10: 申
+    11: 午
+    12: 辰
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 兵禁
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 大煞
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 戌
+    2: 巳
+    3: 午
+    4: 未
+    5: 寅
+    6: 卯
+    7: 辰
+    8: 亥
+    9: 子
+    10: 丑
+    11: 申
+    12: 酉
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 大煞
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 歸忌
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 丑
+    2: 寅
+    3: 子
+    4: 丑
+    5: 寅
+    6: 子
+    7: 丑
+    8: 寅
+    9: 子
+    10: 丑
+    11: 寅
+    12: 子
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 歸忌
+    text_layer: SIKU_EDITORIAL_TEXT
+- factor: 天火
+  calculation_status: MATERIALIZED_XJBF_C17_V4
+  rule_type: MONTH_BRANCH_LOOKUP
+  rule:
+    1: 子
+    2: 卯
+    3: 午
+    4: 酉
+    5: 子
+    6: 卯
+    7: 午
+    8: 酉
+    9: 子
+    10: 卯
+    11: 午
+    12: 酉
+  provenance:
+    work: 欽定協紀辨方書
+    volume: 6
+    section: 災煞（天火）
+    text_layer: SIKU_EDITORIAL_TEXT

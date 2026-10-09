@@ -1,0 +1,5 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+schema_id: FORECAST_ARTIFACT_V2
+freeze_before_outcome: true
+fields: [forecast_id, dataset_hash, as_of, method_versions, profile_versions, search_budget, candidate_space, top, score_semantics, outcome]
+policy: outcome attachment occurs after target; retuning cannot rewrite frozen forecast identity.

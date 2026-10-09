@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8704_JIELAN_WITNESS_PROMOTION_GATE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8654,
+  "run_range": "8655-8704",
+  "current_pointer": 8704,
+  "next_pointer": 8705,
+  "phase": "C7_JIELAN_PRIMARY_WITNESS_PROMOTION_GATE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

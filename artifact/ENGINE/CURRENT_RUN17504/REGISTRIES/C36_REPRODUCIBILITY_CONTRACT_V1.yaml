@@ -1,0 +1,11 @@
+required:
+- profile
+- inputs
+- source_refs
+- passage_hashes
+- operator_version
+- expected_output
+canonical_serialization: JSON_SORTED_COMPACT_UTF8
+bundle_hash: SHA256
+missing_field_policy: FAIL_CLOSED
+canonical_promotion: false

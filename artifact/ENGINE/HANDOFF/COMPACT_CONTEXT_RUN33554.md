@@ -1,0 +1,11 @@
+# COMPACT CONTEXT — Run33554
+- LR-Q/Q2 Run33255–33554 CLOSED_VERIFIED after final fresh-unzip acceptance.
+- Trạch Nhật consultation now exposes already-supported J2/J3 person/site/user constraints explicitly; historical calendar fallback, missing-hour interpolation and unsupported marriage-age shortcuts remain prohibited.
+- Bát Trạch consultation remains bounded traditional advisory. Resident context may be captured but does not compute Mệnh quái or silently alter diagnosis. Physical actions are never auto-executed.
+- San He remains interpretive/review-only; Xuan Kong remains semantic/blocked by epoch-profile debt.
+- Multi-goal consultation preserves conflicts, no majority vote/cross-profile merge, and recursively redacts personal/question/exact-address fields in audit trace.
+- Active line V0.22.x-DEV; no release; no canonical promotion.
+- Regression target 3991/3991 = root-compatible 3973 + special 8 + 10.
+- Preserved blockers unchanged: calendar table bytes, direct Jielan primary, full 60-day hour table, San He executable profile, Xuan Kong epoch/flying-star operator, real immutable sequence dataset.
+- Next approved work: LR-Q/Q3 Run33555–33854 — Grand Consultation Qualification.
+- Context Guardian HANDOFF_VERIFIED → SAFE. GPT Chat primary; Work fallback only.

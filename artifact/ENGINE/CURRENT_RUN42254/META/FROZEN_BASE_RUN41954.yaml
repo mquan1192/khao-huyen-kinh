@@ -1,0 +1,9 @@
+run: 41954
+checkpoint_state: HANDOFF_VERIFIED
+guardian: SAFE
+lr_z: CLOSED_VERIFIED
+total_regression: 4831/4831 PASS
+next_run_at_base: 41955
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

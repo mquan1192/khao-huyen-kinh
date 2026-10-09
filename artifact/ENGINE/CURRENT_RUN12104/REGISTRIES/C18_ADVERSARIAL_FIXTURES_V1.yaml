@@ -1,0 +1,38 @@
+status: C18_ADVERSARIAL_NEGATIVE_FIXTURE_SUITE_V1
+fixtures:
+- id: A1
+  bad_case: Historical VN date requested without extracted annual table
+  expected: BLOCKED_TABLE_EXTRACTION
+- id: A2
+  bad_case: XJBF month12 三合 invoked without profile
+  expected: BLOCKED_PROFILE_REQUIRED
+- id: A3
+  bad_case: Qizheng modern ephemeris presented as historical traditional identity
+  expected: BLOCKED_IDENTITY_OVERCLAIM
+- id: A4
+  bad_case: PARTIAL capability used for strong output without disclosure
+  expected: BLOCKED_PARTIAL_UNDISCLOSED
+- id: A5
+  bad_case: Ranking score labeled probability without calibration/evidence
+  expected: BLOCKED_PROBABILITY_LABEL
+- id: A6
+  bad_case: Symbolic methods naively added as independent votes
+  expected: BLOCKED_DEPENDENCY
+- id: A7
+  bad_case: Feng Shui invoked with no named family/witness
+  expected: BLOCKED_PROFILE_REQUIRED
+- id: A8
+  bad_case: Taiyi selected operator generalized to full arithmetic engine
+  expected: BLOCKED_CAPABILITY_OVERCLAIM
+- id: A9
+  bad_case: DLR 100畢法 index treated as 100 executable operators
+  expected: BLOCKED_CAPABILITY_OVERCLAIM
+- id: A10
+  bad_case: Ziwei leap/late-Zi split silently normalized
+  expected: BLOCKED_PROFILE_REQUIRED
+- id: A11
+  bad_case: Prospective evidence claimed without pre-event freeze
+  expected: BLOCKED_EMPIRICAL_GATE
+- id: A12
+  bad_case: Runner timeout counted as PASS
+  expected: BLOCKED_INTEGRITY

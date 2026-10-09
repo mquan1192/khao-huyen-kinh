@@ -1,0 +1,14 @@
+{
+  "name": "KHAO_HUYEN_KINH",
+  "version": "1.0.0",
+  "label": "V1.0.0-FINAL-STANDALONE-RESEARCH-RELEASE",
+  "artifact_class": "STANDALONE_RESEARCH_DESIGN_RELEASE",
+  "through_run": 21254,
+  "public_contract": "1.0",
+  "release_state": "STANDALONE_RESEARCH_RELEASE_VERIFIED",
+  "user_release_approved": true,
+  "canonical_promotion": false,
+  "admin_project_promotion": false,
+  "predictive_claim": false,
+  "empirical_state": "NO_RELIABLE_BASIS_NO_REAL_DATASET"
+}

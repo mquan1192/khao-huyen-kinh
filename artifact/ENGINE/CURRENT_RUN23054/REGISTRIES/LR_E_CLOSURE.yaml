@@ -1,0 +1,9 @@
+phase: LR-E
+state: CLOSED_CANDIDATE
+capabilities:
+  ziwei_interpretation_timing: BOUNDED_PROFILE_SPECIFIC
+  bazi_profiles: BOUNDED_PROFILE_SPECIFIC
+  meihua: BOUNDED_PROFILE_SPECIFIC
+  liuyao_foundation: PARTIAL_PROFILE_SPECIFIC
+  personal_router: EXECUTABLE
+non_claim: NO_EMPIRICAL_PREDICTIVE_EFFICACY

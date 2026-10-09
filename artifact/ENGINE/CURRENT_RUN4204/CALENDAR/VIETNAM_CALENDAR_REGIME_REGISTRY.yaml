@@ -1,0 +1,112 @@
+status: CANDIDATE_ROUTING_REGISTRY_V1
+non_claim: This registry selects a historical calendar authority/profile; it does
+  not yet compute lunar dates/new moons/intercalations.
+sources:
+- id: SRC_HANNOM_2005
+  title: Sơ lược về 24 tiết khí trong Đại Nam Hiệp Kỷ Lịch thời Nguyễn
+  authority: Viện Nghiên cứu Hán Nôm / Tạp chí Hán Nôm
+  claims_used:
+  - Nguyễn promulgated Hiệp Kỷ Lịch from Gia Long 12 (1813)
+  - annual official calendars were produced under Khâm Thiên Giám
+  - practical trạch-cát books coexisted with official calendar
+- id: SRC_JAHH_2019
+  title: Vietnamese historical astronomy/calendar study
+  claims_used:
+  - Lê/Trịnh Khâm Thụ, Nguyễn Lords Vạn Toàn, Nguyễn dynasty early Vạn Toàn then Hiệp
+    Kỷ
+  - distinct calendar authorities existed
+- id: SRC_ARCHIVES_2024
+  title: Ấn hành lịch Hiệp kỷ dưới triều Nguyễn
+  authority: Cục Văn thư và Lưu trữ nhà nước / archives.org.vn
+  claims_used:
+  - official printing/distribution workflow under Nguyễn
+regimes:
+- profile_id: VN_LE_TRINH_KHAM_THU
+  label: Khâm Thụ 欽授
+  jurisdiction:
+  - Bắc Hà
+  - Lê-Trịnh
+  start_year: 1544
+  end_year: 1788
+  confidence: MEDIUM_HIGH
+  date_conversion_status: TABLES_REQUIRED
+- profile_id: VN_NGUYEN_LORDS_VAN_TOAN
+  label: Vạn Toàn 萬全
+  jurisdiction:
+  - Nam Hà
+  - Đàng Trong
+  - Nguyễn Lords
+  start_year: 1631
+  end_year: 1801
+  confidence: MEDIUM_HIGH
+  date_conversion_status: TABLES_REQUIRED
+- profile_id: VN_TAY_SON_THOI_HIEN
+  label: Thời Hiến 時憲
+  jurisdiction:
+  - Tây Sơn
+  start_year: 1789
+  end_year: 1801
+  confidence: MEDIUM
+  date_conversion_status: TABLES_REQUIRED
+- profile_id: VN_NGUYEN_EARLY_VAN_TOAN
+  label: Vạn Toàn 萬全 (early Nguyễn)
+  jurisdiction:
+  - Nguyễn dynasty
+  start_year: 1802
+  end_year: 1812
+  confidence: MEDIUM
+  date_conversion_status: TABLES_REQUIRED
+- profile_id: VN_NGUYEN_HIEP_KY
+  label: Hiệp Kỷ 協紀 / later Đại Nam Hiệp Kỷ Lịch
+  jurisdiction:
+  - Nguyễn dynasty
+  - Đại Nam
+  start_year: 1813
+  end_year: 1945
+  confidence: HIGH_FOR_OFFICIAL_SERIES
+  date_conversion_status: WITNESS_TABLES_PARTIAL
+routing_rules:
+- priority: 1
+  condition:
+    jurisdiction: Nam Hà
+    year_range:
+    - 1631
+    - 1801
+  profile_id: VN_NGUYEN_LORDS_VAN_TOAN
+- priority: 2
+  condition:
+    jurisdiction: Bắc Hà
+    year_range:
+    - 1544
+    - 1788
+  profile_id: VN_LE_TRINH_KHAM_THU
+- priority: 3
+  condition:
+    jurisdiction: Tây Sơn
+    year_range:
+    - 1789
+    - 1801
+  profile_id: VN_TAY_SON_THOI_HIEN
+- priority: 4
+  condition:
+    jurisdiction: Nguyễn dynasty
+    year_range:
+    - 1802
+    - 1812
+  profile_id: VN_NGUYEN_EARLY_VAN_TOAN
+- priority: 5
+  condition:
+    jurisdiction: Nguyễn dynasty
+    year_range:
+    - 1813
+    - 1945
+  profile_id: VN_NGUYEN_HIEP_KY
+- priority: 6
+  condition:
+    jurisdiction: Đại Nam
+    year_range:
+    - 1838
+    - 1945
+  profile_id: VN_NGUYEN_HIEP_KY
+ambiguity_policy: If multiple authorities coexist or locality/jurisdiction is missing,
+  return AMBIGUOUS rather than silently use a Chinese or modern Vietnamese calendar.

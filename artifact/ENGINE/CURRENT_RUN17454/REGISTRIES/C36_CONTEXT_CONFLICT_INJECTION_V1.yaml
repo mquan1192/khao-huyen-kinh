@@ -1,0 +1,8 @@
+axes:
+- era
+- jurisdiction
+- profile
+- table_authority
+modern_fallback: PROHIBITED
+silent_profile_coercion: PROHIBITED
+canonical_promotion: false

@@ -1,0 +1,22 @@
+run: 29054
+active_line: V0.18.x-DEV
+profiles:
+  SIKU_QINGNANG_INTERPRETIVE_L2:
+    family: SAN_HE
+    works: [青囊序, 青囊奧語]
+    witness_layer: 四庫全書提要_interpretive_summary
+    state: PROFILE_SPECIFIC_INTERPRETIVE
+    executable_scope: four_trine_membership_and_yang_left_yin_right_only
+    full_water_method: false
+  XUAN_KONG_SAN_YUAN_SEMANTIC_L2:
+    family: SAN_YUAN_XUAN_KONG
+    works: [地理辨惑, 地理辨正]
+    state: SEMANTIC_ONLY
+    executable_scope: nine_period_to_three_yuan_semantics
+    year_epoch_router: BLOCKED_BY_EPOCH_PROFILE
+    flying_star_grid: BLOCKED_BY_PROFILE_BODY
+conflicts:
+  - id: SANHE_DIRECTION_METHOD_CONFLICT_L2
+    between: [SIKU_QINGNANG_INTERPRETIVE_L2, RUDIYAN_CRITIQUE_OF_SHUANGSHAN_SANHE]
+    action: PROFILE_SPLIT_REVIEW_REQUIRED
+policy: NEVER_SILENTLY_NORMALIZE_FENGSHUI_FAMILIES

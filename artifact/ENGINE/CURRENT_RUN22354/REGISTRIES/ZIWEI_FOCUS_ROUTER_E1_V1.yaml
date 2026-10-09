@@ -1,0 +1,12 @@
+registry_id: ZIWEI_FOCUS_ROUTER_E1_V1
+status: FORMAL_MODEL
+profile_id: ZIWEI_USER_INTENT_FOCUS_ROUTER_E1_V1
+routes:
+  general: [命宮, 身主, 三方, 福德, family]
+  career: [官祿, 遷移, 財帛, 福德, 命宮]
+  wealth: [財帛, 官祿, 福德, 命宮]
+  relationship: [夫妻, 命宮, 福德]
+  family: [父母, 夫妻, 子女, 命宮]
+  wellbeing: [福德, 疾厄, 命宮]
+epistemic_class: FORMAL_MODEL
+traditional_identity_claim: false

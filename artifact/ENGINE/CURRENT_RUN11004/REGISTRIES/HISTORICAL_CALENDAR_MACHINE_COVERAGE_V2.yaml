@@ -1,0 +1,22 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: HISTORICAL_CALENDAR_MACHINE_COVERAGE_V2
+through_run: 11004
+required_fields:
+- year
+- month_number
+- leap_flag
+- month_size
+- month_start_ganzhi
+witnesses:
+  A1237:
+    machine_rows: 0
+    full_year_ready: false
+  R2200:
+    machine_rows: 0
+    full_year_ready: false
+  VHv_2814_1918:
+    machine_rows: 0
+    full_year_ready: false
+principle: WITNESS_SPAN_NE_MACHINE_EXTRACTED_COVERAGE
+canonical_promotion: false
+empirical_claim: false

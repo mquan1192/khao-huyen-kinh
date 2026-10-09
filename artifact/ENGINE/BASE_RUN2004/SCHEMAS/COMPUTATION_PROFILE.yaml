@@ -1,0 +1,16 @@
+computation_profile:
+  profile_id:
+  system:
+  school:
+  textual_family:
+
+  calendar_regime:
+  timezone_regime:
+  time_standard:
+
+  conventions: {}
+  algorithms: {}
+  ephemeris:
+  uncertainty_model:
+
+  source_basis: []

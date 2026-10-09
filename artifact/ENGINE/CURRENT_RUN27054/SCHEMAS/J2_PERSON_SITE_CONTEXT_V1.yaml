@@ -1,0 +1,34 @@
+schema: J2_PERSON_SITE_CONTEXT_V1
+generic_calendar:
+  required:
+  - action
+  - date_or_range
+  - timezone
+  traditional_factor_state: UPSTREAM_XJBF
+persons:
+  type: array
+  fields:
+  - person_id
+  - benming_ganzhi
+  - benming_provenance
+  benming_provenance_allowed:
+  - USER_SUPPLIED_EXPLICIT
+  - VERIFIED_UPSTREAM_CALENDAR
+  forbid:
+  - derive_from_age_only
+  - zodiac_animal_only
+  - partner_match_score
+site:
+  optional: true
+  fields:
+  - sitting_branch
+  - facing_branch
+  - orientation_provenance
+  supported_orientation_scope: EARTHLY_BRANCH_SUBSET_ONLY_J2
+  forbid:
+  - infer_orientation_from_address
+  - silent_24shan_normalization
+privacy:
+  persist_raw_birth_data: false
+  persist_address: false
+claim_boundary: TRADITIONAL_PROFILE_INPUT_CONTRACT

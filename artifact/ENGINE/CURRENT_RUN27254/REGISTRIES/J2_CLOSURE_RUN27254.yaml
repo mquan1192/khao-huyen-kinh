@@ -1,0 +1,21 @@
+run: 27254
+cycle: LR-J/J2
+active_line: V0.16.x-DEV
+status: CLOSED_PROFILE_SPECIFIC
+capability: TRACH_NHAT_PERSON_SITE_COMPAT
+state: PROFILE_SPECIFIC_PARTIAL
+implemented:
+- explicit person context with provenance
+- 本命 vs selection pillar clash/六合/三合 components
+- traditional severity ordering year > month > day > hour
+- bounded site-branch relations for construction/bed/move-in actions
+- three-layer generic/person/site envelope
+- explicit rejection of partner birth-year marriage matching shortcut
+unresolved:
+- full 真祿/真貴/真馬 flying-direction operator
+- 24-shan site compatibility beyond earthly-branch subset
+- full four-pillar generation for every future candidate remains J3/upstream work
+release_blocker: false
+canonical_promotion: false
+new_knowledge_candidate: NKC-XJBF-J2-001
+guardian_next: CHECKPOINT_DUE

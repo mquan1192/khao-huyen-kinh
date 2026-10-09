@@ -1,0 +1,112 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+run_range: 4255-4304
+registry_id: ZIWEI_OPERATOR_COLLATION_V1
+operators:
+  - operator_id: ZW_MING_SHEN_FROM_LUNAR_MONTH_HOUR
+    inputs: [lunar_month, leap_month_flag, hour_branch]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      rule: 寅起正月順至生月；生月起子，逆至生時安命，順至生時安身
+      leap_month: 閏月作下月起安身命
+      source_locator: 卷二/安身命例
+    SHIDIAN:
+      status: TRANSCRIPTION_CANDIDATE
+      agreement: SAME_CORE_RULE
+    JIELAN_1581:
+      status: LOCATOR_ONLY
+      locator: 卷一/安身命訣、安身命圖
+      exact_reading: null
+    closure: PARTIAL_CONSTRUCTION_CLOSED_QUANSHU_TRANSCRIPTION_ONLY
+
+  - operator_id: ZW_TWELVE_PALACE_LABEL_ORDER
+    inputs: [ming_palace]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      order: [命, 兄弟, 妻妾, 子女, 財帛, 疾厄, 遷移, 奴僕, 官祿, 田宅, 福德, 父母]
+      direction: REVERSE_BRANCH_CYCLE
+    JIELAN_1581:
+      status: LOCATOR_ONLY
+      locator: 卷一/定十二宮六親財官例
+    closure: PARTIAL
+
+  - operator_id: ZW_FIVE_TIGER_STEM_AT_YIN
+    inputs: [birth_year_stem]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      mapping: {甲己: 丙寅, 乙庚: 戊寅, 丙辛: 庚寅, 丁壬: 壬寅, 戊癸: 甲寅}
+    JIELAN_1581:
+      status: LOCATOR_ONLY
+      locator: 卷一/定五行局訣、定五局例
+    closure: PARTIAL
+
+  - operator_id: ZW_FIVE_ELEMENT_BUREAU
+    inputs: [birth_year_stem, ming_palace_branch]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      method: derive palace Ganzhi via five-tiger stem sequence; map 60-jiazi Nayin element to bureau number
+      bureau_map: {水: 2, 木: 3, 金: 4, 土: 5, 火: 6}
+    JIELAN_1581:
+      status: LOCATOR_ONLY
+      locator: 卷一/五行局圖、定五行局訣、定五局例
+    closure: PARTIAL
+
+  - operator_id: ZW_MAIN_STAR_CHAIN_RELATIVE_TO_ZIWEI_TIANFU
+    inputs: [ziwei_palace, tianfu_palace]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      north_chain: [紫微, 天機, null, 太陽, 武曲, 天同, null, null, 廉貞]
+      note: encoded from verse; exact absolute placement depends on Ziwei seed.
+      south_chain: [天府, 太陰, 貪狼, 巨門, 天相, 天梁, 七殺, null, null, null, 破軍]
+    JIELAN_1581:
+      status: LOCATOR_ONLY
+      locator: 卷一/安紫微天府訣、安紫府圖、布南北二斗諸星訣
+    closure: BLOCKED_ON_ZIWEI_SEED_TABLE_SCAN_COLLATION
+
+  - operator_id: ZW_SIHUA_BY_YEAR_STEM
+    inputs: [birth_year_stem]
+    readings:
+      - reading_id: QUANSHU_WIKISOURCE_CURRENT
+        status: TRANSCRIPTION_CANDIDATE
+        table:
+          甲: [廉貞, 破軍, 武曲, 太陽]
+          乙: [天機, 天梁, 紫微, 太陰]
+          丙: [天同, 天機, 文昌, 廉貞]
+          丁: [太陰, 天同, 天機, 巨門]
+          戊: [貪狼, 太陰, 右弼, 天機]
+          己: [武曲, 貪狼, 天梁, 文曲]
+          庚: [太陽, 武曲, 太陰, 天同]
+          辛: [巨門, 太陽, 文曲, 文昌]
+          壬: [天梁, 紫微, 天府, 武曲]
+          癸: [破軍, 巨門, 太陰, 貪狼]
+      - reading_id: QUANSHU_WENGUANGTANG_REPRINT_SECONDARY_CLAIM
+        status: SECONDARY_COLLATION_CLAIM_NOT_SCAN_VERIFIED
+        delta:
+          庚: [太陽, 武曲, 天同, 太陰]
+        note: commercial facsimile description says older woodblock 日武同陰 vs common error 日武陰同.
+      - reading_id: QUANSHU_SHIDIAN_CURRENT
+        status: SUSPECT_TRANSCRIPTION
+        delta:
+          庚: [太陽, 武曲, 天同, 天相]
+        note: reading 日武同相 requires scan verification; not executable by default.
+      - reading_id: QUANJI_MODERN_COMPARISON_LEAD
+        status: SECONDARY_LEAD
+        known_deltas:
+          庚: [太陽, 武曲, 太陰, 天同]
+          壬: [天梁, 紫微, 左輔, 武曲]
+    closure: DISPUTED_PROFILE_REQUIRED
+    safeguard: No default universal Sihua table.
+
+  - operator_id: ZW_MAJOR_LIMIT_DIRECTION
+    inputs: [sex, year_yin_yang, ming_palace]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      rule: 陽男陰女順，自命前一宮（父母）起；陰男陽女逆，自命後一宮（兄弟）起
+    closure: PARTIAL_DIRECTION_ONLY
+
+  - operator_id: ZW_MINOR_LIMIT
+    inputs: [sex, birth_year_branch]
+    QUANSHU_WIKISOURCE:
+      status: TRANSCRIPTION_CANDIDATE
+      direction: 男順女逆
+      start_by_trine: {寅午戌: 辰, 申子辰: 戌, 巳酉丑: 未, 亥卯未: 丑}
+    closure: PARTIAL

@@ -1,0 +1,14 @@
+profiles:
+  YUANHAI_DAYUN_START_K2:
+    work: 淵海子平
+    rules:
+      - 陽男陰女順行，陽女陰男逆行
+      - 順數至未來節，逆數至已過節
+      - 三日折一年
+      - 行運就月上起
+  ZIPING_ZHENQUAN_XINGYUN_K2:
+    work: 子平真詮
+    rules:
+      - 看命以四柱干支配月令喜忌
+      - 運中每行一字，配命中干支統觀喜忌
+claim_boundary: TRADITIONAL_PROFILE_NOT_EMPIRICAL_FORECAST

@@ -1,0 +1,35 @@
+status: ROUTER_FAIL_CLOSED
+through_run: 16304
+profiles:
+- id: LE_TRINH
+  start: 1544
+  end: 1788
+  jurisdictions:
+  - DANG_NGOAI
+  table_ready: false
+- id: NGUYEN_DANG_TRONG
+  start: 1631
+  end: 1801
+  jurisdictions:
+  - DANG_TRONG
+  table_ready: false
+- id: TAY_SON_A1237
+  start: 1789
+  end: 1801
+  jurisdictions:
+  - TAY_SON
+  table_ready: false
+- id: NGUYEN_DAI_THONG
+  start: 1802
+  end: 1812
+  jurisdictions:
+  - NGUYEN
+  table_ready: false
+- id: NGUYEN_SHIXIAN_R2200
+  start: 1813
+  end: 1850
+  jurisdictions:
+  - NGUYEN
+  table_ready: false
+fallback: NONE
+canonical_promotion: false

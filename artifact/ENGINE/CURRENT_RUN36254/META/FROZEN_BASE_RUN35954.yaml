@@ -1,0 +1,8 @@
+run: 35954
+state: HANDOFF_VERIFIED_SAFE
+next_run_at_base: 35955
+t1_total_regression: 4231/4231 PASS
+unresolved_debt_count: 6
+release: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

@@ -1,0 +1,54 @@
+run: 38354
+phase: LR_V_V3_PRIMARY_WITNESS_RECOVERY_TERMINAL
+source_observations:
+  trach_nhat:
+    cadal_06067698:
+      class: DIRECT_FACSIMILE_OBJECT
+      title: 欽定協紀辨方書·卷三十二~卷三十三
+      pages: 189
+      bytes: 5589626
+      sha1: 8eb355060000624c8b217febaf614d060973ffff
+      repository_lineage: CADAL / Zhejiang University via Wikimedia Commons
+      url: https://commons.wikimedia.org/wiki/File:CADAL06067698_欽定協紀辨方書·卷三十二~卷三十三.djvu
+    cadal_06056523:
+      class: DIRECT_FACSIMILE_OBJECT
+      title: 欽定協紀辨方書·卷三十一~卷三十二
+      pages: 159
+      bytes: 4538510
+      sha1: 90954439d98687c61af8671349880924d3c50312
+      repository_lineage: CADAL / Zhejiang University via Wikimedia Commons
+      url: https://commons.wikimedia.org/wiki/File:CADAL06056523_欽定協紀辨方書·卷三十一~卷三十二.djvu
+    ssid_12152601:
+      class: DIRECT_FACSIMILE_OBJECT
+      title: 協紀辨方書 卷27-32
+      url: https://upload.wikimedia.org/wikipedia/commons/0/05/SSID-12152601_協紀辨方書_卷27-32.pdf
+    transcription_support:
+      class: OCR_TRANSCRIPTION
+      source: Wikisource / CText
+      use: locator_only_not_primary_glyph_authority
+    exact_anomaly_page_qa:
+      ji_hai_header: UNVERIFIED_EXACT_GLYPH
+      ren_zi_header: UNVERIFIED_EXACT_GLYPH
+      sequence_imputation: FORBIDDEN
+    state: MULTIPLE_DIRECT_SCAN_ROUTES_EXACT_ANOMALY_PAGE_QA_INCOMPLETE
+    debt_closure_eligible: false
+  calendar:
+    targets: [1850_BOUNDARY, A1237, R2200]
+    state: IDENTIFIERS_SEPARATED_TABLE_BYTES_STILL_BLOCKED
+    debt_closure_eligible: false
+  jielan_1581:
+    catalog_and_published_facsimile_description: CONFIRMED
+    direct_repository_bytes: BLOCKED
+    imprint_variants: UNRESOLVED_PRESERVE
+    debt_closure_eligible: false
+  san_he:
+    state: BOUNDED_CLASSIFIER_MATERIALIZED_FULL_ADVISORY_BLOCKED_PROFILE_CONFLICT
+    debt_closure_eligible: false
+  xuan_kong:
+    state: TEMPORAL_SEMANTIC_LOOKUP_MATERIALIZED_YEAR_ROUTER_GRID_BLOCKED
+    debt_closure_eligible: false
+  sequence:
+    state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+    debt_closure_eligible: false
+resolved_debt_count: 0
+unresolved_debt_count: 6

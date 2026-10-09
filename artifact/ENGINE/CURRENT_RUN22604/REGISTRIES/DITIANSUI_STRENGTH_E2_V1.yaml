@@ -1,0 +1,7 @@
+profile: DITIANSUI_STRENGTH_V1
+source: 滴天髓 衰旺論
+rules:
+  STRONG: 宜洩宜傷
+  WEAK: 喜幫喜助
+  EXTREME: do_not_apply_naive_inverse
+claim_boundary: TRADITIONAL_RULE_NOT_EMPIRICAL_FORECAST

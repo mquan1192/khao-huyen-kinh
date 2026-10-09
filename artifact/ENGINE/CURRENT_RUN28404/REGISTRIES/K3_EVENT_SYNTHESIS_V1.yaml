@@ -1,0 +1,6 @@
+profile: EVENT_DIVINATION_SYNTHESIS_K3
+policy:
+  - choose a primary method from question/router context
+  - preserve other methods as corroboration only
+  - no majority vote across Liuyao and Meihua
+  - conflict is surfaced, not normalized

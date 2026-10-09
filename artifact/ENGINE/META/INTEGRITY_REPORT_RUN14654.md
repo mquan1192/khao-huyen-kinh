@@ -1,0 +1,13 @@
+# Integrity Report — Run14654 C26 Checkpoint
+- Through: Run14654
+- Next: Run14655
+- Continuation: CONTINUE_APPROVED_HORIZON_RUN14055_15854
+- Guardian: HANDOFF_VERIFIED → SAFE
+- Root-compatible regression: 2173/2173 PASS
+- Run4304 cwd contract: 8/8 PASS
+- Run4354 cwd contract: 10/10 PASS
+- Cumulative regression: 2191/2191 PASS
+- Static: 434 Python / 130 JSON / 331 YAML PASS
+- Empirical: NO_RELIABLE_BASIS_NO_REAL_DATASET
+- C26: SOURCE_TO_OPERATOR_COMPLETION_CLOSED_CANDIDATE
+- Checksum target: 2182/2182

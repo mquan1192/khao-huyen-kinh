@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9954_CHRONOLOGY",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9904,
+  "run_range": "9905-9954",
+  "current_pointer": 9954,
+  "next_pointer": 9955,
+  "phase": "C11_EMPIRICAL_SEQUENCE_LANE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

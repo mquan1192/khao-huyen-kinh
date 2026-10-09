@@ -1,0 +1,25 @@
+calendar_regime:
+  polity:
+  jurisdiction:
+  geographic_area:
+  validity_start:
+  validity_end:
+  algorithm_family:
+  meridian_reference:
+  authority:
+  calendar_witness:
+
+calendar_context:
+  political_regime:
+  official_calendar:
+  edition_or_reform:
+
+solar_term_model:
+  historical_algorithm:
+  mean_or_true_sun:
+  parameters:
+  locality:
+
+modern_recomputation:
+  ephemeris:
+  timescale:

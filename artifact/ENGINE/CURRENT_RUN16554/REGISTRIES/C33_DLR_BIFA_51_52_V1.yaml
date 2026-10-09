@@ -1,0 +1,16 @@
+status: BIFA_51_52_CORE_PREDICATES_EXECUTABLE
+through_run: 16554
+work: 六壬大全
+volume: 12
+items:
+- number: 51
+  title: 魁度天門關隔定
+  core: 戌加亥為用
+- number: 52
+  title: 罡塞鬼戶任謀為
+  core: 辰加寅
+  modifier: 甲戊庚日尤的
+numbering_conflict: volume 11 title list transmission had duplicated 53 in one rendering;
+  volume 12 rule body explicitly labels 罡塞鬼戶任謀為 第五二
+universal_100: false
+canonical_promotion: false

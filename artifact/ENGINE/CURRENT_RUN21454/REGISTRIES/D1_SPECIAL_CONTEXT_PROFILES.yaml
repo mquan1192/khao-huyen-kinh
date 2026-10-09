@@ -1,0 +1,25 @@
+status: D1_SPECIAL_CONTEXT_OPERATOR_READY
+run: 21454
+profiles:
+  sanfu:
+    active: TBJL_DAOGUANG_FIXED_LIQIU_GENG_V1
+    source: 推步捷例/上 求三伏
+    boundary: later note fixes Liqiu-Geng day itself; older noon-split not silently
+      merged
+  ershe:
+  - id: TBJL_FIFTH_WU_AFTER_SILI_V1
+    source: 推步捷例/上 求二社
+    rule: 立春後第五戊 / 立秋後第五戊
+  - id: TBJL_NEAREST_WU_EQUINOX_V1
+    source: 推步捷例/上 求二社 alternative
+    rule: 春秋分前後近戊
+    conflict_policy: PROFILE_SPLIT
+  tuwang:
+    id: XLKR_SIKU_TUWANG_18D_BEFORE_SILI_V1
+    source: 御定星曆考原 卷1 五行用事
+    rule: 土於四立之前各旺一十八日
+execution_guards:
+- explicit profile required
+- no empirical claim
+- no canonical promotion
+claim_class: TRADITIONAL_RULE

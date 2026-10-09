@@ -1,0 +1,12 @@
+schema_id: ZIWEI_SIHUA_EVIDENCE_V2
+status: NEW_KNOWLEDGE_CANDIDATE
+classes:
+  PRIMARY_FACSIMILE: strongest historical-instance evidence
+  RECEIVED_TEXT_TRANSCRIPTION: source-specific received text; executable within profile, not automatically an original print witness
+  SECONDARY_COMPARISON: can establish a reported variant, not primary provenance
+  MODERN_PROFILE: implementation/textbook convention only
+rules:
+  - reported_variant_may_be_registered_from_secondary
+  - historical_work_attribution_requires_primary_or_provenance_tied_received_text
+  - no_cross_profile_majority_vote
+  - no_universal_default_when_material_variants_remain

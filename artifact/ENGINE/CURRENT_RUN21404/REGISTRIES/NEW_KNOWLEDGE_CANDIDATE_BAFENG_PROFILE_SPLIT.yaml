@@ -1,0 +1,47 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+id: NKC_XJBF_BAFENG_PROFILE_SPLIT_2026_09_13
+factor: 八風
+finding: CURRENT_C23_SINGLE_RULE_IS_NOT_SAFE_AS_A_UNIVERSAL_DEFAULT
+evidence:
+- work: 欽定協紀辨方書
+  volume: 5
+  role: editorial discussion
+  profile: XJBF_SIKU_BAFENG_EDITORIAL_V1
+  seasonal_sets:
+    spring:
+    - 丁丑
+    - 丁巳
+    summer:
+    - 甲申
+    - 甲辰
+    autumn:
+    - 丁未
+    - 丁亥
+    winter:
+    - 甲戌
+    - 甲寅
+- work: 御定星曆考原
+  volume: 4
+  role: 歷例 transmission
+  profile: XLKR_SIKU_BAFENG_LILI_V1
+  seasonal_sets:
+    spring:
+    - 丁丑
+    - 己酉
+    summer:
+    - 甲申
+    - 甲辰
+    autumn:
+    - 辛未
+    - 丁未
+    winter:
+    - 甲戌
+    - 甲寅
+old_registry_rule: 春丁丑丁巳; 夏甲申甲辰; 秋辛未丁未; 冬甲戌甲寅
+resolution: PROFILE_SPLIT_REQUIRED_NO_DEFAULT
+canonical_mutation: false
+acceptance_tests:
+- explicit profile required
+- each profile reproduces its own witness set
+- no majority vote
+- no silent hybrid

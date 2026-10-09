@@ -1,0 +1,26 @@
+schema: TRACH_NHAT_PLANNER_J3_REQUEST_V1
+required:
+- start_date
+- end_date
+- action
+- timezone_name
+optional:
+- people
+- site
+- profiles
+- user_constraints
+- top_n
+- location_label
+user_constraints:
+  epistemic_class: FORMAL_MODEL
+  fields:
+  - allowed_weekdays
+  - forbidden_dates
+  - preferred_hour_branches
+  - require_verified_hour_table
+people_contract: CURRENT_RUN27054/SCHEMAS/J2_PERSON_SITE_CONTEXT_V1.yaml
+site_contract: CURRENT_RUN27054/SCHEMAS/J2_PERSON_SITE_CONTEXT_V1.yaml
+privacy:
+- location_label not persisted to canonical knowledge
+- raw birth data not required; benming_ganzhi + provenance only
+claim_boundary: TRADITIONAL_DATE_RULES + PROFILE_SPECIFIC_PERSON_SITE + FORMAL_USER_CONSTRAINTS

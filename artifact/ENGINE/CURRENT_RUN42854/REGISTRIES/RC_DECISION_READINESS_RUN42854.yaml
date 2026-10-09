@@ -1,0 +1,13 @@
+run: 42854
+active_line: V0.26.x-DEV
+release_scope: BOUNDED
+rc_eligibility: QUALIFIED_FOR_EXPLICIT_RC_DECISION_REFRESH
+suggested_rc_version: V0.26.0-RC1
+release_action: NONE
+explicit_user_release_approval_required: true
+canonical_promotion: false
+six_external_debts_scoped_out: true
+empirical_claims: BLOCKED_NO_REAL_DATASET
+grand_qualification_x: PASS
+final_release_not_executed: true
+qualification_result: 24/24 PASS

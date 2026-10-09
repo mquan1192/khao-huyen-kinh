@@ -1,0 +1,4 @@
+base_run: 38654
+base_guardian: HANDOFF_VERIFIED_SAFE
+base_regression: 4501/4501 PASS
+base_checksum: 5618/5618 PASS

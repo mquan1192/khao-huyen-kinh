@@ -1,0 +1,13 @@
+run: 34454
+active_line: V0.23.x-DEV
+capabilities:
+  cross_domain_adversarial_harness: {state: READY_FAIL_CLOSED, usable: true}
+  corruption_input_gate: {state: READY, usable: true, fail_open: false}
+  consultation_claim_firewall: {state: STRUCTURAL_PLUS_EVIDENCE_GATE, usable: true, guarantee_claim: false, probability_claim: false}
+  privacy_probe: {state: READY_REDACTED_REPLAY, usable: true, raw_sensitive_persistence: false}
+  sequence_benchmark_lab: {state: REHEARSAL_READY_EMPIRICAL_GATED, usable: true, real_dataset_present: false}
+  sequence_intelligence: {state: COMPUTATIONAL_ONLY_EMPIRICALLY_UNVALIDATED, usable: true, predictive_state: NO_RELIABLE_PREDICTIVE_SIGNAL, empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET}
+  unified_consultation: {state: GRAND_Q3_QUALIFIED_BOUNDED, usable: true, majority_vote: false, auto_execute: false}
+  historical_vietnam_calendar: {state: BLOCKED_BY_TABLE, usable: false}
+  feng_shui_san_he: {state: PROFILE_SPECIFIC_INTERPRETIVE, usable: false}
+  feng_shui_xuan_kong: {state: SEMANTIC_ONLY, usable: false}

@@ -1,0 +1,15 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+runtime: pyswisseph/Swiss Ephemeris
+computational_profile: SWISSEPH_MOSEPH_TROPICAL_GEOCENTRIC_UT_V1
+bodies:
+- Sun
+- Moon
+- Mercury
+- Venus
+- Mars
+- Jupiter
+- Saturn
+reproducible_modern_astronomy: true
+historical_qizheng_identity: false
+traditional_mapping: BLOCKED_UNTIL zodiac/mansion/node/apogee/ziqi/house profiles
+  are named

@@ -1,0 +1,13 @@
+cycle: LR-K/K1
+run: 27854
+active_line: V0.17.x-DEV
+state: CLOSED_PENDING_CHECKPOINT
+capabilities:
+  two_limits_taisui: PROFILE_SPECIFIC
+  annual_three_direction: PROFILE_SPECIFIC
+  north_south_half_period: PROFILE_SPECIFIC_HINT
+  personal_timing_advice: BOUNDED
+blockers:
+  JIELAN_1581_DIRECT_PRIMARY: BLOCKED_PRIMARY_PASSAGE
+next_run: 27855
+next_phase: K2_BAZI_DAYUN_LIUNIAN

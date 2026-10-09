@@ -1,0 +1,19 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 14454
+capability_state: PROFILE_SPECIFIC_RELATIVE_OPERATOR
+profiles:
+  ZHANGGUO_29_DAY_PER_DEGREE:
+    source_family: 張果星宗 transmission
+    rule: 紫氣二十九日行一度
+    executable_scope: relative displacement only
+    absolute_epoch: MISSING
+  TUSHUBIAN_MING:
+    source: 圖書編卷021
+    rule_summary: 紫氣起於閏法約二十八年而周天_二十八年十閏
+    recovered_reference: 萬曆五年十二月朔日_紫氣張十四度
+    executable_scope: reference metadata only
+    absolute_date_operator: BLOCKED_BY_EPOCH_CALENDAR_PROFILE
+profile_conflict: PRESERVED_28_YEAR_VS_29_DAY_PER_DEGREE_TRANSMISSIONS
+astronomical_identity: NOT_CLAIMED
+empirical_validity: NOT_CLAIMED
+canonical_promotion: false

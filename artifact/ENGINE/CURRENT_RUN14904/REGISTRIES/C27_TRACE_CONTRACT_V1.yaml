@@ -1,0 +1,6 @@
+status: C27_TRACE_CONTRACT_READY
+through_run: 14904
+required_fields: [input_id, claim_class, profile, evidence_ref, action, reason]
+actions: [KEEP_COMPONENT, SUPPRESS_DEPENDENT_DUPLICATE, BLOCK_CONFLICT, PRESERVE_PROFILE_SPLIT]
+trace_is_explanation_not_probability: true
+canonical_promotion: false

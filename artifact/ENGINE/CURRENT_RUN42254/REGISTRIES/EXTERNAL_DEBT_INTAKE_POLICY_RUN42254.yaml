@@ -1,0 +1,19 @@
+run: 42254
+phase: LR_AA_AA1_EXTERNAL_DEBT_INTAKE_GATE
+known_debt_count: 6
+known_debts:
+  CALENDAR_TABLE_BYTES: BLOCKED_EXTERNAL_EVIDENCE
+  JIELAN_1581_DIRECT_PRIMARY: BLOCKED_EXTERNAL_EVIDENCE
+  TRACH_NHAT_FULL_60_DAY_HOUR_TABLE: PARTIAL_EXACT_GLYPH_QA_PENDING
+  SAN_HE_EXECUTABLE_PROFILE: PARTIAL_BOUNDED_CLASSIFIER_ONLY
+  XUAN_KONG_EPOCH_FLYING_STAR: PARTIAL_TEMPORAL_SEMANTICS_ONLY
+  REAL_IMMUTABLE_SEQUENCE_DATASET: BLOCKED_EXTERNAL_DATASET
+source_indexed_is_executable: false
+auto_promotion: false
+auto_operator_enable: false
+explicit_authority_required_for_debt_transition: true
+explicit_authority_required_for_release: true
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+run42255: UNOPENED

@@ -1,0 +1,15 @@
+profiles:
+  ZENSHAN_BUYI_MAIN_K3:
+    witness_layer: MAIN_TEXT
+    executable:
+      - SHI_YING
+      - MOVING_CHANGED_LINES
+      - MONTH_DAY_STRENGTH
+      - FLYING_HIDDEN_SPIRIT
+  ZENSHAN_BUYI_WIKISOURCE_AUGMENTED_NAJIA_K3:
+    witness_layer: LATER_EDITORIAL_ADDITION
+    executable:
+      - NAJIA_TABLE
+      - SIX_SPIRITS_START
+    historical_identity: NOT_RETROJECTED_TO_YEHE_ORIGINAL
+claim_boundary: TRADITIONAL_RULE_NOT_EMPIRICAL_FORECAST

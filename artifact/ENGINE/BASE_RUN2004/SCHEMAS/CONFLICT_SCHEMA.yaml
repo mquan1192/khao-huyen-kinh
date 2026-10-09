@@ -1,0 +1,10 @@
+conflict_id:
+question:
+rule_A:
+rule_B:
+difference:
+possible_origin:
+computational_effect:
+examples: []
+status:
+# Do not force correct_rule/wrong_rule unless evidence supports it.

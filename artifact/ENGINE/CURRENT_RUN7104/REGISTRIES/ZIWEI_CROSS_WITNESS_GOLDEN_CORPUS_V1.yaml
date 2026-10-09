@@ -1,0 +1,16 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_CROSS_WITNESS_GOLDEN_CORPUS_V1
+case_families:
+  - operator: FENGGAO
+    profiles: [QUANSHU_WIKISOURCE_FORWARD, MODERN_IZTRO_REVERSE]
+    expected_relation: WRONG_PROFILE_DIFFERENCE
+  - operator: LEAP_MINGSHEN
+    profiles: [QUANSHU_LEAP_ADVANCE]
+    edge_case: LEAP_12_BLOCKED
+  - operator: ZI_HOUR_BOUNDARY
+    profiles: [QUANSHU_ZI_TEN_KE_SPLIT]
+    modern_clock_mapping: false
+  - operator: DOUJUN
+    profiles: [QUANSHU_DOUJUN_V1]
+purpose: SOURCE_REPRODUCTION_AND_WRONG_PROFILE_SENSITIVITY
+empirical_truth: false

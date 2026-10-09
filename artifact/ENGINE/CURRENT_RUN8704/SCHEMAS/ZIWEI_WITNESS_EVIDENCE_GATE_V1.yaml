@@ -1,0 +1,24 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+schema_id: ZIWEI_WITNESS_EVIDENCE_GATE_V1
+evidence_classes:
+  - REPOSITORY_BIBLIOGRAPHIC
+  - FACSIMILE_PAGE
+  - PASSAGE_TRANSCRIPTION
+  - TABLE_OF_CONTENTS_HEADING
+  - MODERN_IMPLEMENTATION
+operator_promotion:
+  sufficient_alone: [FACSIMILE_PAGE, PASSAGE_TRANSCRIPTION]
+  insufficient_alone: [REPOSITORY_BIBLIOGRAPHIC, TABLE_OF_CONTENTS_HEADING, MODERN_IMPLEMENTATION]
+requirements:
+  - witness
+  - source
+  - locator
+  - evidence_class
+  - operator_family
+  - reading
+policy:
+  toc_heading_proves_rule_existence_label_only: true
+  toc_heading_proves_operator_semantics: false
+  bibliographic_anchor_proves_operator_semantics: false
+  modern_implementation_is_profile_not_historical_witness: true
+  auto_promote_canonical: false

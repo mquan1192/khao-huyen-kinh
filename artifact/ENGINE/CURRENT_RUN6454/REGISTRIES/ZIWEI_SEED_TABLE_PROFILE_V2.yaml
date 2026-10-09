@@ -1,0 +1,30 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_SEED_TABLE_PROFILE_V2
+run_range: 6405-6454
+profiles:
+  QUANSHU_WIKISOURCE_RAW_TABLE_V2:
+    status: ARCHIVAL_NONEXECUTABLE_WHERE_AMBIGUOUS
+    scan_verified: false
+    source: 維基文庫《紫微斗數全書/全覽》 table transcription
+    known_anomalies:
+    - bureau: 木三局
+      issue: day_9_appears_in_辰_and_寅_while_day_5_is_absent
+      status: RAW_TRANSCRIPTION_CONFLICT
+  QUANSHU_RECONSTRUCTED_CROSSCHECK_V2:
+    status: EXECUTABLE_RECONSTRUCTION_CANDIDATE
+    scan_verified: false
+    parent: QUANSHU_WIKISOURCE_RAW_TABLE_V2
+    reconstructed_cells:
+    - bureau: 木三局
+      day: 5
+      branch: 寅
+      status: RECONSTRUCTED_NOT_SCAN_VERIFIED
+direct_textual_support:
+- 安身命例 gives 火局初一酉宮 example
+- 五局 tables are present in the digital transcription
+- 安天府圖 states 寅申紫府同宮 and paired/mirrored placements elsewhere
+safeguards:
+- raw_and_reconstructed_profiles_must_not_share_identity
+- ambiguous_raw_cell_must_raise
+- reconstruction_warning_must_propagate
+- no_scan_verified_claim

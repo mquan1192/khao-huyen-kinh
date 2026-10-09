@@ -1,0 +1,14 @@
+# Compact Context — Run10454
+
+- research: THROUGH RUN10454 CANDIDATE
+- next pointer: Run10455
+- continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+- C7: CLOSED_CANDIDATE_WITH_PRESERVED_OPEN_ITEMS
+- C8: CLOSED_CANDIDATE_WITH_PRESERVED_EXTRACTION_GAPS; FULL_YEAR_READY=0
+- C9: CLOSED_CANDIDATE_WITH_PRESERVED_OPERATOR_GAPS
+- C10: CLOSED_CANDIDATE_WITH_PRESERVED_SOURCE_OPERATOR_GAPS
+- C11: CLOSED_INFRASTRUCTURE_READY_BLOCKED_NO_REAL_DATASET
+- C12: CLOSED_CANDIDATE_PRODUCTION_HARDENED
+- empirical state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+- canonical hierarchy unchanged
+- C9–C12 filesystem continuity reconstructed from session-recorded accepted outcomes after ephemeral worktree loss; reconstruction does not promote unsupported details.

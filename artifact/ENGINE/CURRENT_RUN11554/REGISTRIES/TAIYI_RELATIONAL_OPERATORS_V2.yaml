@@ -1,0 +1,9 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+source: 太乙金鏡式經卷三
+selected_relations:
+- 掩
+- 囚
+- 關
+operator_level: DIRECT_RELATIONAL_PREDICATES
+full_taiyi_engine_ready: false
+guard: selected diagnostics do not substitute for unresolved upstream 太乙/天目/置算 arithmetic

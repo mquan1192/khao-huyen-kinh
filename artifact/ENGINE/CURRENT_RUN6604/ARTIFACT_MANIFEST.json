@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6604_DYNAMIC_GRANULARITY_GATE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6554,
+  "run_range": "6555-6604",
+  "current_pointer": 6604,
+  "next_pointer": 6605,
+  "phase": "DYNAMIC_GRANULARITY_GATE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

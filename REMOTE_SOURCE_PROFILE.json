@@ -1,0 +1,16 @@
+{
+  "schema": "KHAO_HUYEN_KINH_REMOTE_SOURCE_PROFILE_V1",
+  "status": "CANDIDATE",
+  "repository": "mquan1192/khao-huyen-kinh",
+  "canonical_root": "artifact",
+  "required_workflow": "verify-khao-huyen-kinh",
+  "boot_entry": "artifact/INIT_KHAO_HUYEN_KINH.md",
+  "release_identity": "V0.26.0-RC1",
+  "engine_terminal_run": 42854,
+  "canonical_promotion": false,
+  "stable_release": false,
+  "default_provider": "HOST_NATIVE",
+  "persona_fetch_by_default": false,
+  "external_persona_supported": true,
+  "huyen_co_gioi_role": "REFERENCED_CHILD_RUNTIME_AUTHORITY"
+}

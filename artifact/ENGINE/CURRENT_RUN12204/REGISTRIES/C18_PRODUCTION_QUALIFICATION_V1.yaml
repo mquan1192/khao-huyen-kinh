@@ -1,0 +1,18 @@
+status: C18_PRODUCTION_QUALIFICATION_V1
+qualification_dimensions:
+- INTEGRITY
+- CAPABILITY_DISCLOSURE
+- PROFILE_ISOLATION
+- PROVENANCE
+- EMPIRICAL_CLAIM_DISCIPLINE
+- REPRODUCIBILITY
+policy:
+  blocked_capability_strong_output: false
+  partial_requires_disclosure: true
+  conflict_requires_named_profile: true
+  empirical_requires_validated_real_evidence: true
+  runner_timeout_is_pass: false
+current:
+  core_integrity: PENDING_TERMINAL_FRESH_UNZIP
+  empirical: BLOCKED_NO_REAL_DATASET
+  canonical_promotion: false

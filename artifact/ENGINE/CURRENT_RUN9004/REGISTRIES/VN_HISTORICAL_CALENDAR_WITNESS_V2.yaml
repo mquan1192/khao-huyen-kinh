@@ -1,0 +1,24 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: VN_HISTORICAL_CALENDAR_WITNESS_V2
+through_run: 9004
+entries:
+  TAY_SON_SERIES:
+    canonical_label: VN_TAY_SON_CALENDAR_SERIES
+    prior_overstrong_label: THOI_HIEN
+    shixian_identity: NOT_ESTABLISHED
+    evidence_note: similarity to Qing outputs does not establish identical algorithm
+  R2200:
+    witness_type: RETROSPECTIVE_PRINT
+    span_reported: 1544-1903
+    executable_status: TABLE_EXTRACTION_REQUIRED
+    warning: retrospective coverage must not be treated as contemporaneous witness for every year
+  A1237:
+    witness_type: MANUSCRIPT
+    lineage_note: error/correction lineage must be preserved
+    executable_status: TABLE_EXTRACTION_REQUIRED
+  WANQUAN_TO_XIEJI_TRANSITION:
+    transition_documented: lunar_month_12_1812
+    first_calendar_year_series: 1813
+    executable_status: WITNESS_ONLY
+universal_algorithm_identity: NONE
+canonical_promotion: false

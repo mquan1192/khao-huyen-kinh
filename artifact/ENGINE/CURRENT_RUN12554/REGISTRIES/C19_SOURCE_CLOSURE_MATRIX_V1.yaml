@@ -1,0 +1,50 @@
+status: C19_CLOSED_CANDIDATE_WITH_PRECISE_BLOCKERS
+through_run: 12554
+next_run: 12555
+cycle: C19
+capabilities:
+  ZIWEI:
+    state: PROFILE_SPECIFIC
+    evidence: Quanshu transcriptions + current modern implementation/documentation profiles
+    blocker: JIELAN_PRIMARY_RULE_BODY_NOT_DIRECTLY_RECOVERED
+    next_action: obtain/open page-level 1581 facsimile for named rule bodies
+  HISTORICAL_VN_CALENDAR:
+    state: BLOCKED_BY_TABLE
+    evidence: A1237/R2200/VHv2814 witness metadata preserved
+    blocker: ZERO_FULL_YEAR_MACHINE_TABLES
+    next_action: machine extraction + QA + jurisdiction metadata
+  DLR:
+    state: PARTIAL
+    evidence: Jingyou facsimile path + Liuren Daquan transcriptions
+    blocker: PAGE_LEVEL_JINGYOU_SHEHAI_AND_OPERATOR_FORMALIZATION
+    next_action: transcribe/normalize source-bound operator bodies with negative fixtures
+  QIMEN:
+    state: BLOCKED_BY_SOURCE
+    evidence: later transmitted 超神/接氣 wording
+    blocker: PRIMARY_REGIME_JU_WITNESS_NOT_BOUND_TO_OPERATOR
+    next_action: recover named witness and explicit routing body
+  TAIYI:
+    state: PARTIAL
+    evidence: Taiyi Jinjing Shijing arithmetic chapter structure
+    blocker: EPOCH_ARITHMETIC_NOT_YET_IMPLEMENTED
+    next_action: reconstruct named formulas from volume text
+  QIZHENG:
+    state: COMPUTATIONAL_ONLY
+    blocker: TRADITIONAL_MAPPING_PROFILE_NOT_BOUND
+    next_action: recover named witness/profile mapping
+  XJBF:
+    state: PARTIAL
+    blocker: 24_RULE_BODIES_UNRESOLVED
+    next_action: source-specific 起例 recovery
+  FENGSHUI:
+    state: PARTIAL
+    blocker: FAMILY_SPECIFIC_FORMULA_COVERAGE
+    next_action: family/work/witness/profile formula recovery only
+  EMPIRICAL:
+    state: EMPIRICALLY_UNVALIDATED
+    blocker: NO_RELIABLE_BASIS_NO_REAL_DATASET
+    next_action: wait for immutable real dataset
+policy:
+  canonical_promotion: false
+  generic_fengshui_engine: false
+  naive_majority_voting: false

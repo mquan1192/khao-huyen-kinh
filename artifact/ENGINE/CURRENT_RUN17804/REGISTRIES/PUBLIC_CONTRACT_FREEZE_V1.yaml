@@ -1,0 +1,6 @@
+contract_version: '1.0'
+status: FROZEN_FOR_RC
+unknown_command: BLOCKED
+profile_selection: EXPLICIT_WHERE_REQUIRED
+silent_aliasing: false
+compatibility: VERSIONED

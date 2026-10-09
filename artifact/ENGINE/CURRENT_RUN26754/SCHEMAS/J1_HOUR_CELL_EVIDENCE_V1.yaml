@@ -1,0 +1,16 @@
+schema: J1_HOUR_CELL_EVIDENCE_V1
+required:
+- day_ganzhi
+- hour_branch
+- labels
+- confidence
+- source_lines
+- profile
+allowed_states:
+- SOURCE_TABLE_READY
+- REVIEW_REQUIRED_TRANSCRIPTION
+- BLOCKED_TRANSCRIPTION_GAP
+forbid:
+- silent_imputation
+- canonical_normalization_without_witness
+- fallback_as_full_table

@@ -1,0 +1,24 @@
+run: 35354
+active_line: V0.24.x-DEV
+capabilities:
+  trach_nhat_60_day_hour_source:
+    state: DUAL_SCAN_LOCATORS_WITH_OCR_CROSSCHECK_PAGE_QA_PENDING
+    full_table_executable: false
+    exact_heading_anomalies_resolved: false
+    interpolation_allowed: false
+  historical_vietnam_calendar:
+    state: LATE_NGUYEN_PAGE_ROUTES_CONFIRMED_TARGET_BOUNDARIES_BLOCKED
+    usable: false
+    cross_period_substitution: false
+  ziwei_jielan_1581:
+    state: LOCATOR_ONLY_ACCESS_RESTRICTED
+    technical_operator_promotion: false
+  sequence_intelligence:
+    state: COMPUTATIONAL_ONLY_EMPIRICALLY_UNVALIDATED
+    empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+hard_boundaries:
+  release: false
+  canonical_promotion: false
+  ocr_implies_facsimile_verified: false
+  transcription_majority_resolves_glyph: false
+  source_indexed_implies_operator: false

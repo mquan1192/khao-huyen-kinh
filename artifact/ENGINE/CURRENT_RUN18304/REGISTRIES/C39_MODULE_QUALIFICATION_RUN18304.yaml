@@ -1,0 +1,6 @@
+ziwei:
+  release_state: ENABLED_PARTIAL_PROFILE_SPECIFIC
+  Jielan_direct_claim: DISABLED_ACCESS_RESTRICTED
+qimen:
+  release_state: ENABLED_PROFILE_SPECIFIC
+silent_profile_normalization: false

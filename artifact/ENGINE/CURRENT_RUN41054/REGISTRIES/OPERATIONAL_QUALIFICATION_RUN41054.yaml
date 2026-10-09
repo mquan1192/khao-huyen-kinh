@@ -1,0 +1,8 @@
+run: 41054
+phase: LR_Y_Y3_OPERATIONAL_QUALIFICATION
+expected_checks: 15
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+lr_y_target: CLOSED_VERIFIED
+run41055: UNOPENED

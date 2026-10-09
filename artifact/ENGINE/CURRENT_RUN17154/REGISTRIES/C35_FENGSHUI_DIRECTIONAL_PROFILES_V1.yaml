@@ -1,0 +1,21 @@
+ZHAIJING_ROUTE_LITERAL:
+  witness_phrase: 二十四路_十干十二支乾艮坤巽
+  literal_token_count: 26
+  status: WITNESS_TENSION_PRESERVED
+  normalization: null
+XIEJI_24SHAN_V1:
+  witness: 欽定協紀辨方書_卷02
+  groups:
+  - 戌乾亥
+  - 壬子癸
+  - 丑艮寅
+  - 甲卯乙
+  - 辰巽巳
+  - 丙午丁
+  - 未坤申
+  - 庚酉辛
+  token_count: 24
+  戊己: EXCLUDED_AS_CENTRAL_EARTH_NO_FIXED_POSITION
+  executable: true
+cross_profile_equivalence: NOT_ASSERTED
+canonical_promotion: false

@@ -1,0 +1,11 @@
+status: CLAIM_FIREWALL_V4_READY
+adds_over_v3:
+- evidence_chain_completeness_gate
+- access_restricted_direct_passage_gate
+- blocked_capability_gate
+hard_rules:
+- PROFILE_SPECIFIC_NE_UNIVERSAL
+- TRADITIONAL_RULE_NE_ASTRONOMICAL_FACT
+- SOFTWARE_TEST_PASS_NE_EMPIRICAL_VALIDATION
+- NO_REAL_DATASET_BLOCKS_EMPIRICAL_PREDICTIVE
+canonical_promotion: false

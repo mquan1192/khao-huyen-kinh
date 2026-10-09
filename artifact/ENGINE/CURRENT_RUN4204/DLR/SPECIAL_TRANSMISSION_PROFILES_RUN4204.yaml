@@ -1,0 +1,36 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+profiles:
+  - profile_id: LIUREN_DAQUAN_V7_FUYIN_V1
+    role: worked-case executable profile for 伏吟無克
+    witness: 六壬大全 卷七 伏吟課
+    epistemic_class: TRADITIONAL_RULE
+    rules:
+      yang_day_initial: day-stem lodge / 干上神 in 伏吟
+      yin_day_initial: day branch / 辰上神 in 伏吟
+      punishment_chain: true
+      self_punishment_switch: if initial self-punishes, switch middle to the opposite 日/辰 side; if middle self-punishes use its opposition as final
+      two-cycle_switch: if the next punishment would return to initial (子卯互刑), use opposition of middle as final
+    golden_examples:
+      - {day: 壬辰, transmissions: [亥, 辰, 戌]}
+      - {day: 丁卯, transmissions: [卯, 子, 午]}
+    caution: Later received witness used as executable worked-case profile; do not retroject its exact worked examples into 景祐 without collation.
+  - profile_id: JINGYOU_FANYIN_NO_KE_PARTIAL_V1
+    role: 返吟無克 branch
+    witness: 景祐六壬神定經
+    epistemic_class: TRADITIONAL_RULE
+    eligible_days: [丁丑, 己丑, 辛丑, 丁未, 己未, 辛未]
+    note: 丁未/己未 also interact with 八專; profile adjudication remains explicit.
+  - profile_id: LIUREN_DAQUAN_V7_BAZHUAN_YANG_V1
+    role: 八專無克, yang-day branch only
+    witness: 六壬大全 卷七 八專課
+    epistemic_class: TRADITIONAL_RULE
+    formula: initial = third branch counted forward inclusively from 干上神 (equivalent +2 branches); middle=end=干上神
+    golden_example: {day: 甲寅, initial_upper: 亥, transmissions: [丑, 亥, 亥]}
+    limitation: yin-day 八專 subprofile remains NOT_MATERIALIZED in this implementation checkpoint.
+open_conflicts:
+  - id: DLR_SHEHAI_DEPTH_PROFILE
+    status: OPEN
+    reason: 景祐 specifies choose 涉害深者 and tie order, but a complete depth-count construction profile has not yet been closed from a primary witness.
+  - id: DLR_BAZHUAN_VARIANTS
+    status: OPEN
+    reason: transmitted variants differ on final transmission handling; profile binding is mandatory.

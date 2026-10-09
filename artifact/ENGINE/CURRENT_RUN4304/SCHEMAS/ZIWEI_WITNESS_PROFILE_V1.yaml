@@ -1,0 +1,51 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+schema_id: ZIWEI_WITNESS_PROFILE_V1
+ziwei_witness_profile:
+  profile_id:
+  work_id:
+  witness_id:
+  textual_family: JIELAN | QUANSHU | QUANJI | DAOZANG_ZIWEI | LATER_RECEIVED | MODERN
+  physical_metadata:
+    object_type:
+    repository:
+    call_number:
+    date_label:
+    date_precision: EXACT_YEAR | DYNASTY | RANGE | UNKNOWN
+    printer_or_scribe:
+    volumes:
+    scan_available: false
+    scan_verified: false
+  text_layers:
+    base_text: []
+    preface: []
+    commentary: []
+    editorial_notes: []
+    later_appendix: []
+  computation_fingerprint:
+    ming_shen:
+    leap_month:
+    day_boundary:
+    hour_boundary:
+    five_tiger:
+    wuxing_ju:
+    ziwei_placement:
+    tianfu_placement:
+    fourteen_main_stars:
+    auxiliary_stars:
+    sihua:
+    changsheng:
+    major_limit:
+    minor_limit:
+    doujun:
+  operator_support:
+    - operator_id:
+      passage_ids: []
+      reading_id:
+      status: VERIFIED_SCAN | REPOSITORY_METADATA_ONLY | TRANSCRIPTION_CANDIDATE | CONFLICTED | BLOCKED
+  dependencies: []
+  conflicts: []
+  confidence:
+    bibliographic:
+    textual:
+    computational:
+    empirical: NOT_ASSESSED

@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8004_CANDIDATE_GENERATOR_V2",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7954,
+  "run_range": "7955-8004",
+  "current_pointer": 8004,
+  "next_pointer": 8005,
+  "phase": "CANDIDATE_GENERATOR_V2",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

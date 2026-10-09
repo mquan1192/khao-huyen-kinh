@@ -1,0 +1,12 @@
+version: 0.9.0-rc1
+through_run: 18854
+public_contract: '1.0'
+release_class: STANDALONE_RESEARCH_DESIGN_RELEASE_CANDIDATE
+canonical_promotion: false
+predictive_claim: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+P0_open: 0
+enabled_P1_open: 0
+regression: 2611/2611 PASS
+static: 599 Python / 131 JSON / 514 YAML PASS
+guardian: HANDOFF_VERIFIED_TO_SAFE_AFTER_FRESH_PACKAGE_VERIFICATION

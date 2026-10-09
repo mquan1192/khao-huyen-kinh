@@ -1,0 +1,8 @@
+layers:
+- generic_calendar
+- person_time
+- site
+merge_rule: PRESERVE_LAYERS_NO_SINGLE_MYSTICAL_SCORE
+hard_conflict_policy: PERSON_TIME_JI_PREVENTS_PERSONAL_AUTO_PASS
+marriage_partner_matching_used: false
+missing_context: FAIL_CLOSED_WHEN_ACTION_REQUIRES_IT

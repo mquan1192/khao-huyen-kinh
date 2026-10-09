@@ -1,0 +1,9 @@
+schema_id: ZIWEI_CHART_STATE_V1
+status: NEW_KNOWLEDGE_CANDIDATE
+namespaces:
+  NATAL: immutable birth construction under explicit profiles
+  DYNAMIC: limit/year/month/day/hour state under explicit temporal profiles
+constraints:
+  - dynamic state must never overwrite natal fields
+  - every resolved dynamic layer carries profile/provenance
+  - unresolved layers must remain UNRESOLVED_PROFILE rather than inferred

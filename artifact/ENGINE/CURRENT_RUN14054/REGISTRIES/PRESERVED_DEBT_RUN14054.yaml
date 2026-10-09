@@ -1,0 +1,36 @@
+status: PRESERVED_DEBT_REGISTRY_RUN14054
+through_run: 14054
+items:
+- domain: Historical Vietnam Calendar
+  state: BLOCKED_BY_TABLE
+  blocker: annual historical table extraction/transcription with jurisdiction
+  priority: CRITICAL
+- domain: Ziwei
+  state: PARTIAL_PROFILE_SPECIFIC
+  blocker: primary/facsimile and selected dynamic operator/profile debt
+  priority: HIGH
+- domain: DLR
+  state: PARTIAL_PROFILE_SPECIFIC
+  blocker: not all 64課/100畢法 predicates/operators executable
+  priority: HIGH
+- domain: Taiyi
+  state: PARTIAL
+  blocker: general upstream arithmetic/stage composition
+  priority: HIGH
+- domain: Qizheng
+  state: PARTIAL_PROFILE_SPECIFIC
+  blocker: 紫氣 operator and traditional-frame profile completion
+  priority: HIGH
+- domain: XJBF
+  state: PROFILE_SPECIFIC_PARTIAL
+  blocker: 伏社日 起例/operator
+  priority: MEDIUM
+- domain: Feng Shui
+  state: PROFILE_SPECIFIC_PARTIAL
+  blocker: family/witness/formula specific completion only
+  priority: MEDIUM
+- domain: Empirical
+  state: EMPIRICALLY_UNVALIDATED
+  blocker: NO_RELIABLE_BASIS_NO_REAL_DATASET
+  priority: EXTERNAL_DEPENDENCY
+next_horizon_policy: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON

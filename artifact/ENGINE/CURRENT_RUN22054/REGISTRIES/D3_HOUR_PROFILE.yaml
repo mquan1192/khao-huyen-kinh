@@ -1,0 +1,12 @@
+profile: XJBF_VOL34_BASIC_HOUR_RELATION_D3
+source:
+- 欽定協紀辨方書 卷32 日表
+- 欽定協紀辨方書 卷34 用時法
+traditional_relations:
+- 三合
+- 六合
+- 時破
+- 時刑
+ranking: FORMAL_MODEL
+full_60_day_hour_table_executable: false
+next_research: materialize 卷32 六十日時辰定局 before claiming full hour selection

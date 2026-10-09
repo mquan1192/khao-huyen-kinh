@@ -1,0 +1,21 @@
+status: C23_QIZHENG_COORDINATE_MAPPING_V1
+through_run: 13504
+next_run: 13505
+architecture:
+- ASTRONOMICAL_COMPUTATION
+- HISTORICAL_TRADITIONAL_COORDINATE_PROFILE
+- MANSION_ZODIAC_PROFILE
+- RULE_INTERPRETATION_LAYER
+modern_input_profile: SWISSEPH_MOSEPH_TROPICAL_GEOCENTRIC_UT_V1
+modern_astronomy_state: COMPUTATIONAL_ONLY
+traditional_identity: NOT_ESTABLISHED_BY_MODERN_EPHEMERIS
+required_named_profiles:
+- zodiac_frame
+- mansion_frame
+- epoch_precession_policy
+- calendar_time_boundary
+execution_policy: NO_TRADITIONAL_MAPPING_WITHOUT_NAMED_PROFILE
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+provenance:
+  inherited: CURRENT_RUN11604/REGISTRIES/QIZHENG_MODERN_EPHEMERIS_PROFILE_V1.yaml
+canonical_promotion: false

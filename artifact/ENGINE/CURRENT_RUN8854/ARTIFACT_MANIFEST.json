@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8854_SIHUA_WITNESS_GRADE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8804,
+  "run_range": "8805-8854",
+  "current_pointer": 8854,
+  "next_pointer": 8855,
+  "phase": "C7_SIHUA_WITNESS_GRADE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

@@ -1,0 +1,8 @@
+decision: B
+release_state: DISABLED_BLOCKED_BY_TABLE
+FULL_YEAR_READY: 0
+modern_fallback: false
+debt_preserved:
+- R2200_page_table_bytes
+- A1237_page_table_bytes
+- VHv2814_page_table_bytes

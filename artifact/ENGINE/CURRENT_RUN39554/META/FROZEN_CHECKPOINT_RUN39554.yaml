@@ -1,0 +1,22 @@
+run: 39554
+active_line: V0.25.x-DEV
+horizon: RUN37455_40154
+phase: LR_X_X1
+run39555_at_freeze: UNOPENED
+guardian_at_freeze: HANDOFF_REQUIRED
+x1_incremental: 30/30 PASS
+attack_matrix: 18/18 CONTAINED
+resolved_debt_count: 0
+unresolved_debt_count: 6
+release: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+root_compatible_regression: 4573/4573 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4591/4591 PASS
+static_prepackage:
+  python: 1090
+  json: 134
+  yaml: 850
+runner_contamination_recovery: CONFIRMED_ENVIRONMENT_ONLY_RUN18004_CLEAN_ON_FRESH_ROOT

@@ -1,0 +1,12 @@
+{
+  "release_type": "full_research_handoff",
+  "version": "handoff-2026-09-06-r2004",
+  "status": "COLD_BOOT_READY",
+  "research_state": "THROUGH_RUN_2004",
+  "next_run": 2005,
+  "notes": [
+    "Preserves original Run-123 snapshot and all continuation checkpoints.",
+    "Does not modify canonical Huyền Cơ Giới hierarchy.",
+    "Primary mission fixed to Xem ngày / Trạch Nhật → Thuật số / Bói → Phong thủy."
+  ]
+}

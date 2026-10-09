@@ -1,0 +1,24 @@
+status: SOURCE_ORDERED_STAGE_COMPOSER_READY
+through_run: 16704
+work: 太乙金鏡式經
+witness: Kanripo KR3g0047/002
+stage_order:
+- 太歲所在
+- 太乙所在宮
+- 天目/文昌
+- 計神
+- 始擊
+- 天地二目/主客算
+- 主客大將宮
+- 主客置算
+currently_executable_upstream:
+- 太歲 modular trace
+- 太乙 annual palace profile
+- 計神 annual branch
+- relation diagnostics
+blocked_upstream:
+- 天目 full sixteen-spirit sequence
+- 始擊 derivation tied to verified 天目/和德 profile
+- complete 主客算 / 大將 placement fixtures
+full_engine: false
+canonical_promotion: false

@@ -1,0 +1,27 @@
+run: 34754
+long_run: LR-R
+phase: R3_GRAND_QUALIFICATION_VII_TERMINAL
+active_line: V0.23.x-DEV
+state: CHECKPOINT_DUE
+scope:
+  - final_debt_conflict_matrix
+  - terminal_reproducibility
+  - cross_domain_claim_honesty
+  - horizon_terminal_integrity
+hard_boundaries:
+  release: false
+  canonical_promotion: false
+  empirical_validation_from_software_tests: false
+  predictive_claim_without_real_dataset: false
+  majority_vote: false
+  auto_execute: false
+  run34755_open_without_new_horizon: false
+preserved_external_debts:
+  - CALENDAR_TABLE_BYTES
+  - JIELAN_1581_DIRECT_PRIMARY
+  - TRACH_NHAT_FULL_60_DAY_HOUR_TABLE
+  - SAN_HE_EXECUTABLE_PROFILE
+  - XUAN_KONG_EPOCH_FLYING_STAR
+  - REAL_IMMUTABLE_SEQUENCE_DATASET
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: AWAIT_USER_NEXT_HORIZON

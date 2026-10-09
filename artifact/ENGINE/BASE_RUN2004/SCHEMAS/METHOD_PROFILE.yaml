@@ -1,0 +1,34 @@
+method_profile:
+  system:
+  branch:
+  original_method_name:
+  reader_name:
+  source_family:
+  school:
+  period:
+  region:
+
+  question_types: []
+  required_inputs: []
+  optional_inputs: []
+
+  construction_rules: []
+  judgment_rules: []
+  timing_rules: []
+  protocol_rules: []
+
+  significators: []
+  priorities: []
+  rule_precedence: []
+
+  variants: []
+  conflicts: []
+  failure_conditions: []
+  ambiguity_policy:
+
+  worked_examples: []
+  golden_tests: []
+
+  historical_confidence:
+  computational_confidence:
+  empirical_status:

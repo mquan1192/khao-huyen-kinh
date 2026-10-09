@@ -1,0 +1,17 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+profile: QIMEN_FAQIAO_CTEXT_V1
+required_inputs:
+- solar_term_name
+- solar_term_time
+- futou_time
+- futou_branch
+outputs:
+- 超/接/正授 relation
+- yuan
+- dun
+- ju
+calendar_to_term_dependency: external astronomical solar-term resolver; MODERN_FIXED_QI
+  computation may supply timestamp but is not historical identity
+capability: PROFILE_SPECIFIC
+cross_profile_equivalence: false
+canonical_promotion: false

@@ -1,0 +1,29 @@
+status: C25_CALENDAR_RECOVERY_ATTEMPTED
+through_run: 14154
+full_year_ready: 0
+state: BLOCKED_BY_TABLE
+witnesses:
+  R2200:
+    span: 1544-1903
+    folios: 25
+    table_layout: 36 pages x 10 years described
+    print_window: 1849_OR_1850
+    machine_rows: 0
+    blocker: PAGE_TABLE_BYTES_NOT_AVAILABLE
+  A1237:
+    folios: 65
+    pages: 130
+    calendar_folios: 6-65
+    machine_rows: 0
+    blocker: PAGE_TABLE_BYTES_NOT_AVAILABLE
+    correction_lineage_required: true
+  VHV2814_1918:
+    pages: 38
+    official_issue: true
+    machine_rows: 0
+    blocker: METADATA_ONLY_NO_PAGE_TABLE_BYTES
+sources:
+- https://hannom.vass.gov.vn/tong-muc-luc/17-ve-van-ban-cuon-kham-dinh-van-nien-thu-tbhnh-1996-505806
+- https://hannom.vass.gov.vn/web/tchn/data/8702v.htm
+- https://hannom.openmuseum.tw/muse/digi_object/3e90e3a896ff2bbc2be5a4fc55f70774
+canonical_promotion: false

@@ -1,0 +1,21 @@
+profiles:
+  YUANHAI_TENGOD_V1:
+    state: PROFILE_SPECIFIC
+    source: 淵海子平
+    executable: true
+  ZIPING_MONTH_COMMAND_V1:
+    state: PROFILE_SPECIFIC
+    source: 子平真詮評注
+    executable: true
+  DITIANSUI_STRENGTH_V1:
+    state: PROFILE_SPECIFIC
+    source: 滴天髓
+    executable: true
+  DITIANSUI_TONGGUAN_V1:
+    state: PROFILE_SPECIFIC
+    source: 滴天髓闡微
+    executable: partial
+  QIONGTONG_CLIMATE_V1:
+    state: BLOCKED_BY_SOURCE_PROFILE_EXTRACTION
+    executable: false
+rule: NO_UNIVERSAL_USEFUL_GOD

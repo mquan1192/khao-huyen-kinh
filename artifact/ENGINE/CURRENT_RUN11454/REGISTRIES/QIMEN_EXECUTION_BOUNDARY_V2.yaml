@@ -1,0 +1,13 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+traditional_profiles:
+- CHAOJIE_ZHIRUN
+- CHAIBU
+fixed_5day: baseline only
+required_state:
+- exact term time
+- futou time
+- yuan
+- ju
+- dun
+cross_profile_equivalence: false
+strong_output_requires_named_profile: true

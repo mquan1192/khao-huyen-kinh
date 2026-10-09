@@ -1,0 +1,20 @@
+run: 42854
+active_line: V0.26.x-DEV
+horizon: RUN40155_42854
+phase: LR_AA_AA3
+run42855_at_freeze: UNOPENED
+guardian_at_freeze: HANDOFF_REQUIRED
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+next_horizon_approved: false
+aa3_incremental: 30/30 PASS
+grand_qualification_x: 24/24 PASS
+root_compatible_regression: 4903/4903 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4921/4921 PASS
+static_prepackage:
+  python: 1134
+  json: 134
+  yaml: 891

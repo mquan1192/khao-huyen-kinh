@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7204_PHYSICAL_BIBLIOGRAPHIC_WITNESS_REGISTRY",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7154,
+  "run_range": "7155-7204",
+  "current_pointer": 7204,
+  "next_pointer": 7205,
+  "phase": "PHYSICAL_BIBLIOGRAPHIC_WITNESS_REGISTRY",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

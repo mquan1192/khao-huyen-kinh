@@ -1,0 +1,27 @@
+run: 34154
+long_run: LR-R
+phase: R1_SEQUENCE_BENCHMARK_LAB
+active_line: V0.23.x-DEV
+state: CHECKPOINT_DUE
+scope:
+  - dataset_identity_and_immutability_gate
+  - nested_validation_integrity
+  - budget_matched_null_benchmark
+  - prospective_ledger_integrity
+  - empirical_claim_honesty
+hard_boundaries:
+  synthetic_rehearsal_implies_empirical_validation: false
+  budget_null_tail_fraction_is_statistical_p_value: false
+  nested_selection_uses_outer_test: false
+  future_leakage_allowed: false
+  prospective_score_before_freeze: false
+  probability_claim: false
+preserved_external_debts:
+  - CALENDAR_TABLE_BYTES
+  - JIELAN_1581_DIRECT_PRIMARY
+  - TRACH_NHAT_FULL_60_DAY_HOUR_TABLE
+  - SAN_HE_EXECUTABLE_PROFILE
+  - XUAN_KONG_EPOCH_FLYING_STAR
+  - REAL_IMMUTABLE_SEQUENCE_DATASET
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_R_R2_RUN34155

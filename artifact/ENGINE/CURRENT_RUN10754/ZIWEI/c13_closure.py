@@ -1,0 +1,12 @@
+
+def closure(): return {
+ 'state':'C13_CLOSED_CANDIDATE_WITH_PRESERVED_BOUNDARY_AND_FACSIMILE_GAPS',
+ 'jielan_auxiliary':'RESOLVED_NAMED_TRANSCRIPTION_PROFILE',
+ 'jielan_sihua':'RESOLVED_NAMED_TRANSCRIPTION_PROFILE',
+ 'jielan_dynamic':'RESOLVED_NAMED_TRANSCRIPTION_PROFILE',
+ 'leap_month':'PROFILE_SPLIT_PRESERVED',
+ 'late_zi':'PROFILE_SPLIT_PRESERVED',
+ 'iztro_fenggao':'DOC_CODE_DRIFT_CONFIRMED',
+ 'facsimile_page':'NOT_VERIFIED_THIS_CYCLE',
+ 'empirical':'NO_RELIABLE_BASIS_NO_REAL_DATASET'}
+def next_pointer(): return 10755

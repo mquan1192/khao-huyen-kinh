@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8304_CALIBRATION_PROPER_SCORING_V2",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8254,
+  "run_range": "8255-8304",
+  "current_pointer": 8304,
+  "next_pointer": 8305,
+  "phase": "CALIBRATION_PROPER_SCORING_V2",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

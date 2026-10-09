@@ -1,0 +1,7 @@
+through_run: 16454
+next_run: 16455
+cycle: C32
+macro_batch: C32.6
+status: CYCLE_CLOSURE_PREVERIFY
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

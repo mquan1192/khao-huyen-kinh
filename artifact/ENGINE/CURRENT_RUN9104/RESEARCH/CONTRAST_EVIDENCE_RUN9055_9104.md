@@ -1,0 +1,2 @@
+# Research Note — Run9055–9104
+Session research recorded: Tây Sơn↔Chúa Nguyễn has five reported differences, three leap-related; Tây Sơn↔Qing has three reported differences, all in new-moon day. The session also flagged 1792/1794/1797 leap-month cells as unsafe to normalize from rendered table layout, and 1794 as also differing in New Year. Similarity is evidence about outputs, not proof of shared calendar algorithm.

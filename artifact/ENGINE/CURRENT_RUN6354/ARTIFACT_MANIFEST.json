@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6354_ZIWEI_SIHUA_PROFILE_HARDENING",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6304,
+  "run_range": "6305-6354",
+  "current_pointer": 6354,
+  "next_pointer": 6355,
+  "phase": "POST_PRODUCTION_RULE_PROFILE_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

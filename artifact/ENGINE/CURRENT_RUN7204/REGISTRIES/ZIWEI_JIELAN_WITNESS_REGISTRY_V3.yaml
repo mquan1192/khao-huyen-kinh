@@ -1,0 +1,18 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_JIELAN_WITNESS_REGISTRY_V3
+anchor:
+  source: 上海圖書館古籍 linked-data
+  locator: https://data.library.sh.cn/gj/resource/instance/l611spx62774srpb
+  identifier: 子4051
+  title: 新刻纂集紫微斗數捷覽四卷
+  temporal_label: 明萬曆9年
+  gregorian_year: 1581
+  edition: 刻本
+  printer_place: 金陵書坊
+  printer_name: 王洛川
+  attribution: [題宋陳摶撰, 宋白玉蟾增輯]
+  evidence_tier: REPOSITORY_DIRECT
+not_promoted:
+  unique_surviving_copy: UNVERIFIED_AS_REPOSITORY_FACT
+  holding_claims_outside_linked_data: LEADS_ONLY
+  operator_text: NOT_PROVED_BY_BIBLIOGRAPHIC_METADATA

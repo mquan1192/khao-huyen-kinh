@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7304_SIHUA_COLLATION_MATRIX",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7254,
+  "run_range": "7255-7304",
+  "current_pointer": 7304,
+  "next_pointer": 7305,
+  "phase": "SIHUA_COLLATION_MATRIX",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

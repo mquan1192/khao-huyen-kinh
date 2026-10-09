@@ -1,0 +1,2520 @@
+status: CANDIDATE_EXECUTABLE_DATA_V2
+system: TRACH_NHAT_XIEJI_BIANFANGSHU
+profile_id: XJBF_SIKU_V11_FULL_SECTION_CANDIDATE
+source:
+  work: 欽定協紀辨方書
+  volume: 11
+  section: 用事
+  locator: Wikisource lines 177-393
+coverage:
+  rule_sections: 73
+  source_action_nodes: 93
+  covered_action_nodes: 93
+  uncovered_action_nodes: []
+rules:
+- rule_id: RULE_XJBF_V11_A625CC45F6
+  source_section: 祭祀
+  actions:
+  - 祭祀
+  action_ids:
+  - ACT_XJBF_sacrifice
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 天巫
+  - 開日
+  - 普護
+  - 福生
+  - 聖心
+  - 益後
+  - 續世
+  ji:
+  - 天狗
+  - 寅日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_B62131F574
+  source_section: 祈福
+  actions:
+  - 祈福
+  action_ids:
+  - ACT_XJBF_pray_blessing
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 天巫
+  - 開日
+  - 普護
+  - 福生
+  - 聖心
+  - 益後
+  - 續世
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 遊禍
+  - 天吏
+  - 四廢
+  conditions: []
+  notes:
+  - Vol.11 also points to additional publication-rule exclusions such as 祿空/上朔; not yet materialized.
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_F4FACDE656
+  source_section: 求嗣
+  actions:
+  - 求嗣
+  action_ids:
+  - ACT_XJBF_seek_offspring
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 開日
+  - 益後
+  - 續世
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 遊禍
+  - 天吏
+  - 四廢
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_101BA9301D
+  source_section: 上冊進表章
+  actions:
+  - 上冊進表章
+  - 上冊受封
+  action_ids:
+  - ACT_XJBF_865C77690D
+  - ACT_XJBF_C3B6ADD2D9
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 臨日
+  - 福徳
+  - 開日
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_1E2BE8D401
+  source_section: 上表章
+  actions:
+  - 上表章
+  action_ids:
+  - ACT_XJBF_5603F51379
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 月空
+  - 天赦
+  - 天願
+  - 臨日
+  - 福徳
+  - 開日
+  - 解神
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_15B9032774
+  source_section: 頒詔
+  actions:
+  - 頒詔
+  action_ids:
+  - ACT_XJBF_5DDE15B736
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 王日
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 往亡
+  conditions:
+  - type: COMPOUND_YI
+    text: 天恩與驛馬/天馬/建日併者
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_8A27050900
+  source_section: 覃恩肆赦
+  actions:
+  - 覃恩
+  - 肆赦
+  action_ids:
+  - ACT_XJBF_DB70E5884B
+  - ACT_XJBF_DA10B8E918
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天恩
+  - 天赦
+  - 天願
+  - 王日
+  - 開日
+  ji: []
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_BB6DD1F1D5
+  source_section: 施恩封拜
+  actions:
+  - 施恩封拜
+  - 襲爵受封
+  action_ids:
+  - ACT_XJBF_0275BCD8FC
+  - ACT_XJBF_8253DE19AE
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 建日
+  - 吉期
+  - 天喜
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  conditions:
+  - type: ACTION_SPECIFIC_YI
+    actions:
+    - 襲爵受封
+    factors:
+    - 官日
+    - 守日
+    - 相日
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_9EEFB53716
+  source_section: 詔命公卿招賢
+  actions:
+  - 詔命公卿
+  - 招賢
+  action_ids:
+  - ACT_XJBF_34738B7D21
+  - ACT_XJBF_B01EAD0C94
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 王日
+  - 建日
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 往亡
+  conditions:
+  - type: COMPOUND_YI
+    text: 月恩/四相/時徳/吉期/天喜與驛馬/天馬併者
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_A88A83B904
+  source_section: 舉正直
+  actions:
+  - 舉正直
+  action_ids:
+  - ACT_XJBF_AF717B7D50
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 建日
+  - 吉期
+  - 天喜
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2A85F218F4
+  source_section: 施恩惠恤孤惸
+  actions:
+  - 施恩惠
+  - 恤孤惸
+  action_ids:
+  - ACT_XJBF_0ACA73D8CD
+  - ACT_XJBF_CC2B1CE154
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天恩
+  - 天赦
+  - 天願
+  - 陽徳
+  - 隂徳
+  - 王日
+  - 開日
+  ji: []
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_A5037E8A62
+  source_section: 宣政事
+  actions:
+  - 宣政事
+  action_ids:
+  - ACT_XJBF_155AE9349A
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 王日
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 往亡
+  conditions:
+  - type: COMPOUND_YI
+    text: 天恩與驛馬/天馬/建日併者
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_627C89616F
+  source_section: 布政事
+  actions:
+  - 布政事
+  action_ids:
+  - ACT_XJBF_F630D76D00
+  yi:
+  - 天恩
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_7AC6A57A11
+  source_section: 行惠愛雪寃枉緩刑獄
+  actions:
+  - 行惠愛
+  - 雪寃枉
+  - 緩刑獄
+  action_ids:
+  - ACT_XJBF_AA93ACF544
+  - ACT_XJBF_C48CECE132
+  - ACT_XJBF_7526C4C465
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天恩
+  - 天赦
+  - 天願
+  - 陽徳
+  - 隂徳
+  - 王日
+  - 開日
+  ji: []
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_07B3ED147D
+  source_section: 慶賜賞賀
+  actions:
+  - 慶賜
+  - 賞賀
+  action_ids:
+  - ACT_XJBF_B73A5F62D4
+  - ACT_XJBF_B44375495C
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天恩
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 三合
+  - 福徳
+  - 天喜
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 五離
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2B024DDFEC
+  source_section: 宴會
+  actions:
+  - 宴會
+  - 會親友
+  action_ids:
+  - ACT_XJBF_BAA1F111A1
+  - ACT_XJBF_meet_relatives_friends
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天恩
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 民日
+  - 三合
+  - 福徳
+  - 天喜
+  - 開日
+  - 六合
+  - 五合
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 五離
+  - 酉日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_DA5AFCF20D
+  source_section: 入學
+  actions:
+  - 入學
+  action_ids:
+  - ACT_XJBF_A5B5C8BF41
+  yi:
+  - 成日
+  - 開日
+  ji: []
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_254C5EBDBE
+  source_section: 冠帶
+  actions:
+  - 冠帶
+  action_ids:
+  - ACT_XJBF_3E4D32D8DD
+  yi:
+  - 定日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 丑日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_9CC4ED18FD
+  source_section: 行幸遣使
+  actions:
+  - 行幸
+  - 遣使
+  - 出行
+  action_ids:
+  - ACT_XJBF_imperial_travel
+  - ACT_XJBF_dispatch_envoy
+  - ACT_XJBF_travel
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 驛馬
+  - 天馬
+  - 建日
+  - 吉期
+  - 天喜
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 天賊
+  - 四廢
+  - 五墓
+  - 往亡
+  - 巳日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_BBCE752FE5
+  source_section: 安撫邊境
+  actions:
+  - 安撫邊境
+  action_ids:
+  - ACT_XJBF_E9F2561DAC
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 王日
+  - 守日
+  - 兵福
+  - 兵寶
+  - 兵吉
+  - 危日
+  - 成日
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 死氣
+  - 四擊
+  - 四耗
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 兵禁
+  - 大煞
+  - 往亡
+  - 八專
+  - 專日
+  - 伐日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_60902CC4C0
+  source_section: 選將訓兵
+  actions:
+  - 選將訓兵
+  action_ids:
+  - ACT_XJBF_97568931E3
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 王日
+  - 兵福
+  - 兵寶
+  - 兵吉
+  - 危日
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 死氣
+  - 四擊
+  - 四耗
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 兵禁
+  - 大煞
+  - 往亡
+  - 八專
+  - 專日
+  - 伐日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2F24A7D9D6
+  source_section: 出師
+  actions:
+  - 出師
+  action_ids:
+  - ACT_XJBF_737EAD56ED
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 兵福
+  - 兵寶
+  - 兵吉
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 死氣
+  - 四擊
+  - 四耗
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 兵禁
+  - 大煞
+  - 往亡
+  - 八專
+  - 專日
+  - 伐日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_56ED16E314
+  source_section: 上官赴任
+  actions:
+  - 上官赴任
+  - 上官
+  action_ids:
+  - ACT_XJBF_assume_office
+  - ACT_XJBF_take_office
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 官日
+  - 守日
+  - 相日
+  - 臨日
+  - 建日
+  - 吉期
+  - 天喜
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_0677628979
+  source_section: 臨政親民
+  actions:
+  - 臨政親民
+  action_ids:
+  - ACT_XJBF_govern
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 官日
+  - 守日
+  - 相日
+  - 臨日
+  - 建日
+  - 吉期
+  - 天喜
+  - 開日
+  - 六儀
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_06A15F7A87
+  source_section: 結婚姻
+  actions:
+  - 結婚姻
+  action_ids:
+  - ACT_XJBF_form_marriage_alliance
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 三合
+  - 天喜
+  - 六合
+  - 五合
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 五離
+  - 八專
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_493E0ABA53
+  source_section: 納采問名
+  actions:
+  - 納采問名
+  action_ids:
+  - ACT_XJBF_betrothal_inquiry
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 三合
+  - 天喜
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 五離
+  - 八專
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_12824966F1
+  source_section: 嫁娶
+  actions:
+  - 嫁娶
+  action_ids:
+  - ACT_XJBF_wedding
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 三合
+  - 天喜
+  - 六合
+  - 不將
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 厭對
+  - 大時
+  - 天吏
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 往亡
+  - 八專
+  - 亥日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_C6EAF51A2C
+  source_section: 進人口
+  actions:
+  - 進人口
+  action_ids:
+  - ACT_XJBF_290379161E
+  yi:
+  - 天願
+  - 民日
+  - 三合
+  - 滿日
+  - 收日
+  - 六合
+  - 天倉
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 四窮
+  - 五墓
+  - 九空
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_EAF68D85B5
+  source_section: 般移
+  actions:
+  - 般移
+  - 移徙
+  action_ids:
+  - ACT_XJBF_relocation_imperial
+  - ACT_XJBF_relocation
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 驛馬
+  - 天馬
+  - 成日
+  - 開日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 歸忌
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_0E6BC4CB4E
+  source_section: 遠迴
+  actions:
+  - 遠迴
+  action_ids:
+  - ACT_XJBF_return_from_afar
+  yi: []
+  ji:
+  - 月厭
+  - 歸忌
+  conditions: []
+  notes:
+  - 'Vol.11 closing note: 除所忌之外無日不宜.'
+  default_policy: PERMISSIVE_EXCEPT_JI
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_8E5CE44D45
+  source_section: 安牀
+  actions:
+  - 安牀
+  action_ids:
+  - ACT_XJBF_install_bed
+  yi:
+  - 危日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 申日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_AEE83686B4
+  source_section: 解除
+  actions:
+  - 解除
+  action_ids:
+  - ACT_XJBF_release_remove
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 月恩
+  - 四相
+  - 時徳
+  - 除日
+  - 開日
+  - 解神
+  - 除神
+  ji:
+  - 月建
+  - 平日
+  - 死神
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 遊禍
+  - 天吏
+  - 死氣
+  - 四廢
+  - 五墓
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_A753F5F77C
+  source_section: 沐浴
+  actions:
+  - 沐浴
+  action_ids:
+  - ACT_XJBF_bathe
+  yi:
+  - 除日
+  - 解神
+  - 除神
+  - 亥日
+  - 子日
+  ji:
+  - 伏社日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_49BEA1B14D
+  source_section: 整容剃頭
+  actions:
+  - 整容剃頭
+  - 剃頭
+  action_ids:
+  - ACT_XJBF_groom_shave
+  - ACT_XJBF_shave_head
+  yi:
+  - 除日
+  - 解神
+  - 除神
+  ji:
+  - 月建
+  - 月破
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 丁日
+  conditions:
+  - type: LUNAR_DAY_JI
+    days:
+    - 12
+    - 15
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_AA0BFC57AB
+  source_section: 整手足甲
+  actions:
+  - 整手足甲
+  action_ids:
+  - ACT_XJBF_00B4CAC0FC
+  yi:
+  - 除日
+  - 解神
+  - 除神
+  ji:
+  - 月建
+  - 月破
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  conditions:
+  - type: LUNAR_DAY_JI
+    days:
+    - 1
+    - 6
+    - 15
+    - 19
+    - 21
+    - 23
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_0E3B95E142
+  source_section: 求醫療病
+  actions:
+  - 求醫療病
+  - 療病
+  action_ids:
+  - ACT_XJBF_seek_medical_treatment
+  - ACT_XJBF_medical_treatment
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 月恩
+  - 四相
+  - 時徳
+  - 天后
+  - 除日
+  - 破日
+  - 天醫
+  - 開日
+  - 解神
+  - 除神
+  ji:
+  - 月建
+  - 平日
+  - 死神
+  - 收日
+  - 滿日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 遊禍
+  - 天吏
+  - 死氣
+  - 四廢
+  - 五墓
+  - 往亡
+  - 未日
+  - 十五日
+  - 朔
+  - 望日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2E0B6A37C0
+  source_section: 療目
+  actions:
+  - 療目
+  action_ids:
+  - ACT_XJBF_77A6F2144C
+  yi: []
+  ji:
+  - 閉日
+  conditions:
+  - type: YI_INHERITANCE_CANDIDATE
+    from: 求醫療病
+    punctuation_review: true
+  notes:
+  - Vol.11 closing note links its 宜 treatment to 療病; inheritance preserved separately.
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_355FF2E3FA
+  source_section: 針刺
+  actions:
+  - 針刺
+  action_ids:
+  - ACT_XJBF_0F903A4387
+  yi: []
+  ji:
+  - 血支
+  - 血忌
+  conditions:
+  - type: YI_INHERITANCE_CANDIDATE
+    from: 求醫療病
+    punctuation_review: true
+  notes:
+  - Vol.11 closing note links its 宜 treatment to 療病; inheritance preserved separately.
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_B24777CE36
+  source_section: 裁製
+  actions:
+  - 裁製
+  - 裁衣
+  action_ids:
+  - ACT_XJBF_cut_make_clothes
+  - ACT_XJBF_cut_clothes
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 王日
+  - 三合
+  - 滿日
+  - 開日
+  - 復日
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_0D41A34943
+  source_section: 營建宮室
+  actions:
+  - 營建宮室
+  action_ids:
+  - ACT_XJBF_build_palace
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_EF6DF68A9E
+  source_section: 修宮室
+  actions:
+  - 修宮室
+  action_ids:
+  - ACT_XJBF_repair_palace
+  yi:
+  - 月恩
+  - 四相
+  - 時徳
+  - 三合
+  - 福徳
+  - 開日
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_357019E955
+  source_section: 繕城郭
+  actions:
+  - 繕城郭
+  action_ids:
+  - ACT_XJBF_F040736CD5
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 三合
+  - 福徳
+  - 開日
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_61CA8D0975
+  source_section: 築隄防
+  actions:
+  - 築隄防
+  action_ids:
+  - ACT_XJBF_6760555706
+  yi:
+  - 成日
+  - 閉日
+  ji:
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_31DBE95521
+  source_section: 興造動土
+  actions:
+  - 興造動土
+  - 修造動土
+  action_ids:
+  - ACT_XJBF_major_construction_groundbreak
+  - ACT_XJBF_construction_groundbreak
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 三合
+  - 開日
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_FA2F803F18
+  source_section: 豎柱上梁
+  actions:
+  - 豎柱上梁
+  action_ids:
+  - ACT_XJBF_raise_pillars_beams
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 三合
+  - 開日
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_B105F2CFD4
+  source_section: 修倉庫
+  actions:
+  - 修倉庫
+  action_ids:
+  - ACT_XJBF_F6FAD16692
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 三合
+  - 滿日
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 大耗
+  - 平日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月虛
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 小耗
+  - 天賊
+  - 四耗
+  - 四廢
+  - 四窮
+  - 五虛
+  - 九空
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions:
+  - type: COMPOUND_YI
+    text: 收日與母倉/六合/五富/天倉且月徳/四相/時徳/開日併者
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_A5463A5CDB
+  source_section: 鼓鑄
+  actions:
+  - 鼓鑄
+  action_ids:
+  - ACT_XJBF_38DD9A7123
+  yi: []
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 九焦
+  conditions:
+  - type: YI_INHERITANCE_CANDIDATE
+    from: 興造動土
+    punctuation_review: true
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_11942663F1
+  source_section: 苫蓋
+  actions:
+  - 苫蓋
+  action_ids:
+  - ACT_XJBF_E910918C58
+  yi: []
+  ji:
+  - 天火
+  - 午日
+  conditions:
+  - type: YI_INHERITANCE_CANDIDATE
+    from: 興造動土
+    punctuation_review: true
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_837A7EB4CD
+  source_section: 經絡
+  actions:
+  - 經絡
+  action_ids:
+  - ACT_XJBF_511C9D6C17
+  yi:
+  - 天願
+  - 三合
+  - 滿日
+  - 六合
+  - 五富
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 庚日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_79A74A8FED
+  source_section: 醞釀
+  actions:
+  - 醞釀
+  action_ids:
+  - ACT_XJBF_0F8EE3B609
+  yi:
+  - 天願
+  - 三合
+  - 六合
+  - 五富
+  ji:
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 辛日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_3D55436482
+  source_section: 開市
+  actions:
+  - 開市
+  action_ids:
+  - ACT_XJBF_open_market
+  yi:
+  - 天願
+  - 民日
+  - 滿日
+  - 成日
+  - 開日
+  - 五富
+  ji:
+  - 月破
+  - 大耗
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 小耗
+  - 四耗
+  - 四廢
+  - 四窮
+  - 五墓
+  - 九空
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_471809B7EA
+  source_section: 立劵交易
+  actions:
+  - 立券
+  - 交易
+  action_ids:
+  - ACT_XJBF_make_contract
+  - ACT_XJBF_trade
+  yi:
+  - 天願
+  - 民日
+  - 三合
+  - 滿日
+  - 六合
+  - 五富
+  - 五合
+  ji:
+  - 月破
+  - 大耗
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 小耗
+  - 四耗
+  - 四廢
+  - 四窮
+  - 五墓
+  - 九空
+  - 五離
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_15AD0F4740
+  source_section: 納財
+  actions:
+  - 納財
+  action_ids:
+  - ACT_XJBF_receive_wealth
+  yi:
+  - 母倉
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 三合
+  - 滿日
+  - 收日
+  - 六合
+  - 五富
+  - 天倉
+  ji:
+  - 月破
+  - 大耗
+  - 平日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 小耗
+  - 四耗
+  - 四廢
+  - 四窮
+  - 九空
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_88D66E3AB8
+  source_section: 開倉庫出貨財
+  actions:
+  - 開倉庫
+  - 出貨財
+  action_ids:
+  - ACT_XJBF_open_warehouse
+  - ACT_XJBF_release_goods
+  yi:
+  - 月恩
+  - 四相
+  - 時徳
+  - 滿日
+  - 五富
+  ji:
+  - 月建
+  - 月破
+  - 大耗
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月虛
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 小耗
+  - 天賊
+  - 四耗
+  - 四廢
+  - 四窮
+  - 五虛
+  - 九空
+  - 甲日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_5045160B37
+  source_section: 修置産室
+  actions:
+  - 修置産室
+  action_ids:
+  - ACT_XJBF_build_property
+  yi:
+  - 開日
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 死神
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 死氣
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_8A0D53D58C
+  source_section: 開渠穿井
+  actions:
+  - 開渠穿井
+  action_ids:
+  - ACT_XJBF_canal_well
+  yi:
+  - 開日
+  ji:
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 閉日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions:
+  - type: SUBACTION_JI
+    selector: 壬日
+    applies_to: 開渠
+  - type: SUBACTION_JI
+    selector: 卯日
+    applies_to: 穿井
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_B010494FB5
+  source_section: 安碓磑
+  actions:
+  - 安碓磑
+  action_ids:
+  - ACT_XJBF_85930FAE5F
+  yi:
+  - 三合
+  - 開日
+  ji:
+  - 土府
+  - 月破
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_91BB756A82
+  source_section: 補垣塞穴
+  actions:
+  - 補垣
+  - 補垣塞穴
+  action_ids:
+  - ACT_XJBF_patch_wall
+  - ACT_XJBF_patch_wall_fill_hole
+  yi:
+  - 滿日
+  - 閉日
+  ji:
+  - 月破
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 九坎
+  conditions:
+  - type: SUBACTION_JI
+    factors:
+    - 土府
+    - 土符
+    - 地囊
+    - 土王用事後
+    applies_to: 補垣
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_86B1D2C56B
+  source_section: 掃舍宇
+  actions:
+  - 掃舍宇
+  action_ids:
+  - ACT_XJBF_clean_house
+  yi:
+  - 除日
+  - 除神
+  ji: []
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_E346CE2B7D
+  source_section: 修飾垣墻
+  actions:
+  - 修飾垣墻
+  action_ids:
+  - ACT_XJBF_repair_decorate_wall
+  yi:
+  - 平日
+  ji:
+  - 土府
+  - 月破
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 四廢
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_792877AA9F
+  source_section: 平治道塗
+  actions:
+  - 平治道塗
+  action_ids:
+  - ACT_XJBF_repair_road
+  yi:
+  - 平日
+  ji:
+  - 土府
+  - 月厭
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_EC13C71F2A
+  source_section: 破屋壊垣
+  actions:
+  - 破屋壊垣
+  action_ids:
+  - ACT_XJBF_demolish_house_wall
+  yi:
+  - 月破
+  ji:
+  - 月建
+  - 土府
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 土符
+  - 地囊
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_18C5AC9C26
+  source_section: 伐木
+  actions:
+  - 伐木
+  action_ids:
+  - ACT_XJBF_fell_timber
+  yi:
+  - 危日
+  - 午日
+  - 申日
+  ji:
+  - 月建
+  - 月破
+  - 月厭
+  - 生氣
+  conditions:
+  - type: SOLAR_TERM_WINDOW_YI
+    from: 立冬
+    to: 立春
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_3FCF0952CB
+  source_section: 捕捉
+  actions:
+  - 捕捉
+  action_ids:
+  - ACT_XJBF_capture
+  yi:
+  - 執日
+  - 收日
+  ji:
+  - 往亡
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_D91A4E7A31
+  source_section: 畋獵
+  actions:
+  - 畋獵
+  action_ids:
+  - ACT_XJBF_hunt
+  yi:
+  - 執日
+  - 危日
+  - 收日
+  ji:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 生氣
+  - 往亡
+  conditions:
+  - type: SOLAR_TERM_WINDOW_YI
+    from: 霜降
+    to: 立春
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_CADC67D230
+  source_section: 取魚
+  actions:
+  - 取魚
+  action_ids:
+  - ACT_XJBF_fish
+  yi:
+  - 執日
+  - 危日
+  - 收日
+  ji:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 生氣
+  - 招搖
+  - 咸池
+  - 八風
+  - 九坎
+  - 往亡
+  - 觸水龍
+  conditions:
+  - type: SOLAR_TERM_WINDOW_YI
+    from: 雨水
+    to: 立夏
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2845F9BABC
+  source_section: 乘船渡水
+  actions:
+  - 乘船渡水
+  action_ids:
+  - ACT_XJBF_1C4D4B0B22
+  yi: []
+  ji:
+  - 招搖
+  - 咸池
+  - 八風
+  - 九坎
+  - 觸水龍
+  conditions: []
+  notes:
+  - 'Vol.11 closing note: 除所忌之外無日不宜.'
+  default_policy: PERMISSIVE_EXCEPT_JI
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_4759F97616
+  source_section: 栽種
+  actions:
+  - 栽種
+  action_ids:
+  - ACT_XJBF_plant
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 母倉
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 開日
+  - 五富
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 死神
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月厭
+  - 地火
+  - 大時
+  - 天吏
+  - 死氣
+  - 四廢
+  - 五墓
+  - 九焦
+  - 土符
+  - 地囊
+  - 乙日
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_4190787C2D
+  source_section: 牧養
+  actions:
+  - 牧養
+  action_ids:
+  - ACT_XJBF_herd_raise
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 母倉
+  - 天願
+  - 月恩
+  - 四相
+  - 時徳
+  - 民日
+  - 開日
+  - 五富
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_A8F88FB05A
+  source_section: 納畜
+  actions:
+  - 納畜
+  action_ids:
+  - ACT_XJBF_acquire_livestock
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 母倉
+  - 天願
+  - 民日
+  - 三合
+  - 收日
+  - 六合
+  - 五富
+  - 天倉
+  ji:
+  - 月破
+  - 平日
+  - 死神
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 大時
+  - 天吏
+  - 四廢
+  - 五墓
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_C346F0182E
+  source_section: 破土
+  actions:
+  - 破土
+  action_ids:
+  - ACT_XJBF_break_burial_ground
+  yi:
+  - 鳴吠
+  - 鳴吠對
+  ji:
+  - 月建
+  - 土府
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 五墓
+  - 土符
+  - 地囊
+  - 復日
+  - 重日
+  - 土王用事後
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_185FDCDCB1
+  source_section: 安葬
+  actions:
+  - 安葬
+  action_ids:
+  - ACT_XJBF_burial
+  yi:
+  - 天徳
+  - 月徳
+  - 天徳合
+  - 月徳合
+  - 天赦
+  - 天願
+  - 六合
+  - 鳴吠
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 四忌
+  - 四窮
+  - 五墓
+  - 復日
+  - 重日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE
+- rule_id: RULE_XJBF_V11_2EABD7A7B8
+  source_section: 啓攢
+  actions:
+  - 啓攢
+  action_ids:
+  - ACT_XJBF_exhumation_reinterment
+  yi:
+  - 鳴吠對
+  ji:
+  - 月建
+  - 月破
+  - 平日
+  - 收日
+  - 劫煞
+  - 災煞
+  - 月煞
+  - 月刑
+  - 月害
+  - 月厭
+  - 四廢
+  - 五墓
+  - 復日
+  - 重日
+  conditions: []
+  notes: []
+  default_policy: LISTED_ONLY
+  epistemic_class: TRADITIONAL_RULE
+  adjudication_status: ACCEPTED_WITHIN_THIS_WITNESS_PROFILE

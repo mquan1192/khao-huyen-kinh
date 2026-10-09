@@ -1,0 +1,3 @@
+# CONTEXT GUARDIAN CHECKPOINT — RUN41654
+
+Z2 HANDOFF_REQUIRED. Root 4783/4783; special 8+10; total 4801/4801. Frozen Run41655 UNOPENED. Fresh verification required before Z3.

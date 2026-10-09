@@ -1,0 +1,26 @@
+status: C25_SOURCE_RECOVERY_MATERIAL
+through_run: 14204
+xjbf:
+  伏社日:
+    state: RULE_BODY_RECOVERED_PROFILE_REQUIRED
+    interpretation: UNION_OF_SANFU_AND_ERSHE_FOR_USE_TABOO
+    sanfu_rule: 夏至後第三庚初伏_第四庚中伏_立秋後初庚末伏
+    ershe_rule: 二分前後近戊為社
+    use_context: 沐浴忌伏社日
+    source_profile: XJBF_XJBF_SIKU_FUSHE_C25
+qizheng:
+  紫氣:
+    state: PROFILE_SPLIT_OPERATOR_RECOVERABLE
+    profiles:
+      TUSHUBIAN_MING:
+        cycle: about 28 years / ten intercalations
+        daily_motion: 3分57秒
+        reference: 萬曆五年十二月朔_張十四度
+        date_mapping: REQUIRES_PROFILE_EPOCH_CALENDAR
+      ZHANGGUO_XINGZONG:
+        cycle: 29 years
+        daily_motion: 29日行1度
+        reference: NO_EPOCH_IN_RECOVERED_PASSAGE
+    guard: DO_NOT_NORMALIZE_28_AND_29_YEAR_PROFILES
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

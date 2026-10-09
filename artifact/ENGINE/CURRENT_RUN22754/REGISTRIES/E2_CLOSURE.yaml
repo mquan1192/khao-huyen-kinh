@@ -1,0 +1,9 @@
+phase: LR-E/E2
+state: CLOSED_CANDIDATE
+capabilities:
+  ten_gods: PROFILE_SPECIFIC_EXECUTABLE
+  ziping_month_command: PROFILE_SPECIFIC_PARTIAL
+  ditiansui_strength: PROFILE_SPECIFIC_BOUNDED
+  ditiansui_tongguan: PROFILE_SPECIFIC_PARTIAL
+  qiongtong_climate: BLOCKED_BY_SOURCE_PROFILE_EXTRACTION
+hard_rule: NO_UNIVERSAL_USEFUL_GOD

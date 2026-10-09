@@ -1,0 +1,25 @@
+run: 35054
+long_run: LR-S
+phase: S1_PUBLIC_SOURCE_RECOVERY_AND_REGRADING
+active_line: V0.24.x-DEV
+state: CLOSED_VERIFIED
+scope:
+- public_source_recovery
+- debt_evidence_regrading
+- transcription_vs_facsimile_boundary
+- calendar_witness_mapping
+- jielan_access_recheck
+findings:
+  trach_nhat: BROAD_PUBLIC_TRANSCRIPTION_FOUND_WITH_2_UNRESOLVED_HEADING_ANOMALIES
+  calendar: THREE_LATE_NGUYEN_PUBLIC_IMAGE_WITNESSES_LOCATED_TARGET_BOUNDARIES_UNRESOLVED
+  jielan: LOCATOR_STRENGTHENED_NO_DIRECT_1581_PAGE_BYTES
+hard_boundaries:
+  release: false
+  canonical_promotion: false
+  operator_promotion_in_s1: false
+  interpolation: false
+  silent_source_correction: false
+  cross_period_calendar_substitution: false
+  empirical_validation: false
+guardian_target: HANDOFF_VERIFIED_SAFE
+next_after_verified: LR_S_S2_RUN35055

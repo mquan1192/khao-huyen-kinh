@@ -1,0 +1,7 @@
+through_run: 15804
+next_run: 15805
+cycle: C30
+macro_batch: C30.5
+status: BATCH_CLOSED_CANDIDATE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

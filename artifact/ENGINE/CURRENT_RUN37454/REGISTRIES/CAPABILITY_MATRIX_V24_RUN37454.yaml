@@ -1,0 +1,15 @@
+run: 37454
+active_line: V0.24.x-DEV
+capabilities:
+  source_backed_operator_gateway: {state: QUALIFIED_BOUNDED, usable: true}
+  cross_domain_robustness: {state: QUALIFIED, usable: true}
+  dataset_onboarding_gate: {state: ACTIVE, usable: true}
+  deterministic_dataset_replay: {state: ACTIVE, usable: true}
+  grand_qualification_viii: {state: PASS, usable: true}
+  san_he_full_advisory: {state: BLOCKED_PROFILE_CONFLICT, usable: false}
+  xuan_kong_year_router: {state: BLOCKED, usable: false}
+  trach_nhat_full_60_day_table: {state: BLOCKED_2_ANOMALIES, usable: false}
+  historical_vietnam_calendar: {state: BLOCKED_TARGET_BYTES, usable: false}
+  ziwei_jielan_1581: {state: BLOCKED_DIRECT_PRIMARY, usable: false}
+  canonical_empirical_forecast: {state: NO_RELIABLE_BASIS_NO_REAL_DATASET, usable: false}
+  predictive_probability_claim: {state: BLOCKED, usable: false}

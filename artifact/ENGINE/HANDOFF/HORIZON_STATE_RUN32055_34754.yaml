@@ -1,0 +1,26 @@
+horizon: RUN32055_34754
+approved: true
+active_line: V0.23.x-DEV
+through_run: 34754
+next_run: 34755
+state: COMPLETE_VERIFIED
+continuation: AWAIT_USER_NEXT_HORIZON
+next_horizon_approved: false
+cycles:
+  LR_P: CLOSED_VERIFIED
+  LR_Q: CLOSED_VERIFIED
+  LR_R: CLOSED_VERIFIED
+  LR_R_R1: CLOSED_VERIFIED
+  LR_R_R2: CLOSED_VERIFIED
+  LR_R_R3: CLOSED_VERIFIED
+guardian: SAFE
+checkpoint_state: HANDOFF_VERIFIED
+primary_environment: GPT_CHAT
+work_policy: FALLBACK_ONLY
+canonical_promotion: false
+release_action: NONE
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+run33855_opened: true
+run34155_opened: true
+run34455_opened: true
+run34755_opened: false

@@ -1,0 +1,9 @@
+run: 38054
+classification: FIXTURE_VERSION_EXPECTATION_DRIFT
+repairs:
+  - test: CURRENT_RUN37754/VALIDATION/test_v1_c_horizon_fixture.py::test_09_run37755_unopened
+    old_dependency: mutable_HANDOFF_HORIZON_STATE_RUN37455_40154.run37755_opened
+    corrected_dependency: frozen_CURRENT_RUN37754_META_FROZEN_CHECKPOINT_RUN37754.run37755_at_freeze
+    historical_guarantee_preserved: true
+    domain_logic_changed: false
+reason: V2 legitimately opens Run37755 after Run37754 HANDOFF_VERIFIED; V1 must assert its frozen terminal invariant rather than mutable current horizon state.

@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN9104_C8_CONTRAST_EVIDENCE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9054,
+  "run_range": "9055-9104",
+  "current_pointer": 9104,
+  "next_pointer": 9105,
+  "phase": "C8_HISTORICAL_VIETNAM_CALENDAR_MATERIALIZATION",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

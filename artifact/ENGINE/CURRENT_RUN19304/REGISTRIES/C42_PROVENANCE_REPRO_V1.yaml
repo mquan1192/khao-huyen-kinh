@@ -1,0 +1,4 @@
+provenance_roots: RELEASE/PROVENANCE_ROOTS_V1.yaml
+missing_roots_target: 0
+checksum_lineage: MANDATORY
+reproducibility_bundle: MANDATORY

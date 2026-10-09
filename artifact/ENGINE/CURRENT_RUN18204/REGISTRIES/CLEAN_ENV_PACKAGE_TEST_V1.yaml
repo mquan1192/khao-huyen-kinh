@@ -1,0 +1,5 @@
+fresh_unzip_required: true
+hidden_local_state_required: false
+clean_pythonpath_required: true
+compile_parse_smoke: MANDATORY
+release_scope_runner: MANDATORY

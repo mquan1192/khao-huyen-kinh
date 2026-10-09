@@ -1,0 +1,9 @@
+required_year_fields: [witness_id, year, jurisdiction, authority, source_locator, transcription_status]
+required_month_fields: [month_number, leap_flag, month_size, month_start_ganzhi]
+constraints:
+  month_number: 1..12
+  leap_flag: boolean
+  month_size: [29, 30]
+  month_start_ganzhi: sexagenary_label_required
+  max_month_rows: 13
+fail_closed: true

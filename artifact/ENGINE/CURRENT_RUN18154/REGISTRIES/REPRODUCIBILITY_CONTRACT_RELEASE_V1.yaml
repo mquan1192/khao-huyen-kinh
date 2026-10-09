@@ -1,0 +1,8 @@
+serialization: CANONICAL_JSON_SORTED
+digest: SHA256
+immutable_metadata:
+- artifact_version
+- through_run
+- contract_version
+- capability_manifest_hash
+checkpoint_corruption: FAIL_CLOSED

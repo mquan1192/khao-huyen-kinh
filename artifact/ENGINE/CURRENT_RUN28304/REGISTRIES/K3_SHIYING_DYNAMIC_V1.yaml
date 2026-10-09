@@ -1,0 +1,5 @@
+profile: ZENSHAN_BUYI_MAIN_K3
+rules:
+  - 世應: 八宮 sequence positions from main-text 世應章
+  - 動必變: moving yin/yang line flips
+  - 變爻生克沖合本位動爻，不及他爻

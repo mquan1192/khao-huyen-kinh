@@ -1,0 +1,39 @@
+entries:
+  - term_id: JYO.PRASNA
+    display_vi: Vấn Chiêm
+    source_name: Praśna
+    native_script: प्रश्न
+    transliteration:
+      standard: Praśna
+      ascii: Prasna
+    aliases:
+      - Prashna
+      - Vấn Chiêm
+      - van chiem
+      - chiêm vấn
+      - horary astrology
+      - interrogational astrology
+    label_type:
+      display_vi: KHK_READING_ALIAS
+
+  - term_id: LR.SANZHUAN.SHEHAI
+    display_vi: Thiệp Hại Pháp
+    source_name: 涉害法
+    aliases:
+      - 涉害
+      - Thiệp Hại
+      - thiep hai
+      - Shehai
+      - She Hai
+
+  - term_id: TIB.DKAR_RTSIS
+    display_vi: Bạch Toán
+    source_name: dKar-rTsis
+    native_script: དཀར་རྩིས
+    aliases:
+      - dkar rtsis
+      - kar tsi
+      - Bạch Toán
+      - bach toan
+    label_type:
+      display_vi: KHK_READING_ALIAS

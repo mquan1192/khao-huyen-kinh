@@ -1,0 +1,19 @@
+run: 37454
+active_line: V0.24.x-DEV
+horizon: RUN34755_37454
+phase: LR_U_U3_GRAND_QUALIFICATION_VIII
+run37455_at_freeze: UNOPENED
+next_horizon_approved_at_freeze: false
+guardian_at_freeze: HANDOFF_REQUIRED
+u3_incremental: 30/30 PASS
+root_compatible_regression: 4363/4363 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4381/4381 PASS
+unresolved_debt_count: 6
+resolved_debt_count: 0
+domain_conflict_count: 5
+release: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+immutable_reference: true

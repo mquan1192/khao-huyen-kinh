@@ -1,0 +1,3 @@
+schema_id: C8_CALENDAR_CLOSURE_STATE_V1
+allowed_states: [CLOSED_CANDIDATE_WITH_PRESERVED_EXTRACTION_GAPS, BLOCKED_ON_TABLE_EXTRACTION]
+required_metrics: [full_year_ready, jurisdiction_router, silent_fallback, algorithm_identity_overclaim]

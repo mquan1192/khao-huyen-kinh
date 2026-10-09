@@ -1,0 +1,60 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_TAIFU_FENGGAO_PROFILE_V3
+through_run: 8754
+profiles:
+  QUANSHU_WIKISOURCE_TAIFU:
+    operator: TAIFU
+    input: birth_hour
+    start: 午
+    direction: FORWARD
+    offset_basis: 子=0
+    source: 紫微斗數全書_卷二_Wikisource
+    locator: https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二
+    evidence_class: PASSAGE_TRANSCRIPTION
+    status: EXECUTABLE_PROFILE_SPECIFIC
+  QUANSHU_WIKISOURCE_FENGGAO:
+    operator: FENGGAO
+    input: birth_hour
+    start: 寅
+    direction: FORWARD
+    offset_basis: 子=0
+    source: 紫微斗數全書_卷二_Wikisource
+    locator: https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二
+    evidence_class: PASSAGE_TRANSCRIPTION
+    status: EXECUTABLE_PROFILE_SPECIFIC
+  IZTRO_DOC_FENGGAO:
+    operator: FENGGAO
+    input: birth_hour
+    start: 寅
+    direction: REVERSE
+    offset_basis: 子=0
+    source: iztro-docs_learn_setup
+    locator: https://github.com/SylarLong/iztro-docs/blob/main/learn/setup.md
+    evidence_class: MODERN_DOCUMENTATION
+    status: MODERN_PROFILE_ONLY
+  IZTRO_CODE_FENGGAO_CURRENT:
+    operator: FENGGAO
+    input: timeIndex
+    start: 寅
+    direction: FORWARD
+    offset_basis: index_0
+    source: SylarLong_iztro_src_star_location.ts
+    locator: https://github.com/SylarLong/iztro/blob/main/src/star/location.ts
+    evidence_class: MODERN_IMPLEMENTATION
+    observed_package_version: 2.6.1
+    status: MODERN_PROFILE_ONLY
+jielan_1581:
+  status: BLOCKED_PRIMARY_PASSAGE
+resolution:
+  QUANSHU_TAIFU: RESOLVED_WITHIN_PROFILE
+  QUANSHU_FENGGAO: RESOLVED_WITHIN_PROFILE
+  IZTRO_FENGGAO_DOC_VS_CODE: DOC_CODE_DRIFT
+  JIELAN_TAIFU_FENGGAO: BLOCKED
+  universal_default: NONE
+wrong_profile_sensitivity:
+  forward_vs_reverse_fenggao:
+    differing_birth_hour_indices: 10
+    colliding_indices: [0, 6]
+    total_indices: 12
+canonical_promotion: false
+empirical_claim: false

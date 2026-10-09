@@ -1,0 +1,29 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: C8_HISTORICAL_CALENDAR_CLOSURE_V1
+through_run: 9254
+cycle: C8
+cycle_state: CLOSED_CANDIDATE_WITH_PRESERVED_EXTRACTION_GAPS
+full_year_ready: 0
+historical_conversion: BLOCKED_ON_TABLE_EXTRACTION
+router:
+  jurisdiction_required_for_parallel_authority: true
+  silent_qing_fallback: false
+  silent_modern_vn_fallback: false
+witness_state:
+  TAY_SON_SERIES: PROFILE_IDENTITY_NOT_ESTABLISHED
+  R2200: TABLE_EXTRACTION_REQUIRED
+  A1237: TABLE_EXTRACTION_REQUIRED
+  VHv_2814_1918: ANNUAL_WITNESS_IDENTIFIED_NOT_TRANSCRIBED
+preserved_uncertainty:
+  - R2200_SECTION_BOUNDARY_AROUND_1849_1850
+  - AMBIGUOUS_RENDERED_LEAP_MONTH_CELLS
+  - EXACT_SHIXIAN_IDENTITY_NOT_ESTABLISHED
+c8_acceptance:
+  witness_grade_separation: PASS
+  output_similarity_identity_guard: PASS
+  machine_coverage_gate: PASS
+  jurisdiction_router: PASS
+  no_silent_fallback: PASS
+  extraction_gap_preservation: PASS
+canonical_promotion: false
+empirical_claim: false

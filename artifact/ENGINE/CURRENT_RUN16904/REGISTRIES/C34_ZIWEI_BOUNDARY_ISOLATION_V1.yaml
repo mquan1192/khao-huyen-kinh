@@ -1,0 +1,13 @@
+capability_state: PROFILE_SPECIFIC
+leap_month_profiles:
+- QUANSHU_LEAP_ADVANCE_MINGSHEN
+- AS_ORIGINAL_MONTH
+- MIDMONTH_TO_NEXT
+- AS_NEXT_MONTH
+late_zi_profiles:
+- WITNESS_RELATIVE_TEN_KE_SPLIT
+- SAME_CIVIL_DAY
+- NEXT_DAY
+universal_default: null
+historical_to_modern_clock_mapping: NOT_ASSERTED
+canonical_promotion: false

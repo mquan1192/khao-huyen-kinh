@@ -1,0 +1,34 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN4354_CANDIDATE_LAYER",
+  "artifact_type": "RESEARCH_EXECUTABLE_DELTA",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "run_range": "4305-4354",
+  "research_state": "THROUGH_RUN_4354_CANDIDATE",
+  "next_run": 4355,
+  "canonical_hierarchy_modified": false,
+  "primary_outputs": [
+    "ZIWEI_BIRTH_INPUT_V1",
+    "ZIWEI_BIRTH_INPUT_RUNTIME_V1",
+    "SEQUENCE_DATASET_V1",
+    "EXPERIMENT_SPEC_V1",
+    "METHOD_ADAPTER_CONTRACT_V1",
+    "TRIAL_LEDGER_V1",
+    "SEQUENCE_CORE_FOUNDATION",
+    "SYMBOLIC_ADAPTER_FOUNDATION",
+    "EXPERIMENT_ABLATION_SCAFFOLD"
+  ],
+  "validation": {
+    "run4354_foundation": "10 passed",
+    "run4304_ziwei_candidate": "8 passed",
+    "inherited_run4204": "29 passed"
+  },
+  "safeguards": [
+    "NO_SILENT_CIVIL_TO_LUNAR_CONVERSION",
+    "MODERN_ASTRONOMY_NOT_HISTORICAL_RECONSTRUCTION",
+    "UNKNOWN_PROCESS_ROUTE_BY_DEFAULT",
+    "NO_RAW_SYMBOLIC_PROBABILITY_LABEL",
+    "CHRONOLOGY_SAFE_ROLLING_ORIGIN",
+    "TRIAL_ACCOUNTING_INCLUDES_NEGATIVE_RESULTS",
+    "REPRODUCIBLE_RULE_NOT_EQUAL_PREDICTIVE_POWER"
+  ]
+}

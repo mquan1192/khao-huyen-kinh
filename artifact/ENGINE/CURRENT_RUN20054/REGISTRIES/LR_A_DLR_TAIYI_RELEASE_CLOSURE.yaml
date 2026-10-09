@@ -1,0 +1,45 @@
+status: LR_A_CLOSED_BOUNDED
+through_run: 20054
+canonical_promotion: false
+empirical_claim: false
+dlr:
+  profile: LIUREN_DAQUAN_SIKU_DIGITAL_V1
+  newly_release_qualified_predicates:
+    - 富貴課
+    - 軒蓋課
+    - 鑄印課
+    - 斫輪課
+  preserved_existing_predicates:
+    - 元首課
+    - 官爵課
+    - 遊子課
+    - 殃咎課
+  complete_64ke: false
+  complete_100bifa: false
+  release_state: ENABLED_PARTIAL_PROFILE_SPECIFIC_EXPANDED
+  residual_debt:
+    - remaining_64ke_predicates
+    - remaining_100bifa_predicates
+    - source_precedence_for_multi_match
+taiyi:
+  profile: TAIYI_JINJING_SIKU_DIGITAL_V1
+  newly_release_qualified:
+    - sixteen_spirit_identity_sequence
+    - eight_stage_order_contract
+    - five_generals_ready_gate
+    - bounded_placement_digit_rule
+  full_tianmu_sequence: false
+  full_engine: false
+  release_state: ENABLED_PARTIAL_PROFILE_SPECIFIC_EXPANDED
+  residual_debt:
+    - full_Tianmu_sequence
+    - Shiji_derivation_fixtures
+    - complete_host_guest_counts_and_general_placements
+sources:
+  dlr_volume_8: https://zh.wikisource.org/zh-hant/六壬大全/8
+  taiyi_volume_2: https://zh.wikisource.org/zh-hant/太乙金鏡式經_(四庫全書本)/卷02
+  taiyi_volume_4: https://zh.wikisource.org/zh-hant/太乙金鏡式經_(四庫全書本)/卷04
+guards:
+  - SOURCE_INDEXED_NE_OPERATOR_EXECUTABLE
+  - PROFILE_REQUIRED
+  - NO_UNIVERSAL_ENGINE_CLAIM

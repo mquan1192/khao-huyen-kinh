@@ -1,0 +1,9 @@
+phase: LR-H
+state: CLOSED_CANDIDATE
+intent_input_router: EXECUTABLE
+cross_domain_synthesis: EXECUTABLE_BOUNDED
+concise_audit_modes: EXECUTABLE
+provenance_trace: EXECUTABLE
+uncertainty_labels: EXECUTABLE
+privacy_redaction: EXECUTABLE
+claim_class_separation: HARD_GATE

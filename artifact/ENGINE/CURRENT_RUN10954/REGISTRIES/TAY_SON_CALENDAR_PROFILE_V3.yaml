@@ -1,0 +1,12 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: TAY_SON_CALENDAR_PROFILE_V3
+through_run: 10954
+span: 1789-1801
+witness: A1237 corrected reading
+specialist_comparison:
+  leap_months: broad similarity to Chinese comparison table
+  new_moon_days: documented small differences
+  exact_algorithm_identity: NOT_ESTABLISHED
+rule: OUTPUT_SIMILARITY_DOES_NOT_ESTABLISH_SHIXIAN_IDENTITY
+canonical_promotion: false
+empirical_claim: false

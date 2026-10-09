@@ -1,0 +1,14 @@
+profile: ZIWEI_QUANSHU_TIMING_K1
+work: 紫微斗數全書
+witness: Wikisource 全覽 transcription
+claims:
+  - 大限、小限、太歲先分別考察，再看交會
+  - 流年太歲看三方對照
+  - 陽男陰女以南斗分期；陰男陽女以北斗分期
+historical_identity: WITNESS_SPECIFIC
+claim_boundary: TRADITIONAL_RULE_NOT_EMPIRICAL_FORECAST
+forbidden_output:
+  - CERTAIN_DEATH
+  - CERTAIN_ILLNESS
+  - GUARANTEED_WEALTH
+  - GUARANTEED_EVENT

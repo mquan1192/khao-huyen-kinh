@@ -1,0 +1,6 @@
+optional_source: CAPABILITY_DISABLED
+mandatory_registry: BOOT_BLOCKED
+corrupt_registry: BOOT_INTEGRITY_FAIL
+incompatible_profile: PROFILE_REJECTED
+partial_extraction: PARTIAL_INPUT_REJECTED
+silent_fallback: false

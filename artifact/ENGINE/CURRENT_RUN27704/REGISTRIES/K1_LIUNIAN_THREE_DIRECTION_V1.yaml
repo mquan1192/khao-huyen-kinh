@@ -1,0 +1,4 @@
+profile: ZIWEI_QUANSHU_TIMING_K1
+rule_body: 凡太歲看三方對照星辰吉凶何如以定禍福
+implementation_scope: salience aggregation only
+not_supported: event certainty or probability

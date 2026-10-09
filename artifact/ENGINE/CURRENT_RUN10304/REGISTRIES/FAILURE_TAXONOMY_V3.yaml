@@ -1,0 +1,2 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+policy: fail closed for logic/handoff integrity; preserve partial for source/runner classes

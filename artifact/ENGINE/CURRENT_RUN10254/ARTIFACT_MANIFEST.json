@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN10254_PROVENANCE_V3",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 10204,
+  "run_range": "10205-10254",
+  "current_pointer": 10254,
+  "next_pointer": 10255,
+  "phase": "C12_INTEGRATED_VALIDATION_PRODUCTION_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

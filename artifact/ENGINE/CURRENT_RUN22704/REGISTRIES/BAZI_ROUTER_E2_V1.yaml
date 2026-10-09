@@ -1,0 +1,4 @@
+routing: EXPLICIT_PROFILE_REQUIRED
+merge_policy: NEVER_SILENTLY_MERGE_SCHOOLS
+universal_useful_god: FORBIDDEN
+multi_profile: parallel_outputs_with_conflict_preservation

@@ -1,0 +1,65 @@
+status: C24_GRAND_QUALIFICATION_II_CLOSED_CANDIDATE
+through_run: 14054
+next_run: 14055
+continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+guardian: CHECKPOINT_DUE
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+canonical_promotion: false
+capabilities:
+  CALENDAR_MODERN:
+    state: PROFILE_SPECIFIC
+    evidence: reproducible computational profile
+    blocker: null
+    next_action: maintain fixtures
+  CALENDAR_HISTORICAL_VN:
+    state: BLOCKED_BY_TABLE
+    evidence: C20 extraction/router contracts
+    blocker: annual historical table transcription/extraction
+    next_action: recover page tables; no modern fallback
+  ZIWEI:
+    state: PARTIAL_PROFILE_SPECIFIC
+    evidence: preserved executable profiles
+    blocker: remaining source/operator/profile debts
+    next_action: critical debt burn-down
+  DLR:
+    state: PARTIAL_PROFILE_SPECIFIC
+    evidence: C21 64課/畢法/operator expansion
+    blocker: not all rule bodies executable
+    next_action: source-to-operator completion
+  QIMEN:
+    state: PROFILE_SPECIFIC
+    evidence: C22 24-term/3-yuan router
+    blocker: exact solar-term/futou dependencies and non-universal identity
+    next_action: boundary qualification
+  TAIYI:
+    state: PARTIAL
+    evidence: C22 arithmetic trace + selected relations
+    blocker: upstream/general stage composition
+    next_action: operator completion
+  QIZHENG:
+    state: PARTIAL_PROFILE_SPECIFIC
+    evidence: modern astronomy separated from named traditional profiles
+    blocker: 紫氣 and unresolved profile mappings
+    next_action: source-specific mapping completion
+  XJBF:
+    state: PROFILE_SPECIFIC_PARTIAL
+    evidence: 128/129 candidate factors
+    blocker: 伏社日 operator; preserved profile conflicts
+    next_action: recover real 起例 or remain blocked
+  FENGSHUI:
+    state: PROFILE_SPECIFIC_PARTIAL
+    evidence: family/witness profile gate
+    blocker: no universal formula; source-specific families incomplete
+    next_action: family-specific expansion only
+  EMPIRICAL_LANE:
+    state: EMPIRICALLY_UNVALIDATED
+    evidence: no immutable real dataset supplied
+    blocker: NO_RELIABLE_BASIS_NO_REAL_DATASET
+    next_action: wait for real immutable dataset then run empirical protocol
+qualification:
+  dependency_graph_v2: PASS
+  profile_authority_isolation: PASS
+  failure_morphology: PASS
+  resilience_gate: PASS
+  production_qualifier_v2: PASS
+next_horizon: NOT_OPENED

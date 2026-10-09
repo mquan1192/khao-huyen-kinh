@@ -1,0 +1,77 @@
+status: LONG_RUN_RUN10455_12254_CLOSED_CANDIDATE_WITH_PRESERVED_GAPS
+current_pointer: 12254
+next_pointer: 12255
+continuation_state: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+canonical_hierarchy_changed: false
+cycles:
+  C13: CLOSED_CANDIDATE_WITH_PRESERVED_BOUNDARY_AND_FACSIMILE_GAPS
+  C14: CLOSED_CANDIDATE_WITH_PRESERVED_TABLE_EXTRACTION_BLOCK
+  C15: CLOSED_CANDIDATE_WITH_REDUCED_BUT_PRESERVED_OPERATOR_GAPS
+  C16: CLOSED_CANDIDATE_WITH_REDUCED_ENGINE_GAPS
+  C17: CLOSED_CANDIDATE_WITH_REDUCED_XJBF_AND_PRESERVED_METHOD_DEBT
+  C18: CLOSED_CANDIDATE_PRODUCTION_QUALIFIED_WITHIN_DECLARED_CAPABILITY
+capabilities:
+  ZIWEI:
+    state: PARTIAL_PROFILE_SPECIFIC
+    material_gain: Jielan named transcription operators recovered
+    preserved:
+    - leap_month PROFILE_SPLIT
+    - late_Zi PROFILE_SPLIT
+    - iztro Fenggao DOC_CODE_DRIFT
+    - Jielan facsimile page unverified
+  HISTORICAL_VN_CALENDAR:
+    state: BLOCKED_TABLE_EXTRACTION
+    material_gain: witness routing/boundary metadata improved
+    preserved:
+    - FULL_YEAR_READY=0
+    - R2200 1850 page-side check
+    - exact Shixian identity not established
+  DLR:
+    state: PARTIAL_PROFILE_SPECIFIC
+    material_gain: 64課 source routing, 100畢法 index, selected operators, hardened special
+      paths
+    preserved:
+    - full 64課 operators
+    - full 100畢法 operators
+    - Jingyou 涉害 algorithmic identity
+    - profile-specific FUYIN/FANYIN gaps
+  QIMEN:
+    state: PARTIAL_PROFILE_SPECIFIC
+    material_gain: exact-time 超/接 router
+    preserved:
+    - full automatic ju/regime engine
+  TAIYI:
+    state: PARTIAL_SOURCE_PIPELINE
+    material_gain: 8-stage semantics + selected relational operators
+    preserved:
+    - general arithmetic/epoch engine
+  QIZHENG:
+    state: PARTIAL_MODERN_ASTRONOMY_TRADITIONAL_MAPPING_BLOCKED
+    material_gain: reproducible seven-luminary modern ephemeris adapter
+    preserved:
+    - traditional zodiac/mansion/node/apogee/ziqi/house mapping
+    - historical identity
+  XJBF:
+    state: PARTIAL_105_OF_129
+    material_gain: 30 inherited factors source-bound and executable in C17
+    preserved:
+    - 24 unmaterialized labels
+    - 三合 month12 PROFILE_SPLIT
+  FENGSHUI:
+    state: PARTIAL_FAMILY_PROFILE_REQUIRED
+    material_gain: generic-engine prohibition made executable
+    preserved:
+    - family-specific formula/witness coverage
+  EMPIRICAL:
+    state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+    material_gain: integrated fail-closed evidence gate
+    preserved:
+    - no predictive efficacy claim
+qualification:
+  dependency_graph: ACTIVE
+  conflict_profile_isolation: ACTIVE
+  adversarial_suite: ACTIVE
+  empirical_claim_gate: ACTIVE
+  production_qualifier: ACTIVE
+  terminal_fresh_unzip: PENDING_GUARDIAN
+guardian: CHECKPOINT_DUE

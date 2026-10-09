@@ -1,0 +1,12 @@
+# COMPACT CONTEXT — Run33854
+- LR-Q/Q3 Run33555–33854 and LR-Q Run32955–33854 CLOSED_VERIFIED after final fresh-unzip acceptance.
+- Q3 adds no traditional rule; it qualifies Q1/Q2 under adversarial input, profile/family boundaries, claim firewall, privacy and deterministic replay.
+- Q3 found and normalized a legacy semantic ambiguity: nested Feng Shui `auto_execute=true` meant operator-executable, not physical auto-execution. Q3 preserves that as `operator_executable_legacy` and forces consultation `auto_execute=false`.
+- Q3 also ensures San He INTERPRETIVE_ONLY and Xuan Kong SEMANTIC_ONLY cannot qualify as executable consultation paths.
+- Claim firewall blocks guarantee, unqualified probability, majority-vote, cross-profile merge and physical auto-execution drift.
+- Replay fingerprint is a deterministic privacy-safe projection, not evidence of empirical validity.
+- Active line V0.22.x-DEV; no release; no canonical promotion.
+- Regression target 4021/4021 = root-compatible 4003 + special 8 + 10.
+- All six external blockers remain unchanged.
+- Next approved work: LR-R Run33855–34754 — Benchmark, Robustness & Grand Qualification VII.
+- Context Guardian HANDOFF_VERIFIED → SAFE. GPT Chat primary; Work fallback only.

@@ -1,0 +1,11 @@
+run: 29954
+active_line: V0.19.x-DEV
+capabilities:
+  unordered_membership_calibration: READY
+  candidate_set_metrics: READY
+  budget_matched_null: READY
+  diversity_metric: READY
+policy:
+  ranking_score_is_probability: false
+  same_search_budget_for_null: true
+  single_event_success_not_predictive_evidence: true

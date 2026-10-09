@@ -1,0 +1,5 @@
+mixed_without_balance: NO_AUTO_PICK
+unknown_balance: reject
+unresolved_inputs: not auto-pick
+formal_score: never probability
+profile_conflict: must remain unresolved

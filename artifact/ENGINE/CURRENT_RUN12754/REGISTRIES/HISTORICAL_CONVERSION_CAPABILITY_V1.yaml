@@ -1,0 +1,7 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 12754
+operator: TABLE_DRIVEN_YEAR_INDEX
+state: BLOCKED_BY_TABLE
+ready_witnesses: []
+requires: [FULL_YEAR_TRANSCRIBED, 12_OR_13_MONTH_ROWS, 29_30_DAY_SIZES, MONTH_START_GANZHI, JURISDICTION_PROFILE]
+no_astronomical_reconstruction_fallback: true

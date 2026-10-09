@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN10304_FAILURE_TAXONOMY",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 10254,
+  "run_range": "10255-10304",
+  "current_pointer": 10304,
+  "next_pointer": 10305,
+  "phase": "C12_INTEGRATED_VALIDATION_PRODUCTION_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

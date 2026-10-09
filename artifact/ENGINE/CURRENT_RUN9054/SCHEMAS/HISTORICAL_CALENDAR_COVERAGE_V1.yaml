@@ -1,0 +1,4 @@
+schema_id: HISTORICAL_CALENDAR_COVERAGE_V1
+fields: [witness_id, reported_span, extracted_full_years, provenance_complete, full_year_ready]
+invariant: WITNESS_SPAN_NE_MACHINE_EXTRACTED_COVERAGE
+full_year_ready_requires: [complete_month_sequence, leap_marker_resolved, new_year_resolved, provenance_complete]

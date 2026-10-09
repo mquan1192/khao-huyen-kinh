@@ -1,0 +1,49 @@
+release: V0.26.0-RC1
+status: OPEN_KNOWN_ISSUES
+blocking_for_rc: false
+blocking_for_stable_review: REQUIRES_REAL_USE_PILOT_AND_TRIAGE
+external_debts:
+- id: CALENDAR_TABLE_BYTES
+  state: BLOCKED_EXTERNAL_EVIDENCE
+  impact: Historical Vietnamese calendar conversion is disabled until actual table
+    bytes and boundary witnesses are verified.
+- id: JIELAN_1581_DIRECT_PRIMARY
+  state: BLOCKED_EXTERNAL_EVIDENCE
+  impact: Jielan-specific Ziwei claims requiring the 1581 direct primary witness remain
+    blocked.
+- id: TRACH_NHAT_FULL_60_DAY_HOUR_TABLE
+  state: PARTIAL_EXACT_GLYPH_QA_PENDING
+  impact: Only the verified bounded hour subset may be treated as source-backed; missing/anomalous
+    cells must not be interpolated.
+- id: SAN_HE_EXECUTABLE_PROFILE
+  state: PARTIAL_BOUNDED_CLASSIFIER_ONLY
+  impact: San He can classify within the bounded source-backed profile but must not
+    be promoted to full site-facing advisory.
+- id: XUAN_KONG_EPOCH_FLYING_STAR
+  state: PARTIAL_TEMPORAL_SEMANTICS_ONLY
+  impact: Temporal semantics are available; full year router/flying-star grid remains
+    blocked without epoch/operator closure.
+- id: REAL_IMMUTABLE_SEQUENCE_DATASET
+  state: BLOCKED_EXTERNAL_DATASET
+  impact: Sequence Intelligence has no reliable empirical/predictive claim until a
+    real immutable dataset passes prospective validation.
+operational_caveats:
+- id: RC_NOT_STABLE
+  impact: This package is a release candidate for controlled real-world trial, not
+    a stable production release.
+- id: HISTORICAL_RELEASE_POINTERS_ARCHIVE_ONLY
+  impact: Older V0.9/V1.0 release pointers inside ENGINE are immutable audit history.
+    The wrapper CURRENT_RELEASE_POINTER.yaml is authoritative for this RC.
+- id: SPECIAL_TEST_RUNNER_CWD
+  impact: Historical Run4304 and Run4354 special suites require their documented cwd-specific
+    runner contract; running them from arbitrary cwd can create false import failures.
+- id: PRIVACY_PERSISTENCE
+  impact: Use privacy-minimized traces. Do not persist raw birth data, exact addresses,
+    tokens, passwords, or full sensitive questions unless an explicit workflow requires
+    it.
+- id: SOURCE_INTAKE_REVIEW_REQUIRED
+  impact: New sources enter REVIEW_REQUIRED; source presence alone never makes an
+    operator executable.
+- id: NO_CANONICAL_PROMOTION
+  impact: This standalone RC does not modify the Huyền Cơ Giới canonical hierarchy
+    or sibling artifacts.

@@ -1,0 +1,11 @@
+profile: MODERN_FIXED_QI_SWISSEPH_TERM_ANCHORS_D3
+epistemic: ASTRONOMICAL_COMPUTATION + TRADITIONAL_MAPPING
+historical_jurisdiction_asserted: false
+term_targets:
+  立春: 315
+  春分: 0
+  立夏: 45
+  夏至: 90
+  立秋: 135
+  秋分: 180
+  立冬: 225

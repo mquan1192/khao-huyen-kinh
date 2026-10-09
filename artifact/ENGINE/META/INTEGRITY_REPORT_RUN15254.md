@@ -1,0 +1,12 @@
+# Integrity Report — Run15254 C28 Checkpoint
+- Through: Run15254
+- Next: Run15255
+- Guardian: HANDOFF_VERIFIED → SAFE
+- Root-compatible regression: 2233/2233 PASS
+- Run4304 cwd contract: 8/8 PASS
+- Run4354 cwd contract: 10/10 PASS
+- Cumulative regression: 2251/2251 PASS
+- Static: 458 Python / 130 JSON / 355 YAML PASS
+- Empirical: NO_RELIABLE_BASIS_NO_REAL_DATASET
+- C28: HISTORICAL_RECONSTRUCTION_BOUNDARY_LAB_CLOSED
+- Checksum target: 2276/2276

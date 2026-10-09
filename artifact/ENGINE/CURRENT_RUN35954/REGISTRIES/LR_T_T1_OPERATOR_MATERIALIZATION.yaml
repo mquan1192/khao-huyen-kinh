@@ -1,0 +1,36 @@
+run: 35954
+long_run: LR-T
+phase: T1_SOURCE_BACKED_OPERATOR_GATEWAY
+active_line: V0.24.x-DEV
+state: CHECKPOINT_DUE
+materialized:
+  san_he_bounded_classifier:
+    executable: true
+    advisory: false
+    source_profile: SIKU_QINGNANG_BOUNDED_CLASSIFIER_S3
+  xuan_kong_temporal_semantics:
+    executable: true
+    advisory: false
+    year_router: false
+    flying_star_grid: false
+    source_profile: MATAIQING_DILIBIANHUO_TEMPORAL_ENVELOPE_S3
+  trach_nhat_verified_hour_subset:
+    executable: true
+    verified_complete_days: 4
+    verified_complete_cells: 48
+    full_60_day_table: false
+  historical_calendar: {executable: false}
+  jielan_1581: {technical_operator_promotion: false}
+  sequence_empirical_forecast: {executable: false}
+hard_boundaries:
+  unresolved_debts: 6
+  debt_resolution: NONE
+  source_indexed_implies_operator: false
+  profile_semantics_implies_universal_advisory: false
+  full_hour_table_interpolation: false
+  historical_fallback: false
+  empirical_promotion: false
+  release: false
+  canonical_promotion: false
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_T_T2_RUN35955

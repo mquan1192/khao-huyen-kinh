@@ -1,0 +1,12 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_UNRESOLVED_OPERATOR_CLOSURE_V1
+through_run: 6854
+known_open_examples:
+  LIU_YUE: BLOCKED
+  LIU_RI: BLOCKED
+  LIU_SHI: BLOCKED
+  JIELAN_TIANCAI_TIANSHOU: LEAD_ONLY
+  JIELAN_TAIFU_FENGGAO: LEAD_ONLY
+  AUXILIARY_VARIANTS: PROFILE_SPECIFIC
+closure_rule: unresolved_or_partial_operators_are_preserved_and_prevent_false_completeness
+empirical_claim: false

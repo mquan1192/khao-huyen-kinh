@@ -1,0 +1,4 @@
+.venv/
+.env
+dist/
+# Canonical caches under artifact/ are intentionally tracked because checksums seal them.

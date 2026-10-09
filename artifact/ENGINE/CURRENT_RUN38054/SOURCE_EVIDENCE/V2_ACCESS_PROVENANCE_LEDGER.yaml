@@ -1,0 +1,66 @@
+run: 38054
+phase: LR_V_V2_PRIMARY_ACCESS_PROVENANCE
+research_date: '2026-09-18'
+status: NEW_KNOWLEDGE_CANDIDATE
+policy:
+  bibliographic_record_is_source_bytes: false
+  derivative_facsimile_is_direct_repository_bytes: false
+  community_access_report_is_repository_proof: false
+  retrospective_witness_is_annual_calendar: false
+  calendar_identifiers_may_be_conflated: false
+  publisher_name_variants_may_be_silently_normalized: false
+calendar_access_map:
+  target_1850_boundary:
+    identity: R2200_1849_1850_SECTION_BOUNDARY
+    evidence_class: HISTORICAL_WITNESS_BOUNDARY
+    source_bytes_recovered_v2: false
+    state: BOUNDARY_REVERIFICATION_REQUIRED
+  A1237:
+    identity: LICH_DAI_NIEN_KY_BACH_TRUNG_KINH_A1237
+    evidence_class: RETROSPECTIVE_CALENDRICAL_WITNESS
+    institute_catalog_or_citation_route_confirmed: true
+    source_bytes_recovered_v2: false
+    annual_1850_print: false
+    state: CATALOG_CITATION_LINEAGE_ONLY_TABLE_BYTES_BLOCKED
+  R2200:
+    identity: R2200_CALENDAR_WITNESS
+    evidence_class: MULTI_PERIOD_WITNESS
+    reported_span: 1544-1903
+    boundary_1849_1850_requires_reverification: true
+    source_bytes_recovered_v2: false
+    state: WITNESS_IDENTITY_KNOWN_TABLE_BYTES_BLOCKED
+  late_nguyen_public_images:
+    years: [1933, 1942, 1944]
+    evidence_class: DIRECT_PAGE_IMAGE_OTHER_PERIOD
+    usable_as_1850_substitute: false
+jielan_access_map:
+  catalog_identity:
+    title: 新刻纂集紫微斗數捷覽四卷
+    year: 1581
+    reign: 明萬曆九年
+    holding_route: 安徽省博物館
+    evidence_class: BIBLIOGRAPHIC_HOLDING_RECORD
+    direct_repository_bytes_recovered_v2: false
+  published_facsimile_2016:
+    title: 紫微斗數捷覽(明刊孤本)[原(彩)色本] 附 點校本
+    pages: 462
+    evidence_class: DERIVATIVE_PUBLISHED_FACSIMILE
+    preserves_original_blur_claim: true
+    direct_repository_bytes: false
+  public_access_report:
+    evidence_class: COMMUNITY_ACCESS_REPORT
+    claim: ANHUI_MUSEUM_HAS_NO_PUBLIC_ELECTRONIC_VERSION_REPORTED
+    authoritative_repository_access_statement: false
+  imprint_variants:
+    observed_strings:
+      - 金陵書坊王氏洛川刊本
+      - 明萬曆九年金陵書坊玉洛川刻本
+      - 明萬曆九年金陵書坊王德川刻本
+    state: CATALOG_OR_OCR_VARIANT_CONFLICT_UNRESOLVED
+    canonicalize: false
+closure:
+  calendar_direct_table_bytes_gate: false
+  jielan_direct_1581_repository_bytes_gate: false
+  resolved_debt_count: 0
+  unresolved_debt_count: 6
+result: ACCESS_PROVENANCE_SEPARATED_NO_FULL_DEBT_CLOSURE

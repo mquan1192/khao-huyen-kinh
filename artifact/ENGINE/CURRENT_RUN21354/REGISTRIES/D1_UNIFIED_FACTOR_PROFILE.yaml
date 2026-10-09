@@ -1,0 +1,34 @@
+status: D1_UNIFIED_FACTOR_PROFILE_V0_10_DEV
+through_run: 21354
+inventory:
+  candidate_labels: 129
+  rule_body_materialized: 129
+  universal_operator_claim: false
+execution:
+  legacy_month_table_and_day_selectors: INTEGRATED
+  v3_formulas: INTEGRATED
+  c17_formulas: INTEGRATED
+  c23_aliases: INTEGRATED_EXPLICIT_EQUIVALENCE_ONLY
+  bujiang: PROFILE_SPECIFIC_EXECUTABLE
+  yandui: PROFILE_SPECIFIC_EXECUTABLE
+  xueji: PROFILE_SPECIFIC_EXECUTABLE
+  bafeng: PROFILE_SPLIT_REQUIRED
+  tuwang: EXPLICIT_CONTEXT_PROFILE_REQUIRED
+  fushe: EXPLICIT_CONTEXT_PROFILE_REQUIRED
+source_conflicts:
+  bafeng:
+    state: PROFILE_SPLIT
+    profiles:
+      - XJBF_SIKU_BAFENG_EDITORIAL_V1
+      - XLKR_SIKU_BAFENG_LILI_V1
+    no_default: true
+  bujiang_august_transcription:
+    state: RULE_DERIVED_CORRECTION_PROFILE
+    witness_token: 癸己
+    operational_token: 癸巳
+    silent_correction: false
+claim_firewall:
+  traditional_rule: true
+  historical_identity_universal: false
+  empirical_validity: false
+canonical_promotion: false

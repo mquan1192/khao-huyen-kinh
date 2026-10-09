@@ -1,0 +1,23 @@
+status: C24_FAILURE_MORPHOLOGY_V2
+through_run: 13904
+next_run: 13905
+classes:
+  WRONG_PROFILE:
+    action: BLOCK_STRONG_OUTPUT
+    preserve: requested_vs_resolved_profile
+  DEPENDENT_METHOD_DOUBLE_VOTE:
+    action: DEDUP_OR_BLOCK_AGGREGATION
+    preserve: dependency_component
+  INCOMPLETE_SOURCE:
+    action: PRESERVE_PARTIAL
+    preserve: missing_passage_or_witness
+  AMBIGUOUS_RULE:
+    action: BLOCK_OPERATOR
+    preserve: rule_variants
+  BOUNDARY_ERROR:
+    action: BLOCK_EXECUTION
+    preserve: boundary_inputs_and_profile
+guards:
+- FAILURE_CLASS_NE_EMPIRICAL_DISPROOF
+- SOURCE_CONFLICT_NE_LOGIC_FAILURE
+- FIXTURE_FAILURE_NE_LOGIC_FAILURE

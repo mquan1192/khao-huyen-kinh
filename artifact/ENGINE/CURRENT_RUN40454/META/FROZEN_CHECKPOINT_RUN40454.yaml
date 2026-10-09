@@ -1,0 +1,18 @@
+run: 40454
+active_line: V0.26.x-DEV
+horizon: RUN40155_42854
+phase: LR_Y_Y1
+run40455_at_freeze: UNOPENED
+guardian_at_freeze: HANDOFF_REQUIRED
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+y1_incremental: 30/30 PASS
+root_compatible_regression: 4663/4663 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4681/4681 PASS
+static_prepackage:
+  python: 1102
+  json: 134
+  yaml: 864

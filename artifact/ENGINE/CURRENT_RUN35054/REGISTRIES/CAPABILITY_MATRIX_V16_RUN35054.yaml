@@ -1,0 +1,38 @@
+run: 35054
+active_line: V0.24.x-DEV
+capabilities:
+  trach_nhat_60_day_hour_source:
+    state: TRANSCRIPTION_BROAD_COVERAGE_FACSIMILE_QA_PENDING
+    source_section_present: true
+    facsimile_page_qa_complete: false
+    anomaly_count: 2
+    full_table_executable: false
+    interpolation_allowed: false
+  historical_vietnam_calendar:
+    state: LATE_NGUYEN_IMAGE_WITNESSES_LOCATED_TARGET_BOUNDARIES_BLOCKED
+    public_page_images_present_for_years: [1933, 1942, 1944]
+    full_year_target_table_ready: false
+    modern_astronomy_fallback: false
+    cross_period_substitution: false
+    usable: false
+  ziwei_jielan_1581:
+    state: LOCATOR_STRENGTHENED_DIRECT_PRIMARY_BYTES_MISSING
+    direct_primary_page_bytes: false
+    technical_operator_promotion: false
+  feng_shui_san_he:
+    state: PROFILE_SPECIFIC_INTERPRETIVE
+    usable: false
+  feng_shui_xuan_kong:
+    state: SEMANTIC_ONLY
+    usable: false
+  sequence_intelligence:
+    state: COMPUTATIONAL_ONLY_EMPIRICALLY_UNVALIDATED
+    empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+    predictive_claim: false
+hard_boundaries:
+  release: false
+  canonical_promotion: false
+  majority_vote: false
+  empirical_validation_from_software_tests: false
+  source_indexed_implies_operator: false
+  transcription_implies_facsimile_verified: false

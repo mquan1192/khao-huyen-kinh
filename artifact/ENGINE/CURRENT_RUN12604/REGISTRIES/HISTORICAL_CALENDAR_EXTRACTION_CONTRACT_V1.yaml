@@ -1,0 +1,9 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 12604
+unit: ONE_WITNESS_ONE_YEAR
+provenance_required: [repository, shelfmark, page_or_folio, image_or_scan_locator, transcriber, transcription_date]
+qa_required: [row_count, leap_count, month_size_domain, ganzhi_sequence_check, double_read_or_second_pass]
+jurisdiction_required: true
+parallel_authority_rule: EXPLICIT_JURISDICTION_REQUIRED
+silent_fallbacks: [QING_FOR_VIETNAM, MODERN_VN_FOR_HISTORICAL]
+silent_fallback_policy: PROHIBITED

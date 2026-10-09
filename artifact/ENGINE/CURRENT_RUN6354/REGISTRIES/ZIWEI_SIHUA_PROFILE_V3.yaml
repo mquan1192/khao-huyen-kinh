@@ -1,0 +1,100 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_SIHUA_PROFILE_V3
+run_range: 6305-6354
+no_universal_default: true
+profiles:
+  QUANSHU_WIKISOURCE_TRANSCRIPTION_V2:
+    status: EXECUTABLE_TRANSCRIPTION_CANDIDATE
+    scan_verified: false
+    source: 維基文庫《紫微斗數全書/全覽》 digital transcription
+    locator: https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽
+    rows:
+      甲:
+      - 廉貞
+      - 破軍
+      - 武曲
+      - 太陽
+      乙:
+      - 天機
+      - 天梁
+      - 紫微
+      - 太陰
+      丙:
+      - 天同
+      - 天機
+      - 文昌
+      - 廉貞
+      丁:
+      - 太陰
+      - 天同
+      - 天機
+      - 巨門
+      戊:
+      - 貪狼
+      - 太陰
+      - 右弼
+      - 天機
+      己:
+      - 武曲
+      - 貪狼
+      - 天梁
+      - 文曲
+      庚:
+      - 太陽
+      - 武曲
+      - 太陰
+      - 天同
+      辛:
+      - 巨門
+      - 太陽
+      - 文曲
+      - 文昌
+      壬:
+      - 天梁
+      - 紫微
+      - 天府
+      - 武曲
+      癸:
+      - 破軍
+      - 巨門
+      - 太陰
+      - 貪狼
+    geng_raw: 庚日武陰同
+  WENGUANGTANG_FACSIMILE_PUBLISHER_CLAIM_V1:
+    status: BLOCKED_UNLESS_EXPLICIT
+    scan_verified: false
+    tier: PUBLISHER_DESCRIPTION_OF_FACSIMILE
+    source: 心一堂 product description for late-Ming/early-Qing woodblock facsimile
+    locator: https://www.ncc.com.tw/books/goods.php?id=14701
+    rows:
+      庚:
+      - 太陽
+      - 武曲
+      - 天同
+      - 太陰
+    geng_raw: 庚日武同陰
+  SHIDIAN_DIGITAL_SUSPECT_V1:
+    status: BLOCKED_UNLESS_EXPLICIT
+    scan_verified: false
+    tier: DIGITAL_TRANSCRIPTION_SUSPECT
+    rows:
+      庚:
+      - 太陽
+      - 武曲
+      - 天同
+      - 天相
+    geng_raw: 庚日武同相
+conflicts:
+- id: ZIWEI_SIHUA_GENG_3WAY
+  stem: 庚
+  readings:
+  - 日武陰同
+  - 日武同陰
+  - 日武同相
+  resolution: UNRESOLVED_WITNESS_LEVEL
+safeguards:
+- explicit_profile_required
+- blocked_profiles_do_not_inherit_missing_rows
+- no_majority_vote
+- profile_id_must_travel_with_output
+- traditional_rule_not_empirical_fact

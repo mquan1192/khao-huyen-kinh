@@ -1,0 +1,12 @@
+{
+  "schema": "KHK_GITHUB_SOURCE_PROVENANCE_V1",
+  "source_zip": "KHAO_HUYEN_KINH_V0_26_0_RC1_EXTERNAL_ATTACH_A1.zip",
+  "source_zip_sha256": "55fbe7c9a71a717946c03753411bd4fb73aed5bf73acd3ea2b9772785c1a7512",
+  "materialized_root": "artifact",
+  "canonical_release": "0.26.0-rc1",
+  "release_label": "V0.26.0-RC1-BOUNDED-REAL-WORLD-TRIAL",
+  "canonical_promotion": false,
+  "stable_release": false,
+  "predictive_claim": false,
+  "source_bytes_mutated": false
+}

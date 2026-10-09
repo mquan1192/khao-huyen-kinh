@@ -1,0 +1,4 @@
+schema_id: CALENDAR_WITNESS_SECTION_V1
+fields: [witness_id, section_kind, start_year, end_year, transcription_state]
+section_kind: [HISTORICAL_OR_RETROSPECTIVE, PROJECTED_OR_PRECOMPUTED, CONTEMPORANEOUS_ANNUAL]
+transcription_state: [IDENTIFIED, PARTIAL, FULL_YEAR_READY]

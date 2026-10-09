@@ -1,0 +1,13 @@
+# Integrity Report — Run14054 Terminal
+- Through: Run14054
+- Next: Run14055 (NOT OPENED)
+- Continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+- Guardian: HANDOFF_VERIFIED → NEW_CHAT_READY / SAFE
+- Root-compatible regression: 2113/2113 PASS
+- Run4304 cwd contract: 8/8 PASS
+- Run4354 cwd contract: 10/10 PASS
+- Cumulative regression: 2131/2131 PASS
+- Static: 410 Python / 130 JSON / 306 YAML PASS
+- Conflict registry: CURRENT_RUN14054/REGISTRIES/CONFLICT_REGISTRY_RUN14054.yaml
+- Debt registry: CURRENT_RUN14054/REGISTRIES/PRESERVED_DEBT_RUN14054.yaml
+- Empirical: NO_RELIABLE_BASIS_NO_REAL_DATASET

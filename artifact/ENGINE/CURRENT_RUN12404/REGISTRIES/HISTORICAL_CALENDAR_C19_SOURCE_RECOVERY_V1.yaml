@@ -1,0 +1,23 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 12404
+witnesses:
+  A1237:
+    known_state: manuscript copy; corrected-reading lineage required
+    annual_rows_machine_transcribed: 0
+    blocker: BLOCKED_BY_TRANSCRIPTION
+  R2200:
+    known_state: 1850 print spanning 1544-1903 with heterogeneous retrospective/projected sections
+    transition_1850_inclusive_side: UNRESOLVED_PAGE_LEVEL
+    annual_rows_machine_transcribed: 0
+    blocker: BLOCKED_BY_TABLE
+  VHV2814_1918:
+    shelfmark: VHv.2814
+    title: 大南啟定三年歲次戊午協紀曆
+    authority: 阮朝欽天監
+    pages: 38
+    annual_rows_machine_transcribed: 0
+    blocker: BLOCKED_BY_TRANSCRIPTION
+full_year_ready: 0
+historical_conversion: BLOCKED_ON_TABLE_EXTRACTION
+rule: WITNESS_SPAN_NE_MACHINE_EXTRACTED_COVERAGE
+canonical_promotion: false

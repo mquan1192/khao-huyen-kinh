@@ -1,0 +1,21 @@
+status: DIRECT_DIGITAL_WITNESSES_RECOVERED
+through_run: 16054
+work: 六壬大全
+witness: 四庫全書系統 / Wikisource transcription
+volumes:
+  '7': 課經集一
+  '8': 課經集二
+  '9': 課經/畢法傳本
+  '10': 課經集四
+  '11': 畢法賦上
+  '12': 畢法賦下
+direct_urls:
+- https://zh.wikisource.org/zh-hant/六壬大全/7
+- https://zh.wikisource.org/zh-hant/六壬大全/8
+- https://zh.wikisource.org/zh-hant/六壬大全/10
+- https://zh.wikisource.org/zh-hant/六壬大全/11
+- https://zh.wikisource.org/zh-hant/六壬大全/12
+notable_conflict: 畢法 numbering around 51/52 preserved; volume 12 explicitly labels
+  罡塞鬼戶任謀為 as 第五二
+operator_status: PARTIAL
+canonical_promotion: false

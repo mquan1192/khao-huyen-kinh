@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6954_DYNAMIC_SOURCE_RECONSTRUCTION",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6904,
+  "run_range": "6905-6954",
+  "current_pointer": 6954,
+  "next_pointer": 6955,
+  "phase": "DYNAMIC_SOURCE_RECONSTRUCTION",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

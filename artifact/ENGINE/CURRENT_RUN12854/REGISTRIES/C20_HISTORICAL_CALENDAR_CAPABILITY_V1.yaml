@@ -1,0 +1,18 @@
+status: C20_CLOSED_BLOCKED_WITH_EXACT_TABLE_BACKLOG
+through_run: 12854
+next_run: 12855
+full_year_ready: 0
+capability_state: BLOCKED_BY_TABLE
+implemented:
+  - annual_table_schema_and_validation
+  - extraction_provenance_contract
+  - jurisdiction_authority_router_fail_closed
+  - table_driven_conversion_operator_fail_closed
+  - cross_witness_boundary_registry
+blocked:
+  A1237: acquire/transcribe 12-13 month rows per target year with correction lineage
+  R2200: acquire/transcribe table pages; preserve known impossible month anomalies and 1849/1850 boundary
+  VHV2814_1918: acquire/transcribe 38-page annual print into validated month rows
+qualification_outcome: B_EXACT_TABLE_EXTRACTION_BACKLOG
+canonical_promotion: false
+empirical_claim: false

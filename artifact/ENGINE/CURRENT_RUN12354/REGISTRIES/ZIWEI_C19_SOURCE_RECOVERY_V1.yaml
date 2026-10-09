@@ -1,0 +1,47 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 12354
+items:
+  JIELAN_1581:
+    work: 新刻纂集紫微斗數捷覽四卷
+    dated_witness: 明萬曆九年金陵書坊王氏洛川刊本
+    recovery:
+      facsimile_edition_description: FOUND
+      direct_open_facsimile_pages: NOT_RECOVERED_IN_THIS_RUN
+      searchable_toc_transcription: FOUND
+      named_heading: 安天才天壽台輔封誥星訣
+    capability_state: BLOCKED_BY_SOURCE
+    blocker: primary/facsimile rule-body pages not directly recovered
+  QUANSHU_WIKISOURCE:
+    work: 紫微斗數全書
+    volume: 卷二
+    recovered_rules: [台輔, 封誥, 斗君]
+    evidence_class: PASSAGE_TRANSCRIPTION
+    capability_state: PROFILE_SPECIFIC
+  TIANCAI_TIANSHOU:
+    modern_code_semantics: soul_or_body_index_plus_year_branch_index
+    jielan_historical_identity: NOT_ESTABLISHED
+    capability_state: PROFILE_SPECIFIC
+  LIUYUE_LIURI_LIUSHI:
+    modern_documentation:
+      doujun_to_liuyue: PRESENT
+      liuri: PRESENT
+      liushi: PRESENT
+    historical_jielan_identity: NOT_ESTABLISHED
+    capability_state: PROFILE_SPECIFIC
+  FENGGAO_DOC_CODE_DRIFT:
+    current_code: FORWARD_FROM_YIN
+    prior_doc_claim: REVERSE_FROM_YIN
+    resolution: DOC_CODE_DRIFT_PRESERVED
+    capability_state: PROFILE_SPECIFIC
+  LEAP_MONTH:
+    state: PROFILE_SPLIT
+  LATE_ZI:
+    state: PROFILE_SPLIT
+sources:
+  - https://www.ncc.com.tw/books/goods.php?id=12865
+  - https://biancot.blogspot.com/2017/04/blog-post_54.html
+  - https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二
+  - https://github.com/SylarLong/iztro/blob/main/src/star/location.ts
+  - https://docs.iztro.com/zh_TW/learn/setup
+canonical_promotion: false
+empirical_claim: false

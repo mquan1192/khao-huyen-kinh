@@ -1,0 +1,13 @@
+# Integrity Report — Run17654 FINAL
+- Through: Run17654
+- Next: Run17655 (UNOPENED)
+- Root-compatible regression: 2473/2473 PASS
+- Run4304 cwd contract: 8/8 PASS
+- Run4354 cwd contract: 10/10 PASS
+- Cumulative regression: 2491/2491 PASS
+- Static: 554 Python / 130 JSON / 457 YAML PASS
+- ZIP integrity: PASS
+- Fresh-unzip acceptance: PASS
+- Empirical: NO_RELIABLE_BASIS_NO_REAL_DATASET
+- Guardian: HANDOFF_VERIFIED -> NEW_CHAT_READY / SAFE
+- Continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON

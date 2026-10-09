@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6654_JIELAN_QUANSHU_OPERATOR_OVERLAP",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6604,
+  "run_range": "6605-6654",
+  "current_pointer": 6654,
+  "next_pointer": 6655,
+  "phase": "JIELAN_QUANSHU_OPERATOR_OVERLAP",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

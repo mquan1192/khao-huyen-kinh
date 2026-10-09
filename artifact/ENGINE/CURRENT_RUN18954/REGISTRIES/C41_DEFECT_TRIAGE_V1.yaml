@@ -1,0 +1,6 @@
+P0_open: 0
+enabled_P1_open: 0
+closed_nonmaterial:
+- C40_FIXTURE_WORDING_ASSERTION
+feature_creep: false
+RC2_required: false

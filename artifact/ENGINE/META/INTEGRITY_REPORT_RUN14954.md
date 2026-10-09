@@ -1,0 +1,12 @@
+# Integrity Report — Run14954 C27 Checkpoint
+- Through: Run14954
+- Next: Run14955
+- Guardian: HANDOFF_VERIFIED → SAFE
+- Root-compatible regression: 2203/2203 PASS
+- Run4304 cwd contract: 8/8 PASS
+- Run4354 cwd contract: 10/10 PASS
+- Cumulative regression: 2221/2221 PASS
+- Static: 446 Python / 130 JSON / 343 YAML PASS
+- Empirical: NO_RELIABLE_BASIS_NO_REAL_DATASET
+- C27: CROSS_SYSTEM_COMPOSITION_CLOSED
+- Checksum target: 2229/2229

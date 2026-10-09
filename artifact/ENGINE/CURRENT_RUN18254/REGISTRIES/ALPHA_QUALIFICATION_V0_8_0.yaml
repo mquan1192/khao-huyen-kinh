@@ -1,0 +1,6 @@
+target: V0.8.0-ALPHA
+scope: INTERNAL_STANDALONE_RESEARCH_DESIGN_ARTIFACT
+p0_required: 0
+canonical_promotion: false
+predictive_claim: false
+guardian: CHECKPOINT_REQUIRED_BEFORE_C39

@@ -1,0 +1,15 @@
+run: 30254
+active_line: V0.19.x-DEV
+long_run: LR-M
+state: CLOSED_VERIFIED_PENDING_GUARDIAN
+sequence_v4:
+  nested_model_selection: READY
+  unordered_set_calibration: READY
+  budget_matched_nulls: READY
+  prospective_freeze_ledger: READY
+  qualification_v4: READY
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+default_predictive_state: NO_RELIABLE_PREDICTIVE_SIGNAL
+ranking_is_probability: false
+next_long_run: LR-N
+next_run: 30255

@@ -1,0 +1,24 @@
+rule_id:
+system:
+school:
+textual_family:
+original_name:
+reader_name:
+rule_type:
+inputs: []
+preconditions: []
+procedure:
+  type:
+  formula:
+  lookup_table:
+output:
+source_passages: []
+variants: []
+exceptions: []
+context:
+precedence_relations: []
+confidence:
+verification:
+  scan_verified: false
+  independent_implementations: []
+  golden_cases: []

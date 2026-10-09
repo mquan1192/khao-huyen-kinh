@@ -1,0 +1,24 @@
+status: CONTINUE_APPROVED_HORIZON_RUN17655_19454
+baseline_run: 17654
+start_run: 17655
+terminal_run: 19454
+cycles:
+  C37: 17655-17954
+  C38: 17955-18254
+  C39: 18255-18554
+  C40: 18555-18854
+  C41: 18855-19154
+  C42: 19155-19454
+through_run: 19454
+next_run: 19455
+current_cycle: C42_CLOSED_VERIFIED
+guardian: HANDOFF_VERIFIED_TO_NEW_CHAT_READY_SAFE
+release_target: V1.0.0-RESEARCH-RELEASE-CANDIDATE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+release_candidate: V0.9.0-RC1
+rc2_required: false
+horizon_status: COMPLETE
+release_state: RELEASE_CANDIDATE_VERIFIED
+continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+run19455_opened: false

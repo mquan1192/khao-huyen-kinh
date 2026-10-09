@@ -1,0 +1,14 @@
+health:
+  status: OK
+  canonical_promotion: false
+  predictive_claim: false
+calendar:
+  status: DISABLED_BLOCKED_BY_TABLE
+ziwei_missing_profile:
+  status: PROFILE_REQUIRED
+xjbf:
+  rule_body_inventory: 129/129
+  universal_operator_claim: false
+empirical:
+  state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+  predictive_claim_allowed: false

@@ -1,0 +1,7 @@
+phase: LR-H/H2
+state: CLOSED_CANDIDATE
+evidence_class_gate: EXECUTABLE
+dependency_fusion: EXECUTABLE_NO_MAJORITY_VOTE
+profile_conflict: PROFILE_SPLIT_PRESERVED
+project_doctrine_synthesis: EXECUTABLE_SCAFFOLD
+practical_action_separation: EXECUTABLE

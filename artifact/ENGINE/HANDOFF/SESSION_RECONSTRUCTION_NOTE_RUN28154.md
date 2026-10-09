@@ -1,0 +1,1 @@
+Cold-boot from FULL Run28154. Active V0.17.x-DEV. K1 Ziwei timing and K2 Bazi Dayun/Liunian are verified bounded profiles. Next Run28155/K3 Liuyao + Meihua V2. Preserve all source/profile and claim boundaries.

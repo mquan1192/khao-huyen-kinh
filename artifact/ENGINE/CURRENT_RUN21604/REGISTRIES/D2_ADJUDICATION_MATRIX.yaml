@@ -1,0 +1,38 @@
+status: D2_SOURCE_ADJUDICATION_MATRIX
+source:
+  work: 欽定協紀辨方書
+  volume: 10
+  section: 宜忌等第表 / 平日 commentary
+six_levels:
+- id: UPPER
+  description: 吉足勝凶
+  with_de: YI_ONLY
+  without_de: YI_ONLY
+- id: UPPER_SECOND
+  description: 吉足抵凶
+  with_de: YI_ONLY
+  without_de: YI_AND_JI
+- id: MIDDLE
+  description: 吉不抵凶
+  with_de: YI_ONLY
+  without_de: JI_ONLY
+- id: MIDDLE_SECOND
+  description: 凶勝於吉，遇德始相抵
+  with_de: YI_AND_JI
+  without_de: JI_ONLY
+- id: LOWER
+  description: 凶又逢凶
+  with_de: JI_ONLY
+  without_de: ALL_AFFAIRS_JI
+- id: LOWEST
+  description: 凶疊大凶
+  with_de: ALL_AFFAIRS_JI
+  without_de: ALL_AFFAIRS_JI
+hard_rule: NO_NUMERIC_WEIGHT_CAN_BE_CLAIMED_AS_THE_TRADITIONAL_SIX_LEVEL_CLASSIFIER_WITHOUT_SOURCE_SUPPORT
+de_factor_profile:
+- 天徳
+- 月徳
+- 天徳合
+- 月徳合
+claim_class: TRADITIONAL_RULE
+empirical_claim: false

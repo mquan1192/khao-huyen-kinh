@@ -1,0 +1,9 @@
+P0_required: 0
+enabled_P1_required: 0
+regression: 100%
+checksum: 100%
+fresh_unzip: PASS
+claim_firewall: PASS
+context_guardian: PASS
+empirical_claim: false
+status: READY_PENDING_TERMINAL_EXECUTION

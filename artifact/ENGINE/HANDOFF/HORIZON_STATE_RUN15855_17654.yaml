@@ -1,0 +1,20 @@
+status: CONTINUE_APPROVED_HORIZON_RUN15855_17654
+baseline_run: 15854
+start_run: 15855
+terminal_run: 17654
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+canonical_promotion: false
+cycles:
+  C31: 15855-16154
+  C32: 16155-16454
+  C33: 16455-16754
+  C34: 16755-17054
+  C35: 17055-17354
+  C36: 17355-17654
+through_run: 17654
+next_run: 17655
+current_cycle: C36_CLOSED_VERIFIED
+continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+horizon_status: COMPLETE
+run17655_opened: false
+guardian: HANDOFF_VERIFIED_TO_NEW_CHAT_READY_SAFE

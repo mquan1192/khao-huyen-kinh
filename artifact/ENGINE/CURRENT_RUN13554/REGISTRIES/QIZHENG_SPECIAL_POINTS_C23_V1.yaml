@@ -1,0 +1,19 @@
+status: C23_QIZHENG_SPECIAL_POINTS_PROFILE_V1
+through_run: 13554
+next_run: 13555
+items:
+  nodes:
+    state: PROFILE_SPECIFIC_REQUIRED
+    guard: modern lunar node computation is not a traditional-node identity claim
+  apogee:
+    state: PROFILE_SPECIFIC_REQUIRED
+    guard: named apogee/孛 profile required
+  紫氣:
+    state: BLOCKED_BY_OPERATOR
+    guard: no generic astronomical proxy substitution
+  houses:
+    state: PROFILE_SPECIFIC_REQUIRED
+    guard: house framework must be named and source-bound
+layer_boundary: ASTRONOMICAL_FACT_NE_TRADITIONAL_RULE
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+canonical_promotion: false

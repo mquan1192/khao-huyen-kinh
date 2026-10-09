@@ -1,0 +1,9 @@
+schema_id: ZIWEI_NATAL_ENVELOPE_V1
+status: NEW_KNOWLEDGE_CANDIDATE
+required: [namespace, birth_input, 命身, 十二宮, 五行局, 十四主星, 輔曜神煞四化, profiles, epistemic_class]
+constraints:
+  namespace: NATAL
+  epistemic_class: TRADITIONAL_RULE
+  profiles_all_nonempty: true
+  calendar_provenance_required: true
+  leap_month_auxiliary_unknowns_must_be_explicit: true

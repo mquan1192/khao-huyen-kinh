@@ -1,0 +1,15 @@
+version: 1.0.0
+label: V1.0.0-FINAL-STANDALONE-RESEARCH-RELEASE
+through_run: 21254
+release_state: STANDALONE_RESEARCH_RELEASE_VERIFIED
+public_contract: '1.0'
+P0_open: 0
+enabled_P1_open: 0
+canonical_promotion: false
+admin_project_promotion: false
+user_release_approved: true
+predictive_claim: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+regression: 2761/2761 PASS
+static: 629 Python / 133 JSON / 590 YAML PASS
+checksum: 2480/2480 PASS (sanitized release package)

@@ -1,0 +1,17 @@
+status: C32_CLOSED_OUTCOME_B
+through_run: 16454
+next_run: 16455
+outcome: OUTCOME_B_EXACT_EVIDENCE_BACKLOG_BLOCKED
+full_year_ready: 0
+eligible_page_packets: 0
+machine_rows: 0
+exact_backlog:
+- witness: R2200
+  need: page/table image bytes + year/page locator + transcription hash
+- witness: A.1237
+  need: page/table image bytes + raw/corrected layer separation
+- witness: VHv.2814
+  need: official 1918 page images + provenance
+capability: BLOCKED_BY_TABLE
+guardian: CHECKPOINT_DUE
+canonical_promotion: false

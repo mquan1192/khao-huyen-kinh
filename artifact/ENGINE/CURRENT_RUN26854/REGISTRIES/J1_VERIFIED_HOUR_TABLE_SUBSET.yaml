@@ -1,0 +1,194 @@
+profile: XJBF_VOL32_VERIFIED_SUBSET_J1
+claim: SOURCE_TABLE_SUBSET
+source: https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)/卷32
+days:
+  甲子:
+    confidence: HIGH_TRANSCRIPTION_CONFIDENCE
+    source_lines: 120-125
+    cells:
+      子:
+      - 日建
+      - 金匱
+      丑:
+      - 天乙貴人
+      - 日合
+      - 寶光
+      寅:
+      - 日祿
+      - 喜神
+      - 福星貴人
+      - 日馬
+      - 白虎
+      卯:
+      - 玉堂
+      - 日刑
+      辰:
+      - 天牢
+      巳:
+      - 元武
+      午:
+      - 司命
+      - 日破
+      - 五不遇
+      未:
+      - 天乙貴人
+      - 日害
+      - 勾陳
+      申:
+      - 青龍
+      - 路空
+      酉:
+      - 天官貴人
+      - 明堂
+      - 路空
+      戌:
+      - 天刑
+      - 旬空
+      亥:
+      - 朱雀
+      - 旬空
+  乙丑:
+    confidence: HIGH_TRANSCRIPTION_CONFIDENCE
+    source_lines: 126-131
+    cells:
+      子:
+      - 天乙貴人
+      - 日合
+      - 天刑
+      丑:
+      - 福星貴人
+      - 日建
+      - 朱雀
+      寅:
+      - 金匱
+      卯:
+      - 日祿
+      - 寶光
+      辰:
+      - 白虎
+      巳:
+      - 玉堂
+      - 五不遇
+      午:
+      - 路空
+      - 日害
+      - 天牢
+      未:
+      - 路空
+      - 日破
+      - 元武
+      申:
+      - 天乙貴人
+      - 天官貴人
+      - 司命
+      酉:
+      - 勾陳
+      戌:
+      - 喜神
+      - 青龍
+      - 日刑
+      - 旬空
+      亥:
+      - 福星貴人
+      - 日馬
+      - 明堂
+      - 旬空
+  庚申:
+    confidence: HIGH_TRANSCRIPTION_CONFIDENCE
+    source_lines: 474-479
+    cells:
+      子:
+      - 青龍
+      - 五不遇
+      - 旬空
+      丑:
+      - 天乙貴人
+      - 明堂
+      - 旬空
+      寅:
+      - 日馬
+      - 日破
+      - 日刑
+      - 天刑
+      卯:
+      - 朱雀
+      辰:
+      - 金匱
+      巳:
+      - 日合
+      - 寶光
+      午:
+      - 天官貴人
+      - 福星貴人
+      - 路空
+      - 白虎
+      未:
+      - 天乙貴人
+      - 路空
+      申:
+      - 日祿
+      - 日建
+      - 天牢
+      酉:
+      - 元武
+      戌:
+      - 喜神
+      - 司命
+      - 五不遇
+      亥:
+      - 日害
+      - 勾陳
+  辛酉:
+    confidence: HIGH_TRANSCRIPTION_CONFIDENCE
+    source_lines: 480-485
+    cells:
+      子:
+      - 司命
+      - 旬空
+      丑:
+      - 勾陳
+      - 旬空
+      寅:
+      - 天乙貴人
+      - 青龍
+      卯:
+      - 明堂
+      - 日破
+      辰:
+      - 日合
+      - 路空
+      - 天刑
+      巳:
+      - 天官貴人
+      - 福星貴人
+      - 路空
+      - 朱雀
+      午:
+      - 天乙貴人
+      - 金匱
+      未:
+      - 寶光
+      申:
+      - 喜神
+      - 白虎
+      酉:
+      - 日祿
+      - 日建
+      - 玉堂
+      - 五不遇
+      - 日刑
+      戌:
+      - 日害
+      - 天牢
+      亥:
+      - 日馬
+      - 元武
+coverage:
+  expected_days: 60
+  verified_complete_days: 4
+  verified_complete_cells: 48
+  expected_cells: 720
+limitations:
+- Only listed days are executable as source-table rows.
+- All other days require transcription/page verification.
+- 壬子 is explicitly blocked in current transcription.

@@ -1,0 +1,13 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+work: 六壬大全
+numbered_index: 1-100 VERIFIED
+volume_split:
+  1-50: 11
+  51-100: 12
+verified_title_subset_count: 35
+selected_operator_bodies:
+- 52
+- 63
+- 64
+full_100_operator_ready: false
+guard: numbered source locator/title extraction does not imply 100 executable predicates

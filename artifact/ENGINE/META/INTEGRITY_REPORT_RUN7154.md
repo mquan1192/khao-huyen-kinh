@@ -1,0 +1,11 @@
+# Integrity Report — Run7154
+- ZIP integrity: PASS
+- SHA-256 manifest: PASS
+- JSON/YAML parse: PASS
+- Python compile: PASS
+- cumulative regression: 741/741 PASS
+- fresh-unzip cumulative regression: 741/741 PASS
+- Context Guardian protocol embedded: YES
+- Progress Reporting protocol embedded: YES
+- Long-run plan embedded: YES
+- canonical hierarchy changed: false

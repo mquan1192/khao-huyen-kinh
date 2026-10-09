@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7704_NUMEROLOGY_PROFILE_BOUNDARY",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7654,
+  "run_range": "7655-7704",
+  "current_pointer": 7704,
+  "next_pointer": 7705,
+  "phase": "NUMEROLOGY_PROFILE_BOUNDARY",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

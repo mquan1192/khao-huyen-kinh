@@ -1,0 +1,30 @@
+run: 34454
+long_run: LR-R
+phase: R2_CROSS_DOMAIN_ADVERSARIAL_ROBUSTNESS
+active_line: V0.23.x-DEV
+state: CHECKPOINT_DUE
+scope:
+  - corrupted_time_and_date_inputs
+  - missing_geometry_and_profile_inputs
+  - unsupported_fengshui_family_execution_attempts
+  - unsupported_liuyao_and_marriage_shortcuts
+  - guarantee_probability_injection
+  - privacy_leakage_probe
+  - capability_claim_boundary_audit
+hard_boundaries:
+  fail_open_on_corruption: false
+  unsupported_profile_auto_upgrade: false
+  guarantee_claim: false
+  probability_claim: false
+  raw_sensitive_persistence: false
+  release: false
+  canonical_promotion: false
+preserved_external_debts:
+  - CALENDAR_TABLE_BYTES
+  - JIELAN_1581_DIRECT_PRIMARY
+  - TRACH_NHAT_FULL_60_DAY_HOUR_TABLE
+  - SAN_HE_EXECUTABLE_PROFILE
+  - XUAN_KONG_EPOCH_FLYING_STAR
+  - REAL_IMMUTABLE_SEQUENCE_DATASET
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_R_R3_RUN34455

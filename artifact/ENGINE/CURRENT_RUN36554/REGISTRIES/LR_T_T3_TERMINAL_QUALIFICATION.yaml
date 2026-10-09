@@ -1,0 +1,21 @@
+run: 36554
+long_run: LR-T
+phase: T3_TERMINAL_OPERATOR_QUALIFICATION
+active_line: V0.24.x-DEV
+state: CHECKPOINT_DUE
+qualification:
+  source_code_traceability: REQUIRED
+  caller_authority_override: BLOCKED
+  malformed_request: FAIL_CLOSED
+  mixed_batch_partial_execution: BLOCKED
+  physical_auto_action: BLOCKED
+  empirical_promotion: BLOCKED
+  release: BLOCKED
+  canonical_promotion: BLOCKED
+terminal:
+  resolved_full_debt_count: 0
+  unresolved_debt_count: 6
+  bounded_operator_materialization: COMPLETE_WITHIN_SOURCE_GATES
+  full_external_debt_closure: NONE
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_U_U1_RUN36555

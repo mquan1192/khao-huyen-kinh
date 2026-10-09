@@ -1,0 +1,14 @@
+priority_actions:
+- 嫁娶
+- 修造動土
+- 興造動土
+- 祭祀
+- 祈福
+- 開市
+- 立券
+- 交易
+- 納財
+- 安牀
+strict_candidate_rule: publication eligible + zero unresolved
+review_rule: mixed/unresolved remains review-required
+timezone_default: Asia/Ho_Chi_Minh

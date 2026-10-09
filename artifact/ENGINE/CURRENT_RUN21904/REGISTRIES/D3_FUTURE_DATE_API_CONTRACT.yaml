@@ -1,0 +1,27 @@
+status: D3_API_CONTRACT
+profile: MODERN_VIETNAM_FUTURE_DATE_XJBF_V0_10_DEV
+inputs_required:
+- start_date
+- end_date
+- action
+- timezone
+defaults:
+  timezone: Asia/Ho_Chi_Minh
+  max_range_days: 400
+profiles_required:
+- bafeng_profile
+- sanfu_profile
+- ershe_profile
+- tuwang_profile
+outputs:
+- strict_candidates
+- review_required
+- rejected
+- hour_suggestions
+- data_quality
+- provenance
+hard_guards:
+- modern fixed-qi != historical Vietnam calendar
+- mixed unresolved balance != auto-pick
+- formal ranking != probability
+- no empirical efficacy claim

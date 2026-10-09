@@ -1,0 +1,13 @@
+status: C27_CROSS_SYSTEM_COMPOSITION_CLOSED_CANDIDATE
+through_run: 14954
+next_run: 14955
+guardian: CHECKPOINT_DUE
+outcomes:
+  dependency_graph: FULL_FOR_COMPOSITION_CONTRACT
+  component_policy: FULL_FOR_COMPOSITION_CONTRACT
+  double_vote_guard: FULL_FOR_COMPOSITION_CONTRACT
+  conflict_safe_composer: FULL_FOR_COMPOSITION_CONTRACT
+  explain_trace: FULL_FOR_COMPOSITION_CONTRACT
+predictive_power: NOT_ESTABLISHED
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+canonical_promotion: false

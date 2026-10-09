@@ -1,0 +1,16 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_JIELAN_SIHUA_PASSAGE_V1
+through_run: 10554
+source_work: 新刻纂集紫微斗數捷覽
+chapter: 23
+evidence_class: PASSAGE_TRANSCRIPTION_JIELAN_WORK
+geng: 日武陰同
+ren: 梁紫左武
+resolution:
+  JIELAN_GENG: RESOLVED_NAMED_PROFILE
+  JIELAN_REN: RESOLVED_NAMED_PROFILE
+  GLOBAL_GENG: PROFILE_SPLIT
+  GLOBAL_REN: PROFILE_SPLIT
+universal_default: null
+canonical_promotion: false
+empirical_claim: false

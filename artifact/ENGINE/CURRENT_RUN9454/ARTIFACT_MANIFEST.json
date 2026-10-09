@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9454_DLR_BAZHUAN_BIEZE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9404,
+  "run_range": "9405-9454",
+  "current_pointer": 9454,
+  "next_pointer": 9455,
+  "phase": "C9_DLR_SPECIAL_PATH_CLOSURE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

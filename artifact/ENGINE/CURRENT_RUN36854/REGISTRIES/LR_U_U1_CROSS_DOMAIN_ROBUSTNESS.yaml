@@ -1,0 +1,22 @@
+run: 36854
+long_run: LR-U
+phase: U1_CROSS_DOMAIN_AND_SOURCE_CORRUPTION
+active_line: V0.24.x-DEV
+state: CHECKPOINT_DUE
+qualification:
+  legacy_cross_domain_replay: REQUIRED
+  materialized_operator_traceability: REQUIRED
+  source_profile_corruption_attacks: REQUIRED
+  caller_authority_override_attacks: REQUIRED
+  claim_boundary: REQUIRED
+  privacy_probe: REQUIRED
+  conflict_preservation: REQUIRED
+hard_boundaries:
+  unresolved_debts: 6
+  majority_vote: false
+  auto_execute: false
+  empirical_validation: false
+  release: false
+  canonical_promotion: false
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_U_U2_RUN36855

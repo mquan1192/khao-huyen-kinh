@@ -1,0 +1,17 @@
+status: SOURCE_DERIVED_GOLDEN_FIXTURES_V1
+source: 欽定協紀辨方書 月表 卷20-31
+fixture_type: HISTORICAL_RULE_REPRODUCTION
+note: Each fixture checks the transmitted 建除 label printed for 甲子 in that month table; it does not test empirical efficacy.
+fixtures:
+  - {month_index: 1, volume: 20, jie: 立春, ganzhi: 甲子, expected_jianchu: 開日}
+  - {month_index: 2, volume: 21, jie: 驚蟄, ganzhi: 甲子, expected_jianchu: 收日}
+  - {month_index: 3, volume: 22, jie: 清明, ganzhi: 甲子, expected_jianchu: 成日}
+  - {month_index: 4, volume: 23, jie: 立夏, ganzhi: 甲子, expected_jianchu: 危日}
+  - {month_index: 5, volume: 24, jie: 芒種, ganzhi: 甲子, expected_jianchu: 破日}
+  - {month_index: 6, volume: 25, jie: 小暑, ganzhi: 甲子, expected_jianchu: 執日}
+  - {month_index: 7, volume: 26, jie: 立秋, ganzhi: 甲子, expected_jianchu: 定日}
+  - {month_index: 8, volume: 27, jie: 白露, ganzhi: 甲子, expected_jianchu: 平日}
+  - {month_index: 9, volume: 28, jie: 寒露, ganzhi: 甲子, expected_jianchu: 滿日}
+  - {month_index: 10, volume: 29, jie: 立冬, ganzhi: 甲子, expected_jianchu: 除日}
+  - {month_index: 11, volume: 30, jie: 大雪, ganzhi: 甲子, expected_jianchu: 建日}
+  - {month_index: 12, volume: 31, jie: 小寒, ganzhi: 甲子, expected_jianchu: 閉日}

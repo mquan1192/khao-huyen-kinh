@@ -1,0 +1,20 @@
+run: 33554
+active_line: V0.22.x-DEV
+capabilities:
+  trach_nhat_future: {state: PROFILE_SPECIFIC_PRACTICAL_GATE, usable: true}
+  auspicious_date_person_site: {state: CONSTRAINT_AWARE_J2_J3_ORCHESTRATION, usable: true, historical_fallback: false, missing_hour_interpolation: false, partner_age_shortcut: false}
+  ziwei: {state: PROFILE_SPECIFIC_BOUNDED_OPERATOR, usable: true}
+  bazi: {state: PROFILE_SPECIFIC_BOUNDED_OPERATOR, usable: true}
+  bazi_ziwei_timing_synthesis: {state: PROFILE_PRESERVING_ORCHESTRATION, usable: true, majority_vote: false, empirical_forecast: false}
+  liuyao: {state: PROFILE_SPECIFIC_BOUNDED_OPERATOR, usable: true}
+  liuyao_question_routing: {state: BOUNDED_NO_AUTO_USEFUL_KIN_INFERENCE, usable: true}
+  meihua: {state: PROFILE_SPECIFIC_PARTIAL, usable: true}
+  feng_shui_bat_trach: {state: PROFILE_SPECIFIC_BOUNDED_OPERATOR, usable: true}
+  feng_shui_bounded_consultation: {state: BAT_TRACH_ADVISORY_WITH_EXECUTION_GATE, usable: true, resident_auto_minggua: false, auto_execute: false}
+  feng_shui_san_he: {state: PROFILE_SPECIFIC_INTERPRETIVE, usable: false}
+  feng_shui_xuan_kong: {state: SEMANTIC_ONLY, usable: false}
+  sequence_intelligence: {state: COMPUTATIONAL_ONLY_EMPIRICALLY_UNVALIDATED, usable: true, predictive_state: NO_RELIABLE_PREDICTIVE_SIGNAL, empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET}
+  unified_consultation: {state: CONSTRAINT_AWARE_Q2_PROFILE_SPECIFIC, usable: true, majority_vote: false, auto_execute: false}
+  personal_input_quality: {state: READY_WITH_EXPLICIT_UNCERTAINTY_CAP, usable: true}
+  privacy_minimized_trace: {state: READY_PERSON_AND_SITE, usable: true, raw_personal_input_persistence_default: false, exact_site_address_persistence_default: false}
+  historical_vietnam_calendar: {state: BLOCKED_BY_TABLE, usable: false, full_year_ready: 0}

@@ -1,0 +1,32 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+through_run: 14404
+factor: 伏社日
+capability_state: PROFILE_SPECIFIC
+inventory_effect:
+  candidate_labels_with_materialized_rule_body: 129/129
+  universal_executable_operators: NOT_CLAIMED
+profile:
+  id: XJBF_FUSHE_NEAREST_WU_CORRECTED_LIQIU_GENG_V1
+  sanfu:
+    initial: 夏至後第三庚
+    middle: 夏至後第四庚
+    final: 立秋後第一庚
+    summer_solstice_geng_inclusive: true
+    liqiu_geng_policy: SAME_DAY_INCLUSIVE
+  ershe:
+    rule: 春秋分前後近戊為社
+    tie_policy: RETURN_BOTH_AMBIGUOUS
+use_context:
+  rule: 沐浴忌伏社日
+  scope: named selection/use profile only
+sources:
+  - work: 推步捷例
+    witness: Wikisource transcription
+    passage_role: 三伏及二社 rule body with transmitted variant note
+  - work: 選擇紀要
+    witness: Wikisource transcription
+    passage_role: 二社/伏日 corroboration and bathing taboo
+claim_firewall:
+  historical_identity_universal: false
+  empirical_validity: false
+canonical_promotion: false

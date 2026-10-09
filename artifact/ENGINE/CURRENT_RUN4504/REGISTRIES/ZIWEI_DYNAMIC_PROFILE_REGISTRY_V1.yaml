@@ -1,0 +1,25 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+run_range: 4455-4504
+registry_id: ZIWEI_DYNAMIC_PROFILE_REGISTRY_V1
+profiles:
+  QUANSHU_WIKISOURCE_MAJOR_LIMIT_DIRECTION_V1:
+    source: 卷二/安大限訣
+    closure: EXECUTABLE_DIRECTION_ONLY
+    safeguard: does not silently infer first decadal age span
+  COMMON_BUREAU_AGE_DECADAL_PROFILE_V1:
+    source_tier: later_common_operational_profile
+    rule: first decade begins at bureau number age in 命宮, then ten years per palace
+    closure: EXECUTABLE_PROFILE_SEPARATE_FROM_QUANSHU_DIRECT
+  QUANSHU_WIKISOURCE_MINOR_LIMIT_V1:
+    source: 卷二/安小限訣
+    closure: EXECUTABLE_START_AND_DIRECTION
+  QUANSHU_WIKISOURCE_DOUJUN_V1:
+    source: 卷二/安斗君訣
+    closure: EXECUTABLE
+  QUANSHU_WIKISOURCE_FLOW_LUYANGTUO_V1:
+    source: 卷二/安流祿流羊流陀訣
+    closure: EXECUTABLE
+unresolved:
+  - 流月 full palace/state profile
+  - 流日 full palace/state profile
+  - 流時 full palace/state profile

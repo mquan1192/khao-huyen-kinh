@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6804_CROSS_WITNESS_OPERATOR_SIGNATURE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6754,
+  "run_range": "6755-6804",
+  "current_pointer": 6804,
+  "next_pointer": 6805,
+  "phase": "CROSS_WITNESS_OPERATOR_SIGNATURE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

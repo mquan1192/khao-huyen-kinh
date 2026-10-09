@@ -1,0 +1,11 @@
+run: 40154
+active_line: V0.25.x-DEV
+inherits: CURRENT_RUN39854/REGISTRIES/CAPABILITY_MATRIX_V25_RUN39854.yaml
+x1_release_robustness: CLOSED_VERIFIED
+x2_release_engineering: CLOSED_VERIFIED
+x3_grand_qualification_ix: CLOSED_VERIFIED
+bounded_release_scope: QUALIFIED_FOR_RC_DECISION
+unresolved_external_debts: 6
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

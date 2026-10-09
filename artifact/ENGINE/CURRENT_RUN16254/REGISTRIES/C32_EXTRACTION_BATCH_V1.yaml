@@ -1,0 +1,11 @@
+status: VERIFIED_ZERO_ELIGIBLE_PAGES
+through_run: 16254
+checked_sources:
+- R2200
+- A.1237
+- VHv.2814
+eligible_page_packets: 0
+machine_rows: 0
+full_year_ready: 0
+synthetic_rows: false
+canonical_promotion: false

@@ -1,0 +1,11 @@
+# INTEGRITY REPORT — RUN35654
+- S3 incremental: 30/30 PASS
+- Root-compatible cumulative: 4183/4183 PASS
+- Special Run4304: 8/8 PASS
+- Special Run4354: 10/10 PASS
+- Total cumulative: 4201/4201 PASS
+- Static/parse: 1038 Python / 134 JSON / 777 YAML PASS
+- Candidate fresh-unzip checksum: 5405/5405 PASS
+- Final metadata state: HANDOFF_VERIFIED → SAFE
+- Six unresolved debts preserved; no release/canonical promotion; empirical state unchanged.
+- Historical S3 registry remains frozen at CHECKPOINT_DUE/HANDOFF_REQUIRED; SAFE is recorded only in current continuity metadata.

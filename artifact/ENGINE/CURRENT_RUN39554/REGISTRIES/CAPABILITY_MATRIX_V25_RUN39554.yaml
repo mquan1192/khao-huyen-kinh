@@ -1,0 +1,25 @@
+run: 39554
+active_line: V0.25.x-DEV
+release_scope:
+  supported:
+    - primary_access_classification_gate
+    - primary_witness_matrix
+    - debt_closure_admissibility_gate
+    - cross_source_conflict_gate
+    - trach_nhat_bounded_subset
+    - san_he_bounded_classifier
+    - xuan_kong_temporal_semantics
+    - consultation_claim_firewall
+    - dataset_onboarding_gate
+  excluded:
+    - trach_nhat_full_60_day_table
+    - calendar_historical_conversion
+    - jielan_direct_1581_profile
+    - san_he_full_site_advisory
+    - xuan_kong_full_grid
+    - sequence_empirical
+x1_release_robustness: QUALIFIED_FAIL_CLOSED_18_OF_18
+bounded_release_scope_ready_for_x2: true
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

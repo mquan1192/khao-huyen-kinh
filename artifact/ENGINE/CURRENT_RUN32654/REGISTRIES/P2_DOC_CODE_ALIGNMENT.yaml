@@ -1,0 +1,44 @@
+run: 32654
+contract: LR_P_P2_DOC_CODE_ALIGNMENT_V1
+routes:
+  date_hour:
+    code: CURRENT_RUN32354/ORCHESTRATION/practical_source_operator_gate_p1.py
+    documented_state: EXECUTABLE_PROFILE_SPECIFIC
+    historical_calendar_fallback: false
+  ziwei_timing:
+    code:
+    - CURRENT_RUN27704/ZIWEI/annual_three_direction_k1.py
+    - CURRENT_RUN27754/ZIWEI/north_south_half_period_k1.py
+    - CURRENT_RUN27804/ZIWEI/timing_advice_guard_k1.py
+    documented_state: PROFILE_SPECIFIC_BOUNDED
+  bazi_timing:
+    code:
+    - CURRENT_RUN28004/BAZI/dayun_pillars_k2.py
+    - CURRENT_RUN28054/BAZI/xingyun_profile_k2.py
+    - CURRENT_RUN28104/BAZI/dayun_liunian_overlay_k2.py
+    documented_state: PROFILE_SPECIFIC_BOUNDED
+    universal_yongshen: false
+  liuyao_event:
+    code:
+    - CURRENT_RUN28304/LIUYAO/shi_ying_dynamic_k3.py
+    - CURRENT_RUN28354/LIUYAO/fushen_k3.py
+    - CURRENT_RUN28404/ORCHESTRATION/event_divination_synthesis_k3.py
+    documented_state: PROFILE_SPECIFIC_BOUNDED
+    witness_auto_merge: false
+  fengshui_bat_trach:
+    code: CURRENT_RUN29354/ORCHESTRATION/fengshui_v2_advisory_l3.py
+    documented_state: EXECUTABLE_BOUNDED
+  fengshui_san_he:
+    code: CURRENT_RUN29354/ORCHESTRATION/fengshui_v2_advisory_l3.py
+    documented_state: INTERPRETIVE_ONLY_OR_REVIEW_REQUIRED
+    auto_execute: false
+  fengshui_xuan_kong:
+    code: CURRENT_RUN29354/ORCHESTRATION/fengshui_v2_advisory_l3.py
+    documented_state: SEMANTIC_ONLY_OR_BLOCKED_BY_EPOCH_PROFILE
+    auto_execute: false
+hard_boundaries:
+- no silent profile substitution
+- no dependent-tradition majority vote
+- no probability from traditional signal
+- no guarantee claim
+- source body presence alone does not enable an operator

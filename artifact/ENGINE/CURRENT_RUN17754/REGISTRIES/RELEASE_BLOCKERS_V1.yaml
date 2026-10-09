@@ -1,0 +1,22 @@
+P0:
+- integrity
+- pointer
+- boot
+- overclaim
+- silent_fallback
+- firewall_bypass
+- provenance_loss
+- regression
+- chat_memory_dependency
+P1:
+- source_unavailable
+- operator_incomplete
+- precedence_ambiguity
+- historical_authority_insufficient
+- unsafe_missing_dependency
+P2:
+- optional_profile_expansion
+- corroboration
+- out_of_scope_completeness
+- real_dataset_for_nonpredictive_research_release
+policy: P1_DISABLED_MODULE_DOES_NOT_BLOCK_RELEASE

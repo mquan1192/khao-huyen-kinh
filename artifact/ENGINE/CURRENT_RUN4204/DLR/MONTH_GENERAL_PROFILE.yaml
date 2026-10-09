@@ -1,0 +1,17 @@
+status: CANDIDATE_EXECUTABLE_DATA_V1
+profile_id: DLR_MONTH_GENERAL_TRANSMITTED
+basis: solar_term_zhongqi_period
+source_note: 六壬指南 states each general after the corresponding 中氣; this registry does not calculate astronomical term instants.
+periods:
+  - {after: 雨水, general: 亥, name: 登明}
+  - {after: 春分, general: 戌, name: 河魁}
+  - {after: 穀雨, general: 酉, name: 從魁}
+  - {after: 小滿, general: 申, name: 傳送}
+  - {after: 夏至, general: 未, name: 小吉}
+  - {after: 大暑, general: 午, name: 勝光}
+  - {after: 處暑, general: 巳, name: 太乙}
+  - {after: 秋分, general: 辰, name: 天罡}
+  - {after: 霜降, general: 卯, name: 太沖}
+  - {after: 小雪, general: 寅, name: 功曹}
+  - {after: 冬至, general: 丑, name: 大吉}
+  - {after: 大寒, general: 子, name: 神後}

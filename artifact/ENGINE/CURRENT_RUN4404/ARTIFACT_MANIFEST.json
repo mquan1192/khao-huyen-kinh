@@ -1,0 +1,9 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN4404_CANDIDATE_DELTA",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent": "KHAO_HUYEN_KINH_FULL_HANDOFF_RUN4354_2026-09-08",
+  "run_range": "4355-4404",
+  "current_pointer": 4404,
+  "next_pointer": 4405,
+  "canonical_hierarchy_changed": false
+}

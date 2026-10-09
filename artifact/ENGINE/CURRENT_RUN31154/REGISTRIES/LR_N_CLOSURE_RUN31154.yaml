@@ -1,0 +1,18 @@
+run: 31154
+active_line: V0.20.x-DEV
+long_run: LR-N
+state: CLOSED_VERIFIED_PENDING_GUARDIAN
+capabilities:
+  multi_goal_routing: READY
+  consultation_dag: READY
+  countermeasure_planner: READY
+  risk_invalidation_fallback: READY
+  conflict_preservation: READY
+  privacy_redaction: READY
+  concise_audit_modes: READY
+policy:
+  majority_vote: false
+  guaranteed_outcomes: false
+  raw_personal_data_persistence: FORBIDDEN_BY_DEFAULT
+next_long_run: LR-O
+next_run: 31155

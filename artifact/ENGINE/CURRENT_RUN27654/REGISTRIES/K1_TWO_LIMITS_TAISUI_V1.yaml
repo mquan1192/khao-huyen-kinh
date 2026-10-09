@@ -1,0 +1,8 @@
+profile: ZIWEI_QUANSHU_TIMING_K1
+operator: TWO_LIMITS_TAISUI_COMPOSER
+sequence:
+  - evaluate_DA_XIAN_independently
+  - evaluate_XIAO_XIAN_independently
+  - evaluate_TAI_SUI_independently
+  - inspect_pairwise_and_joint_interaction
+hard_rule: no deterministic event conversion

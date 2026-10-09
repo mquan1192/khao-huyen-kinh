@@ -1,0 +1,18 @@
+run: 31754
+active_line: V0.21.x-DEV
+phase: O2_END_TO_END_QUALIFICATION
+scenarios:
+  - AUSPICIOUS_DATE
+  - PERSONAL_DESTINY
+  - QUESTION_DIVINATION
+  - FENGSHUI
+  - SEQUENCE_INTELLIGENCE
+  - MULTI_GOAL
+policy:
+  routing_required: true
+  input_gate_required: true
+  domain_boundary_required: true
+  majority_vote: false
+  guarantee_claims: false
+  ranking_is_probability: false
+  privacy_redaction_required: true

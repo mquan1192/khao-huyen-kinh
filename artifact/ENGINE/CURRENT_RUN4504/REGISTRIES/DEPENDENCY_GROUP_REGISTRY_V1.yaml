@@ -1,0 +1,10 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+run_range: 4455-4504
+registry_id: DEPENDENCY_GROUP_REGISTRY_V1
+purpose: prevent naive majority vote among dependent forecasting/symbolic methods
+examples:
+  NUM_FREQ_FAMILY: [frequency, recency_weighted_frequency, pair_frequency]
+  ZIWEI_SAME_WITNESS_FAMILY: [ziwei_natal_features, ziwei_aux_features, ziwei_dynamic_features]
+  CYCLE_SPECTRAL_FAMILY: [fft_peak, harmonic_variant]
+rule: one dependency group contributes at most one binary support unit in default support aggregation
+note: this is a conservative aggregation scaffold, not a calibrated ensemble

@@ -1,0 +1,5 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+composition: explicit capability labels
+strong_output: blocked if any required dependency partial/unknown
+empirical_claim: false
+guard: computational coverage is not predictive validation

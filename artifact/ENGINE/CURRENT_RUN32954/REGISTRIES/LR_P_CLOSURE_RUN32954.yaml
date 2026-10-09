@@ -1,0 +1,32 @@
+run: 32954
+long_run: LR-P
+range: 32055-32954
+active_line: V0.21.x-DEV
+state: CLOSED_VERIFIED
+subphases:
+  P1: PRACTICAL_SOURCE_OPERATOR_BOUNDARY
+  P2: DEEPER_OPERATOR_AND_DOC_CODE_ALIGNMENT
+  P3: CAPABILITY_DEBT_AND_END_TO_END_QUALIFICATION
+closed_practical_routes:
+- modern auspicious-date planning with partial/labeled hour layer
+- Ziwei named-profile timing
+- Bazi named-profile timing overlay
+- Liuyao named-witness event routing
+- Bat Trach bounded advisory
+non_executable_preserved:
+- historical Vietnam calendar
+- full 60-day hour source table
+- San He auto-execution
+- Xuan Kong epoch/flying-star auto-execution
+- empirical/predictive sequence claims
+hard_boundaries:
+- no missing-table interpolation
+- no historical-calendar silent fallback
+- no spouse-age/男女合婚 shortcut
+- no dependent-tradition majority vote
+- no software-test-to-empirical-validation promotion
+release_action: NONE
+canonical_promotion: false
+next_long_run: LR-Q
+next_run: 32955
+guardian: HANDOFF_VERIFIED

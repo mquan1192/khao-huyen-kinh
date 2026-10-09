@@ -1,0 +1,50 @@
+status: FENGSHUI_INHERITED_DEBT_SWEEP_C17_V1
+source_baseline: BASE_RUN2004/SYSTEMS/FENGSHUI.md
+epistemic_class: TRADITIONAL_RULE_AND_HISTORICAL_GENEALOGY_MIX_REQUIRES_SPLIT
+broad_approaches:
+- id: FORM
+  labels:
+  - 巒頭
+  - Form
+  capability: TAXONOMY_ONLY
+- id: LIQI
+  labels:
+  - 理氣
+  - Compass
+  capability: TAXONOMY_ONLY
+families:
+- name: 三合
+  state: NAMED_NOT_UNIFIED
+- name: 三元
+  state: NAMED_NOT_UNIFIED
+- name: 玄空
+  state: NAMED_NOT_UNIFIED
+- name: 飛星
+  state: NAMED_NOT_UNIFIED
+- name: 大卦
+  state: NAMED_NOT_UNIFIED
+- name: 八宅
+  state: NAMED_NOT_UNIFIED
+- name: 乾坤國寶
+  state: NAMED_NOT_UNIFIED
+- name: 分金
+  state: NAMED_NOT_UNIFIED
+historical_guards:
+- work: 宅經
+  claim: 24 directions = 10 stems + 12 branches + 乾艮坤巽
+  state: BASELINE_RULE
+- work: 宅經
+  claim: traditional Huangdi attribution
+  state: REJECTED_BY_SIKU_BASELINE
+- work: 葬書
+  claim: Guo Pu authorship
+  state: TRADITIONAL_ATTRIBUTION_SECURE_AUTHORSHIP_UNRESOLVED
+execution_decision: NO_GENERIC_FENGSHUI_ENGINE
+requirements_for_operator:
+- named_family
+- named_witness_or_profile
+- input_geometry_or_direction_contract
+- time_profile_if_applicable
+- explicit_formula_body
+preserved_conflict: Modern marketing taxonomy must not be projected backward as ancient
+  genealogy.

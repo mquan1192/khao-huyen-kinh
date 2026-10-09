@@ -1,0 +1,20 @@
+status: C24_RESILIENCE_GATE_V2
+through_run: 13954
+next_run: 13955
+failure_inputs:
+- MISSING_DATA
+- CORRUPTED_SOURCE
+- PARTIAL_TABLE
+- UNAVAILABLE_DEPENDENCY
+- FALLBACK_FAILURE
+policy:
+  silent_fallback: false
+  partial_table_as_full: false
+  corrupt_source_as_valid: false
+  missing_required_as_inferred: false
+countermeasures:
+  MISSING_DATA: MISSING_UNVERIFIED
+  CORRUPTED_SOURCE: QUARANTINE_SOURCE
+  PARTIAL_TABLE: BLOCK_FULL_YEAR_CAPABILITY
+  UNAVAILABLE_DEPENDENCY: BLOCK_DEPENDENT_OPERATOR
+  FALLBACK_FAILURE: STOP_FALLBACK_CHAIN

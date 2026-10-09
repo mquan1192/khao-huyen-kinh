@@ -1,0 +1,8 @@
+MODULES={
+ 'dlr':{'release_state':'ENABLED_PARTIAL_PROFILE_SPECIFIC','supported':{'SELECTED_SOURCE_BACKED_PREDICATES','SPECIAL_PATH_COMPOSITION_SUBSET'},'unsupported':{'ALL_64KE_COMPLETE','ALL_100BIFA_EXECUTABLE','UNRESOLVED_MULTI_MATCH'}},
+ 'taiyi':{'release_state':'ENABLED_PARTIAL_PROFILE_SPECIFIC','supported':{'ANNUAL_PALACE_SUBSET','JISHEN_SUBSET','EIGHT_STAGE_COMPOSER','RELATION_DIAGNOSTICS_SUBSET'},'unsupported':{'FULL_TIANMU_SEQUENCE','COMPLETE_HOST_GUEST_PLACEMENT','GENERALIZED_FULL_ENGINE'}}}
+def qualify(module,path):
+ x=MODULES.get(module)
+ if not x:return {'status':'UNKNOWN_MODULE_BLOCKED'}
+ if path in x['supported']:return {'status':'RELEASE_PATH_ALLOWED','release_state':x['release_state']}
+ return {'status':'UNSUPPORTED_OPERATOR_REJECTED'}

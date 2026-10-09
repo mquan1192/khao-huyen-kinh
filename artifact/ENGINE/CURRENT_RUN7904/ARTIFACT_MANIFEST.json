@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7904_CYCLE_ENGINE_V2",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7854,
+  "run_range": "7855-7904",
+  "current_pointer": 7904,
+  "next_pointer": 7905,
+  "phase": "CYCLE_ENGINE_V2",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

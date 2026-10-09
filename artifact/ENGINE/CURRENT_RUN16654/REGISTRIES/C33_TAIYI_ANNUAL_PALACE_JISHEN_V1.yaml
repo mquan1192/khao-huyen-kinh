@@ -1,0 +1,24 @@
+status: PROFILE_SPECIFIC_EXECUTABLE
+through_run: 16654
+work: 太乙金鏡式經
+witness_profile: 四庫全書 digital transcription
+source_rules:
+- '積太乙所在法: 24 small cycle; divide by 3; start palace 1, proceed through eight palaces,
+  do not use central 5'
+- '推計神所在法: mod 60; start 寅 and proceed reverse through twelve branches'
+counting_convention: ONE_BASED_算外_PROFILE
+palace_sequence:
+- 1
+- 2
+- 3
+- 4
+- 6
+- 7
+- 8
+- 9
+three_year_roles:
+- 治天
+- 治地
+- 治人
+tianmu_state: BLOCKED_BY_OPERATOR_SEQUENCE_EXTRACTION
+canonical_promotion: false

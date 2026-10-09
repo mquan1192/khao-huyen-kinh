@@ -1,0 +1,2 @@
+# Session Reconstruction — Run33554
+Boot from root `00_READ_ME_FIRST.md`, `ARTIFACT_MANIFEST.json`, `DEVELOPMENT/CURRENT_DEV_POINTER.yaml`, `HANDOFF/HORIZON_STATE_RUN32055_34754.yaml`, and `HANDOFF/COMPACT_CONTEXT_RUN33554.md`. Restore Context Guardian and special cwd runner contracts for Run4304/Run4354. LR-Q/Q2 is closed/verified. Next work is LR-Q/Q3 Run33555–33854. Preserve all six external evidence/operator debts. Active line remains 0.x DEV. Do not release or canonically promote. Empirical state remains `NO_RELIABLE_BASIS_NO_REAL_DATASET`.

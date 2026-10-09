@@ -1,0 +1,873 @@
+status: D1_FACTOR_REQUIREMENTS_RUN21404
+factor_count: 129
+factors:
+- factor: 丁日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 三合
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 不將
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_DIRECT_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_ganzhi
+- factor: 丑日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 乙日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 九坎
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 九焦
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 九空
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 五合
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 五墓
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 五富
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 五虛
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 五離
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 亥日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 伏社日
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_CONTEXT_EXECUTABLE
+  required_inputs:
+  - fushe_day_membership
+  - explicit_profile
+- factor: 伐日
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 八專
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 八風
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_DIRECT_EXECUTABLE
+  required_inputs:
+  - season
+  - day_ganzhi
+  - explicit_bafeng_profile
+- factor: 六儀
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 六合
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 兵吉
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 兵寶
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 兵禁
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 兵福
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 劫煞
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 十五日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+  - lunar_day
+- factor: 午日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 危日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 厭對
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_DIRECT_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_ganzhi
+- factor: 吉期
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 咸池
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四廢
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四忌
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四擊
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四相
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四窮
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 四耗
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 土府
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 土王用事後
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_DIRECT_EXECUTABLE
+  required_inputs:
+  - earth_ruling_after
+  - explicit_profile
+- factor: 土符
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 地囊
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 地火
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 執日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 大時
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 大煞
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 大耗
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 天倉
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天后
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天吏
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天喜
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 天巫
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 天徳
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天徳合
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天恩
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天火
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天狗
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 天賊
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天赦
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天醫
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 天願
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 天馬
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 子日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 守日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 官日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 定日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 寅日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 專日
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 小耗
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 巳日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 平日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 庚日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 建日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 往亡
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 復日
+  baseline_status: MATERIALIZED_CONTEXTUAL_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 成日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 招搖
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 收日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 時徳
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 普護
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月刑
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月厭
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月害
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月建
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月徳
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月徳合
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月恩
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月煞
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月破
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月空
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 月虛
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 朔
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+  - lunar_day
+- factor: 望日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+  - lunar_day
+- factor: 未日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 歸忌
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 死氣
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 死神
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 母倉
+  baseline_status: MATERIALIZED_CONTEXTUAL_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 民日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 滿日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 災煞
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 王日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 生氣
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 甲日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 申日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 益後
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 相日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 破日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 福徳
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 福生
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 續世
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 聖心
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 臨日
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 血忌
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_DIRECT_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_ganzhi
+- factor: 血支
+  baseline_status: NOT_MATERIALIZED
+  d1_operator_path: D1_ALIAS_EXECUTABLE
+  required_inputs:
+  - base_factor_state
+- factor: 解神
+  baseline_status: MATERIALIZED_XJBF_V3
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 觸水龍
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 辛日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 遊禍
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 酉日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 重日
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 閉日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 開日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 除日
+  baseline_status: MATERIALIZED_PARTIAL_V1
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 除神
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 陽徳
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 隂徳
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 驛馬
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 鳴吠
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+- factor: 鳴吠對
+  baseline_status: MATERIALIZED_XJBF_C17_V4
+  d1_operator_path: INHERITED_EXECUTABLE
+  required_inputs:
+  - month_index
+  - day_stem
+  - day_branch
+policy:
+- MISSING_REQUIRED_INPUT_DOES_NOT_EQUAL_FACTOR_ABSENCE
+- PROFILE_CONFLICT_REQUIRES_EXPLICIT_PROFILE
+- RULE_BODY_DOES_NOT_EQUAL_UNIVERSAL_OPERATOR
+canonical_promotion: false

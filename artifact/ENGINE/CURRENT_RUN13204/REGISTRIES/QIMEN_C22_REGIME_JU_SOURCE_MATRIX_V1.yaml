@@ -1,0 +1,135 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+work: 奇門法竅
+witness_profile: CTEXT_DIGITAL_TRANSCRIPTION_V1
+regime_evidence:
+  超神: 符頭 before exact 交節
+  接氣: exact 交節 before 符頭
+  正授: 符頭/交節 coincide
+yuan_rule:
+  UPPER: 子午卯酉
+  MIDDLE: 寅申巳亥
+  LOWER: 辰戌丑未
+ju_table:
+  冬至:
+    dun: YANG
+    UPPER: 1
+    MIDDLE: 7
+    LOWER: 4
+  小寒:
+    dun: YANG
+    UPPER: 2
+    MIDDLE: 8
+    LOWER: 5
+  大寒:
+    dun: YANG
+    UPPER: 3
+    MIDDLE: 9
+    LOWER: 6
+  立春:
+    dun: YANG
+    UPPER: 8
+    MIDDLE: 5
+    LOWER: 2
+  雨水:
+    dun: YANG
+    UPPER: 9
+    MIDDLE: 6
+    LOWER: 3
+  驚蟄:
+    dun: YANG
+    UPPER: 1
+    MIDDLE: 7
+    LOWER: 4
+  春分:
+    dun: YANG
+    UPPER: 3
+    MIDDLE: 9
+    LOWER: 6
+  清明:
+    dun: YANG
+    UPPER: 4
+    MIDDLE: 1
+    LOWER: 7
+  穀雨:
+    dun: YANG
+    UPPER: 5
+    MIDDLE: 2
+    LOWER: 8
+  立夏:
+    dun: YANG
+    UPPER: 4
+    MIDDLE: 1
+    LOWER: 7
+  小滿:
+    dun: YANG
+    UPPER: 5
+    MIDDLE: 2
+    LOWER: 8
+  芒種:
+    dun: YANG
+    UPPER: 6
+    MIDDLE: 3
+    LOWER: 9
+  夏至:
+    dun: YIN
+    UPPER: 9
+    MIDDLE: 3
+    LOWER: 6
+  小暑:
+    dun: YIN
+    UPPER: 8
+    MIDDLE: 2
+    LOWER: 5
+  大暑:
+    dun: YIN
+    UPPER: 7
+    MIDDLE: 1
+    LOWER: 4
+  立秋:
+    dun: YIN
+    UPPER: 2
+    MIDDLE: 5
+    LOWER: 8
+  處暑:
+    dun: YIN
+    UPPER: 1
+    MIDDLE: 4
+    LOWER: 7
+  白露:
+    dun: YIN
+    UPPER: 9
+    MIDDLE: 3
+    LOWER: 6
+  秋分:
+    dun: YIN
+    UPPER: 7
+    MIDDLE: 1
+    LOWER: 4
+  寒露:
+    dun: YIN
+    UPPER: 6
+    MIDDLE: 9
+    LOWER: 3
+  霜降:
+    dun: YIN
+    UPPER: 5
+    MIDDLE: 8
+    LOWER: 2
+  立冬:
+    dun: YIN
+    UPPER: 6
+    MIDDLE: 9
+    LOWER: 3
+  小雪:
+    dun: YIN
+    UPPER: 5
+    MIDDLE: 8
+    LOWER: 2
+  大雪:
+    dun: YIN
+    UPPER: 4
+    MIDDLE: 7
+    LOWER: 1
+terms: 24
+profile_scope: 奇門法竅; not universal Qimen identity
+canonical_promotion: false

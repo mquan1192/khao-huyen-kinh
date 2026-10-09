@@ -1,0 +1,14 @@
+run: 38354
+active_line: V0.25.x-DEV
+capabilities:
+  primary_witness_matrix: {state: ACTIVE, usable: true}
+  direct_facsimile_object_identity: {state: ACTIVE, usable: true}
+  trach_nhat_exact_anomaly_glyph_qa: {state: PENDING, usable: false}
+  trach_nhat_full_60_day_table: {state: BLOCKED_EXACT_ANOMALY_PAGE_QA, usable: false}
+  calendar_historical_conversion: {state: BLOCKED_TABLE_BYTES, usable: false}
+  jielan_direct_1581_repository_bytes: {state: BLOCKED, usable: false}
+  san_he_bounded_classifier: {state: ACTIVE_BOUNDED, usable: true}
+  san_he_full_advisory: {state: BLOCKED_PROFILE_CONFLICT, usable: false}
+  xuan_kong_temporal_semantics: {state: ACTIVE_SOURCE_SPECIFIC, usable: true}
+  xuan_kong_year_router_grid: {state: BLOCKED_EPOCH_OPERATOR, usable: false}
+  sequence_empirical: {state: NO_RELIABLE_BASIS_NO_REAL_DATASET, usable: false}

@@ -1,0 +1,26 @@
+run: 37454
+name: GRAND_QUALIFICATION_VIII
+active_line: V0.24.x-DEV
+horizon: RUN34755_37454
+state: PASS_CANDIDATE
+checks:
+  bounded_operator_traceability: PASS
+  source_profile_corruption_containment: PASS
+  claim_privacy_firewall: PASS
+  deterministic_dataset_freeze: PASS
+  nested_validation_readiness: PASS
+  synthetic_rehearsal_non_empirical: PASS
+  unresolved_debts_preserved: PASS
+  domain_conflicts_preserved: PASS
+  release_canonical_promotion_blocked: PASS
+  terminal_snapshot_frozen: PASS
+terminal_contract:
+  resolved_debt_count: 0
+  unresolved_debt_count: 6
+  domain_conflict_count: 5
+  majority_resolution: false
+  empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+  run37455_at_freeze: UNOPENED
+  next_horizon_approved_at_freeze: false
+  release: false
+  canonical_promotion: false

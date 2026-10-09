@@ -1,0 +1,32 @@
+run: 36554
+routes:
+  SAN_HE_BOUNDED_CLASSIFIER:
+    gateway_domain: san_he
+    gateway_operation: classify
+    source_profile: SIKU_QINGNANG_BOUNDED_CLASSIFIER_S3
+    evidence_file: CURRENT_RUN35654/SOURCE_EVIDENCE/S3_FENGSHUI_WITNESS_PROFILE_LEDGER.yaml
+    code_file: CURRENT_RUN35954/ORCHESTRATION/source_backed_operator_gateway_t1.py
+    advisory: false
+  XUAN_KONG_TEMPORAL_SEMANTIC:
+    gateway_domain: xuan_kong
+    gateway_operation: period_semantic
+    source_profile: MATAIQING_DILIBIANHUO_TEMPORAL_ENVELOPE_S3
+    evidence_file: CURRENT_RUN35654/SOURCE_EVIDENCE/S3_FENGSHUI_WITNESS_PROFILE_LEDGER.yaml
+    code_file: CURRENT_RUN35954/ORCHESTRATION/source_backed_operator_gateway_t1.py
+    advisory: false
+  TRACH_NHAT_VERIFIED_HOUR_SUBSET:
+    gateway_domain: trach_nhat_hour
+    gateway_operation: source_day
+    source_profile: XJBF_VOL32_HOUR_TABLE_J1_PARTIAL_TRANSCRIPTION
+    evidence_file: CURRENT_RUN26704/REGISTRIES/J1_VOL32_HOUR_TABLE_TRANSCRIPTION.yaml
+    qa_file: CURRENT_RUN35354/SOURCE_EVIDENCE/S2_FACSIMILE_QA_LEDGER.yaml
+    code_file: CURRENT_RUN26904/TRACH_NHAT/hour_table_j1.py
+    advisory: false
+blocked_routes:
+  - HISTORICAL_CALENDAR_TARGET_BYTES
+  - JIELAN_1581_TECHNICAL_OPERATOR
+  - XUAN_KONG_YEAR_ROUTER
+  - XUAN_KONG_FLYING_STAR_GRID
+  - TRACH_NHAT_FULL_60_DAY_TABLE
+  - SAN_HE_FULL_SITE_ADVISORY
+  - SEQUENCE_EMPIRICAL_FORECAST

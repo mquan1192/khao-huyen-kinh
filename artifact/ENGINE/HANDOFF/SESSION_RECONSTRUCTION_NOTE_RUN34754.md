@@ -1,0 +1,2 @@
+# Session Reconstruction — Run34754 TERMINAL
+Boot from root continuity files and `HANDOFF/COMPACT_CONTEXT_RUN34754.md`. The approved Run32055–34754 horizon is complete and verified. Preserve all profile/privacy/claim boundaries, six external debts, five domain conflicts, empirical no-real-dataset state and special cwd runners. Do not open Run34755 until the user explicitly approves a new horizon. No release or canonical promotion has occurred.

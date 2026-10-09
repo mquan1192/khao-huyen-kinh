@@ -1,0 +1,2 @@
+# C25.2 — Historical Vietnam Calendar
+R2200 bibliographic evidence describes 25 folios and 36 calendar pages, each page carrying ten years; it also preserves the 1849/1850 print-boundary uncertainty and known anomalous month lengths. A.1237 remains a manuscript requiring correction lineage. VHv.2814 is securely identified as the official 1918 Nguyễn calendar, 38 pages, but the discovery surface exposes metadata rather than the calendar page tables. Therefore zero machine rows remains the only honest state.

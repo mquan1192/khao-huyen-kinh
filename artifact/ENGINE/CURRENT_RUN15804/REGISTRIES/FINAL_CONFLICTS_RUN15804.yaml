@@ -1,0 +1,13 @@
+status: FINAL_CONFLICTS_PRESERVED
+through_run: 15804
+conflicts:
+  - {domain: ZIWEI, issue: leap_month_and_late_Zi_profiles, resolution: PROFILE_SPLIT}
+  - {domain: ZIWEI, issue: Fenggao_prior_doc_vs_current_code, resolution: VERSION_PROFILE_SPLIT}
+  - {domain: CALENDAR, issue: R2200_1849_1850_boundary, resolution: UNCERTAINTY_INTERVAL}
+  - {domain: DLR, issue: 100Bifa_numbering_witness_52, resolution: WITNESS_CONFLICT_PRESERVED}
+  - {domain: QIMEN, issue: regime_boundary_variants, resolution: PROFILE_SPLIT}
+  - {domain: QIZHENG, issue: Ziqi_28year_vs_29day_per_degree_transmissions, resolution: PROFILE_SPLIT}
+  - {domain: XJBF, issue: preserved_monthly_and_factor_variants, resolution: PROFILE_SPLIT}
+  - {domain: FENG_SHUI, issue: Zhaijing_24_route_label_vs_26_literal_tokens, resolution: WITNESS_PROFILE_SPLIT}
+silent_normalization: false
+canonical_promotion: false

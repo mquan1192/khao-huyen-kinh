@@ -1,0 +1,6 @@
+status: C29_VALIDATION_SPLIT_PROTOCOL_READY
+through_run: 15454
+sequence: [FROZEN_TRAIN, LOCKED_HOLDOUT, WALK_FORWARD, PROSPECTIVE]
+prospective_required_for_predictive_claim: true
+repeated_peeking_at_holdout: FORBIDDEN
+canonical_promotion: false

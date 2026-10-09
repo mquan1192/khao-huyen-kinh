@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN10404_OUTPUT_GUARD",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 10354,
+  "run_range": "10355-10404",
+  "current_pointer": 10404,
+  "next_pointer": 10405,
+  "phase": "C12_INTEGRATED_VALIDATION_PRODUCTION_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

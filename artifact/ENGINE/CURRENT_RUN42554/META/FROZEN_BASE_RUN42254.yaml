@@ -1,0 +1,7 @@
+run: 42254
+checkpoint_state: HANDOFF_VERIFIED
+guardian: SAFE
+aa1: CLOSED_VERIFIED
+total_regression: 4861/4861 PASS
+release_action: NONE
+canonical_promotion: false

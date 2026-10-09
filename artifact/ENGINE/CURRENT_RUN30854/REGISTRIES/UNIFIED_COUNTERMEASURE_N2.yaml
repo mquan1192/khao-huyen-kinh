@@ -1,0 +1,12 @@
+run: 30854
+active_line: V0.20.x-DEV
+capabilities:
+  action_evidence_gate: READY
+  practical_priority_model: READY
+  risk_invalidation_fallback: READY
+  cross_domain_conflict_preservation: READY
+policy:
+  majority_vote: false
+  guaranteed_outcomes: false
+  unsupported_remedies: BLOCK
+  irreversible_action_on_unresolved_conflict: DEFER

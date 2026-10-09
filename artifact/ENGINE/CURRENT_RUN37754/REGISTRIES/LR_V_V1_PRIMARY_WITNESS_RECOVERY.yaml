@@ -1,0 +1,21 @@
+run: 37754
+long_run: LR-V
+phase: V1_PRIMARY_WITNESS_RECOVERY
+active_line: V0.25.x-DEV
+state: CHECKPOINT_DUE
+acceptance:
+  direct_scan_metadata_route: REQUIRED
+  independent_scan_route: REQUIRED
+  transcription_vs_facsimile_separation: REQUIRED
+  ocr_vs_exact_glyph_separation: REQUIRED
+  no_silent_normalization: REQUIRED
+  historical_fixture_drift_repaired: REQUIRED
+hard_boundaries:
+  full_60_day_operator_without_exact_anomaly_qa: false
+  historical_calendar_cross_period_substitution: false
+  jielan_derivative_equals_direct_1581_primary: false
+  release: false
+  canonical_promotion: false
+  empirical_promotion: false
+guardian_target: HANDOFF_REQUIRED
+next_after_verified: LR_V_V2_RUN37755

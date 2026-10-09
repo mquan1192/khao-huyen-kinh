@@ -1,0 +1,19 @@
+run: 38054
+active_line: V0.25.x-DEV
+horizon: RUN37455_40154
+phase: LR_V_V2
+run38055_at_freeze: UNOPENED
+guardian_at_freeze: HANDOFF_REQUIRED
+v2_incremental: 30/30 PASS
+root_compatible_regression: 4423/4423 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4441/4441 PASS
+static_prepackage: {python: 1070, json: 134, yaml: 822}
+unresolved_debt_count: 6
+resolved_debt_count: 0
+release: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+calendar_access_state: IDENTIFIERS_SEPARATED_TABLE_BYTES_STILL_BLOCKED
+jielan_access_state: CATALOG_DERIVATIVE_CONFIRMED_DIRECT_REPOSITORY_BYTES_BLOCKED

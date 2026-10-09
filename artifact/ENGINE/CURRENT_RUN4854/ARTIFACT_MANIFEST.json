@@ -1,0 +1,12 @@
+{
+  "artifact": "Khảo Huyền Kinh candidate delta",
+  "run": 4854,
+  "phase": "P2",
+  "status": "CANDIDATE",
+  "next_run": 4855,
+  "expected_tests": 13,
+  "files": [
+    "SEQUENCE",
+    "VALIDATION"
+  ]
+}

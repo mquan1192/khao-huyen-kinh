@@ -1,0 +1,24 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+run_range: 4355-4404
+profile_id: QUANSHU_TRANSCRIPTION_RECONSTRUCTED_CROSSCHECK_V1
+epistemic_class: TRADITIONAL_RULE
+scan_verified: false
+operator: ZW_ZIWEI_SEED_FROM_BUREAU_LUNAR_DAY
+inputs: [five_element_bureau, lunar_day]
+output: ziwei_palace_branch
+source_layers:
+  - witness: ZW_QUANSHU_WIKISOURCE_VOL2_TRANSCRIPTION
+    role: primary_accessible_transcription
+    locator: 紫微斗數全書/卷二, 五局紫微 tables
+  - witness: YOUYILU_CTEXT_TRANSCRIPTION
+    role: later_textual_crosscheck
+    locator: 春在堂全書·游藝錄 紫微斗數篇 table
+  - witness: MODERN_TABLE_CROSSCHECKS
+    role: secondary_consistency_check
+raw_conflicts:
+  - conflict_id: ZW_SEED_WOOD3_DAY5_TRANSCRIPTION
+    raw_issue: 木三局 diagram duplicates 初九 at 寅 while 初九 also occurs at 辰, leaving 初五 absent.
+    reconstructed_value: 寅
+    status: RECONSTRUCTED_NOT_SCAN_VERIFIED
+    safeguard: raw profile remains non-executable for ambiguous cell; reconstruction requires explicit profile id.
+closure: EXECUTABLE_RECONSTRUCTED_PROFILE_ONLY

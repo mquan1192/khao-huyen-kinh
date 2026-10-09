@@ -1,0 +1,42 @@
+{
+  "artifact": "KHAO_HUYEN_KINH",
+  "package_revision": "RC1-STANDALONE-PRIVATE-CHAT-R2",
+  "release_version": "0.26.0-rc1",
+  "purpose": "single-ZIP private-chat cold boot",
+  "self_contained": true,
+  "required_external_files": [],
+  "required_prior_conversation": false,
+  "required_sibling_artifacts": [],
+  "boot_command": "init Khảo Huyền Kinh",
+  "boot_entrypoints": [
+    "00_READ_ME_FIRST.md",
+    "INIT_KHAO_HUYEN_KINH.md",
+    "AUTO_BOOT.json",
+    "BOOT/00_BOOTSTRAP.md"
+  ],
+  "engine": {
+    "path": "ENGINE",
+    "terminal_run": 42854,
+    "embedded_checksum_entries": 5856,
+    "immutable": true
+  },
+  "authority": {
+    "stable_release": false,
+    "canonical_promotion": false,
+    "predictive_claim": false,
+    "empirical_state": "NO_RELIABLE_BASIS_NO_REAL_DATASET"
+  },
+  "optional_external_persona_interface": {
+    "schema": "EXTERNAL_PERSONA_ATTACH_A1",
+    "project_id": "KHAO_HUYEN_KINH",
+    "default_provider": "HOST_NATIVE",
+    "payload_bundled": false,
+    "requires_separate_zip": true,
+    "requires_explicit_bind": true,
+    "owner_authentication": "NOT_IMPLEMENTED",
+    "domain_mutation": false,
+    "loader": "EXTERNAL_PERSONA/attachment_loader.py",
+    "contract": "EXTERNAL_PERSONA/ATTACH_CONTRACT.md",
+    "optional": true
+  }
+}

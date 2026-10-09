@@ -1,0 +1,2 @@
+# Research Note — Run9155–9204
+Session research requires R2200 to be partitioned rather than treated as one homogeneous historical series: the section around 1849/1850 needs reverification and later years are described as projected/precomputed. VHv.2814 (1918) is an identified official annual print (session record: 38 pages), but identification alone does not make it a machine-transcribed full-year table.

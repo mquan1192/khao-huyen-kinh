@@ -1,0 +1,23 @@
+registry_id: TRIAL_LEDGER_V1
+status: NEW_KNOWLEDGE_CANDIDATE
+purpose: Count all searched hypotheses/variants so attractive survivors are not evaluated as if they were the only trial.
+entry_fields:
+  - trial_id
+  - parent_hypothesis_id
+  - created_at
+  - dataset_snapshot_id
+  - feature_set_ids
+  - hyperparameters
+  - training_window
+  - holdout_window
+  - outcome_status
+  - metrics
+  - rejection_reason
+rules:
+  - never_delete_negative_or_failed_trial
+  - never_reuse_holdout_as_training_without_new_holdout_generation
+  - candidate_promoted_only_after_frozen_out_of_sample_gate
+  - symbolic_and_statistical_trials_share_the_same_trial_accounting
+note: >-
+  Multiple-testing corrections are metric/problem-specific. The ledger is an infrastructure prerequisite,
+  not itself a universal correction formula.

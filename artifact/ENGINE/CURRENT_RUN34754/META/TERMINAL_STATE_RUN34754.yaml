@@ -1,0 +1,12 @@
+run: 34754
+state: TERMINAL_CHECKPOINT_TARGET
+active_line: V0.23.x-DEV
+horizon: RUN32055_34754
+horizon_terminal: true
+next_run: 34755
+run34755_opened: false
+next_horizon_approved: false
+release_action: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+guardian_target: HANDOFF_VERIFIED_SAFE_NEW_CHAT_READY

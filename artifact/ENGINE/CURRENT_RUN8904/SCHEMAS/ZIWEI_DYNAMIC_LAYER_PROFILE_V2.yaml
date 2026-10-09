@@ -1,0 +1,14 @@
+schema_id: ZIWEI_DYNAMIC_LAYER_PROFILE_V2
+status: NEW_KNOWLEDGE_CANDIDATE
+required_dimensions:
+  - layer
+  - construction_rule
+  - source_layer
+  - boundary_policy
+  - provenance
+rules:
+  - evaluation_or_interpretation_mention_is_not_a_construction_rule
+  - child_layer_cannot_be_historically_promoted_from_parent_heading_alone
+  - leap_month_policy_is_explicit
+  - late_zi_day_boundary_policy_is_explicit
+  - boundary_policy_mismatch_means_profile_split_even_when_labels_match

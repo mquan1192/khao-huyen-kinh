@@ -1,0 +1,6 @@
+status: LONG_RUN_RUN8655_10454_CLOSED_CANDIDATE_WITH_PRESERVED_GAPS
+current_pointer: 10454
+next_pointer: 10455
+continuation_state: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+canonical_hierarchy_changed: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

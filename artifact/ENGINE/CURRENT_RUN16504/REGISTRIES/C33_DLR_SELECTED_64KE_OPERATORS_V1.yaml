@@ -1,0 +1,19 @@
+status: SELECTED_RULE_BODIES_EXECUTABLE
+through_run: 16504
+work: 六壬大全
+witness_profile: 四庫全書 digital transcription
+operators:
+- name: 元首課
+  volume: 7
+  predicate: exactly one upper-controls-lower among lessons; other lessons no control
+  state: PROFILE_SPECIFIC_EXECUTABLE_CORE_PREDICATE
+- name: 官爵課
+  volume: 8
+  predicate: 驛馬 and 印綬(天魁/太常) initial/transmission composition with subject relevance
+  state: PROFILE_SPECIFIC_EXECUTABLE_CORE_PREDICATE
+- name: 殃咎課
+  volume: 10
+  predicate: recursive control / spirit-general conflict / stem-branch tomb path
+  state: PROFILE_SPECIFIC_EXECUTABLE_CORE_PREDICATE
+64ke_full: false
+canonical_promotion: false

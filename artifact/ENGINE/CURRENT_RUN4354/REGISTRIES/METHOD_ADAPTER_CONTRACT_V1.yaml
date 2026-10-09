@@ -1,0 +1,30 @@
+registry_id: METHOD_ADAPTER_CONTRACT_V1
+status: NEW_KNOWLEDGE_CANDIDATE
+interface:
+  required_metadata:
+    - method_id
+    - adapter_version
+    - profile_id
+    - witness_or_method_provenance
+    - required_context_fields
+    - output_feature_schema
+  compute_contract:
+    input: [observation, temporal_context, optional_person_context, method_profile]
+    output:
+      features: key_value_map
+      provenance: structured_refs
+      warnings: list
+      epistemic_class: one_of_[TRADITIONAL_RULE,COMPUTATIONAL_FACT,EMPIRICAL_CLAIM]
+  restrictions:
+    - adapter_cannot_label_its_raw_score_as_probability_without_calibration
+    - profile_id_must_never_be_dropped_from_feature_identity
+    - disputed_witness_readings_must_remain_distinct_profiles
+planned_adapters:
+  - ZIWEI_FEATURE_ADAPTER
+  - NUMEROLOGY_ADAPTER
+  - GANZHI_CALENDAR_ADAPTER
+  - MEIHUA_ADAPTER
+  - DALIUREN_ADAPTER
+  - JIUGONG_ADAPTER
+  - QIMEN_ADAPTER
+  - TAIYI_ADAPTER

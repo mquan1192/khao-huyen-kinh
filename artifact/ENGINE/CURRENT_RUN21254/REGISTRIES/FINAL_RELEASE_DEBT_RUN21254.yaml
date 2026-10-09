@@ -1,0 +1,27 @@
+release_blocking_debt: []
+external_or_post_release_debt:
+  historical_calendar:
+    - R2200_page_table_bytes
+    - A1237_page_table_bytes
+    - VHv2814_page_table_bytes
+  ziwei:
+    - Jielan_1581_direct_page_facsimile
+    - remaining_historical_dynamic_rule_bodies
+  dlr:
+    - remaining_64ke_predicates
+    - remaining_100bifa_predicates
+    - source_precedence_for_multi_match
+  taiyi:
+    - full_Tianmu_sequence
+    - Shiji_derivation_fixtures
+    - complete_host_guest_counts_and_general_placements
+  qizheng:
+    - absolute_epoch
+    - calendar_profile
+    - coordinate_frame
+    - mansion_degree_profile
+  feng_shui:
+    - additional_family_specific_profiles_optional
+  empirical:
+    - immutable_real_dataset
+policy: POST_RELEASE_DEBT_MUST_NOT_BE_RELABELED_AS_RELEASE_FAILURE_WHEN_AFFECTED_PATH_IS_DISABLED_OR_EXPLICITLY_PROFILE_BOUNDED

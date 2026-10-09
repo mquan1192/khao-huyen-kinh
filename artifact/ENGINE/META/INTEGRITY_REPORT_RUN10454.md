@@ -1,0 +1,24 @@
+# Integrity Report — Run10454
+
+- package state: **HANDOFF_VERIFIED → NEW_CHAT_READY/SAFE**
+- through run: **Run10454 CANDIDATE**
+- numeric next pointer: **Run10455**
+- continuation state: **REPLAN_REQUIRED_AFTER_APPROVED_HORIZON**
+- next major horizon: **NOT APPROVED**
+- reconstruction disclosure: C9–C12 were continuity-reconstructed on the verified FULL Run9254 base from session-recorded accepted outcomes after the prior ephemeral worktree was no longer fully mounted; unsupported source passages, operator bodies, empirical results, and historical identities were not invented
+- Run9254 baseline byte check before finalization: **930/931 PASS**; sole expected mismatch was root `00_READ_ME_FIRST.md` because the active pointer advanced to Run10454; no baseline code/test bytes were altered
+- pre-pack static parse: **Python 281 / JSON 130 / YAML 167 PASS**
+- C9–C12 incremental regression: **288/288 PASS**
+- cumulative regression before packaging: **1533/1533 PASS**
+- ZIP structural integrity: **PASS**
+- fresh-unzip SHA-256 verification: **1392/1392 PASS** on the pre-final-sign package
+- fresh-unzip static parse: **Python 281 / JSON 130 / YAML 167 PASS**
+- fresh-unzip cumulative regression: **1533/1533 PASS**
+- final-sign procedure: this report was updated only after successful fresh-unzip verification; checksum manifest was regenerated afterward; final package is re-zipped and checksum-tested once more
+- historical calendar: `FULL_YEAR_READY=0`; conversion `BLOCKED_ON_TABLE_EXTRACTION`
+- empirical state: `NO_RELIABLE_BASIS_NO_REAL_DATASET`
+- C9: `CLOSED_CANDIDATE_WITH_PRESERVED_OPERATOR_GAPS`
+- C10: `CLOSED_CANDIDATE_WITH_PRESERVED_SOURCE_OPERATOR_GAPS`
+- C11: `CLOSED_INFRASTRUCTURE_READY_BLOCKED_NO_REAL_DATASET`
+- C12: `CLOSED_CANDIDATE_PRODUCTION_HARDENED`
+- canonical hierarchy: unchanged

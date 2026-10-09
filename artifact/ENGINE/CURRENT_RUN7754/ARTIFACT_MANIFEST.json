@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7754_C3_MULTI_METHOD_CLOSURE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 7704,
+  "run_range": "7705-7754",
+  "current_pointer": 7754,
+  "next_pointer": 7755,
+  "phase": "C3_MULTI_METHOD_CLOSURE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

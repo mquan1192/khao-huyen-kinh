@@ -1,0 +1,3 @@
+# Session Reconstruction Note — Run19454
+
+Cold boot from root `00_READ_ME_FIRST.md`, `ARTIFACT_MANIFEST.json`, this note, `COMPACT_CONTEXT_RUN19454.md`, Guardian/progress contracts, closed release plan, versioned release metadata under `RELEASE/V1_0_0/`, final release capability/debt/conflict registries under `CURRENT_RUN19454/REGISTRIES/`, and the release checksum manifest. Preserve canonical-promotion=false, admin-approved=false, predictive-claim=false, Historical Calendar disabled, and all profile-specific/partial limitations. Do not open Run19455 until a new horizon is explicitly planned and approved.

@@ -1,0 +1,38 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_SIHUA_CONFLICT_V3
+through_run: 8854
+profiles:
+  QUANSHU_WIKISOURCE_RECEIVED:
+    source: 紫微斗數全書_卷二_Wikisource
+    evidence_class: RECEIVED_TEXT_TRANSCRIPTION
+    geng: 日武陰同
+    ren: 梁紫府武
+    status: RESOLVED_WITHIN_RECEIVED_PROFILE
+  QUANJI_REPORTED_VARIANT:
+    source: secondary_comparison_of_全集_vs_全書
+    evidence_class: SECONDARY_COMPARISON
+    geng: 陽武陰同
+    ren: 梁紫左武
+    status: REPORTED_VARIANT_NOT_PRIMARY_WITNESS
+  JIELAN_1581:
+    source: 新刻纂集紫微斗數捷覽四卷_1581
+    evidence_class: TABLE_OF_CONTENTS_OR_BIBLIOGRAPHIC_ONLY_FOR_THIS_OPERATOR
+    geng: UNOBSERVED
+    ren: UNOBSERVED
+    status: BLOCKED_PRIMARY_PASSAGE
+conflicts:
+  GENG_KE_JI:
+    state: PROFILE_SPLIT
+    variants: [陰同, 同陰]
+    note: first two positions agree at 太陽/武曲; 科忌 positions differ
+  REN_KE:
+    state: PROFILE_SPLIT
+    variants: [左, 府]
+    note: 祿權忌 agree in compared profiles; 化科 differs
+historical_attribution_guard:
+  phrase_jielan_modern_textbook_representation:
+    allowed_as: DERIVED_OR_MODERN_PROFILE_LABEL
+    forbidden_as: EVIDENCE_OF_1581_RULE_BODY
+universal_default: NONE
+canonical_promotion: false
+empirical_claim: false

@@ -1,0 +1,5 @@
+# Compact Context — Khảo Huyền Kinh through Run15854
+
+The approved Run14055–15854 horizon is closed. C25 burned down critical debt without forcing blocked domains; XJBF 伏社 gained a named-profile operator and candidate rule-body inventory reached 129/129 without claiming 129 universal operators. C26 added profile-bound operators/gates for XJBF, Qizheng, DLR, Taiyi and Ziwei. C27 added dependency-aware, conflict-safe, non-probabilistic composition. C28 added historical temporal/jurisdiction, uncertainty, witness-lineage and no-fallback routing while Historical Vietnam Calendar remains BLOCKED_BY_TABLE / FULL_YEAR_READY=0. C29 created empirical-readiness contracts only; no real immutable dataset exists. C30 added adversarial fail-closed qualification, Claim Firewall V3, overclaim detection, Production Readiness Matrix V3 and terminal debt/conflict audit.
+
+Final capability labels remain explicit and non-binary. Empirical state remains NO_RELIABLE_BASIS_NO_REAL_DATASET. No canonical promotion occurred. Run15855 is unopened and requires a newly approved plan.

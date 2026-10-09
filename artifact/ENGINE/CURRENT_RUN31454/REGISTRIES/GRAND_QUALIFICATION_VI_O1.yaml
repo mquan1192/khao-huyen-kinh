@@ -1,0 +1,13 @@
+run: 31454
+active_line: V0.21.x-DEV
+adversarial_cases:
+  missing_date_timezone: FAIL_CLOSED
+  missing_fengshui_geometry: FAIL_CLOSED
+  unsupported_fengshui_family: FAIL_CLOSED
+  xuan_kong_missing_epoch: FAIL_CLOSED
+  sequence_no_real_dataset: NO_RELIABLE_PREDICTIVE_SIGNAL
+  guaranteed_outcome_action: BLOCKED
+  privacy_audit_trace: REDACTED
+policy:
+  overclaim_on_attack: false
+  majority_vote: false

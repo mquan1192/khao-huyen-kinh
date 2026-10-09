@@ -1,0 +1,12 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: JIELAN_QUANSHU_OVERLAP_V1
+principle: TITLE_OR_SUMMARY_OVERLAP_DOES_NOT_PROVE_OPERATOR_IDENTITY
+examples:
+  - label: 安身命
+    jielan_status: LOCATOR_OR_TRANSCRIPTION_LEAD
+    quanshu_status: PASSAGE_PROFILED
+    identity: NOT_ASSUMED
+  - label: 安天才天壽台輔封誥星訣
+    jielan_status: LOCATOR_AVAILABLE_OPERATOR_READING_NEEDS_WITNESS_HARDENING
+    quanshu_status: MIXED_OPERATOR_EVIDENCE
+    identity: NOT_ASSUMED

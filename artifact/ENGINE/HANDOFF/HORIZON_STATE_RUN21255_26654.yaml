@@ -1,0 +1,23 @@
+horizon: RUN21255_26654
+approved: true
+active_line: V0.15.x-DEV
+through_run: 26654
+next_run: 26655
+state: TERMINAL_VERIFIED_NEW_CHAT_READY
+continuation: REPLAN_REQUIRED_AFTER_APPROVED_HORIZON
+cycles:
+  LR_D: CLOSED_VERIFIED
+  LR_E: CLOSED_VERIFIED
+  LR_F: CLOSED_VERIFIED
+  LR_G: CLOSED_VERIFIED
+  LR_H: CLOSED_VERIFIED
+  LR_I_I1: CLOSED_VERIFIED
+  LR_I_I2: CLOSED_VERIFIED
+  LR_I_I3: CLOSED_VERIFIED
+guardian: HANDOFF_VERIFIED_TO_NEW_CHAT_READY_SAFE
+primary_environment: GPT_CHAT
+work_policy: FALLBACK_ONLY
+canonical_promotion: false
+release_action: NONE
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+run26655_opened: false

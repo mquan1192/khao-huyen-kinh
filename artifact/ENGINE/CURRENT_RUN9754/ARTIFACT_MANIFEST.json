@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9754_TAIYI_TEMPORAL",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9704,
+  "run_range": "9705-9754",
+  "current_pointer": 9754,
+  "next_pointer": 9755,
+  "phase": "C10_QIMEN_TAIYI_QIZHENG_SOURCE_MATERIALIZATION",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

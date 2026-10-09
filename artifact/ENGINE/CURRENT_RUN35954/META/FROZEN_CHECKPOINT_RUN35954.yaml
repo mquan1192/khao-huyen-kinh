@@ -1,0 +1,17 @@
+run: 35954
+active_line: V0.24.x-DEV
+horizon: RUN34755_37454
+phase: LR_T_T1
+run35955_at_freeze: UNOPENED
+guardian_at_freeze: HANDOFF_REQUIRED
+t1_incremental: 30/30 PASS
+root_compatible_regression: 4213/4213 PASS
+special_run4304: 8/8 PASS
+special_run4354: 10/10 PASS
+total_regression: 4231/4231 PASS
+static_prepackage: {python: 1042, json: 134, yaml: 781}
+resolved_full_debt_count: 0
+unresolved_debt_count: 6
+release: NONE
+canonical_promotion: false
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

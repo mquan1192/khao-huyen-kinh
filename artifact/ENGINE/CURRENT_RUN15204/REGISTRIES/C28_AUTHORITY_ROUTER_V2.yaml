@@ -1,0 +1,7 @@
+status: C28_AUTHORITY_ROUTER_V2_READY
+through_run: 15204
+required_keys: [jurisdiction, year, authority_profile]
+fallbacks_forbidden: [MODERN_DEFAULT, QING_DEFAULT, NEIGHBORING_JURISDICTION]
+missing_authority_result: BLOCKED_BY_AUTHORITY
+calendar_table_missing_result: BLOCKED_BY_TABLE
+canonical_promotion: false

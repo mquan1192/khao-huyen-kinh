@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9604_QIMEN_CORE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9554,
+  "run_range": "9555-9604",
+  "current_pointer": 9604,
+  "next_pointer": 9605,
+  "phase": "C10_QIMEN_TAIYI_QIZHENG_SOURCE_MATERIALIZATION",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

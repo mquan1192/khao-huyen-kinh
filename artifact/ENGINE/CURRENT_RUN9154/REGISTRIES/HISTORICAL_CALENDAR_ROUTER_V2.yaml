@@ -1,0 +1,10 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: HISTORICAL_CALENDAR_ROUTER_V2
+through_run: 9154
+rules:
+  parallel_authorities_require_jurisdiction: true
+  qing_fallback: false
+  modern_vietnamese_fallback: false
+  unknown_jurisdiction: AMBIGUOUS_JURISDICTION
+  zero_ready_tables: TABLE_NOT_READY
+historical_conversion_enabled: false

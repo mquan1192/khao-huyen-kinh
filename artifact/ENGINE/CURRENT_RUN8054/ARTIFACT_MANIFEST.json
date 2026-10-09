@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8054_FROZEN_FORECAST_ARTIFACT_V2",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8004,
+  "run_range": "8005-8054",
+  "current_pointer": 8054,
+  "next_pointer": 8055,
+  "phase": "FROZEN_FORECAST_ARTIFACT_V2",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

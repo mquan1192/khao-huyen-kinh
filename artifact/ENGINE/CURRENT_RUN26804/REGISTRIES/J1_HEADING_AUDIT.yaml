@@ -1,0 +1,7 @@
+source: Wikisource transcription / 卷32
+expected_sequence_rule: sexagenary 60-cycle
+observed_heading_issue:
+  missing: 壬子
+  unexpected_source_heading: 巳亥
+  expected_at_position: 己亥
+interpretation: TRANSCRIPTION_AUDIT_ONLY

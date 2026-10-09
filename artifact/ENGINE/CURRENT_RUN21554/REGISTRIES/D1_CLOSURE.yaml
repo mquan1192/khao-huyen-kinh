@@ -1,0 +1,24 @@
+run: 21554
+cycle: LR-D/D1
+state: CLOSED_VERIFIED
+scope: XJBF factor execution completion
+inventory:
+  candidate_labels: 129
+  rule_bodies: 129
+  universal_operator_claim: false
+deltas:
+- unified factor envelope
+- Bafeng profile split
+- Fushe named profile operator
+- Tuwang 18-day-before-Sili operator
+- provenance/fail-closed requirements
+remaining_for_D2:
+- compute balance/strength class from active factor combination
+- implement six-level adjudication
+- action-specific publication suppression/propagation
+- date ranking
+empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
+canonical_promotion: false
+next_run: 21555
+next_phase: LR-D/D2
+guardian: HANDOFF_VERIFIED_TO_SAFE

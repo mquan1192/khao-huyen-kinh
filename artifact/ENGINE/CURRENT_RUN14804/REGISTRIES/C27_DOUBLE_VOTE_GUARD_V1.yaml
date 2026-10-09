@@ -1,0 +1,6 @@
+status: C27_DOUBLE_VOTE_GUARD_READY
+through_run: 14804
+duplicate_dimensions: [work, witness, profile, dataset, derived_from]
+action: COLLAPSE_TO_COMPONENT_AND_PRESERVE_MEMBERS
+weight_boost_from_duplicate_count: FORBIDDEN
+canonical_promotion: false

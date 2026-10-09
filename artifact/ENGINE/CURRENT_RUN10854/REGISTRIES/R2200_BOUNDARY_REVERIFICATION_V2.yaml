@@ -1,0 +1,12 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: R2200_BOUNDARY_REVERIFICATION_V2
+through_run: 10854
+source_description: 1850 print; secondary specialist description says 1544–1850 used
+  contemporaneously and 1850–1903 projected
+resolution:
+  pre_1850: RETROSPECTIVE_OR_HISTORICAL_TABLE
+  year_1850: TRANSITION_WORDING_OVERLAP_REQUIRES_PAGE_LEVEL_CHECK
+  post_1850: PROJECTED_OR_PRECOMPUTED_TABLE
+prior_1849_1850_uncertainty: NARROWED_TO_1850_TRANSITION
+canonical_promotion: false
+empirical_claim: false

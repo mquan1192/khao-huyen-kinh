@@ -1,0 +1,10 @@
+{
+  "release_type": "research_handoff",
+  "version": "handoff-2026-09-06-r123",
+  "status": "COLD_BOOT_READY",
+  "notes": [
+    "Contains research/design state only.",
+    "Does not modify canonical Huyền Cơ Giới hierarchy.",
+    "Run 124–151 were planned but not executed."
+  ]
+}

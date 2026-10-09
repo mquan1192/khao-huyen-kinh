@@ -1,0 +1,22 @@
+status: C17_CROSS_METHOD_PROVENANCE_NEGATIVE_CONTROL_V1
+methods:
+  XJBF:
+    required:
+    - work
+    - volume_or_section
+    - profile_id
+    - rule_body_state
+    block_if_missing: true
+  FENGSHUI:
+    required:
+    - family
+    - witness_or_profile
+    - operator_body_state
+    block_if_missing: true
+negative_controls:
+- DO_NOT_INFER_FORMULA_FROM_YIJI_ONLY
+- DO_NOT_NORMALIZE_SANHE_MONTH12
+- DO_NOT_MERGE_FENGSHUI_FAMILIES
+- DO_NOT_TREAT_REPRODUCIBLE_RULE_AS_EMPIRICAL_FORECAST
+- DO_NOT_TREAT_MODERN_TAXONOMY_AS_HISTORICAL_GENEALOGY
+claim_ceiling: TRADITIONAL_RULE_REPRODUCIBILITY_ONLY

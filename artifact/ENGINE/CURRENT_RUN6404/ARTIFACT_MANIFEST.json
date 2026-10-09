@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6404_ZIWEI_AUXILIARY_WITNESS_HARDENING",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6354,
+  "run_range": "6355-6404",
+  "current_pointer": 6404,
+  "next_pointer": 6405,
+  "phase": "POST_PRODUCTION_AUXILIARY_OPERATOR_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

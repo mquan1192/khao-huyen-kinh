@@ -1,0 +1,12 @@
+site_actions:
+- 修造動土
+- 興造動土
+- 安牀
+- 入宅
+- 移徙
+no_action_specific_site_rule_j2:
+- 嫁娶
+- 開市
+- 祭祀
+marriage_partner_matching: EXPLICITLY_UNSUPPORTED_BY_XJBF_EDITORIAL_PROFILE
+true_lu_gui_ma: BLOCKED_BY_OPERATOR_J2

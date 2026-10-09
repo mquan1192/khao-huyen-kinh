@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN10054_DEPENDENCY_GATE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 10004,
+  "run_range": "10005-10054",
+  "current_pointer": 10054,
+  "next_pointer": 10055,
+  "phase": "C11_EMPIRICAL_SEQUENCE_LANE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

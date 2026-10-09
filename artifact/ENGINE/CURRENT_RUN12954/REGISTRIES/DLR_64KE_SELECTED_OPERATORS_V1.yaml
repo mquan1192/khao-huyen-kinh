@@ -1,0 +1,24 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+work: 六壬大全
+profile: LIUREN_DAQUAN_SIKU_DIGITAL_V1
+operators:
+  元首課:
+    state: PROFILE_SPECIFIC
+    predicate: exactly one upper-controls-lower relation and no other ke
+    source_volume: 7
+  官爵課:
+    state: PROFILE_SPECIFIC
+    predicate: relevant yima is initial/use AND Tiankui+Taichang are in transmissions
+    source_volume: 8
+  遊子課:
+    state: PROFILE_SPECIFIC
+    predicate: all three transmissions are earth-season branches AND XunDing or Tianma
+      is initial/use
+    source_volume: 9
+  殃咎課:
+    state: PARTIAL
+    predicate: multiple alternative branches; classification helper only, not a complete
+      chart derivation
+    source_volume: 10
+full_64_operator_ready: false
+canonical_promotion: false

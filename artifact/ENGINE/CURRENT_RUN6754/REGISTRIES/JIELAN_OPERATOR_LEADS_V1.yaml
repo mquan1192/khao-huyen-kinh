@@ -1,0 +1,16 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: JIELAN_OPERATOR_LEADS_V1
+leads:
+  TIANCAI_TIANSHOU:
+    heading: 安天才天壽台輔封誥星訣
+    witness: JIELAN_1581_TRANSCRIPTION_LEAD
+    state: TRANSCRIPTION_LEAD
+    executable: false
+  TAIFU_FENGGAO:
+    heading: 安天才天壽台輔封誥星訣
+    witness: JIELAN_1581_TRANSCRIPTION_LEAD
+    state: TRANSCRIPTION_LEAD
+    executable: false
+safeguards:
+  - heading_does_not_supply_rule_body
+  - no_automatic_promotion_from_modern_practitioner_formula

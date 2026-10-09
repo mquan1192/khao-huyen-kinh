@@ -1,0 +1,7 @@
+status: C28_TEMPORAL_PROFILE_CONTRACT_READY
+through_run: 15004
+required_fields: [profile_id, jurisdiction, valid_from, valid_to, work, witness, authority_class]
+authority_classes: [PRIMARY_OFFICIAL, CONTEMPORARY_WITNESS, LATER_RECONSTRUCTION, MODERN_COMPUTATION]
+open_boundaries_allowed: true
+conflict_policy: PRESERVE_OVERLAP_NOT_AUTO_RESOLVE
+canonical_promotion: false

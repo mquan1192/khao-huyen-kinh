@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN6554_ZIWEI_PROFILE_COMPOSITION_GUARD",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6504,
+  "run_range": "6505-6554",
+  "current_pointer": 6554,
+  "next_pointer": 6555,
+  "phase": "ZIWEI_PROFILE_COMPOSITION_AND_PROVENANCE_GATE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

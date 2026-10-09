@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN10154_C11_CLOSURE",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 10104,
+  "run_range": "10105-10154",
+  "current_pointer": 10154,
+  "next_pointer": 10155,
+  "phase": "C11_EMPIRICAL_SEQUENCE_LANE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

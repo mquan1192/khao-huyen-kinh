@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN8154_ALIGNED_ABLATION_V2",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 8104,
+  "run_range": "8105-8154",
+  "current_pointer": 8154,
+  "next_pointer": 8155,
+  "phase": "ALIGNED_ABLATION_V2",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

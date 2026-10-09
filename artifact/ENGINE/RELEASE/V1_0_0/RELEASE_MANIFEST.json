@@ -1,0 +1,13 @@
+{
+  "name": "KHAO_HUYEN_KINH",
+  "version": "1.0.0",
+  "label": "V1.0.0-RESEARCH-RELEASE-CANDIDATE",
+  "artifact_class": "STANDALONE_RESEARCH_DESIGN_RELEASE_CANDIDATE",
+  "through_run": 19454,
+  "public_contract": "1.0",
+  "canonical_promotion": false,
+  "admin_approved": false,
+  "predictive_claim": false,
+  "empirical_state": "NO_RELIABLE_BASIS_NO_REAL_DATASET",
+  "release_state": "RELEASE_CANDIDATE_VERIFIED"
+}

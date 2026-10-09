@@ -1,0 +1,20 @@
+long_run: LR-K
+run: 28454
+active_line: V0.17.x-DEV
+state: CLOSED_VERIFIED
+K1: CLOSED_VERIFIED
+K2: CLOSED_VERIFIED
+K3: CLOSED_VERIFIED
+capabilities:
+  ziwei_timing: PROFILE_SPECIFIC_BOUNDED
+  bazi_dayun_liunian: PROFILE_SPECIFIC_BOUNDED
+  liuyao_najia: PROFILE_SPECIFIC_LATER_EDITORIAL_WITNESS
+  liuyao_shiying_dynamic: PROFILE_SPECIFIC_MAIN_TEXT
+  liuyao_fushen: PROFILE_SPECIFIC_MAIN_TEXT
+  meihua_event_synthesis: BOUNDED
+hard_rules:
+- NO_MAJORITY_VOTE
+- NO_DETERMINISTIC_FORECAST
+- NO_RETROJECTION_OF_LATER_EDITORIAL_ADDITIONS
+next_run: 28455
+next_long_run: LR-L

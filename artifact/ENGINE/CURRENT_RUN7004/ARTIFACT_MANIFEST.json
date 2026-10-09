@@ -1,0 +1,11 @@
+{
+  "artifact": "KHAO_HUYEN_KINH_RUN7004_LEAP_MONTH_TIME_BOUNDARY_HARDENING",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 6954,
+  "run_range": "6955-7004",
+  "current_pointer": 7004,
+  "next_pointer": 7005,
+  "phase": "LEAP_MONTH_TIME_BOUNDARY_HARDENING",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}

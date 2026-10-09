@@ -1,0 +1,124 @@
+status: CANDIDATE_EXECUTABLE_LOGIC_V1
+source:
+  work: 欽定協紀辨方書
+  volume: 10
+  section: 宜忌等第表 / 鋪註條例
+  locator: Wikisource 卷10 around lines 573-600 plus graded six-level discussion in
+    平日 commentary
+design_guard: The engine does not yet compute which active factor combination belongs
+  to a balance class; balance_class must be supplied by a validated factor-strength
+  layer.
+balance_classes:
+- id: UPPER
+  description: 吉足勝凶
+  with_de: YI_ONLY
+  without_de: YI_ONLY
+- id: UPPER_SECOND
+  description: 吉足抵凶
+  with_de: YI_ONLY
+  without_de: YI_AND_JI
+- id: MIDDLE
+  description: 吉不抵凶
+  with_de: YI_ONLY
+  without_de: JI_ONLY
+- id: MIDDLE_SECOND
+  description: 凶勝於吉，遇德始相抵
+  with_de: YI_AND_JI
+  without_de: JI_ONLY
+- id: LOWER
+  description: 凶又逢凶
+  with_de: JI_ONLY
+  without_de: ALL_AFFAIRS_JI
+- id: LOWEST
+  description: 凶疊大凶
+  with_de: ALL_AFFAIRS_JI
+  without_de: ALL_AFFAIRS_JI
+publication_rules:
+- id: PR_DE_STILL_JI
+  when: balance normally favors YI but action/factor is 德猶忌
+  effect: KEEP_JI
+- id: PR_NEUTRAL
+  when: 吉凶相抵
+  effect: DO_NOT_ANNOTATE_YI_OR_JI unless special rule says otherwise
+- id: PR_MARRIAGE_NEUTRAL_SPREAD
+  when: 吉凶相抵 and 嫁娶 not marked 忌
+  suppress_ji_for:
+  - 冠帶
+  - 結婚姻
+  - 納采問名
+  - 進人口
+  - 般移
+  - 安牀
+  exceptions:
+  - 德猶忌
+  - 亥日
+  - 厭對
+  - 八專
+  - 四忌
+  - 四窮 as explicitly retained for 嫁娶
+- id: PR_RELOCATION_BED_PAIR
+  when: 吉凶相抵
+  pair:
+  - 般移
+  - 安牀
+  effect: if one 忌 is suppressed, suppress the other, except 德猶忌
+- id: PR_CONSTRUCTION_NEUTRAL_SPREAD
+  when: 吉凶相抵 and 修造動土/豎柱上梁 not marked 忌
+  suppress_ji_for:
+  - 修宮室
+  - 繕城郭
+  - 築隄防
+  - 修倉庫
+  - 鼓鑄
+  - 苫蓋
+  - 修置産室
+  - 開渠穿井
+  - 安碓磑
+  - 補垣塞穴
+  - 修飾垣牆
+  - 平治道塗
+  - 破屋壊垣
+  exceptions:
+  - 德猶忌
+- id: PR_COMMERCE_NEUTRAL_SPREAD
+  when: 吉凶相抵
+  group:
+  - 開市
+  - 立券
+  - 交易
+  - 納財
+  effect: suppressed 忌 propagates within group as specified
+- id: PR_BURIAL_PAIR
+  when: 吉凶相抵
+  effect: 宜安葬 => do not annotate 忌啟攢; 宜啟攢 => do not annotate 忌安葬
+- id: PR_OPEN_DAY_FUNERARY
+  when: 開日
+  effect: do not annotate 宜破土/安葬/啟攢 and do not annotate 忌 unless separate 忌 applies
+explicit_day_taboo_links:
+- day: 寅日
+  ji: 祭祀
+  suppress_yi:
+  - 祈福
+  - 求嗣
+- day: 卯日
+  ji: 穿井
+  suppress_yi:
+  - 開渠
+- day: 壬日
+  ji: 開渠
+  suppress_yi:
+  - 穿井
+- day: 巳日
+  ji: 出行
+  suppress_yi:
+  - 出師
+  - 遣使
+- day: 酉日
+  ji: 宴會
+  suppress_yi:
+  - 慶賜
+  - 賞賀
+- day: 丁日
+  ji: 剃頭
+  suppress_yi:
+  - 整容

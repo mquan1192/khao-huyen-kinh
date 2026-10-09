@@ -1,0 +1,13 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: ZIWEI_JIELAN_DYNAMIC_OPERATOR_V1
+through_run: 10604
+source_work: 新刻纂集紫微斗數捷覽
+chapter: 54
+evidence_class: PASSAGE_TRANSCRIPTION_JIELAN_WORK
+doujun: 流年歲建起正月_逆至生月_該宮起子時順至生時
+liuyue: 斗君起流年正月_順行逐月
+liuri: 月上起初一_順行
+liushi: 日上起子時_順行
+resolution: EXECUTABLE_WITHIN_JIELAN_TRANSCRIPTION_PROFILE
+canonical_promotion: false
+empirical_claim: false

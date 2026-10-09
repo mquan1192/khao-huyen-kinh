@@ -1,0 +1,11 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+registry_id: METHOD_SOURCE_READINESS_V1
+methods:
+  QIMEN: SOURCE_LEADS
+  TAIYI: SOURCE_LEADS
+  QIZHENG_SIYU: SOURCE_LEADS
+  FENGSHUI: SOURCE_LEADS
+policy:
+  SOURCE_LEADS: no feature emission
+  OPERATOR_PARTIAL: may emit partial/provenance-marked features only
+  EXECUTABLE_PROFILE: explicit witness/operator profile required

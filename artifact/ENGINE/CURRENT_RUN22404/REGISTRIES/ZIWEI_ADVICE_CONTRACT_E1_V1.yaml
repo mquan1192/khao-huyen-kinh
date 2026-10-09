@@ -1,0 +1,12 @@
+registry_id: ZIWEI_ADVICE_CONTRACT_E1_V1
+status: ACTIVE_DEV_CONTRACT
+allowed_claims:
+- traditional_attention_theme
+- named_profile_timing_window
+- traditional_countermeasure_intent
+blocked_claims:
+- guaranteed_future
+- guaranteed_wealth
+- guaranteed_health
+- causal_certainty
+- historical_identity_from_modern_profile

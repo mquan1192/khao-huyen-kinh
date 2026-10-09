@@ -1,0 +1,7 @@
+qizheng:
+  release_state: ENABLED_RELATIVE_ONLY
+  absolute: DISABLED_BLOCKED_BY_PROFILE
+xjbf:
+  candidate_rule_body_inventory: 129/129
+  universal_operator_count_claim: NOT_CLAIMED
+  profile_required: true

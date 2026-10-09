@@ -1,0 +1,13 @@
+status: NEW_KNOWLEDGE_CANDIDATE
+work: 太乙金鏡式經
+volume: 3
+relations:
+  掩: 始擊將 same palace as 太乙
+  擊: 客目 one chen/palace before-or-after 太乙
+  迫: lower-eye or generals immediately beside 太乙 by chen/palace
+  囚: 文昌/host/guest generals same palace as 太乙
+  關: host/guest major/minor generals/eyes share palace/count relation
+  格: 客目/major/minor generals opposite palace to 太乙
+operator_scope: relations assume upstream positions already resolved
+full_taiyi_engine_ready: false
+canonical_promotion: false

@@ -1,0 +1,11 @@
+{
+  "artifact": "KHK_RUN9304_DLR_CAPABILITY_DEBT",
+  "status": "NEW_KNOWLEDGE_CANDIDATE",
+  "parent_run": 9254,
+  "run_range": "9255-9304",
+  "current_pointer": 9304,
+  "next_pointer": 9305,
+  "phase": "C9_DLR_SPECIAL_PATH_CLOSURE",
+  "canonical_hierarchy_changed": false,
+  "expected_tests": 12
+}
