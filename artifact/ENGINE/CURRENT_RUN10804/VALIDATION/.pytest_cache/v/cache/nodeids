@@ -1,0 +1,14 @@
+[
+  "test_run10804.py::test_01_a",
+  "test_run10804.py::test_02_a_span",
+  "test_run10804.py::test_03_a_err",
+  "test_run10804.py::test_04_r",
+  "test_run10804.py::test_05_r_bound",
+  "test_run10804.py::test_06_v",
+  "test_run10804.py::test_07_v_pages",
+  "test_run10804.py::test_08_v_type",
+  "test_run10804.py::test_09_a_not",
+  "test_run10804.py::test_10_r_not",
+  "test_run10804.py::test_11_v_not",
+  "test_run10804.py::test_12_none"
+]

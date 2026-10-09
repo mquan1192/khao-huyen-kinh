@@ -1,0 +1,14 @@
+[
+  "test_run11554.py::test_diag_guan",
+  "test_run11554.py::test_diag_qiu",
+  "test_run11554.py::test_diag_yan",
+  "test_run11554.py::test_empty_qiu",
+  "test_run11554.py::test_guan_false",
+  "test_run11554.py::test_guan_true",
+  "test_run11554.py::test_not_full",
+  "test_run11554.py::test_qiu",
+  "test_run11554.py::test_type_agnostic",
+  "test_run11554.py::test_unknown",
+  "test_run11554.py::test_yan_false",
+  "test_run11554.py::test_yan_true"
+]

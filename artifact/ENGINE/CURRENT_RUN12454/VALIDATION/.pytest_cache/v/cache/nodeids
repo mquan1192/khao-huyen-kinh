@@ -1,0 +1,6 @@
+[
+  "test_run12454.py::test_bifa_numbered_source_exists",
+  "test_run12454.py::test_facsimile_recovered",
+  "test_run12454.py::test_jingyou_identity_not_invented",
+  "test_run12454.py::test_operators_stay_partial"
+]

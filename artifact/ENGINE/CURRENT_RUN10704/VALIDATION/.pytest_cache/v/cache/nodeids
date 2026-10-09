@@ -1,0 +1,14 @@
+[
+  "test_run10704.py::test_01_zero_same",
+  "test_run10704.py::test_02_six_same",
+  "test_run10704.py::test_03_one_diff",
+  "test_run10704.py::test_04_ten",
+  "test_run10704.py::test_05_same_set",
+  "test_run10704.py::test_06_docs1",
+  "test_run10704.py::test_07_code1",
+  "test_run10704.py::test_08_docs11",
+  "test_run10704.py::test_09_code11",
+  "test_run10704.py::test_10_state",
+  "test_run10704.py::test_11_wrap",
+  "test_run10704.py::test_12_wrap2"
+]

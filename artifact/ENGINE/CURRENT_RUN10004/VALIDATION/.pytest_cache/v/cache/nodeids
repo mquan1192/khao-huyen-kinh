@@ -1,0 +1,14 @@
+[
+  "test_run10004.py::test_01_req",
+  "test_run10004.py::test_02_models",
+  "test_run10004.py::test_03_no1",
+  "test_run10004.py::test_04_no2",
+  "test_run10004.py::test_05_no3",
+  "test_run10004.py::test_06_yes",
+  "test_run10004.py::test_07_rank",
+  "test_run10004.py::test_08_freq",
+  "test_run10004.py::test_09_perm",
+  "test_run10004.py::test_10_shift",
+  "test_run10004.py::test_11_metric",
+  "test_run10004.py::test_12_guard"
+]

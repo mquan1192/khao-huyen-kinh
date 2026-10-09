@@ -1,0 +1,14 @@
+[
+  "test_run10104.py::test_01_yes",
+  "test_run10104.py::test_02_nodata",
+  "test_run10104.py::test_03_nofreeze",
+  "test_run10104.py::test_04_nohold",
+  "test_run10104.py::test_05_nohyp",
+  "test_run10104.py::test_06_cal1",
+  "test_run10104.py::test_07_cal2",
+  "test_run10104.py::test_08_calyes",
+  "test_run10104.py::test_09_allfalse",
+  "test_run10104.py::test_10_exact",
+  "test_run10104.py::test_11_dict",
+  "test_run10104.py::test_12_key"
+]

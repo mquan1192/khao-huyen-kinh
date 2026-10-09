@@ -1,0 +1,14 @@
+[
+  "test_run11604.py::test_bodies",
+  "test_run11604.py::test_deterministic",
+  "test_run11604.py::test_jd",
+  "test_run11604.py::test_mapping_blocked",
+  "test_run11604.py::test_mapping_missing",
+  "test_run11604.py::test_mapping_ready",
+  "test_run11604.py::test_no_identity",
+  "test_run11604.py::test_output_no_identity",
+  "test_run11604.py::test_profile_name",
+  "test_run11604.py::test_ranges",
+  "test_run11604.py::test_runtime",
+  "test_run11604.py::test_seven"
+]

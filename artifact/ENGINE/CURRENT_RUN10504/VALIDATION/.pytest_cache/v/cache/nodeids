@@ -1,0 +1,14 @@
+[
+  "test_run10504.py::test_01_tiancai_zi",
+  "test_run10504.py::test_02_tiancai_chou",
+  "test_run10504.py::test_03_tianshou_zi",
+  "test_run10504.py::test_04_tianshou_chou",
+  "test_run10504.py::test_05_taifu_example",
+  "test_run10504.py::test_06_fenggao_example",
+  "test_run10504.py::test_07_wrap_taifu",
+  "test_run10504.py::test_08_wrap_fenggao",
+  "test_run10504.py::test_09_class",
+  "test_run10504.py::test_10_not_facsimile",
+  "test_run10504.py::test_11_keys",
+  "test_run10504.py::test_12_non_hour_rule"
+]

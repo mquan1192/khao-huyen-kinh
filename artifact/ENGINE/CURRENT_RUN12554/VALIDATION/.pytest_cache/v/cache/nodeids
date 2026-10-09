@@ -1,0 +1,8 @@
+[
+  "test_run12554.py::test_calendar_still_table_blocked",
+  "test_run12554.py::test_cycle_closed",
+  "test_run12554.py::test_empirical_unvalidated",
+  "test_run12554.py::test_fengshui_generic_false",
+  "test_run12554.py::test_next_pointer",
+  "test_run12554.py::test_qizheng_not_promoted"
+]

@@ -1,0 +1,14 @@
+[
+  "test_run10904.py::test_01_mark",
+  "test_run10904.py::test_02_year",
+  "test_run10904.py::test_03_reign",
+  "test_run10904.py::test_04_cycle",
+  "test_run10904.py::test_05_pages",
+  "test_run10904.py::test_06_official",
+  "test_run10904.py::test_07_not_trans",
+  "test_run10904.py::test_08_state",
+  "test_run10904.py::test_09_not_ready",
+  "test_run10904.py::test_10_copy",
+  "test_run10904.py::test_11_keys",
+  "test_run10904.py::test_12_no_claim"
+]

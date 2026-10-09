@@ -1,0 +1,14 @@
+[
+  "test_run11704.py::test_base",
+  "test_run11704.py::test_bingbao_unresolved",
+  "test_run11704.py::test_bingji",
+  "test_run11704.py::test_buming_unresolved",
+  "test_run11704.py::test_candidates",
+  "test_run11704.py::test_mingfei",
+  "test_run11704.py::test_no_empirical",
+  "test_run11704.py::test_partition",
+  "test_run11704.py::test_remaining",
+  "test_run11704.py::test_total",
+  "test_run11704.py::test_unique",
+  "test_run11704.py::test_yiji_guard"
+]

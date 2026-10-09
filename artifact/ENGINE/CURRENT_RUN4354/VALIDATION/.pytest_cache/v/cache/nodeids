@@ -1,0 +1,12 @@
+[
+  "test_run4354_foundation.py::test_autocorrelation_descriptive",
+  "test_run4354_foundation.py::test_birth_requires_aware_datetime_and_preserves_day_boundary_warning",
+  "test_run4354_foundation.py::test_dataset_validation_and_conservative_routing",
+  "test_run4354_foundation.py::test_double_hour_boundaries_do_not_change_date_semantics",
+  "test_run4354_foundation.py::test_experiment_freeze_and_ablation_plan",
+  "test_run4354_foundation.py::test_number_features_frequency_pairs_and_overlap",
+  "test_run4354_foundation.py::test_rolling_origin_has_no_future_leakage",
+  "test_run4354_foundation.py::test_symbolic_adapter_requires_profile_and_blocks_probability_label",
+  "test_run4354_foundation.py::test_uniform_membership_baseline",
+  "test_run4354_foundation.py::test_unresolved_calendar_blocks_core_arguments"
+]

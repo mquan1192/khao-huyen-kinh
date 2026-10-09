@@ -1,0 +1,6 @@
+[
+  "test_run12654.py::test_a1237_error_lineage",
+  "test_run12654.py::test_all_zero_rows",
+  "test_run12654.py::test_r2200_anomaly_preserved",
+  "test_run12654.py::test_zero_ready"
+]

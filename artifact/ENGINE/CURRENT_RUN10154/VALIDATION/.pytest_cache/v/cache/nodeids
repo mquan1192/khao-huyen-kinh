@@ -1,0 +1,14 @@
+[
+  "test_run10154.py::test_01_state",
+  "test_run10154.py::test_02_ready",
+  "test_run10154.py::test_03_claimno",
+  "test_run10154.py::test_04_dataalone",
+  "test_run10154.py::test_05_all",
+  "test_run10154.py::test_06_freeze",
+  "test_run10154.py::test_07_chron",
+  "test_run10154.py::test_08_hold",
+  "test_run10154.py::test_09_null",
+  "test_run10154.py::test_10_dep",
+  "test_run10154.py::test_11_next",
+  "test_run10154.py::test_12_block"
+]

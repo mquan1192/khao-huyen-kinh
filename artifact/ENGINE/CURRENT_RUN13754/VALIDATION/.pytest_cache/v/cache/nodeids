@@ -1,0 +1,7 @@
+[
+  "test_run13754.py::test_fengshui_no_generic",
+  "test_run13754.py::test_guardian_checkpoint_due",
+  "test_run13754.py::test_next_run",
+  "test_run13754.py::test_qizheng_partial_profile_specific",
+  "test_run13754.py::test_xjbf_coverage_and_blocker"
+]

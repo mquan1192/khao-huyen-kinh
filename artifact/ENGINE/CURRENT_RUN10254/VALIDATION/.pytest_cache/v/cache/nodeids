@@ -1,0 +1,14 @@
+[
+  "test_run10254.py::test_01_empty",
+  "test_run10254.py::test_02_primary",
+  "test_run10254.py::test_03_weak",
+  "test_run10254.py::test_04_conf",
+  "test_run10254.py::test_05_no_majority",
+  "test_run10254.py::test_06_unv",
+  "test_run10254.py::test_07_rank",
+  "test_run10254.py::test_08_later",
+  "test_run10254.py::test_09_secondary",
+  "test_run10254.py::test_10_status",
+  "test_run10254.py::test_11_min",
+  "test_run10254.py::test_12_guard"
+]

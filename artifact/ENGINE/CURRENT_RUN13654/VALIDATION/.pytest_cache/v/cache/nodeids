@@ -1,0 +1,7 @@
+[
+  "test_run13654.py::test_named_sanhe_profile",
+  "test_run13654.py::test_no_canonical_selection",
+  "test_run13654.py::test_sanhe_requires_profile",
+  "test_run13654.py::test_unknown_profile_rejected",
+  "test_run13654.py::test_yandui_liuyi_split"
+]

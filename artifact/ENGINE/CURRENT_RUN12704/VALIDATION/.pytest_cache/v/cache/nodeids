@@ -1,0 +1,6 @@
+[
+  "test_run12704.py::test_explicit_route",
+  "test_run12704.py::test_no_fallbacks",
+  "test_run12704.py::test_no_table",
+  "test_run12704.py::test_parallel_needs_jurisdiction"
+]
