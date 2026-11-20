@@ -1,0 +1,209 @@
+"""Tests for the KHK Tử Vi skill CLI and the VN lunar calendar profile.
+
+Run from the repo root:  PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider skills/khk-tu-vi
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.dont_write_bytecode = True
+SCRIPTS = Path(__file__).resolve().parents[1]
+REPO = SCRIPTS.parents[2]
+ENGINE = REPO / "artifact" / "ENGINE"
+sys.path.insert(0, str(SCRIPTS))
+
+import tuvi_cli  # noqa: E402
+import vn_lunar  # noqa: E402
+
+
+def chart(**kw):
+    raw = {"calendar_type": "solar", "gender": "nam"} | kw
+    return tuvi_cli.run(raw)
+
+
+def palace(out, name_vi):
+    return next(p for p in out["chart"]["palaces"] if p["name_vi"] == name_vi)
+
+
+# ---------------------------------------------------------------- VN calendar
+
+@pytest.mark.parametrize("solar, lunar", [
+    ((21, 1, 1985), (1985, 1, 1, False)),   # VN Tết 1985 differs from CN (20/2/1985)
+    ((17, 2, 2007), (2007, 1, 1, False)),   # VN Tết 2007 differs from CN (18/2/2007)
+    ((10, 2, 2024), (2024, 1, 1, False)),
+    ((29, 1, 2025), (2025, 1, 1, False)),
+    ((22, 3, 2023), (2023, 2, 1, True)),    # tháng 2 nhuận năm Quý Mão
+    ((25, 7, 2025), (2025, 6, 1, True)),    # tháng 6 nhuận năm Ất Tỵ
+    ((19, 3, 2019), (2019, 2, 14, False)),  # new moon 23:04 UTC+7 -> VN day 14, CN day 13
+    ((15, 5, 1990), (1990, 4, 21, False)),
+])
+def test_solar_to_lunar_vn(solar, lunar):
+    d = vn_lunar.solar_to_lunar(*solar)
+    assert (d.year, d.month, d.day, d.is_leap) == lunar
+
+
+def test_lunar_roundtrip_one_year():
+    for i in range(400):
+        dd, mm, yy = vn_lunar.add_days(1, 1, 2024, i)
+        d = vn_lunar.solar_to_lunar(dd, mm, yy)
+        assert vn_lunar.lunar_to_solar(d.day, d.month, d.year, d.is_leap) == (dd, mm, yy)
+
+
+def test_calendar_range_is_fail_closed():
+    with pytest.raises(vn_lunar.CalendarRangeError):
+        vn_lunar.solar_to_lunar(1, 1, 1960)
+
+
+def test_nonexistent_leap_month_rejected():
+    with pytest.raises(ValueError):
+        vn_lunar.lunar_to_solar(1, 3, 2023, True)
+
+
+# ---------------------------------------------------------------- chart (values cross-checked with iztro@2.6.2 at authoring)
+
+def test_reference_chart_1990():
+    out = chart(birth_time="1990-05-15 14:30")
+    assert out["ok"], out
+    c = out["chart"]
+    assert out["calendar"]["lunar"] == {"year": 1990, "year_can_chi_vi": "Canh Ngọ", "month": 4, "day": 21,
+                                        "is_leap_month": False}
+    assert out["calendar"]["hour_branch_vi"] == "Mùi"
+    assert c["menh"]["branch_vi"] == "Tuất" and c["than"]["palace_vi"] == "Phúc Đức"
+    assert c["cuc"]["name_vi"] == "Thổ ngũ cục"
+    assert [s["vi"] for s in palace(out, "Mệnh")["main_stars"]] == ["Tử Vi", "Thiên Tướng"]
+    assert [x["star_vi"] for x in c["year_sihua"]] == ["Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"]
+    assert palace(out, "Mệnh")["dai_han"] == {"age_start": 5, "age_end": 14}
+    assert all(out["self_check"].values())
+    assert out["epistemic"] == {"class": "TRADITIONAL_RULE", "empirical_claim": False,
+                                "predictive_claim": False, "scan_verified": False}
+
+
+def test_tam_phuong_tu_chinh_is_precomputed():
+    out = chart(birth_time="1990-05-15 14:30")
+    tp = palace(out, "Mệnh")["tam_phuong_tu_chinh"]
+    assert tp["doi_cung"] == "Thiên Di" and sorted(tp["tam_hop"]) == ["Quan Lộc", "Tài Bạch"]
+    tp = palace(out, "Phu Thê")["tam_phuong_tu_chinh"]
+    assert tp["doi_cung"] == "Quan Lộc" and sorted(tp["tam_hop"]) == ["Phúc Đức", "Thiên Di"]
+
+
+def test_vn_calendar_changes_chart_vs_cn():
+    out = chart(birth_time="2019-03-19 16:30", gender="nữ")
+    assert out["calendar"]["lunar"]["day"] == 14
+    assert [s["han"] for s in palace(out, "Mệnh")["main_stars"]] == ["廉貞", "七殺"]
+
+
+def test_lunar_input_equals_solar_input():
+    a = chart(birth_time="1990-05-15 14:30")
+    b = chart(birth_time="1990-04-21 14:30", calendar_type="lunar")
+    assert a["chart"] == b["chart"]
+
+
+def test_horoscope_layers():
+    out = chart(birth_time="1990-05-15 14:30", query_year=2026)
+    h = out["horoscope"]
+    assert h["year_can_chi_vi"] == "Bính Ngọ" and h["nominal_age_tuoi_mu"] == 37
+    assert h["dai_han"]["age_start"] <= 37 <= h["dai_han"]["age_end"]
+    assert h["luu_nien"]["thai_tue"] == "午"
+    assert h["luu_nguyet_nhat_thoi"].startswith("UNRESOLVED")
+
+
+def test_leap_month_keeps_aux_unresolved():
+    out = chart(birth_time="2023-03-25 09:00")  # tháng 2 nhuận
+    assert out["ok"] and out["calendar"]["lunar"]["is_leap_month"] is True
+    assert out["chart"]["aux_status"].startswith("PARTIAL_BLOCKED")
+    assert out["chart"]["aux_unresolved"]
+
+
+# ---------------------------------------------------------------- ask-first / fail-closed
+
+@pytest.mark.parametrize("raw, code", [
+    ({"calendar_type": "solar", "gender": "nam"}, "MISSING_BIRTH_TIME"),
+    ({"calendar_type": "solar", "birth_time": "1990-05-15 14:30"}, "MISSING_GENDER"),
+    ({"birth_time": "1990-05-15 14:30", "gender": "nam"}, "MISSING_CALENDAR_TYPE"),
+    ({"calendar_type": "solar", "birth_time": "1990-05-15", "gender": "nam"}, "INVALID_BIRTH_TIME"),
+    ({"calendar_type": "solar", "birth_time": "1990-05-15 23:10", "gender": "nam"}, "LATE_ZI_RULE_REQUIRED"),
+    ({"calendar_type": "solar", "birth_time": "1960-05-15 10:00", "gender": "nam"}, "CALENDAR_HISTORICAL_BLOCKED"),
+    ({"calendar_type": "lunar", "birth_time": "2023-03-01 10:00", "gender": "nam", "is_leap_month": True},
+     "INVALID_LUNAR_DATE"),
+])
+def test_errors_ask_user(raw, code):
+    out = tuvi_cli.run(raw)
+    assert out["ok"] is False and out["error"]["code"] == code
+    if code != "INVALID_BIRTH_TIME":
+        assert out["ask_user"], "every blocking error must tell the model what to ask"
+
+
+def test_late_zi_next_day_vs_same_day():
+    nxt = chart(birth_time="1990-05-15 23:30", late_zi_rule="next_day")
+    same = chart(birth_time="1990-05-15 23:30", late_zi_rule="same_day")
+    assert nxt["calendar"]["lunar"]["day"] == 22 and same["calendar"]["lunar"]["day"] == 21
+    assert nxt["ruleset"]["day_boundary"] == "LATE_ZI_NEXT_DAY"
+
+
+def test_pre_1968_lunar_input_is_transported_with_warning():
+    out = chart(birth_time="1960-04-21 10:30", calendar_type="lunar", gender="nữ")
+    assert out["ok"] and out["calendar"]["solar_date_used"] is None
+    assert any(w.startswith("UNVERIFIED_LUNAR_INPUT") for w in out["warnings"])
+
+
+@pytest.mark.parametrize("birth, stem_vi", [("1990-05-15 14:30", "Canh"), ("2002-06-01 10:00", "Nhâm"),
+                                             ("2001-11-03 07:10", "Tân")])
+def test_tu_hoa_variant_note_keeps_khk_default(birth, stem_vi):
+    out = chart(birth_time=birth)
+    notes = [w for w in out["warnings"] if w.startswith("TU_HOA_VARIANT")]
+    assert len(notes) == 1 and stem_vi in notes[0]
+    assert out["ruleset"]["engine_profiles"]["四化"] == "QUANSHU_WIKISOURCE_CURRENT"
+
+
+def test_no_variant_note_for_stable_stems():
+    out = chart(birth_time="1984-06-01 10:00")  # Giáp Tý
+    assert not [w for w in out["warnings"] if w.startswith("TU_HOA_VARIANT")]
+
+
+def test_hour_boundary_warning():
+    out = chart(birth_time="1990-05-15 14:55")
+    assert any(w.startswith("HOUR_BOUNDARY_SENSITIVE") for w in out["warnings"])
+
+
+# ---------------------------------------------------------------- integrity
+
+def _engine_sums():
+    sums = {}
+    for line in (ENGINE / "META" / "CHECKSUMS_FULL_RUN42854.sha256").read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"^([0-9a-f]{64})\s+\./(.+)$", line.strip())
+        if m:
+            sums[m.group(2)] = m.group(1)
+    return sums
+
+
+def test_tampered_engine_fails_closed(tmp_path):
+    fake = tmp_path / "ENGINE"
+    (fake / "META").mkdir(parents=True)
+    shutil.copy(ENGINE / "META" / "CHECKSUMS_FULL_RUN42854.sha256", fake / "META")
+    for rel in tuvi_cli.ENGINE_MODULES:
+        (fake / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ENGINE / rel, fake / rel)
+    with (fake / tuvi_cli.ENGINE_MODULES[0]).open("a") as f:
+        f.write("\n# tampered\n")
+    out = tuvi_cli.run({"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam"}, fake)
+    assert out["error"]["code"] == "BOOT_INTEGRITY_FAIL_ENGINE"
+
+
+def test_sealed_bytecode_untouched_after_cli_run():
+    subprocess.run([sys.executable, str(SCRIPTS / "tuvi_cli.py"), "--input", "-"],
+                   input=json.dumps({"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam"}),
+                   text=True, capture_output=True, check=True)
+    sums = _engine_sums()
+    for rel in tuvi_cli.ENGINE_MODULES:
+        p = Path(rel)
+        pyc = p.parent / "__pycache__" / f"{p.stem}.cpython-313.pyc"
+        if str(pyc) in sums:
+            assert hashlib.sha256((ENGINE / pyc).read_bytes()).hexdigest() == sums[str(pyc)]

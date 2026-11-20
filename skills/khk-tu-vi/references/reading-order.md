@@ -1,0 +1,48 @@
+# Thứ tự luận giải
+
+Luận theo thứ tự cố định để không bỏ sót bước và không mở đầu bằng tên cách cục.
+
+1. **Tổng quan:** chính tinh ở Mệnh, cung Thân cư cung nào, Cục, tứ hóa năm sinh rơi vào cung nào.
+2. **Tam phương tứ chính của Mệnh:** Mệnh, Thiên Di, Tài Bạch, Quan Lộc.
+3. **Chính tinh, phụ tinh và sát tinh:** Xương Khúc, Tả Hữu, Lộc Tồn, Thiên Mã là nhóm cát; Kình Đà, Không Kiếp là nhóm sát. Xem chúng tập trung hay rải rác.
+4. **Tứ hóa:** Lộc, Quyền, Khoa, Kỵ rơi ở đâu và đó là bài học gì.
+5. **Các cung trọng tâm** theo nhu cầu người dùng. Mặc định xem 6 cung: Mệnh, Quan Lộc, Tài Bạch, Phu Thê, Thiên Di, Phúc Đức.
+6. **Cách cục:** chỉ gọi tên khi cấu trúc trong lá số thực sự khớp. Cách cục là nhãn để tóm tắt, không phải công cụ để an sao.
+
+## Tam phương tứ chính (gồm cung đối và hai cung tam hợp)
+
+| Cung | Đối cung | Tam hợp 1 | Tam hợp 2 |
+|---|---|---|---|
+| Mệnh | Thiên Di | Tài Bạch | Quan Lộc |
+| Huynh Đệ | Nô Bộc | Tật Ách | Điền Trạch |
+| Phu Thê | Quan Lộc | Thiên Di | Phúc Đức |
+| Tử Tức | Điền Trạch | Nô Bộc | Phụ Mẫu |
+| Tài Bạch | Phúc Đức | Mệnh | Quan Lộc |
+| Tật Ách | Phụ Mẫu | Huynh Đệ | Điền Trạch |
+| Thiên Di | Mệnh | Phu Thê | Phúc Đức |
+| Nô Bộc | Huynh Đệ | Tử Tức | Phụ Mẫu |
+| Quan Lộc | Phu Thê | Mệnh | Tài Bạch |
+| Điền Trạch | Tử Tức | Huynh Đệ | Tật Ách |
+| Phúc Đức | Tài Bạch | Phu Thê | Thiên Di |
+| Phụ Mẫu | Tật Ách | Tử Tức | Nô Bộc |
+
+Không tự tính: mỗi cung trong output đã có sẵn `tam_phuong_tu_chinh` (đối cung và hai cung tam hợp). Bảng này chỉ để tra nhanh.
+
+## Xem theo thời gian
+1. Lá số gốc: cấu trúc nền.
+2. Đại hạn hiện tại (`horoscope.dai_han`): cung đại hạn và tam phương tứ chính của nó.
+3. Lưu niên: cung Thái Tuế, tiểu hạn, lưu Lộc Tồn, lưu Kình Dương, lưu Đà La, Đẩu Quân.
+4. **Không** luận lưu niên tứ hóa, lưu nguyệt, lưu nhật hay lưu thời. Engine hiện chưa có các operator này, nên chỉ nói rằng KHK chưa hỗ trợ.
+
+Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", không nói "năm nay chắc chắn sẽ...".
+
+## Giữ nhất quán
+- Trong cùng một cuộc trò chuyện, đã chọn quy ước hay kết luận nào thì giữ nguyên. Nếu có dữ kiện mới buộc phải đổi, nói rõ trước là đổi gì và vì sao, không âm thầm đổi giọng.
+- Mỗi nhận định phải trỏ được về dữ kiện trong output (tên sao, cung, hóa). Output không có thì không nói.
+
+## Cách diễn đạt
+- Lần đầu nhắc tới một thuật ngữ thì giải thích bằng một câu tiếng Việt thường ngày.
+- Điềm xấu nói thành rủi ro, cái giá phải trả hoặc điều cần rèn luyện. Mỗi điểm nên kèm hướng đối ứng.
+- Không trích khẩu quyết dài. Không nói chung chung kiểu "số anh tốt".
+- Nếu một điểm có hai cách hiểu theo hai trường phái, nói rõ đang dùng cách nào.
+- Không có độ sáng (miếu, vượng, đắc, hãm) trong output, vì engine KHK chưa có operator này. Không tự gán.
