@@ -20,3 +20,22 @@ echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","q
   | python skills/khk-tu-vi/scripts/tuvi_cli.py --input -
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills
 ```
+
+## Kiểm tra trước khi merge (thay cho CI)
+
+GitHub Actions hiện không chạy được, nên trước khi merge **bất kỳ** PR nào phải chạy tay ở thư mục gốc repo (Python 3.10+, có `pytest` và `pyyaml`):
+
+```bash
+python migration_tools/verify_source.py                                   # 1. gói artifact/ còn nguyên checksum
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills  # 2. test các skill
+python migration_tools/verify_source.py                                   # 3. verify lại: test không được ghi gì vào artifact/
+git status --short artifact                                               # 4. phải rỗng
+```
+
+Chỉ merge khi bước 1 và 3 in `"ok": true`, bước 2 pass hết, và bước 4 không in gì.
+
+- **Luôn đặt `PYTHONDONTWRITEBYTECODE=1`.** Import engine mà không có biến này thì Python sẽ ghi đè các file `__pycache__/*.pyc` đã niêm phong, làm hỏng checksum. Nếu lỡ bị ghi đè, chạy `git checkout -- artifact` để khôi phục.
+- **Không chạy `compileall` trên `artifact/`** trước khi verify, vì lệnh này tạo thêm file `.pyc` mới.
+- Ghi kết quả 4 bước vào mô tả PR, gồm số test pass và `ok`.
+
+Workflow `.github/workflows/verify-source.yml` vẫn giữ nguyên thứ tự 4 bước trên. Khi GitHub chạy lại được thì CI tự làm thay phần này.
