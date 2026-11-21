@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""KHK Tử Vi CLI — deterministic natal chart via the sealed Khảo Huyền Kinh engine.
+
+The model must NOT compute a chart by hand. It writes an input JSON, runs this
+script, and interprets only what the output contains.
+
+    python skills/khk-tu-vi/scripts/tuvi_cli.py --input in.json --output out.json
+
+Design rules (KHK doctrine):
+- Calls the existing Run4304-4554 Ziwei operators; no star rule is re-implemented here.
+- Never silently fills a missing fact: missing birth time / sex / late-Zi choice -> error
+  with `ask_user` questions.
+- Every convention used is reported in `ruleset`; every profile/provenance caveat in
+  `warnings`. Output is TRADITIONAL_RULE only: no empirical or predictive claim.
+- Never writes bytecode into `artifact/` (sealed by checksums).
+"""
+from __future__ import annotations
+
+import sys
+
+sys.dont_write_bytecode = True  # artifact/ is checksum-sealed; never touch its __pycache__
+
+import argparse
+import hashlib
+import json
+import os
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import vn_lunar  # noqa: E402
+
+SCHEMA = "KHK_TUVI_CLI_V1"
+RELEASE = "V0.26.0-RC1"
+ENGINE_RUN = 42854
+DEFAULT_ENGINE = HERE.parents[2] / "artifact" / "ENGINE"
+ZIWEI_RUNS = (4554, 4504, 4454, 4404, 4354, 4304)
+ENGINE_MODULES = (
+    "CURRENT_RUN4304/ZIWEI/ziwei_core.py",
+    "CURRENT_RUN4354/ZIWEI/ziwei_birth_input.py",
+    "CURRENT_RUN4404/ZIWEI/ziwei_natal_core.py",
+    "CURRENT_RUN4454/ZIWEI/ziwei_auxiliary.py",
+    "CURRENT_RUN4504/ZIWEI/ziwei_dynamic.py",
+    "CURRENT_RUN4554/ZIWEI/natal_chart_engine.py",
+)
+
+BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
+BRANCH_VI = dict(zip(BRANCHES, ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]))
+STEM_VI = dict(zip("甲乙丙丁戊己庚辛壬癸", ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]))
+PALACE_VI = {
+    "命": "Mệnh", "兄弟": "Huynh Đệ", "妻妾": "Phu Thê", "子女": "Tử Tức", "財帛": "Tài Bạch", "疾厄": "Tật Ách",
+    "遷移": "Thiên Di", "奴僕": "Nô Bộc", "官祿": "Quan Lộc", "田宅": "Điền Trạch", "福德": "Phúc Đức", "父母": "Phụ Mẫu",
+}
+STAR_VI = {
+    "紫微": "Tử Vi", "天機": "Thiên Cơ", "太陽": "Thái Dương", "武曲": "Vũ Khúc", "天同": "Thiên Đồng", "廉貞": "Liêm Trinh",
+    "天府": "Thiên Phủ", "太陰": "Thái Âm", "貪狼": "Tham Lang", "巨門": "Cự Môn", "天相": "Thiên Tướng", "天梁": "Thiên Lương",
+    "七殺": "Thất Sát", "破軍": "Phá Quân",
+    "文昌": "Văn Xương", "文曲": "Văn Khúc", "左輔": "Tả Phù", "右弼": "Hữu Bật", "天馬": "Thiên Mã", "祿存": "Lộc Tồn",
+    "擎羊": "Kình Dương", "陀羅": "Đà La", "地劫": "Địa Kiếp", "天空": "Địa Không (Thiên Không — Toàn Thư)",
+    "天刑": "Thiên Hình", "天姚": "Thiên Diêu", "龍池": "Long Trì", "鳳閣": "Phượng Các", "台輔": "Thai Phụ",
+    "封誥": "Phong Cáo", "紅鸞": "Hồng Loan", "天喜": "Thiên Hỷ",
+}
+SIHUA_VI = {"化祿": "Hóa Lộc", "化權": "Hóa Quyền", "化科": "Hóa Khoa", "化忌": "Hóa Kỵ"}
+CHANGSHENG_VI = {
+    "長生": "Tràng Sinh", "沐浴": "Mộc Dục", "冠帶": "Quan Đới", "臨官": "Lâm Quan", "帝旺": "Đế Vượng", "衰": "Suy",
+    "病": "Bệnh", "死": "Tử", "墓": "Mộ", "絕": "Tuyệt", "胎": "Thai", "養": "Dưỡng",
+}
+BUREAU_VI = {2: "Thủy nhị cục", 3: "Mộc tam cục", 4: "Kim tứ cục", 5: "Thổ ngũ cục", 6: "Hỏa lục cục"}
+NAYIN_VI = {"金": "Kim", "木": "Mộc", "水": "Thủy", "火": "Hỏa", "土": "Thổ"}
+# Dị bản tứ hóa chỉ để ghi chú, không dùng để tính (KHK giữ Toàn Thư làm mặc định).
+TU_HOA_VARIANTS = {
+    "庚": "dị bản: Đồng Khoa, Âm Kỵ (sách Việt, Nhật Nguyệt); Phủ Khoa, Đồng Kỵ (Trung Châu); Đồng Khoa, Tướng Kỵ",
+    "壬": "dị bản: Tả Phù Khoa thay Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)",
+    "辛": "dị bản: Thiên Lương Quyền thay Thái Dương Quyền (bản số hóa Tân Biên, chưa đối chiếu bản in)",
+}
+SEX_MAP = {"nam": "M", "male": "M", "m": "M", "nữ": "F", "nu": "F", "female": "F", "f": "F"}
+
+
+class InputError(Exception):
+    def __init__(self, code: str, message: str, ask_user: list[str] | None = None):
+        super().__init__(message)
+        self.code, self.message, self.ask_user = code, message, ask_user or []
+
+
+# --------------------------------------------------------------------------- engine
+
+def _sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def load_engine(engine_dir: Path) -> dict[str, Any]:
+    """Verify the imported operator files against the Run42854 checksum file, then import."""
+    sums_file = engine_dir / "META" / f"CHECKSUMS_FULL_RUN{ENGINE_RUN}.sha256"
+    if not sums_file.is_file():
+        raise InputError("ENGINE_NOT_FOUND", f"missing {sums_file}; set KHK_ENGINE_DIR to artifact/ENGINE")
+    expected = {}
+    for line in sums_file.read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"^([0-9a-fA-F]{64})\s+\*?\./(.+)$", line.strip())
+        if m:
+            expected[m.group(2)] = m.group(1).lower()
+    for rel in ENGINE_MODULES:
+        p = engine_dir / rel
+        if rel not in expected or not p.is_file() or _sha256(p) != expected[rel]:
+            raise InputError("BOOT_INTEGRITY_FAIL_ENGINE", f"engine operator checksum mismatch: {rel}")
+    for run in reversed(ZIWEI_RUNS):
+        path = str(engine_dir / f"CURRENT_RUN{run}" / "ZIWEI")
+        if path not in sys.path:
+            sys.path.insert(0, path)
+    import natal_chart_engine as nce  # noqa: E402
+    import ziwei_birth_input as zbi  # noqa: E402
+    import ziwei_core as zc  # noqa: E402
+    import ziwei_dynamic as zd  # noqa: E402
+    return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "verified_modules": list(ENGINE_MODULES)}
+
+
+# --------------------------------------------------------------------------- input
+
+def _parse_datetime(raw: str) -> tuple[int, int, int, int, int]:
+    m = re.match(r"^\s*(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})\s*$", str(raw or ""))
+    if not m:
+        raise InputError(
+            "INVALID_BIRTH_TIME",
+            "birth_time must be 'YYYY-MM-DD HH:MM' (giờ địa phương nơi sinh)",
+            ["Anh/chị sinh ngày nào (ghi rõ dương lịch hay âm lịch), lúc mấy giờ mấy phút?"],
+        )
+    y, mo, d, h, mi = map(int, m.groups())
+    if not (0 <= h <= 23 and 0 <= mi <= 59):
+        raise InputError("INVALID_BIRTH_TIME", "hour/minute out of range")
+    return y, mo, d, h, mi
+
+
+def normalize(raw: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(raw, dict):
+        raise InputError("INVALID_INPUT", "input must be a JSON object")
+    if not raw.get("birth_time"):
+        raise InputError(
+            "MISSING_BIRTH_TIME", "birth_time is required; never default it",
+            ["Ngày giờ sinh (dương lịch hoặc âm lịch) là gì? Nếu không nhớ chính xác giờ, cho em khoảng giờ."],
+        )
+    sex_raw = str(raw.get("gender", "")).strip().lower()
+    if sex_raw not in SEX_MAP:
+        raise InputError("MISSING_GENDER", "gender is required (nam/nữ): it decides đại hạn direction",
+                         ["Giới tính khi sinh là nam hay nữ? (ảnh hưởng chiều đại hạn)"])
+    cal = str(raw.get("calendar_type", "")).strip().lower()
+    if cal not in {"solar", "lunar"}:
+        raise InputError("MISSING_CALENDAR_TYPE", "calendar_type must be 'solar' or 'lunar'",
+                         ["Ngày sinh anh/chị đưa là dương lịch hay âm lịch?"])
+    y, mo, d, h, mi = _parse_datetime(raw["birth_time"])
+    is_leap = bool(raw.get("is_leap_month", False))
+    if cal == "solar" and is_leap:
+        raise InputError("INVALID_INPUT", "is_leap_month only applies to calendar_type=lunar")
+
+    late_zi = raw.get("late_zi_rule")
+    if h == 23 and late_zi not in {"next_day", "same_day"}:
+        raise InputError(
+            "LATE_ZI_RULE_REQUIRED",
+            "birth at 23:xx: Tử Vi day-boundary is UNRESOLVED in KHK; user must choose next_day or same_day",
+            ["Sinh sau 23 giờ: anh/chị muốn tính sang ngày hôm sau (phổ biến) hay vẫn giữ ngày cũ? "
+             "Nếu đã quen dùng một phần mềm/thầy nào thì theo cách đó."],
+        )
+    utc_offset = float(raw.get("utc_offset", 7))
+    query_year = raw.get("query_year")
+    if query_year is not None:
+        try:
+            query_year = int(query_year)
+        except (TypeError, ValueError):
+            raise InputError("INVALID_INPUT", "query_year must be an integer lunar year")
+    return {
+        "calendar_type": cal, "y": y, "mo": mo, "d": d, "h": h, "mi": mi, "is_leap_month": is_leap,
+        "sex": SEX_MAP[sex_raw], "late_zi_rule": late_zi if h == 23 else None,
+        "utc_offset": utc_offset, "query_year": query_year,
+        "birth_time_uncertainty_minutes": int(raw.get("birth_time_uncertainty_minutes", 0) or 0),
+    }
+
+
+def resolve_calendar(n: dict[str, Any]) -> dict[str, Any]:
+    """Return solar date (after late-Zi rule) and resolved lunar date."""
+    out_of_range = not vn_lunar.MIN_YEAR <= n["y"] <= vn_lunar.MAX_YEAR
+    if n["calendar_type"] == "lunar" and out_of_range:
+        # User-supplied lunar state outside the computable range: transport it as-is, never convert.
+        if n["late_zi_rule"] == "next_day":
+            raise InputError(
+                "CALENDAR_HISTORICAL_BLOCKED",
+                "late-Zi next_day needs day arithmetic on a calendar outside the verified range",
+                ["Ngoài phạm vi lịch kiểm chứng em không tự cộng ngày được. Anh/chị cho em ngày âm lịch "
+                 "đã tính sẵn sau khi sang ngày (hoặc chọn giữ ngày cũ)?"],
+            )
+        if not 1 <= n["mo"] <= 12 or not 1 <= n["d"] <= 30:
+            raise InputError("INVALID_LUNAR_DATE", "lunar month must be 1..12 and day 1..30")
+        return {"solar": None, "lunar": vn_lunar.LunarDate(n["y"], n["mo"], n["d"], n["is_leap_month"]),
+                "late_zi_applied": False, "unverified_lunar": True}
+    try:
+        if n["calendar_type"] == "solar":
+            sd, sm, sy = n["d"], n["mo"], n["y"]
+        else:
+            sd, sm, sy = vn_lunar.lunar_to_solar(n["d"], n["mo"], n["y"], n["is_leap_month"])
+        late_zi_applied = n["late_zi_rule"] == "next_day"
+        if late_zi_applied:
+            sd, sm, sy = vn_lunar.add_days(sd, sm, sy, 1)
+        lunar = vn_lunar.solar_to_lunar(sd, sm, sy)
+    except vn_lunar.CalendarRangeError as exc:
+        raise InputError(
+            "CALENDAR_HISTORICAL_BLOCKED", str(exc),
+            ["Năm sinh nằm ngoài phạm vi lịch đã kiểm chứng. Anh/chị có lá số hoặc ngày âm lịch "
+             "đã được xác nhận từ nguồn khác không?"],
+        )
+    except ValueError as exc:
+        raise InputError("INVALID_LUNAR_DATE", str(exc),
+                         ["Ngày âm lịch này không tồn tại (hoặc năm đó không có tháng nhuận đó). Anh/chị kiểm tra lại giúp em?"])
+    return {"solar": (sy, sm, sd), "lunar": lunar, "late_zi_applied": late_zi_applied, "unverified_lunar": False}
+
+
+# --------------------------------------------------------------------------- chart
+
+def _star(name: str, sihua_by_star: dict[str, str]) -> dict[str, Any]:
+    out = {"han": name, "vi": STAR_VI.get(name, name)}
+    if name in sihua_by_star:
+        out["sihua"] = SIHUA_VI[sihua_by_star[name]]
+    return out
+
+
+def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
+    n = normalize(raw)
+    eng = load_engine(engine_dir)
+    zbi, nce, zc, zd = eng["zbi"], eng["nce"], eng["zc"], eng["zd"]
+    cal = resolve_calendar(n)
+    lunar = cal["lunar"]
+    unverified = cal["unverified_lunar"]
+    sy, sm, sd = cal["solar"] or (n["y"], n["mo"], n["d"])
+    hour_branch = BRANCHES[((n["h"] + 1) // 2) % 12]
+
+    sign = "+" if n["utc_offset"] >= 0 else "-"
+    off_h, off_m = divmod(int(round(abs(n["utc_offset"]) * 60)), 60)
+    civil = f"{n['y']:04d}-{n['mo']:02d}-{n['d']:02d}T{n['h']:02d}:{n['mi']:02d}:00{sign}{off_h:02d}:{off_m:02d}"
+    if n["calendar_type"] == "lunar" and not unverified:
+        civil = f"{sy:04d}-{sm:02d}-{sd:02d}T{n['h']:02d}:{n['mi']:02d}:00{sign}{off_h:02d}:{off_m:02d}"
+
+    birth = zbi.ZiweiBirthInput(
+        civil_datetime=civil,
+        timezone_name=f"UTC{sign}{off_h:02d}:{off_m:02d}",
+        calendar_resolution=zbi.CalendarResolution(
+            "RESOLVED", vn_lunar.PROFILE_ID, "VN",
+            "computed: modern VN lunisolar calendar UTC+7 (1968-2100)" if n["calendar_type"] == "solar"
+            else "user-supplied lunar date, NOT cross-checked (outside verified calendar range)" if unverified
+            else "user-supplied lunar date, cross-checked against VN UTC+7 calendar",
+        ),
+        lunar_state=zbi.LunarState(lunar.year_stem, lunar.year_branch, lunar.month, lunar.day,
+                                   lunar.is_leap, "QUANSHU_FOLLOWING_MONTH"),
+        hour_state=zbi.HourState(hour_branch, "DOUBLE_HOUR_ZI_23_00", True),
+        sex_profile_input=n["sex"],
+        day_boundary_profile_id=("LATE_ZI_NEXT_DAY" if n["late_zi_rule"] == "next_day"
+                                 else "LATE_ZI_SAME_DAY" if n["late_zi_rule"] == "same_day"
+                                 else "NOT_APPLICABLE_NOT_23H"),
+        uncertainty_minutes=n["birth_time_uncertainty_minutes"],
+    )
+    natal = nce.build_natal_chart(birth)
+    s = natal.value
+    warnings = list(natal.warnings)
+
+    ming = s["命身"]["命"]
+    shen = s["命身"]["身"]
+    bureau = s["五行局"]["bureau"]
+    aux = s["輔曜神煞四化"]["resolved"]
+    sihua = aux.get("四化", {})
+    sihua_by_star = {star: kind for kind, star in sihua.items()}
+    changsheng = aux.get("長生十二神", {})
+    cs_by_branch = {b: stage for stage, b in changsheng.items()}
+    aux_by_branch: dict[str, list[str]] = {b: [] for b in BRANCHES}
+    for name, b in aux.items():
+        if isinstance(b, str) and b in aux_by_branch:
+            aux_by_branch[b].append(name)
+
+    decadal = zd.common_bureau_decadal_limits(ming, bureau=bureau, sex=n["sex"], year_stem=lunar.year_stem)
+    warnings.extend(decadal.warnings)
+    dai_han_by_branch = {span["palace"]: span for span in decadal.value}
+
+    palaces = []
+    for name_han, b in s["十二宮"].items():
+        gz = zc.palace_ganzhi(lunar.year_stem, b)
+        span = dai_han_by_branch.get(b)
+        palaces.append({
+            "name_vi": PALACE_VI[name_han], "name_han": name_han,
+            "branch": b, "branch_vi": BRANCH_VI[b],
+            "can_chi": gz, "can_chi_vi": f"{STEM_VI[gz[0]]} {BRANCH_VI[gz[1]]}",
+            "is_than": b == shen,
+            "main_stars": [_star(x, sihua_by_star) for x in s["十四主星"]["by_palace"][b]],
+            "aux_stars": [_star(x, sihua_by_star) for x in aux_by_branch[b]],
+            "trang_sinh": CHANGSHENG_VI.get(cs_by_branch.get(b, ""), None),
+            "dai_han": {"age_start": span["age_start"], "age_end": span["age_end"]} if span else None,
+        })
+
+    # Tam phương tứ chính: đối cung (±6) và hai cung tam hợp (±4), computed so the model never derives it.
+    name_by_branch = {p["branch"]: p["name_vi"] for p in palaces}
+    for p in palaces:
+        i = BRANCHES.index(p["branch"])
+        p["tam_phuong_tu_chinh"] = {
+            "doi_cung": name_by_branch[BRANCHES[(i + 6) % 12]],
+            "tam_hop": [name_by_branch[BRANCHES[(i + 4) % 12]], name_by_branch[BRANCHES[(i - 4) % 12]]],
+        }
+
+    chart = {
+        "menh": {"branch": ming, "branch_vi": BRANCH_VI[ming]},
+        "than": {"branch": shen, "branch_vi": BRANCH_VI[shen],
+                 "palace_vi": next(p["name_vi"] for p in palaces if p["branch"] == shen)},
+        "cuc": {"bureau": bureau, "name_vi": BUREAU_VI[bureau],
+                "nayin_vi": NAYIN_VI[s["五行局"]["nayin_element"]], "menh_can_chi": s["五行局"]["palace_ganzhi"]},
+        "year_sihua": [{"type": SIHUA_VI[k], "star_han": v, "star_vi": STAR_VI.get(v, v)} for k, v in sihua.items()],
+        "palaces": palaces,
+        "aux_status": s["輔曜神煞四化"]["status"],
+        "aux_unresolved": s["輔曜神煞四化"].get("unresolved", []),
+    }
+
+    # Self-check: structural invariants only (no reinterpretation of the engine).
+    stars = s["十四主星"]["stars"]
+    zi_i, tf_i = BRANCHES.index(s["十四主星"]["ziwei_branch"]), BRANCHES.index(s["十四主星"]["tianfu_branch"])
+    self_check = {
+        "fourteen_main_stars": len(stars) == 14,
+        "twelve_distinct_palaces": len(set(s["十二宮"].values())) == 12,
+        "ziwei_tianfu_mirror_axis_yin_shen": (zi_i + tf_i) % 12 == 4,
+        "menh_is_first_palace": s["十二宮"]["命"] == ming,
+    }
+    if not all(self_check.values()):
+        raise InputError("SELF_CHECK_FAILED", f"engine output failed structural self-check: {self_check}")
+
+    horoscope = None
+    if n["query_year"] is not None:
+        qy = n["query_year"]
+        q_stem, q_branch = "甲乙丙丁戊己庚辛壬癸"[(qy - 4) % 10], BRANCHES[(qy - 4) % 12]
+        nominal_age = qy - lunar.year + 1
+        if nominal_age < 1:
+            raise InputError("INVALID_INPUT", "query_year precedes birth year")
+        try:
+            dyn = zd.dynamic_state(
+                ming_branch=ming, bureau=bureau, sex=n["sex"], birth_year_stem=lunar.year_stem,
+                birth_year_branch=lunar.year_branch, current_year_stem=q_stem, current_year_branch=q_branch,
+                birth_lunar_month=lunar.month, birth_hour_branch=hour_branch,
+                nominal_age=nominal_age if nominal_age >= bureau else None,
+            )
+        except ValueError as exc:
+            raise InputError("INVALID_INPUT", f"dynamic layer rejected input: {exc}")
+        warnings.extend(dyn.warnings)
+        d = dyn.value
+        by_branch = {p["branch"]: p["name_vi"] for p in palaces}
+        horoscope = {
+            "query_lunar_year": qy, "year_can_chi_vi": f"{STEM_VI[q_stem]} {BRANCH_VI[q_branch]}",
+            "nominal_age_tuoi_mu": nominal_age,
+            "dai_han": ({**d["大限_common_profile"], "palace_vi": by_branch[d["大限_common_profile"]["palace"]]}
+                        if "大限_common_profile" in d else {"status": "BEFORE_FIRST_DAI_HAN"}),
+            "tieu_han": ({"branch": d["小限_nominal_age_profile"]["palace"],
+                          "palace_vi": by_branch[d["小限_nominal_age_profile"]["palace"]]}
+                         if "小限_nominal_age_profile" in d else None),
+            "luu_nien": {"thai_tue": q_branch, "thai_tue_palace_vi": by_branch[q_branch],
+                         "luu_loc_ton": d["流年"]["流祿"], "luu_kinh_duong": d["流年"]["流羊"],
+                         "luu_da_la": d["流年"]["流陀"]},
+            "dau_quan": {"branch": d["斗君"]["斗君"], "palace_vi": by_branch[d["斗君"]["斗君"]]},
+            "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (KHK chưa có nguồn đủ chứng)",
+            "luu_nien_sihua": "NOT_COMPUTED (chưa có operator lưu niên tứ hóa trong engine Tử Vi hiện tại)",
+        }
+
+    # Hour-boundary sensitivity: within 15' of an odd hour boundary, flag the neighbour branch.
+    if n["mi"] >= 45 and n["h"] % 2 == 0 or n["mi"] <= 15 and n["h"] % 2 == 1 or n["birth_time_uncertainty_minutes"]:
+        warnings.append("HOUR_BOUNDARY_SENSITIVE: giờ sinh gần ranh giới hai giờ hoặc không chắc chắn; "
+                        "chạy lại với giờ liền kề và so sánh trước khi kết luận")
+    variant = TU_HOA_VARIANTS.get(lunar.year_stem)
+    if variant:
+        warnings.append(f"TU_HOA_VARIANT: năm can {STEM_VI[lunar.year_stem]} có dị bản tứ hóa. KHK dùng Toàn Thư; {variant}. "
+                        "Nói rõ phái đang dùng khi người dùng đối chiếu với sách hoặc phần mềm khác (xem references/boundaries.md)")
+    if n["utc_offset"] != 7:
+        warnings.append("NON_VN_TIMEZONE: ngày âm lịch được giải theo lịch Việt Nam UTC+7; nơi sinh khác múi giờ có thể lệch ngày")
+    if unverified:
+        warnings.append("UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người dùng cung cấp, ngoài phạm vi lịch kiểm chứng; "
+                        "không tự đối chiếu được, phải nói rõ với người dùng")
+    warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ địa phương, chưa hiệu chỉnh giờ mặt trời thực")
+
+    return {
+        "ok": True, "schema": SCHEMA, "release": RELEASE, "engine_run": ENGINE_RUN,
+        "normalized_input": {k: n[k] for k in ("calendar_type", "is_leap_month", "sex", "late_zi_rule",
+                                               "utc_offset", "query_year", "birth_time_uncertainty_minutes")}
+        | {"birth_time": f"{n['y']:04d}-{n['mo']:02d}-{n['d']:02d} {n['h']:02d}:{n['mi']:02d}"},
+        "calendar": {
+            "solar_date_used": None if unverified else f"{sy:04d}-{sm:02d}-{sd:02d}",
+            "lunar": {"year": lunar.year, "year_can_chi_vi": f"{STEM_VI[lunar.year_stem]} {BRANCH_VI[lunar.year_branch]}",
+                      "month": lunar.month, "day": lunar.day, "is_leap_month": lunar.is_leap},
+            "hour_branch": hour_branch, "hour_branch_vi": BRANCH_VI[hour_branch],
+            "late_zi_applied": cal["late_zi_applied"],
+        },
+        "ruleset": {
+            "calendar": vn_lunar.PROFILE_ID,
+            "hour_boundary": "DOUBLE_HOUR_ZI_23_00",
+            "day_boundary": birth.day_boundary_profile_id,
+            "leap_month": "QUANSHU_FOLLOWING_MONTH (Mệnh/Thân); sao phụ theo tháng để UNRESOLVED nếu tháng nhuận",
+            "engine_profiles": s["profiles"],
+            "dai_han": decadal.profile_id,
+        },
+        "chart": chart,
+        "horoscope": horoscope,
+        "self_check": self_check,
+        "epistemic": {"class": "TRADITIONAL_RULE", "empirical_claim": False, "predictive_claim": False,
+                      "scan_verified": False},
+        "engine_integrity": {"verified_modules": eng["verified_modules"], "checksum_file": f"CHECKSUMS_FULL_RUN{ENGINE_RUN}.sha256"},
+        "warnings": list(dict.fromkeys(warnings)),
+    }
+
+
+def run(raw: dict[str, Any], engine_dir: Path | None = None) -> dict[str, Any]:
+    engine_dir = Path(engine_dir or os.environ.get("KHK_ENGINE_DIR") or DEFAULT_ENGINE)
+    try:
+        return build(raw, engine_dir)
+    except InputError as exc:
+        return {"ok": False, "schema": SCHEMA, "error": {"code": exc.code, "message": exc.message},
+                "ask_user": exc.ask_user}
+    except RuntimeError as exc:  # engine fail-closed blocks
+        return {"ok": False, "schema": SCHEMA, "error": {"code": "ENGINE_BLOCKED", "message": str(exc)}, "ask_user": []}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--input", required=True, help="input JSON path ('-' = stdin)")
+    ap.add_argument("--output", help="output JSON path (default: stdout)")
+    ap.add_argument("--engine-dir", help="path to artifact/ENGINE (default: repo-relative)")
+    a = ap.parse_args(argv)
+    try:
+        text = sys.stdin.read() if a.input == "-" else Path(a.input).read_text(encoding="utf-8")
+        raw = json.loads(text)
+    except (OSError, json.JSONDecodeError) as exc:
+        result = {"ok": False, "schema": SCHEMA, "error": {"code": "INVALID_INPUT", "message": str(exc)}, "ask_user": []}
+    else:
+        result = run(raw, Path(a.engine_dir) if a.engine_dir else None)
+    out = json.dumps(result, ensure_ascii=False, indent=2)
+    if a.output:
+        Path(a.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.output).write_text(out + "\n", encoding="utf-8")
+    else:
+        print(out)
+    return 0 if result.get("ok") else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

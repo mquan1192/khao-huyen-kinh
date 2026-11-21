@@ -9,4 +9,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python migration_tools/verify_source.py
+      - run: pip install pytest
+      - name: Test skills (no bytecode into sealed artifact/)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m pytest -p no:cacheprovider -q skills
+      - name: Re-verify sealed package after tests
+        run: python migration_tools/verify_source.py
+      # compileall writes new __pycache__ files, so it must stay after every verify step.
       - run: python -m compileall -q artifact/ENGINE artifact/EXTERNAL_PERSONA
