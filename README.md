@@ -14,6 +14,7 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 |---|---|
 | `skills/khao-huyen-kinh` | Boot / operate KHK from this source |
 | `skills/khk-tu-vi` | Tử Vi pilot: intake-first workflow, `scripts/tuvi_cli.py` (JSON in/out over the Run4304–4554 Ziwei operators, engine checksum-verified, VN lunar calendar UTC+7), Vietnamese reading order and boundaries |
+| `skills/khk-lich` | Lịch dùng chung: 24 tiết khí 1900–2101 từ JPL DE440s (UTC, có checksum), tứ trụ Bát Tự, số ngày tới tiết để khởi đại vận; `scripts/lich_cli.py` JSON in/out |
 
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \
