@@ -1,0 +1,249 @@
+# Sổ nguồn cổ thư KHK. Quy ước: sources/README.md. Kiểm: python sources/tools/check_sources.py
+version: 1
+access_date: 2026-11-22
+works:
+  # ---------------- Bát Tự (Tử Bình) — GĐ1 ----------------
+  - id: yuanhai_ziping
+    han: 淵海子平
+    vi: Uyên Hải Tử Bình
+    mon: bat_tu
+    attribution: {text: "Tống Từ Thăng (徐升) biên, bản lưu hành qua hiệu đính đời Minh", confidence: traditional}
+    roadmap: GD1
+    match: [淵海子平]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "淵海子平", url: "https://zh.wikisource.org/wiki/淵海子平"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: ziping_zhenquan
+    han: 子平真詮
+    vi: Tử Bình Chân Thuyên
+    mon: bat_tu
+    attribution: {text: "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản engine dùng", confidence: established}
+    roadmap: GD1
+    match: [子平真詮]
+    editions: []
+    status: SOURCE_NOT_LOCATED_PUBLIC
+    note: "Không có trên zh.wikisource (kiểm 2026-11-22). ctext.org chặn truy cập tự động từ môi trường này, cần kiểm tay."
+  - id: ditiansui
+    han: 滴天髓
+    vi: Trích Thiên Tủy
+    mon: bat_tu
+    attribution: {text: "Tương truyền Kinh Đồ (京圖) soạn, Lưu Cơ (劉基) chú", confidence: traditional}
+    roadmap: GD1
+    match: [滴天髓]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "滴天髓", url: "https://zh.wikisource.org/wiki/滴天髓"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: ditiansui_chanwei
+    han: 滴天髓闡微
+    vi: Trích Thiên Tủy Xiển Vi
+    mon: bat_tu
+    attribution: {text: "Thanh Nhâm Thiết Tiều (任鐵樵) chú", confidence: established}
+    roadmap: GD1
+    match: [滴天髓闡微]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "滴天髓闡微", url: "https://zh.wikisource.org/wiki/滴天髓闡微"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: qiongtong_baojian
+    han: 窮通寶鑑
+    vi: Cùng Thông Bảo Giám
+    mon: bat_tu
+    attribution: {text: "Thanh Dư Xuân Đài (余春台) biên lại từ Lan Giang Võng (欄江網)", confidence: traditional}
+    roadmap: GD1
+    match: [窮通寶鑑]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "穷通宝鉴", url: "https://zh.wikisource.org/wiki/穷通宝鉴", note: "bản chữ giản thể"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Engine ghi QIONGTONG_CLIMATE_V1 = BLOCKED_BY_SOURCE_PROFILE_EXTRACTION."
+  - id: sanming_tonghui
+    han: 三命通會
+    vi: Tam Mệnh Thông Hội
+    mon: bat_tu
+    attribution: {text: "Minh Vạn Dân Anh (萬民英)", confidence: established}
+    roadmap: GD1
+    match: [三命通會]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "三命通會", url: "https://zh.wikisource.org/wiki/三命通會"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: shenfeng_tongkao
+    han: 神峰通考
+    vi: Thần Phong Thông Khảo
+    mon: bat_tu
+    attribution: {text: "Minh Trương Nam (張楠)", confidence: established}
+    roadmap: GD1
+    match: [神峰通考]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "神峰通考", url: "https://zh.wikisource.org/wiki/神峰通考"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: li_xuzhong_mingshu
+    han: 李虛中命書
+    vi: Lý Hư Trung Mệnh Thư
+    mon: bat_tu
+    attribution: {text: "Đề Đường Lý Hư Trung (李虛中)", confidence: traditional}
+    roadmap: GD3
+    match: [李虛中命書]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "李虛中命書 (四庫全書本)", url: "https://zh.wikisource.org/wiki/李虛中命書_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: luoluzi_fu_zhu
+    han: 珞琭子三命消息賦註
+    vi: Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú
+    mon: bat_tu
+    attribution: {text: "Phú đời Tống, nhiều nhà chú", confidence: uncertain}
+    roadmap: GD3
+    match: [珞琭子]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "珞琭子三命消息賦註 (四庫全書本)", url: "https://zh.wikisource.org/wiki/珞琭子三命消息賦註_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: yuzhao_dingzhen
+    han: 玉照定真經
+    vi: Ngọc Chiếu Định Chân Kinh
+    mon: bat_tu
+    attribution: {text: "Đề Tấn Quách Phác (郭璞)", confidence: traditional}
+    roadmap: GD3
+    match: [玉照定真經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "玉照定真經 (四庫全書本)", url: "https://zh.wikisource.org/wiki/玉照定真經_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  # ---------------- Tử Vi Đẩu Số — GĐ2 ----------------
+  - id: ziwei_quanshu
+    han: 紫微斗數全書
+    vi: Tử Vi Đẩu Số Toàn Thư
+    mon: tu_vi
+    attribution: {text: "Đề Tống Trần Hi Di (陳希夷); bản khắc đời Minh", confidence: traditional}
+    roadmap: GD2
+    match: [紫微斗數全書]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "紫微斗數全書", url: "https://zh.wikisource.org/wiki/紫微斗數全書"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bảng tứ hóa KHK khớp nguyên văn quyển 2 bản này (kiểm 2026-11-20, xem /mnt/project-files/tu-hoa/)."
+  - id: ziwei_quanji
+    han: 紫微斗數全集
+    vi: Tử Vi Đẩu Số Toàn Tập
+    mon: tu_vi
+    attribution: {text: "Bản lưu hành đời Minh-Thanh", confidence: uncertain}
+    roadmap: GD2
+    match: [紫微斗數全集]
+    editions: []
+    status: SOURCE_NOT_LOCATED_PUBLIC
+    note: "Không có trên zh.wikisource (kiểm 2026-11-22)."
+  - id: ziwei_jielan_1581
+    han: 新刻纂集紫微斗數捷覽
+    vi: Tử Vi Đẩu Số Tiệp Lãm (1581)
+    mon: tu_vi
+    attribution: {text: "Bản khắc năm Vạn Lịch 9 (1581)", confidence: established}
+    roadmap: GD2
+    match: [紫微斗數捷覽]
+    editions: []
+    status: SOURCE_LOCATED_ACCESS_RESTRICTED
+    note: "Theo engine Run35054: đã định vị, chưa lấy được trang gốc; claim phụ thuộc bản này vẫn bị chặn."
+  # ---------------- Bốc phệ, chọn ngày — GĐ5 ----------------
+  - id: zengshan_buyi
+    han: 增刪卜易
+    vi: Tăng San Bốc Dịch
+    mon: luc_hao
+    attribution: {text: "Thanh Dã Hạc lão nhân (野鶴老人), Lý Văn Huy (李文輝) tăng san", confidence: established}
+    roadmap: GD5
+    match: [增刪卜易]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "增刪卜易", url: "https://zh.wikisource.org/wiki/增刪卜易"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: bushi_zhengzong
+    han: 卜筮正宗
+    vi: Bốc Phệ Chính Tông
+    mon: luc_hao
+    attribution: {text: "Thanh Vương Hồng Tự (王洪緒)", confidence: established}
+    roadmap: GD5
+    match: [卜筮正宗]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "卜筮正宗（河潞武子龄校本）", url: "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）", note: "mới có phần đầu"}
+    status: PUBLIC_TRANSCRIPTION_PARTIAL
+  - id: huozhulin
+    han: 火珠林
+    vi: Hỏa Châu Lâm
+    mon: luc_hao
+    attribution: {text: "Tương truyền Ma Y đạo giả (麻衣道者)", confidence: traditional}
+    roadmap: GD5
+    match: [火珠林]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "火珠林", url: "https://zh.wikisource.org/wiki/火珠林"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: meihua_yishu
+    han: 梅花易數
+    vi: Mai Hoa Dịch Số
+    mon: mai_hoa
+    attribution: {text: "Đề Tống Thiệu Ung (邵雍)", confidence: traditional}
+    roadmap: GD5
+    match: [梅花易數]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "梅花易數", url: "https://zh.wikisource.org/wiki/梅花易數"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: xieji_bianfang
+    han: 欽定協紀辨方書
+    vi: Khâm Định Hiệp Kỷ Biện Phương Thư
+    mon: trach_nhat
+    attribution: {text: "Thanh Càn Long khâm định", confidence: established}
+    roadmap: GD5
+    match: [協紀辨方]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "欽定協紀辨方書 (四庫全書本)", url: "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Engine Run35054 ghi 2 bất thường ở quyển 32 cần đối chiếu bản ảnh; không tự sửa."
+  # ---------------- Nghiên cứu mở rộng — GĐ6 ----------------
+  - id: xingxue_dacheng
+    han: 星學大成
+    vi: Tinh Học Đại Thành
+    mon: that_chinh
+    attribution: {text: "Minh Vạn Dân Anh (萬民英)", confidence: established}
+    roadmap: GD6
+    match: [星學大成]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "星學大成 (四庫全書本)", url: "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: guolao_xingzong
+    han: 果老星宗
+    vi: Quả Lão Tinh Tông
+    mon: that_chinh
+    attribution: {text: "Đề Đường Trương Quả (張果)", confidence: traditional}
+    roadmap: GD6
+    match: [果老星宗]
+    editions: []
+    status: SOURCE_NOT_LOCATED_PUBLIC
+  - id: taiyi_jinjing
+    han: 太乙金鏡式經
+    vi: Thái Ất Kim Kính Thức Kinh
+    mon: thai_at
+    attribution: {text: "Đường Vương Hi Minh (王希明)", confidence: established}
+    roadmap: GD6
+    match: [太乙金鏡]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "太乙金鏡式經 (四庫全書本)", url: "https://zh.wikisource.org/wiki/太乙金鏡式經_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: yanbo_diaosou_ge
+    han: 煙波釣叟歌
+    vi: Yên Ba Điếu Tẩu Ca
+    mon: ky_mon
+    attribution: {text: "Tương truyền Tống Triệu Phổ (趙普)", confidence: traditional}
+    roadmap: GD6
+    match: [煙波釣叟]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "煙波釣叟歌", url: "https://zh.wikisource.org/wiki/煙波釣叟歌"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: dili_bianzheng
+    han: 地理辨正
+    vi: Địa Lý Biện Chính
+    mon: phong_thuy
+    attribution: {text: "Thanh Tưởng Đại Hồng (蔣大鴻)", confidence: established}
+    roadmap: GD6
+    match: [地理辨正]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "地理辨正", url: "https://zh.wikisource.org/wiki/地理辨正"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: bazhai_mingjing
+    han: 八宅明鏡
+    vi: Bát Trạch Minh Kính
+    mon: phong_thuy
+    attribution: {text: "Đề Nhược Quán đạo nhân (箬冠道人)", confidence: traditional}
+    roadmap: GD6
+    match: [八宅明鏡]
+    editions: []
+    status: SOURCE_NOT_LOCATED_PUBLIC
