@@ -46,3 +46,7 @@ Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", 
 - Không trích khẩu quyết dài. Không nói chung chung kiểu "số anh tốt".
 - Nếu một điểm có hai cách hiểu theo hai trường phái, nói rõ đang dùng cách nào.
 - Độ sáng lấy đúng trường `brightness` (7 bậc theo Toàn Thư). Sao không có trường này thì không nói miếu hay hãm. Thiên Khôi, Thiên Việt, Hỏa, Linh chỉ có vị trí khi người dùng bật `secondary_aux_profiles`; nếu không thì chỉ nói cặp cung.
+
+## Trích lời sách
+
+Khi người dùng hỏi "sách nói gì" về một sao hay thập thần, tra `python knowledge/tools/cards.py --key <chữ Hán>` và trích **nguyên văn Hán + bản dịch + nguồn** của thẻ. Nói rõ bản dịch chưa hiệu đính. Không ghép các thẻ thành lời phán cho lá số.
