@@ -1,22 +1,22 @@
 ---
 name: khk-tam-thuc
-description: Phần Tam Thức của Khảo Huyền Kinh — Kỳ Môn Độn Giáp (lập độn, cục, nguyên, địa bàn), Thái Ất (歲計 theo 太乙金鏡式經: tích niên, cục, Văn Xương, Thủy Kích, chủ khách toán, tướng), Thất Chính Tứ Dư (trạng thái). Dùng khi người dùng hỏi Kỳ Môn, Thái Ất, Thất Chính, độn giáp, cục số, âm độn dương độn. Tính bằng scripts/tam_thuc_cli.py; model chỉ hỏi và giải thích, và phải nói rõ phần engine chưa có.
+description: Phần Tam Thức của Khảo Huyền Kinh — Kỳ Môn Độn Giáp (độn, cục, nguyên, địa bàn, thiên bàn, cửu tinh, bát môn, bát thần theo phép 轉盤), Thái Ất (歲計 theo 太乙金鏡式經: tích niên, cục, Văn Xương, Thủy Kích, chủ khách toán, tướng), Thất Chính Tứ Dư (trạng thái). Dùng khi người dùng hỏi Kỳ Môn, Thái Ất, Thất Chính, độn giáp, cục số, âm độn dương độn. Tính bằng scripts/tam_thuc_cli.py; model chỉ hỏi và giải thích, và phải nói rõ phần engine chưa có.
 ---
 
 # KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính)
 
-Engine KHK mới chạy được **một phần** của ba môn này. Skill chỉ đưa ra đúng phần đó và nói rõ phần còn chặn. Không tự bù bằng bảng hay phần mềm ngoài.
+Ba môn này chạy được một phần: phần engine có sẵn, cộng phần mở rộng dựng từ cổ thư (nguồn và kết quả đối chiếu ở `data/PROVENANCE.md`). Skill chỉ đưa ra đúng phần đó và nói rõ phần còn chặn. Không tự bù bằng bảng hay phần mềm ngoài.
 
 | Môn | Đã chạy được | Chưa có (engine chặn) |
 |---|---|---|
-| Kỳ Môn Độn Giáp | Âm/Dương độn, cục số, Thượng/Trung/Hạ nguyên theo phép 拆補 (bảng cục của 奇門法竅), địa bàn tam kỳ lục nghi | Thiên bàn, cửu tinh, bát môn, bát thần, trực phù trực sử, cách cục; phép 超神接氣置閏 |
+| Kỳ Môn Độn Giáp | Âm/Dương độn, cục, nguyên theo phép 拆補 (engine); địa bàn; tuần thủ, trực phù, trực sử, thiên bàn, cửu tinh, bát môn, bát thần (轉盤, theo 煙波釣叟歌 và 遁甲演義); tên cách can trên can, 三遁 | Phép 置閏, phái 飛盤/陰盤, phán cách cục cát hung |
 | Thái Ất | 歲計 của một năm theo 太乙金鏡式經: tích niên (tự tính, gốc năm 724), cục dương, Thái Ất cung, Văn Xương, Thủy Kích, Kế thần, Hợp thần, chủ/khách toán, đại tướng/tham tướng, trực môn, 掩 囚 闗 格 對 | 迫, 擊; 月計 日計 時計 |
 | Thất Chính Tứ Dư | Không | Toàn bộ lá số (thiếu điểm gốc lịch, hệ nhị thập bát tú, tứ dư) |
 
 ## Nguyên tắc cứng
 
 1. Mở đầu mọi câu trả lời Tam Thức bằng phạm vi ở bảng trên: không để người dùng tưởng đây là lá số đầy đủ.
-2. Không luận cách cục Kỳ Môn (vì chưa có thiên bàn, môn, tinh, thần). Có thể giải thích ý nghĩa của độn, cục, nguyên, địa bàn.
+2. Kỳ Môn: được nêu tên cách mà CLI trả (`patterns`, `three_dun`) và đọc lời sách về cách đó, nhưng không tự phán cát hung tổng thể. Nói rõ tên 螣蛇 白虎 玄武 là tên thông dụng và cung 5 gửi Khôn 2.
 3. Thái Ất là phép xem việc lớn theo năm. Không dùng cho việc riêng hằng ngày; nói rõ khi người dùng hỏi.
 4. Ranh giới KHK: TRADITIONAL_RULE, không `predictive_claim`.
 
@@ -32,4 +32,4 @@ echo '{"system":"qizheng"}' | PYTHONDONTWRITEBYTECODE=1 python skills/khk-tam-th
 - Thái Ất: `year` (năm can chi, tính từ Lập Xuân). Nếu người dùng có số tích niên theo sách khác thì truyền `accumulated_years` thay cho `year`. Luôn nói rõ gốc tích niên là của 金鏡 và các tướng 參將 là quy tắc suy từ ví dụ.
 - `ok: false` có `ask_user`: hỏi đúng câu đó.
 
-Muốn có phần còn thiếu thì cần mở rộng engine từ cổ thư thành một giai đoạn riêng (xem `references/boundaries.md`).
+Ranh giới chi tiết: `references/boundaries.md`.
