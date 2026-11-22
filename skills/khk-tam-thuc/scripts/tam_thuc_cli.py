@@ -2,7 +2,7 @@
 """KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được.
 
     echo '{"system":"qimen","time":"2026-11-22 09:30"}' | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
-    echo '{"system":"taiyi","accumulated_years":10155}'  | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
+    echo '{"system":"taiyi","year":2026}'                | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
     echo '{"system":"qizheng"}'                          | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
 
 Nguyên tắc KHK:
@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import khk_lich as L  # noqa: E402
+import khk_taiyi as T  # noqa: E402
 
 SCHEMA = "KHK_TAM_THUC_CLI_V1"
 ENGINE_RUN = 42854
@@ -143,24 +144,63 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- Thái Ất
 
-def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
-    acc = raw.get("accumulated_years")
-    if not isinstance(acc, int) or acc <= 0:
-        raise TamThucError("ACCUMULATED_YEARS_REQUIRED",
-                           "Thái Ất cần số 積年 (năm tích từ thượng nguyên) theo một bản sách đã chọn; engine chưa có điểm gốc để tự tính",
-                           ["Anh/chị có số tích niên (積年) của năm cần xem không, và theo sách/phái nào? KHK chưa tự tính được số này."])
-    a = eng["taiyi_annual"].annual_taiyi(acc)
-    j = eng["taiyi_annual"].jishen(acc)
+def _taiyi_view(c: dict) -> dict:
+    gv = lambda g: {"han": g, "vi": T.GOD_VI[g]}
+    pv = lambda n: {"palace": n, "han": T.PALACE_HAN[n], "vi": T.PALACE_VI[n]}
     return {
-        "system": "taiyi", "profile": a["profile"], "accumulated_years": acc, "accumulated_source": "USER_DECLARED",
-        "taiyi_palace": a["palace"], "taiyi_palace_vi": PALACE_VI[a["palace"]], "year_in_palace": a["year_in_palace"],
-        "role": a["role"], "jishen_branch": j["branch"],
-        "eight_stage_order": list(eng["taiyi_release"].eight_stage_order()),
-        "not_computed": {"tianmu_wenchang": "BLOCKED_IN_ENGINE", "shiji": "BLOCKED_IN_ENGINE",
-                         "host_guest_counts": "BLOCKED_IN_ENGINE", "generals": "BLOCKED_IN_ENGINE"},
-        "warnings": ["TAIYI_PARTIAL: engine chỉ chạy được bước 'Thái Ất ở cung nào' và 'Kế thần' từ số tích niên; "
-                     "thiên mục, thủy kích, chủ khách toán, đại tướng còn chặn",
-                     "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (quốc vận), sách không dùng cho việc riêng hằng ngày"],
+        "ju": c["ju"], "dun": c["dun"], "taiyi": pv(c["taiyi_palace"]),
+        "wenchang_tianmu": gv(c["tianmu"]), "shiji_kemu": gv(c["shiji"]), "jishen": c["jishen"],
+        "host": {"suan": c["host_suan"], "big_general": pv(c["host_generals"]["big"]),
+                 "deputy_general": pv(c["host_generals"]["deputy"])},
+        "guest": {"suan": c["guest_suan"], "big_general": pv(c["guest_generals"]["big"]),
+                  "deputy_general": pv(c["guest_generals"]["deputy"])},
+    }
+
+
+def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
+    year, acc = raw.get("year"), raw.get("accumulated_years")
+    if year is None and acc is None:
+        raise TamThucError("YEAR_REQUIRED", "Thái Ất 歲計 cần năm cần xem",
+                           ["Anh/chị muốn xem Thái Ất cho năm nào (năm can chi, tính từ Lập Xuân)?"])
+    try:
+        if year is not None:
+            if not isinstance(year, int) or isinstance(year, bool):
+                raise TamThucError("YEAR_INVALID", "year phải là số nguyên")
+            c = T.year_chart(year)
+            source = "JINJING_EPOCH_724"
+        else:
+            if not isinstance(acc, int) or isinstance(acc, bool) or acc <= 0:
+                raise TamThucError("ACCUMULATED_YEARS_INVALID", "accumulated_years phải là số nguyên dương")
+            c = T.year_chart(acc - T.EPOCH_ACCUMULATED + T.EPOCH_YEAR)
+            source = "USER_DECLARED"
+    except T.TaiyiError as exc:
+        raise TamThucError(exc.code, exc.message)
+    a = eng["taiyi_annual"].annual_taiyi(c["accumulated_years"])
+    j = eng["taiyi_annual"].jishen(c["accumulated_years"])
+    if a["palace"] != c["taiyi_palace"] or j["branch"] != c["jishen"]:
+        raise TamThucError("TAIYI_ENGINE_MISMATCH", "cung Thái Ất / Kế thần lệch với operator engine")
+    rel = c["relations"]
+    return {
+        "system": "taiyi", "method": "SUIJI (歲計)", "profile": c["profile"], "engine_profile": a["profile"],
+        "year": c["year"], "year_ganzhi": c["year_ganzhi"], "accumulated_years": c["accumulated_years"],
+        "accumulated_source": source,
+        "ji": c["ji"], "year_in_palace": c["year_in_palace"], "role": c["role"], "role_vi": T.ROLES_VI[c["role"]],
+        "hexin": c["hexin"], "door": {"han": c["door"] + "門", "vi": T.DOOR_VI[c["door"]], "year_in_door": c["year_in_door"]},
+        **_taiyi_view(c),
+        "relations": rel,
+        "summary_vi": (f"Năm {c['year']} ({c['year_ganzhi']}): tích niên {c['accumulated_years']:,}, {c['ju']} cục dương, "
+                       f"Thái Ất ở {T.PALACE_VI[c['taiyi_palace']]} năm thứ {c['year_in_palace']} ({T.ROLES_VI[c['role']]}), "
+                       f"Văn Xương {T.GOD_VI[c['tianmu']]}, Thủy Kích {T.GOD_VI[c['shiji']]}, "
+                       f"chủ toán {c['host_suan']}, khách toán {c['guest_suan']}"),
+        "not_computed": {"po_ji_direction": "AMBIGUOUS_IN_SOURCE", "monthly_daily_hourly_ji": "NOT_IMPLEMENTED"},
+        "warnings": [
+            "TAIYI_EPOCH_JINJING: tích niên theo 太乙金鏡式經 卷一 (1.937.281 năm tới 724, 唐開元十二年 甲子). "
+            "Sách khác (如 太乙統宗寶鑑) dùng gốc khác nên ra cục khác",
+            "TAIYI_YEAR_BOUNDARY: năm tính theo can chi Thái Tuế; ngày giữa Đông chí và Lập Xuân cần xác nhận năm",
+            "GENERALS_RULE: 參將 = 大將 × 3 lấy hàng đơn vị và 算 20/30/40 → cung 2/3/4 là suy từ ví dụ trong sách, sách không viết thành công thức",
+            "PO_JI_NOT_COMPUTED: 迫 và 擊 (tiền/hậu nhất thần) chưa tính vì sách không nói rõ chiều 'tiền' trên vòng 16 thần",
+            "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (quốc vận), sách không dùng cho việc riêng hằng ngày",
+        ],
     }
 
 
