@@ -1,0 +1,10 @@
+# Thẻ tri thức cổ thư (GĐ3)
+
+`cards.yaml` gồm các "thẻ": mỗi thẻ là **một đoạn nguyên văn ngắn** trong cổ thư, kèm bản dịch Việt, nguồn và vị trí. Skill Tử Vi và Bát Tự dùng thẻ để trả lời câu "sách nói gì, ở đâu".
+
+- **Nguyên văn**: chép đúng từng chữ từ bản Wikisource (kể cả chỗ bản chép trộn chữ giản thể), không sửa. `python knowledge/tools/cards.py --verify-online` tải lại trang và kiểm từng câu; lần kiểm 2026-11-22: 45/45 khớp.
+- **Bản dịch**: do Claude dịch sát nghĩa, **chưa có người hiệu đính** (`translation.reviewed: false`). Chỗ khó ghi "(dịch tạm)" hoặc "(dịch thoát)". Khi trích cho người dùng phải để nguyên văn Hán bên cạnh.
+- **Nguồn**: `source_id` trỏ vào `sources/works.yaml`. Hiện có 32 thẻ Tử Vi (諸星問答論, Toàn Thư quyển 1) và 13 thẻ Bát Tự (淵海子平).
+- **Ranh giới**: thẻ là lời sách, không phải kết luận của KHK về một lá số. Không ghép thẻ thành lời phán.
+
+Tra nhanh: `python knowledge/tools/cards.py --key 紫微 --key 七殺`

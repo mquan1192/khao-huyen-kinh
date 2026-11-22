@@ -20,12 +20,16 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \
   | python skills/khk-tu-vi/scripts/tuvi_cli.py --input -
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge
 ```
 
 ## Sổ nguồn cổ thư
 
 `sources/works.yaml` liệt kê các bộ cổ thư KHK dựa vào, bản công khai đã kiểm và trạng thái; `sources/engine_index.json` chỉ ra file engine nào trích sách nào. Kiểm bằng `python sources/tools/check_sources.py` (thêm `--online` để hỏi lại Wikisource). Quy ước trích dẫn: `sources/README.md`.
+
+## Thẻ tri thức cổ thư
+
+`knowledge/cards.yaml`: 45 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
 
 ## Kiểm tra trước khi merge (thay cho CI)
 
@@ -33,7 +37,7 @@ GitHub Actions hiện không chạy được, nên trước khi merge **bất k�
 
 ```bash
 python migration_tools/verify_source.py                                   # 1. gói artifact/ còn nguyên checksum
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources  # 2. test các skill và sổ nguồn
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge  # 2. test skill, sổ nguồn, thẻ tri thức
 python migration_tools/verify_source.py                                   # 3. verify lại: test không được ghi gì vào artifact/
 git status --short artifact                                               # 4. phải rỗng
 ```

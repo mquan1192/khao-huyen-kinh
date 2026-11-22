@@ -11,3 +11,7 @@
 9. **Lưu ý cuối:** các `warnings`, và câu ranh giới: đây là cách đọc theo sách cổ, không phải dự báo đã kiểm chứng.
 
 Cách nói: câu ngắn, kết luận theo dạng "theo Uyên Hải Tử Bình thì...", "Tử Bình Chân Thuyên coi...". Không dùng "chắc chắn", "số phải thế".
+
+## Trích lời sách
+
+Khi người dùng hỏi "sách nói gì" về một sao hay thập thần, tra `python knowledge/tools/cards.py --key <chữ Hán>` và trích **nguyên văn Hán + bản dịch + nguồn** của thẻ. Nói rõ bản dịch chưa hiệu đính. Không ghép các thẻ thành lời phán cho lá số.
