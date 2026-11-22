@@ -52,14 +52,15 @@ def test_qimen_fail_closed():
     assert C.run({"system": "x"})["error"]["code"] == "SYSTEM_REQUIRED"
 
 
-def test_taiyi_requires_declared_accumulated_years():
+def test_taiyi_year_or_declared_accumulated_years():
     bad = C.run({"system": "taiyi"})
-    assert bad["error"]["code"] == "ACCUMULATED_YEARS_REQUIRED" and bad["ask_user"]
+    assert bad["error"]["code"] == "YEAR_REQUIRED" and bad["ask_user"]
     # 24 năm một vòng, 3 năm một cung, bỏ cung 5; Kế thần khởi Dần đi nghịch (太乙金鏡式經)
     r1, r4, r24 = (C.run({"system": "taiyi", "accumulated_years": n}) for n in (1, 4, 24))
-    assert (r1["taiyi_palace"], r1["year_in_palace"], r1["jishen_branch"]) == (1, 1, "寅")
-    assert r4["taiyi_palace"] == 2 and r24["taiyi_palace"] == 9 and r24["year_in_palace"] == 3
-    assert C.run({"system": "taiyi", "accumulated_years": 2})["jishen_branch"] == "丑"
+    assert (r1["taiyi"]["palace"], r1["year_in_palace"], r1["jishen"]) == (1, 1, "寅")
+    assert r4["taiyi"]["palace"] == 2 and r24["taiyi"]["palace"] == 9 and r24["year_in_palace"] == 3
+    assert C.run({"system": "taiyi", "accumulated_years": 2})["jishen"] == "丑"
+    assert C.run({"system": "taiyi", "year": "2026"})["error"]["code"] == "YEAR_INVALID"
 
 
 def test_qizheng_blocked_and_cli():
