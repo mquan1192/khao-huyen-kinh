@@ -20,6 +20,7 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 | `skills/khk-luc-hao` | Lục Hào theo 增刪卜易: `scripts/luc_hao_cli.py` an quẻ (bát cung, nạp giáp, thế ứng, lục thân, lục thần, nguyệt kiến, nhật thần, tuần không, quẻ biến, phục thần) trên operator LIUYAO của engine; bảng 64 quẻ đối chiếu khớp 八卦各宮全圖; không phán cát hung |
 | `skills/khk-mai-hoa` | Mai Hoa Dịch Số theo 梅花易數: `scripts/mai_hoa_cli.py` khởi quẻ theo năm tháng ngày giờ (operator engine) hoặc theo số, Thể Dụng, hỗ, biến, thịnh suy theo mùa; khớp ví dụ 觀梅占, 牡丹占 |
 | `skills/khk-trach-nhat` | Chọn ngày theo 協紀辨方書: `scripts/trach_nhat_cli.py` gọi chuỗi operator Trạch Nhật của engine (93 việc, thần sát, nghi kỵ, giờ, xung tuổi); lịch engine chạy trên bảng JPL của `khk-lich` qua shim (khớp swisseph 8.372/8.372) |
+| `skills/khk-tam-thuc` | Tam Thức, đúng phần engine chạy được: Kỳ Môn (độn, cục, nguyên theo 拆補, địa bàn), Thái Ất (cung Thái Ất, Kế thần từ tích niên khai báo), Thất Chính (trạng thái chặn); `scripts/tam_thuc_cli.py` |
 
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được.
+
+    echo '{"system":"qimen","time":"2026-11-22 09:30"}' | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
+    echo '{"system":"taiyi","accumulated_years":10155}'  | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
+    echo '{"system":"qizheng"}'                          | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
+
+Nguyên tắc KHK:
+- Chỉ gọi operator engine (QIMEN Run9604/13254/13304, TAIYI Run16654/20054, QIZHENG Run17004), kiểm checksum.
+- Phần engine tự đánh dấu chưa sẵn sàng (thiên bàn Kỳ Môn, thiên mục Thái Ất, tọa độ Thất Chính) thì trả
+  trạng thái chặn, không tự bù bằng bảng ngoài.
+- Không phán cát hung; không ghi bytecode vào artifact/.
+"""
+from __future__ import annotations
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+from bisect import bisect_right
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
+import khk_lich as L  # noqa: E402
+
+SCHEMA = "KHK_TAM_THUC_CLI_V1"
+ENGINE_RUN = 42854
+DEFAULT_ENGINE = REPO / "artifact" / "ENGINE"
+ENGINE_MODULES = {
+    "qimen_core": "CURRENT_RUN9604/QIMEN/qimen_core.py",
+    "qimen_router": "CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py",
+    "qimen_gate": "CURRENT_RUN13304/QIMEN/qimen_boundary_gate_c22.py",
+    "taiyi_annual": "CURRENT_RUN16654/TAIYI/annual_palace_c33.py",
+    "taiyi_release": "CURRENT_RUN20054/TAIYI/release_closure_v1.py",
+    "qizheng_gate": "CURRENT_RUN17004/QIZHENG/ziqi_absolute_gate_c34.py",
+}
+PALACE_VI = {1: "Khảm 1", 2: "Khôn 2", 3: "Chấn 3", 4: "Tốn 4", 5: "Trung 5", 6: "Càn 6", 7: "Đoài 7", 8: "Cấn 8", 9: "Ly 9"}
+PALACE_HAN = {1: "坎", 2: "坤", 3: "震", 4: "巽", 5: "中", 6: "乾", 7: "兌", 8: "艮", 9: "離"}
+YUAN_VI = {"UPPER": "Thượng nguyên", "MIDDLE": "Trung nguyên", "LOWER": "Hạ nguyên"}
+DUN_VI = {"YANG": "Dương độn", "YIN": "Âm độn"}
+
+
+class TamThucError(Exception):
+    def __init__(self, code: str, message: str, ask_user: list[str] | None = None):
+        super().__init__(message)
+        self.code, self.message, self.ask_user = code, message, ask_user or []
+
+
+@lru_cache(maxsize=2)
+def load_engine(engine_dir: str | None = None) -> dict[str, Any]:
+    ed = Path(engine_dir or os.environ.get("KHK_ENGINE_DIR") or DEFAULT_ENGINE)
+    sums = ed / "META" / f"CHECKSUMS_FULL_RUN{ENGINE_RUN}.sha256"
+    if not sums.is_file():
+        raise TamThucError("ENGINE_NOT_FOUND", f"thiếu {sums}")
+    expected = {}
+    for line in sums.read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"^([0-9a-fA-F]{64})\s+\*?\./(.+)$", line.strip())
+        if m:
+            expected[m.group(2)] = m.group(1).lower()
+    mods = {}
+    for key, rel in ENGINE_MODULES.items():
+        p = ed / rel
+        if rel not in expected or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != expected[rel]:
+            raise TamThucError("BOOT_INTEGRITY_FAIL_ENGINE", f"checksum operator engine không khớp: {rel}")
+        spec = importlib.util.spec_from_file_location(f"khk_tamthuc_{key}", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)  # type: ignore[union-attr]
+        mods[key] = mod
+    return mods
+
+
+# --------------------------------------------------------------------------- Kỳ Môn
+
+def _current_term(utc: datetime) -> L.SolarTerm:
+    terms = L.all_terms()
+    i = bisect_right([t.utc for t in terms], utc)
+    if i == 0:
+        raise TamThucError("YEAR_OUT_OF_RANGE", "ngoài bảng tiết khí")
+    return terms[i - 1]
+
+
+def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
+    t = raw.get("time")
+    if not t:
+        raise TamThucError("TIME_REQUIRED", "cần thời điểm lập cục",
+                           ["Anh/chị muốn lập cục Kỳ Môn cho thời điểm nào (ngày giờ dương lịch, giờ đồng hồ)?"])
+    try:
+        local = datetime.strptime(str(t), "%Y-%m-%d %H:%M")
+        fp = L.four_pillars(local, raw.get("utc_offset"), raw.get("late_zi_rule"))
+    except L.LichError as exc:
+        ask = {"LATE_ZI_RULE_REQUIRED": ["Lúc 23:xx: tính sang ngày hôm sau (next_day) hay giữ ngày (same_day)?"],
+               "UTC_OFFSET_REQUIRED": ["Ở múi giờ nào (UTC+7, UTC+8…)?"]}.get(exc.code, [])
+        raise TamThucError(exc.code, str(exc), ask)
+    except ValueError:
+        raise TamThucError("TIME_INVALID", "time phải dạng YYYY-MM-DD HH:MM")
+    if raw.get("profile", "CHAIBU") != "CHAIBU":
+        raise TamThucError("PROFILE_BLOCKED", "chỉ hỗ trợ phép 拆補 (sách bổ cục); 超接置閏 cần chính sách thời điểm engine chưa có")
+    utc, offset = L.to_utc(local, fp["input"]["utc_offset"])
+    term = _current_term(utc)
+    # Phù đầu: ngày Giáp hoặc Kỷ gần nhất (kể cả hôm nay) theo trụ ngày đã dùng.
+    day_idx = fp["pillars"]["day"]["index60"]
+    back = day_idx % 5
+    futou_idx = day_idx - back
+    futou = L._ganzhi(futou_idx)
+    day_civil = (local + timedelta(days=1)).date() if (local.hour == 23 and raw.get("late_zi_rule") == "next_day") else local.date()
+    futou_date = day_civil - timedelta(days=back)
+    futou_time = datetime(futou_date.year, futou_date.month, futou_date.day, tzinfo=timezone(timedelta(hours=offset)))
+    r = eng["qimen_router"].route(solar_term_name=term.name_han, solar_term_time=term.utc,
+                                   futou_time=futou_time.astimezone(timezone.utc), futou_branch=futou["branch"])
+    if not eng["qimen_gate"].validate_output(r):
+        raise TamThucError("QIMEN_GATE_BLOCKED", f"engine chặn: {r.get('status')}")
+    plate = eng["qimen_core"].earth_plate(r["dun"], r["ju"])
+    return {
+        "system": "qimen", "profile": r["profile"], "arrangement": "CHAIBU (拆補)",
+        "time": {"local": fp["input"]["local"], "utc_offset": offset, "hour_ganzhi": fp["pillars"]["hour"]["han"],
+                 "day_ganzhi": fp["pillars"]["day"]["han"], "month_ganzhi": fp["pillars"]["month"]["han"],
+                 "year_ganzhi": fp["pillars"]["year"]["han"]},
+        "solar_term": {"han": term.name_han, "vi": term.name_vi, "local": term.to_dict(offset)["local"]},
+        "futou": {"ganzhi": futou["han"], "date": futou_date.isoformat(), "relation": r["relation"]},
+        "dun": r["dun"], "dun_vi": DUN_VI[r["dun"]], "yuan": r["yuan"], "yuan_vi": YUAN_VI[r["yuan"]], "ju": r["ju"],
+        "summary_vi": f"{DUN_VI[r['dun']]} {r['ju']} cục, {YUAN_VI[r['yuan']]} (tiết {term.name_vi})",
+        "earth_plate": [{"palace": p, "palace_han": PALACE_HAN[p], "palace_vi": PALACE_VI[p], "stem": plate[p]}
+                        for p in sorted(plate)],
+        "not_computed": {"heaven_plate": "NOT_IN_ENGINE", "nine_stars_rotation": "NOT_IN_ENGINE",
+                         "eight_doors_rotation": "NOT_IN_ENGINE", "eight_spirits": "NOT_IN_ENGINE",
+                         "zhifu_zhishi": "NOT_IN_ENGINE"},
+        "warnings": ["QIMEN_PARTIAL: engine KHK mới tới độn, cục, nguyên và địa bàn (tam kỳ lục nghi); thiên bàn, "
+                     "cửu tinh, bát môn, bát thần, trực phù trực sử chưa có nên không luận được cách cục",
+                     "CHAIBU_ARRANGEMENT: dùng phép 拆補 (tiết đang hành + phù đầu của ngày); phép 超神接氣置閏 có thể ra cục khác ở ngày giáp ranh"],
+    }
+
+
+# --------------------------------------------------------------------------- Thái Ất
+
+def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
+    acc = raw.get("accumulated_years")
+    if not isinstance(acc, int) or acc <= 0:
+        raise TamThucError("ACCUMULATED_YEARS_REQUIRED",
+                           "Thái Ất cần số 積年 (năm tích từ thượng nguyên) theo một bản sách đã chọn; engine chưa có điểm gốc để tự tính",
+                           ["Anh/chị có số tích niên (積年) của năm cần xem không, và theo sách/phái nào? KHK chưa tự tính được số này."])
+    a = eng["taiyi_annual"].annual_taiyi(acc)
+    j = eng["taiyi_annual"].jishen(acc)
+    return {
+        "system": "taiyi", "profile": a["profile"], "accumulated_years": acc, "accumulated_source": "USER_DECLARED",
+        "taiyi_palace": a["palace"], "taiyi_palace_vi": PALACE_VI[a["palace"]], "year_in_palace": a["year_in_palace"],
+        "role": a["role"], "jishen_branch": j["branch"],
+        "eight_stage_order": list(eng["taiyi_release"].eight_stage_order()),
+        "not_computed": {"tianmu_wenchang": "BLOCKED_IN_ENGINE", "shiji": "BLOCKED_IN_ENGINE",
+                         "host_guest_counts": "BLOCKED_IN_ENGINE", "generals": "BLOCKED_IN_ENGINE"},
+        "warnings": ["TAIYI_PARTIAL: engine chỉ chạy được bước 'Thái Ất ở cung nào' và 'Kế thần' từ số tích niên; "
+                     "thiên mục, thủy kích, chủ khách toán, đại tướng còn chặn",
+                     "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (quốc vận), sách không dùng cho việc riêng hằng ngày"],
+    }
+
+
+# --------------------------------------------------------------------------- Thất Chính
+
+def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
+    st = eng["qizheng_gate"].current_state()
+    return {"system": "qizheng", "state": st, "chart": None,
+            "warnings": ["QIZHENG_BLOCKED: engine chặn Thất Chính Tứ Dư vì chưa có điểm gốc lịch và hệ tọa độ nhị thập bát tú "
+                         "đã kiểm (紫氣 cần epoch; tứ dư 羅計孛氣 cần profile riêng). KHK không lập lá số Thất Chính"]}
+
+
+SYSTEMS = {"qimen": qimen, "taiyi": taiyi, "qizheng": qizheng}
+
+
+def run(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
+    try:
+        if not isinstance(raw, dict) or raw.get("system") not in SYSTEMS:
+            raise TamThucError("SYSTEM_REQUIRED", "system là qimen, taiyi hoặc qizheng",
+                               ["Anh/chị muốn xem Kỳ Môn, Thái Ất hay Thất Chính?"])
+        out = SYSTEMS[raw["system"]](raw, load_engine(engine_dir))
+        return {"ok": True, "schema": SCHEMA, **out,
+                "boundaries": {"rule_type": "TRADITIONAL_RULE", "auto_verdict": False, "predictive_claim": False,
+                               "empirical_claim": False}}
+    except TamThucError as exc:
+        return {"ok": False, "schema": SCHEMA, "error": {"code": exc.code, "message": exc.message}, "ask_user": exc.ask_user}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--input", required=True)
+    ap.add_argument("--output")
+    ap.add_argument("--engine-dir")
+    a = ap.parse_args(argv)
+    try:
+        text = sys.stdin.read() if a.input == "-" else Path(a.input).read_text(encoding="utf-8")
+        result = run(json.loads(text), a.engine_dir)
+    except (OSError, ValueError) as exc:
+        result = {"ok": False, "schema": SCHEMA, "error": {"code": "INVALID_INPUT", "message": str(exc)}, "ask_user": []}
+    out = json.dumps(result, ensure_ascii=False, indent=2)
+    if a.output:
+        Path(a.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.output).write_text(out + "\n", encoding="utf-8")
+    else:
+        print(out)
+    return 0 if result.get("ok") else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
