@@ -17,6 +17,7 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 | `skills/khk-lich` | Lịch dùng chung: 24 tiết khí 1900–2101 từ JPL DE440s (UTC, có checksum), tứ trụ Bát Tự, số ngày tới tiết để khởi đại vận; `scripts/lich_cli.py` JSON in/out |
 | `skills/khk-bat-tu` | Bát Tự: hỏi trước, `scripts/bat_tu_cli.py` (tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên) trên lớp lịch `khk-lich` và operator Bát Tự Run22504–28104 (kiểm checksum); không tự định vượng nhược hay dụng thần |
 | `skills/khk-van-menh` | Sổ vận mệnh cá nhân: `scripts/so_van_menh.py` gộp Tử Vi, Bát Tự, thẻ lời sách và nhật ký sự kiện thành một sổ Markdown tiếng Việt, có dòng thời gian đại hạn/đại vận; hồ sơ để ở `profiles/` (không commit) |
+| `skills/khk-luc-hao` | Lục Hào theo 增刪卜易: `scripts/luc_hao_cli.py` an quẻ (bát cung, nạp giáp, thế ứng, lục thân, lục thần, nguyệt kiến, nhật thần, tuần không, quẻ biến, phục thần) trên operator LIUYAO của engine; bảng 64 quẻ đối chiếu khớp 八卦各宮全圖; không phán cát hung |
 
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \
