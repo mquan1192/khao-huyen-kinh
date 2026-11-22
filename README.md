@@ -19,8 +19,12 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \
   | python skills/khk-tu-vi/scripts/tuvi_cli.py --input -
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources
 ```
+
+## Sổ nguồn cổ thư
+
+`sources/works.yaml` liệt kê các bộ cổ thư KHK dựa vào, bản công khai đã kiểm và trạng thái; `sources/engine_index.json` chỉ ra file engine nào trích sách nào. Kiểm bằng `python sources/tools/check_sources.py` (thêm `--online` để hỏi lại Wikisource). Quy ước trích dẫn: `sources/README.md`.
 
 ## Kiểm tra trước khi merge (thay cho CI)
 
@@ -28,7 +32,7 @@ GitHub Actions hiện không chạy được, nên trước khi merge **bất k�
 
 ```bash
 python migration_tools/verify_source.py                                   # 1. gói artifact/ còn nguyên checksum
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills  # 2. test các skill
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources  # 2. test các skill và sổ nguồn
 python migration_tools/verify_source.py                                   # 3. verify lại: test không được ghi gì vào artifact/
 git status --short artifact                                               # 4. phải rỗng
 ```
