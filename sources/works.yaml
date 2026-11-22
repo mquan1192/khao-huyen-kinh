@@ -13,6 +13,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "淵海子平", url: "https://zh.wikisource.org/wiki/淵海子平"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Trang Wikisource ghi tác giả 楊淙 (Minh), gắn nhãn {{No source}} (chưa rõ chép từ bản nào) và chữ chuyển từ giản thể. Skill Bát Tự trích 「又地支藏遁歌」 từ trang này."
   - id: ziping_zhenquan
     han: 子平真詮
     vi: Tử Bình Chân Thuyên
