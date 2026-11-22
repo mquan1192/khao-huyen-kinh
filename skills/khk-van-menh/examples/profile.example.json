@@ -1,0 +1,12 @@
+{
+  "label": "Hồ sơ mẫu (không phải người thật)",
+  "calendar_type": "solar",
+  "birth_time": "1990-05-15 14:30",
+  "gender": "nam",
+  "utc_offset": 7,
+  "query_year": 2026,
+  "journal": [
+    {"date": "2015-09-01", "text": "Đổi việc sang công ty mới", "tags": ["sự nghiệp"]},
+    {"date": "2019-03-20", "text": "Chuyển nhà", "tags": ["gia đình"]}
+  ]
+}
