@@ -32,7 +32,7 @@ Không tự tính: mỗi cung trong output đã có sẵn `tam_phuong_tu_chinh` 
 1. Lá số gốc: cấu trúc nền.
 2. Đại hạn hiện tại (`horoscope.dai_han`): cung đại hạn và tam phương tứ chính của nó.
 3. Lưu niên: cung Thái Tuế, tiểu hạn, lưu Lộc Tồn, lưu Kình Dương, lưu Đà La, Đẩu Quân.
-4. **Không** luận lưu niên tứ hóa, lưu nguyệt, lưu nhật hay lưu thời. Engine hiện chưa có các operator này, nên chỉ nói rằng KHK chưa hỗ trợ.
+4. **Không** luận lưu niên tứ hóa, lưu nguyệt, lưu nhật hay lưu thời. Bản chép Toàn Thư không có bài an lưu niên tứ hóa, các phần kia engine chưa có; chỉ nói rằng KHK chưa hỗ trợ và vì sao.
 
 Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", không nói "năm nay chắc chắn sẽ...".
 
@@ -45,4 +45,4 @@ Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", 
 - Điềm xấu nói thành rủi ro, cái giá phải trả hoặc điều cần rèn luyện. Mỗi điểm nên kèm hướng đối ứng.
 - Không trích khẩu quyết dài. Không nói chung chung kiểu "số anh tốt".
 - Nếu một điểm có hai cách hiểu theo hai trường phái, nói rõ đang dùng cách nào.
-- Không có độ sáng (miếu, vượng, đắc, hãm) trong output, vì engine KHK chưa có operator này. Không tự gán.
+- Độ sáng lấy đúng trường `brightness` (7 bậc theo Toàn Thư). Sao không có trường này thì không nói miếu hay hãm. Thiên Khôi, Thiên Việt, Hỏa, Linh chỉ có vị trí khi người dùng bật `secondary_aux_profiles`; nếu không thì chỉ nói cặp cung.
