@@ -3,7 +3,7 @@
 
     echo '{"system":"qimen","time":"2026-11-22 09:30"}' | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
     echo '{"system":"taiyi","year":2026}'                | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
-    echo '{"system":"qizheng"}'                          | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
+    echo '{"system":"qizheng","time":"2026-11-22 09:30","luoji_profile":"TANG_SONG_MING"}' | python skills/khk-tam-thuc/scripts/tam_thuc_cli.py --input -
 
 Nguyên tắc KHK:
 - Chỉ gọi operator engine (QIMEN Run9604/13254/13304, TAIYI Run16654/20054, QIZHENG Run17004), kiểm checksum.
@@ -35,6 +35,7 @@ sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import khk_lich as L  # noqa: E402
 import khk_taiyi as T  # noqa: E402
 import khk_qimen as Q  # noqa: E402
+import khk_qizheng as Z  # noqa: E402
 
 SCHEMA = "KHK_TAM_THUC_CLI_V1"
 ENGINE_RUN = 42854
@@ -221,10 +222,48 @@ def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
 # --------------------------------------------------------------------------- Thất Chính
 
 def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
+    t = raw.get("time")
+    if not t:
+        raise TamThucError("TIME_REQUIRED", "cần thời điểm",
+                           ["Anh/chị muốn xem vị trí Thất Chính Tứ Dư lúc nào (ngày giờ dương lịch, giờ đồng hồ)?"])
+    prof = raw.get("luoji_profile")
+    if prof not in Z.LUOJI_PROFILES:
+        raise TamThucError("LUOJI_PROFILE_REQUIRED", "tên 羅睺/計都 có hai quy ước ngược nhau",
+                           ["La Hầu và Kế Đô theo quy ước nào: TANG_SONG_MING (羅 = giao điểm giáng, dùng từ Tống tới Minh) "
+                            "hay QING_SHIXIAN (羅 = giao điểm thăng, theo 湯若望 đời Thanh)?"])
+    try:
+        local = datetime.strptime(str(t), "%Y-%m-%d %H:%M")
+        offset = raw.get("utc_offset")
+        if offset is None:
+            if local.year < 1976:
+                raise TamThucError("UTC_OFFSET_REQUIRED", "trước 1976 cần khai múi giờ", ["Ở múi giờ nào (UTC+7, UTC+8…)?"])
+            offset = 7
+        utc = local.replace(tzinfo=timezone(timedelta(hours=float(offset))))
+        c = Z.chart(utc, prof)
+    except ValueError:
+        raise TamThucError("TIME_INVALID", "time phải dạng YYYY-MM-DD HH:MM")
+    except Z.QizhengError as exc:
+        raise TamThucError(exc.code, exc.message)
     st = eng["qizheng_gate"].current_state()
-    return {"system": "qizheng", "state": st, "chart": None,
-            "warnings": ["QIZHENG_BLOCKED: engine chặn Thất Chính Tứ Dư vì chưa có điểm gốc lịch và hệ tọa độ nhị thập bát tú "
-                         "đã kiểm (紫氣 cần epoch; tứ dư 羅計孛氣 cần profile riêng). KHK không lập lá số Thất Chính"]}
+    return {
+        "system": "qizheng", "time": {"local": local.strftime("%Y-%m-%d %H:%M"), "utc_offset": offset,
+                                      "utc": utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},
+        "frame": {"zodiac": "TROPICAL_APPARENT_ECLIPTIC_OF_DATE", "ci_profile": "TROPICAL_XINGJI_FROM_WINTER_SOLSTICE",
+                  "mansion_profile": "MING_QING_JUXING_ECLIPTIC_LONGITUDE_OF_DATE", "ephemeris": "JPL_DE440S_DAILY_TABLE",
+                  "nodes_apogee": "MEEUS_MEAN"},
+        **c,
+        "engine_state": st,
+        "not_computed": {"ziqi": "BLOCKED_NO_VERIFIED_EPOCH", "ming_gong_houses": "NOT_IN_LOADED_SOURCE",
+                         "readings": "NOT_IMPLEMENTED"},
+        "warnings": [
+            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể KHK chọn và ghi rõ trong `frame`, không phải 'Thất Chính truyền thống' nói chung; "
+            "engine KHK vẫn để Thất Chính ở trạng thái chặn cho phần luận",
+            "ZIQI_BLOCKED: 紫氣 chưa tính vì chưa có điểm gốc kiểm được",
+            "MANSION_ORDER: với 距星 Minh–Thanh, kinh độ 參宿三 nhỏ hơn 觜宿二 nên thứ tự của ngày là 參 trước 觜; KHK theo thứ tự kinh độ",
+            "CI_BOUNDARY: 星紀 bắt đầu ở Đông chí (kiểu chia 12 cung nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa 星紀",
+            "APOGEE_MODEL: 月孛 theo viễn điểm trung bình Meeus, có thể lệch tới khoảng 0,13° so với mô hình khác",
+        ],
+    }
 
 
 SYSTEMS = {"qimen": qimen, "taiyi": taiyi, "qizheng": qizheng}

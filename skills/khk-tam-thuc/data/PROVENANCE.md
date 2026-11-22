@@ -51,3 +51,44 @@ Lấy từ Wikisource bằng `index.php?action=raw` ngày 2026-11-22.
 - Không tái tạo được 1 ví dụ: 卷二 "小滿上元陽五局 甲申日壬申時 … 天柱為六庚下臨九宮". Theo quy tắc chung (cùng cục đó, ví dụ 庚午時 kế bên khớp), 天柱 tới cung 2. (Nhận định của em: có thể sách nhầm, hoặc tác giả lấy theo tuần của ngày. Chưa đủ cơ sở để sửa quy tắc.)
 - Ở mọi ví dụ, cung 5 gửi Khôn 2 (天禽 và can cung 5 đi cùng cung 2). Phái gửi theo mùa (寄艮/寄坤) chưa hỗ trợ.
 - Sách đã nạp không ghi tên ba thần 前一, 前四, 前五 (theo chiều độn). KHK để tên thông dụng 螣蛇, 白虎, 玄武 và đánh dấu `CONVENTION`.
+
+## Thất Chính Tứ Dư
+Engine KHK không có hệ tọa độ Thất Chính. KHK dựng một hệ cụ thể, mỗi lựa chọn có tên trong `frame` của output.
+
+| File | Nội dung | Cách sinh |
+|---|---|---|
+| qizheng_daily_lon.csv.gz | Kinh độ hoàng đạo biểu kiến địa tâm (hoàng đạo và xuân phân thực của ngày) của 日 月 水 金 火 木 土 lúc 00:00 UT, 1920-01-01 tới 2080-12-31 | `tools/gen_qizheng_tables.py`, JPL DE440s, Skyfield 1.55 |
+| juxing_lon.csv | Kinh độ hoàng đạo của 28 距星 mỗi 10 năm, 1900–2100 | cùng công cụ, pyswisseph 2.10 với `sefstars.txt` của Swiss Ephemeris |
+
+### Nguồn của từng lựa chọn
+- 距星: bảng "二十八宿及其距星" trên Wikipedia tiếng Trung, trang 二十八宿 (dẫn 冯时 2013). Bảng dùng tên Minh–Thanh: 奎宿二 (ζ And), 觜宿二 (φ¹ Ori), 參宿三 (δ Ori).
+- Tọa độ sao lấy từ `sefstars.txt` (ICRS J2000 cộng chuyển động riêng). File này thiếu hai sao nên thêm từ infobox Wikipedia tiếng Anh:
+  - 35 Ari (胃宿一): Hipparcos, van Leeuwen 2007
+  - θ Cnc (鬼宿一): Gaia DR3
+- 羅睺, 計都: lấy theo trang 七政四餘 và 計都 trên Wikipedia (dẫn 钮卫星, 從"羅、計"到"四餘"). Có hai quy ước ngược nhau, nên CLI bắt chọn `luoji_profile`:
+  - Từ cuối Đường–Tống: 羅睺 = giao điểm giáng, 計都 = giao điểm thăng.
+  - 湯若望 (đời Thanh) đảo lại.
+- 月孛: theo cùng trang. Đây là viễn điểm của Mặt Trăng, kế thừa nghĩa ban đầu của 計都.
+- 紫氣: chặn. Trang Wikipedia chỉ nêu chu kỳ 28 năm. Engine có ghi một điểm gốc của 圖書編 (萬曆五年十二月朔 紫氣張十四度), nhưng điểm đó tính theo độ tú đời Minh, chưa quy đổi được.
+- 十二次: theo trang 十二次 trên Wikipedia (星紀 ↔ 丑 ↔ 摩羯宮). KHK chia 30° nhiệt đới, 星紀 bắt đầu ở Đông chí. Bảng đời Hán đặt Đông chí ở giữa 星紀, nên ranh giới lệch nửa cung.
+- Giao điểm và viễn điểm trung bình: công thức Meeus, *Astronomical Algorithms* chương 47.
+
+### Đối chiếu
+- 400 thời điểm ngẫu nhiên 1920–2080 (seed 42854), so với pyswisseph (Moshier) trong `scripts/tests/data/swisseph_reference.json`. Sai lệch lớn nhất:
+
+  | Thiên thể | Sai lệch lớn nhất |
+  |---|---|
+  | Mặt Trời | 0,8" |
+  | Mặt Trăng | 15" |
+  | Thủy tinh | 1,6" |
+  | Kim, Hỏa, Mộc, Thổ | ≤ 1,1" |
+  | Giao điểm trung bình | 19" |
+  | Viễn điểm trung bình | 434" (≈ 0,12°, do hai mô hình khác nhau) |
+
+  Chiều thuận hoặc nghịch hành khớp ở mọi điểm có tốc độ trên 0,02°/ngày.
+- Độ rộng tú tính ra (năm 2026) khớp đặc điểm sách cổ: 井 rộng nhất (30,4°), 鬼 hẹp (4,6°).
+- Với bộ 距星 Minh–Thanh, kinh độ 參宿三 nhỏ hơn 觜宿二. Vì vậy thứ tự theo kinh độ là 參 trước 觜, và tú 參 chỉ rộng khoảng 1,2°. Output có `mansion_order_matches_canon: false` để báo điều này.
+
+sha256 của bảng sinh ra (test kiểm):
+- qizheng_daily_lon.csv.gz: be29ce795c7e5baa2502481b333bea0790b29932d21ccd740fa5f0204b945dc1
+- juxing_lon.csv: 81f54e1523031417cac7820864898cdf3e1187781c98cc7faf05c929a5a6d2b5

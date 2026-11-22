@@ -63,9 +63,13 @@ def test_taiyi_year_or_declared_accumulated_years():
     assert C.run({"system": "taiyi", "year": "2026"})["error"]["code"] == "YEAR_INVALID"
 
 
-def test_qizheng_blocked_and_cli():
+def test_qizheng_fail_closed_and_cli():
     r = C.run({"system": "qizheng"})
-    assert r["ok"] and r["chart"] is None and r["state"].startswith("BLOCKED")
+    assert not r["ok"] and r["error"]["code"] == "TIME_REQUIRED" and r["ask_user"]
+    r = C.run({"system": "qizheng", "time": "2026-11-22 09:30"})
+    assert r["error"]["code"] == "LUOJI_PROFILE_REQUIRED" and r["ask_user"]
+    r = C.run({"system": "qizheng", "time": "1970-05-01 10:00", "luoji_profile": "QING_SHIXIAN"})
+    assert r["error"]["code"] == "UTC_OFFSET_REQUIRED"
     p = subprocess.run([sys.executable, "-B", str(SCRIPTS / "tam_thuc_cli.py"), "--input", "-"], text=True,
                        capture_output=True, input=json.dumps({"system": "qimen", "time": "2026-11-22 09:30"}))
     assert p.returncode == 0 and json.loads(p.stdout)["ju"] == 9

@@ -20,7 +20,7 @@ Route a user's request to the matching skill; each one calls the checksum-verifi
 | Lục Hào (coin/yarrow hexagram, nạp giáp) | `skills/khk-luc-hao` |
 | Mai Hoa Dịch Số (time or number casting, thể dụng) | `skills/khk-mai-hoa` |
 | Choosing a date for an action (Trạch Nhật, 協紀辨方書) | `skills/khk-trach-nhat` |
-| Kỳ Môn / Thái Ất / Thất Chính (partial; state the limits first) | `skills/khk-tam-thuc` |
+| Kỳ Môn chart (轉盤), Thái Ất 歲計, Thất Chính positions (state each system's limits and profile first) | `skills/khk-tam-thuc` |
 | Solar terms and four pillars only | `skills/khk-lich` |
 | Book quotes (Toàn Thư, Uyên Hải Tử Bình) | `knowledge/tools/cards.py` |
 
