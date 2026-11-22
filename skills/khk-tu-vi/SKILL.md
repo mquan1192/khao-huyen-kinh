@@ -55,6 +55,7 @@ Input:
 - `is_leap_month` chỉ dùng khi `calendar_type = lunar`.
 - `query_year` (năm âm lịch) là tùy chọn, dùng để lấy đại hạn, tiểu hạn, lưu niên và Đẩu Quân.
 - Giờ sinh không chắc: chạy riêng cho từng giờ ứng viên rồi so sánh, không chọn giùm.
+- `secondary_aux_profiles` (mặc định `false`): chỉ bật khi người dùng muốn xem vị trí Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh theo profile thứ cấp. Mặc định CLI chỉ báo cặp cung theo nguyên văn Toàn Thư.
 - Không cần cài thêm gì: chỉ dùng thư viện chuẩn của Python 3.10+ và engine trong `artifact/ENGINE`.
 
 Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đúng các câu trong `ask_user` rồi chạy lại.
@@ -65,7 +66,9 @@ Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đ
 | `ruleset` | Nói rõ quy ước đã dùng: lịch, ranh giới giờ/ngày, tháng nhuận, profile engine |
 | `chart.menh / than / cuc` | Cung Mệnh, cung Thân (cư cung nào), Cục |
 | `chart.year_sihua` | Tứ hóa năm sinh |
-| `chart.palaces[]` | 12 cung: can chi, chính tinh, phụ tinh (kèm hóa), Tràng Sinh, đại hạn, `tam_phuong_tu_chinh` |
+| `chart.palaces[]` | 12 cung: can chi, chính tinh, phụ tinh (kèm hóa và `brightness` 7 bậc theo Toàn Thư), Tràng Sinh, đại hạn, `tam_phuong_tu_chinh` |
+| `chart.khoi_viet_hoa_linh` | Cặp cung Khôi Việt và cặp cung khởi Hỏa Linh theo nguyên văn; có `positions` khi bật profile thứ cấp |
+| `chart.brightness_profile` | Nguồn và thang độ sáng |
 | `chart.aux_status` | `PARTIAL_BLOCKED_…` nghĩa là tháng nhuận, một số sao phụ chưa an |
 | `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân |
 | `self_check` | Kiểm tra cấu trúc. Nếu sai, script đã tự dừng |

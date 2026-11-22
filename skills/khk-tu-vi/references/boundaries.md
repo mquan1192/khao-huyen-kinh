@@ -34,21 +34,31 @@ Ghi chú:
 
 ### Khác biệt khác giữa các phái (cũng chỉ ghi chú)
 Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho các mục này:
-- **Thiên Khôi, Thiên Việt cho can Canh:** *Tân Biên* đặt ở Ngọ và Dần; Toàn Thư và *Đẩu Số Tinh Thành* đặt ở Sửu và Mùi. Engine KHK hiện chưa an hai sao này trong lá số gốc.
+- **Thiên Khôi, Thiên Việt:** bản chép Toàn Thư (「甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸兔蛇藏，丙丁猪狗位」) chỉ cho **cặp cung**, không nói cung nào là Khôi, cung nào là Việt. CLI mặc định chỉ báo cặp cung (`khoi_viet_hoa_linh`). Dị bản đã gặp khi đối chiếu (cảnh báo `KHOI_VIET_VARIANT`):
+  - Can Bính, Đinh: bản chép Toàn Thư ghi Hợi, Tuất; bài Thiên Ất quý nhân phổ biến và iztro dùng Hợi, Dậu (「丙丁猪鸡」).
+  - Can Tân: đọc bài ca theo thứ tự thì Khôi ở Dần, Việt ở Ngọ; iztro đặt ngược lại.
+  - Can Canh: *Tân Biên* đặt ở Ngọ và Dần; Toàn Thư và *Đẩu Số Tinh Thành* đặt ở Sửu và Mùi.
 - **Chiều vòng Tràng Sinh:** *Tân Biên* theo âm dương năm và giới tính; Toàn Thư chỉ theo giới tính. KHK theo Toàn Thư.
 - **Cung khởi đại hạn đầu tiên:** *Tân Biên* khởi từ cung Mệnh; Toàn Thư khởi từ cung kế bên. KHK đang dùng profile vận hành phổ biến là khởi từ Mệnh (`COMMON_BUREAU_AGE_DECADAL_PROFILE_V1`), và engine có ghi rõ profile này không phải nguyên văn Toàn Thư.
-- **Độ sáng sao:** sách Việt dùng 5 bậc, iztro dùng 7 bậc. KHK chưa có operator độ sáng.
+- **Độ sáng sao:** KHK dùng bảng 7 bậc trong Toàn Thư quyển 2 (`QUANSHU_WIKISOURCE_BRIGHTNESS_7LEVEL_V1`, xem mục dưới). Sách Việt hay gộp thành 5 bậc (Miếu, Vượng, Đắc, Bình, Hãm); khi người dùng quen 5 bậc thì nói rõ cách quy đổi là của sách đó, không phải của Toàn Thư.
 
 ## Đối chiếu độc lập (2026-11-20, chạy cục bộ, không đưa dữ liệu ngoài vào repo)
 - Lịch `VN_AMLICH_UTC7_V1`: khớp 4.004/4.004 ca đổi dương sang âm và mọi ngày âm hợp lệ khi đổi âm sang dương trong bộ ca kiểm Nhật Nguyệt `ca-kiem/am-lich.json` (1968–2100, UTC+7). Khác biệt duy nhất là về chủ ý: Nhật Nguyệt tự cuộn sang ngày khác khi gặp tháng nhuận không tồn tại hoặc ngày 30 của tháng thiếu, còn KHK từ chối.
 - Lá số (551 ca Nhật Nguyệt, 52 ca iztro, chỉ tính ca không sinh tháng nhuận, 1968–2100): Mệnh, Cục, 14 chính tinh, 9 phụ tinh chính và tuổi khởi đại hạn đều khớp. Chỉ lệch ở tứ hóa dòng Canh và Nhâm (lý do ở trên), cùng một ca iztro do lịch Trung Quốc lệch ngày (19/3/2019).
 
+## Độ sáng sao (2026-11-22)
+- Nguồn: bảng 「庙 旺 得地 利益 平和 不得地 落陷」 trong 紫微斗數全書/卷二 (Wikisource), chép nguyên văn vào `data/quanshu_brightness_table.txt` và khóa bằng sha256. Gồm 14 chính tinh, Xương, Khúc, Lộc Tồn, Kình Dương, Đà La, Hỏa, Linh. Sao khác không có độ sáng.
+- Bảng tự nhất quán: chi nào cũng đủ 14 chính tinh, Xương Khúc, Hỏa Linh; Lộc Tồn không ở Thìn Tuất Sửu Mùi, Kình Dương không ở Dần Thân Tỵ Hợi, Đà La không ở Tý Ngọ Mão Dậu.
+- Đối chiếu iztro: 232/232 ô của bảng khớp; trên 382 lá số ngẫu nhiên, 7.640/7.640 độ sáng khớp. Vị trí Hỏa Linh (khi bật profile thứ cấp) khớp hết; Khôi Việt lệch đúng ở các dị bản đã ghi trên.
+- Chưa đối chiếu với bản quét gốc (`scan_verified: false`).
+
 ## Chưa hỗ trợ (fail-closed)
 - Đổi dương lịch sang âm lịch trước 1968 hoặc sau 2100. Đây là external debt "Historical calendar table bytes". Người dùng có thể tự đưa ngày âm lịch; output sẽ ghi là chưa đối chiếu.
 - Tháng nhuận: Mệnh và Thân tính theo tháng sau. Các sao phụ an theo tháng (Tả Phù, Hữu Bật, Thiên Hình, Thiên Diêu) để UNRESOLVED.
 - Ranh giới ngày của giờ Tý: người dùng phải tự chọn.
-- Lưu nguyệt, lưu nhật, lưu thời, lưu niên tứ hóa, độ sáng sao: chưa có operator.
-- Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh: chưa có trong natal envelope hiện tại.
+- Lưu nguyệt, lưu nhật, lưu thời: chưa có operator.
+- **Lưu niên tứ hóa:** đã tra bản chép Toàn Thư (3 quyển, 2026-11-22). Sách chỉ có bài an lưu Lộc, lưu Dương, lưu Đà (「安流禄流羊流陀诀 论流年太岁」) và có nhắc lưu Xương Khúc, **không có** bài an tứ hóa theo can năm xem. KHK không tự áp bảng tứ hóa sinh niên cho năm xem; muốn có thì phải nạp nguồn khác qua quy trình KHK.
+- Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh: mặc định chỉ báo cặp cung theo nguyên văn. Chỉ khi người dùng bật `secondary_aux_profiles: true` thì CLI mới an sao theo profile thứ cấp của engine (`OLD_VERSE_ORDERED_PRACTITIONER_V1`: chữ đầu là Khôi; `REINTERPRETED_HOUR_ADVANCE_SECONDARY_V1`: Hỏa Linh khởi ở cặp cung rồi đi theo giờ sinh). Output ghi `profile` trên từng sao và cảnh báo `SECONDARY_AUX_PROFILE_ENABLED`.
 - Profile Giới Lan 1581: bị chặn. Đây là external debt "Jielan 1581 direct primary witness".
 - Giờ mặt trời thực: chưa hiệu chỉnh, CLI dùng giờ đồng hồ địa phương.
 

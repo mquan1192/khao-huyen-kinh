@@ -32,6 +32,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import vn_lunar  # noqa: E402
+import quanshu_brightness as qb  # noqa: E402
 
 SCHEMA = "KHK_TUVI_CLI_V1"
 RELEASE = "V0.26.0-RC1"
@@ -45,6 +46,7 @@ ENGINE_MODULES = (
     "CURRENT_RUN4454/ZIWEI/ziwei_auxiliary.py",
     "CURRENT_RUN4504/ZIWEI/ziwei_dynamic.py",
     "CURRENT_RUN4554/ZIWEI/natal_chart_engine.py",
+    "CURRENT_RUN6404/ZIWEI/auxiliary_hardened.py",
 )
 
 BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
@@ -62,6 +64,7 @@ STAR_VI = {
     "擎羊": "Kình Dương", "陀羅": "Đà La", "地劫": "Địa Kiếp", "天空": "Địa Không (Thiên Không — Toàn Thư)",
     "天刑": "Thiên Hình", "天姚": "Thiên Diêu", "龍池": "Long Trì", "鳳閣": "Phượng Các", "台輔": "Thai Phụ",
     "封誥": "Phong Cáo", "紅鸞": "Hồng Loan", "天喜": "Thiên Hỷ",
+    "天魁": "Thiên Khôi", "天鉞": "Thiên Việt", "火星": "Hỏa Tinh", "鈴星": "Linh Tinh",
 }
 SIHUA_VI = {"化祿": "Hóa Lộc", "化權": "Hóa Quyền", "化科": "Hóa Khoa", "化忌": "Hóa Kỵ"}
 CHANGSHENG_VI = {
@@ -70,6 +73,13 @@ CHANGSHENG_VI = {
 }
 BUREAU_VI = {2: "Thủy nhị cục", 3: "Mộc tam cục", 4: "Kim tứ cục", 5: "Thổ ngũ cục", 6: "Hỏa lục cục"}
 NAYIN_VI = {"金": "Kim", "木": "Mộc", "水": "Thủy", "火": "Hỏa", "土": "Thổ"}
+# Dị bản Khôi Việt (bản chép Toàn Thư: 「甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸兔蛇藏，丙丁猪狗位」).
+KHOI_VIET_VARIANTS = {
+    "丙": "dị bản: Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; iztro) thay Hợi, Tuất của bản chép Toàn Thư",
+    "丁": "dị bản: Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; iztro) thay Hợi, Tuất của bản chép Toàn Thư",
+    "辛": "dị bản thứ tự: Khôi ở Ngọ, Việt ở Dần (iztro) thay Khôi Dần, Việt Ngọ khi đọc bài ca theo thứ tự",
+    "庚": "dị bản: Ngọ, Dần (Tân Biên, theo Nhật Nguyệt) thay Sửu, Mùi của Toàn Thư",
+}
 # Dị bản tứ hóa chỉ để ghi chú, không dùng để tính (KHK giữ Toàn Thư làm mặc định).
 TU_HOA_VARIANTS = {
     "庚": "dị bản: Đồng Khoa, Âm Kỵ (sách Việt, Nhật Nguyệt); Phủ Khoa, Đồng Kỵ (Trung Châu); Đồng Khoa, Tướng Kỵ",
@@ -113,7 +123,12 @@ def load_engine(engine_dir: Path) -> dict[str, Any]:
     import ziwei_birth_input as zbi  # noqa: E402
     import ziwei_core as zc  # noqa: E402
     import ziwei_dynamic as zd  # noqa: E402
-    return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "verified_modules": list(ENGINE_MODULES)}
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("khk_ziwei_aux_hardened",
+                                                  engine_dir / "CURRENT_RUN6404/ZIWEI/auxiliary_hardened.py")
+    aux_h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(aux_h)  # type: ignore[union-attr]
+    return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "aux_h": aux_h, "verified_modules": list(ENGINE_MODULES)}
 
 
 # --------------------------------------------------------------------------- input
@@ -173,7 +188,14 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         "sex": SEX_MAP[sex_raw], "late_zi_rule": late_zi if h == 23 else None,
         "utc_offset": utc_offset, "query_year": query_year,
         "birth_time_uncertainty_minutes": int(raw.get("birth_time_uncertainty_minutes", 0) or 0),
+        "secondary_aux_profiles": _secondary_flag(raw.get("secondary_aux_profiles", False)),
     }
+
+
+def _secondary_flag(v: Any) -> bool:
+    if not isinstance(v, bool):
+        raise InputError("INVALID_INPUT", "secondary_aux_profiles must be true/false")
+    return v
 
 
 def resolve_calendar(n: dict[str, Any]) -> dict[str, Any]:
@@ -215,10 +237,15 @@ def resolve_calendar(n: dict[str, Any]) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- chart
 
-def _star(name: str, sihua_by_star: dict[str, str]) -> dict[str, Any]:
-    out = {"han": name, "vi": STAR_VI.get(name, name)}
+def _star(name: str, sihua_by_star: dict[str, str], branch: str, profile: str | None = None) -> dict[str, Any]:
+    out: dict[str, Any] = {"han": name, "vi": STAR_VI.get(name, name)}
     if name in sihua_by_star:
         out["sihua"] = SIHUA_VI[sihua_by_star[name]]
+    b = qb.brightness(name, branch)
+    if b:
+        out["brightness"] = {"han": b["han"], "vi": b["vi"], "rank": b["rank"]}
+    if profile:
+        out["profile"] = profile
     return out
 
 
@@ -273,6 +300,31 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         if isinstance(b, str) and b in aux_by_branch:
             aux_by_branch[b].append(name)
 
+    # Khôi Việt, Hỏa Linh: engine Run6404 chỉ có cặp cung theo nguyên văn Toàn Thư (chưa định sao nào ở đâu).
+    aux_h = eng["aux_h"]
+    kui = aux_h.tiankui_tianyue_pair(lunar.year_stem)
+    huo = aux_h.huoling_start_pair(lunar.year_branch)
+    pair_info = {
+        "khoi_viet": {"unordered_pair": list(kui.value["unordered_pair"]), "profile": kui.profile_id,
+                      "status": kui.status, "placed": False},
+        "hoa_linh": {"unordered_start_pair": list(huo.value["unordered_start_pair"]), "profile": huo.profile_id,
+                     "status": huo.status, "placed": False},
+    }
+    warnings.extend(kui.warnings + huo.warnings)
+    secondary_profile_by_star: dict[str, str] = {}
+    if n["secondary_aux_profiles"]:
+        ko = aux_h.tiankui_tianyue_ordered(lunar.year_stem, allow_secondary=True)
+        ho = aux_h.huoling_hour_advanced(lunar.year_branch, hour_branch, allow_secondary=True)
+        for res, key in ((ko, "khoi_viet"), (ho, "hoa_linh")):
+            for star, b in res.value.items():
+                aux_by_branch[b].append(star)
+                secondary_profile_by_star[star] = res.profile_id
+            pair_info[key].update({"placed": True, "placed_profile": res.profile_id, "placed_status": res.status,
+                                   "positions": dict(res.value)})
+            warnings.extend(res.warnings)
+        warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi Việt / Hỏa Linh được an theo profile thứ cấp do người "
+                        "dùng bật; nói rõ đây không phải nguyên văn Toàn Thư")
+
     decadal = zd.common_bureau_decadal_limits(ming, bureau=bureau, sex=n["sex"], year_stem=lunar.year_stem)
     warnings.extend(decadal.warnings)
     dai_han_by_branch = {span["palace"]: span for span in decadal.value}
@@ -286,8 +338,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             "branch": b, "branch_vi": BRANCH_VI[b],
             "can_chi": gz, "can_chi_vi": f"{STEM_VI[gz[0]]} {BRANCH_VI[gz[1]]}",
             "is_than": b == shen,
-            "main_stars": [_star(x, sihua_by_star) for x in s["十四主星"]["by_palace"][b]],
-            "aux_stars": [_star(x, sihua_by_star) for x in aux_by_branch[b]],
+            "main_stars": [_star(x, sihua_by_star, b) for x in s["十四主星"]["by_palace"][b]],
+            "aux_stars": [_star(x, sihua_by_star, b, secondary_profile_by_star.get(x)) for x in aux_by_branch[b]],
             "trang_sinh": CHANGSHENG_VI.get(cs_by_branch.get(b, ""), None),
             "dai_han": {"age_start": span["age_start"], "age_end": span["age_end"]} if span else None,
         })
@@ -310,6 +362,9 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "year_sihua": [{"type": SIHUA_VI[k], "star_han": v, "star_vi": STAR_VI.get(v, v)} for k, v in sihua.items()],
         "palaces": palaces,
         "aux_status": s["輔曜神煞四化"]["status"],
+        "khoi_viet_hoa_linh": pair_info,
+        "brightness_profile": {"profile": qb.PROFILE_ID, **qb.SOURCE,
+                               "scale": "7 bậc: Miếu, Vượng, Đắc địa, Lợi ích, Bình hòa, Bất đắc địa, Hãm"},
         "aux_unresolved": s["輔曜神煞四化"].get("unresolved", []),
     }
 
@@ -357,13 +412,17 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
                          "luu_da_la": d["流年"]["流陀"]},
             "dau_quan": {"branch": d["斗君"]["斗君"], "palace_vi": by_branch[d["斗君"]["斗君"]]},
             "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (KHK chưa có nguồn đủ chứng)",
-            "luu_nien_sihua": "NOT_COMPUTED (chưa có operator lưu niên tứ hóa trong engine Tử Vi hiện tại)",
+            "luu_nien_sihua": ("NOT_COMPUTED (bản chép Toàn Thư không có bài an lưu niên tứ hóa; chỉ có lưu Lộc, "
+                               "lưu Dương, lưu Đà đã tính ở trên. KHK không tự áp bảng tứ hóa sinh niên cho năm xem)"),
         }
 
     # Hour-boundary sensitivity: within 15' of an odd hour boundary, flag the neighbour branch.
     if n["mi"] >= 45 and n["h"] % 2 == 0 or n["mi"] <= 15 and n["h"] % 2 == 1 or n["birth_time_uncertainty_minutes"]:
         warnings.append("HOUR_BOUNDARY_SENSITIVE: giờ sinh gần ranh giới hai giờ hoặc không chắc chắn; "
                         "chạy lại với giờ liền kề và so sánh trước khi kết luận")
+    kv = KHOI_VIET_VARIANTS.get(lunar.year_stem)
+    if kv:
+        warnings.append(f"KHOI_VIET_VARIANT: năm can {STEM_VI[lunar.year_stem]}: {kv}. KHK giữ cặp cung theo bản chép Toàn Thư")
     variant = TU_HOA_VARIANTS.get(lunar.year_stem)
     if variant:
         warnings.append(f"TU_HOA_VARIANT: năm can {STEM_VI[lunar.year_stem]} có dị bản tứ hóa. KHK dùng Toàn Thư; {variant}. "

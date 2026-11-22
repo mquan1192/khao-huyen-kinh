@@ -207,3 +207,68 @@ def test_sealed_bytecode_untouched_after_cli_run():
         pyc = p.parent / "__pycache__" / f"{p.stem}.cpython-313.pyc"
         if str(pyc) in sums:
             assert hashlib.sha256((ENGINE / pyc).read_bytes()).hexdigest() == sums[str(pyc)]
+
+
+# ---------- GĐ2: độ sáng, Khôi Việt, Hỏa Linh ----------
+
+import quanshu_brightness as qb  # noqa: E402
+
+MAIN_14 = ["紫微", "天機", "太陽", "武曲", "天同", "廉貞", "天府", "太陰", "貪狼", "巨門", "天相", "天梁", "七殺", "破軍"]
+
+
+def test_brightness_table_complete_and_consistent():
+    t = qb.table()
+    for b, stars in t.items():
+        for s in MAIN_14 + ["文昌", "文曲", "火星", "鈴星"]:
+            assert s in stars, (b, s)
+        assert ("祿存" in stars) == (b not in "辰戌丑未")
+        assert ("擎羊" in stars) == (b not in "寅申巳亥")
+        assert ("陀羅" in stars) == (b not in "子午卯酉")
+
+
+@pytest.mark.parametrize("star,branch,level", [
+    ("紫微", "子", "Bình hòa"), ("紫微", "午", "Miếu"), ("太陽", "子", "Hãm"), ("太陽", "卯", "Miếu"),
+    ("天機", "丑", "Hãm"), ("巨門", "辰", "Hãm"), ("擎羊", "辰", "Miếu"), ("文昌", "午", "Hãm"),
+])
+def test_brightness_known_cells(star, branch, level):
+    assert qb.brightness(star, branch)["vi"] == level
+
+
+def test_brightness_table_tamper_detected(monkeypatch, tmp_path):
+    f = tmp_path / "t.txt"
+    f.write_bytes(qb.TABLE_FILE.read_bytes().replace("紫廉".encode(), "廉紫".encode(), 1))
+    monkeypatch.setattr(qb, "TABLE_FILE", f)
+    qb.table.cache_clear()
+    with pytest.raises(qb.BrightnessTableError):
+        qb.table()
+    qb.table.cache_clear()
+
+
+def test_chart_has_brightness_on_main_stars():
+    out = chart(birth_time="1990-05-15 14:30")
+    for p in out["chart"]["palaces"]:
+        for s in p["main_stars"]:
+            assert s["brightness"]["vi"]
+    assert out["chart"]["brightness_profile"]["scan_verified"] is False
+
+
+def test_khoi_viet_hoa_linh_default_pair_only():
+    out = chart(birth_time="1990-05-15 14:30")
+    kv = out["chart"]["khoi_viet_hoa_linh"]
+    assert kv["khoi_viet"]["unordered_pair"] == ["丑", "未"] and kv["khoi_viet"]["placed"] is False
+    assert kv["hoa_linh"]["unordered_start_pair"] == ["丑", "卯"] and kv["hoa_linh"]["placed"] is False
+    names = {s["han"] for p in out["chart"]["palaces"] for s in p["aux_stars"]}
+    assert not names & {"天魁", "天鉞", "火星", "鈴星"}
+
+
+def test_secondary_profiles_place_stars_when_enabled():
+    out = chart(birth_time="1990-05-15 14:30", secondary_aux_profiles=True)
+    pos = {s["han"]: p["branch"] for p in out["chart"]["palaces"] for s in p["aux_stars"]}
+    assert (pos["天魁"], pos["天鉞"], pos["火星"], pos["鈴星"]) == ("丑", "未", "申", "戌")
+    assert any(w.startswith("SECONDARY_AUX_PROFILE_ENABLED") for w in out["warnings"])
+    assert any(w.startswith("KHOI_VIET_VARIANT") for w in out["warnings"])  # năm Canh
+
+
+def test_secondary_flag_must_be_bool():
+    out = chart(birth_time="1990-05-15 14:30", secondary_aux_profiles="yes")
+    assert out["error"]["code"] == "INVALID_INPUT"
