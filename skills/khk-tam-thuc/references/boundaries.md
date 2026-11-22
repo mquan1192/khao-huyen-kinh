@@ -22,4 +22,12 @@
 - Thái Ất là phép xem việc lớn theo năm. Không dùng để phán việc riêng.
 
 ## Thất Chính Tứ Dư
-- `CURRENT_RUN17004/QIZHENG/ziqi_absolute_gate_c34.py`: `BLOCKED_BY_EPOCH_CALENDAR_PROFILE`. Engine có adapter lịch thiên văn hiện đại (swisseph) nhưng tự ghi rõ không đồng nhất với Thất Chính truyền thống. KHK không lập lá số.
+- Engine (`CURRENT_RUN17004/QIZHENG/ziqi_absolute_gate_c34.py`) vẫn ở trạng thái `BLOCKED_BY_EPOCH_CALENDAR_PROFILE` cho phần luận. Output ghi lại trạng thái này trong `engine_state`.
+- Phần mở rộng `scripts/khk_qizheng.py` chỉ tính vị trí, theo một hệ có tên rõ trong `frame`:
+  - 七政: bảng JPL DE440s hằng ngày, 1920–2080.
+  - 羅睺, 計都: giao điểm trung bình; tên theo `luoji_profile` bắt buộc chọn.
+  - 月孛: viễn điểm trung bình.
+  - 二十八宿: 距星 Minh–Thanh, kinh độ hoàng đạo của ngày.
+  - 十二次: nhiệt đới, 星紀 từ Đông chí.
+- Chưa có: 紫氣 (chưa có điểm gốc kiểm được), 命宮 và 十二宮主 (sách đã nạp không có quy tắc), mọi lời luận.
+- Sai lệch so với pyswisseph và các điểm cần lưu ý (thứ tự 觜參, ranh giới 星紀 đời Hán) ghi ở `data/PROVENANCE.md`.
