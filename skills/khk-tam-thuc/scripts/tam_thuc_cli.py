@@ -34,6 +34,7 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import khk_lich as L  # noqa: E402
 import khk_taiyi as T  # noqa: E402
+import khk_qimen as Q  # noqa: E402
 
 SCHEMA = "KHK_TAM_THUC_CLI_V1"
 ENGINE_RUN = 42854
@@ -121,7 +122,12 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                                    futou_time=futou_time.astimezone(timezone.utc), futou_branch=futou["branch"])
     if not eng["qimen_gate"].validate_output(r):
         raise TamThucError("QIMEN_GATE_BLOCKED", f"engine chặn: {r.get('status')}")
-    plate = eng["qimen_core"].earth_plate(r["dun"], r["ju"])
+    core = eng["qimen_core"]
+    plate = core.earth_plate(r["dun"], r["ju"])
+    try:
+        pl = Q.plates(r["dun"], r["ju"], fp["pillars"]["hour"]["index60"], plate, core.STARS, core.DOORS)
+    except Q.QimenError as exc:
+        raise TamThucError(exc.code, exc.message)
     return {
         "system": "qimen", "profile": r["profile"], "arrangement": "CHAIBU (拆補)",
         "time": {"local": fp["input"]["local"], "utc_offset": offset, "hour_ganzhi": fp["pillars"]["hour"]["han"],
@@ -133,11 +139,19 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "summary_vi": f"{DUN_VI[r['dun']]} {r['ju']} cục, {YUAN_VI[r['yuan']]} (tiết {term.name_vi})",
         "earth_plate": [{"palace": p, "palace_han": PALACE_HAN[p], "palace_vi": PALACE_VI[p], "stem": plate[p]}
                         for p in sorted(plate)],
-        "not_computed": {"heaven_plate": "NOT_IN_ENGINE", "nine_stars_rotation": "NOT_IN_ENGINE",
-                         "eight_doors_rotation": "NOT_IN_ENGINE", "eight_spirits": "NOT_IN_ENGINE",
-                         "zhifu_zhishi": "NOT_IN_ENGINE"},
-        "warnings": ["QIMEN_PARTIAL: engine KHK mới tới độn, cục, nguyên và địa bàn (tam kỳ lục nghi); thiên bàn, "
-                     "cửu tinh, bát môn, bát thần, trực phù trực sử chưa có nên không luận được cách cục",
+        "xun": pl["xun"], "xun_yi": pl["xun_yi"],
+        "zhifu": pl["zhifu"], "zhishi": pl["zhishi"],
+        "palaces": [{**x, "palace_han": PALACE_HAN[x["palace"]], "palace_vi": PALACE_VI[x["palace"]],
+                     **({"stars_vi": [Q.STAR_VI[t] for t in x["stars"]], "door_vi": Q.DOOR_VI[x["door"]],
+                         "spirit_vi": Q.SPIRIT_VI[x["spirit"]]} if x["palace"] != 5 else {})}
+                    for x in pl["palaces"]],
+        "three_dun": pl["three_dun"], "star_fuyin": pl["star_fuyin"], "star_fanyin": pl["star_fanyin"],
+        "not_computed": {"geju_verdicts": "NOT_IMPLEMENTED", "zhirun_arrangement": "NOT_IN_ENGINE",
+                         "yinpan_feigong_variants": "NOT_IMPLEMENTED"},
+        "warnings": ["QIMEN_ZHUANPAN: thiên bàn, tinh, môn, thần theo phép 轉盤 của 煙波釣叟歌 và ví dụ 遁甲演義; "
+                     "cung 5 gửi Khôn 2. Phái 飛盤 hay 陰盤 sẽ ra bàn khác",
+                     "SPIRITS_CONVENTION: sách đã nạp chỉ ghi vị trí 直符 太陰 六合 九地 九天; tên 螣蛇 白虎 玄武 là tên thông dụng",
+                     "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không phán cát hung",
                      "CHAIBU_ARRANGEMENT: dùng phép 拆補 (tiết đang hành + phù đầu của ngày); phép 超神接氣置閏 có thể ra cục khác ở ngày giáp ranh"],
     }
 

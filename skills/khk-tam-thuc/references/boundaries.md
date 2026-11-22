@@ -1,10 +1,16 @@
 # Tam Thức — Ranh giới KHK
 
 ## Kỳ Môn Độn Giáp
-- Operator: `CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py` (bảng cục 24 tiết × 3 nguyên theo 奇門法竅, bản ctext), `qimen_boundary_gate_c22.py`, `CURRENT_RUN9604/QIMEN/qimen_core.py` (địa bàn).
-- Phép lập: 拆補 — tiết đang hành tại thời điểm hỏi + nguyên theo chi của phù đầu (子午卯酉 thượng, 寅申巳亥 trung, 辰戌丑未 hạ). Output ghi quan hệ 超/接/正授 giữa phù đầu và giờ giao tiết.
-- Chưa có trong engine: thiên bàn, cửu tinh, bát môn, bát thần, trực phù trực sử, cách cục, phép 置閏.
-- Chưa đối chiếu với phần mềm Kỳ Môn độc lập. Bảng cục và quy tắc địa bàn được kiểm bằng test cấu trúc và ví dụ tính tay.
+- Độn, cục, nguyên, địa bàn: operator engine (`CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py` với bảng cục 24 tiết × 3 nguyên theo 奇門法竅, `qimen_boundary_gate_c22.py`, `CURRENT_RUN9604/QIMEN/qimen_core.py`).
+- Phép lập cục: 拆補, tức tiết đang hành tại thời điểm hỏi cộng nguyên theo chi của phù đầu (子午卯酉 thượng, 寅申巳亥 trung, 辰戌丑未 hạ). Output ghi quan hệ 超/接/正授 giữa phù đầu và giờ giao tiết.
+- Phần mở rộng `scripts/khk_qimen.py` dùng phép 轉盤 theo 煙波釣叟歌 và ví dụ của 遁甲演義. Gồm:
+  - tuần thủ, trực phù, trực sử
+  - thiên bàn tam kỳ lục nghi, cửu tinh, bát môn, bát thần
+  - tên cách can trên can theo 歌, 三遁, tinh phục ngâm/phản ngâm
+- Đối chiếu: tái tạo đúng các ví dụ 假如 của 遁甲演義 卷一, 卷二 (chi tiết và 1 ví dụ chưa khớp ở `data/PROVENANCE.md`).
+- Quy ước: cung 5 gửi Khôn 2. Tên 螣蛇 白虎 玄武 là tên thông dụng, không có trong sách đã nạp.
+- Chưa có: phép 置閏, phái 飛盤/陰盤, phán cách cục cát hung, 年月日奇.
+- Chưa đối chiếu với phần mềm Kỳ Môn độc lập.
 
 ## Thái Ất
 - Nguồn: 太乙金鏡式經 卷一 đến 卷三 (bản 四庫, Wikisource), lưu trong `data/`, kiểm sha256. Chi tiết và kết quả đối chiếu ở `data/PROVENANCE.md`.

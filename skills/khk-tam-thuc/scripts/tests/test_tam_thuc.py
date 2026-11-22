@@ -42,7 +42,7 @@ def test_qimen_structure(time):
     first = next(x for x in r["earth_plate"] if x["stem"] == "戊")
     assert first["palace"] == r["ju"]  # 戊 luôn khởi ở cung số cục
     assert r["futou"]["ganzhi"][0] in "甲己"
-    assert all(v == "NOT_IN_ENGINE" for v in r["not_computed"].values())
+    assert r["zhifu"]["star"] and len(r["palaces"]) == 9 and "heaven_plate" not in r["not_computed"]
 
 
 def test_qimen_fail_closed():
