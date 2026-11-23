@@ -81,3 +81,23 @@ def test_cli_year_2026_and_engine_agreement():
     assert r["boundaries"]["predictive_claim"] is False
     r2 = C.run({"system": "taiyi", "accumulated_years": 1938583})
     assert r2["ju"] == 55 and r2["accumulated_source"] == "USER_DECLARED"
+
+
+# Ví dụ ở 卷五–卷九 (độc lập với bảng 卷三): (cục, độn, giá trị sách ghi)
+LATER_EXAMPLES = [
+    (1, "YANG", dict(taiyi_palace=1, tianmu="武德", host_suan=7, jishen="寅", shiji="大武", guest_suan=13)),  # 卷六, sách ghi 第二局
+    (7, "YANG", dict(taiyi_palace=3)),
+    (13, "YANG", dict(taiyi_palace=6, tianmu="大炅", host_suan=18, jishen="寅", shiji="太陽", guest_suan=19)),
+    (22, "YANG", dict(taiyi_palace=9, tianmu="陰德", host_suan=16, jishen="巳", shiji="天道", guest_suan=30)),
+    (28, "YANG", dict(taiyi_palace=2, tianmu="呂申", host_suan=14, jishen="亥", shiji="大炅", guest_suan=9)),
+    (52, "YIN", dict(taiyi_palace=8, tianmu="陽德", jishen="巳", shiji="太蔟", guest_suan=7)),
+    (25, "YANG", dict(taiyi_palace=1, tianmu="地主", jishen="寅", shiji="大義", guest_suan=40)),
+    (2, "YANG", dict(taiyi_palace=1, tianmu="太蔟", jishen="丑", shiji="陰主", guest_suan=1)),
+    (8, "YANG", dict(taiyi_palace=3, tianmu="陽德", jishen="未", shiji="大武", guest_suan=22)),
+]
+
+
+@pytest.mark.parametrize("ju,dun,expected", LATER_EXAMPLES)
+def test_later_volume_examples(ju, dun, expected):
+    c = T.ju_chart(ju, dun)
+    assert {k: c[k] for k in expected} == expected

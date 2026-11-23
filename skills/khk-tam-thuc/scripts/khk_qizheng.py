@@ -7,7 +7,7 @@ ghi rõ từng lựa chọn (profile) để không lẫn với "Thất Chính tr
   1920–2080 sinh từ JPL DE440s (tools/gen_qizheng_tables.py), nội suy Lagrange 4 điểm.
 - 羅睺, 計都: giao điểm trung bình của quỹ đạo Mặt Trăng (Meeus, Astronomical Algorithms ch. 47).
   Tên gọi theo hai quy ước (钮卫星 qua Wikipedia 七政四餘/計都): từ cuối Đường–Tống 羅=降交 計=升交;
-  từ 湯若望 (Thanh) 羅=升交 計=降交. Người dùng phải chọn.
+  từ 湯若望 (Thanh) 羅=升交 計=降交. Mặc định TANG_SONG_MING (quy ước của sách luận đời Minh trở về trước).
 - 月孛: viễn điểm trung bình của quỹ đạo Mặt Trăng (Meeus ch. 47, cận điểm + 180°).
 - 紫氣: chặn. Chỉ biết chu kỳ ~28 năm; chưa có điểm gốc kiểm được trong hệ tọa độ này.
 - 二十八宿: theo 距星 đời Minh–Thanh (奎宿二 觜宿二 參宿三, Wikipedia 二十八宿 dẫn 冯时 2013), kinh độ
@@ -41,6 +41,7 @@ LUOJI_PROFILES = {
     "QING_SHIXIAN": {"羅睺": "ASC_NODE", "計都": "DESC_NODE",
                      "note": "theo 湯若望 (Thanh): 羅睺 = giao điểm thăng, 計都 = giao điểm giáng"},
 }
+DEFAULT_LUOJI_PROFILE = "TANG_SONG_MING"
 CI = [("星紀", "丑", "摩羯"), ("玄枵", "子", "寶瓶"), ("娵訾", "亥", "雙魚"), ("降婁", "戌", "白羊"), ("大梁", "酉", "金牛"),
       ("實沈", "申", "雙子"), ("鶉首", "未", "巨蟹"), ("鶉火", "午", "獅子"), ("鶉尾", "巳", "室女"), ("壽星", "辰", "天秤"),
       ("大火", "卯", "天蠍"), ("析木", "寅", "人馬")]
