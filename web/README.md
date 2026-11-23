@@ -27,6 +27,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | `KHK_MAX_CONCURRENCY` | `4` | Số phép tính chạy cùng lúc. |
 | `KHK_TIMEOUT_S` | `30` | Giới hạn thời gian mỗi phép tính. |
 | `KHK_BASE_PATH` | (trống) | Chạy sau reverse proxy dưới đường dẫn con, vd `/khk`. Proxy cắt hay giữ tiền tố đều được; `/khk` tự chuyển về `/khk/`. |
+| `KHK_HOM_NAY_FILE` | (trống) | File JSON tính sẵn cho thẻ "Hôm nay" (xem dưới). Đúng canh giờ thì đọc file, sai hoặc hỏng thì tự tính. |
 
 ## API
 
@@ -38,6 +39,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | POST | `/api/<môn>?format=text` | Bản văn bản dựng sẵn (Lục Hào, Mai Hoa, Trạch Nhật). |
 | POST | `/api/van-menh?format=md` | Sổ vận mệnh dạng Markdown. |
 | GET | `/api/trach-nhat/actions` | 93 việc của Trạch Nhật (Hán → Việt). |
+| GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
 
@@ -59,6 +61,13 @@ curl -s http://127.0.0.1:8787/api/tu-vi -H 'Content-Type: application/json' \
 - Máy chủ KHK phải cho phép trang đó: `KHK_FRAME_ANCESTORS="https://trang-nha.vn"`.
 - Có thể nhúng thẳng iframe: `<iframe src="https://<máy-chủ-KHK>/?embed=1&mon=bat-tu">`.
 - Nếu đặt `KHK_TOKEN`, có thể thêm `data-token`, nhưng mã sẽ nằm trong mã nguồn trang nhúng. Với trang công khai, nên để người xem tự nhập mã (web hỏi một lần) hoặc đặt máy chủ sau lớp đăng nhập như Cloudflare Access.
+
+## Giao diện và thẻ "Hôm nay theo KHK"
+
+- Hai giao diện: **Đêm sao** (tối) và **Trăng giấy** (sáng). Nút ở góc phải đổi Tự động → Sáng → Tối, trình duyệt nhớ lựa chọn. Ép từ ngoài bằng `?theme=dark` hoặc `?theme=light` (tiện khi nhúng iframe theo màu dashboard). Người bật "giảm chuyển động" sẽ không thấy hiệu ứng quay, lấp lánh.
+- Font tự chứa trong `static/fonts/` (Cormorant Garamond, Be Vietnam Pro, giấy phép OFL), không gọi Google Fonts.
+- Thẻ nhỏ để nhúng: `hom-nay.html` (ví dụ `<iframe src="https://<máy-chủ-KHK>/hom-nay.html?theme=dark">`). Thẻ tự tải lại khi sang canh giờ mới; `?gon=1` bỏ lưới cửu cung cho ô thấp. Nút "Gieo quẻ giờ này" hiện quẻ Mai Hoa theo giờ, nút "Mở Khảo Huyền Kinh" mở bản đầy đủ ở tab mới.
+- Tính sẵn mỗi canh giờ (đỡ tốn CPU khi nhiều người mở): `1 1-23/2 * * * python web/hom_nay.py --output /var/lib/khk/hom-nay.json` (phút 1 của mỗi giờ lẻ, tức đầu mỗi canh giờ) rồi đặt `KHK_HOM_NAY_FILE=/var/lib/khk/hom-nay.json`. Không có file thì máy chủ tự tính và nhớ trong canh giờ.
 
 ## Đưa cho cả nhà dùng
 

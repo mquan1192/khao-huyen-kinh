@@ -1,0 +1,211 @@
+/* Thẻ "Hôm nay theo KHK": đọc api/hom-nay (công khai, không dữ liệu riêng) và vẽ thẻ nhỏ để nhúng iframe. */
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const THEME_KEY = "khk.theme";
+  const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
+  const darkQuery = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  // Thứ tự Lạc Thư khi vẽ 3x3: hàng trên 4 9 2, giữa 3 5 7, dưới 8 1 6.
+  const LUOSHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+  const ELEMENT_CLASS = { "Mộc": "el-Mộc", "Hỏa": "el-Hỏa", "Thổ": "el-Thổ", "Kim": "el-Kim", "Thủy": "el-Thủy" };
+
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") el.className = v;
+      else el.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (const kid of kids.flat()) {
+      if (kid === null || kid === undefined || kid === false) continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
+  };
+
+  function applyTheme(mode) {
+    const dark = mode === "dark" || (mode === "auto" && darkQuery && darkQuery.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.themeMode = mode;
+    $("theme-label").textContent = THEME_LABEL[mode];
+    $("theme-btn").title = "Giao diện: " + THEME_LABEL[mode];
+  }
+  function setupTheme() {
+    let mode = document.documentElement.dataset.themeMode || "auto";
+    applyTheme(mode);
+    $("theme-btn").addEventListener("click", () => {
+      mode = { auto: "light", light: "dark", dark: "auto" }[mode] || "auto";
+      store.set(THEME_KEY, mode);
+      applyTheme(mode);
+    });
+    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
+  }
+
+  function hm(s) { return String(s || "").slice(11, 16); }
+  function dmy(s) { const d = String(s || "").slice(0, 10).split("-"); return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : ""; }
+
+  function renderPillars(gz) {
+    const cols = [["Năm", gz.year], ["Tháng", gz.month], ["Ngày", gz.day], ["Giờ", gz.hour]];
+    $("hn-pillars").replaceChildren(...cols.map(([lab, p], i) => h("div", { class: "hn-pillar" + (i === 2 ? " day" : "") + (i === 3 ? " hour" : "") },
+      h("small", {}, lab),
+      h("span", { class: "big han", lang: "zh" }, p.han),
+      h("span", { class: "vi" }, p.vi))));
+  }
+
+  function renderTerm(st) {
+    $("hn-term-han").textContent = st.current.han;
+    $("hn-term-vi").textContent = st.current.vi;
+    const left = Number(st.next.days_left);
+    const leftText = left < 1 ? `còn ${Math.max(1, Math.round(left * 24))} giờ` : `còn ${left.toFixed(left < 10 ? 1 : 0).replace(".", ",")} ngày`;
+    $("hn-term-next").replaceChildren(
+      h("span", {}, "Sang "), h("strong", {}, st.next.vi), h("span", { class: "han", lang: "zh" }, " " + st.next.han),
+      h("br"), h("small", {}, `${leftText} · ${dmy(st.next.at)} ${hm(st.next.at)}`));
+    const pct = Math.max(0, Math.min(100, Math.round(Number(st.progress) * 1000) / 10));
+    $("hn-orbit").setAttribute("aria-valuenow", String(pct));
+    $("hn-orbit").setAttribute("aria-valuetext", `Đã qua ${pct}% tiết ${st.current.vi}`);
+    // CSP chặn thuộc tính style trong HTML, nhưng cho phép đặt qua CSSOM.
+    $("hn-orbit-fill").style.width = Math.max(pct, 2) + "%";
+    $("hn-orbit-moon").style.left = pct + "%";
+  }
+
+  function renderQimen(qm) {
+    $("hn-qm-sum").replaceChildren(
+      h("strong", {}, qm.summary_vi), h("br"),
+      h("span", {}, "Trực phù "), h("b", {}, qm.zhifu_vi), h("span", {}, " · Trực sử "), h("b", {}, qm.zhishi_vi + " môn"));
+    const byNo = new Map(qm.palaces.map((p) => [p.palace, p]));
+    $("hn-luoshu").replaceChildren(...LUOSHU.map((no, i) => {
+      const p = byNo.get(no) || { palace: no, palace_vi: String(no), stars_vi: [] };
+      const isShi = p.door_vi && p.door_vi === qm.zhishi_vi;
+      const isFu = (p.stars_vi || []).includes(qm.zhifu_vi);
+      const cell = h("div", { class: "hn-gong" + (no === 5 ? " mid" : "") + (isShi ? " shi" : "") + (isFu ? " fu" : "") },
+        h("span", { class: "num", "aria-hidden": "true" }, no),
+        h("small", { class: "gong-name" }, p.palace_vi));
+      cell.style.animationDelay = (i * 60) + "ms";
+      if (no !== 5) {
+        cell.append(
+          h("span", { class: "door" }, p.door_vi ? p.door_vi + " môn" : ""),
+          h("span", { class: "star" }, (p.stars_vi || []).join(", ")),
+          h("span", { class: "spirit" }, p.spirit_vi || ""));
+      }
+      return cell;
+    }));
+  }
+
+  function hexView(caption, hex, moving, delayBase) {
+    const lines = h("div", { class: "lines" });
+    (hex.bits || []).forEach((b, i) => {
+      const line = h("span", { class: "line" + (b ? "" : " yin") + (moving === i + 1 ? " moving" : "") });
+      line.style.animationDelay = (delayBase + i * 170) + "ms";
+      lines.append(line);
+    });
+    return h("figure", { class: "hex hn-hex" },
+      h("figcaption", {}, caption), lines,
+      h("span", { class: "name han", lang: "zh" }, hex.han),
+      h("small", {}, hex.vi));
+  }
+
+  function trigram(t) {
+    return h("span", { class: "hn-tri" }, h("span", { class: "han", lang: "zh" }, t.han), " " + t.vi + " ",
+      h("span", { class: ELEMENT_CLASS[t.element_vi] || "" }, "(" + t.element_vi + ")"));
+  }
+
+  function renderMai(mh) {
+    const out = $("hn-mai-out");
+    const rel = mh.relations_vi || {};
+    out.replaceChildren(
+      h("div", { class: "hexes hn-hexes" },
+        hexView("Quẻ chủ", mh.main, mh.moving_line, 0),
+        h("span", { class: "hex-arrow", "aria-hidden": "true" }, "⟶"),
+        hexView("Quẻ biến", mh.changed, null, 1100)),
+      h("dl", { class: "hn-mai-dl" },
+        h("dt", {}, "Hào động"), h("dd", {}, "hào " + mh.moving_line),
+        h("dt", {}, "Quẻ hỗ"), h("dd", { class: "han", lang: "zh" }, mh.mutual),
+        h("dt", {}, "Thể"), h("dd", {}, trigram(mh.body)),
+        h("dt", {}, "Dụng"), h("dd", {}, trigram(mh.use), rel.use ? " · " + rel.use : ""),
+        h("dt", {}, "Quẻ biến"), h("dd", {}, rel.changed || ""),
+        h("dt", {}, "Thời lệnh"), h("dd", {}, mh.season_vi || "")));
+  }
+
+  let data = null;
+  let timer = 0;
+
+  function render(r) {
+    data = r;
+    const s = r.slot;
+    $("hn-when").replaceChildren(
+      h("span", {}, dmy(s.date) + " · "),
+      h("strong", { class: "today-line" }, "Giờ " + s.branch_vi), h("span", { class: "han", lang: "zh" }, " " + s.branch),
+      h("span", {}, ` · ${hm(s.start)}–${hm(s.end)}`));
+    renderPillars(r.ganzhi);
+    renderTerm(r.solar_term);
+    renderQimen(r.qimen);
+    if (r.boundaries && r.boundaries.note) $("hn-note").textContent = r.boundaries.note;
+    const out = $("hn-mai-out");
+    const cast = $("hn-cast");
+    if (!out.hidden) renderMai(r.mai_hoa);
+    cast.disabled = false;
+    $("hn").setAttribute("aria-busy", "false");
+    scheduleRefresh(s.end, r.utc_offset);
+  }
+
+  // Tự tải lại khi sang canh giờ mới (thẻ để mở cả ngày trên dashboard).
+  function scheduleRefresh(end, offsetHours) {
+    clearTimeout(timer);
+    // Giờ trong API là giờ địa phương theo utc_offset (mặc định +7), không theo múi giờ của trình duyệt.
+    const off = Number.isFinite(Number(offsetHours)) ? Number(offsetHours) : 7;
+    const sign = off < 0 ? "-" : "+";
+    const abs = Math.abs(off);
+    const tz = sign + String(Math.floor(abs)).padStart(2, "0") + ":" + String(Math.round((abs % 1) * 60)).padStart(2, "0");
+    const t = Date.parse(String(end).replace(" ", "T") + ":00" + tz);
+    const wait = Number.isFinite(t) ? t - Date.now() + 20000 : 600000;
+    timer = setTimeout(load, Math.min(Math.max(wait, 30000), 2 * 3600 * 1000));
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("api/hom-nay", { headers: { Accept: "application/json" }, cache: "no-store" });
+      const r = await res.json();
+      if (!res.ok || !r.ok) throw new Error((r.error && r.error.message) || "Không đọc được dữ liệu");
+      render(r);
+    } catch (e) {
+      $("hn-when").textContent = "Chưa lấy được thiên tượng, sẽ thử lại sau ít phút.";
+      $("hn").setAttribute("aria-busy", "false");
+      clearTimeout(timer);
+      timer = setTimeout(load, 120000);
+    }
+  }
+
+  function setupCast() {
+    const cast = $("hn-cast");
+    cast.disabled = true;
+    cast.addEventListener("click", () => {
+      if (!data) return;
+      const out = $("hn-mai-out");
+      document.body.classList.add("casting");
+      cast.classList.add("spark");
+      renderMai(data.mai_hoa);
+      out.hidden = false;
+      cast.hidden = true;
+      setTimeout(() => document.body.classList.remove("casting"), 1800);
+    });
+  }
+
+  // Thẻ nằm trong iframe: link mở KHK đầy đủ ở tab mới, giữ nguyên giao diện đang chọn.
+  function setupOpen() {
+    const params = new URLSearchParams(location.search);
+    if (params.get("gon") === "1") document.body.classList.add("gon");
+    const q = params.get("theme");
+    if (q === "light" || q === "dark") $("hn-open").href = "./?theme=" + q;
+  }
+
+  setupTheme();
+  setupCast();
+  setupOpen();
+  load();
+})();

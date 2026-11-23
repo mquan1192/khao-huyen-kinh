@@ -14,6 +14,7 @@ Biến môi trường (đều không bắt buộc):
   KHK_FRAME_ANCESTORS   trang nào được nhúng web bằng iframe, mặc định 'self' (vd "https://nha.vn")
   KHK_MAX_CONCURRENCY   số phép tính chạy cùng lúc, mặc định 4
   KHK_TIMEOUT_S         giới hạn thời gian mỗi phép tính, mặc định 30
+  KHK_HOM_NAY_FILE      file JSON tính sẵn của thẻ "Hôm nay" (web/hom_nay.py --output), nếu có
   KHK_BASE_PATH         khi chạy sau reverse proxy dưới một đường dẫn con (vd /khk); máy chủ nhận cả
                         đường dẫn còn tiền tố lẫn đã bị proxy cắt tiền tố
 
@@ -41,7 +42,10 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import hom_nay as H  # noqa: E402
 import khk_api as A  # noqa: E402
+
+mimetypes.add_type("font/woff2", ".woff2")
 
 STATIC = HERE / "static"
 API_VERSION = "1"
@@ -60,6 +64,7 @@ class Config:
         self.timeout = float(env.get("KHK_TIMEOUT_S", str(A.DEFAULT_TIMEOUT_S)))
         base = "/" + env.get("KHK_BASE_PATH", "").strip().strip("/")
         self.base_path = "" if base == "/" else base
+        self.hom_nay_file = env.get("KHK_HOM_NAY_FILE") or None
 
     def check(self) -> None:
         if not _is_loopback(self.host) and not self.token and not self.allow_no_token:
@@ -82,6 +87,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     cfg: Config
     gate: threading.BoundedSemaphore
+    hom_nay: "H.Cache"
 
     # ---------- tiện ích ----------
     def _origin_allowed(self) -> str | None:
@@ -199,6 +205,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {"ok": True, "api_version": API_VERSION, "release": A.release(),
                              "auth_required": bool(self.cfg.token)})
             return 200
+        if path == "/api/hom-nay":  # thông tin chung của canh giờ, không có dữ liệu cá nhân: không cần mã
+            self._json(200, self.hom_nay.get())
+            return 200
         if not self._authorized(query):
             raise A.ApiError(401, "UNAUTHORIZED", "thiếu hoặc sai mã truy cập (KHK_TOKEN)")
         if path == "/api/mon":
@@ -259,7 +268,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def make_server(cfg: Config) -> ThreadingHTTPServer:
     cfg.check()
-    handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency)})
+    handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency),
+                                              "hom_nay": H.Cache(cfg.hom_nay_file)})
     srv = ThreadingHTTPServer((cfg.host, cfg.port), handler)
     srv.daemon_threads = True
     return srv

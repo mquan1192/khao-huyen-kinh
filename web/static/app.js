@@ -93,7 +93,48 @@ const FORMS = {
   ],
 };
 // Môn nào hiện bản văn bản do CLI dựng sẵn (dễ đọc hơn JSON)
-const TEXT_FORMAT = { "luc-hao": "text", "mai-hoa": "text", "van-menh": "md" };
+const TEXT_FORMAT = { "van-menh": "md" };
+// Lục Hào, Mai Hoa: vẽ quẻ từ JSON, kèm bản văn bản CLI dựng sẵn bên dưới
+const WITH_TEXT = { "luc-hao": "text", "mai-hoa": "text" };
+const GLYPH = { "tu-vi": "紫微", "bat-tu": "八字", "lich": "節氣", "luc-hao": "六爻", "mai-hoa": "梅花", "trach-nhat": "擇日", "tam-thuc": "三式", "van-menh": "命書" };
+
+// ---------- giao diện Sáng / Tối / Tự động ----------
+const THEME_KEY = "khk.theme";
+const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
+const darkQuery = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+function applyTheme(mode) {
+  const dark = mode === "dark" || (mode === "auto" && darkQuery && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themeMode = mode;
+  const label = $("theme-label");
+  if (label) label.textContent = THEME_LABEL[mode];
+}
+function setupTheme() {
+  const btn = $("theme-btn");
+  let mode = document.documentElement.dataset.themeMode || "auto";
+  applyTheme(mode);
+  if (btn) btn.addEventListener("click", () => {
+    mode = { auto: "light", light: "dark", dark: "auto" }[mode];
+    store.set(THEME_KEY, mode);
+    applyTheme(mode);
+  });
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
+}
+
+async function todayLine() {
+  try {
+    const r = await api("api/hom-nay");
+    if (!r.ok) return;
+    const el = $("today-line");
+    el.replaceChildren(h("span", { class: "today-line" }, `Năm ${r.ganzhi.year.vi} · tiết ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`));
+  } catch { /* không có thì thôi */ }
+}
+
+function loading() {
+  const ring = document.getElementById("ring-tpl").content.firstElementChild.cloneNode(true);
+  ring.setAttribute("class", "");
+  return h("div", { class: "loading" }, ring, h("span", {}, "Đang an bàn theo sách…"));
+}
 
 function nowStr() {
   const d = new Date(), p = (n) => String(n).padStart(2, "0");
@@ -121,6 +162,8 @@ let current = null;
 
 async function boot() {
   if (EMBED) document.body.classList.add("embed");
+  setupTheme();
+  todayLine();
   if (qs.get("token")) store.set(TOKEN_KEY, qs.get("token"));
   $("auth-form").addEventListener("submit", (e) => { e.preventDefault(); store.set(TOKEN_KEY, $("auth-token").value.trim()); location.reload(); });
   const health = await api("api/health");
@@ -144,6 +187,7 @@ function route() {
   for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === mon.key);
   $("mon-title").textContent = mon.ten;
   $("mon-desc").textContent = mon.mo_ta;
+  $("mon-glyph").textContent = GLYPH[mon.key] || "";
   buildForm(mon);
   $("result").replaceChildren();
 }
@@ -225,12 +269,17 @@ async function submit(mon) {
   const box = $("result");
   let body;
   try { body = collect(mon); } catch (e) { return showError(box, { error: { code: "JSON_INVALID", message: "Ô nâng cao không phải JSON hợp lệ" } }); }
-  box.replaceChildren(h("p", { class: "hint" }, "Đang tính…"));
+  box.replaceChildren(loading());
   const fmt = TEXT_FORMAT[mon.key];
   const r = await api(`api/${mon.key}`, body, fmt);
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
-  if (fmt) {
+  if (WITH_TEXT[mon.key]) {
+    box.append(renderHexes(mon.key, r));
+    const t = await api(`api/${mon.key}`, body, WITH_TEXT[mon.key]);
+    if (t.ok) box.append(h("pre", { class: "text" }, t.text));
+    box.append(warnings(r), rawJson(r, false));
+  } else if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
     box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
   } else {
@@ -270,21 +319,46 @@ const RENDER = {
 
 function summary(text) { return text ? h("p", { class: "card summary" }, text) : null; }
 
+function hexView(name, sub, bits, moving) {
+  return h("div", { class: "hex" },
+    h("div", { class: "lines", "aria-hidden": "true" }, bits.map((b, i) =>
+      h("div", { class: "line" + (b ? "" : " yin") + ((moving || []).includes(i + 1) ? " moving" : "") }))),
+    h("div", { class: "name" }, name), h("small", {}, sub));
+}
+
+function renderHexes(key, r) {
+  const wrap = h("div", { class: "hexes card" });
+  if (key === "mai-hoa") {
+    wrap.append(hexView(r.main.name, r.main.name_vi, r.main.bits, [r.moving_line]),
+      h("span", { class: "hex-arrow", "aria-hidden": "true" }, "→"),
+      hexView(r.changed.name, r.changed.name_vi, r.changed.bits));
+    const rel = r.relations || {};
+    return h("div", {}, wrap, summary(`Thể ${r.body.vi} (${r.body.element_vi}), Dụng ${r.use.vi} (${r.use.element_vi}). Dụng ${rel.use ? rel.use.relation_vi : ""}; hỗ ${r.mutual.name}; động hào ${r.moving_line}.`));
+  }
+  wrap.append(hexView(r.main.name, r.main.name_vi, r.main.bits, r.moving_lines));
+  if (r.changed) wrap.append(h("span", { class: "hex-arrow", "aria-hidden": "true" }, "→"), hexView(r.changed.name, r.changed.name_vi, r.changed.bits));
+  const t = r.time || {};
+  return h("div", {}, wrap, summary(`Cung ${r.main.palace_vi}, ${r.main.stage_vi}. Nguyệt kiến ${t.month_ganzhi || ""}, nhật thần ${t.day_ganzhi || ""}, tuần không ${(t.xunkong_vi || []).join(" ")}.`));
+}
+
 function renderTuVi(r) {
   const c = r.chart, hz = r.horoscope || {};
   const byBranch = Object.fromEntries(c.palaces.map((p) => [p.branch, p]));
   const sihua = Object.fromEntries((c.year_sihua || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
+  const hoa = (han) => (sihua[han] ? h("i", { class: `hoa hoa-${sihua[han]}` }, sihua[han]) : null);
   const layout = [["巳", "午", "未", "申"], ["辰", null, null, "酉"], ["卯", null, null, "戌"], ["寅", "丑", "子", "亥"]];
   const grid = h("div", { class: "tuvi" });
   layout.forEach((row, ri) => row.forEach((b, ci) => {
     if (b === null) {
-      if (ri === 1 && ci === 1) grid.append(h("div", { class: "center" },
-        h("strong", {}, "Lá số Tử Vi"),
-        h("div", {}, `Âm lịch: ${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} năm ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
-        h("div", {}, `Mệnh: ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi}`),
-        h("div", {}, `Cục: ${c.cuc.name_vi}`),
-        h("div", {}, "Tứ hóa: " + (c.year_sihua || []).map((s) => `${s.type.replace("Hóa ", "")} ${s.star_vi}`).join(", ")),
-        hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} (${hz.year_can_chi_vi}), ${hz.nominal_age_tuoi_mu} tuổi: đại hạn ${hz.dai_han.age_start}–${hz.dai_han.age_end} ở ${hz.dai_han.palace_vi}, tiểu hạn ở ${hz.tieu_han.palace_vi}, Thái Tuế ở ${hz.luu_nien.thai_tue_palace_vi}`) : null));
+      if (ri === 1 && ci === 1) {
+        const ring = document.getElementById("ring-tpl").content.firstElementChild.cloneNode(true);
+        grid.append(h("div", { class: "center" }, ring,
+          h("strong", {}, "Lá số Tử Vi"),
+          h("div", {}, `Âm lịch ${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} năm ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
+          h("div", {}, `Mệnh ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi} · ${c.cuc.name_vi}`),
+          h("div", {}, (c.year_sihua || []).map((s) => h("span", {}, s.star_vi, h("i", { class: `hoa hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", "")), " "))),
+          hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} ${hz.year_can_chi_vi} · ${hz.nominal_age_tuoi_mu} tuổi · đại hạn ${hz.dai_han.age_start}–${hz.dai_han.age_end} ở ${hz.dai_han.palace_vi} · tiểu hạn ${hz.tieu_han.palace_vi} · Thái Tuế ${hz.luu_nien.thai_tue_palace_vi}`) : null));
+      }
       return;
     }
     const p = byBranch[b];
@@ -294,33 +368,38 @@ function renderTuVi(r) {
     if (hz.tieu_han && hz.tieu_han.branch === b) marks.push("TH");
     if (hz.luu_nien && hz.luu_nien.thai_tue === b) marks.push("TT");
     grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
-      h("div", { class: "cung-head" }, h("b", {}, p.name_vi), p.is_than ? h("em", {}, " (Thân)") : null, h("span", {}, p.can_chi_vi)),
-      h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, sihua[s.han] ? h("i", { class: "hoa" }, ` ${sihua[s.han]}`) : null))),
-      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", {}, s.vi, sihua[s.han] ? h("i", { class: "hoa" }, ` ${sihua[s.han]}`) : null))),
+      h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""), h("span", {}, p.can_chi_vi)),
+      h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
+      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", {}, s.vi, hoa(s.han)))),
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
-  return h("div", {}, grid, h("p", { class: "hint" }, "ĐH: đại hạn, TH: tiểu hạn, TT: Thái Tuế năm xem. Độ sáng theo bảng Toàn Thư."));
+  return h("div", {}, grid, h("p", { class: "legend" },
+    h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế năm xem"),
+    h("span", {}, h("i", { class: "hoa hoa-Lộc" }, "Lộc"), h("i", { class: "hoa hoa-Quyền" }, "Quyền"), h("i", { class: "hoa hoa-Khoa" }, "Khoa"), h("i", { class: "hoa hoa-Kỵ" }, "Kỵ")),
+    h("span", {}, "Độ sáng theo bảng Toàn Thư")));
 }
 
 function renderBatTu(r) {
-  const cols = [["year", "Năm"], ["month", "Tháng"], ["day", "Ngày"], ["hour", "Giờ"]];
+  const cols = [["year", "Trụ năm"], ["month", "Trụ tháng"], ["day", "Trụ ngày"], ["hour", "Trụ giờ"]];
   const P = r.pillars;
-  const row = (label, f) => h("tr", {}, h("th", {}, label), cols.map(([k]) => h("td", {}, f(P[k], k))));
-  const table = h("table", { class: "pillars" },
-    h("thead", {}, h("tr", {}, h("th", {}), cols.map(([, t]) => h("th", {}, t)))),
-    h("tbody", {},
-      row("Thập thần can", (p, k) => (k === "day" ? "Nhật chủ" : p.stem_ten_god ? p.stem_ten_god.vi : "")),
-      row("Can", (p) => h("span", { class: "big" }, p.stem, h("small", {}, ` ${p.stem_element}`))),
-      row("Chi", (p) => h("span", { class: "big" }, p.branch, h("small", {}, ` ${p.branch_element}`))),
-      row("Can chi", (p) => p.vi),
-      row("Tàng can", (p) => p.hidden_stems.map((s) => h("div", {}, `${s.stem} ${s.ten_god ? s.ten_god.vi : ""}${s.main_qi ? " (bản khí)" : ""}`)))));
   const dy = r.dayun || {};
-  const dayun = h("table", { class: "dayun" },
-    h("tr", {}, h("th", {}, "Đại vận"), (dy.pillars || []).map((p) => h("td", {}, h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi`)))));
   const ln = r.liunian || {};
+  const pillars = h("div", { class: "pillars" }, cols.map(([k, label]) => {
+    const p = P[k];
+    return h("div", { class: "pillar" + (k === "day" ? " day" : "") },
+      h("span", { class: "lbl" }, label),
+      h("span", { class: "god" }, k === "day" ? "Nhật chủ" : p.stem_ten_god ? p.stem_ten_god.vi : ""),
+      h("span", { class: `big el-${p.stem_element}` }, p.stem), h("span", { class: "el" }, p.stem_element),
+      h("span", { class: `big el-${p.branch_element}` }, p.branch), h("span", { class: "el" }, p.branch_element),
+      h("span", { class: "vi" }, p.vi),
+      h("div", { class: "hidden" }, p.hidden_stems.map((s) => h("span", {}, h("b", { class: `glyph el-${s.element}` }, s.stem), ` ${s.ten_god ? s.ten_god.vi : ""}${s.main_qi ? " · bản khí" : ""}`))));
+  }));
+  const dayun = h("div", { class: "dayun" }, (dy.pillars || []).map((p) =>
+    h("div", { class: "step" + (p.ganzhi === ln.dayun_in_effect_mid_year ? " now" : "") },
+      h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi · ${p.stem_ten_god ? p.stem_ten_god.vi : ""}`))));
   return h("div", {},
     summary(`Nhật chủ ${r.day_master.stem} (${r.day_master.polarity} ${r.day_master.element}). Nguyệt lệnh ${r.month_command.month_ten_god}. Khởi vận ${dy.start_age_vi || ""}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}.`),
-    table, h("div", { class: "scroll" }, dayun),
+    pillars, h("div", { class: "divider" }, "Đại vận"), dayun,
     ln.year ? summary(`Lưu niên ${ln.year} ${ln.ganzhi}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""}, đại vận giữa năm ${ln.dayun_in_effect_mid_year}. Vượng nhược, hỷ kỵ: KHK không tự định.`) : null);
 }
 
@@ -336,15 +415,15 @@ function renderQimen(r) {
   const earth = Object.fromEntries(r.earth_plate.map((p) => [p.palace, p]));
   const grid = h("div", { class: "qimen" }, order.map((n) => {
     const p = by[n];
-    if (!p || !(p.heaven_stems || []).length) return h("div", { class: "cung" },
+    if (!p || !(p.heaven_stems || []).length) return h("div", { class: "cung" }, h("span", { class: "num", "aria-hidden": "true" }, n),
       h("div", { class: "cung-head" }, h("b", {}, earth[n] ? earth[n].palace_vi : n)),
       h("div", {}, earth[n] ? `Địa: ${earth[n].stem}` : ""),
       n === 5 ? h("small", { class: "hint" }, "Trung cung ký Khôn 2 (theo quy ước KHK)") : null);
-    return h("div", { class: "cung" },
+    return h("div", { class: "cung" }, h("span", { class: "num", "aria-hidden": "true" }, n),
       h("div", { class: "cung-head" }, h("b", {}, p.palace_vi), h("span", {}, p.spirit_vi || "")),
       h("div", {}, `Thiên: ${(p.heaven_stems || []).join(" ")} · Địa: ${(p.earth_stems || []).join(" ")}`),
       h("div", {}, (p.stars_vi || []).join(", ")),
-      h("div", {}, p.door_vi ? `${p.door_vi} môn` : ""),
+      h("div", { class: "door" }, p.door_vi ? `${p.door_vi} môn` : ""),
       (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.name || JSON.stringify(x))).join(", ")) : null);
   }));
   return h("div", {}, summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`), grid);
