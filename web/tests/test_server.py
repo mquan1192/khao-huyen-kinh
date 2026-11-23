@@ -1,0 +1,153 @@
+"""Test web/API KHK: chạy máy chủ thật trên cổng ngẫu nhiên, gọi qua HTTP như trình duyệt."""
+from __future__ import annotations
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+WEB = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WEB))
+import khk_api as A  # noqa: E402
+import server as S  # noqa: E402
+
+
+def _start(env: dict[str, str]):
+    cfg = S.Config({"KHK_PORT": "0", **env})
+    srv = S.make_server(cfg)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+@pytest.fixture(scope="module")
+def base():
+    srv, url = _start({"KHK_CORS_ORIGINS": "https://nha.example", "KHK_FRAME_ANCESTORS": "https://nha.example"})
+    yield url
+    srv.shutdown()
+    srv.server_close()
+
+
+@pytest.fixture(scope="module")
+def secured():
+    srv, url = _start({"KHK_TOKEN": "bi-mat"})
+    yield url
+    srv.shutdown()
+    srv.server_close()
+
+
+def req(url, body=None, headers=None, method=None, raw=None):
+    data = raw if raw is not None else (json.dumps(body, ensure_ascii=False).encode() if body is not None else None)
+    h = {"Content-Type": "application/json"} if data is not None else {}
+    h.update(headers or {})
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            return resp.status, dict(resp.headers), resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+def jreq(*a, **k):
+    status, headers, body = req(*a, **k)
+    return status, headers, json.loads(body)
+
+
+def test_health_and_catalog(base):
+    s, _, d = jreq(f"{base}/api/health")
+    assert s == 200 and d["ok"] and d["auth_required"] is False
+    s, _, d = jreq(f"{base}/api/mon")
+    assert s == 200 and {m["key"] for m in d["mon"]} == set(A.MON)
+
+
+@pytest.mark.parametrize("key", list(A.MON))
+def test_every_mon_runs_its_example(base, key):
+    """Mỗi môn chạy được ví dụ khai trong catalog và trả đúng schema CLI của môn đó."""
+    s, _, d = jreq(f"{base}/api/{key}", A.MON[key].vi_du)
+    assert s == 200, d
+    assert d["ok"] is True
+    assert d.get("schema", d.get("profile", "")).startswith("KHK_")
+
+
+def test_api_matches_cli_output(base):
+    """API không biến đổi kết quả: trùng khớp với chạy CLI trực tiếp."""
+    import subprocess
+    payload = A.MON["tu-vi"].vi_du
+    cli = subprocess.run([sys.executable, str(A.MON["tu-vi"].path), "--input", "-"], input=json.dumps(payload),
+                         capture_output=True, text=True, env=A._env(), cwd=str(A.REPO), check=True)
+    _, _, d = jreq(f"{base}/api/tu-vi", payload)
+    assert d == json.loads(cli.stdout)
+
+
+@pytest.mark.parametrize("key,fmt", [("luc-hao", "text"), ("mai-hoa", "text"), ("trach-nhat", "text"), ("van-menh", "md")])
+def test_text_formats(base, key, fmt):
+    s, _, d = jreq(f"{base}/api/{key}?format={fmt}", A.MON[key].vi_du)
+    assert s == 200 and d["ok"] and d["format"] == fmt and len(d["text"]) > 50
+
+
+def test_domain_error_keeps_ask_user(base):
+    s, _, d = jreq(f"{base}/api/tu-vi", {"calendar_type": "solar", "birth_time": "1990-05-15 23:30", "gender": "nam"})
+    assert s == 422 and d["ok"] is False
+    assert d["error"]["code"] == "LATE_ZI_RULE_REQUIRED" and d["ask_user"]
+    s, _, d = jreq(f"{base}/api/luc-hao?format=text", {"question": "x", "cast_time": "2026-11-22 09:30"})
+    assert s == 422 and d["error"]["code"] == "LINES_REQUIRED"
+
+
+def test_bad_requests(base):
+    assert jreq(f"{base}/api/khong-co", {})[0] == 404
+    assert jreq(f"{base}/api/tu-vi", raw=b"{not json")[0] == 400
+    assert jreq(f"{base}/api/tu-vi", [1, 2])[0] == 400
+    assert jreq(f"{base}/api/tu-vi?format=md", {})[0] == 400
+    assert jreq(f"{base}/api/tu-vi", raw=b"{}", headers={"Content-Type": "text/plain"})[0] == 415
+    assert jreq(f"{base}/api/tu-vi", {"x": "a" * (A.MAX_INPUT_BYTES + 10)})[0] == 413
+    assert jreq(f"{base}/api/tu-vi")[0] == 405
+
+
+def test_trach_nhat_actions(base):
+    s, _, d = jreq(f"{base}/api/trach-nhat/actions")
+    assert s == 200 and d["actions"]["嫁娶"]
+
+
+def test_static_and_security_headers(base):
+    s, h, body = req(f"{base}/")
+    assert s == 200 and b"app.js" in body
+    assert "frame-ancestors https://nha.example" in h["Content-Security-Policy"]
+    assert h["X-Content-Type-Options"] == "nosniff"
+    for f in ("app.js", "style.css", "embed.js"):
+        assert req(f"{base}/{f}")[0] == 200
+    assert req(f"{base}/../server.py")[0] == 404
+    assert req(f"{base}/%2e%2e/server.py")[0] == 404
+
+
+def test_cors(base):
+    s, h, _ = req(f"{base}/api/mon", headers={"Origin": "https://nha.example"})
+    assert h.get("Access-Control-Allow-Origin") == "https://nha.example"
+    s, h, _ = req(f"{base}/api/mon", headers={"Origin": "https://la.example"})
+    assert "Access-Control-Allow-Origin" not in h
+    s, h, _ = req(f"{base}/api/tu-vi", method="OPTIONS", headers={"Origin": "https://nha.example"})
+    assert s == 204 and "POST" in h["Access-Control-Allow-Methods"]
+
+
+def test_token(secured):
+    assert jreq(f"{secured}/api/health")[2]["auth_required"] is True
+    assert jreq(f"{secured}/api/mon")[0] == 401
+    assert jreq(f"{secured}/api/mon", headers={"Authorization": "Bearer sai"})[0] == 401
+    assert jreq(f"{secured}/api/mon", headers={"Authorization": "Bearer bi-mat"})[0] == 200
+    assert jreq(f"{secured}/api/mon?token=bi-mat")[0] == 200
+    assert jreq(f"{secured}/api/tu-vi", A.MON["tu-vi"].vi_du)[0] == 401
+    assert req(f"{secured}/")[0] == 200  # trang tĩnh không chứa dữ liệu
+
+
+def test_refuse_public_bind_without_token():
+    with pytest.raises(SystemExit):
+        S.Config({"KHK_HOST": "0.0.0.0"}).check()
+    S.Config({"KHK_HOST": "0.0.0.0", "KHK_TOKEN": "x"}).check()
+    S.Config({"KHK_HOST": "0.0.0.0", "KHK_ALLOW_NO_TOKEN": "1"}).check()
+    S.Config({"KHK_HOST": "127.0.0.1"}).check()
+    S.Config({"KHK_HOST": "localhost"}).check()

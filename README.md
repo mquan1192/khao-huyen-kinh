@@ -25,8 +25,18 @@ Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
 ```bash
 echo '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}' \
   | python skills/khk-tu-vi/scripts/tuvi_cli.py --input -
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web
 ```
+
+## Web và API nhúng
+
+`web/`: máy chủ Python thuần (không cần cài thêm) gồm API JSON cho 8 môn, web một trang và đoạn nhúng một dòng `<script>`. API chỉ gọi các CLI ở trên, kết quả trùng khớp CLI.
+
+```bash
+python web/server.py   # http://127.0.0.1:8787
+```
+
+Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `web/README.md`.
 
 ## Sổ nguồn cổ thư
 
@@ -44,7 +54,7 @@ GitHub Actions hiện không chạy được, nên trước khi merge **bất k�
 
 ```bash
 python migration_tools/verify_source.py                                   # 1. gói artifact/ còn nguyên checksum
-PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge  # 2. test skill, sổ nguồn, thẻ tri thức
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web  # 2. test skill, sổ nguồn, thẻ tri thức, web/API
 python migration_tools/verify_source.py                                   # 3. verify lại: test không được ghi gì vào artifact/
 git status --short artifact                                               # 4. phải rỗng
 ```
