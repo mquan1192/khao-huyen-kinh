@@ -150,5 +150,5 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
 
 ## Cách chạy lại các đối chiếu
 
-- Test trong repo: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge`.
+- Test trong repo: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web`.
 - Các đối chiếu cần thư viện ngoài (lunar-python, pyswisseph, Skyfield + DE440s) không nằm trong test. Các con số ở trên là kết quả chạy ngày ghi kèm.

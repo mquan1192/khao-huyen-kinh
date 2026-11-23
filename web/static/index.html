@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khảo Huyền Kinh</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="seal">考</span><div><strong>Khảo Huyền Kinh</strong><small>tra cứu theo cổ thư, dùng trong gia đình</small></div></div>
+  <nav id="nav" aria-label="Các môn"></nav>
+</header>
+<main>
+  <section id="auth" hidden>
+    <form id="auth-form" class="card">
+      <label>Mã truy cập <input id="auth-token" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Vào</button>
+      <p class="hint">Máy chủ này yêu cầu mã truy cập. Mã chỉ lưu trong trình duyệt này.</p>
+    </form>
+  </section>
+  <section id="panel">
+    <h1 id="mon-title"></h1>
+    <p id="mon-desc" class="hint"></p>
+    <form id="form" class="card" autocomplete="off"></form>
+    <div id="result" aria-live="polite"></div>
+  </section>
+</main>
+<footer id="foot">
+  Kết quả là quy tắc truyền thống theo sách để tham khảo, không phải dự đoán đã kiểm chứng. Quyết định quan trọng nên dựa trên điều kiện thực tế.
+</footer>
+</body>
+</html>

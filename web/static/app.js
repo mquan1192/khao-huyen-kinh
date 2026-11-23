@@ -1,0 +1,404 @@
+/* KHK web: một trang, không thư viện ngoài. Chỉ gọi API cùng máy chủ; không lưu dữ liệu người dùng. */
+"use strict";
+
+const qs = new URLSearchParams(location.search);
+const EMBED = qs.get("embed") === "1";
+const TOKEN_KEY = "khk.token";
+const CHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+const CHI_VI = { 子: "Tý", 丑: "Sửu", 寅: "Dần", 卯: "Mão", 辰: "Thìn", 巳: "Tỵ", 午: "Ngọ", 未: "Mùi", 申: "Thân", 酉: "Dậu", 戌: "Tuất", 亥: "Hợi" };
+
+// ---------- tiện ích DOM (không dùng innerHTML với dữ liệu) ----------
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) el.append(k instanceof Node ? k : String(k));
+  return el;
+}
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* chế độ riêng tư */ } },
+};
+function token() { return qs.get("token") || store.get(TOKEN_KEY) || ""; }
+
+// ---------- khai báo form từng môn ----------
+const TIME_HINT = "YYYY-MM-DD HH:MM, giờ địa phương";
+const thisYear = new Date().getFullYear();
+const LATE_ZI = { name: "late_zi_rule", label: "Sinh 23:00–23:59 thì", type: "select", options: [["", "(không sinh giờ này)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]] };
+const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5" };
+
+const FORMS = {
+  "tu-vi": [
+    { name: "calendar_type", label: "Loại lịch", type: "select", options: [["solar", "Dương lịch"], ["lunar", "Âm lịch"]] },
+    { name: "birth_time", label: "Ngày giờ sinh", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
+    { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    LATE_ZI, UTC,
+  ],
+  "bat-tu": [
+    { name: "birth_time", label: "Ngày giờ sinh (dương lịch)", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "sex", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    LATE_ZI, UTC,
+  ],
+  "lich": [
+    { name: "action", label: "Tra", type: "select", options: [["pillars", "Tứ trụ của một thời điểm"], ["terms", "24 tiết khí của một năm"], ["dayun_jie", "Số ngày tới tiết (khởi đại vận)"]] },
+    { name: "birth_time", label: "Thời điểm", placeholder: "1990-05-15 14:30", hint: "cho tứ trụ, khởi đại vận" },
+    { name: "sex", label: "Giới tính", type: "select", options: [["", "(cho khởi đại vận)"], ["male", "Nam"], ["female", "Nữ"]] },
+    { name: "year", label: "Năm", type: "number", hint: "cho 24 tiết khí" },
+    LATE_ZI, UTC,
+  ],
+  "luc-hao": [
+    { name: "question", label: "Việc muốn xem", required: true },
+    { name: "cast_time", label: "Lúc gieo quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr() },
+    { name: "lines", label: "Sáu hào, từ hào sơ (dưới) lên", placeholder: "7,8,9,7,6,8", hint: "6 lão âm động, 7 thiếu dương, 8 thiếu âm, 9 lão dương động", required: true },
+    { name: "useful", label: "Dụng thần", type: "select", options: [["", "(chưa chọn)"], ["父母", "Phụ Mẫu 父母"], ["兄弟", "Huynh Đệ 兄弟"], ["官鬼", "Quan Quỷ 官鬼"], ["妻財", "Thê Tài 妻財"], ["子孫", "Tử Tôn 子孫"]] },
+    UTC,
+  ],
+  "mai-hoa": [
+    { name: "question", label: "Việc muốn xem", required: true },
+    { name: "method", label: "Cách khởi quẻ", type: "select", options: [["time", "Theo năm tháng ngày giờ"], ["numbers", "Theo số đếm"]] },
+    { name: "cast_time", label: "Lúc khởi quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr() },
+    { name: "numbers", label: "Số đếm (nếu khởi theo số)", placeholder: "5 hoặc 5,8", hint: "một số thì ghép với giờ" },
+    UTC,
+  ],
+  "trach-nhat": [
+    { name: "action", label: "Việc", type: "select", options: [["嫁娶", "Cưới gả 嫁娶"]], source: "actions" },
+    { name: "start_date", label: "Từ ngày", type: "date", required: true },
+    { name: "end_date", label: "Đến ngày", type: "date", required: true },
+    { name: "people_year", label: "Can chi năm sinh người làm việc", placeholder: "庚午, 癸酉", hint: "tùy chọn, nhiều người thì cách nhau dấu phẩy" },
+    { name: "top_n", label: "Số ngày tốt tối đa", type: "number", value: 5 },
+  ],
+  "tam-thuc": [
+    { name: "system", label: "Thức", type: "select", options: [["qimen", "Kỳ Môn Độn Giáp"], ["taiyi", "Thái Ất (tuế kế)"], ["qizheng", "Thất Chính Tứ Dư"]] },
+    { name: "time", label: "Thời điểm (Kỳ Môn, Thất Chính)", placeholder: "2026-11-22 09:30", value: nowStr() },
+    { name: "year", label: "Năm (Thái Ất)", type: "number", value: thisYear },
+    UTC,
+  ],
+  "van-menh": [
+    { name: "label", label: "Tên hồ sơ", placeholder: "vd: Bố" },
+    { name: "calendar_type", label: "Loại lịch", type: "select", options: [["solar", "Dương lịch"], ["lunar", "Âm lịch"]] },
+    { name: "birth_time", label: "Ngày giờ sinh", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
+    { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    { name: "journal", label: "Nhật ký sự kiện", type: "textarea", placeholder: "2015-09-01 | Đổi việc\n2019-03-20 | Chuyển nhà", hint: "mỗi dòng: ngày | việc. Chỉ gửi kèm lần tính này, máy chủ không lưu." },
+    LATE_ZI, UTC,
+  ],
+};
+// Môn nào hiện bản văn bản do CLI dựng sẵn (dễ đọc hơn JSON)
+const TEXT_FORMAT = { "luc-hao": "text", "mai-hoa": "text", "van-menh": "md" };
+
+function nowStr() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+// ---------- API ----------
+async function api(path, body, format) {
+  const url = path + (format && format !== "json" ? `?format=${format}` : "");
+  const headers = { "Accept": "application/json" };
+  const t = token();
+  if (t) headers["Authorization"] = `Bearer ${t}`;
+  const opt = { headers, method: body === undefined ? "GET" : "POST" };
+  if (body !== undefined) { headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const res = await fetch(url, opt);
+  let data;
+  try { data = await res.json(); } catch { data = { ok: false, error: { code: `HTTP_${res.status}`, message: res.statusText } }; }
+  if (res.status === 401) showAuth();
+  return data;
+}
+
+// ---------- trạng thái ----------
+let MON = [];
+let current = null;
+
+async function boot() {
+  if (EMBED) document.body.classList.add("embed");
+  if (qs.get("token")) store.set(TOKEN_KEY, qs.get("token"));
+  $("auth-form").addEventListener("submit", (e) => { e.preventDefault(); store.set(TOKEN_KEY, $("auth-token").value.trim()); location.reload(); });
+  const health = await api("/api/health");
+  if (health.auth_required && !token()) return showAuth();
+  const list = await api("/api/mon");
+  if (!list.ok) return showError($("result"), list);
+  MON = list.mon;
+  const nav = $("nav");
+  for (const m of MON) nav.append(h("a", { href: `#${m.key}`, "data-key": m.key }, m.ten));
+  window.addEventListener("hashchange", route);
+  route();
+  new ResizeObserver(postHeight).observe(document.body);
+}
+
+function showAuth() { $("auth").hidden = false; $("panel").hidden = true; }
+
+function route() {
+  const key = (location.hash.slice(1) || qs.get("mon") || MON[0].key);
+  const mon = MON.find((m) => m.key === key) || MON[0];
+  current = mon;
+  for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === mon.key);
+  $("mon-title").textContent = mon.ten;
+  $("mon-desc").textContent = mon.mo_ta;
+  buildForm(mon);
+  $("result").replaceChildren();
+}
+
+function buildForm(mon) {
+  const form = $("form");
+  form.replaceChildren();
+  for (const f of FORMS[mon.key] || []) form.append(field(f));
+  form.append(
+    h("details", { class: "adv" }, h("summary", {}, "Nâng cao: thêm trường JSON"),
+      h("textarea", { name: "__extra", rows: 3, placeholder: '{"birth_time_uncertainty_minutes": 30}' }),
+      h("p", { class: "hint" }, "Các trường ở đây ghi đè lên form. Xem tên trường trong SKILL.md của từng môn.")),
+    h("div", { class: "actions" },
+      h("button", { type: "submit" }, "Tính"),
+      h("button", { type: "button", class: "ghost", onclick: () => fillExample(mon) }, "Điền ví dụ")),
+  );
+  form.onsubmit = (e) => { e.preventDefault(); submit(mon); };
+  if (mon.key === "trach-nhat") loadActions(form);
+}
+
+function field(f) {
+  const id = `f-${f.name}`;
+  let input;
+  if (f.type === "select") input = h("select", { id, name: f.name }, f.options.map(([v, t]) => h("option", { value: v }, t)));
+  else if (f.type === "textarea") input = h("textarea", { id, name: f.name, rows: 4, placeholder: f.placeholder });
+  else if (f.type === "checkbox") input = h("input", { id, name: f.name, type: "checkbox" });
+  else input = h("input", { id, name: f.name, type: f.type || "text", placeholder: f.placeholder, step: f.step, required: f.required });
+  if (f.value !== undefined && f.type !== "checkbox") input.value = f.value;
+  return h("label", { class: f.type === "checkbox" ? "row check" : "row", for: id },
+    h("span", {}, f.label), input, f.hint ? h("small", { class: "hint" }, f.hint) : null);
+}
+
+async function loadActions(form) {
+  const r = await api("/api/trach-nhat/actions");
+  if (!r.ok) return;
+  const sel = form.querySelector('[name="action"]');
+  sel.replaceChildren(...Object.entries(r.actions).map(([han, vi]) => h("option", { value: han }, `${vi} ${han}`)));
+  sel.value = "嫁娶";
+}
+
+function fillExample(mon) {
+  const form = $("form");
+  for (const [k, v] of Object.entries(mon.vi_du)) {
+    const el = form.querySelector(`[name="${k}"]`);
+    if (!el) continue;
+    if (el.type === "checkbox") el.checked = !!v;
+    else el.value = Array.isArray(v) ? v.join(",") : v;
+  }
+  if (mon.key === "trach-nhat") { form.querySelector('[name="start_date"]').value = mon.vi_du.start_date; form.querySelector('[name="end_date"]').value = mon.vi_du.end_date; }
+}
+
+function collect(mon) {
+  const form = $("form");
+  const out = {};
+  for (const f of FORMS[mon.key] || []) {
+    const el = form.querySelector(`[name="${f.name}"]`);
+    if (f.type === "checkbox") { if (el.checked) out[f.name] = true; continue; }
+    const v = el.value.trim();
+    if (v === "") continue;
+    out[f.name] = f.type === "number" ? Number(v) : v;
+  }
+  // chuyển đổi riêng từng môn
+  if (out.lines) out.lines = out.lines.split(/[\s,]+/).filter(Boolean).map((x) => (/^\d$/.test(x) ? Number(x) : x));
+  if (out.numbers) out.numbers = out.numbers.split(/[\s,]+/).filter(Boolean).map(Number);
+  if (out.people_year) { out.people = out.people_year.split(/[\s,]+/).filter(Boolean).map((gz, i) => ({ name: `Người ${i + 1}`, year_ganzhi: gz })); delete out.people_year; }
+  if (out.journal) {
+    out.journal = out.journal.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [d, ...rest] = l.split("|");
+      return { date: d.trim(), text: rest.join("|").trim() };
+    });
+  }
+  if (mon.key === "tam-thuc") { if (out.system === "taiyi") delete out.time; else delete out.year; }
+  const extra = form.querySelector('[name="__extra"]').value.trim();
+  if (extra) Object.assign(out, JSON.parse(extra));
+  return out;
+}
+
+async function submit(mon) {
+  const box = $("result");
+  let body;
+  try { body = collect(mon); } catch (e) { return showError(box, { error: { code: "JSON_INVALID", message: "Ô nâng cao không phải JSON hợp lệ" } }); }
+  box.replaceChildren(h("p", { class: "hint" }, "Đang tính…"));
+  const fmt = TEXT_FORMAT[mon.key];
+  const r = await api(`/api/${mon.key}`, body, fmt);
+  box.replaceChildren();
+  if (!r.ok) return showError(box, r);
+  if (fmt) {
+    box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
+    box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`/api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
+  } else {
+    const view = (RENDER[mon.key] || (() => null))(r, body);
+    if (view) box.append(view);
+    box.append(warnings(r), rawJson(r, !view));
+  }
+  postHeight();
+}
+
+function showError(box, r) {
+  const e = r.error || {};
+  box.replaceChildren(h("div", { class: "card err" },
+    h("strong", {}, "Chưa tính được"), h("p", {}, e.message || "Lỗi không rõ"), h("small", {}, e.code || ""),
+    (r.ask_user || []).length ? h("ul", {}, r.ask_user.map((q) => h("li", {}, q))) : null));
+}
+
+function warnings(r) {
+  const w = r.warnings || [];
+  if (!w.length) return null;
+  return h("details", { class: "warn" }, h("summary", {}, `Lưu ý nguồn và quy ước (${w.length})`),
+    h("ul", {}, w.map((x) => h("li", {}, typeof x === "string" ? x : JSON.stringify(x)))));
+}
+
+function rawJson(r, open) {
+  return h("details", { class: "raw", open }, h("summary", {}, "Dữ liệu JSON"), h("pre", {}, JSON.stringify(r, null, 2)));
+}
+
+// ---------- hiển thị riêng từng môn ----------
+const RENDER = {
+  "tu-vi": renderTuVi,
+  "bat-tu": renderBatTu,
+  "lich": renderLich,
+  "tam-thuc": (r) => (r.system === "qimen" ? renderQimen(r) : summary(r.summary_vi)),
+  "trach-nhat": renderTrachNhat,
+};
+
+function summary(text) { return text ? h("p", { class: "card summary" }, text) : null; }
+
+function renderTuVi(r) {
+  const c = r.chart, hz = r.horoscope || {};
+  const byBranch = Object.fromEntries(c.palaces.map((p) => [p.branch, p]));
+  const sihua = Object.fromEntries((c.year_sihua || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
+  const layout = [["巳", "午", "未", "申"], ["辰", null, null, "酉"], ["卯", null, null, "戌"], ["寅", "丑", "子", "亥"]];
+  const grid = h("div", { class: "tuvi" });
+  layout.forEach((row, ri) => row.forEach((b, ci) => {
+    if (b === null) {
+      if (ri === 1 && ci === 1) grid.append(h("div", { class: "center" },
+        h("strong", {}, "Lá số Tử Vi"),
+        h("div", {}, `Âm lịch: ${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} năm ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
+        h("div", {}, `Mệnh: ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi}`),
+        h("div", {}, `Cục: ${c.cuc.name_vi}`),
+        h("div", {}, "Tứ hóa: " + (c.year_sihua || []).map((s) => `${s.type.replace("Hóa ", "")} ${s.star_vi}`).join(", ")),
+        hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} (${hz.year_can_chi_vi}), ${hz.nominal_age_tuoi_mu} tuổi: đại hạn ${hz.dai_han.age_start}–${hz.dai_han.age_end} ở ${hz.dai_han.palace_vi}, tiểu hạn ở ${hz.tieu_han.palace_vi}, Thái Tuế ở ${hz.luu_nien.thai_tue_palace_vi}`) : null));
+      return;
+    }
+    const p = byBranch[b];
+    if (!p) { grid.append(h("div", { class: "cung" })); return; }
+    const marks = [];
+    if (hz.dai_han && hz.dai_han.palace === b) marks.push("ĐH");
+    if (hz.tieu_han && hz.tieu_han.branch === b) marks.push("TH");
+    if (hz.luu_nien && hz.luu_nien.thai_tue === b) marks.push("TT");
+    grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
+      h("div", { class: "cung-head" }, h("b", {}, p.name_vi), p.is_than ? h("em", {}, " (Thân)") : null, h("span", {}, p.can_chi_vi)),
+      h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, sihua[s.han] ? h("i", { class: "hoa" }, ` ${sihua[s.han]}`) : null))),
+      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", {}, s.vi, sihua[s.han] ? h("i", { class: "hoa" }, ` ${sihua[s.han]}`) : null))),
+      h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
+  }));
+  return h("div", {}, grid, h("p", { class: "hint" }, "ĐH: đại hạn, TH: tiểu hạn, TT: Thái Tuế năm xem. Độ sáng theo bảng Toàn Thư."));
+}
+
+function renderBatTu(r) {
+  const cols = [["year", "Năm"], ["month", "Tháng"], ["day", "Ngày"], ["hour", "Giờ"]];
+  const P = r.pillars;
+  const row = (label, f) => h("tr", {}, h("th", {}, label), cols.map(([k]) => h("td", {}, f(P[k], k))));
+  const table = h("table", { class: "pillars" },
+    h("thead", {}, h("tr", {}, h("th", {}), cols.map(([, t]) => h("th", {}, t)))),
+    h("tbody", {},
+      row("Thập thần can", (p, k) => (k === "day" ? "Nhật chủ" : p.stem_ten_god ? p.stem_ten_god.vi : "")),
+      row("Can", (p) => h("span", { class: "big" }, p.stem, h("small", {}, ` ${p.stem_element}`))),
+      row("Chi", (p) => h("span", { class: "big" }, p.branch, h("small", {}, ` ${p.branch_element}`))),
+      row("Can chi", (p) => p.vi),
+      row("Tàng can", (p) => p.hidden_stems.map((s) => h("div", {}, `${s.stem} ${s.ten_god ? s.ten_god.vi : ""}${s.main_qi ? " (bản khí)" : ""}`)))));
+  const dy = r.dayun || {};
+  const dayun = h("table", { class: "dayun" },
+    h("tr", {}, h("th", {}, "Đại vận"), (dy.pillars || []).map((p) => h("td", {}, h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi`)))));
+  const ln = r.liunian || {};
+  return h("div", {},
+    summary(`Nhật chủ ${r.day_master.stem} (${r.day_master.polarity} ${r.day_master.element}). Nguyệt lệnh ${r.month_command.month_ten_god}. Khởi vận ${dy.start_age_vi || ""}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}.`),
+    table, h("div", { class: "scroll" }, dayun),
+    ln.year ? summary(`Lưu niên ${ln.year} ${ln.ganzhi}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""}, đại vận giữa năm ${ln.dayun_in_effect_mid_year}. Vượng nhược, hỷ kỵ: KHK không tự định.`) : null);
+}
+
+function renderLich(r) {
+  if (r.pillars) return summary(["year", "month", "day", "hour"].map((k) => `${r.pillars[k].han} ${r.pillars[k].vi}`).join(" · "));
+  if (r.terms) return h("table", { class: "terms" }, r.terms.map((t) => h("tr", {}, h("td", {}, t.han), h("td", {}, t.vi), h("td", {}, t.local))));
+  return null;
+}
+
+function renderQimen(r) {
+  const order = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+  const by = Object.fromEntries(r.palaces.map((p) => [p.palace, p]));
+  const earth = Object.fromEntries(r.earth_plate.map((p) => [p.palace, p]));
+  const grid = h("div", { class: "qimen" }, order.map((n) => {
+    const p = by[n];
+    if (!p || !(p.heaven_stems || []).length) return h("div", { class: "cung" },
+      h("div", { class: "cung-head" }, h("b", {}, earth[n] ? earth[n].palace_vi : n)),
+      h("div", {}, earth[n] ? `Địa: ${earth[n].stem}` : ""),
+      n === 5 ? h("small", { class: "hint" }, "Trung cung ký Khôn 2 (theo quy ước KHK)") : null);
+    return h("div", { class: "cung" },
+      h("div", { class: "cung-head" }, h("b", {}, p.palace_vi), h("span", {}, p.spirit_vi || "")),
+      h("div", {}, `Thiên: ${(p.heaven_stems || []).join(" ")} · Địa: ${(p.earth_stems || []).join(" ")}`),
+      h("div", {}, (p.stars_vi || []).join(", ")),
+      h("div", {}, p.door_vi ? `${p.door_vi} môn` : ""),
+      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.name || JSON.stringify(x))).join(", ")) : null);
+  }));
+  return h("div", {}, summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`), grid);
+}
+
+function renderTrachNhat(r) {
+  const wd = ["", "T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+  const rows = (list) => list.map((x) => h("tr", {},
+    h("td", {}, h("b", {}, x.date), h("div", {}, `${wd[x.weekday]} · ${x.day_ganzhi}`), x.lunar ? h("small", {}, `${x.lunar.day}/${x.lunar.month}${x.lunar.is_leap ? " nhuận" : ""} âm`) : null),
+    h("td", {}, (x.yi_matched || []).join(", ") || "–"),
+    h("td", {}, (x.ji_matched || []).join(", ") || "–"),
+    h("td", {}, (x.hours || []).map((g) => `${g.branch}${g.window ? " " + g.window : ""}`).join(", ")),
+    h("td", {}, (x.review_reasons_vi || []).join("; "))));
+  const head = h("tr", {}, ["Ngày", "Nghi", "Kỵ", "Giờ", "Cần xem lại vì"].map((t) => h("th", {}, t)));
+  return h("div", {},
+    summary(`${r.action_vi} (${r.action}), ${r.range[0]} đến ${r.range[1]}: xét ${r.evaluated} ngày, ${r.strict_candidates.length} ngày đạt lọc chặt, ${r.review_required.length} ngày cần xem lại, ${r.rejected_dates.length} ngày kỵ.`),
+    r.strict_candidates.length ? h("h3", {}, "Đạt lọc chặt") : null,
+    r.strict_candidates.length ? h("div", { class: "scroll" }, h("table", { class: "days" }, head.cloneNode(true), rows(r.strict_candidates))) : null,
+    r.review_required.length ? h("h3", {}, "Cần xem lại") : null,
+    r.review_required.length ? h("div", { class: "scroll" }, h("table", { class: "days" }, head.cloneNode(true), rows(r.review_required.slice(0, 15)))) : null);
+}
+
+// Markdown tối giản cho Sổ vận mệnh: tiêu đề, danh sách, bảng, chữ đậm, trích dẫn. Không chèn HTML thô.
+function renderMd(md) {
+  const root = h("div", { class: "md card" });
+  const inline = (s) => {
+    const parts = s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return parts.map((p) => (p.startsWith("**") && p.endsWith("**") ? h("strong", {}, p.slice(2, -2)) : p.startsWith("`") && p.endsWith("`") ? h("code", {}, p.slice(1, -1)) : p));
+  };
+  const lines = md.split("\n");
+  let list = null, table = null;
+  const flush = () => { list = null; table = null; };
+  for (const line of lines) {
+    let m;
+    if ((m = line.match(/^(#{1,4})\s+(.*)/))) { flush(); root.append(h(`h${Math.min(m[1].length + 1, 5)}`, {}, inline(m[2]))); }
+    else if ((m = line.match(/^\s*[-*]\s+(.*)/))) { table = null; if (!list) { list = h("ul"); root.append(list); } list.append(h("li", {}, inline(m[1]))); }
+    else if (/^\s*\|/.test(line)) {
+      list = null;
+      if (/^\s*\|[\s:|-]+\|\s*$/.test(line)) continue;
+      const cells = line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      if (!table) { table = h("table"); root.append(h("div", { class: "scroll" }, table)); table.append(h("tr", {}, cells.map((c) => h("th", {}, inline(c))))); }
+      else table.append(h("tr", {}, cells.map((c) => h("td", {}, inline(c)))));
+    }
+    else if ((m = line.match(/^>\s?(.*)/))) { flush(); root.append(h("blockquote", {}, inline(m[1]))); }
+    else if (line.trim() === "") flush();
+    else { flush(); root.append(h("p", {}, inline(line))); }
+  }
+  return root;
+}
+
+// ---------- nhúng: báo chiều cao cho trang mẹ (embed.js) ----------
+function postHeight() {
+  if (window.parent === window) return;
+  window.parent.postMessage({ type: "khk:height", height: document.documentElement.scrollHeight }, "*");
+}
+
+boot().catch((e) => showError($("result"), { error: { code: "BOOT", message: String(e) } }));

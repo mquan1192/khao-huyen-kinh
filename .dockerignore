@@ -1,0 +1,5 @@
+# __pycache__ trong artifact/ được niêm phong bằng checksum, không được loại
+.git
+profiles/
+*.private.json
+.venv

@@ -1,0 +1,76 @@
+# KHK web + API nhúng
+
+Một máy chủ Python thuần (thư viện chuẩn, Python 3.10+, không cần `pip install`) gồm:
+
+- **API JSON** bọc đúng các CLI đã có trong `skills/` (Tử Vi, Bát Tự, Lịch, Lục Hào, Mai Hoa, Trạch Nhật, Tam Thức, Sổ vận mệnh). API không tính lại gì: mỗi yêu cầu chạy CLI của môn đó trong một tiến trình con, kết quả trùng khớp với chạy CLI trực tiếp (có test).
+- **Web một trang** (`web/static/`), không thư viện ngoài, có lá số Tử Vi 12 cung, bảng tứ trụ và đại vận, bàn Kỳ Môn 9 cung, bảng chọn ngày, Sổ vận mệnh dạng đọc được.
+- **Nhúng** vào trang khác bằng một dòng `<script>` (iframe tự co giãn chiều cao).
+
+## Chạy trên máy
+
+```bash
+python web/server.py            # mở http://127.0.0.1:8787
+```
+
+Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không lưu và không log ngày sinh, câu hỏi hay nhật ký; log chỉ có phương thức, đường dẫn, mã trạng thái và thời gian.
+
+## Cấu hình (biến môi trường)
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `KHK_HOST` | `127.0.0.1` | Địa chỉ lắng nghe. Đặt `0.0.0.0` để máy khác trong mạng truy cập. |
+| `KHK_PORT` | `8787` | Cổng. |
+| `KHK_TOKEN` | (trống) | Mã truy cập. Khi đặt, mọi `/api/*` trừ `/api/health` cần `Authorization: Bearer <mã>` hoặc `?token=<mã>`. Web sẽ hỏi mã một lần và nhớ trong trình duyệt. |
+| `KHK_ALLOW_NO_TOKEN` | (trống) | Máy chủ **từ chối khởi động** nếu `KHK_HOST` mở ra mạng mà chưa có `KHK_TOKEN`. Đặt `1` chỉ khi phía trước đã có lớp bảo vệ khác (Tailscale, Cloudflare Access…). |
+| `KHK_CORS_ORIGINS` | (trống) | Origin được phép gọi API trực tiếp từ JavaScript trang khác, phân tách dấu phẩy. |
+| `KHK_FRAME_ANCESTORS` | `'self'` | Trang nào được nhúng web bằng iframe, vd `https://nha.vn https://*.nha.vn`. |
+| `KHK_MAX_CONCURRENCY` | `4` | Số phép tính chạy cùng lúc. |
+| `KHK_TIMEOUT_S` | `30` | Giới hạn thời gian mỗi phép tính. |
+
+## API
+
+| Phương thức | Đường dẫn | Mô tả |
+|---|---|---|
+| GET | `/api/health` | Trạng thái, phiên bản, có cần mã hay không. |
+| GET | `/api/mon` | Danh sách môn, mô tả, ví dụ đầu vào. |
+| POST | `/api/<môn>` | Thân là JSON đầu vào của CLI môn đó (xem `SKILL.md` từng skill). |
+| POST | `/api/<môn>?format=text` | Bản văn bản dựng sẵn (Lục Hào, Mai Hoa, Trạch Nhật). |
+| POST | `/api/van-menh?format=md` | Sổ vận mệnh dạng Markdown. |
+| GET | `/api/trach-nhat/actions` | 93 việc của Trạch Nhật (Hán → Việt). |
+
+Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
+
+Mã trạng thái: `200` tính xong; `422` thiếu hoặc mâu thuẫn dữ kiện, thân trả `error` và `ask_user` (câu cần hỏi lại người dùng, giữ nguyên từ CLI, ví dụ sinh 23 giờ phải chọn tính sang ngày sau hay giữ ngày cũ); `400` JSON sai; `401` thiếu mã; `404` không có môn; `413` quá 64 KB; `415` sai Content-Type; `503` bận; `504` quá thời gian.
+
+```bash
+curl -s http://127.0.0.1:8787/api/tu-vi -H 'Content-Type: application/json' \
+  -d '{"calendar_type":"solar","birth_time":"1990-05-15 14:30","gender":"nam","query_year":2026}'
+```
+
+## Nhúng vào trang khác
+
+```html
+<script src="https://<máy-chủ-KHK>/embed.js" data-mon="tu-vi" async></script>
+```
+
+- `data-mon`: môn mở sẵn (`tu-vi`, `bat-tu`, …). Bỏ trống thì mở môn đầu.
+- `data-height`: chiều cao ban đầu; sau đó iframe tự co giãn theo nội dung.
+- Máy chủ KHK phải cho phép trang đó: `KHK_FRAME_ANCESTORS="https://trang-nha.vn"`.
+- Có thể nhúng thẳng iframe: `<iframe src="https://<máy-chủ-KHK>/?embed=1&mon=bat-tu">`.
+- Nếu đặt `KHK_TOKEN`, có thể thêm `data-token`, nhưng mã sẽ nằm trong mã nguồn trang nhúng. Với trang công khai, nên để người xem tự nhập mã (web hỏi một lần) hoặc đặt máy chủ sau lớp đăng nhập như Cloudflare Access.
+
+## Đưa cho cả nhà dùng
+
+Quy mô gia đình nên chọn cách không mở máy chủ ra Internet công khai:
+
+1. **Mặc định (đề xuất): Tailscale.** Chạy `KHK_HOST=0.0.0.0 KHK_TOKEN=<mã> python web/server.py` trên một máy luôn bật (PC, mini PC, NAS). Cài Tailscale trên máy đó và điện thoại người nhà, truy cập `http://<tên-máy>:8787`. Miễn phí cho cá nhân, không mở cổng router.
+2. **Cần nhúng vào trang web công khai:** Cloudflare Tunnel (`cloudflared`) trỏ về `127.0.0.1:8787`, bật Cloudflare Access (đăng nhập email) hoặc `KHK_TOKEN`, rồi đặt `KHK_FRAME_ANCESTORS` theo trang nhúng.
+3. **Docker** (VPS, NAS): `docker build -f web/Dockerfile -t khk-web .` rồi `docker run -p 8787:8787 -e KHK_TOKEN=<mã> khk-web`.
+
+## Kiểm tra
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q web
+```
+
+Test chạy máy chủ thật trên cổng ngẫu nhiên: cả 8 môn chạy ví dụ, kết quả API trùng CLI, lỗi giữ `ask_user`, các mã lỗi, mã truy cập, CORS, chặn đọc file ngoài `static/`, từ chối mở ra mạng khi chưa có mã.
