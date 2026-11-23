@@ -11,7 +11,7 @@ Ba môn này chạy được một phần: phần engine có sẵn, cộng phầ
 |---|---|---|
 | Kỳ Môn Độn Giáp | Âm/Dương độn, cục, nguyên theo phép 拆補 (engine); địa bàn; tuần thủ, trực phù, trực sử, thiên bàn, cửu tinh, bát môn, bát thần (轉盤, theo 煙波釣叟歌 và 遁甲演義); tên cách can trên can, 三遁 | Phép 置閏, phái 飛盤/陰盤, phán cách cục cát hung |
 | Thái Ất | 歲計 của một năm theo 太乙金鏡式經: tích niên (tự tính, gốc năm 724), cục dương, Thái Ất cung, Văn Xương, Thủy Kích, Kế thần, Hợp thần, chủ/khách toán, đại tướng/tham tướng, trực môn, 掩 囚 闗 格 對 | 迫, 擊; 月計 日計 時計 |
-| Thất Chính Tứ Dư | Vị trí 日 月 水 金 火 木 土, 羅睺 計都 (giao điểm trung bình, chọn quy ước), 月孛; tú và độ nhập tú, 十二次; thuận/nghịch hành (1920–2080) | 紫氣, 命宮/十二宮, lời luận |
+| Thất Chính Tứ Dư | Vị trí 日 月 水 金 火 木 土, 羅睺 計都 (giao điểm trung bình, mặc định quy ước Tống–Minh), 月孛; tú và độ nhập tú, 十二次; thuận/nghịch hành (1920–2080) | 紫氣, 命宮/十二宮, lời luận |
 
 ## Nguyên tắc cứng
 
@@ -30,7 +30,7 @@ echo '{"system":"qizheng","time":"2026-11-22 09:30","luoji_profile":"TANG_SONG_M
 
 - Kỳ Môn: `time` (giờ đồng hồ), `utc_offset`, `late_zi_rule` khi 23:xx. Tiết khí lấy từ bảng JPL của `khk-lich`; phù đầu là ngày Giáp/Kỷ gần nhất.
 - Thái Ất: `year` (năm can chi, tính từ Lập Xuân). Nếu người dùng có số tích niên theo sách khác thì truyền `accumulated_years` thay cho `year`. Luôn nói rõ gốc tích niên là của 金鏡 và các tướng 參將 là quy tắc suy từ ví dụ.
-- Thất Chính: `time`, `utc_offset` (bắt buộc trước 1976), `luoji_profile` là `TANG_SONG_MING` hoặc `QING_SHIXIAN`. Luôn đọc `frame` và `warnings` cho người dùng: đây là một hệ tọa độ KHK chọn, không phải mọi phái.
+- Thất Chính: `time`, `utc_offset` (bắt buộc trước 1976), `luoji_profile` mặc định `TANG_SONG_MING` (quy ước của sách luận đời Minh trở về trước), đổi sang `QING_SHIXIAN` nếu người dùng theo lịch Thanh. Luôn đọc `frame` và `warnings` cho người dùng: đây là một hệ tọa độ KHK chọn, không phải mọi phái.
 - `ok: false` có `ask_user`: hỏi đúng câu đó.
 
 Ranh giới chi tiết: `references/boundaries.md`.

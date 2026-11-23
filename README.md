@@ -36,6 +36,8 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources
 
 `knowledge/cards.yaml`: 45 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
 
+Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
+
 ## Kiểm tra trước khi merge (thay cho CI)
 
 GitHub Actions hiện không chạy được, nên trước khi merge **bất kỳ** PR nào phải chạy tay ở thư mục gốc repo (Python 3.10+, có `pytest` và `pyyaml`):

@@ -67,7 +67,8 @@ def test_qizheng_fail_closed_and_cli():
     r = C.run({"system": "qizheng"})
     assert not r["ok"] and r["error"]["code"] == "TIME_REQUIRED" and r["ask_user"]
     r = C.run({"system": "qizheng", "time": "2026-11-22 09:30"})
-    assert r["error"]["code"] == "LUOJI_PROFILE_REQUIRED" and r["ask_user"]
+    assert r["ok"] and r["luoji_profile"] == "TANG_SONG_MING" and any("(mặc định)" in w for w in r["warnings"])
+    assert C.run({"system": "qizheng", "time": "2026-11-22 09:30", "luoji_profile": "X"})["error"]["code"] == "LUOJI_PROFILE_INVALID"
     r = C.run({"system": "qizheng", "time": "1970-05-01 10:00", "luoji_profile": "QING_SHIXIAN"})
     assert r["error"]["code"] == "UTC_OFFSET_REQUIRED"
     p = subprocess.run([sys.executable, "-B", str(SCRIPTS / "tam_thuc_cli.py"), "--input", "-"], text=True,

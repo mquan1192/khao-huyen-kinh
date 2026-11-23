@@ -226,11 +226,11 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
     if not t:
         raise TamThucError("TIME_REQUIRED", "cần thời điểm",
                            ["Anh/chị muốn xem vị trí Thất Chính Tứ Dư lúc nào (ngày giờ dương lịch, giờ đồng hồ)?"])
-    prof = raw.get("luoji_profile")
+    # Mặc định TANG_SONG_MING: sách luận Thất Chính (果老星宗, 星平會海…) đều từ Minh trở về trước, dùng quy ước này;
+    # quy ước Thanh của 湯若望 là quy ước lịch pháp. Đổi được bằng luoji_profile.
+    prof = raw.get("luoji_profile") or Z.DEFAULT_LUOJI_PROFILE
     if prof not in Z.LUOJI_PROFILES:
-        raise TamThucError("LUOJI_PROFILE_REQUIRED", "tên 羅睺/計都 có hai quy ước ngược nhau",
-                           ["La Hầu và Kế Đô theo quy ước nào: TANG_SONG_MING (羅 = giao điểm giáng, dùng từ Tống tới Minh) "
-                            "hay QING_SHIXIAN (羅 = giao điểm thăng, theo 湯若望 đời Thanh)?"])
+        raise TamThucError("LUOJI_PROFILE_INVALID", "luoji_profile là TANG_SONG_MING hoặc QING_SHIXIAN")
     try:
         local = datetime.strptime(str(t), "%Y-%m-%d %H:%M")
         offset = raw.get("utc_offset")
@@ -258,6 +258,8 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "warnings": [
             "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể KHK chọn và ghi rõ trong `frame`, không phải 'Thất Chính truyền thống' nói chung; "
             "engine KHK vẫn để Thất Chính ở trạng thái chặn cho phần luận",
+            f"LUOJI_PROFILE: {prof}{' (mặc định)' if not raw.get('luoji_profile') else ''}. 羅睺/計都 có hai quy ước ngược nhau; "
+            "KHK mặc định theo quy ước Tống–Minh vì sách luận Thất Chính dùng quy ước này, quy ước Thanh (QING_SHIXIAN) đảo hai tên",
             "ZIQI_BLOCKED: 紫氣 chưa tính vì chưa có điểm gốc kiểm được",
             "MANSION_ORDER: với 距星 Minh–Thanh, kinh độ 參宿三 nhỏ hơn 觜宿二 nên thứ tự của ngày là 參 trước 觜; KHK theo thứ tự kinh độ",
             "CI_BOUNDARY: 星紀 bắt đầu ở Đông chí (kiểu chia 12 cung nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa 星紀",

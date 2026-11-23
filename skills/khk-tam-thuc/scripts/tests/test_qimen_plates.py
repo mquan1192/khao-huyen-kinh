@@ -123,3 +123,14 @@ def test_source_files_match_provenance():
     assert len(rows) == 4
     for name, sha in rows:
         assert hashlib.sha256((data / name).read_bytes()).hexdigest() == sha
+
+
+def test_juan1_three_qi_walk_yang1(core):
+    # 卷一: 甲子時 生門丙奇在艮, 乙奇在離, 丁奇在兌; 乙丑時 休門丙奇在坤, 乙在坎, 丁在震; 丙寅時 休門丙奇在震, 乙在二, 丁在六
+    for hour, door, pos in (("甲子", ("生", 8), {"丙": 8, "乙": 9, "丁": 7}),
+                            ("乙丑", ("休", 2), {"丙": 2, "乙": 1, "丁": 3}),
+                            ("丙寅", ("休", 3), {"丙": 3, "乙": 2, "丁": 6})):
+        bp = plates(core, "YANG", 1, hour)["by_palace"]
+        assert bp[door[1]]["door"] == door[0]
+        for stem, p in pos.items():
+            assert stem in bp[p]["heaven_stems"], (hour, stem, p)
