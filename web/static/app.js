@@ -123,9 +123,9 @@ async function boot() {
   if (EMBED) document.body.classList.add("embed");
   if (qs.get("token")) store.set(TOKEN_KEY, qs.get("token"));
   $("auth-form").addEventListener("submit", (e) => { e.preventDefault(); store.set(TOKEN_KEY, $("auth-token").value.trim()); location.reload(); });
-  const health = await api("/api/health");
+  const health = await api("api/health");
   if (health.auth_required && !token()) return showAuth();
-  const list = await api("/api/mon");
+  const list = await api("api/mon");
   if (!list.ok) return showError($("result"), list);
   MON = list.mon;
   const nav = $("nav");
@@ -177,7 +177,7 @@ function field(f) {
 }
 
 async function loadActions(form) {
-  const r = await api("/api/trach-nhat/actions");
+  const r = await api("api/trach-nhat/actions");
   if (!r.ok) return;
   const sel = form.querySelector('[name="action"]');
   sel.replaceChildren(...Object.entries(r.actions).map(([han, vi]) => h("option", { value: han }, `${vi} ${han}`)));
@@ -227,12 +227,12 @@ async function submit(mon) {
   try { body = collect(mon); } catch (e) { return showError(box, { error: { code: "JSON_INVALID", message: "Ô nâng cao không phải JSON hợp lệ" } }); }
   box.replaceChildren(h("p", { class: "hint" }, "Đang tính…"));
   const fmt = TEXT_FORMAT[mon.key];
-  const r = await api(`/api/${mon.key}`, body, fmt);
+  const r = await api(`api/${mon.key}`, body, fmt);
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
   if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
-    box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`/api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
+    box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
   } else {
     const view = (RENDER[mon.key] || (() => null))(r, body);
     if (view) box.append(view);

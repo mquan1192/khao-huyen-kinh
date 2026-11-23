@@ -26,6 +26,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | `KHK_FRAME_ANCESTORS` | `'self'` | Trang nào được nhúng web bằng iframe, vd `https://nha.vn https://*.nha.vn`. |
 | `KHK_MAX_CONCURRENCY` | `4` | Số phép tính chạy cùng lúc. |
 | `KHK_TIMEOUT_S` | `30` | Giới hạn thời gian mỗi phép tính. |
+| `KHK_BASE_PATH` | (trống) | Chạy sau reverse proxy dưới đường dẫn con, vd `/khk`. Proxy cắt hay giữ tiền tố đều được; `/khk` tự chuyển về `/khk/`. |
 
 ## API
 
@@ -66,6 +67,10 @@ Quy mô gia đình nên chọn cách không mở máy chủ ra Internet công kh
 1. **Mặc định (đề xuất): Tailscale.** Chạy `KHK_HOST=0.0.0.0 KHK_TOKEN=<mã> python web/server.py` trên một máy luôn bật (PC, mini PC, NAS). Cài Tailscale trên máy đó và điện thoại người nhà, truy cập `http://<tên-máy>:8787`. Miễn phí cho cá nhân, không mở cổng router.
 2. **Cần nhúng vào trang web công khai:** Cloudflare Tunnel (`cloudflared`) trỏ về `127.0.0.1:8787`, bật Cloudflare Access (đăng nhập email) hoặc `KHK_TOKEN`, rồi đặt `KHK_FRAME_ANCESTORS` theo trang nhúng.
 3. **Docker** (VPS, NAS): `docker build -f web/Dockerfile -t khk-web .` rồi `docker run -p 8787:8787 -e KHK_TOKEN=<mã> khk-web`.
+
+## Gắn vào dashboard qhome.cloud
+
+Theo cùng mẫu với thẻ Âm lịch (`qhome.cloud/almanac/*`): KHK chạy trên LXC Homepage với `KHK_BASE_PATH=/khk`, NPM thêm một path route `qhome.cloud/khk/` về cổng KHK, và thẻ trong `services.yaml` dùng widget `iframe` trỏ tới `https://qhome.cloud/khk/?embed=1&mon=tu-vi`. Vì cùng tên miền nên không cần chỉnh `KHK_FRAME_ANCESTORS`. Dashboard qhome.cloud công khai, nên phải đặt `KHK_TOKEN`; người trong nhà nhập mã một lần, trình duyệt sẽ nhớ. Unit systemd, thẻ và các bước triển khai nằm trong repo `qhome-homepage`.
 
 ## Kiểm tra
 
