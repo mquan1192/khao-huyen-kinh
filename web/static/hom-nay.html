@@ -8,6 +8,8 @@
 <script src="theme-boot.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="hom-nay.css">
+<link rel="stylesheet" href="fx.css">
+<script src="fx.js" defer></script>
 <script src="hom-nay.js" defer></script>
 </head>
 <body class="hn-body">
@@ -20,7 +22,7 @@
     <span class="seal"><span class="glyph">考</span><svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" aria-hidden="true"><circle r="47" stroke-width="1" stroke-dasharray="1 5"/></svg></span>
     <div class="hn-title">
       <h1 class="serif">Hôm nay theo KHK</h1>
-      <p id="hn-when" class="hint">Đang xem thiên tượng…</p>
+      <p id="hn-when" class="hint">…</p>
     </div>
     <button type="button" id="theme-btn" class="theme-btn icon-only" aria-label="Đổi giao diện sáng tối">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -29,7 +31,7 @@
   </header>
 
   <section class="hn-card hn-pillars" aria-label="Can chi">
-    <div class="hn-label">Tứ trụ của canh giờ này</div>
+    <div class="hn-label">Tứ trụ</div>
     <div class="hn-pillar-row" id="hn-pillars"></div>
   </section>
 
@@ -45,20 +47,19 @@
   </section>
 
   <section class="hn-card hn-qimen" aria-label="Kỳ Môn giờ này">
-    <div class="hn-label">Kỳ Môn giờ này</div>
-    <p class="hn-qm-sum" id="hn-qm-sum"></p>
+    <div class="hn-label">Kỳ Môn</div>
+    <div class="hn-chips" id="hn-qm-sum"></div>
     <div class="hn-luoshu" id="hn-luoshu"></div>
   </section>
 
   <section class="hn-card hn-mai" aria-label="Quẻ Mai Hoa giờ này">
-    <div class="hn-label">Mai Hoa Dịch Số · quẻ của giờ</div>
+    <div class="hn-label">Mai Hoa</div>
     <button type="button" id="hn-cast" class="hn-cast"><span class="hn-cast-glyph" aria-hidden="true">卦</span>Gieo quẻ giờ này</button>
     <div id="hn-mai-out" class="hn-mai-out" hidden></div>
   </section>
 
   <footer class="hn-foot">
-    <a id="hn-open" href="./" target="_blank" rel="noopener">Mở Khảo Huyền Kinh <span aria-hidden="true">↗</span></a>
-    <p class="hint" id="hn-note">An theo sách cho canh giờ hiện tại, không phán cát hung.</p>
+    <a id="hn-open" href="./" target="_blank" rel="noopener" title="An theo sách, để tham khảo, không phán cát hung">Mở Khảo Huyền Kinh <span aria-hidden="true">↗</span></a>
   </footer>
 </main>
 </body>

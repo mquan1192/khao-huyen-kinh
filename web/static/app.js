@@ -204,6 +204,7 @@ function buildForm(mon) {
       h("button", { type: "submit" }, "Tính"),
       h("button", { type: "button", class: "ghost", onclick: () => fillExample(mon) }, "Điền ví dụ")),
   );
+  form.classList.remove("done");
   form.onsubmit = (e) => { e.preventDefault(); submit(mon); };
   if (mon.key === "trach-nhat") loadActions(form);
 }
@@ -274,6 +275,7 @@ async function submit(mon) {
   const r = await api(`api/${mon.key}`, body, fmt);
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
+  collapseForm();
   if (WITH_TEXT[mon.key]) {
     box.append(renderHexes(mon.key, r));
     const t = await api(`api/${mon.key}`, body, WITH_TEXT[mon.key]);
@@ -288,6 +290,26 @@ async function submit(mon) {
     box.append(warnings(r), rawJson(r, !view));
   }
   postHeight();
+}
+
+// Tính xong thì thu form lại thành một dòng tóm tắt, bấm "Sửa" để mở lại: đỡ chữ, kết quả lên ngay đầu.
+function collapseForm() {
+  const form = $("form");
+  const chips = [];
+  for (const el of form.querySelectorAll("label.row input, label.row select, label.row textarea")) {
+    const label = el.closest("label").querySelector("span").textContent;
+    let v = "";
+    if (el.type === "checkbox") v = el.checked ? "có" : "";
+    else if (el.tagName === "SELECT") v = el.value ? el.selectedOptions[0].textContent : "";
+    else v = el.value.trim().split("\n")[0];
+    if (v) chips.push(h("span", { class: "chip", title: label }, v));
+  }
+  const old = form.querySelector(".recap");
+  if (old) old.remove();
+  const edit = h("button", { type: "button", class: "ghost small" }, "Sửa");
+  edit.addEventListener("click", () => { form.classList.remove("done"); const first = form.querySelector("input, select, textarea"); if (first) first.focus(); });
+  form.prepend(h("div", { class: "recap" }, h("div", { class: "chips" }, chips), edit));
+  form.classList.add("done");
 }
 
 function showError(box, r) {

@@ -8,6 +8,13 @@
   const darkQuery = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   // Thứ tự Lạc Thư khi vẽ 3x3: hàng trên 4 9 2, giữa 3 5 7, dưới 8 1 6.
   const LUOSHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+  // Quái của từng cung (hào dưới lên trên, 1 = dương): Khảm 1, Khôn 2, Chấn 3, Tốn 4, Càn 6, Đoài 7, Cấn 8, Ly 9.
+  const GUA = { 1: [0, 1, 0], 2: [0, 0, 0], 3: [1, 0, 0], 4: [0, 1, 1], 6: [1, 1, 1], 7: [1, 1, 0], 8: [0, 0, 1], 9: [1, 0, 1] };
+  function triView(no, label) {
+    const bits = GUA[no];
+    if (!bits) return null;
+    return h("span", { class: "tri", role: "img", "aria-label": label, title: label }, bits.map((b) => h("i", { class: b ? "yang" : "yin" })));
+  }
   const ELEMENT_CLASS = { "Mộc": "el-Mộc", "Hỏa": "el-Hỏa", "Thổ": "el-Thổ", "Kim": "el-Kim", "Thủy": "el-Thủy" };
 
   function h(tag, attrs, ...kids) {
@@ -62,10 +69,10 @@
     $("hn-term-han").textContent = st.current.han;
     $("hn-term-vi").textContent = st.current.vi;
     const left = Number(st.next.days_left);
-    const leftText = left < 1 ? `còn ${Math.max(1, Math.round(left * 24))} giờ` : `còn ${left.toFixed(left < 10 ? 1 : 0).replace(".", ",")} ngày`;
+    const leftText = left < 1 ? `còn ${Math.max(1, Math.round(left * 24))} giờ` : `còn ${Math.ceil(left)} ngày`;
     $("hn-term-next").replaceChildren(
-      h("span", {}, "Sang "), h("strong", {}, st.next.vi), h("span", { class: "han", lang: "zh" }, " " + st.next.han),
-      h("br"), h("small", {}, `${leftText} · ${dmy(st.next.at)} ${hm(st.next.at)}`));
+      h("span", { "aria-hidden": "true" }, "→ "), h("strong", {}, st.next.vi), h("span", { class: "han", lang: "zh" }, " " + st.next.han),
+      h("br"), h("small", { title: `${dmy(st.next.at)} ${hm(st.next.at)}` }, leftText));
     const pct = Math.max(0, Math.min(100, Math.round(Number(st.progress) * 1000) / 10));
     $("hn-orbit").setAttribute("aria-valuenow", String(pct));
     $("hn-orbit").setAttribute("aria-valuetext", `Đã qua ${pct}% tiết ${st.current.vi}`);
@@ -76,8 +83,10 @@
 
   function renderQimen(qm) {
     $("hn-qm-sum").replaceChildren(
-      h("strong", {}, qm.summary_vi), h("br"),
-      h("span", {}, "Trực phù "), h("b", {}, qm.zhifu_vi), h("span", {}, " · Trực sử "), h("b", {}, qm.zhishi_vi + " môn"));
+      h("span", { class: "chip" }, `${qm.dun_vi} ${qm.ju} cục`),
+      h("span", { class: "chip" }, qm.yuan_vi),
+      h("span", { class: "chip fu" }, h("small", {}, "Phù "), qm.zhifu_vi),
+      h("span", { class: "chip shi" }, h("small", {}, "Sử "), qm.zhishi_vi + " môn"));
     const byNo = new Map(qm.palaces.map((p) => [p.palace, p]));
     $("hn-luoshu").replaceChildren(...LUOSHU.map((no, i) => {
       const p = byNo.get(no) || { palace: no, palace_vi: String(no), stars_vi: [] };
@@ -85,11 +94,11 @@
       const isFu = (p.stars_vi || []).includes(qm.zhifu_vi);
       const cell = h("div", { class: "hn-gong" + (no === 5 ? " mid" : "") + (isShi ? " shi" : "") + (isFu ? " fu" : "") },
         h("span", { class: "num", "aria-hidden": "true" }, no),
-        h("small", { class: "gong-name" }, p.palace_vi));
+        triView(no, p.palace_vi));
       cell.style.animationDelay = (i * 60) + "ms";
       if (no !== 5) {
         cell.append(
-          h("span", { class: "door" }, p.door_vi ? p.door_vi + " môn" : ""),
+          h("span", { class: "door" }, p.door_vi || ""),
           h("span", { class: "star" }, (p.stars_vi || []).join(", ")),
           h("span", { class: "spirit" }, p.spirit_vi || ""));
       }
@@ -112,7 +121,7 @@
 
   function trigram(t) {
     return h("span", { class: "hn-tri" }, h("span", { class: "han", lang: "zh" }, t.han), " " + t.vi + " ",
-      h("span", { class: ELEMENT_CLASS[t.element_vi] || "" }, "(" + t.element_vi + ")"));
+      h("span", { class: ELEMENT_CLASS[t.element_vi] || "" }, "· " + t.element_vi));
   }
 
   function renderMai(mh) {
@@ -123,13 +132,13 @@
         hexView("Quẻ chủ", mh.main, mh.moving_line, 0),
         h("span", { class: "hex-arrow", "aria-hidden": "true" }, "⟶"),
         hexView("Quẻ biến", mh.changed, null, 1100)),
-      h("dl", { class: "hn-mai-dl" },
-        h("dt", {}, "Hào động"), h("dd", {}, "hào " + mh.moving_line),
-        h("dt", {}, "Quẻ hỗ"), h("dd", { class: "han", lang: "zh" }, mh.mutual),
-        h("dt", {}, "Thể"), h("dd", {}, trigram(mh.body)),
-        h("dt", {}, "Dụng"), h("dd", {}, trigram(mh.use), rel.use ? " · " + rel.use : ""),
-        h("dt", {}, "Quẻ biến"), h("dd", {}, rel.changed || ""),
-        h("dt", {}, "Thời lệnh"), h("dd", {}, mh.season_vi || "")));
+      h("div", { class: "hn-chips hn-mai-chips" },
+        h("span", { class: "chip moving" }, "Hào " + mh.moving_line + " động"),
+        h("span", { class: "chip" }, h("small", {}, "Hỗ "), h("span", { class: "han", lang: "zh" }, mh.mutual)),
+        h("span", { class: "chip" }, h("small", {}, "Thể "), trigram(mh.body)),
+        h("span", { class: "chip" }, h("small", {}, "Dụng "), trigram(mh.use)),
+        rel.use ? h("span", { class: "chip rel" }, "Dụng " + rel.use) : null,
+        rel.changed ? h("span", { class: "chip rel" }, "Biến " + rel.changed) : null));
   }
 
   let data = null;
@@ -145,7 +154,7 @@
     renderPillars(r.ganzhi);
     renderTerm(r.solar_term);
     renderQimen(r.qimen);
-    if (r.boundaries && r.boundaries.note) $("hn-note").textContent = r.boundaries.note;
+    if (r.boundaries && r.boundaries.note) $("hn-open").title = r.boundaries.note;
     const out = $("hn-mai-out");
     const cast = $("hn-cast");
     if (!out.hidden) renderMai(r.mai_hoa);
@@ -191,6 +200,7 @@
       cast.classList.add("spark");
       renderMai(data.mai_hoa);
       out.hidden = false;
+      if (window.khkFx) window.khkFx.burst(cast, 90);
       cast.hidden = true;
       setTimeout(() => document.body.classList.remove("casting"), 1800);
     });

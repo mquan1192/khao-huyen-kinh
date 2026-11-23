@@ -112,3 +112,19 @@
 /* ?gon=1: bản gọn cho ô iframe thấp, bỏ lưới cửu cung (vẫn giữ tóm tắt Kỳ Môn). */
 .gon .hn-luoshu { display: none; }
 .gon .hn-qm-sum { margin: 0; }
+
+/* Chip gọn thay cho câu dài */
+.hn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 3px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  border: 1px solid var(--glass-edge, var(--line-soft)); background: var(--glass-in, transparent); box-shadow: inset 0 1px 0 var(--glass-hi, transparent); }
+.chip small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.chip.fu { color: var(--violet); } .chip.shi { color: var(--gold); }
+.chip.moving { color: var(--crimson); border-color: color-mix(in srgb, var(--crimson) 45%, transparent); }
+.chip.rel { font-weight: 400; color: var(--muted); }
+.hn-mai-chips { justify-content: center; margin: 10px 0 0; }
+.hn-gong .tri { display: flex; flex-direction: column-reverse; gap: 2px; width: 18px; margin: 1px 0 3px; opacity: .85; }
+.hn-gong .tri i { display: block; height: 2.5px; border-radius: 2px; background: var(--gold); }
+.hn-gong .tri i.yin { background: linear-gradient(90deg, var(--gold) 0 40%, transparent 40% 60%, var(--gold) 60%); }
+.hn-gong:hover .tri i { box-shadow: 0 0 6px var(--gold); }
+.hn-gong .door { font-size: 13px; }
+.hn-label::before { content: "✦ "; display: inline-block; animation: twinkle 2.6s ease-in-out infinite alternate; }
