@@ -52,6 +52,14 @@ Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho c�
 - Đối chiếu iztro: 232/232 ô của bảng khớp; trên 382 lá số ngẫu nhiên, 7.640/7.640 độ sáng khớp. Vị trí Hỏa Linh (khi bật profile thứ cấp) khớp hết; Khôi Việt lệch đúng ở các dị bản đã ghi trên.
 - Chưa đối chiếu với bản quét gốc (`scan_verified: false`).
 
+## Tạp diệu ngoài engine (2026-11-25)
+- `scripts/sao_phu.py` an thêm các sao engine niêm phong không có, mỗi sao gắn `tier`. Lớp `TOAN_THU` gồm: vòng Bác Sĩ (12 sao, khởi từ Lộc Tồn, dương nam âm nữ thuận), Thiên Thương (Nô Bộc), Thiên Sứ (Tật Ách), Tam Thai, Bát Tọa (theo ngày sinh từ Tả Phù, Hữu Bật), Thiên Khốc, Thiên Hư, Giải Thần (theo chi năm), Tuần, Triệt, Mệnh chủ, Thân chủ. Nguyên văn từng bài an (紫微斗數全書/卷二, bản chép Wikisource) nằm trong `VERSES` và trong output `chart.minor_star_profile.verses`.
+- Chỗ để ngỏ: **Thân chủ tuổi Tý, Ngọ** (nguyên văn 「子午人火玲星」 không tách); **Tam Thai, Bát Tọa khi sinh tháng nhuận** (vì Tả Phù, Hữu Bật chưa an).
+- **Nguyệt Đức lưu niên**: bản chép ghi 「月德星从子上起子」, tức trùng chính Thái Tuế, ngờ là chép sai. KHK dùng lối thông dụng khởi Tý tại Tỵ (cùng lối với Tân Biên) và ghi chú ngay trong output.
+- **Phi thiên tam sát** (奏書, 將軍, 直符 lưu niên): bài chỉ cho nhóm ba cung theo tam hợp, không nói sao nào vào cung nào, nên chưa an.
+- Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức: Toàn Thư an theo **Thái Tuế lưu niên**, nên nằm ở `horoscope.luu_nien_sao`, không nằm trong lá số gốc.
+- Đối chiếu (2026-11-25, chạy cục bộ): 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt `ca-kiem/tu-vi.json` khớp cả 19 sao, Tuần và Triệt. `scan_verified: false` như các phần khác.
+
 ## Chưa hỗ trợ (fail-closed)
 - Đổi dương lịch sang âm lịch trước 1968 hoặc sau 2100. Đây là external debt "Historical calendar table bytes". Người dùng có thể tự đưa ngày âm lịch; output sẽ ghi là chưa đối chiếu.
 - Tháng nhuận: Mệnh và Thân tính theo tháng sau. Các sao phụ an theo tháng (Tả Phù, Hữu Bật, Thiên Hình, Thiên Diêu) để UNRESOLVED.

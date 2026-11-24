@@ -97,6 +97,10 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, bốn trụ, chip) thì chữ có gạch chấm và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
+## Lá số: chế độ Gọn và Đủ sao
+
+Trên lá số Tử Vi có nút chuyển **Gọn / Đủ sao** (trình duyệt nhớ lựa chọn). Gọn chỉ hiện chính tinh và phụ tinh chính. Đủ sao hiện thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ (`chart.palaces[].minor_stars`). Nhãn Tuần, Triệt luôn hiện ở góc cung.
+
 ## Lá số: Khôi, Việt, Hỏa, Linh có dấu °
 
 Trang "Xem lá số" gửi `secondary_aux_profiles: true` cho `api/tu-vi`. Bốn sao Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh được an theo cách thông dụng và mang dấu ° (dị bản), vì bản chép Toàn Thư chỉ cho cặp cung. Chi tiết và dị bản sách Việt: `docs/KIEM_CHUNG.md`. Trang môn "Tử Vi Đẩu Số" có ô chọn riêng, mặc định tắt.

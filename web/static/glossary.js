@@ -53,6 +53,30 @@ const GLOSS_ROWS = [
   ["Tử Vi", "Thái Tuế", "Cung mang chi của năm đang xem.", TS, "TT"],
   ["Tử Vi", "Lưu niên", "Các sao, tứ hóa an theo can chi của năm đang xem.", TS],
   ["Tử Vi", "Tràng Sinh", "Vòng 12 giai đoạn (Tràng Sinh, Mộc Dục, Quan Đới, Lâm Quan, Đế Vượng, Suy, Bệnh, Tử, Mộ, Tuyệt, Thai, Dưỡng) an theo cục.", TS, "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy", "Bệnh", "Mộ", "Tuyệt", "Thai", "Dưỡng"],
+  ["Tử Vi", "Tuần", "Tuần trung không vong: hai cung trống của tuần giáp chứa can chi năm sinh (tuần Giáp Tý trống Tuất, Hợi...). Sách nói Hóa Khoa ngại gặp.", TS, "Tuần Trung"],
+  ["Tử Vi", "Triệt", "Triệt lộ không vong: hai cung an theo can năm sinh (Giáp Kỷ ở Thân Dậu, Ất Canh ở Ngọ Mùi...). Sách nói Thiên Mã rất kỵ gặp, Hóa Khoa cũng ngại.", TS, "Triệt Lộ"],
+  ["Tử Vi", "Mệnh chủ", "Sao chủ của Mệnh, định theo chi cung Mệnh (Mệnh ở Tý là Tham Lang, ở Ngọ là Phá Quân...).", TS],
+  ["Tử Vi", "Thân chủ", "Sao chủ của Thân, định theo chi năm sinh. Tuổi Tý, Ngọ nguyên văn gộp Hỏa Linh, không tách, nên KHK để ngỏ.", TS],
+  ["Tử Vi", "Vòng Bác Sĩ", "12 sao khởi từ cung Lộc Tồn; dương nam, âm nữ đi thuận, âm nam, dương nữ đi nghịch.", TS, "Đủ sao"],
+  ["Tử Vi", "Bác Sĩ", "Đầu vòng Bác Sĩ, đồng cung Lộc Tồn. Sách: chủ thông minh (博士聰明).", TS],
+  ["Tử Vi", "Lực Sĩ", "Vòng Bác Sĩ. Sách: chủ quyền (力士權).", TS],
+  ["Tử Vi", "Thanh Long (sao)", "Vòng Bác Sĩ. Sách: chủ việc vui (青龍喜氣).", TS],
+  ["Tử Vi", "Tiểu Hao", "Vòng Bác Sĩ. Sách: chủ hao tiền (小耗錢).", TS],
+  ["Tử Vi", "Tướng Quân", "Vòng Bác Sĩ. Sách: chủ uy vũ (將軍威武).", TS],
+  ["Tử Vi", "Tấu Thư", "Vòng Bác Sĩ. Sách: chủ phúc (奏書福).", TS],
+  ["Tử Vi", "Phi Liêm", "Vòng Bác Sĩ. Sách: chủ lẻ loi (蜚廉主孤).", TS],
+  ["Tử Vi", "Hỷ Thần", "Vòng Bác Sĩ. Sách: việc mừng (喜神延).", TS],
+  ["Tử Vi", "Bệnh Phù", "Vòng Bác Sĩ. Sách: mang bệnh (病符帶疾).", TS],
+  ["Tử Vi", "Đại Hao", "Vòng Bác Sĩ. Sách: hao tán của tổ (耗退祖).", TS],
+  ["Tử Vi", "Phục Binh", "Vòng Bác Sĩ. Sách: dính khẩu thiệt (伏兵官府口舌纏).", TS],
+  ["Tử Vi", "Quan Phủ", "Cuối vòng Bác Sĩ. Sách: dính khẩu thiệt (伏兵官府口舌纏).", TS],
+  ["Tử Vi", "Thiên Thương", "Luôn ở cung Nô Bộc. Sách gọi là thần hư hao; đại hạn, tiểu hạn gặp mà không có sao tốt thì kỵ.", TS],
+  ["Tử Vi", "Thiên Sứ", "Luôn ở cung Tật Ách. Sách gọi là thần truyền sứ; hạn gặp cùng sao xấu thì kỵ.", TS],
+  ["Tử Vi", "Tam Thai", "An theo ngày sinh, khởi mùng 1 tại Tả Phù, đi thuận. Sách kể cùng Tả Hữu, Xương Khúc khi luận người thông minh, quý hiển.", TS],
+  ["Tử Vi", "Bát Tọa", "An theo ngày sinh, khởi mùng 1 tại Hữu Bật, đi nghịch. Sách kể cùng Tam Thai, Tả Hữu khi luận quý hiển.", TS],
+  ["Tử Vi", "Thiên Khốc", "An theo chi năm sinh, khởi Tý tại Ngọ đi nghịch. Sách xếp là ác diệu, chủ buồn phiền; ở Sửu, Mão, Thân thì đỡ.", TS],
+  ["Tử Vi", "Thiên Hư", "An theo chi năm sinh, khởi Tý tại Ngọ đi thuận. Sách xếp cùng Thiên Khốc là ác diệu, chủ buồn phiền.", TS],
+  ["Tử Vi", "Giải Thần", "An theo chi năm sinh, khởi Tý tại Tuất đi nghịch (trùng cung Phượng Các). Toàn Thư chỉ cho cách an, không luận riêng.", TS],
   ["Tử Vi", "Tử Vi (sao)", "Đế tinh; sách nói hóa khí là Tôn (tôn quý).", TS],
   ["Tử Vi", "Thiên Cơ", "Hóa khí là Thiện; chủ mưu trí, biến động.", TS],
   ["Tử Vi", "Thái Dương", "Hóa khí là Quý; chủ quan lộc, nam giới, cha.", TS],
@@ -166,6 +190,7 @@ const GLOSS_SPOTS = [
   ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
+  ".tuvi .minor span", ".cung-head .tk",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -176,12 +201,12 @@ function glossText(el) {
   return "";
 }
 // Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+const GLOSS_INLINE = ".tuvi .minor span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
     let e = glossFind(glossText(el));
-    if (!e && el.matches(".tuvi ul.main li")) e = glossFind(glossText(el) === "Tử Vi" ? "Tử Vi (sao)" : glossText(el));
+    if (el.matches(".tuvi ul.main li, .tuvi .minor span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
     if (!e) continue;
     if (el.matches(GLOSS_INLINE)) {
       if (el.closest(".gl-t")) continue;

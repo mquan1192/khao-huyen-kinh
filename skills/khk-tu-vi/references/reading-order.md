@@ -5,6 +5,7 @@ Luận theo thứ tự cố định để không bỏ sót bước và không m�
 1. **Tổng quan:** chính tinh ở Mệnh, cung Thân cư cung nào, Cục, tứ hóa năm sinh rơi vào cung nào.
 2. **Tam phương tứ chính của Mệnh:** Mệnh, Thiên Di, Tài Bạch, Quan Lộc.
 3. **Chính tinh, phụ tinh và sát tinh:** Xương Khúc, Tả Hữu, Lộc Tồn, Thiên Mã là nhóm cát; Kình Đà, Không Kiếp là nhóm sát. Xem chúng tập trung hay rải rác.
+   Tạp diệu (`minor_stars`), Tuần, Triệt chỉ để bổ sung chi tiết cho cung đã luận bằng chính tinh; không kết luận từ một tạp diệu đứng riêng. Vòng Bác Sĩ đọc theo câu sách: 博士聰明, 力士權, 青龍喜氣, 小耗錢, 將軍威武, 奏書福, 蜚廉主孤, 喜神延, 病符帶疾, 耗退祖, 伏兵官府口舌纏.
 4. **Tứ hóa:** Lộc, Quyền, Khoa, Kỵ rơi ở đâu và đó là bài học gì.
 5. **Các cung trọng tâm** theo nhu cầu người dùng. Mặc định xem 6 cung: Mệnh, Quan Lộc, Tài Bạch, Phu Thê, Thiên Di, Phúc Đức.
 6. **Cách cục:** chỉ gọi tên khi cấu trúc trong lá số thực sự khớp. Cách cục là nhãn để tóm tắt, không phải công cụ để an sao.

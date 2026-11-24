@@ -7,7 +7,9 @@ script, and interprets only what the output contains.
     python skills/khk-tu-vi/scripts/tuvi_cli.py --input in.json --output out.json
 
 Design rules (KHK doctrine):
-- Calls the existing Run4304-4554 Ziwei operators; no star rule is re-implemented here.
+- Calls the existing Run4304-4554 Ziwei operators; no engine star rule is re-implemented here.
+  Minor stars the sealed engine does not have are placed by `sao_phu.py`, each tagged with its
+  source tier and the verse it follows.
 - Never silently fills a missing fact: missing birth time / sex / late-Zi choice -> error
   with `ask_user` questions.
 - Every convention used is reported in `ruleset`; every profile/provenance caveat in
@@ -33,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import vn_lunar  # noqa: E402
 import quanshu_brightness as qb  # noqa: E402
+import sao_phu as sp  # noqa: E402
 
 SCHEMA = "KHK_TUVI_CLI_V1"
 RELEASE = "V0.26.0-RC1"
@@ -249,6 +252,18 @@ def _star(name: str, sihua_by_star: dict[str, str], branch: str, profile: str | 
     return out
 
 
+LUU_NIEN_SAO_VI = {"tang_mon": "Tang Môn", "dieu_khach": "Điếu Khách", "bach_ho": "Bạch Hổ", "quan_phu": "Quan Phù",
+                   "thien_duc": "Thiên Đức", "nguyet_duc": "Nguyệt Đức"}
+
+
+def _luu_nien_sao(q_branch: str, palace_by_branch: dict[str, str]) -> dict[str, Any]:
+    ln = sp.luu_nien(q_branch)
+    out: dict[str, Any] = {k: {"vi": vi, "branch": ln[k], "branch_vi": BRANCH_VI[ln[k]], "palace_vi": palace_by_branch[ln[k]]}
+                           for k, vi in LUU_NIEN_SAO_VI.items()}
+    out["tier"], out["note"] = ln["tier"], ln["nguyet_duc_note"]
+    return out
+
+
 def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     n = normalize(raw)
     eng = load_engine(engine_dir)
@@ -325,6 +340,15 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi Việt / Hỏa Linh được an theo profile thứ cấp do người "
                         "dùng bật; nói rõ đây không phải nguyên văn Toàn Thư")
 
+    # Tạp diệu, vòng Bác Sĩ, Tuần Triệt, Mệnh chủ, Thân chủ: ngoài engine, có nhãn nguồn từng sao.
+    minor = sp.place(year_stem=lunar.year_stem, year_branch=lunar.year_branch, lunar_day=lunar.day,
+                     is_leap=lunar.is_leap, sex=n["sex"], ming=ming, palace_branch=dict(s["十二宮"]), aux=aux)
+    minor_by_branch: dict[str, list[dict[str, Any]]] = {b: [] for b in BRANCHES}
+    for st in minor["stars"]:
+        minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier")})
+    if minor["unresolved"]:
+        warnings.append("MINOR_STARS_UNRESOLVED: " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
+
     decadal = zd.common_bureau_decadal_limits(ming, bureau=bureau, sex=n["sex"], year_stem=lunar.year_stem)
     warnings.extend(decadal.warnings)
     dai_han_by_branch = {span["palace"]: span for span in decadal.value}
@@ -340,6 +364,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             "is_than": b == shen,
             "main_stars": [_star(x, sihua_by_star, b) for x in s["十四主星"]["by_palace"][b]],
             "aux_stars": [_star(x, sihua_by_star, b, secondary_profile_by_star.get(x)) for x in aux_by_branch[b]],
+            "minor_stars": minor_by_branch[b],
+            "tuan": b in minor["tuan"], "triet": b in minor["triet"],
             "trang_sinh": CHANGSHENG_VI.get(cs_by_branch.get(b, ""), None),
             "dai_han": {"age_start": span["age_start"], "age_end": span["age_end"]} if span else None,
         })
@@ -359,6 +385,9 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
                  "palace_vi": next(p["name_vi"] for p in palaces if p["branch"] == shen)},
         "cuc": {"bureau": bureau, "name_vi": BUREAU_VI[bureau],
                 "nayin_vi": NAYIN_VI[s["五行局"]["nayin_element"]], "menh_can_chi": s["五行局"]["palace_ganzhi"]},
+        "menh_chu": minor["menh_chu"], "than_chu": minor["than_chu"],
+        "tuan_triet": {"tuan": minor["tuan"], "tuan_vi": [BRANCH_VI[b] for b in minor["tuan"]],
+                       "triet": minor["triet"], "triet_vi": [BRANCH_VI[b] for b in minor["triet"]]},
         "year_sihua": [{"type": SIHUA_VI[k], "star_han": v, "star_vi": STAR_VI.get(v, v)} for k, v in sihua.items()],
         "palaces": palaces,
         "aux_status": s["輔曜神煞四化"]["status"],
@@ -366,6 +395,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "brightness_profile": {"profile": qb.PROFILE_ID, **qb.SOURCE,
                                "scale": "7 bậc: Miếu, Vượng, Đắc địa, Lợi ích, Bình hòa, Bất đắc địa, Hãm"},
         "aux_unresolved": s["輔曜神煞四化"].get("unresolved", []),
+        "minor_star_profile": {"profile": sp.PROFILE_ID, "tiers": sp.SOURCES, "verses": sp.VERSES,
+                               "unresolved": minor["unresolved"]},
     }
 
     # Self-check: structural invariants only (no reinterpretation of the engine).
@@ -410,6 +441,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             "luu_nien": {"thai_tue": q_branch, "thai_tue_palace_vi": by_branch[q_branch],
                          "luu_loc_ton": d["流年"]["流祿"], "luu_kinh_duong": d["流年"]["流羊"],
                          "luu_da_la": d["流年"]["流陀"]},
+            "luu_nien_sao": _luu_nien_sao(q_branch, by_branch),
             "dau_quan": {"branch": d["斗君"]["斗君"], "palace_vi": by_branch[d["斗君"]["斗君"]]},
             "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (KHK chưa có nguồn đủ chứng)",
             "luu_nien_sihua": ("NOT_COMPUTED (bản chép Toàn Thư không có bài an lưu niên tứ hóa; chỉ có lưu Lộc, "
