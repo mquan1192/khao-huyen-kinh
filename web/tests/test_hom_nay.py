@@ -93,7 +93,7 @@ def test_api_public_even_with_token():
         assert jreq(f"{url}/api/mon")[0] == 401  # các API khác vẫn cần mã
         s, h, body = req(f"{url}/hom-nay.html")
         assert s == 200 and b"hom-nay.js" in body and "default-src 'self'" in h["Content-Security-Policy"]
-        for f in ("hom-nay.js", "hom-nay.css", "fx.js", "fx.css", "theme-boot.js", "fonts.css", "fonts/cormorant-vietnamese.woff2"):
+        for f in ("hom-nay.js", "hom-nay.css", "fx.js", "fx.css", "yinyang.svg", "theme-boot.js", "fonts.css", "fonts/cormorant-vietnamese.woff2"):
             assert req(f"{url}/{f}")[0] == 200, f
     finally:
         srv.shutdown()
