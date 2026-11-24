@@ -83,6 +83,13 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 
 **KHK chọn**: giữ bảng Toàn Thư, có cảnh báo `TU_HOA_VARIANT` (anh Quân đã chốt ngày 2026-11-21).
 
+**Tạp diệu lớp Toàn Thư** (thêm ngày 2026-11-25, `scripts/sao_phu.py`)
+- Gồm vòng Bác Sĩ (12), Thiên Thương, Thiên Sứ, Tam Thai, Bát Tọa, Thiên Khốc, Thiên Hư, Giải Thần, Tuần, Triệt, Mệnh chủ, Thân chủ; lưu niên có Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức.
+- Kiểm 1: giá trị mong đợi trong `tests/test_sao_phu.py` đếm tay từ nguyên văn bài an, không lấy từ code.
+- Kiểm 2: 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt khớp cả 19 sao, Tuần, Triệt (chỉ đọc file JSON đã công bố, không chạy code ngoài).
+- Để ngỏ: Thân chủ tuổi Tý, Ngọ; Tam Thai, Bát Tọa khi sinh tháng nhuận; phi thiên tam sát lưu niên.
+- KHK chọn: Nguyệt Đức lưu niên khởi Tý tại Tỵ (bản chép ghi tại Tý, ngờ chép sai), có ghi chú trong output.
+
 **Khôi Việt, Hỏa Linh** (thêm ngày 2026-11-24)
 - Bản chép Toàn Thư chỉ cho cặp cung (Khôi Việt) và cặp cung khởi (Hỏa Linh), chưa định sao nào ở cung nào.
 - Trang Xem lá số bật `secondary_aux_profiles` và gắn dấu ° cho bốn sao này:

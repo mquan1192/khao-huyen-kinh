@@ -101,6 +101,19 @@ def test_la_so_shows_khoi_viet_hoa_linh_as_variant(base):
     assert '"° dị bản"' in gloss
 
 
+def test_la_so_has_minor_stars_and_full_mode(base):
+    """API trả tạp diệu kèm lớp nguồn; giao diện có nút Gọn / Đủ sao, nhãn Tuần Triệt và chú giải cho từng sao."""
+    _, _, d = jreq(f"{base}/api/tu-vi", {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam"})
+    minor = {m["vi"]: (p["branch"], m["tier"]) for p in d["chart"]["palaces"] for m in p["minor_stars"]}
+    assert len(minor) == 19 and minor["Bác Sĩ"] == ("申", "TOAN_THU") and minor["Thiên Khốc"] == ("子", "TOAN_THU")
+    assert d["chart"]["tuan_triet"]["triet_vi"] == ["Ngọ", "Mùi"] and d["chart"]["menh_chu"]["vi"] == "Lộc Tồn"
+    app = (A.REPO / "web" / "static" / "app.js").read_text(encoding="utf-8")
+    assert "p.minor_stars" in app and '"Đủ sao"' in app and "p.triet" in app and "c.menh_chu" in app
+    gloss = (A.REPO / "web" / "static" / "glossary.js").read_text(encoding="utf-8")
+    for name in list(minor) + ["Tuần", "Triệt", "Mệnh chủ", "Thân chủ"]:
+        assert f'"{name}"' in gloss or f'"{name} (sao)"' in gloss, name
+
+
 @pytest.mark.parametrize("key,fmt", [("luc-hao", "text"), ("mai-hoa", "text"), ("trach-nhat", "text"), ("van-menh", "md")])
 def test_text_formats(base, key, fmt):
     s, _, d = jreq(f"{base}/api/{key}?format={fmt}", A.MON[key].vi_du)

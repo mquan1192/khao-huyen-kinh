@@ -464,6 +464,7 @@ function renderTuVi(r) {
           h("strong", {}, `${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
           h("div", {}, `Mệnh ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi} · ${c.cuc.name_vi}`),
           h("div", { class: "sihua" }, (c.year_sihua || []).map((s) => h("span", {}, s.star_vi, h("i", { class: `hoa hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", ""))))),
+          c.menh_chu ? h("div", { class: "chu" }, `Mệnh chủ ${c.menh_chu.vi} · Thân chủ ${c.than_chu.vi}`) : null,
           hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} · ${hz.nominal_age_tuoi_mu} tuổi${hz.dai_han && hz.dai_han.palace_vi ? ` · đại hạn ${hz.dai_han.palace_vi}` : ""}${hz.tieu_han ? ` · tiểu hạn ${hz.tieu_han.palace_vi}` : ""}`) : null));
       }
       return;
@@ -475,12 +476,21 @@ function renderTuVi(r) {
     if (hz.tieu_han && hz.tieu_han.branch === b) marks.push("TH");
     if (hz.luu_nien && hz.luu_nien.thai_tue === b) marks.push("TT");
     grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
-      h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""), h("span", {}, p.can_chi_vi)),
+      h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""),
+        h("span", {}, p.can_chi_vi, p.tuan ? h("em", { class: "tk" }, "Tuần") : null, p.triet ? h("em", { class: "tk" }, "Triệt") : null)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
       h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", { class: s.profile ? "var" : null, title: s.vi }, s.vi.replace(/\s*\(.*\)$/, ""), s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null, hoa(s.han)))),
+      (p.minor_stars || []).length ? h("div", { class: "minor" }, p.minor_stars.map((s) => h("span", {}, s.vi))) : null,
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
-  return h("div", {}, grid, h("p", { class: "legend" },
+  // Gọn: chính tinh và phụ tinh chính. Đủ sao: thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ.
+  const setFull = (on) => { grid.classList.toggle("full", on); store.set(LASO_FULL_KEY, on ? "1" : "0"); };
+  const isFull = store.get(LASO_FULL_KEY) === "1";
+  grid.classList.toggle("full", isFull);
+  const mode = h("div", { class: "seg tuvi-mode", role: "radiogroup", "aria-label": "Mức chi tiết" }, [["0", "Gọn"], ["1", "Đủ sao"]].map(([v, t]) =>
+    h("label", {}, h("input", { type: "radio", name: "tuvi-mode", value: v, checked: (v === "1") === isFull }), h("span", {}, t))));
+  mode.addEventListener("change", (e) => setFull(e.target.value === "1"));
+  return h("div", {}, c.palaces.some((p) => (p.minor_stars || []).length) ? mode : null, grid, h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
     c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null));
 }
@@ -584,6 +594,7 @@ function renderMd(md) {
 }
 
 // ---------- Xem lá số: nhập ngày giờ sinh một lần, xem cả Tử Vi, Bát Tự, Sổ vận mệnh ----------
+const LASO_FULL_KEY = "khk-laso-full";
 const LASO_KEY = "khk.laso";  // chỉ nhớ lần nhập gần nhất trên máy này (tùy người dùng xóa)
 
 function showLaSo() {

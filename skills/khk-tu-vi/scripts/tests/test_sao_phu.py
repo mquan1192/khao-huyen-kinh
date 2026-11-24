@@ -1,0 +1,132 @@
+"""Test tạp diệu lớp Toàn Thư: giá trị mong đợi đếm tay từ nguyên văn bài an (quyển 2), không lấy từ code."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.dont_write_bytecode = True
+SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
+
+import sao_phu as sp  # noqa: E402
+import tuvi_cli  # noqa: E402
+
+B = sp.BRANCHES
+
+
+def chart(**kw):
+    out = tuvi_cli.run({"calendar_type": "solar", "gender": "nam"} | kw)
+    assert out["ok"], out
+    return out
+
+
+def where(out, star_id):
+    hits = [p["branch"] for p in out["chart"]["palaces"] for m in p["minor_stars"] if m["id"] == star_id]
+    assert len(hits) == 1, (star_id, hits)
+    return hits[0]
+
+
+def test_hand_case_canh_ngo_male():
+    """15/5/1990 14:30, nam: 21/4 Canh Ngọ, giờ Mùi. Lộc Tồn ở Thân, dương nam nên vòng Bác Sĩ đi thuận."""
+    out = chart(birth_time="1990-05-15 14:30", query_year=2026)
+    ring = ["bac_si", "luc_si", "thanh_long", "tieu_hao", "tuong_quan", "tau_thu", "phi_liem", "hy_than",
+            "benh_phu", "dai_hao", "phuc_binh", "quan_phu_bs"]
+    assert [where(out, s) for s in ring] == list("申酉戌亥子丑寅卯辰巳午未")
+    assert where(out, "thien_thuong") == "卯" and where(out, "thien_su") == "巳"   # Nô Bộc, Tật Ách
+    assert where(out, "tam_thai") == "卯"    # Tả Phù ở Mùi là mùng 1, thuận tới ngày 21
+    assert where(out, "bat_toa") == "亥"     # Hữu Bật ở Mùi là mùng 1, nghịch tới ngày 21
+    assert where(out, "thien_khoc") == "子" and where(out, "thien_hu") == "子"   # năm Ngọ: hai sao gặp nhau ở Tý
+    assert where(out, "giai_than") == "辰"
+    c = out["chart"]
+    assert c["tuan_triet"]["tuan"] == ["戌", "亥"]     # Canh Ngọ thuộc tuần Giáp Tý
+    assert c["tuan_triet"]["triet"] == ["午", "未"]    # 乙庚午未
+    assert c["menh_chu"]["vi"] == "Lộc Tồn"            # Mệnh ở Tuất
+    assert c["than_chu"]["resolved"] is False and "Hỏa Tinh" in c["than_chu"]["vi"]
+    assert sorted(p["branch"] for p in c["palaces"] if p["tuan"]) == ["亥", "戌"]
+    assert sorted(p["branch"] for p in c["palaces"] if p["triet"]) == ["午", "未"]
+    assert all(m["tier"] == "TOAN_THU" for p in c["palaces"] for m in p["minor_stars"])
+    ln = out["horoscope"]["luu_nien_sao"]   # năm xem Bính Ngọ: Thái Tuế ở Ngọ
+    assert {k: ln[k]["branch"] for k in ("tang_mon", "dieu_khach", "bach_ho", "quan_phu", "thien_duc", "nguyet_duc")} == {
+        "tang_mon": "申", "dieu_khach": "辰", "bach_ho": "寅", "quan_phu": "戌", "thien_duc": "卯", "nguyet_duc": "亥"}
+
+
+@pytest.mark.parametrize("gender, expect", [
+    ("nam", "卯寅丑子亥戌酉申未午巳辰"),   # Ất là can âm: âm nam đi nghịch
+    ("nữ", "卯辰巳午未申酉戌亥子丑寅"),    # âm nữ đi thuận
+])
+def test_bac_si_direction_yin_year(gender, expect):
+    out = chart(birth_time="1985-06-10 09:00", gender=gender)   # Ất Sửu, Lộc Tồn ở Mão
+    assert out["calendar"]["lunar"]["year_can_chi_vi"] == "Ất Sửu"
+    ring = [s[0] for s in sp.BAC_SI_RING]
+    assert "".join(where(out, s) for s in ring) == expect
+
+
+def test_tuan_triet_tables_follow_verses():
+    tuan = {"子": "戌亥", "寅": "子丑", "辰": "寅卯", "午": "辰巳", "申": "午未", "戌": "申酉"}   # theo chi của can Giáp đầu tuần
+    triet = {"甲": "申酉", "己": "申酉", "乙": "午未", "庚": "午未", "丙": "辰巳", "辛": "辰巳",
+             "丁": "寅卯", "壬": "寅卯", "戊": "子丑", "癸": "子丑"}
+    for i in range(60):
+        stem, branch = sp.STEMS[i % 10], B[i % 12]
+        head = B[(i - i % 10) % 12]
+        r = sp.tuan_triet(stem, branch)
+        assert "".join(r["tuan"]) == tuan[head], (stem, branch)
+        assert "".join(r["triet"]) == triet[stem], (stem, branch)
+    with pytest.raises(ValueError):
+        sp.tuan_triet("甲", "丑")
+
+
+def test_khoc_hu_giai_than_by_year_branch():
+    base = dict(year_stem="甲", lunar_day=1, is_leap=False, sex="M", ming="子",
+                palace_branch={"奴僕": "未", "疾厄": "巳"}, aux={"祿存": "寅", "左輔": "辰", "右弼": "戌"})
+    khoc = "午巳辰卯寅丑子亥戌酉申未"   # khởi Tý tại Ngọ, đi nghịch (哭逆巳)
+    hu = "午未申酉戌亥子丑寅卯辰巳"     # khởi Tý tại Ngọ, đi thuận (虚顺未)
+    giai = "戌酉申未午巳辰卯寅丑子亥"   # khởi Tý tại Tuất, đi nghịch
+    for i, yb in enumerate(B):
+        stem = "甲" if i % 2 == 0 else "乙"
+        pos = {s["id"]: s["branch"] for s in sp.place(**base | {"year_branch": yb, "year_stem": stem})["stars"]}
+        assert (pos["thien_khoc"], pos["thien_hu"], pos["giai_than"]) == (khoc[i], hu[i], giai[i]), yb
+
+
+def test_menh_chu_than_chu_tables():
+    menh = dict(zip(B, ["Tham Lang", "Cự Môn", "Lộc Tồn", "Văn Khúc", "Liêm Trinh", "Vũ Khúc", "Phá Quân",
+                        "Vũ Khúc", "Liêm Trinh", "Văn Khúc", "Lộc Tồn", "Cự Môn"]))
+    than = dict(zip(B, [None, "Thiên Tướng", "Thiên Lương", "Thiên Đồng", "Văn Xương", "Thiên Cơ", None,
+                        "Thiên Tướng", "Thiên Lương", "Thiên Đồng", "Văn Xương", "Thiên Cơ"]))
+    for b in B:
+        assert sp.menh_chu(b)["vi"] == menh[b]
+        t = sp.than_chu(b)
+        assert (t["vi"] == than[b] and t["resolved"]) if than[b] else (not t["resolved"] and "nguyên văn" in t["note"])
+
+
+def test_luu_nien_ty_year():
+    ln = sp.luu_nien("子")
+    assert (ln["tang_mon"], ln["dieu_khach"], ln["bach_ho"], ln["quan_phu"]) == ("寅", "戌", "申", "辰")   # Quan Phù đối cung Điếu Khách
+    assert ln["thien_duc"] == "酉" and ln["nguyet_duc"] == "巳" and "月德星从子上起子" in ln["nguyet_duc_note"]
+
+
+def test_structure_over_many_charts():
+    """Vòng Bác Sĩ phủ đủ 12 cung, Bác Sĩ đồng cung Lộc Tồn, Giải Thần đồng cung Phượng Các, Thương Sứ đúng cung."""
+    for year in range(1984, 1996):
+        for gender in ("nam", "nữ"):
+            out = chart(birth_time=f"{year}-08-0{year % 9 + 1} 0{year % 8 + 1}:20", gender=gender)
+            pal = out["chart"]["palaces"]
+            ring = [where(out, s[0]) for s in sp.BAC_SI_RING]
+            assert sorted(ring) == sorted(B)
+            loc_ton = next(p["branch"] for p in pal for a in p["aux_stars"] if a["han"] == "祿存")
+            phuong = next(p["branch"] for p in pal for a in p["aux_stars"] if a["han"] == "鳳閣")
+            assert ring[0] == loc_ton and where(out, "giai_than") == phuong
+            name = {p["branch"]: p["name_vi"] for p in pal}
+            assert name[where(out, "thien_thuong")] == "Nô Bộc" and name[where(out, "thien_su")] == "Tật Ách"
+            assert sum(p["tuan"] for p in pal) == 2 and sum(p["triet"] for p in pal) == 2
+            assert set(out["chart"]["minor_star_profile"]["verses"]) == set(sp.VERSES)
+
+
+def test_leap_month_leaves_day_stars_open():
+    out = tuvi_cli.run({"calendar_type": "lunar", "birth_time": "2001-04-15 10:30", "gender": "nữ", "is_leap_month": True})
+    assert out["ok"]
+    ids = {m["id"] for p in out["chart"]["palaces"] for m in p["minor_stars"]}
+    assert "tam_thai" not in ids and "bat_toa" not in ids and "bac_si" in ids
+    assert {u["id"] for u in out["chart"]["minor_star_profile"]["unresolved"]} == {"tam_thai", "bat_toa"}
+    assert any(w.startswith("MINOR_STARS_UNRESOLVED") for w in out["warnings"])

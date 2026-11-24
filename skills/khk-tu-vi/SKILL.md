@@ -16,7 +16,7 @@ Skill này là lớp dùng của Khảo Huyền Kinh V0.26.0-RC1 cho Tử Vi. En
 
 1. **Hỏi trước, không tự điền.** Thiếu ngày giờ sinh, giới tính, loại lịch, hoặc quy tắc giờ Tý (sinh 23:xx) thì hỏi, không đoán mặc định.
 2. **Không an sao bằng tay.** Lá số chỉ lấy từ `tuvi_cli.py`. Script lỗi hay không chạy được thì nói rõ, không tính nhẩm thay.
-3. **Không sửa output.** Không thêm sao, không "chỉnh" vị trí. Thấy lạ thì báo người dùng.
+3. **Không sửa output.** Không thêm sao, không "chỉnh" vị trí. Thấy lạ thì báo người dùng. Khi nhắc tới một tạp diệu trong `minor_stars`, nói rõ lớp nguồn của nó (`tier`).
 4. **Ranh giới KHK:** output là `TRADITIONAL_RULE`. Không có `empirical_claim`, không có `predictive_claim`. Không nói "chắc chắn", "định mệnh", "không tránh được".
 5. **Nói rõ quy ước đã dùng** (`ruleset`) và mọi `warnings` liên quan trước khi luận.
 6. Sức khỏe, pháp lý, tài chính: chỉ nêu góc nhìn lá số, kèm khuyên hỏi chuyên gia thực tế. Không luận thọ yểu.
@@ -67,10 +67,14 @@ Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đ
 | `chart.menh / than / cuc` | Cung Mệnh, cung Thân (cư cung nào), Cục |
 | `chart.year_sihua` | Tứ hóa năm sinh |
 | `chart.palaces[]` | 12 cung: can chi, chính tinh, phụ tinh (kèm hóa và `brightness` 7 bậc theo Toàn Thư), Tràng Sinh, đại hạn, `tam_phuong_tu_chinh` |
+| `chart.palaces[].minor_stars` | Tạp diệu và vòng Bác Sĩ, an ngoài engine bởi `sao_phu.py`. Mỗi sao có `tier` (lớp nguồn): `TOAN_THU` là có bài an trong Toàn Thư quyển 2 |
+| `chart.palaces[].tuan / triet` | Cung có Tuần (旬中空亡), Triệt (截路空亡); tóm tắt ở `chart.tuan_triet` |
+| `chart.menh_chu / than_chu` | Mệnh chủ, Thân chủ. `than_chu.resolved = false` (tuổi Tý, Ngọ): nguyên văn gộp Hỏa Linh, phải nói là để ngỏ |
+| `chart.minor_star_profile` | Nguồn từng lớp sao, nguyên văn bài an (`verses`), các sao chưa an (`unresolved`) |
 | `chart.khoi_viet_hoa_linh` | Cặp cung Khôi Việt và cặp cung khởi Hỏa Linh theo nguyên văn; có `positions` khi bật profile thứ cấp |
 | `chart.brightness_profile` | Nguồn và thang độ sáng |
 | `chart.aux_status` | `PARTIAL_BLOCKED_…` nghĩa là tháng nhuận, một số sao phụ chưa an |
-| `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân |
+| `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân, `luu_nien_sao` (Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức theo Thái Tuế năm xem) |
 | `self_check` | Kiểm tra cấu trúc. Nếu sai, script đã tự dừng |
 | `warnings` | Bắt buộc chuyển các mục liên quan cho người dùng |
 
