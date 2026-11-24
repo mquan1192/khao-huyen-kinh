@@ -80,7 +80,23 @@ Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát 
 
 ## Mật mã gia đình 6 số
 
-Đặt `KHK_TOKEN` là 6 chữ số (vd `KHK_TOKEN=246810`). Web hiện ô mật mã; gõ đủ 6 số là tự mở, trình duyệt nhớ, lần sau không hỏi. Mã 6 số chỉ có 1 triệu tổ hợp, nên máy chủ khóa IP nào nhập sai 5 lần trong 15 phút (khóa 15 phút): dò hết mất trên 5 năm cho mỗi IP. Sau reverse proxy phải bật `KHK_TRUST_PROXY=1`, nếu không cả nhà dùng chung IP của proxy và một người nhập sai sẽ khóa cả nhà. Muốn chặt hơn thì dùng mã dài hơn hoặc đặt sau Cloudflare Access.
+Đặt `KHK_TOKEN` là 6 chữ số trong file cấu hình lúc chạy (xem mục Phòng vệ). Web hiện ô mật mã; gõ đủ 6 số là tự mở, trình duyệt nhớ, lần sau không hỏi. Mã 6 số chỉ có 1 triệu tổ hợp, nên máy chủ khóa IP nào nhập sai 5 lần trong 15 phút (khóa 15 phút): dò hết mất trên 5 năm cho mỗi IP. Sau reverse proxy phải bật `KHK_TRUST_PROXY=1`, nếu không cả nhà dùng chung IP của proxy và một người nhập sai sẽ khóa cả nhà. Muốn chặt hơn thì dùng mã dài hơn hoặc đặt sau Cloudflare Access.
+
+## Phòng vệ trước tấn công từ ngoài
+
+Mã 6 số chỉ để hạn chế người lạ. Phòng vệ thật nằm ở nhiều lớp, lớp sau vẫn đứng được khi lớp trước hỏng:
+
+| Lớp | Chặn gì | Ở đâu |
+|---|---|---|
+| 1. Cloudflare (proxy cam) | DDoS, bot quét, IP xấu; luật WAF có sẵn; luật giới hạn tần suất cho `/khk/api/*` | Bảng điều khiển Cloudflare (cần chủ nhà duyệt) |
+| 2. Nginx Proxy Manager | Chỉ mở đường `/khk/`, ép HTTPS, bật "Block Common Exploits"; tường lửa chỉ cho proxy gọi cổng KHK | NPM, tường lửa LXC (cần chủ nhà duyệt) |
+| 3. Máy chủ KHK | Dò mã theo IP (5 lần/15 phút) và dò mã phân tán (30 lần sai chung thì khóa chung, chỉ IP đã từng vào đúng mới qua); giới hạn tần suất mỗi IP (240 yêu cầu, 30 phép tính mỗi phút); trần 64 kết nối và 4 phép tính cùng lúc; ngắt kết nối treo sau 15 giây; giới hạn kích thước dữ liệu; không tin mục đầu `X-Forwarded-For`; header CSP chặt, `noindex`, `Permissions-Policy`, HSTS khi qua HTTPS | `web/server.py` (biến môi trường ở đầu file) |
+| 4. Hệ điều hành | Người dùng riêng không quyền, chỉ đọc mã nguồn, không leo quyền, trần RAM/CPU/luồng | `deploy/khk-web.service` |
+| 5. Giám sát | Dòng log `SECURITY AUTH_FAIL / AUTH_LOCK / AUTH_GLOBAL_LOCK / RATE_LIMIT ip=…` | `journalctl -u khk-web`; có thể cho fail2ban đọc |
+
+Mã vào web chỉ đặt ở cấu hình lúc chạy (`/etc/khk/khk-web.env`, quyền 0600, mẫu ở `deploy/khk-web.env.example`), không ghi vào Git. Đổi mã: sửa file đó rồi khởi động lại dịch vụ; trình duyệt cũ sẽ hỏi mã mới. Tránh mở bằng `?token=` trên liên kết vì mã sẽ nằm trong log của proxy.
+
+Fail2ban (tùy chọn, chặn ở tường lửa IP bị khóa nhiều lần): filter `failregex = SECURITY (AUTH_LOCK|AUTH_FAIL) ip=<HOST>$`, đọc `journalctl -u khk-web`, `maxretry = 10`, `findtime = 1h`, `bantime = 1d`. Chỉ dùng khi KHK thấy IP thật (không phải IP của proxy).
 
 ## Giao diện và thẻ "Hôm nay theo KHK"
 
