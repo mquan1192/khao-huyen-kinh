@@ -34,13 +34,24 @@
 </header>
 <main>
   <section id="auth" hidden>
-    <form id="auth-form" class="card">
+    <form id="auth-form" class="card pin-card" autocomplete="off">
       <span class="glyph">鑰</span>
-      <h2 class="serif">Mã gia đình</h2>
-      <label class="row"><span>Nhập mã truy cập</span><input id="auth-token" type="password" autocomplete="current-password" required></label>
+      <h2 class="serif">Mật mã gia đình</h2>
+      <input id="auth-token" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required aria-label="Mật mã" aria-describedby="auth-msg">
+      <p id="auth-msg" class="hint" role="alert"></p>
       <button type="submit">Mở</button>
-      <p class="hint">Mã chỉ lưu trong trình duyệt này, lần sau không hỏi lại.</p>
     </form>
+  </section>
+  <section id="home" hidden>
+    <div class="home-hero">
+      <h1 class="serif">Khảo Huyền Kinh</h1>
+      <p class="hint" id="home-today"></p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#la-so"><span class="glyph" aria-hidden="true">命</span><strong class="serif">Xem lá số</strong><small>Ngày giờ sinh · giới tính</small></a>
+      <a class="tile" href="#trach-nhat"><span class="glyph" aria-hidden="true">擇</span><strong class="serif">Chọn ngày</strong><small>Việc cần làm · khoảng ngày</small></a>
+      <a class="tile" href="#mai-hoa"><span class="glyph" aria-hidden="true">卦</span><strong class="serif">Hỏi một việc</strong><small>Chỉ cần câu hỏi</small></a>
+    </div>
   </section>
   <section id="panel">
     <div class="hero">

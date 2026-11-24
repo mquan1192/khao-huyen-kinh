@@ -27,6 +27,9 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | `KHK_MAX_CONCURRENCY` | `4` | Số phép tính chạy cùng lúc. |
 | `KHK_TIMEOUT_S` | `30` | Giới hạn thời gian mỗi phép tính. |
 | `KHK_BASE_PATH` | (trống) | Chạy sau reverse proxy dưới đường dẫn con, vd `/khk`. Proxy cắt hay giữ tiền tố đều được; `/khk` tự chuyển về `/khk/`. |
+| `KHK_AUTH_MAX_FAILS` | `5` | Số lần nhập sai mã trong một cửa sổ trước khi IP đó bị khóa. |
+| `KHK_AUTH_LOCK_S` | `900` | Thời gian khóa (giây), cũng là độ dài cửa sổ đếm. Trong lúc khóa, mã đúng cũng bị từ chối (`429`). |
+| `KHK_TRUST_PROXY` | (trống) | Đặt `1` khi chạy sau reverse proxy của mình (NPM…), để khóa theo IP thật trong `X-Forwarded-For`. Không bật khi không có proxy, vì header này giả được. |
 | `KHK_HOM_NAY_FILE` | (trống) | File JSON tính sẵn cho thẻ "Hôm nay" (xem dưới). Đúng canh giờ thì đọc file, sai hoặc hỏng thì tự tính. |
 
 ## API
@@ -61,6 +64,10 @@ curl -s http://127.0.0.1:8787/api/tu-vi -H 'Content-Type: application/json' \
 - Máy chủ KHK phải cho phép trang đó: `KHK_FRAME_ANCESTORS="https://trang-nha.vn"`.
 - Có thể nhúng thẳng iframe: `<iframe src="https://<máy-chủ-KHK>/?embed=1&mon=bat-tu">`.
 - Nếu đặt `KHK_TOKEN`, có thể thêm `data-token`, nhưng mã sẽ nằm trong mã nguồn trang nhúng. Với trang công khai, nên để người xem tự nhập mã (web hỏi một lần) hoặc đặt máy chủ sau lớp đăng nhập như Cloudflare Access.
+
+## Mật mã gia đình 6 số
+
+Đặt `KHK_TOKEN` là 6 chữ số (vd `KHK_TOKEN=246810`). Web hiện ô mật mã; gõ đủ 6 số là tự mở, trình duyệt nhớ, lần sau không hỏi. Mã 6 số chỉ có 1 triệu tổ hợp, nên máy chủ khóa IP nào nhập sai 5 lần trong 15 phút (khóa 15 phút): dò hết mất trên 5 năm cho mỗi IP. Sau reverse proxy phải bật `KHK_TRUST_PROXY=1`, nếu không cả nhà dùng chung IP của proxy và một người nhập sai sẽ khóa cả nhà. Muốn chặt hơn thì dùng mã dài hơn hoặc đặt sau Cloudflare Access.
 
 ## Giao diện và thẻ "Hôm nay theo KHK"
 

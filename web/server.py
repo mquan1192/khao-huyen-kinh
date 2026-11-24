@@ -15,6 +15,10 @@ Biến môi trường (đều không bắt buộc):
   KHK_MAX_CONCURRENCY   số phép tính chạy cùng lúc, mặc định 4
   KHK_TIMEOUT_S         giới hạn thời gian mỗi phép tính, mặc định 30
   KHK_HOM_NAY_FILE      file JSON tính sẵn của thẻ "Hôm nay" (web/hom_nay.py --output), nếu có
+  KHK_AUTH_MAX_FAILS    số lần nhập sai mã tối đa trong một cửa sổ trước khi khóa, mặc định 5
+  KHK_AUTH_LOCK_S       thời gian khóa (giây) sau khi sai quá số lần, cũng là độ dài cửa sổ đếm, mặc định 900
+  KHK_TRUST_PROXY=1     lấy IP người dùng từ X-Forwarded-For/X-Real-IP (chỉ bật khi chạy sau reverse proxy
+                        của mình, ví dụ Nginx Proxy Manager; nếu không, mọi người sẽ chung IP của proxy)
   KHK_BASE_PATH         khi chạy sau reverse proxy dưới một đường dẫn con (vd /khk); máy chủ nhận cả
                         đường dẫn còn tiền tố lẫn đã bị proxy cắt tiền tố
 
@@ -65,11 +69,52 @@ class Config:
         base = "/" + env.get("KHK_BASE_PATH", "").strip().strip("/")
         self.base_path = "" if base == "/" else base
         self.hom_nay_file = env.get("KHK_HOM_NAY_FILE") or None
+        self.auth_max_fails = max(1, int(env.get("KHK_AUTH_MAX_FAILS", "5")))
+        self.auth_lock_s = max(1.0, float(env.get("KHK_AUTH_LOCK_S", "900")))
+        self.trust_proxy = env.get("KHK_TRUST_PROXY") == "1"
 
     def check(self) -> None:
         if not _is_loopback(self.host) and not self.token and not self.allow_no_token:
             raise SystemExit("Từ chối khởi động: KHK_HOST mở ra mạng nhưng chưa đặt KHK_TOKEN. "
                              "Đặt KHK_TOKEN, hoặc KHK_ALLOW_NO_TOKEN=1 nếu đã có lớp bảo vệ khác phía trước.")
+
+
+class Throttle:
+    """Chặn dò mã: mỗi IP sai quá `max_fails` lần trong `lock_s` giây thì bị khóa `lock_s` giây.
+
+    Cần thiết khi mã chỉ là 6 chữ số (1 triệu tổ hợp): 5 lần mỗi 15 phút thì dò hết mất hàng chục năm.
+    Chỉ đếm lần gửi mã sai, không đếm lần chưa gửi mã. Trong lúc khóa, cả mã đúng cũng bị từ chối.
+    """
+
+    def __init__(self, max_fails: int, lock_s: float):
+        self.max_fails, self.lock_s = max_fails, lock_s
+        self.lock = threading.Lock()
+        self.fails: dict[str, list[float]] = {}
+        self.until: dict[str, float] = {}
+
+    def locked_for(self, ip: str, now: float | None = None) -> float:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            left = self.until.get(ip, 0.0) - now
+            if left <= 0:
+                self.until.pop(ip, None)
+                return 0.0
+            return left
+
+    def fail(self, ip: str, now: float | None = None) -> None:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            recent = [t for t in self.fails.get(ip, []) if now - t < self.lock_s] + [now]
+            if len(recent) >= self.max_fails:
+                self.until[ip] = now + self.lock_s
+                recent = []
+            self.fails[ip] = recent
+            if len(self.fails) > 10000:  # chống phình bộ nhớ khi bị quét từ nhiều IP
+                self.fails = {k: v for k, v in self.fails.items() if v and now - v[-1] < self.lock_s}
+
+    def ok(self, ip: str) -> None:
+        with self.lock:
+            self.fails.pop(ip, None)
 
 
 def _is_loopback(host: str) -> bool:
@@ -88,6 +133,7 @@ class Handler(BaseHTTPRequestHandler):
     cfg: Config
     gate: threading.BoundedSemaphore
     hom_nay: "H.Cache"
+    throttle: Throttle
 
     # ---------- tiện ích ----------
     def _origin_allowed(self) -> str | None:
@@ -122,12 +168,29 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")
         self._send(status, body, "application/json; charset=utf-8", {"Cache-Control": "no-store"})
 
+    def _client_ip(self) -> str:
+        if self.cfg.trust_proxy:
+            fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+            real = (self.headers.get("X-Real-IP") or "").strip()
+            if fwd or real:
+                return fwd or real
+        return self.client_address[0]
+
     def _authorized(self, query: dict[str, list[str]]) -> bool:
         if not self.cfg.token:
             return True
+        ip = self._client_ip()
+        left = self.throttle.locked_for(ip)
+        if left > 0:
+            raise A.ApiError(429, "AUTH_LOCKED", f"nhập sai mã nhiều lần, thử lại sau {int(left // 60) + 1} phút")
         auth = self.headers.get("Authorization", "")
         given = auth[7:].strip() if auth.lower().startswith("bearer ") else (query.get("token") or [""])[0]
-        return hmac.compare_digest(given.encode("utf-8"), self.cfg.token.encode("utf-8"))
+        if hmac.compare_digest(given.encode("utf-8"), self.cfg.token.encode("utf-8")):
+            self.throttle.ok(ip)
+            return True
+        if given:
+            self.throttle.fail(ip)
+        return False
 
     def log_message(self, fmt: str, *args: Any) -> None:  # không ghi query string (có thể chứa token)
         pass
@@ -269,7 +332,8 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(cfg: Config) -> ThreadingHTTPServer:
     cfg.check()
     handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency),
-                                              "hom_nay": H.Cache(cfg.hom_nay_file)})
+                                              "hom_nay": H.Cache(cfg.hom_nay_file),
+                                              "throttle": Throttle(cfg.auth_max_fails, cfg.auth_lock_s)})
     srv = ThreadingHTTPServer((cfg.host, cfg.port), handler)
     srv.daemon_threads = True
     return srv
