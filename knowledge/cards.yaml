@@ -258,7 +258,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问化忌星所主若何？
   quote: 忌为多管之神。守身命一生不顺，小限逢之一年不足，大限十年悔吝。
-  vi: Kỵ là thần hay can dự (đa quản). Giữ thân mệnh thì cả đời không thuận; tiểu hạn gặp thì một năm không đủ, đại hạn gặp thì mười năm hối tiếc.
+  vi: Kỵ là thần hay can dự (đa quản). Giữ thân mệnh thì cả đời không thuận; tiểu hạn gặp thì năm ấy thiếu hụt, không như ý; đại hạn gặp thì mười năm hối lận, trắc trở.
 - id: tv_kinh_duong
   mon: tu_vi
   keys:
@@ -329,7 +329,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问天姚星所主若何？
   quote: 天姚守身命，心性阴毒，多疑恐、善颜色、风流多婢、主淫。入庙旺主富贵多奴，居亥有学识。
-  vi: Thiên Diêu giữ thân mệnh thì tâm tính âm độc, đa nghi hay sợ, khéo sắc mặt, phong lưu nhiều tì thiếp, chủ dâm. Nhập miếu vượng thì chủ phú quý nhiều tôi tớ; ở Hợi thì có học thức.
+  vi: Thiên Diêu giữ thân mệnh thì tâm tính âm độc, đa nghi hay sợ, khéo lấy lòng bằng vẻ mặt, phong lưu nhiều tì thiếp, chủ dâm. Nhập miếu vượng thì chủ phú quý nhiều tôi tớ; ở Hợi thì có học thức.
 - id: bt_thuong_quan
   mon: bat_tu
   keys:
