@@ -394,6 +394,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/trach-nhat/actions":
             self._json(200, {"ok": True, "actions": A.trach_nhat_actions(self.cfg.timeout)})
             return 200
+        if path == "/api/xem-ngay/roles":  # vai người theo từng việc, cho form Chọn ngày
+            self._json(200, {"ok": True, "roles": X.ROLES, "default": X.ROLES_DEFAULT, "max_people": X.MAX_PEOPLE})
+            return 200
         if path.removeprefix("/api/") in A.MON:
             raise A.ApiError(405, "METHOD_NOT_ALLOWED", "dùng POST với thân JSON")
         raise A.ApiError(404, "NOT_FOUND", "không có đường dẫn này; xem GET /api/mon")

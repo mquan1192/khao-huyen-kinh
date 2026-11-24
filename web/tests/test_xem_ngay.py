@@ -106,3 +106,151 @@ def test_api_xem_ngay_needs_token_and_runs():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+# ---------- Vai người theo việc, giờ hoàng đạo, ngày kỵ dân gian ----------
+
+RUN = lambda k, p: A.run_mon(k, p)  # noqa: E731
+
+
+def test_roles_table_is_consistent():
+    for action, roles in {**X.ROLES, "": X.ROLES_DEFAULT}.items():
+        keys = [r["key"] for r in roles]
+        assert len(keys) == len(set(keys)), action
+        assert roles[0]["first"] and roles[0]["main"], action       # vai đầu là vai chính hiện sẵn
+        assert not roles[-1]["main"], action                          # vai cuối là vai phụ để thêm tùy ý
+        for r in roles:
+            assert set(r["tuc"]) <= {"kim_lau", "hoang_oc", "tam_tai"}
+            assert not r["tuc"] or r["main"], (action, r["key"])    # tục chỉ xét cho vai chính
+    # Cưới: Kim Lâu chỉ xét cô dâu; làm nhà: chủ nhà và người mượn tuổi.
+    w = {r["key"]: r for r in X.ROLES["嫁娶"]}
+    assert "kim_lau" in w["co_dau"]["tuc"] and "kim_lau" not in w["chu_re"]["tuc"]
+    b = {r["key"]: r for r in X.ROLES["興造動土"]}
+    assert b["chu_nha"]["tuc"] == b["muon_tuoi"]["tuc"] == ["kim_lau", "hoang_oc", "tam_tai"]
+    assert X.MAX_PEOPLE >= 6
+
+
+def test_wedding_roles_apply_folk_rules_to_the_right_person():
+    r = X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-12-31",
+                 "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-11-23", "role": "co_dau"},
+                            {"name": "Mẹ", "birth_date": "1965-03-02", "role": "cha_me"}]}, RUN)
+    by = {p["name"]: p for p in r["people"]}
+    assert by["Chú rể"]["main"] and by["Cô dâu"]["main"] and not by["Mẹ"]["main"]
+    # Chú rể 37 tuổi mụ năm 2026 (chia 9 dư 1) nhưng Kim Lâu khi cưới không xét chú rể.
+    assert not any(f["code"] == "KIM_LAU" for t in r["tuc_viet"] if t["person"] == "Chú rể" for f in t["flags"])
+    # Cô dâu Nhâm Thân, 35 tuổi mụ năm 2026 (dư 8): có cảnh báo, kèm ghi chú 8 tuổi không kỵ.
+    cd = next(t for t in r["tuc_viet"] if t["person"] == "Cô dâu" and t["lunar_year"] == 2026)
+    assert cd["flags"][0]["code"] == "KIM_LAU" and "8 tuổi" in cd["flags"][0]["note_vi"]
+    assert not any(t["person"] == "Mẹ" for t in r["tuc_viet"])
+    # Mẹ sinh 1965 (trước 1968): năm âm theo lịch UTC+8, Ất Tỵ; có cảnh báo riêng.
+    assert by["Mẹ"]["lunar_birth_ganzhi"] == "乙巳" and by["Mẹ"]["lunar_calendar"] == "VN_AMLICH_UTC8_1900_1967_V1"
+    assert any("LUNAR_PRE1968_UTC8" in w for w in r["warnings"]) and any("ROLE_SECONDARY" in w for w in r["warnings"])
+    # Người phụ bị xung không kéo điểm: ngày Hợi xung tuổi Tỵ của mẹ chỉ nằm ở conflicts_other.
+    hit = [d for d in r["days"] if d["conflicts_other"]]
+    assert hit and all(c["person"] == "Mẹ" for d in hit for c in d["conflicts_other"])
+    assert all(c["person"] != "Mẹ" for d in r["days"] for c in d["conflicts"] + d["supports"])
+    same = X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-12-31",
+                    "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-11-23", "role": "co_dau"}]}, RUN)
+    assert [d["score"] for d in same["days"]] == [d["score"] for d in r["days"]]
+
+
+def test_borrowed_age_makes_owner_secondary():
+    r = X.build({"action": "興造動土", "start_date": "2027-03-01", "end_date": "2027-04-30",
+                 "people": [{"birth_date": "1990-05-15", "role": "chu_nha"},
+                            {"name": "Bác Tư", "birth_date": "1961-08-20", "role": "muon_tuoi"}],
+                 "site": {"sitting_branch": "子"}}, RUN)
+    by = {p["name"]: p for p in r["people"]}
+    assert not by["Chủ nhà"]["main"] and by["Chủ nhà"]["note_vi"] and by["Bác Tư"]["main"]
+    assert {t["person"] for t in r["tuc_viet"]} == {"Chủ nhà", "Bác Tư"}
+    assert all(c["person"] == "Bác Tư" for d in r["days"] for c in d["conflicts"])
+
+
+def test_role_validation_and_duplicate_names():
+    with pytest.raises(A.ApiError) as e:
+        X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-01-31",
+                 "people": [{"birth_date": "1990-05-15", "role": "chu_nha"}]}, RUN)
+    assert e.value.code == "ROLE_INVALID"
+    with pytest.raises(A.ApiError) as e:
+        X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-01-31",
+                 "people": [{"birth_date": "1890-05-15", "role": "co_dau"}]}, RUN)
+    assert e.value.code == "BIRTH_YEAR_RANGE"
+    with pytest.raises(A.ApiError):
+        X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-01-31",
+                 "people": [{"birth_date": "1990-05-15"}] * (X.MAX_PEOPLE + 1)}, RUN)
+    r = X.build({"action": "出行", "start_date": "2027-01-01", "end_date": "2027-01-10",
+                 "people": [{"birth_date": "1990-05-15", "role": "khac"}, {"birth_date": "1991-05-15", "role": "khac"}]}, RUN)
+    assert [p["name"] for p in r["people"]] == ["Người đi cùng", "Người đi cùng 2"]
+    assert r["roles"] == X.ROLES_DEFAULT and not r["tuc_viet"]
+
+
+def test_hoang_dao_hours_match_volume_32_table():
+    """Công thức 12 thần theo chi ngày phải khớp các ngày đã kiểm của bảng 六十日時辰定局 (Hiệp Kỷ quyển 32)."""
+    import yaml
+    reg = yaml.safe_load((A.REPO / "artifact/ENGINE/CURRENT_RUN26704/REGISTRIES/J1_VOL32_HOUR_TABLE_TRANSCRIPTION.yaml")
+                         .read_text(encoding="utf-8"))
+    names = set(X.HOANG_DAO_SEQ)
+    checked, missing = 0, []
+    for gz, day in reg["verified_days"].items():
+        gods = X.hour_gods(gz[1])
+        for branch, cell in day["cells"].items():
+            in_table = [x for x in cell if x in names]
+            if in_table:
+                assert in_table == [gods[branch]], (gz, branch, cell)   # không ô nào ghi thần khác công thức
+            else:
+                missing.append((gz, branch))
+            checked += 1
+    assert checked >= 48
+    # Bản chép thiếu đúng một ô: ngày 庚申 giờ 未 không ghi 玉堂 (11 ô còn lại của ngày ấy khớp vòng 12 thần).
+    assert missing == [("庚申", "未")]
+    # Bảng dân gian quen thuộc: ngày Tý, Ngọ có giờ hoàng đạo Tý, Sửu, Mão, Ngọ, Thân, Dậu.
+    assert [h["branch_vi"] for h in X.hoang_dao_hours("子")] == ["Tý", "Sửu", "Mão", "Ngọ", "Thân", "Dậu"]
+    assert [h["branch_vi"] for h in X.hoang_dao_hours("午")] == ["Tý", "Sửu", "Mão", "Ngọ", "Thân", "Dậu"]
+    assert [h["branch_vi"] for h in X.hoang_dao_hours("寅")] == ["Tý", "Sửu", "Thìn", "Tỵ", "Mùi", "Tuất"]
+    assert [h["branch_vi"] for h in X.hoang_dao_hours("辰")] == ["Dần", "Thìn", "Tỵ", "Thân", "Dậu", "Hợi"]
+    assert {h["than_vi"] for h in X.hoang_dao_hours("子")} == {"Thanh Long", "Minh Đường", "Kim Quỹ", "Bảo Quang", "Ngọc Đường", "Tư Mệnh"}
+
+
+def test_day_has_hoang_dao_and_folk_days(year_result):
+    r = year_result
+    assert set(r["hoang_dao"]) == set(X.CHI) and all(len(v) == 6 for v in r["hoang_dao"].values())
+    for d in r["days"]:
+        good = {h["branch"] for h in r["hoang_dao"][d["day_ganzhi"][1]]}
+        assert set(d["hd_off"]) <= good
+        codes = {t["code"] for t in d["tuc_ngay"]}
+        assert ("TAM_NUONG" in codes) == (d["lunar"]["day"] in {3, 7, 13, 18, 22, 27})
+        assert ("NGUYET_KY" in codes) == (d["lunar"]["day"] in {5, 14, 23})
+    # Ngày Tý: giờ Ngọ là Tư Mệnh (hoàng đạo) nhưng phá ngày nên engine đã loại.
+    ty = next(d for d in r["days"] if d["day_ganzhi"][1] == "子")
+    assert "午" in ty["hd_off"]
+    # Không khai vai (API cũ) vẫn chạy như trước: mọi người là người chính.
+    assert all(p["main"] and p["role"] == "" for p in r["people"])
+
+
+def test_pre1968_lunar_year_by_tet():
+    sys.path.insert(0, str(A.SKILLS / "khk-tu-vi" / "scripts"))
+    import vn_lunar
+    # Ngày Tết các năm trước 1968 (lịch tính ở UTC+8).
+    for y, (d, m) in {1930: (30, 1), 1945: (13, 2), 1950: (17, 2), 1955: (24, 1), 1960: (28, 1), 1963: (25, 1),
+                      1965: (2, 2), 1967: (9, 2)}.items():
+        lu = vn_lunar.solar_to_lunar_pre1968(d, m, y)
+        assert (lu.day, lu.month, lu.year, lu.is_leap) == (1, 1, y, False)
+    assert vn_lunar.solar_to_lunar_pre1968(1, 2, 1965).year == 1964          # trước Tết Ất Tỵ
+    with pytest.raises(vn_lunar.CalendarRangeError):
+        vn_lunar.solar_to_lunar_pre1968(1, 1, 1968)
+    with pytest.raises(vn_lunar.CalendarRangeError):
+        vn_lunar.solar_to_lunar(1, 1, 1967)                                  # profile UTC+7 vẫn đóng trước 1968
+
+
+def test_api_roles_endpoint():
+    srv, url = _start({"KHK_TOKEN": "246810"})
+    try:
+        assert jreq(f"{url}/api/xem-ngay/roles")[0] == 401
+        s, _, d = jreq(f"{url}/api/xem-ngay/roles", headers={"Authorization": "Bearer 246810"})
+        assert s == 200 and d["roles"]["嫁娶"][0]["key"] == "co_dau" and d["max_people"] == X.MAX_PEOPLE
+        body = {"action": "嫁娶", "start_date": "2027-03-01", "end_date": "2027-03-31",
+                "people": [{"birth_date": "1992-11-23", "role": "co_dau"}, {"birth_date": "1990-05-15", "role": "chu_re"}]}
+        s, _, d = jreq(f"{url}/api/xem-ngay", body, headers={"Authorization": "Bearer 246810"})
+        assert s == 200 and [p["role_vi"] for p in d["people"]] == ["Cô dâu", "Chú rể"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
