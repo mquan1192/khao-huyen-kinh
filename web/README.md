@@ -74,6 +74,10 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 - **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian.
 - Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
 
+## Chú giải ⓘ và Từ điển
+
+Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) có nút ⓘ nhỏ cạnh chữ; chạm vào mới hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
+
 ## Mật mã gia đình 6 số
 
 Đặt `KHK_TOKEN` là 6 chữ số (vd `KHK_TOKEN=246810`). Web hiện ô mật mã; gõ đủ 6 số là tự mở, trình duyệt nhớ, lần sau không hỏi. Mã 6 số chỉ có 1 triệu tổ hợp, nên máy chủ khóa IP nào nhập sai 5 lần trong 15 phút (khóa 15 phút): dò hết mất trên 5 năm cho mỗi IP. Sau reverse proxy phải bật `KHK_TRUST_PROXY=1`, nếu không cả nhà dùng chung IP của proxy và một người nhập sai sẽ khóa cả nhà. Muốn chặt hơn thì dùng mã dài hơn hoặc đặt sau Cloudflare Access.

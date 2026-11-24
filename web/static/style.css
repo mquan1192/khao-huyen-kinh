@@ -385,3 +385,28 @@ button.tab:not([aria-selected="true"]) { background: var(--glass-in, transparent
   .cn-day dl { grid-template-columns: 1fr; gap: 2px; }
   .cn-day dt { margin-top: 6px; }
 }
+
+/* Chú giải ⓘ và Từ điển */
+button.gl, button.gl:not(.theme-btn) { all: unset; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px;
+  border-radius: 50%; font-size: 12px; line-height: 1; color: var(--gold); cursor: pointer; vertical-align: 1px; opacity: .75;
+  transition: opacity .2s, transform .2s, box-shadow .2s; }
+button.gl::before { content: none; }
+button.gl:hover, button.gl[aria-expanded="true"] { opacity: 1; transform: scale(1.15); box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 45%, transparent); }
+button.gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.gl-pop { position: absolute; z-index: 60; padding: 12px 14px; border-radius: 14px; color: var(--ink); font-size: 14px; line-height: 1.5;
+  background: var(--card-solid); background: color-mix(in srgb, var(--card-solid) 96%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 22px color-mix(in srgb, var(--gold) 18%, transparent);
+  animation: gl-in .18s ease-out; }
+.gl-pop strong { display: block; color: var(--gold); font-size: 16px; margin-bottom: 4px; }
+.gl-pop p { margin: 0 0 6px; }
+.gl-pop small { color: var(--faint); font-size: 12px; }
+@keyframes gl-in { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .gl-pop { animation: none; } button.gl { transition: none; } }
+.dict { display: grid; gap: 14px; }
+.dict-group h3 { margin: 0 0 8px; color: var(--gold); }
+.dict-group dl { margin: 0; display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 6px 14px; }
+.dict-group dt { font-weight: 700; }
+.dict-group dd { margin: 0; color: var(--muted); }
+.dict-group dd small { color: var(--faint); }
+@media (max-width: 560px) { .dict-group dl { grid-template-columns: 1fr; gap: 2px; } .dict-group dd { margin-bottom: 8px; } }

@@ -1,0 +1,244 @@
+/* Chú giải ⓘ: một câu ngắn cho mỗi thuật ngữ, chạm mới hiện, không thêm chữ lên trang.
+   Chỉ giải nghĩa thuật ngữ (là gì, tính thế nào), không phán cát hung. Nguồn: tên sách trong sổ nguồn KHK.
+   Tự gắn ⓘ vào các chỗ có thuật ngữ sau mỗi lần vẽ kết quả; trang #tu-dien liệt kê toàn bộ. */
+"use strict";
+
+const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK = "Hiệp Kỷ Biện Phương Thư",
+  MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
+
+// [nhóm, thuật ngữ, giải nghĩa, nguồn, (tên khác…)]
+const GLOSS_ROWS = [
+  // ----- Các môn -----
+  ["Môn", "Tử Vi Đẩu Số", "Lập lá số 12 cung từ năm, tháng, ngày, giờ sinh âm lịch, an chính tinh, phụ tinh, tứ hóa để xem cả đời và từng vận.", TS, "Tử Vi"],
+  ["Môn", "Bát Tự", "Bốn trụ can chi của năm, tháng, ngày, giờ sinh (8 chữ); xét ngũ hành, thập thần quanh can ngày.", UH, "Bát Tự (Tử Bình)", "Tử Bình", "Tứ Trụ"],
+  ["Môn", "Lục Hào", "Gieo 6 hào thành quẻ, gắn can chi (nạp giáp), lục thân, lục thần rồi xét theo ngày tháng gieo.", TB, "Dịch bốc"],
+  ["Môn", "Mai Hoa Dịch Số", "Khởi quẻ nhanh từ thời điểm hoặc con số, xét quan hệ ngũ hành giữa quẻ Thể và quẻ Dụng.", MH, "Mai Hoa"],
+  ["Môn", "Trạch Nhật", "Chọn ngày giờ cho từng việc theo thần sát của ngày, tháng và xung hợp với tuổi người làm.", HK, "Chọn ngày"],
+  ["Môn", "Tam Thức", "Ba phép lớn của thuật số cổ: Kỳ Môn Độn Giáp, Thái Ất, Lục Nhâm (KHK có Kỳ Môn, Thái Ất, Thất Chính).", KM],
+  ["Môn", "Kỳ Môn Độn Giáp", "Bày 9 cung theo giờ: cửu tinh, bát môn, bát thần, can thiên bàn và địa bàn.", KM, "Kỳ Môn"],
+  ["Môn", "Sổ vận mệnh", "Sổ gộp lá số Tử Vi, Bát Tự, lời sách và nhật ký sự kiện của một người để đối chiếu theo thời gian.", "KHK", "Sổ vận mệnh cá nhân"],
+  ["Môn", "Lịch tiết khí", "Tra 24 tiết khí, tứ trụ của một thời điểm, số ngày tới tiết để khởi đại vận.", LI],
+  // ----- Lịch -----
+  ["Lịch", "Can chi", "Cặp 10 thiên can và 12 địa chi ghép thành chu kỳ 60, dùng gọi năm, tháng, ngày, giờ.", LI],
+  ["Lịch", "Tiết khí", "24 mốc theo vị trí Mặt Trời, cách nhau 15°; Bát Tự và Trạch Nhật đổi tháng theo 12 tiết.", LI],
+  ["Lịch", "Lập Xuân", "Tiết đầu năm (khoảng 4/2 dương lịch): trụ năm Bát Tự đổi tại đây, không phải ở Tết.", LI],
+  ["Lịch", "Canh giờ", "Một ngày chia 12 giờ theo 12 chi, mỗi giờ 2 tiếng; giờ Tý từ 23:00 đến 00:59.", LI, "Giờ Tý"],
+  ["Lịch", "Ngũ hành", "Năm hành Mộc, Hỏa, Thổ, Kim, Thủy, sinh khắc lẫn nhau; mỗi can chi thuộc một hành.", UH],
+  ["Lịch", "Tuổi mụ", "Tuổi tính theo âm lịch: năm xem trừ năm sinh âm lịch rồi cộng 1.", TV],
+  // ----- Tử Vi: cung -----
+  ["Tử Vi", "Mệnh", "Cung gốc của lá số, an theo tháng và giờ sinh; xem bản thân, tính cách, căn bản cả đời.", TS],
+  ["Tử Vi", "Thân", "Cung an theo tháng và giờ sinh, ở cùng một trong sáu cung; xem bản thân về sau.", TS, "Thân cư"],
+  ["Tử Vi", "Phụ Mẫu", "Cung cha mẹ, bề trên.", TS],
+  ["Tử Vi", "Phúc Đức", "Cung phúc phần, đời sống tinh thần, họ hàng.", TS],
+  ["Tử Vi", "Điền Trạch", "Cung nhà cửa, đất đai.", TS],
+  ["Tử Vi", "Quan Lộc", "Cung công việc, sự nghiệp.", TS],
+  ["Tử Vi", "Nô Bộc", "Cung bạn bè, người giúp việc, người dưới.", TS],
+  ["Tử Vi", "Thiên Di", "Cung đi xa, ra ngoài, quan hệ bên ngoài.", TS],
+  ["Tử Vi", "Tật Ách", "Cung sức khỏe, bệnh tật.", TS],
+  ["Tử Vi", "Tài Bạch", "Cung tiền bạc, cách kiếm và giữ tiền.", TS],
+  ["Tử Vi", "Tử Tức", "Cung con cái.", TS],
+  ["Tử Vi", "Phu Thê", "Cung vợ chồng.", TS],
+  ["Tử Vi", "Huynh Đệ", "Cung anh chị em.", TS],
+  ["Tử Vi", "Ngũ hành cục", "Cục của lá số Tử Vi (Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6) theo can chi cung Mệnh; định chỗ sao Tử Vi và tuổi khởi đại hạn.", TS],
+  ["Tử Vi", "Chính tinh", "14 sao chính an theo vị trí Tử Vi và Thiên Phủ; phụ tinh là các sao còn lại.", TS, "Phụ tinh"],
+  ["Tử Vi", "Tứ hóa", "Bốn sao biến thành Lộc, Quyền, Khoa, Kỵ theo can năm sinh (hoặc can của vận, năm).", TS, "Tứ hóa năm sinh"],
+  ["Tử Vi", "Lộc", "Hóa Lộc: sao được hóa Lộc theo can năm, sách xem là chủ tài lộc, thuận lợi.", TS, "Hóa Lộc"],
+  ["Tử Vi", "Quyền", "Hóa Quyền: sao được hóa Quyền theo can năm, chủ quyền hành.", TS, "Hóa Quyền"],
+  ["Tử Vi", "Khoa", "Hóa Khoa: sao được hóa Khoa theo can năm, chủ danh tiếng, học hành.", TS, "Hóa Khoa"],
+  ["Tử Vi", "Hóa Kỵ", "Sao bị hóa Kỵ theo can năm, chủ trở ngại, vướng mắc.", TS],
+  ["Tử Vi", "Độ sáng", "Bảy bậc Miếu, Vượng, Đắc địa, Lợi ích, Bình hòa, Bất đắc địa, Hãm theo cung sao đứng.", TS, "Miếu", "Vượng", "Đắc địa", "Lợi ích", "Bình hòa", "Bất đắc địa", "Hãm", "Độ sáng theo bảng Toàn Thư"],
+  ["Tử Vi", "Đại hạn", "Vận 10 năm, khởi từ cung Mệnh theo số cục, đi thuận hay nghịch theo âm dương nam nữ.", TS, "ĐH", "ĐH đại hạn"],
+  ["Tử Vi", "Tiểu hạn", "Vận từng năm, khởi theo chi năm sinh, mỗi năm một cung.", TS, "TH"],
+  ["Tử Vi", "Thái Tuế", "Cung mang chi của năm đang xem.", TS, "TT"],
+  ["Tử Vi", "Lưu niên", "Các sao, tứ hóa an theo can chi của năm đang xem.", TS],
+  ["Tử Vi", "Tràng Sinh", "Vòng 12 giai đoạn (Tràng Sinh, Mộc Dục, Quan Đới, Lâm Quan, Đế Vượng, Suy, Bệnh, Tử, Mộ, Tuyệt, Thai, Dưỡng) an theo cục.", TS, "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy", "Bệnh", "Mộ", "Tuyệt", "Thai", "Dưỡng"],
+  ["Tử Vi", "Tử Vi (sao)", "Đế tinh; sách nói hóa khí là Tôn (tôn quý).", TS],
+  ["Tử Vi", "Thiên Cơ", "Hóa khí là Thiện; chủ mưu trí, biến động.", TS],
+  ["Tử Vi", "Thái Dương", "Hóa khí là Quý; chủ quan lộc, nam giới, cha.", TS],
+  ["Tử Vi", "Vũ Khúc", "Hóa khí là Tài; tài tinh.", TS],
+  ["Tử Vi", "Thiên Đồng", "Hóa khí là Phúc; phúc tinh.", TS],
+  ["Tử Vi", "Liêm Trinh", "Hóa khí là Tù; sao nhiều biến tính theo sao đi cùng.", TS],
+  ["Tử Vi", "Thiên Phủ", "Lệnh tinh, chủ kho, giữ của.", TS],
+  ["Tử Vi", "Thái Âm", "Hóa khí là Phú; chủ điền trạch, nữ giới, mẹ.", TS],
+  ["Tử Vi", "Tham Lang", "Hóa khí là Đào Hoa; chủ ham muốn, giao tiếp.", TS],
+  ["Tử Vi", "Cự Môn", "Hóa khí là Ám; chủ thị phi, ăn nói.", TS],
+  ["Tử Vi", "Thiên Tướng", "Hóa khí là Ấn; ấn tinh.", TS],
+  ["Tử Vi", "Thiên Lương", "Hóa khí là Ấm; chủ che chở, thọ.", TS],
+  ["Tử Vi", "Thất Sát", "Tướng tinh; chủ quyết liệt.", TS],
+  ["Tử Vi", "Phá Quân", "Hóa khí là Hao; chủ phá cũ, hao tán.", TS],
+  // ----- Bát Tự -----
+  ["Bát Tự", "Trụ", "Một cặp can (trên) chi (dưới) của năm, tháng, ngày hoặc giờ.", UH, "Trụ năm", "Trụ tháng", "Trụ ngày", "Trụ giờ"],
+  ["Bát Tự", "Nhật chủ", "Can của trụ ngày, đại diện cho người đó; mọi thập thần tính từ đây.", UH, "Nhật nguyên"],
+  ["Bát Tự", "Nguyệt lệnh", "Chi tháng sinh, cho biết hành nào đang vượng theo mùa.", UH],
+  ["Bát Tự", "Tàng can", "Các can ẩn trong mỗi địa chi; bản khí là can chính, còn lại là trung khí, dư khí.", UH, "Bản khí"],
+  ["Bát Tự", "Thập thần", "Mười quan hệ giữa một can và nhật chủ, theo sinh khắc và cùng hay khác âm dương.", UH],
+  ["Bát Tự", "Tỷ Kiên", "Cùng hành, cùng âm dương với nhật chủ.", UH],
+  ["Bát Tự", "Kiếp Tài", "Cùng hành, khác âm dương với nhật chủ.", UH],
+  ["Bát Tự", "Thực Thần", "Do nhật chủ sinh ra, cùng âm dương.", UH],
+  ["Bát Tự", "Thương Quan", "Do nhật chủ sinh ra, khác âm dương.", UH],
+  ["Bát Tự", "Thiên Tài", "Bị nhật chủ khắc, cùng âm dương.", UH],
+  ["Bát Tự", "Chính Tài", "Bị nhật chủ khắc, khác âm dương.", UH],
+  ["Bát Tự", "Thất Sát (Bát Tự)", "Khắc nhật chủ, cùng âm dương (còn gọi Thiên Quan).", UH, "Thiên Quan"],
+  ["Bát Tự", "Chính Quan", "Khắc nhật chủ, khác âm dương.", UH],
+  ["Bát Tự", "Thiên Ấn", "Sinh nhật chủ, cùng âm dương (còn gọi Kiêu).", UH, "Kiêu Thần"],
+  ["Bát Tự", "Chính Ấn", "Sinh nhật chủ, khác âm dương.", UH],
+  ["Bát Tự", "Đại vận", "Vận 10 năm, đi từ trụ tháng thuận hay nghịch theo năm sinh âm dương và giới tính.", UH],
+  ["Bát Tự", "Khởi vận", "Tuổi bắt đầu đại vận đầu tiên, tính từ số ngày sinh tới tiết (3 ngày = 1 năm).", UH],
+  ["Bát Tự", "Lưu niên (Bát Tự)", "Can chi của năm đang xem, xét cùng đại vận đang đi.", UH],
+  // ----- Kỳ Môn -----
+  ["Kỳ Môn", "Độn", "Dương độn từ Đông chí tới trước Hạ chí, Âm độn nửa năm còn lại; quyết định chiều bày cung.", KM, "Âm độn", "Dương độn"],
+  ["Kỳ Môn", "Cục", "Số 1–9 cho biết Mậu (Giáp ẩn) đứng cung nào ở địa bàn, theo tiết khí và nguyên.", KM],
+  ["Kỳ Môn", "Nguyên", "Mỗi tiết chia Thượng, Trung, Hạ nguyên, mỗi nguyên 5 ngày, ứng ba cục khác nhau.", KM, "Thượng nguyên", "Trung nguyên", "Hạ nguyên"],
+  ["Kỳ Môn", "Trực Phù", "Sao đứng đầu (theo tuần Giáp của giờ), dẫn thiên bàn; cũng là tên thần đầu trong bát thần.", KM, "Phù"],
+  ["Kỳ Môn", "Trực Sử", "Cửa (môn) đứng đầu theo tuần Giáp của giờ, dẫn vòng bát môn.", KM, "Sử"],
+  ["Kỳ Môn", "Bát môn", "Tám cửa Hưu, Sinh, Thương, Đỗ, Cảnh, Tử, Kinh, Khai xoay theo giờ.", KM, "Hưu", "Sinh", "Thương", "Đỗ", "Cảnh", "Tử", "Kinh", "Khai"],
+  ["Kỳ Môn", "Cửu tinh", "Chín sao Thiên Bồng, Nhuế, Xung, Phụ, Cầm, Tâm, Trụ, Nhậm, Anh gắn với 9 cung.", KM, "Thiên Bồng", "Thiên Nhuế", "Thiên Xung", "Thiên Phụ", "Thiên Cầm", "Thiên Tâm", "Thiên Trụ", "Thiên Nhậm", "Thiên Anh"],
+  ["Kỳ Môn", "Bát thần", "Tám thần Trực Phù, Đằng Xà, Thái Âm, Lục Hợp, Bạch Hổ, Huyền Vũ, Cửu Địa, Cửu Thiên.", KM, "Đằng Xà", "Thái Âm (thần)", "Bạch Hổ", "Huyền Vũ", "Cửu Địa", "Cửu Thiên"],
+  ["Kỳ Môn", "Cửu cung", "Chín cung xếp theo Lạc Thư: 4 9 2 / 3 5 7 / 8 1 6, mỗi cung ứng một quái.", KM, "Lạc Thư"],
+  ["Kỳ Môn", "Thiên bàn", "Lớp can và sao xoay theo giờ; địa bàn là lớp can đứng yên theo cục.", KM, "Địa bàn", "Thiên", "Địa"],
+  // ----- Quẻ -----
+  ["Quẻ", "Bát quái", "Tám quái Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn; mỗi quái 3 hào, ứng một hành.", MH],
+  ["Quẻ", "Thể", "Quái không có hào động, đại diện cho người hỏi.", MH],
+  ["Quẻ", "Dụng", "Quái có hào động, đại diện cho việc được hỏi.", MH],
+  ["Quẻ", "Quẻ hỗ", "Quẻ ghép từ hào 2-3-4 và 3-4-5 của quẻ chủ, xem diễn biến giữa chừng.", MH, "Hỗ"],
+  ["Quẻ", "Quẻ biến", "Quẻ có được khi đổi hào động âm thành dương hoặc ngược lại, xem kết cục.", MH, "Biến"],
+  ["Quẻ", "Quẻ chủ", "Quẻ gieo được ban đầu.", MH],
+  ["Quẻ", "Hào động", "Hào đổi âm dương; Lục Hào gọi là lão âm (6), lão dương (9).", TB],
+  ["Quẻ", "Thế", "Hào đại diện người hỏi trong Lục Hào; Ứng là hào đối diện (người, việc bên kia).", TB, "Ứng"],
+  ["Quẻ", "Lục thân", "Phụ Mẫu, Huynh Đệ, Quan Quỷ, Thê Tài, Tử Tôn: quan hệ ngũ hành của hào với hành của cung quẻ.", TB, "Quan Quỷ", "Thê Tài", "Tử Tôn"],
+  ["Quẻ", "Lục thần", "Thanh Long, Chu Tước, Câu Trần, Đằng Xà, Bạch Hổ, Huyền Vũ an theo can ngày gieo.", TB],
+  ["Quẻ", "Dụng thần", "Hào lục thân ứng với điều được hỏi (vd hỏi tiền xem Thê Tài).", TB],
+  ["Quẻ", "Nguyệt kiến", "Chi của tháng gieo, dùng xét hào vượng suy.", TB],
+  ["Quẻ", "Nhật thần", "Can chi của ngày gieo, dùng xét hào được sinh hay bị khắc.", TB],
+  ["Quẻ", "Tuần không", "Hai chi thiếu trong tuần Giáp của ngày gieo; hào gặp tuần không coi như tạm vắng.", TB],
+  ["Quẻ", "Phục thần", "Lục thân không hiện trong quẻ, tìm ẩn dưới hào của quẻ thuần cùng cung.", TB],
+  ["Quẻ", "Nạp giáp", "Phép gắn can chi vào từng hào của quẻ.", TB],
+  // ----- Chọn ngày -----
+  ["Chọn ngày", "Nghi", "Thần sát của ngày nói rằng nên làm việc này (nghi khớp).", HK, "Nghi khớp"],
+  ["Chọn ngày", "Kỵ", "Thần sát của ngày nói rằng nên tránh việc này (kỵ khớp).", HK, "Kỵ khớp"],
+  ["Chọn ngày", "Đạt lọc chặt", "Ngày có nghi khớp, không kỵ khớp, không xung tuổi, có giờ dùng được.", HK, "đạt lọc chặt (ngày + giờ)"],
+  ["Chọn ngày", "Cần xem lại", "Ngày chưa đủ điều kiện lọc chặt (thiếu nghi, có cả kỵ, hoặc thiếu tọa nhà), sách không tự chọn.", HK],
+  ["Chọn ngày", "Thập nhị trực", "12 trực Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế xoay theo ngày trong tháng tiết.", HK, "Trực"],
+  ["Chọn ngày", "Thiên Đức", "Cát thần theo tháng; ngày có Thiên Đức được sách xếp vào nhóm tốt cho nhiều việc.", HK, "Thiên Đức Hợp"],
+  ["Chọn ngày", "Nguyệt Đức", "Cát thần theo tháng, cùng nhóm với Thiên Đức.", HK, "Nguyệt Đức Hợp"],
+  ["Chọn ngày", "Thiên Ân", "Cát thần theo can chi ngày.", HK],
+  ["Chọn ngày", "Thiên Xá", "Cát thần theo mùa, mỗi mùa một ngày can chi cố định.", HK],
+  ["Chọn ngày", "Thiên Hỷ", "Cát thần theo tháng, hay được xét cho cưới hỏi.", HK],
+  ["Chọn ngày", "Mẫu Thương", "Cát thần theo mùa, hay được xét cho việc nhà, kho.", HK],
+  ["Chọn ngày", "Thiên Ất Quý Nhân", "Quý nhân định theo can ngày (hoặc can năm sinh), rơi vào hai chi; giờ có chi đó là giờ có quý nhân.", HK, "Quý nhân"],
+  ["Chọn ngày", "Tam hợp", "Ba chi cùng cục (vd Thân Tý Thìn): ngày, giờ hoặc tuổi hợp nhau theo nhóm này.", HK],
+  ["Chọn ngày", "Lục hợp", "Hai chi hợp đôi (Tý Sửu, Dần Hợi, Mão Tuất, Thìn Dậu, Tỵ Thân, Ngọ Mùi). Trong Kỳ Môn, Lục Hợp còn là một bát thần, chủ hòa hợp.", HK],
+  ["Chọn ngày", "Tỷ hòa", "Chi giờ trùng chi ngày.", HK],
+  ["Chọn ngày", "Xung mệnh", "Chi ngày xung chi năm sinh (vd Tý xung Ngọ).", HK, "Xung tuổi"],
+  ["Chọn ngày", "Thiên khắc địa xung", "Can ngày khắc can năm sinh và chi ngày xung chi năm sinh.", HK, "Thiên tỷ địa xung"],
+  ["Chọn ngày", "Nguyệt Phá", "Ngày có chi xung chi tháng tiết; hung thần lớn.", HK],
+  ["Chọn ngày", "Nguyệt Yếm", "Hung thần theo tháng.", HK],
+  ["Chọn ngày", "Hoàng đạo", "Sáu thần tốt Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh; sáu thần còn lại là hắc đạo.", HK, "Hắc đạo", "Thanh Long", "Minh Đường", "Kim Quỹ", "Bảo Quang", "Ngọc Đường", "Tư Mệnh"],
+  ["Chọn ngày", "Tọa nhà", "Hướng lưng nhà quay về (tọa sơn) theo 12 chi; việc nhà cần biết để xét xung.", HK, "Nhà tọa", "Nhà tọa (hướng lưng nhà)"],
+  ["Chọn ngày", "Điểm", "Cách hiện các mức của sách thành 0–10 cho dễ nhìn; không phải xác suất.", "KHK"],
+  ["Chọn ngày", "Kim Lâu", "Tuổi mụ chia 9 dư 1, 3, 6, 8 thì phạm (Thân, Thê, Tử, Súc); dân gian tránh cưới, làm nhà.", TV],
+  ["Chọn ngày", "Hoang Ốc", "Đếm tuổi mụ trên 6 cung (10 tuổi ở cung 1); phạm Tam Địa Sát, Ngũ Thọ Tử, Lục Hoang Ốc thì tránh làm nhà.", TV],
+  ["Chọn ngày", "Tam Tai", "Ba năm liên tiếp theo nhóm tam hợp của tuổi (vd Thân Tý Thìn gặp năm Dần, Mão, Thìn).", TV],
+  ["Chọn ngày", "Tục lệ Việt", "Các tục dân gian Việt khi chọn năm làm việc lớn, không có trong sách cổ Trung Hoa mà KHK dùng.", TV],
+];
+
+const GLOSS = new Map();
+for (const [group, term, def, src, ...alias] of GLOSS_ROWS) {
+  const e = { group, term, def, src };
+  for (const k of [term, ...alias]) GLOSS.set(k.toLowerCase(), e);
+}
+function glossFind(text) {
+  const t = (text || "").replace(/\s+/g, " ").trim().toLowerCase();
+  if (!t) return null;
+  if (GLOSS.has(t)) return GLOSS.get(t);
+  const head = t.split(/ · | – |: |\(/)[0].trim();
+  return GLOSS.get(head) || null;
+}
+
+// Gắn ⓘ: chỉ ở các chỗ là thuật ngữ (đầu cung, nhãn trụ, thập thần, cửa, nhãn lịch…), không quét cả trang.
+const GLOSS_SPOTS = [
+  ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
+  ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
+  ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
+];
+function glossText(el) {
+  // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3 && n.textContent.trim()) return n.textContent;
+    if (n.nodeType === 1 && !n.classList.contains("gl") && !n.classList.contains("han") && n.textContent.trim()) return n.textContent;
+  }
+  return "";
+}
+function glossAttach(root) {
+  for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
+    if (el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
+    let e = glossFind(glossText(el));
+    if (!e && el.matches(".tuvi ul.main li")) e = glossFind(glossText(el) === "Tử Vi" ? "Tử Vi (sao)" : glossText(el));
+    if (!e) continue;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "gl"; b.textContent = "ⓘ";
+    b.setAttribute("aria-label", `Giải thích: ${e.term}`); b.setAttribute("aria-expanded", "false");
+    b.dataset.term = e.term.toLowerCase();
+    el.append(" ", b);
+  }
+}
+
+let glossPop = null;
+function glossClose() { if (glossPop) { glossPop.btn.setAttribute("aria-expanded", "false"); glossPop.el.remove(); glossPop = null; } }
+function glossOpen(btn) {
+  const e = GLOSS.get(btn.dataset.term);
+  if (!e) return;
+  if (glossPop && glossPop.btn === btn) return glossClose();
+  glossClose();
+  const el = document.createElement("div");
+  el.className = "gl-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", e.term);
+  const t = document.createElement("strong"); t.className = "serif"; t.textContent = e.term.replace(/ \((sao|Bát Tự|thần)\)$/, "");
+  const d = document.createElement("p"); d.textContent = e.def;
+  const s = document.createElement("small"); s.textContent = `Nguồn: ${e.src}`;
+  el.append(t, d, s);
+  document.body.append(el);
+  const r = btn.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24);
+  el.style.width = w + "px";
+  el.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + window.scrollX + "px";
+  const below = r.bottom + 8 + el.offsetHeight < window.innerHeight;
+  el.style.top = (below ? r.bottom + 8 : r.top - el.offsetHeight - 8) + window.scrollY + "px";
+  btn.setAttribute("aria-expanded", "true");
+  glossPop = { el, btn };
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest && ev.target.closest("button.gl");
+  if (b) { ev.preventDefault(); ev.stopPropagation(); glossOpen(b); return; }
+  if (glossPop && !ev.target.closest(".gl-pop")) glossClose();
+}, true);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus(); } });
+window.addEventListener("resize", glossClose);
+new MutationObserver(() => { clearTimeout(glossAttach.t); glossAttach.t = setTimeout(() => glossAttach(document.querySelector("main")), 60); })
+  .observe(document.documentElement, { childList: true, subtree: true });
+
+// Trang Từ điển: tra nhanh toàn bộ thuật ngữ theo nhóm.
+function showTuDien() {
+  current = null;
+  setNav("tu-dien");
+  $("mon-title").textContent = "Từ điển";
+  $("mon-desc").textContent = "Giải nghĩa ngắn các thuật ngữ, kèm sách nguồn.";
+  $("mon-glyph").textContent = "典";
+  const form = $("form");
+  form.classList.remove("done");
+  const q = h("input", { type: "search", placeholder: "Tìm thuật ngữ…", "aria-label": "Tìm thuật ngữ" });
+  form.replaceChildren(h("label", { class: "row wide" }, h("span", {}, "Tìm"), q));
+  form.onsubmit = (e) => e.preventDefault(); form.oninput = null; form.onchange = null;
+  const groups = [...new Set(GLOSS_ROWS.map((r) => r[0]))];
+  const list = h("div", { class: "dict" });
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    list.replaceChildren(...groups.map((g) => {
+      const rows = GLOSS_ROWS.filter((r) => r[0] === g && (!s || r.slice(1).join(" ").toLowerCase().includes(s)));
+      if (!rows.length) return null;
+      return h("section", { class: "card dict-group" }, h("h3", { class: "serif" }, g),
+        h("dl", {}, rows.flatMap(([, term, def, src]) => [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")), h("dd", {}, def, h("small", {}, ` · ${src}`))])));
+    }).filter(Boolean));
+  };
+  q.addEventListener("input", draw);
+  draw();
+  $("result").replaceChildren(list);
+}
