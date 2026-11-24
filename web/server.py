@@ -46,13 +46,16 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import hom_nay as H  # noqa: E402
+import hom_nay as H
+import xem_ngay as X  # noqa: E402
 import khk_api as A  # noqa: E402
 
 mimetypes.add_type("font/woff2", ".woff2")
 
 STATIC = HERE / "static"
 API_VERSION = "1"
+# API ghép nhiều môn (không phải một CLI): tên → hàm build(payload, run).
+COMPOSITE = {"xem-ngay": X.build}
 
 
 class Config:
@@ -289,7 +292,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._authorized(query):
             raise A.ApiError(401, "UNAUTHORIZED", "thiếu hoặc sai mã truy cập (KHK_TOKEN)")
         key = path.removeprefix("/api/").strip("/")
-        if key not in A.MON:
+        if key not in A.MON and key not in COMPOSITE:
             raise A.ApiError(404, "MON_NOT_FOUND", f"không có môn '{key}'; xem GET /api/mon")
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json":
@@ -309,7 +312,10 @@ class Handler(BaseHTTPRequestHandler):
         if not self.gate.acquire(timeout=self.cfg.timeout):
             raise A.ApiError(503, "BUSY", "máy chủ đang bận, thử lại sau")
         try:
-            result = A.run_mon(key, payload, fmt, self.cfg.timeout)
+            if key in COMPOSITE:
+                result = COMPOSITE[key](payload, lambda k, pl: A.run_mon(k, pl, "json", self.cfg.timeout))
+            else:
+                result = A.run_mon(key, payload, fmt, self.cfg.timeout)
         finally:
             self.gate.release()
         status = 200 if result.get("ok") else 422
