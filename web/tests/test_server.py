@@ -107,10 +107,15 @@ def test_la_so_has_minor_stars_and_full_mode(base):
     minor = {m["vi"]: (p["branch"], m["tier"]) for p in d["chart"]["palaces"] for m in p["minor_stars"]}
     assert len(minor) == 19 and minor["Bác Sĩ"] == ("申", "TOAN_THU") and minor["Thiên Khốc"] == ("子", "TOAN_THU")
     assert d["chart"]["tuan_triet"]["triet_vi"] == ["Ngọ", "Mùi"] and d["chart"]["menh_chu"]["vi"] == "Lộc Tồn"
+    _, _, v = jreq(f"{base}/api/tu-vi", {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "vn_stars": True})
+    vn = {m["vi"]: p["branch"] for p in v["chart"]["palaces"] for m in p["minor_stars"] if m["tier"] == "SACH_VIET"}
+    assert len(vn) == 38 and vn["Đào Hoa"] == "卯" and vn["Thái Tuế"] == "午"
+    minor |= dict.fromkeys(vn)
     app = (A.REPO / "web" / "static" / "app.js").read_text(encoding="utf-8")
     assert "p.minor_stars" in app and '"Đủ sao"' in app and "p.triet" in app and "c.menh_chu" in app
+    assert "vn_stars: true" in app and '"ᵛ sách Việt"' in app and 'tier === "SACH_VIET"' in app
     gloss = (A.REPO / "web" / "static" / "glossary.js").read_text(encoding="utf-8")
-    for name in list(minor) + ["Tuần", "Triệt", "Mệnh chủ", "Thân chủ"]:
+    for name in list(minor) + ["Tuần", "Triệt", "Mệnh chủ", "Thân chủ", "ᵛ sách Việt"]:
         assert f'"{name}"' in gloss or f'"{name} (sao)"' in gloss, name
 
 

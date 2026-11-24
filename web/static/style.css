@@ -214,8 +214,12 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
   color: var(--bg); background: var(--gold); vertical-align: 1px; }
 .hoa-Lộc { background: var(--jade); } .hoa-Quyền { background: var(--violet); } .hoa-Khoa { background: var(--gold); } .hoa-Kỵ { background: var(--crimson); }
 .cung-head .tk { display: block; margin-top: 3px; text-align: right; font-style: normal; font-size: 11px; font-weight: 600; color: var(--son); }
-.tuvi .minor, .tuvi .center .chu { display: none; }
-.tuvi.full .minor { display: flex; flex-wrap: wrap; gap: 3px 10px; color: var(--faint); font-size: 12px; line-height: 1.45; }
+.tuvi .minor, .tuvi .rings, .tuvi .center .chu, .legend .vn-note { display: none; }
+.tuvi.full .minor, .tuvi.full .rings { display: flex; flex-wrap: wrap; gap: 3px 10px; color: var(--faint); font-size: 12px; line-height: 1.45; }
+.tuvi.full .rings { padding-top: 6px; border-top: 1px dashed var(--line-soft); }
+.tuvi .minor .gl-t, .tuvi .rings .gl-t { text-decoration: none; }
+.tuvi .vn sup { font-size: .8em; margin-left: 1px; line-height: 0; color: var(--azure); }
+.tuvi.full ~ .legend .vn-note { display: inline; color: var(--azure); }
 .tuvi.full .center .chu { display: block; color: var(--muted); font-size: 14px; }
 .tuvi-mode { margin: 0 0 20px; }
 .cung-foot { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; color: var(--faint); font-size: 12px; gap: 6px; }

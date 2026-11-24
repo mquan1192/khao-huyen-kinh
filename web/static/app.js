@@ -40,6 +40,7 @@ const FORMS = {
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
     { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
     { name: "secondary_aux_profiles", label: "An Khôi, Việt, Hỏa, Linh (dị bản °)", type: "checkbox" },
+    { name: "vn_stars", label: "Thêm sao theo sách Việt (ᵛ)", type: "checkbox" },
     LATE_ZI, UTC,
   ],
   "bat-tu": [
@@ -455,6 +456,9 @@ function renderTuVi(r) {
   const byBranch = Object.fromEntries(c.palaces.map((p) => [p.branch, p]));
   const sihua = Object.fromEntries((c.year_sihua || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
   const hoa = (han) => (sihua[han] ? h("i", { class: `hoa hoa-${sihua[han]}` }, sihua[han]) : null);
+  // Sao theo sách Việt mang dấu ᵛ; tên sao là chữ đầu tiên của ô để chú giải tra được.
+  const minorRow = (cls, list) => (list.length ? h("div", { class: cls }, list.map((s) =>
+    h("span", { class: s.tier === "SACH_VIET" ? "vn" : null, title: s.note || null }, s.vi, s.tier === "SACH_VIET" ? h("sup", { "aria-label": "theo sách Việt" }, "v") : null))) : null);
   const layout = [["巳", "午", "未", "申"], ["辰", null, null, "酉"], ["卯", null, null, "戌"], ["寅", "丑", "子", "亥"]];
   const grid = h("div", { class: "tuvi" });
   layout.forEach((row, ri) => row.forEach((b, ci) => {
@@ -480,7 +484,8 @@ function renderTuVi(r) {
         h("span", {}, p.can_chi_vi, p.tuan ? h("em", { class: "tk" }, "Tuần") : null, p.triet ? h("em", { class: "tk" }, "Triệt") : null)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
       h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", { class: s.profile ? "var" : null, title: s.vi }, s.vi.replace(/\s*\(.*\)$/, ""), s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null, hoa(s.han)))),
-      (p.minor_stars || []).length ? h("div", { class: "minor" }, p.minor_stars.map((s) => h("span", {}, s.vi))) : null,
+      minorRow("minor", (p.minor_stars || []).filter((s) => s.group === "tap_dieu")),
+      minorRow("rings", (p.minor_stars || []).filter((s) => s.group !== "tap_dieu")),
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
   // Gọn: chính tinh và phụ tinh chính. Đủ sao: thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ.
@@ -492,7 +497,8 @@ function renderTuVi(r) {
   mode.addEventListener("change", (e) => setFull(e.target.value === "1"));
   return h("div", {}, c.palaces.some((p) => (p.minor_stars || []).length) ? mode : null, grid, h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
-    c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null));
+    c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null,
+    c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null));
 }
 
 function renderBatTu(r) {
@@ -645,7 +651,7 @@ async function submitLaSo() {
   store.set(LASO_KEY, JSON.stringify(inp));
   const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear, utc_offset: Number(v("utc").value) || 7 };
   if (v("late").value) base.late_zi_rule = v("late").value;
-  const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true };
+  const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true, vn_stars: true };
   const box = $("result");
   box.replaceChildren(loading());
   const tv = await api("api/tu-vi", tuviIn);

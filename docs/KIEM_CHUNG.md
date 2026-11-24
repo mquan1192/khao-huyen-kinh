@@ -90,6 +90,12 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Để ngỏ: Thân chủ tuổi Tý, Ngọ; Tam Thai, Bát Tọa khi sinh tháng nhuận; phi thiên tam sát lưu niên.
 - KHK chọn: Nguyệt Đức lưu niên khởi Tý tại Tỵ (bản chép ghi tại Tý, ngờ chép sai), có ghi chú trong output.
 
+**Sao theo sách Việt** (thêm ngày 2026-11-25, `vn_stars: true`, tier `SACH_VIET`)
+- 38 sao: vòng Thái Tuế (12) và 26 tạp diệu (Đào Hoa, Cô Thần, Quả Tú, Hoa Cái, Kiếp Sát, Phá Toái, Thiên Không, Thiên Đức, Nguyệt Đức, Thiên Quan, Thiên Phúc, Lưu Hà, Thiên Trù, Lưu Niên Văn Tinh, Thiên La, Địa Võng, Thiên Tài, Thiên Thọ, Quốc Ấn, Đường Phù, Ân Quang, Thiên Quý, Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân).
+- Đã kiểm: 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt khớp cả 38 sao; một ca đếm tay trong `tests/test_sao_phu.py`.
+- **Chưa kiểm với sách in.** Nguồn là Tân Biên qua bản số hóa của Nhật Nguyệt. Khi soạn, hai bảng theo trí nhớ lệch với bản đó và đã theo bản đó, ghi dị bản: Lưu Hà can Đinh, Canh; Thiên Trù can Quý.
+- CLI mặc định tắt; trang Xem lá số bật và gắn dấu ᵛ.
+
 **Khôi Việt, Hỏa Linh** (thêm ngày 2026-11-24)
 - Bản chép Toàn Thư chỉ cho cặp cung (Khôi Việt) và cặp cung khởi (Hỏa Linh), chưa định sao nào ở cung nào.
 - Trang Xem lá số bật `secondary_aux_profiles` và gắn dấu ° cho bốn sao này:
