@@ -218,10 +218,20 @@ function showHome() {
   current = null;
   $("home").hidden = false; $("panel").hidden = true;
   setNav("");
+  showGuide(!store.get(GUIDE_KEY));
   api("api/hom-nay").then((r) => {
     if (r.ok) $("home-today").textContent = `${r.slot.date.split("-").reverse().join("/")} · năm ${r.ganzhi.year.vi} · tiết ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
   }).catch(() => {});
 }
+
+// Hướng dẫn: tự hiện lần đầu, bấm "Đã hiểu" thì ẩn; nút "Hướng dẫn" mở lại.
+const GUIDE_KEY = "khk.guide.seen";
+function showGuide(on) {
+  $("guide").hidden = !on;
+  $("guide-show").parentElement.hidden = on;
+}
+$("guide-ok").addEventListener("click", () => { store.set(GUIDE_KEY, "1"); showGuide(false); $("guide-show").focus(); });
+$("guide-show").addEventListener("click", () => { showGuide(true); $("guide").scrollIntoView({ behavior: "smooth", block: "nearest" }); $("guide-ok").focus({ preventScroll: true }); });
 
 function route() {
   const key = location.hash.slice(1) || qs.get("mon") || (EMBED ? MON[0].key : "");

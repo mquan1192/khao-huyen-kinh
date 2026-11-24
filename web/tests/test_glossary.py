@@ -51,3 +51,10 @@ def test_rows_and_lookup():
     assert found["không có thuật ngữ này"] is None
     for q in ask[:-1]:
         assert found[q], q
+
+
+def test_home_has_dismissible_guide():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert 'id="guide"' in html and 'id="guide-ok"' in html and 'id="guide-show"' in html and 'href="#tu-dien"' in html
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "GUIDE_KEY" in app and "store.set(GUIDE_KEY" in app
