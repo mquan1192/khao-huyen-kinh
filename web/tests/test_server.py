@@ -85,6 +85,22 @@ def test_api_matches_cli_output(base):
     assert d == json.loads(cli.stdout)
 
 
+def test_la_so_shows_khoi_viet_hoa_linh_as_variant(base):
+    """Trang Xem lá số bật an Khôi Việt, Hỏa Linh; sao an theo profile thứ cấp phải mang nhãn để giao diện gắn dấu °."""
+    body = {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "query_year": 2026}
+    _, _, off = jreq(f"{base}/api/tu-vi", body)
+    _, _, on = jreq(f"{base}/api/tu-vi", {**body, "secondary_aux_profiles": True})
+    marked = lambda d: {s["vi"]: p["branch"] for p in d["chart"]["palaces"] for s in p["aux_stars"] if s.get("profile")}
+    assert marked(off) == {}
+    # Canh Ngọ, giờ Mùi: Khôi Sửu, Việt Mùi (甲戊庚牛羊); Hỏa từ Sửu, Linh từ Mão đếm thuận 7 cung.
+    assert marked(on) == {"Thiên Khôi": "丑", "Thiên Việt": "未", "Hỏa Tinh": "申", "Linh Tinh": "戌"}
+    assert any("SECONDARY_AUX_PROFILE_ENABLED" in w for w in on["warnings"])
+    app = (A.REPO / "web" / "static" / "app.js").read_text(encoding="utf-8")
+    assert "secondary_aux_profiles: true" in app and "s.profile ?" in app and '"° dị bản"' in app
+    gloss = (A.REPO / "web" / "static" / "glossary.js").read_text(encoding="utf-8")
+    assert '"° dị bản"' in gloss
+
+
 @pytest.mark.parametrize("key,fmt", [("luc-hao", "text"), ("mai-hoa", "text"), ("trach-nhat", "text"), ("van-menh", "md")])
 def test_text_formats(base, key, fmt):
     s, _, d = jreq(f"{base}/api/{key}?format={fmt}", A.MON[key].vi_du)

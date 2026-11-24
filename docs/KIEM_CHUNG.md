@@ -1,12 +1,37 @@
 # Bảng kiểm chứng KHK
 
-Cập nhật 2026-11-23. Mỗi môn có bốn mục:
+Cập nhật 2026-11-24. Mỗi môn có bốn mục:
 - **Đã kiểm**: có bằng chứng chạy lại được, kèm test hoặc lệnh.
 - **Nhận định / dị bản**: chỗ sách mơ hồ hoặc các phái khác nhau.
 - **KHK chọn**: phương án đang dùng và lý do. Đổi được về sau.
 - **Chưa làm**.
 
 Ranh giới chung của KHK: chỉ áp dụng quy tắc truyền thống (TRADITIONAL_RULE), không phán đoán tương lai, không tự kết luận.
+
+## Rà soát độc lập ngày 2026-11-24
+
+Cách làm: viết lại công thức bằng tay trong một script riêng (không dùng mã của KHK, không dùng thư viện ngoài), rồi so với output của CLI.
+
+| Phần | Cách kiểm | Kết quả |
+|---|---|---|
+| Tử Vi: Mệnh, Thân, Cục, 14 chính tinh | Tính lại 144 lá số mẫu | 144/144 khớp |
+| Trụ ngày | Tính từ số ngày Julius | 144/144 khớp |
+| Tử Vi: một lá số đầy đủ | Soát tay 18 phụ tinh, tứ hóa, vòng Tràng Sinh, đại hạn, tiểu hạn | Khớp |
+| Bát Tự | Soát tay 4 trụ, tàng can, thập thần, khởi vận (21,64 ngày chia 3) | Khớp |
+| Lục Hào, Mai Hoa | Soát tay một quẻ mỗi môn (Phong → Tùy; Cổ → Đại Súc) | Khớp |
+| Trạch Nhật | Soát tay 10 ngày tháng 12/2026 | Khớp |
+| Kỳ Môn | Soát tay cục của một giờ | Khớp |
+| Âm lịch | 14 ngày Tết (có 1985, 2007, 2030) và 6 tháng nhuận | Khớp |
+| Thẻ cổ thư | Đọc lại bản dịch 45 thẻ so với nguyên văn | Ý đúng; chỉnh câu chữ 2 thẻ (`tv_hoa_ky`, `tv_thien_dieu`) |
+
+**Chưa làm**: đối chiếu chéo với lunar-python và iztro trong đợt này (cần anh Quân cho phép cài thư viện ngoài).
+
+**Chỗ còn mỏng** (không phải lỗi tính, là phạm vi chưa phủ)
+- Tử Vi mới có 14 chính tinh và khoảng 18 phụ tinh. Sách Việt thường dùng trên 100 sao.
+- Bát Tự chưa có nạp âm, vòng trường sinh, hợp xung hình hại, thần sát, tuần không.
+- Lá số Tử Vi chưa nhận người sinh trước 1968.
+- Chưa hiệu chỉnh giờ mặt trời thực.
+- Thẻ cổ thư mới 45 thẻ.
 
 ## Lịch và tiết khí (`skills/khk-lich`)
 
@@ -28,6 +53,11 @@ Ranh giới chung của KHK: chỉ áp dụng quy tắc truyền thống (TRADIT
 - Lệch 2 tháng, đều cách mép một ngày: 2072-12 (vn_lunar đặt mùng 1 vào 10/12, JPL ra 9/12) và 2085-10 (vn_lunar 18/10, JPL 19/10).
 - Đặt cùng múi UTC+8 thì khớp lunar-python 48.484/48.547 ngày. 63 ngày lệch nằm ở 4 tháng có giờ Sóc sát nửa đêm.
 - Phần chênh với lịch Trung Quốc ở múi giờ gốc là do múi giờ (ví dụ Tết 1985 và 2007).
+
+**Trước 1968** (thêm ngày 2026-11-24)
+- Miền Bắc dùng lịch theo múi UTC+8 tới hết 1967. `solar_to_lunar_pre1968` tính 1900–1967 theo UTC+8, profile `VN_AMLICH_UTC8_1900_1967_V1`.
+- Đã kiểm 20 ngày Tết trong khoảng này theo trí nhớ về lịch đã in, chưa đối chiếu với bảng JPL.
+- Hiện chỉ trang Chọn ngày dùng (để lấy năm âm của tuổi). Output có cảnh báo `LUNAR_PRE1968_UTC8`.
 
 **Nhận định của em**
 - Thuật toán Hồ Ngọc Đức đủ dùng cho người sinh từ 1968 tới nay. Hai tháng lệch đều sau năm 2070.
@@ -53,6 +83,14 @@ Ranh giới chung của KHK: chỉ áp dụng quy tắc truyền thống (TRADIT
 
 **KHK chọn**: giữ bảng Toàn Thư, có cảnh báo `TU_HOA_VARIANT` (anh Quân đã chốt ngày 2026-11-21).
 
+**Khôi Việt, Hỏa Linh** (thêm ngày 2026-11-24)
+- Bản chép Toàn Thư chỉ cho cặp cung (Khôi Việt) và cặp cung khởi (Hỏa Linh), chưa định sao nào ở cung nào.
+- Trang Xem lá số bật `secondary_aux_profiles` và gắn dấu ° cho bốn sao này:
+  - Khôi Việt theo câu quyết cũ 甲戊庚牛羊 (profile `OLD_VERSE_ORDERED_PRACTITIONER_V1`).
+  - Hỏa Linh đếm thuận từ cung khởi theo giờ sinh (profile `REINTERPRETED_HOUR_ADVANCE_SECONDARY_V1`).
+- Dị bản: sách Việt (Tân Biên) an Khôi Việt can Canh, Tân ở Ngọ, Dần; Linh Tinh đếm nghịch với dương nam, âm nữ. KHK chưa làm bản này.
+- CLI mặc định vẫn tắt, để output gốc chỉ chứa phần có nguyên văn.
+
 ## Lục Hào (`skills/khk-luc-hao`)
 
 **Đã kiểm**
@@ -76,11 +114,19 @@ Ranh giới chung của KHK: chỉ áp dụng quy tắc truyền thống (TRADIT
 - So với swisseph thật: 8.372/8.372 cặp (việc, ngày) giống nhau, đợt kiểm khi làm PR #10.
 - Kiểm lại ngày 2026-11-23 với việc 嫁娶 và 祭祀, trên hai năm 1975 và 2045: kết quả giống hệt nhau (so md5 toàn bộ output).
 
+**Giờ hoàng đạo** (web, thêm ngày 2026-11-24)
+- Công thức 12 thần theo chi ngày (青龍 khởi Thân với ngày Tý, Ngọ; rồi Tuất, Tý, Dần, Thìn, Ngọ) khớp 47/48 ô của bảng 六十日時辰定局 (協紀辨方書 卷32) đã chép trong `artifact/`.
+- Ô còn lại (ngày 庚申, giờ 未): bản chép thiếu chữ 玉堂, không mâu thuẫn với công thức. Test: `web/tests/test_xem_ngay.py`.
+
+**Lớp tục lệ Việt** (web): Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian, không có trong 協紀辨方書. Giao diện tách riêng, không cộng vào điểm.
+
+**Nhận định của em**: mức "Khá" (5–6 điểm) gần như không xuất hiện với các việc không phải làm nhà, vì thang điểm chỉ là cách hiện ba mức của sách.
+
 ## Thẻ cổ thư (`knowledge`)
 
 **Đã kiểm**: 45/45 thẻ khớp nguyên văn bản online (`cards.py --verify-online`).
 
-**Chưa làm**: bản dịch tiếng Việt chưa được người hiệu đính (`reviewed: false`).
+**Chưa làm**: bản dịch tiếng Việt chưa được người hiệu đính (`reviewed: false`). Ngày 2026-11-24 đã đọc lại cả 45 thẻ và chỉnh câu chữ 2 thẻ, nhưng đó vẫn là máy tự soát.
 
 ## Kỳ Môn Độn Giáp (`skills/khk-tam-thuc`)
 

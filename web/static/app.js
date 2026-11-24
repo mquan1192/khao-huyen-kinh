@@ -39,6 +39,7 @@ const FORMS = {
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
     { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    { name: "secondary_aux_profiles", label: "An Khôi, Việt, Hỏa, Linh (dị bản °)", type: "checkbox" },
     LATE_ZI, UTC,
   ],
   "bat-tu": [
@@ -479,13 +480,14 @@ function renderTuVi(r) {
     grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
       h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""), h("span", {}, p.can_chi_vi)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
-      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", {}, s.vi, hoa(s.han)))),
+      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", { class: s.profile ? "var" : null }, s.vi, s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null, hoa(s.han)))),
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
   return h("div", {}, grid, h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế năm xem"),
     h("span", {}, h("i", { class: "hoa hoa-Lộc" }, "Lộc"), h("i", { class: "hoa hoa-Quyền" }, "Quyền"), h("i", { class: "hoa hoa-Khoa" }, "Khoa"), h("i", { class: "hoa hoa-Kỵ" }, "Kỵ")),
-    h("span", {}, "Độ sáng theo bảng Toàn Thư")));
+    h("span", {}, "Độ sáng theo bảng Toàn Thư"),
+    c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null));
 }
 
 function renderBatTu(r) {
@@ -634,7 +636,7 @@ async function submitLaSo() {
   store.set(LASO_KEY, JSON.stringify(inp));
   const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear, utc_offset: Number(v("utc").value) || 7 };
   if (v("late").value) base.late_zi_rule = v("late").value;
-  const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap };
+  const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true };
   const box = $("result");
   box.replaceChildren(loading());
   const tv = await api("api/tu-vi", tuviIn);

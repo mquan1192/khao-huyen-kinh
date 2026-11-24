@@ -97,6 +97,10 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) có nút ⓘ nhỏ cạnh chữ; chạm vào mới hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
+## Lá số: Khôi, Việt, Hỏa, Linh có dấu °
+
+Trang "Xem lá số" gửi `secondary_aux_profiles: true` cho `api/tu-vi`. Bốn sao Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh được an theo cách thông dụng và mang dấu ° (dị bản), vì bản chép Toàn Thư chỉ cho cặp cung. Chi tiết và dị bản sách Việt: `docs/KIEM_CHUNG.md`. Trang môn "Tử Vi Đẩu Số" có ô chọn riêng, mặc định tắt.
+
 ## Mật mã gia đình 6 số
 
 Đặt `KHK_TOKEN` là 6 chữ số trong file cấu hình lúc chạy (xem mục Phòng vệ). Web hiện ô mật mã; gõ đủ 6 số là tự mở, trình duyệt nhớ, lần sau không hỏi. Mã 6 số chỉ có 1 triệu tổ hợp, nên máy chủ khóa IP nào nhập sai 5 lần trong 15 phút (khóa 15 phút): dò hết mất trên 5 năm cho mỗi IP. Sau reverse proxy phải bật `KHK_TRUST_PROXY=1`, nếu không cả nhà dùng chung IP của proxy và một người nhập sai sẽ khóa cả nhà. Muốn chặt hơn thì dùng mã dài hơn hoặc đặt sau Cloudflare Access.
