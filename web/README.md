@@ -95,7 +95,7 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 ## Chú giải ⓘ và Từ điển
 
-Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) có nút ⓘ nhỏ cạnh chữ; chạm vào mới hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
+Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, bốn trụ, chip) thì chữ có gạch chấm và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
 ## Lá số: Khôi, Việt, Hỏa, Linh có dấu °
 
@@ -123,7 +123,8 @@ Fail2ban (tùy chọn, chặn ở tường lửa IP bị khóa nhiều lần): f
 
 ## Giao diện và thẻ "Hôm nay theo KHK"
 
-- Hai giao diện: **Đêm sao** (tối) và **Trăng giấy** (sáng). Nút ở góc phải đổi Tự động → Sáng → Tối, trình duyệt nhớ lựa chọn. Ép từ ngoài bằng `?theme=dark` hoặc `?theme=light` (tiện khi nhúng iframe theo màu dashboard). Người bật "giảm chuyển động" sẽ không thấy hiệu ứng quay, lấp lánh.
+- Hai giao diện: tối (mực đêm) và sáng (giấy dó). Nút ở góc phải đổi Tự động → Sáng → Tối, trình duyệt nhớ lựa chọn. Ép từ ngoài bằng `?theme=dark` hoặc `?theme=light` (tiện khi nhúng iframe theo màu dashboard).
+- Nguyên tắc trình bày (từ 25/11/2026): mặt phẳng, nét kẻ mảnh, một màu nhấn vàng đồng và dấu son; không dải màu chuyển, không viền phát sáng, không kính mờ. Khoảng cách theo nhịp 8 đến 12 px trong một nhóm, 24 px giữa các nhóm, 40 px giữa các phần. Chuyển động duy nhất là lõi âm dương xoay trong biểu tượng bát quái (tắt khi người dùng bật "giảm chuyển động"). Chữ trên giao diện chỉ giữ thứ cần để dùng; phần giải thích nằm ở chú giải và mục "Cách dùng". `fx.css`, `fx.js` chỉ còn giữ cho tương thích.
 - Font tự chứa trong `static/fonts/` (Cormorant Garamond, Be Vietnam Pro, giấy phép OFL), không gọi Google Fonts.
 - Thẻ nhỏ để nhúng: `hom-nay.html` (ví dụ `<iframe src="https://<máy-chủ-KHK>/hom-nay.html?theme=dark">`). Thẻ tự tải lại khi sang canh giờ mới; `?gon=1` bỏ lưới cửu cung cho ô thấp. Nút "Gieo quẻ giờ này" hiện quẻ Mai Hoa theo giờ, nút "Mở Khảo Huyền Kinh" mở bản đầy đủ ở tab mới.
 - Tính sẵn mỗi canh giờ (đỡ tốn CPU khi nhiều người mở): `1 1-23/2 * * * python web/hom_nay.py --output /var/lib/khk/hom-nay.json` (phút 1 của mỗi giờ lẻ, tức đầu mỗi canh giờ) rồi đặt `KHK_HOM_NAY_FILE=/var/lib/khk/hom-nay.json`. Không có file thì máy chủ tự tính và nhớ trong canh giờ.

@@ -126,8 +126,7 @@ async function todayLine() {
   try {
     const r = await api("api/hom-nay");
     if (!r.ok) return;
-    const el = $("today-line");
-    el.replaceChildren(h("span", { class: "today-line" }, `Năm ${r.ganzhi.year.vi} · tiết ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`));
+    $("today-line").textContent = `${r.ganzhi.year.vi} · ${r.solar_term.current.vi}`;
   } catch { /* không có thì thôi */ }
 }
 
@@ -210,7 +209,7 @@ function setupPin() {
     }
     let code = "";
     try { code = ((await res.json()).error || {}).message || ""; } catch { /* bỏ qua */ }
-    msg.textContent = res && res.status === 429 ? code : "Sai mật mã, anh/chị thử lại nhé.";
+    msg.textContent = res && res.status === 429 ? code : "Sai mật mã.";
     input.value = ""; paint();
     form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     input.focus();
@@ -229,13 +228,13 @@ function showHome() {
   current = null;
   $("home").hidden = false; $("panel").hidden = true;
   setNav("");
-  showGuide(!store.get(GUIDE_KEY));
+  showGuide(false);
   api("api/hom-nay").then((r) => {
-    if (r.ok) $("home-today").textContent = `${r.slot.date.split("-").reverse().join("/")} · năm ${r.ganzhi.year.vi} · tiết ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
+    if (r.ok) $("home-today").textContent = `${r.slot.date.split("-").reverse().slice(0, 2).join("/")} · ${r.ganzhi.year.vi} · ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
   }).catch(() => {});
 }
 
-// Hướng dẫn: tự hiện lần đầu, bấm "Đã hiểu" thì ẩn; nút "Hướng dẫn" mở lại.
+// Hướng dẫn: mặc định ẩn cho gọn; nút "Cách dùng" mở, "Đóng" ẩn.
 const GUIDE_KEY = "khk.guide.seen";
 function showGuide(on) {
   $("guide").hidden = !on;
@@ -410,7 +409,7 @@ function showError(box, r) {
 function warnings(r) {
   const w = r.warnings || [];
   if (!w.length) return null;
-  return h("details", { class: "warn" }, h("summary", {}, `Lưu ý nguồn và quy ước (${w.length})`),
+  return h("details", { class: "warn" }, h("summary", {}, `Ghi chú nguồn (${w.length})`),
     h("ul", {}, w.map((x) => h("li", {}, typeof x === "string" ? x : JSON.stringify(x)))));
 }
 
@@ -461,13 +460,11 @@ function renderTuVi(r) {
   layout.forEach((row, ri) => row.forEach((b, ci) => {
     if (b === null) {
       if (ri === 1 && ci === 1) {
-        const ring = document.getElementById("ring-tpl").content.firstElementChild.cloneNode(true);
-        grid.append(h("div", { class: "center" }, ring,
-          h("strong", {}, "Lá số Tử Vi"),
-          h("div", {}, `Âm lịch ${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} năm ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
+        grid.append(h("div", { class: "center" },
+          h("strong", {}, `${r.calendar.lunar.day}/${r.calendar.lunar.month}${r.calendar.lunar.is_leap_month ? " nhuận" : ""} ${r.calendar.lunar.year_can_chi_vi}, giờ ${r.calendar.hour_branch_vi}`),
           h("div", {}, `Mệnh ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi} · ${c.cuc.name_vi}`),
-          h("div", {}, (c.year_sihua || []).map((s) => h("span", {}, s.star_vi, h("i", { class: `hoa hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", "")), " "))),
-          hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} ${hz.year_can_chi_vi} · ${hz.nominal_age_tuoi_mu} tuổi · đại hạn ${hz.dai_han.age_start}–${hz.dai_han.age_end} ở ${hz.dai_han.palace_vi} · tiểu hạn ${hz.tieu_han.palace_vi} · Thái Tuế ${hz.luu_nien.thai_tue_palace_vi}`) : null));
+          h("div", { class: "sihua" }, (c.year_sihua || []).map((s) => h("span", {}, s.star_vi, h("i", { class: `hoa hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", ""))))),
+          hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} · ${hz.nominal_age_tuoi_mu} tuổi${hz.dai_han && hz.dai_han.palace_vi ? ` · đại hạn ${hz.dai_han.palace_vi}` : ""}${hz.tieu_han ? ` · tiểu hạn ${hz.tieu_han.palace_vi}` : ""}`) : null));
       }
       return;
     }
@@ -480,13 +477,11 @@ function renderTuVi(r) {
     grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
       h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""), h("span", {}, p.can_chi_vi)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
-      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", { class: s.profile ? "var" : null }, s.vi, s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null, hoa(s.han)))),
+      h("div", { class: "aux" }, p.aux_stars.map((s) => h("span", { class: s.profile ? "var" : null, title: s.vi }, s.vi.replace(/\s*\(.*\)$/, ""), s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null, hoa(s.han)))),
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
   return h("div", {}, grid, h("p", { class: "legend" },
-    h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế năm xem"),
-    h("span", {}, h("i", { class: "hoa hoa-Lộc" }, "Lộc"), h("i", { class: "hoa hoa-Quyền" }, "Quyền"), h("i", { class: "hoa hoa-Khoa" }, "Khoa"), h("i", { class: "hoa hoa-Kỵ" }, "Kỵ")),
-    h("span", {}, "Độ sáng theo bảng Toàn Thư"),
+    h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
     c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null));
 }
 
@@ -503,15 +498,18 @@ function renderBatTu(r) {
       h("span", { class: `big el-${p.stem_element}` }, p.stem), h("span", { class: "el" }, p.stem_element),
       h("span", { class: `big el-${p.branch_element}` }, p.branch), h("span", { class: "el" }, p.branch_element),
       h("span", { class: "vi" }, p.vi),
-      h("div", { class: "hidden" }, p.hidden_stems.map((s) => h("span", {}, h("b", { class: `glyph el-${s.element}` }, s.stem), ` ${s.ten_god ? s.ten_god.vi : ""}${s.main_qi ? " · bản khí" : ""}`))));
+      h("div", { class: "hidden" }, p.hidden_stems.map((s) => h("span", { class: s.main_qi ? "main-qi" : null, title: s.main_qi ? "bản khí" : null },
+        h("b", { class: `glyph el-${s.element}` }, s.stem), h("small", {}, s.ten_god ? s.ten_god.vi : "")))));
   }));
   const dayun = h("div", { class: "dayun" }, (dy.pillars || []).map((p) =>
     h("div", { class: "step" + (p.ganzhi === ln.dayun_in_effect_mid_year ? " now" : "") },
       h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi · ${p.stem_ten_god ? p.stem_ten_god.vi : ""}`))));
+  const mq = (P.month.hidden_stems || []).find((x) => x.main_qi);
+  const monthGod = mq && mq.ten_god ? mq.ten_god.vi : r.month_command.month_ten_god;
   return h("div", {},
-    summary(`Nhật chủ ${r.day_master.stem} (${r.day_master.polarity} ${r.day_master.element}). Nguyệt lệnh ${r.month_command.month_ten_god}. Khởi vận ${dy.start_age_vi || ""}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}.`),
+    summary(`Nhật chủ ${r.day_master.stem} ${r.day_master.polarity} ${r.day_master.element} · nguyệt lệnh ${monthGod} · khởi vận ${(dy.start_age_vi || "").replace(/\s*\(.*\)$/, "")}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}`),
     pillars, h("div", { class: "divider" }, "Đại vận"), dayun,
-    ln.year ? summary(`Lưu niên ${ln.year} ${ln.ganzhi}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""}, đại vận giữa năm ${ln.dayun_in_effect_mid_year}. Vượng nhược, hỷ kỵ: KHK không tự định.`) : null);
+    ln.year ? summary(`Năm ${ln.year} ${ln.ganzhi}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""} · đại vận ${ln.dayun_in_effect_mid_year}`) : null);
 }
 
 function renderLich(r) {
@@ -592,7 +590,7 @@ function showLaSo() {
   current = null;
   setNav("la-so");
   $("mon-title").textContent = "Xem lá số";
-  $("mon-desc").textContent = "Nhập ngày giờ sinh một lần, xem cả Tử Vi, Bát Tự và vận năm.";
+  $("mon-desc").textContent = "";
   $("mon-glyph").textContent = "命";
   const form = $("form");
   form.classList.remove("done");
