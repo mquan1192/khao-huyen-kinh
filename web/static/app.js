@@ -172,7 +172,7 @@ async function boot() {
   if (!list.ok) { if (list.error && list.error.code === "UNAUTHORIZED") return showAuth(); return showError($("result"), list); }
   MON = list.mon;
   const nav = $("nav");
-  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"));
+  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"));
   for (const m of MON) nav.append(h("a", { href: `#${m.key}`, "data-key": m.key }, m.ten));
   window.addEventListener("hashchange", route);
   route();
@@ -208,7 +208,11 @@ function setupPin() {
   input.addEventListener("input", () => { if (/^\d{6}$/.test(input.value)) tryPin(); });
 }
 
-function setNav(key) { for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === key); }
+function setNav(key) {
+  for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === key);
+  const on = $("nav").querySelector(".on"); // màn hẹp: kéo mục đang mở vào tầm nhìn
+  if (on) $("nav").scrollLeft = Math.max(0, on.offsetLeft - ($("nav").clientWidth - on.offsetWidth) / 2);
+}
 
 function showHome() {
   current = null;
@@ -225,6 +229,7 @@ function route() {
   if (key === "") return showHome();
   if (key === "la-so") return showLaSo();
   if (key === "chon-ngay") return showChonNgay();
+  if (key === "tu-dien") return showTuDien();
   const mon = MON.find((m) => m.key === key) || MON[0];
   current = mon;
   setNav(mon.key);
