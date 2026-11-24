@@ -56,6 +56,7 @@ Input:
 - `query_year` (năm âm lịch) là tùy chọn, dùng để lấy đại hạn, tiểu hạn, lưu niên và Đẩu Quân.
 - Giờ sinh không chắc: chạy riêng cho từng giờ ứng viên rồi so sánh, không chọn giùm.
 - `secondary_aux_profiles` (mặc định `false`): chỉ bật khi người dùng muốn xem vị trí Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh theo profile thứ cấp. Mặc định CLI chỉ báo cặp cung theo nguyên văn Toàn Thư.
+- `vn_stars` (mặc định `false`): bật khi người dùng muốn lá số đủ sao kiểu sách Việt. CLI an thêm 38 sao lớp `SACH_VIET` (vòng Thái Tuế, Đào Hoa, Cô Thần, Quả Tú, Ân Quang, Thiên Quý, Thiên Quan, Thiên Phúc...). Các sao này không có bài an trong Toàn Thư; khi luận phải nói rõ là theo sách Việt, và đọc `note` nếu có (chỗ sách Trung Hoa an khác).
 - Không cần cài thêm gì: chỉ dùng thư viện chuẩn của Python 3.10+ và engine trong `artifact/ENGINE`.
 
 Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đúng các câu trong `ask_user` rồi chạy lại.
@@ -67,7 +68,7 @@ Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đ
 | `chart.menh / than / cuc` | Cung Mệnh, cung Thân (cư cung nào), Cục |
 | `chart.year_sihua` | Tứ hóa năm sinh |
 | `chart.palaces[]` | 12 cung: can chi, chính tinh, phụ tinh (kèm hóa và `brightness` 7 bậc theo Toàn Thư), Tràng Sinh, đại hạn, `tam_phuong_tu_chinh` |
-| `chart.palaces[].minor_stars` | Tạp diệu và vòng Bác Sĩ, an ngoài engine bởi `sao_phu.py`. Mỗi sao có `tier` (lớp nguồn): `TOAN_THU` là có bài an trong Toàn Thư quyển 2 |
+| `chart.palaces[].minor_stars` | Tạp diệu và vòng Bác Sĩ, an ngoài engine bởi `sao_phu.py`. Mỗi sao có `tier` (lớp nguồn): `TOAN_THU` là có bài an trong Toàn Thư quyển 2; `SACH_VIET` (chỉ khi bật `vn_stars`) là theo Tân Biên |
 | `chart.palaces[].tuan / triet` | Cung có Tuần (旬中空亡), Triệt (截路空亡); tóm tắt ở `chart.tuan_triet` |
 | `chart.menh_chu / than_chu` | Mệnh chủ, Thân chủ. `than_chu.resolved = false` (tuổi Tý, Ngọ): nguyên văn gộp Hỏa Linh, phải nói là để ngỏ |
 | `chart.minor_star_profile` | Nguồn từng lớp sao, nguyên văn bài an (`verses`), các sao chưa an (`unresolved`) |

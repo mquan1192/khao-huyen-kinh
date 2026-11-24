@@ -192,12 +192,13 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         "utc_offset": utc_offset, "query_year": query_year,
         "birth_time_uncertainty_minutes": int(raw.get("birth_time_uncertainty_minutes", 0) or 0),
         "secondary_aux_profiles": _secondary_flag(raw.get("secondary_aux_profiles", False)),
+        "vn_stars": _secondary_flag(raw.get("vn_stars", False), "vn_stars"),
     }
 
 
-def _secondary_flag(v: Any) -> bool:
+def _secondary_flag(v: Any, name: str = "secondary_aux_profiles") -> bool:
     if not isinstance(v, bool):
-        raise InputError("INVALID_INPUT", "secondary_aux_profiles must be true/false")
+        raise InputError("INVALID_INPUT", f"{name} must be true/false")
     return v
 
 
@@ -342,10 +343,14 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
 
     # Tạp diệu, vòng Bác Sĩ, Tuần Triệt, Mệnh chủ, Thân chủ: ngoài engine, có nhãn nguồn từng sao.
     minor = sp.place(year_stem=lunar.year_stem, year_branch=lunar.year_branch, lunar_day=lunar.day,
-                     is_leap=lunar.is_leap, sex=n["sex"], ming=ming, palace_branch=dict(s["十二宮"]), aux=aux)
+                     is_leap=lunar.is_leap, sex=n["sex"], ming=ming, palace_branch=dict(s["十二宮"]), aux=aux,
+                     vn=n["vn_stars"], lunar_month=lunar.month, hour_branch=hour_branch, shen=shen)
     minor_by_branch: dict[str, list[dict[str, Any]]] = {b: [] for b in BRANCHES}
     for st in minor["stars"]:
-        minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier")})
+        minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier", "note") if k in st})
+    if n["vn_stars"]:
+        warnings.append("VN_STARS_ENABLED: các sao có tier SACH_VIET an theo sách Việt (Tân Biên), không có bài an trong "
+                        "Toàn Thư; khi luận phải nói rõ lớp nguồn")
     if minor["unresolved"]:
         warnings.append("MINOR_STARS_UNRESOLVED: " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
 
@@ -395,7 +400,9 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "brightness_profile": {"profile": qb.PROFILE_ID, **qb.SOURCE,
                                "scale": "7 bậc: Miếu, Vượng, Đắc địa, Lợi ích, Bình hòa, Bất đắc địa, Hãm"},
         "aux_unresolved": s["輔曜神煞四化"].get("unresolved", []),
-        "minor_star_profile": {"profile": sp.PROFILE_ID, "tiers": sp.SOURCES, "verses": sp.VERSES,
+        "minor_star_profile": {"profile": sp.PROFILE_ID, "vn_stars": n["vn_stars"],
+                               "tiers": {k: v for k, v in sp.SOURCES.items() if k == "TOAN_THU" or n["vn_stars"]},
+                               "verses": sp.VERSES,
                                "unresolved": minor["unresolved"]},
     }
 

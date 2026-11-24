@@ -99,7 +99,7 @@ Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát 
 
 ## Lá số: chế độ Gọn và Đủ sao
 
-Trên lá số Tử Vi có nút chuyển **Gọn / Đủ sao** (trình duyệt nhớ lựa chọn). Gọn chỉ hiện chính tinh và phụ tinh chính. Đủ sao hiện thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ (`chart.palaces[].minor_stars`). Nhãn Tuần, Triệt luôn hiện ở góc cung.
+Trên lá số Tử Vi có nút chuyển **Gọn / Đủ sao** (trình duyệt nhớ lựa chọn). Gọn chỉ hiện chính tinh và phụ tinh chính. Đủ sao hiện thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ (`chart.palaces[].minor_stars`). Nhãn Tuần, Triệt luôn hiện ở góc cung. Trang này gọi API với `vn_stars: true`; sao theo sách Việt (không có bài an trong Toàn Thư) mang dấu ᵛ, hai vòng Bác Sĩ và Thái Tuế nằm ở dòng riêng cuối cung.
 
 ## Lá số: Khôi, Việt, Hỏa, Linh có dấu °
 

@@ -3,6 +3,7 @@
    Tự gắn ⓘ vào các chỗ có thuật ngữ sau mỗi lần vẽ kết quả; trang #tu-dien liệt kê toàn bộ. */
 "use strict";
 
+const SV = "Tử Vi Đẩu Số Tân Biên (sách Việt)";
 const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK = "Hiệp Kỷ Biện Phương Thư",
   MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
 
@@ -77,6 +78,46 @@ const GLOSS_ROWS = [
   ["Tử Vi", "Thiên Khốc", "An theo chi năm sinh, khởi Tý tại Ngọ đi nghịch. Sách xếp là ác diệu, chủ buồn phiền; ở Sửu, Mão, Thân thì đỡ.", TS],
   ["Tử Vi", "Thiên Hư", "An theo chi năm sinh, khởi Tý tại Ngọ đi thuận. Sách xếp cùng Thiên Khốc là ác diệu, chủ buồn phiền.", TS],
   ["Tử Vi", "Giải Thần", "An theo chi năm sinh, khởi Tý tại Tuất đi nghịch (trùng cung Phượng Các). Toàn Thư chỉ cho cách an, không luận riêng.", TS],
+  ["Tử Vi", "ᵛ sách Việt", "Sao không có bài an trong Toàn Thư cho lá số gốc; an theo sách Việt (Tử Vi Đẩu Số Tân Biên). KHK chưa đối chiếu bản in.", SV, "Sách Việt"],
+  ["Tử Vi", "Vòng Thái Tuế", "12 sao an theo chi năm sinh, đi thuận từ cung mang chi năm sinh. Toàn Thư chỉ an Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù theo năm đang xem.", SV],
+  ["Tử Vi", "Thái Tuế (sao)", "Đầu vòng Thái Tuế: ở cung mang chi năm sinh.", SV],
+  ["Tử Vi", "Thiếu Dương", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 2.", SV],
+  ["Tử Vi", "Tang Môn", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 3.", SV],
+  ["Tử Vi", "Thiếu Âm", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 4.", SV],
+  ["Tử Vi", "Quan Phù", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 5.", SV],
+  ["Tử Vi", "Tử Phù", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 6.", SV],
+  ["Tử Vi", "Tuế Phá", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 7, đối cung Thái Tuế.", SV],
+  ["Tử Vi", "Long Đức", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 8.", SV],
+  ["Tử Vi", "Bạch Hổ (sao)", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 9.", SV],
+  ["Tử Vi", "Phúc Đức (sao)", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 10. Khác cung Phúc Đức.", SV],
+  ["Tử Vi", "Điếu Khách", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 11.", SV],
+  ["Tử Vi", "Trực Phù (sao)", "Vòng Thái Tuế (theo chi năm sinh, đi thuận): cung thứ 12.", SV],
+  ["Tử Vi", "Thiên Đức (sao)", "An theo chi năm sinh: năm Tý ở Dậu, đi thuận. Toàn Thư an sao này theo năm đang xem.", SV],
+  ["Tử Vi", "Nguyệt Đức (sao)", "An theo chi năm sinh: năm Tý ở Tỵ, đi thuận. Toàn Thư an sao này theo năm đang xem.", SV],
+  ["Tử Vi", "Thiên Không", "Sao của sách Việt, ở cung liền sau cung Thái Tuế theo chiều thuận. Khác sao 天空 của Toàn Thư, ở KHK ghi là Địa Không.", SV],
+  ["Tử Vi", "Cô Thần", "An theo chi năm sinh: Hợi Tý Sửu ở Dần; Dần Mão Thìn ở Tỵ; Tỵ Ngọ Mùi ở Thân; Thân Dậu Tuất ở Hợi.", SV],
+  ["Tử Vi", "Quả Tú", "An theo chi năm sinh: Hợi Tý Sửu ở Tuất; Dần Mão Thìn ở Sửu; Tỵ Ngọ Mùi ở Thìn; Thân Dậu Tuất ở Mùi.", SV],
+  ["Tử Vi", "Đào Hoa", "An theo tam hợp chi năm sinh: Thân Tý Thìn ở Dậu; Tỵ Dậu Sửu ở Ngọ; Dần Ngọ Tuất ở Mão; Hợi Mão Mùi ở Tý.", SV],
+  ["Tử Vi", "Hoa Cái", "An theo tam hợp chi năm sinh: Thân Tý Thìn ở Thìn; Tỵ Dậu Sửu ở Sửu; Dần Ngọ Tuất ở Tuất; Hợi Mão Mùi ở Mùi.", SV],
+  ["Tử Vi", "Kiếp Sát", "An theo tam hợp chi năm sinh: Thân Tý Thìn ở Tỵ; Tỵ Dậu Sửu ở Dần; Dần Ngọ Tuất ở Hợi; Hợi Mão Mùi ở Thân.", SV],
+  ["Tử Vi", "Phá Toái", "An theo chi năm sinh: Tý Ngọ Mão Dậu ở Tỵ; Thìn Tuất Sửu Mùi ở Sửu; Dần Thân Tỵ Hợi ở Dậu.", SV],
+  ["Tử Vi", "Thiên Quan (sao)", "An theo can năm sinh: Giáp Mùi, Ất Thìn, Bính Tỵ, Đinh Dần, Mậu Mão, Kỷ Dậu, Canh Hợi, Tân Dậu, Nhâm Tuất, Quý Ngọ.", SV],
+  ["Tử Vi", "Thiên Phúc", "An theo can năm sinh: Giáp Dậu, Ất Thân, Bính Tý, Đinh Hợi, Mậu Mão, Kỷ Dần, Canh Ngọ, Tân Tỵ, Nhâm Ngọ, Quý Tỵ.", SV],
+  ["Tử Vi", "Lưu Hà", "An theo can năm sinh: Giáp Dậu, Ất Tuất, Bính Mùi, Đinh Thìn, Mậu Tỵ, Kỷ Ngọ, Canh Thân, Tân Mão, Nhâm Hợi, Quý Dần. Sách Trung Hoa đổi chỗ Đinh và Canh.", SV],
+  ["Tử Vi", "Thiên Trù", "An theo can năm sinh: Giáp Tỵ, Ất Ngọ, Bính Tý, Đinh Tỵ, Mậu Ngọ, Kỷ Thân, Canh Dần, Tân Ngọ, Nhâm Dậu, Quý Tuất. Can Quý sách Trung Hoa ở Hợi.", SV],
+  ["Tử Vi", "Lưu Niên Văn Tinh", "An theo can năm sinh: Giáp Tỵ, Ất Ngọ, Bính Thân, Đinh Dậu, Mậu Thân, Kỷ Dậu, Canh Hợi, Tân Tý, Nhâm Dần, Quý Mão.", SV],
+  ["Tử Vi", "Thiên La", "Luôn ở cung Thìn.", SV],
+  ["Tử Vi", "Địa Võng", "Luôn ở cung Tuất.", SV],
+  ["Tử Vi", "Thiên Tài (sao)", "Lấy cung Mệnh làm năm Tý, đếm thuận tới chi năm sinh.", SV],
+  ["Tử Vi", "Thiên Thọ", "Lấy cung Thân làm năm Tý, đếm thuận tới chi năm sinh.", SV],
+  ["Tử Vi", "Quốc Ấn", "Từ cung Lộc Tồn đếm thuận tới cung thứ 9.", SV],
+  ["Tử Vi", "Đường Phù", "Từ cung Lộc Tồn đếm nghịch tới cung thứ 8.", SV],
+  ["Tử Vi", "Ân Quang", "Lấy cung Văn Xương làm mùng 1, đếm thuận tới ngày sinh rồi lùi một cung.", SV],
+  ["Tử Vi", "Thiên Quý", "Lấy cung Văn Khúc làm mùng 1, đếm nghịch tới ngày sinh rồi lùi một cung. Sách Trung Hoa đếm thuận.", SV],
+  ["Tử Vi", "Thiên Y", "An theo tháng sinh: tháng Giêng ở Sửu, đi thuận (cùng cung Thiên Diêu).", SV],
+  ["Tử Vi", "Thiên Giải", "An theo tháng sinh: tháng Giêng ở Thân, đi thuận.", SV],
+  ["Tử Vi", "Địa Giải", "An theo tháng sinh: tháng Giêng ở Mùi, đi thuận.", SV],
+  ["Tử Vi", "Đẩu Quân", "Lấy cung Thái Tuế làm tháng Giêng, đếm nghịch tới tháng sinh, rồi từ đó đếm thuận tới giờ sinh.", SV],
   ["Tử Vi", "Tử Vi (sao)", "Đế tinh; sách nói hóa khí là Tôn (tôn quý).", TS],
   ["Tử Vi", "Thiên Cơ", "Hóa khí là Thiện; chủ mưu trí, biến động.", TS],
   ["Tử Vi", "Thái Dương", "Hóa khí là Quý; chủ quan lộc, nam giới, cha.", TS],
@@ -190,7 +231,7 @@ const GLOSS_SPOTS = [
   ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
-  ".tuvi .minor span", ".cung-head .tk",
+  ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -201,12 +242,12 @@ function glossText(el) {
   return "";
 }
 // Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".tuvi .minor span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+const GLOSS_INLINE = ".tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
     let e = glossFind(glossText(el));
-    if (el.matches(".tuvi ul.main li, .tuvi .minor span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
+    if (el.matches(".tuvi ul.main li, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
     if (!e) continue;
     if (el.matches(GLOSS_INLINE)) {
       if (el.closest(".gl-t")) continue;

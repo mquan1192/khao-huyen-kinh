@@ -59,6 +59,11 @@ Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho c�
 - **Phi thiên tam sát** (奏書, 將軍, 直符 lưu niên): bài chỉ cho nhóm ba cung theo tam hợp, không nói sao nào vào cung nào, nên chưa an.
 - Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức: Toàn Thư an theo **Thái Tuế lưu niên**, nên nằm ở `horoscope.luu_nien_sao`, không nằm trong lá số gốc.
 - Đối chiếu (2026-11-25, chạy cục bộ): 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt `ca-kiem/tu-vi.json` khớp cả 19 sao, Tuần và Triệt. `scan_verified: false` như các phần khác.
+- Lớp `SACH_VIET` (chỉ khi `vn_stars: true`): 38 sao Toàn Thư không có bài an cho lá số gốc, an theo *Tử Vi Đẩu Số Tân Biên* (Vân Đằng Thái Thứ Lang): vòng Thái Tuế 12 sao, Thiên Đức, Nguyệt Đức, Thiên Không, Cô Thần, Quả Tú, Đào Hoa, Hoa Cái, Kiếp Sát, Phá Toái, Thiên Quan, Thiên Phúc, Lưu Hà, Thiên Trù, Lưu Niên Văn Tinh, Thiên La, Địa Võng, Thiên Tài, Thiên Thọ, Quốc Ấn, Đường Phù, Ân Quang, Thiên Quý, Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân.
+  - **Giới hạn nguồn:** KHK chưa có bản in Tân Biên. Bảng lấy theo phép an thông dụng và so với bảng an sao (có ghi số mục Tân Biên) trong mã nguồn mở của thư viện Nhật Nguyệt; 551/551 ca kiểm của thư viện đó khớp cả 38 sao. Đây là đối chiếu với **một** nguồn số hóa, chưa phải với sách in.
+  - Dị bản đã ghi ở `note` của sao: Lưu Hà can Đinh, Canh (sách Trung Hoa đổi chỗ Thân, Thìn); Thiên Trù can Quý (Tuất hay Hợi); Thiên Quý (sách Việt đếm nghịch, sách Trung Hoa đếm thuận); Thiên Không (sao của sách Việt, khác 天空 của Toàn Thư).
+  - Không gán cát hung cho các sao lớp này: KHK chưa có nguyên văn để trích. Chú giải trên web chỉ ghi cách an.
+  - Sinh tháng nhuận: Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân để ngỏ.
 
 ## Chưa hỗ trợ (fail-closed)
 - Đổi dương lịch sang âm lịch trước 1968 hoặc sau 2100. Đây là external debt "Historical calendar table bytes". Người dùng có thể tự đưa ngày âm lịch; output sẽ ghi là chưa đối chiếu.
