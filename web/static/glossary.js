@@ -175,14 +175,22 @@ function glossText(el) {
   }
   return "";
 }
+// Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
+const GLOSS_INLINE = ".cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
-    if (el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
+    if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
     let e = glossFind(glossText(el));
     if (!e && el.matches(".tuvi ul.main li")) e = glossFind(glossText(el) === "Tử Vi" ? "Tử Vi (sao)" : glossText(el));
     if (!e) continue;
+    if (el.matches(GLOSS_INLINE)) {
+      if (el.closest(".gl-t")) continue;
+      el.classList.add("gl-t"); el.tabIndex = 0; el.setAttribute("role", "button");
+      el.setAttribute("aria-expanded", "false"); el.dataset.term = e.term.toLowerCase();
+      continue;
+    }
     const b = document.createElement("button");
-    b.type = "button"; b.className = "gl"; b.textContent = "ⓘ";
+    b.type = "button"; b.className = "gl"; b.textContent = "i";
     b.setAttribute("aria-label", `Giải thích: ${e.term}`); b.setAttribute("aria-expanded", "false");
     b.dataset.term = e.term.toLowerCase();
     el.append(" ", b);
@@ -212,11 +220,14 @@ function glossOpen(btn) {
   glossPop = { el, btn };
 }
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest && ev.target.closest("button.gl");
+  const b = ev.target.closest && ev.target.closest("button.gl, .gl-t");
   if (b) { ev.preventDefault(); ev.stopPropagation(); glossOpen(b); return; }
   if (glossPop && !ev.target.closest(".gl-pop")) glossClose();
 }, true);
-document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus(); } });
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus(); return; }
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("gl-t")) { ev.preventDefault(); glossOpen(ev.target); }
+});
 window.addEventListener("resize", glossClose);
 new MutationObserver(() => { clearTimeout(glossAttach.t); glossAttach.t = setTimeout(() => glossAttach(document.querySelector("main")), 60); })
   .observe(document.documentElement, { childList: true, subtree: true });
@@ -226,12 +237,12 @@ function showTuDien() {
   current = null;
   setNav("tu-dien");
   $("mon-title").textContent = "Từ điển";
-  $("mon-desc").textContent = "Giải nghĩa ngắn các thuật ngữ, kèm sách nguồn.";
+  $("mon-desc").textContent = "";
   $("mon-glyph").textContent = "典";
   const form = $("form");
   form.classList.remove("done");
   const q = h("input", { type: "search", placeholder: "Tìm thuật ngữ…", "aria-label": "Tìm thuật ngữ" });
-  form.replaceChildren(h("label", { class: "row wide" }, h("span", {}, "Tìm"), q));
+  form.replaceChildren(h("label", { class: "row wide" }, q));
   form.onsubmit = (e) => e.preventDefault(); form.oninput = null; form.onchange = null;
   const groups = [...new Set(GLOSS_ROWS.map((r) => r[0]))];
   const list = h("div", { class: "dict" });

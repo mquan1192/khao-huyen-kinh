@@ -28,7 +28,7 @@ function showChonNgay() {
   current = null;
   setNav("chon-ngay");
   $("mon-title").textContent = "Chọn ngày";
-  $("mon-desc").textContent = "Chọn việc, nhập ngày sinh theo vai, xem cả năm trên lịch.";
+  $("mon-desc").textContent = "";
   $("mon-glyph").textContent = "擇";
   const form = $("form");
   form.classList.remove("done");
@@ -58,14 +58,13 @@ function showChonNgay() {
   const roleOf = (key) => roleSet.find((r) => r.key === key) || roleSet[roleSet.length - 1];
   const addPerson = (p) => {
     const sel = h("select", { name: "prole", "aria-label": "Vai" }, roleSet.map((r) => h("option", { value: r.key, selected: r.key === p.role }, r.vi)));
-    const hint = h("small", { class: "hint role-hint" });
     const row = h("div", { class: "person" },
       sel,
       h("input", { name: "pname", "aria-label": "Tên (tùy chọn)", placeholder: "Tên", value: p.name || "", maxlength: 40 }),
       h("input", { name: "pbirth", type: "date", "aria-label": "Ngày sinh dương lịch", title: "Ngày sinh dương lịch", min: "1900-01-01", value: p.birth_date || "" }),
-      h("button", { type: "button", class: "ghost small del", "aria-label": "Bỏ người này", onclick: () => { row.remove(); syncAdd(); } }, "✕"),
-      hint);
-    const syncRole = () => { const r = roleOf(sel.value); row.classList.toggle("main", !!r.main); hint.textContent = r.hint_vi || ""; hint.hidden = !r.hint_vi; };
+      h("button", { type: "button", class: "ghost small del", "aria-label": "Bỏ người này", onclick: () => { row.remove(); syncAdd(); } }, "×"));
+    // Ghi chú của vai (vd Kim Lâu tính theo tuổi cô dâu) chỉ để ở title, không chiếm thêm dòng.
+    const syncRole = () => { const r = roleOf(sel.value); row.classList.toggle("main", !!r.main); sel.title = r.hint_vi || ""; };
     sel.addEventListener("change", syncRole);
     syncRole();
     plist.append(row);
@@ -175,14 +174,12 @@ function renderChonNgay() {
   const box = $("result");
   const byDate = new Map(r.days.map((d) => [d.date, d]));
   const legend = h("div", { class: "cn-legend" }, r.scale.map((s) =>
-    h("details", { class: `lv lv-${s.key}` }, h("summary", {}, h("i", { class: "sw", "aria-hidden": "true" }), h("b", {}, s.vi), ` ${s.min}–${s.max} điểm `, h("span", { class: "n" }, `· ${r.counts[s.key] || 0} ngày`), h("span", { class: "info", "aria-label": "Giải thích" }, "ⓘ")),
-      h("p", {}, s.rule_vi))));
-  const scaleNote = h("p", { class: "hint cn-note" }, "Điểm chỉ là cách hiện mức của sách (đạt lọc chặt, cần xem lại, kỵ) cho dễ nhìn, không phải xác suất.");
+    h("span", { class: `lv lv-${s.key}`, title: `${s.min}–${s.max} điểm. ${s.rule_vi}` }, h("i", { class: "sw", "aria-hidden": "true" }), s.vi, h("span", { class: "n" }, r.counts[s.key] || 0))));
   const best = r.days.filter((d) => d.score >= 7).sort((a, b) => b.score - a.score || a.date.localeCompare(b.date)).slice(0, 6);
-  const bestRow = best.length ? h("div", { class: "cn-best" }, h("span", { class: "lbl" }, "Ngày điểm cao nhất"),
+  const bestRow = best.length ? h("div", { class: "cn-best" }, h("strong", {}, "Ngày tốt nhất"),
     h("div", { class: "chips" }, best.map((d) => h("button", { type: "button", class: `chip lv-${d.level}`, onclick: () => cnDetail(d) },
-      `${d.date.slice(8)}/${d.date.slice(5, 7)}`, h("small", {}, ` ${d.score}đ`))))) :
-    h("p", { class: "hint" }, "Không có ngày đạt lọc chặt trong năm này cho việc này" + (r.needs_site ? " (chưa khai tọa nhà nên tối đa là mức xem lại)." : "."));
+      `${d.date.slice(8)}/${d.date.slice(5, 7)}`, h("small", {}, d.score))))) :
+    h("p", { class: "hint" }, "Năm này không có ngày đạt." + (r.needs_site ? " Cần khai tọa nhà." : ""));
   const tuc = cnTucViet(r);
   const toggle = h("div", { class: "seg cn-view" },
     h("label", {}, h("input", { type: "radio", name: "cnv", checked: cnView === "year", onchange: () => { cnView = "year"; renderChonNgay(); } }), h("span", {}, "Cả năm")),
@@ -200,7 +197,7 @@ function renderChonNgay() {
       cnMonthGrid(year, cnMonth, byDate, false));
   }
   box.replaceChildren(
-    h("div", { class: "card cn-head" }, h("div", { class: "cn-top" }, h("strong", { class: "serif" }, `${r.action_vi} · ${year}`), toggle), legend, scaleNote, bestRow),
+    h("div", { class: "card cn-head" }, h("div", { class: "cn-top" }, h("strong", { class: "serif" }, `${r.action_vi} · ${year}`), toggle), legend, bestRow),
     tuc, cal, h("div", { id: "cn-detail" }), warnings(r));
   postHeight();
 }
@@ -233,16 +230,17 @@ function cnTucViet(r) {
   if (!items.length) return null;
   const hit = items.filter((t) => t.flags.length);
   return h("details", { class: "card cn-tuc", open: hit.length > 0 },
-    h("summary", {}, h("b", {}, "Tục lệ Việt"), " ", hit.length ? h("span", { class: "warn-txt" }, `${hit.length} năm có phạm`) : h("span", { class: "ok-txt" }, "không phạm"), h("span", { class: "info" }, " ⓘ")),
-    h("p", { class: "hint" }, "Tục dân gian Việt, xét đúng vai (cưới: cô dâu; làm nhà: chủ nhà hoặc người mượn tuổi). Tính theo tuổi mụ; báo riêng, không tính vào điểm."),
-    h("ul", {}, items.map((t) => h("li", {}, h("b", {}, t.person), ` · năm âm ${t.lunar_year_vi} · ${t.tuoi_mu} tuổi mụ: `,
-      t.flags.length ? t.flags.map((f) => h("span", { class: "chip warn", title: f.note_vi || "" }, f.vi, f.note_vi ? h("small", {}, " · thuộc 8 tuổi không kỵ") : null)) : h("span", { class: "ok-txt" }, "không phạm")))),
+    h("summary", {}, h("b", {}, "Tục lệ Việt"), " · ", hit.length ? h("span", { class: "warn-txt" }, `${hit.length} năm có phạm`) : h("span", { class: "ok-txt" }, "không phạm")),
+    h("ul", {}, items.map((t) => h("li", {}, h("b", {}, t.person), `, năm ${t.lunar_year_vi}, ${t.tuoi_mu} tuổi mụ: `,
+      t.flags.length ? t.flags.map((f) => h("span", { class: "chip warn", title: f.note_vi || "" }, f.vi, f.note_vi ? h("small", {}, "thuộc 8 tuổi không kỵ") : null)) : h("span", { class: "ok-txt" }, "không phạm")))),
     (r.people || []).filter((p) => p.note_vi).map((p) => h("p", { class: "hint" }, p.note_vi)));
 }
 
 function cnDetail(x) {
   const lv = cnLevel(x.level);
-  const names = (xs) => xs.length ? xs.map((n) => h("span", { class: "chip", title: n.han }, n.vi, h("small", { class: "han", lang: "zh" }, ` ${n.han}`))) : "–";
+  const names = (xs) => xs.map((n) => h("span", { class: "chip", title: n.han }, n.vi, h("small", { class: "han", lang: "zh" }, n.han)));
+  // "01:00-02:59" thành "1–3h" cho gọn.
+  const span = (w) => { const a = Number(w.slice(0, 2)); return `${a}–${(a + 2) % 24}h`; };
   const p = (x.lunar ? `${x.lunar.day}/${x.lunar.month}${x.lunar.is_leap ? " nhuận" : ""} âm lịch` : "");
   const tuc = (cnData.tuc_viet || []).filter((t) => x.lunar && t.lunar_year === x.lunar.year && t.flags.length);
   // Giờ hoàng đạo theo chi ngày; đánh dấu giờ bị loại (phá, hình với ngày) và giờ trùng với giờ hợp của sách.
@@ -253,18 +251,16 @@ function cnDetail(x) {
       h("div", {}, h("strong", { class: "serif" }, `${WD[x.weekday]}, ${x.date.split("-").reverse().join("/")}`), h("div", { class: "hint" }, `${p} · ngày ${x.day_ganzhi_vi || ""} ${x.day_ganzhi}`)),
       h("div", { class: "badge" }, h("b", {}, x.score), h("small", {}, lv.vi || ""))),
     h("dl", {},
-      h("dt", {}, "Sách"), h("dd", {}, x.decision_vi || ""),
-      h("dt", {}, "Nghi khớp"), h("dd", {}, names(x.yi)),
-      h("dt", {}, "Kỵ khớp"), h("dd", {}, names(x.ji)),
+      x.yi.length ? h("dt", {}, "Nghi khớp") : null, x.yi.length ? h("dd", {}, names(x.yi)) : null,
+      x.ji.length ? h("dt", {}, "Kỵ khớp") : null, x.ji.length ? h("dd", {}, names(x.ji)) : null,
       x.supports.length ? h("dt", {}, "Hợp tuổi") : null, x.supports.length ? h("dd", {}, x.supports.map((c) => `${c.person}: ${c.relation_vi}`).join(" · ")) : null,
       x.conflicts.length ? h("dt", {}, "Xung tuổi") : null, x.conflicts.length ? h("dd", { class: "warn-txt" }, x.conflicts.map((c) => `${c.person}: ${c.relation_vi}`).join(" · ")) : null,
       (x.conflicts_other || []).length ? h("dt", {}, "Nên tránh mặt") : null, (x.conflicts_other || []).length ? h("dd", {}, x.conflicts_other.map((c) => `${c.person}: ${c.relation_vi}`).join(" · ")) : null,
-      h("dt", {}, "Giờ dùng được"), h("dd", {}, x.hours.slice(0, 6).map((g) => h("span", { class: "chip" }, `${g.branch_vi} ${g.window}`, g.relation_vi ? h("small", {}, ` ${g.relation_vi}`) : null))),
-      hd.length ? h("dt", {}, "Giờ hoàng đạo") : null, hd.length ? h("dd", {}, hd.map((g) => h("span", { class: `chip hd${g.off ? " off" : ""}${g.both ? " both" : ""}`, title: g.off ? "Giờ này phá hoặc hình với ngày" : g.than }, `${g.branch_vi} ${g.window}`, h("small", {}, ` ${g.than_vi}`)))) : null,
+      h("dt", {}, "Giờ dùng được"), h("dd", {}, x.hours.slice(0, 6).map((g) => h("span", { class: "chip", title: g.relation_vi || "" }, g.branch_vi, h("small", {}, span(g.window))))),
+      hd.length ? h("dt", {}, "Giờ hoàng đạo") : null, hd.length ? h("dd", {}, hd.map((g) => h("span", { class: `chip hd${g.off ? " off" : ""}${g.both ? " both" : ""}`, title: g.off ? `${g.than_vi}: giờ này phá hoặc hình với ngày` : g.than_vi }, g.branch_vi, h("small", {}, span(g.window))))) : null,
       (x.tuc_ngay || []).length ? h("dt", {}, "Ngày kỵ dân gian") : null, (x.tuc_ngay || []).length ? h("dd", {}, x.tuc_ngay.map((t) => h("span", { class: "chip warn" }, t.vi))) : null,
       x.reasons_vi.length ? h("dt", {}, "Cần xem lại vì") : null, x.reasons_vi.length ? h("dd", {}, x.reasons_vi.join("; ")) : null,
       tuc.length ? h("dt", {}, "Tục lệ Việt") : null, tuc.length ? h("dd", {}, tuc.map((t) => h("span", { class: "chip warn" }, `${t.person}: ${t.flags.map((f) => f.vi).join(", ")}`))) : null),
-    h("p", { class: "hint" }, `Điểm ${x.score}/10 · mức ${lv.vi}: ${lv.rule_vi || ""} Giờ: ${x.hour_source_vi || ""}.`),
     h("button", { type: "button", class: "ghost small", onclick: () => { slot.replaceChildren(); } }, "Đóng"));
   const slot = $("cn-detail");
   slot.replaceChildren(panel);
