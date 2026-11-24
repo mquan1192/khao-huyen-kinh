@@ -13,7 +13,7 @@
 
   /* ---------- Ánh đèn theo con trỏ trên thẻ kính ---------- */
   function markSpots(root) {
-    (root || document).querySelectorAll(".tuvi .cung, .qimen .cung, .pillar, .dayun .step, .hn-pillar, .hn-gong")
+    (root || document).querySelectorAll(".tuvi .cung, .qimen .cung, .pillar, .dayun .step, .hn-pillar, .hn-gong, .tile")
       .forEach((el) => el.classList.add("fx-spot"));
     if (finePointer && !reduce) (root || document).querySelectorAll(TILT).forEach((el) => el.classList.add("tilt"));
   }
