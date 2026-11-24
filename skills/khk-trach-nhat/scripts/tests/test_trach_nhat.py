@@ -107,3 +107,14 @@ def test_cli_list_and_text():
     p = subprocess.run([sys.executable, "-B", str(cli), "--input", "-", "--format", "text"], capture_output=True, text=True,
                        input=json.dumps({**DEC, "end_date": "2026-12-10"}))
     assert p.returncode == 0 and "Cưới gả" in p.stdout
+
+
+def test_include_rejected_rows_is_opt_in():
+    plain = T.run(dict(DEC))
+    assert "rejected_rows" not in plain
+    full = T.run({**DEC, "include_rejected_rows": True, "top_n": 400})
+    rows = full["rejected_rows"]
+    assert [r["date"] for r in rows] == full["rejected_dates"]
+    assert all(r["decision"] == "REJECT" and r["lunar"] for r in rows)
+    dates = {r["date"] for r in full["strict_candidates"] + full["review_required"] + rows}
+    assert len(dates) == full["evaluated"] == 31

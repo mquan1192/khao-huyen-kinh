@@ -42,6 +42,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | POST | `/api/<môn>?format=text` | Bản văn bản dựng sẵn (Lục Hào, Mai Hoa, Trạch Nhật). |
 | POST | `/api/van-menh?format=md` | Sổ vận mệnh dạng Markdown. |
 | GET | `/api/trach-nhat/actions` | 93 việc của Trạch Nhật (Hán → Việt). |
+| POST | `/api/xem-ngay` | Chọn ngày dạng lịch: `{action, start_date, end_date, people:[{name, birth_date}], site?}` (tối đa 400 ngày, 4 người). Trả mọi ngày kèm điểm 0–10, mức, thần sát nghi/kỵ (âm Hán Việt), giờ, xung hợp tuổi, và lớp tục lệ Việt tách riêng. |
 | GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
@@ -64,6 +65,14 @@ curl -s http://127.0.0.1:8787/api/tu-vi -H 'Content-Type: application/json' \
 - Máy chủ KHK phải cho phép trang đó: `KHK_FRAME_ANCESTORS="https://trang-nha.vn"`.
 - Có thể nhúng thẳng iframe: `<iframe src="https://<máy-chủ-KHK>/?embed=1&mon=bat-tu">`.
 - Nếu đặt `KHK_TOKEN`, có thể thêm `data-token`, nhưng mã sẽ nằm trong mã nguồn trang nhúng. Với trang công khai, nên để người xem tự nhập mã (web hỏi một lần) hoặc đặt máy chủ sau lớp đăng nhập như Cloudflare Access.
+
+## Chọn ngày dạng lịch
+
+Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, chuyển nhà…, hoặc 93 việc của sách), nhập ngày sinh người làm việc (tối đa 4 người), xem cả năm trên lịch; chạm vào ngày để xem lý do.
+
+- **Điểm 0–10** chỉ là cách hiện các mức engine Trạch Nhật đã quyết: Rất hợp 9–10 (đạt lọc chặt và tuổi được ngày trợ), Hợp 7–8 (đạt lọc chặt), Khá 5–6 (chỉ có nghi khớp), Cân nhắc 3–4 (vừa nghi vừa kỵ, hoặc không có gì), Tránh 0–2 (ngày kỵ hoặc xung tuổi). Công thức ở `web/xem_ngay.py` (`SCALE`, `score`). Không phải xác suất.
+- **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian.
+- Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
 
 ## Mật mã gia đình 6 số
 

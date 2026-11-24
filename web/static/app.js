@@ -172,7 +172,7 @@ async function boot() {
   if (!list.ok) { if (list.error && list.error.code === "UNAUTHORIZED") return showAuth(); return showError($("result"), list); }
   MON = list.mon;
   const nav = $("nav");
-  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"));
+  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"));
   for (const m of MON) nav.append(h("a", { href: `#${m.key}`, "data-key": m.key }, m.ten));
   window.addEventListener("hashchange", route);
   route();
@@ -224,6 +224,7 @@ function route() {
   $("home").hidden = true; $("panel").hidden = false;
   if (key === "") return showHome();
   if (key === "la-so") return showLaSo();
+  if (key === "chon-ngay") return showChonNgay();
   const mon = MON.find((m) => m.key === key) || MON[0];
   current = mon;
   setNav(mon.key);

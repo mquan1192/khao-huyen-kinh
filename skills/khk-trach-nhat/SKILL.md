@@ -41,6 +41,7 @@ PYTHONDONTWRITEBYTECODE=1 python skills/khk-trach-nhat/scripts/trach_nhat_cli.py
 
 - `action`: tên Hán trong `--list-actions` hoặc tên Việt đúng như danh sách (vd "Cưới gả", "Chuyển nhà", "Khai trương", "An táng").
 - Khoảng tối đa 400 ngày, trong 1901–2100.
+- `include_rejected_rows: true` (tùy chọn): trả thêm `rejected_rows` (chi tiết từng ngày kỵ: âm lịch, kỵ khớp), dùng khi cần vẽ lịch cả tháng/năm.
 - `allowed_weekdays`: 1 = Thứ Hai … 7 = Chủ nhật. `allowed_weekdays`, `forbidden_dates` là ràng buộc của người dùng, không phải quy tắc sách.
 
 3. Trình bày:

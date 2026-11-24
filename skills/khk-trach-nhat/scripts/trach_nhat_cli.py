@@ -232,6 +232,13 @@ def build(raw: dict[str, Any], engine_dir: str | None = None, use_real_swisseph:
     strict = [_row(x) for x in res["strict_candidates"]]
     review = [_row(x) for x in res["review_required"]]
     rejected_dates = sorted({x["date"] for x in res["rejected"]})
+    # Lịch theo tháng/năm cần chi tiết cả ngày kỵ (âm lịch, kỵ khớp): chỉ trả khi xin, để đầu ra cũ không đổi.
+    rejected_rows = None
+    if raw.get("include_rejected_rows"):
+        seen: dict[str, dict[str, Any]] = {}
+        for x in res["rejected"]:
+            seen.setdefault(x["date"], _row(x))
+        rejected_rows = [seen[k] for k in sorted(seen)]
     warnings = ["CALENDAR_SHIM: lịch của engine Trạch Nhật chạy trên bảng tiết khí JPL của khk-lich (thay swisseph)",
                 "HOUR_TABLE_PARTIAL: bảng giờ quyển 32 mới kiểm một phần; ngày chưa kiểm dùng quan hệ chi ngày – chi giờ (quyển 34)",
                 "RANKING_FORMAL: thứ tự xếp là mô hình hình thức, không phải xác suất"]
@@ -250,6 +257,7 @@ def build(raw: dict[str, Any], engine_dir: str | None = None, use_real_swisseph:
                        "empirical_claim": False, "ranking_claim": res["ranking_claim"],
                        "historical_calendar_used": res["historical_calendar_used"]},
         "warnings": warnings,
+        **({"rejected_rows": rejected_rows} if rejected_rows is not None else {}),
     }
 
 
