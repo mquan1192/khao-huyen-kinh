@@ -400,7 +400,8 @@ button.tab:not([aria-selected="true"]) { background: var(--glass-in, transparent
 button.gl, button.gl:not(.theme-btn) { all: unset; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px;
   border-radius: 50%; font-size: 12px; line-height: 1; color: var(--gold); cursor: pointer; vertical-align: 1px; opacity: .75;
   transition: opacity .2s, transform .2s, box-shadow .2s; }
-button.gl::before { content: none; }
+/* fx.css gắn vệt sáng ::before cho mọi nút; nút ⓘ không có khung nên vệt sẽ tràn ra cả thẻ */
+button.gl::before, button.gl:not(.theme-btn)::before { content: none; }
 button.gl:hover, button.gl[aria-expanded="true"] { opacity: 1; transform: scale(1.15); box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 45%, transparent); }
 button.gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gl-pop { position: absolute; z-index: 60; padding: 12px 14px; border-radius: 14px; color: var(--ink); font-size: 14px; line-height: 1.5;

@@ -131,9 +131,10 @@ async function todayLine() {
 }
 
 function loading() {
-  const ring = document.getElementById("ring-tpl").content.firstElementChild.cloneNode(true);
-  ring.setAttribute("class", "");
-  return h("div", { class: "loading" }, ring, h("span", {}, "Đang an bàn theo sách…"));
+  // Huy hiệu bát quái: vòng đứng yên, âm dương xoay nhanh trong lúc tính.
+  const emblem = h("span", { class: "emblem sm", "aria-hidden": "true" },
+    h("img", { class: "em-ring", src: "yinyang.svg", alt: "" }), h("img", { class: "em-core", src: "am-duong.svg", alt: "" }));
+  return h("div", { class: "loading" }, emblem, h("span", {}, "Đang an bàn theo sách…"));
 }
 
 function nowStr() {
@@ -189,6 +190,9 @@ function showAuth(msg) {
 function setupPin() {
   const form = $("auth-form"), input = $("auth-token"), msg = $("auth-msg");
   let busy = false;
+  // Sáu viên ngọc sáng dần theo số chữ đã gõ (ô nhập nằm trong suốt phía trên).
+  const orbs = [...form.querySelectorAll(".pin-orbs i")];
+  const paint = () => orbs.forEach((o, i) => o.classList.toggle("on", i < input.value.length));
   const tryPin = async () => {
     const pin = input.value.trim();
     if (!pin || busy) return;
@@ -196,16 +200,22 @@ function setupPin() {
     let res;
     try { res = await fetch("api/mon", { headers: { Accept: "application/json", Authorization: `Bearer ${pin}` } }); } catch { res = null; }
     busy = false;
-    if (res && res.ok) { store.set(TOKEN_KEY, pin); location.reload(); return; }
+    if (res && res.ok) {
+      store.set(TOKEN_KEY, pin);
+      form.classList.add("opened");
+      if (window.khkFx) window.khkFx.burst(form.querySelector(".emblem"), 70);
+      setTimeout(() => location.reload(), 420);
+      return;
+    }
     let code = "";
     try { code = ((await res.json()).error || {}).message || ""; } catch { /* bỏ qua */ }
     msg.textContent = res && res.status === 429 ? code : "Sai mật mã, anh/chị thử lại nhé.";
-    input.value = "";
+    input.value = ""; paint();
     form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     input.focus();
   };
   form.addEventListener("submit", (e) => { e.preventDefault(); tryPin(); });
-  input.addEventListener("input", () => { if (/^\d{6}$/.test(input.value)) tryPin(); });
+  input.addEventListener("input", () => { paint(); if (/^\d{6}$/.test(input.value)) tryPin(); });
 }
 
 function setNav(key) {

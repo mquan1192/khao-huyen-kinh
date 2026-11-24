@@ -209,6 +209,25 @@
     refresh: markSpots,
   };
 
+  /* ---------- Huy hiệu bát quái: chạm thì âm dương xoay nhanh một nhịp và tóe sao ---------- */
+  document.addEventListener("click", (e) => {
+    const m = e.target.closest && e.target.closest(".emblem");
+    if (!m || reduce) return;
+    m.classList.remove("boost"); void m.offsetWidth; m.classList.add("boost");
+    window.khkFx.burst(m, 36);
+  });
+
+  /* ---------- Kết quả mới tính xong: các thẻ hiện dần từng lớp (chỉ lần đầu, không lặp khi đổi tháng, đổi tab) ---------- */
+  const res = document.getElementById("result");
+  if (res && !reduce) {
+    new MutationObserver((list) => {
+      const fresh = list.some((m) => [...m.removedNodes].some((n) => n.classList && n.classList.contains("loading")));
+      if (!fresh) return;
+      res.classList.remove("fresh"); void res.offsetWidth; res.classList.add("fresh");
+      clearTimeout(res.fxT); res.fxT = setTimeout(() => res.classList.remove("fresh"), 1400);
+    }).observe(res, { childList: true });
+  }
+
   document.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("pointerout", onLeave, { passive: true });
   document.addEventListener("pointerdown", onDown, { passive: true });

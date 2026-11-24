@@ -61,7 +61,7 @@ function showChonNgay() {
     const hint = h("small", { class: "hint role-hint" });
     const row = h("div", { class: "person" },
       sel,
-      h("input", { name: "pname", "aria-label": "Tên (tùy chọn)", placeholder: "Tên (tùy chọn)", value: p.name || "", maxlength: 40 }),
+      h("input", { name: "pname", "aria-label": "Tên (tùy chọn)", placeholder: "Tên", value: p.name || "", maxlength: 40 }),
       h("input", { name: "pbirth", type: "date", "aria-label": "Ngày sinh dương lịch", title: "Ngày sinh dương lịch", min: "1900-01-01", value: p.birth_date || "" }),
       h("button", { type: "button", class: "ghost small del", "aria-label": "Bỏ người này", onclick: () => { row.remove(); syncAdd(); } }, "✕"),
       hint);
