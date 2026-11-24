@@ -151,3 +151,29 @@ def test_refuse_public_bind_without_token():
     S.Config({"KHK_HOST": "0.0.0.0", "KHK_ALLOW_NO_TOKEN": "1"}).check()
     S.Config({"KHK_HOST": "127.0.0.1"}).check()
     S.Config({"KHK_HOST": "localhost"}).check()
+
+
+def test_base_path_behind_proxy():
+    """Sau reverse proxy ở /khk: nhận cả đường dẫn còn tiền tố và đã bị cắt; /khk chuyển về /khk/."""
+    srv, url = _start({"KHK_BASE_PATH": "/khk/"})
+    try:
+        assert jreq(f"{url}/khk/api/health")[2]["ok"] is True
+        assert jreq(f"{url}/api/health")[2]["ok"] is True
+        s, _, d = jreq(f"{url}/khk/api/tu-vi", A.MON["tu-vi"].vi_du)
+        assert s == 200 and d["ok"]
+        s, _, body = req(f"{url}/khk/")
+        assert s == 200 and b"app.js" in body
+        assert req(f"{url}/khk/app.js")[0] == 200
+
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k):
+                return None
+        opener = urllib.request.build_opener(NoRedirect)
+        try:
+            opener.open(f"{url}/khk?embed=1", timeout=10)
+            raise AssertionError("cần chuyển hướng")
+        except urllib.error.HTTPError as e:
+            assert e.code == 301 and e.headers["Location"] == "/khk/?embed=1"
+    finally:
+        srv.shutdown()
+        srv.server_close()

@@ -14,6 +14,9 @@ Biến môi trường (đều không bắt buộc):
   KHK_FRAME_ANCESTORS   trang nào được nhúng web bằng iframe, mặc định 'self' (vd "https://nha.vn")
   KHK_MAX_CONCURRENCY   số phép tính chạy cùng lúc, mặc định 4
   KHK_TIMEOUT_S         giới hạn thời gian mỗi phép tính, mặc định 30
+  KHK_HOM_NAY_FILE      file JSON tính sẵn của thẻ "Hôm nay" (web/hom_nay.py --output), nếu có
+  KHK_BASE_PATH         khi chạy sau reverse proxy dưới một đường dẫn con (vd /khk); máy chủ nhận cả
+                        đường dẫn còn tiền tố lẫn đã bị proxy cắt tiền tố
 
 Máy chủ không lưu và không log nội dung yêu cầu (ngày sinh, câu hỏi, nhật ký); log chỉ có
 phương thức, đường dẫn, mã trạng thái và thời gian xử lý.
@@ -39,7 +42,10 @@ from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import hom_nay as H  # noqa: E402
 import khk_api as A  # noqa: E402
+
+mimetypes.add_type("font/woff2", ".woff2")
 
 STATIC = HERE / "static"
 API_VERSION = "1"
@@ -56,6 +62,9 @@ class Config:
         self.frame_ancestors = env.get("KHK_FRAME_ANCESTORS", "'self'").strip() or "'self'"
         self.max_concurrency = max(1, int(env.get("KHK_MAX_CONCURRENCY", "4")))
         self.timeout = float(env.get("KHK_TIMEOUT_S", str(A.DEFAULT_TIMEOUT_S)))
+        base = "/" + env.get("KHK_BASE_PATH", "").strip().strip("/")
+        self.base_path = "" if base == "/" else base
+        self.hom_nay_file = env.get("KHK_HOM_NAY_FILE") or None
 
     def check(self) -> None:
         if not _is_loopback(self.host) and not self.token and not self.allow_no_token:
@@ -78,6 +87,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     cfg: Config
     gate: threading.BoundedSemaphore
+    hom_nay: "H.Cache"
 
     # ---------- tiện ích ----------
     def _origin_allowed(self) -> str | None:
@@ -127,6 +137,16 @@ class Handler(BaseHTTPRequestHandler):
         sys.stderr.write(f"{self.log_date_time_string()} {self.command} {path} {status} "
                          f"{(time.monotonic() - started) * 1000:.0f}ms\n")
 
+    def _route_path(self, path: str) -> str | None:
+        """Bỏ tiền tố KHK_BASE_PATH nếu có. Trả None khi cần chuyển hướng /khk -> /khk/."""
+        base = self.cfg.base_path
+        if base:
+            if path == base:
+                return None
+            if path.startswith(base + "/"):
+                return path[len(base):]
+        return path
+
     # ---------- định tuyến ----------
     def do_OPTIONS(self) -> None:  # CORS preflight
         started = time.monotonic()
@@ -148,11 +168,18 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         status = 200
+        path = self._route_path(url.path)
+        if path is None:  # /khk -> /khk/ để đường dẫn tương đối của trang đúng
+            status = 301
+            loc = self.cfg.base_path + "/" + (f"?{url.query}" if url.query else "")
+            self._send(status, b"", "text/plain; charset=utf-8", {"Location": loc})
+            self._log(status, started)
+            return
         try:
-            if url.path.startswith("/api/"):
-                status = self._api_get(url.path, query)
+            if path.startswith("/api/"):
+                status = self._api_get(path, query)
             else:
-                status = self._static(url.path)
+                status = self._static(path)
         except A.ApiError as e:
             status = e.status
             self._json(status, e.body())
@@ -163,7 +190,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
-            status = self._api_post(url.path, query)
+            status = self._api_post(self._route_path(url.path) or "", query)
         except A.ApiError as e:
             status = e.status
             self._json(status, e.body())
@@ -177,6 +204,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             self._json(200, {"ok": True, "api_version": API_VERSION, "release": A.release(),
                              "auth_required": bool(self.cfg.token)})
+            return 200
+        if path == "/api/hom-nay":  # thông tin chung của canh giờ, không có dữ liệu cá nhân: không cần mã
+            self._json(200, self.hom_nay.get())
             return 200
         if not self._authorized(query):
             raise A.ApiError(401, "UNAUTHORIZED", "thiếu hoặc sai mã truy cập (KHK_TOKEN)")
@@ -238,7 +268,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def make_server(cfg: Config) -> ThreadingHTTPServer:
     cfg.check()
-    handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency)})
+    handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency),
+                                              "hom_nay": H.Cache(cfg.hom_nay_file)})
     srv = ThreadingHTTPServer((cfg.host, cfg.port), handler)
     srv.daemon_threads = True
     return srv

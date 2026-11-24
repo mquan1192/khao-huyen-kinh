@@ -8,7 +8,7 @@
   var me = document.currentScript;
   if (!me) return;
   var base = new URL(me.src, location.href);
-  var src = new URL("/", base);
+  var src = new URL("./", base); // cùng thư mục với embed.js (hỗ trợ KHK_BASE_PATH)
   src.searchParams.set("embed", "1");
   if (me.dataset.mon) src.searchParams.set("mon", me.dataset.mon);
   if (me.dataset.token) src.searchParams.set("token", me.dataset.token);
