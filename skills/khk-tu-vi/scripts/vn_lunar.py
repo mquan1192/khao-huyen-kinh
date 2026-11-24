@@ -146,25 +146,45 @@ def _check_year(year: int) -> None:
 
 def solar_to_lunar(dd: int, mm: int, yy: int) -> LunarDate:
     _check_year(yy)
+    return _solar_to_lunar_tz(dd, mm, yy, TZ)
+
+
+PRE1968_PROFILE_ID = "VN_AMLICH_UTC8_1900_1967_V1"
+PRE1968_MIN_YEAR = 1900
+
+
+def solar_to_lunar_pre1968(dd: int, mm: int, yy: int) -> LunarDate:
+    """Âm lịch cho ngày dương 1900–1967, tính ở kinh tuyến UTC+8.
+
+    Trước 1968 lịch dân dụng ở Việt Nam in theo lịch tính ở múi giờ 8 (trùng lịch Trung Quốc thời đó); từ 1968
+    miền Bắc mới chuyển sang UTC+7. Profile riêng, KHÔNG phải VN_AMLICH_UTC7_V1, và chưa đối chiếu từng ngày với
+    lịch in thời đó: nơi gọi phải ghi rõ profile và cảnh báo người dùng.
+    """
+    if not PRE1968_MIN_YEAR <= yy < MIN_YEAR:
+        raise CalendarRangeError(f"year {yy} outside {PRE1968_PROFILE_ID} range {PRE1968_MIN_YEAR}..{MIN_YEAR - 1}")
+    return _solar_to_lunar_tz(dd, mm, yy, 8.0)
+
+
+def _solar_to_lunar_tz(dd: int, mm: int, yy: int, tz: float) -> LunarDate:
     day_number = _jd_from_date(dd, mm, yy)
     k = int(math.floor((day_number - 2415021.076998695) / 29.530588853))
-    month_start = _new_moon_day(k + 1)
+    month_start = _new_moon_day(k + 1, tz)
     if month_start > day_number:
-        month_start = _new_moon_day(k)
-    a11 = _lunar_month_11(yy)
+        month_start = _new_moon_day(k, tz)
+    a11 = _lunar_month_11(yy, tz)
     b11 = a11
     if a11 >= month_start:
         lunar_year = yy
-        a11 = _lunar_month_11(yy - 1)
+        a11 = _lunar_month_11(yy - 1, tz)
     else:
         lunar_year = yy + 1
-        b11 = _lunar_month_11(yy + 1)
+        b11 = _lunar_month_11(yy + 1, tz)
     lunar_day = day_number - month_start + 1
     diff = (month_start - a11) // 29
     is_leap = False
     lunar_month = diff + 11
     if b11 - a11 > 365:
-        leap_diff = _leap_month_offset(a11)
+        leap_diff = _leap_month_offset(a11, tz)
         if diff >= leap_diff:
             lunar_month = diff + 10
             if diff == leap_diff:
