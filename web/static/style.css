@@ -410,3 +410,13 @@ button.gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .dict-group dd { margin: 0; color: var(--muted); }
 .dict-group dd small { color: var(--faint); }
 @media (max-width: 560px) { .dict-group dl { grid-template-columns: 1fr; gap: 2px; } .dict-group dd { margin-bottom: 8px; } }
+
+/* Hướng dẫn dùng (trang chủ) */
+.guide { max-width: 900px; margin: 0 auto 24px; padding: 20px 22px; }
+.guide h2 { margin: 0 0 10px; font-size: 24px; color: var(--gold); }
+.guide ol { margin: 0 0 10px; padding: 0; list-style: none; counter-reset: g; display: grid; gap: 10px; }
+.guide li { counter-increment: g; position: relative; padding-left: 40px; line-height: 1.55; }
+.guide li::before { content: counter(g); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; color: var(--gold-ink); background: linear-gradient(135deg, var(--gold), var(--gold-2)); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 40%, transparent); }
+.guide .hint { margin: 0 0 14px; }
+.guide-open { text-align: center; margin: 0 auto 24px; }
