@@ -1,0 +1,51 @@
+# Unit systemd mẫu cho KHK web, đã khóa quyền tối đa. Chép vào /etc/systemd/system/ khi được duyệt triển khai.
+# Giả định: mã nguồn ở /opt/khk/app, người dùng hệ thống "khk" (không shell, không quyền sudo).
+[Unit]
+Description=Khao Huyen Kinh web/API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=khk
+Group=khk
+EnvironmentFile=/etc/khk/khk-web.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/khk/app
+ExecStart=/usr/bin/python3 web/server.py
+Restart=on-failure
+RestartSec=3
+
+# Chỉ đọc mã nguồn; chỉ ghi được thư mục dữ liệu của chính nó.
+StateDirectory=khk
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+# Trần tài nguyên: lỡ bị dội yêu cầu cũng không kéo sập cả máy.
+MemoryMax=512M
+CPUQuota=150%
+TasksMax=128
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

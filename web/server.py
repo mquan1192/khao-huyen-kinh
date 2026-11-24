@@ -17,13 +17,22 @@ Biến môi trường (đều không bắt buộc):
   KHK_HOM_NAY_FILE      file JSON tính sẵn của thẻ "Hôm nay" (web/hom_nay.py --output), nếu có
   KHK_AUTH_MAX_FAILS    số lần nhập sai mã tối đa trong một cửa sổ trước khi khóa, mặc định 5
   KHK_AUTH_LOCK_S       thời gian khóa (giây) sau khi sai quá số lần, cũng là độ dài cửa sổ đếm, mặc định 900
-  KHK_TRUST_PROXY=1     lấy IP người dùng từ X-Forwarded-For/X-Real-IP (chỉ bật khi chạy sau reverse proxy
-                        của mình, ví dụ Nginx Proxy Manager; nếu không, mọi người sẽ chung IP của proxy)
+  KHK_AUTH_GLOBAL_MAX_FAILS  tổng số lần sai mã (mọi IP cộng lại) trong một cửa sổ trước khi khóa chung,
+                        mặc định 30; khi khóa chung, chỉ IP đã từng nhập đúng mới vào được
+  KHK_TRUST_PROXY=1     lấy IP người dùng từ X-Real-IP, hoặc mục cuối của X-Forwarded-For (mục do proxy của
+                        mình thêm; mục đầu do người gửi tự ghi được nên không tin). Chỉ bật khi chạy sau reverse
+                        proxy của mình, ví dụ Nginx Proxy Manager; nếu không, mọi người sẽ chung IP của proxy
+  KHK_CLIENT_IP_HEADER  header chứa IP thật do proxy đặt (vd CF-Connecting-IP khi qua Cloudflare); cần KHK_TRUST_PROXY=1
+  KHK_RATE_PER_MIN      số yêu cầu tối đa mỗi IP mỗi phút (mọi đường dẫn), mặc định 240
+  KHK_COMPUTE_PER_MIN   số phép tính (POST /api/*) tối đa mỗi IP mỗi phút, mặc định 30
+  KHK_MAX_CONNECTIONS   số kết nối mở cùng lúc tối đa, mặc định 64; quá thì đóng ngay kết nối mới
+  KHK_IO_TIMEOUT_S      thời gian chờ đọc/ghi socket, mặc định 15 (chống giữ kết nối kiểu slowloris)
   KHK_BASE_PATH         khi chạy sau reverse proxy dưới một đường dẫn con (vd /khk); máy chủ nhận cả
                         đường dẫn còn tiền tố lẫn đã bị proxy cắt tiền tố
 
 Máy chủ không lưu và không log nội dung yêu cầu (ngày sinh, câu hỏi, nhật ký); log chỉ có
-phương thức, đường dẫn, mã trạng thái và thời gian xử lý.
+phương thức, đường dẫn, mã trạng thái và thời gian xử lý. Dòng `SECURITY ...` ghi IP khi nhập sai mã,
+bị khóa hoặc vượt giới hạn tần suất (để fail2ban/CrowdSec đọc nếu muốn), không bao giờ ghi mã.
 """
 from __future__ import annotations
 
@@ -74,7 +83,13 @@ class Config:
         self.hom_nay_file = env.get("KHK_HOM_NAY_FILE") or None
         self.auth_max_fails = max(1, int(env.get("KHK_AUTH_MAX_FAILS", "5")))
         self.auth_lock_s = max(1.0, float(env.get("KHK_AUTH_LOCK_S", "900")))
+        self.auth_global_max_fails = max(1, int(env.get("KHK_AUTH_GLOBAL_MAX_FAILS", "30")))
         self.trust_proxy = env.get("KHK_TRUST_PROXY") == "1"
+        self.client_ip_header = env.get("KHK_CLIENT_IP_HEADER", "").strip()
+        self.rate_per_min = max(1, int(env.get("KHK_RATE_PER_MIN", "240")))
+        self.compute_per_min = max(1, int(env.get("KHK_COMPUTE_PER_MIN", "30")))
+        self.max_connections = max(1, int(env.get("KHK_MAX_CONNECTIONS", "64")))
+        self.io_timeout = max(1.0, float(env.get("KHK_IO_TIMEOUT_S", "15")))
 
     def check(self) -> None:
         if not _is_loopback(self.host) and not self.token and not self.allow_no_token:
@@ -120,6 +135,68 @@ class Throttle:
             self.fails.pop(ip, None)
 
 
+class GlobalThrottle:
+    """Chặn dò mã phân tán (nhiều IP, mỗi IP thử ít lần để né khóa theo IP).
+
+    Tổng số lần sai của mọi IP vượt `max_fails` trong `lock_s` giây thì khóa chung `lock_s` giây. Trong lúc
+    khóa chung, IP đã nhập đúng mã trong `trust_s` giây gần đây vẫn vào được, nên người nhà ít bị ảnh hưởng.
+    """
+
+    def __init__(self, max_fails: int, lock_s: float, trust_s: float = 30 * 86400):
+        self.max_fails, self.lock_s, self.trust_s = max_fails, lock_s, trust_s
+        self.lock = threading.Lock()
+        self.fails: list[float] = []
+        self.until = 0.0
+        self.good: dict[str, float] = {}
+
+    def locked_for(self, ip: str, now: float | None = None) -> float:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            left = self.until - now
+            if left <= 0 or now - self.good.get(ip, -1e18) < self.trust_s:
+                return 0.0
+            return left
+
+    def fail(self, now: float | None = None) -> bool:
+        """Ghi một lần sai; trả True nếu lần này làm bật khóa chung."""
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            self.fails = [t for t in self.fails if now - t < self.lock_s] + [now]
+            if len(self.fails) >= self.max_fails and self.until <= now:
+                self.until = now + self.lock_s
+                self.fails = []
+                return True
+            return False
+
+    def ok(self, ip: str, now: float | None = None) -> None:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            self.good[ip] = now
+            if len(self.good) > 1000:
+                self.good = dict(sorted(self.good.items(), key=lambda kv: kv[1])[-500:])
+
+
+class RateLimit:
+    """Giới hạn tần suất theo IP kiểu thùng token: `per_min` yêu cầu mỗi phút, cho phép dồn tối đa `per_min`."""
+
+    def __init__(self, per_min: int):
+        self.rate, self.cap = per_min / 60.0, float(per_min)
+        self.lock = threading.Lock()
+        self.buckets: dict[str, tuple[float, float]] = {}
+
+    def allow(self, ip: str, now: float | None = None) -> bool:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            tokens, last = self.buckets.get(ip, (self.cap, now))
+            tokens = min(self.cap, tokens + (now - last) * self.rate)
+            ok = tokens >= 1.0
+            self.buckets[ip] = (tokens - 1.0 if ok else tokens, now)
+            if len(self.buckets) > 10000:  # bỏ thùng đã đầy lại (IP lâu không gửi)
+                full = self.cap / self.rate
+                self.buckets = {k: v for k, v in self.buckets.items() if now - v[1] < full}
+            return ok
+
+
 def _is_loopback(host: str) -> bool:
     if host in ("localhost", ""):
         return host == "localhost"
@@ -137,6 +214,9 @@ class Handler(BaseHTTPRequestHandler):
     gate: threading.BoundedSemaphore
     hom_nay: "H.Cache"
     throttle: Throttle
+    global_throttle: GlobalThrottle
+    rate: RateLimit
+    compute_rate: RateLimit
 
     # ---------- tiện ích ----------
     def _origin_allowed(self) -> str | None:
@@ -154,7 +234,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; "
-                         f"connect-src 'self'; frame-ancestors {self.cfg.frame_ancestors}")
+                         "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; "
+                         f"frame-ancestors {self.cfg.frame_ancestors}")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), "
+                                               "interest-cohort=()")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header("X-Robots-Tag", "noindex, nofollow")  # trang gia đình, không cho máy tìm kiếm lập chỉ mục
+        if self.cfg.trust_proxy and (self.headers.get("X-Forwarded-Proto") or "").lower() == "https":
+            self.send_header("Strict-Transport-Security", "max-age=31536000")
 
     def _send(self, status: int, body: bytes, ctype: str, extra: dict[str, str] | None = None) -> None:
         self.send_response(status)
@@ -173,27 +260,46 @@ class Handler(BaseHTTPRequestHandler):
 
     def _client_ip(self) -> str:
         if self.cfg.trust_proxy:
-            fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-            real = (self.headers.get("X-Real-IP") or "").strip()
-            if fwd or real:
-                return fwd or real
+            # Mục đầu của X-Forwarded-For do người gửi tự ghi được (giả IP để né khóa), nên chỉ tin header
+            # do proxy của mình đặt: header riêng (vd CF-Connecting-IP), X-Real-IP, hoặc mục cuối của XFF.
+            for v in ((self.headers.get(self.cfg.client_ip_header) if self.cfg.client_ip_header else ""),
+                      self.headers.get("X-Real-IP"),
+                      (self.headers.get("X-Forwarded-For") or "").split(",")[-1]):
+                v = (v or "").strip()
+                if v:
+                    return v[:64]
         return self.client_address[0]
+
+    def _security(self, event: str, ip: str) -> None:
+        sys.stderr.write(f"{self.log_date_time_string()} SECURITY {event} ip={ip}\n")
 
     def _authorized(self, query: dict[str, list[str]]) -> bool:
         if not self.cfg.token:
             return True
         ip = self._client_ip()
-        left = self.throttle.locked_for(ip)
+        left = max(self.throttle.locked_for(ip), self.global_throttle.locked_for(ip))
         if left > 0:
             raise A.ApiError(429, "AUTH_LOCKED", f"nhập sai mã nhiều lần, thử lại sau {int(left // 60) + 1} phút")
         auth = self.headers.get("Authorization", "")
         given = auth[7:].strip() if auth.lower().startswith("bearer ") else (query.get("token") or [""])[0]
         if hmac.compare_digest(given.encode("utf-8"), self.cfg.token.encode("utf-8")):
             self.throttle.ok(ip)
+            self.global_throttle.ok(ip)
             return True
         if given:
             self.throttle.fail(ip)
+            self._security("AUTH_FAIL", ip)
+            if self.throttle.locked_for(ip) > 0:
+                self._security("AUTH_LOCK", ip)
+            if self.global_throttle.fail():
+                self._security("AUTH_GLOBAL_LOCK", ip)
         return False
+
+    def _rate_ok(self, compute: bool = False) -> None:
+        ip = self._client_ip()
+        if not self.rate.allow(ip) or (compute and not self.compute_rate.allow(ip)):
+            self._security("RATE_LIMIT", ip)
+            raise A.ApiError(429, "RATE_LIMIT", "gửi quá nhiều yêu cầu, chờ một chút rồi thử lại")
 
     def log_message(self, fmt: str, *args: Any) -> None:  # không ghi query string (có thể chứa token)
         pass
@@ -242,6 +348,7 @@ class Handler(BaseHTTPRequestHandler):
             self._log(status, started)
             return
         try:
+            self._rate_ok()
             if path.startswith("/api/"):
                 status = self._api_get(path, query)
             else:
@@ -249,6 +356,10 @@ class Handler(BaseHTTPRequestHandler):
         except A.ApiError as e:
             status = e.status
             self._json(status, e.body())
+        except Exception as e:  # không để lộ chi tiết lỗi
+            status = 500
+            self._json(status, {"ok": False, "error": {"code": "INTERNAL", "message": type(e).__name__},
+                                "ask_user": []})
         self._log(status, started)
 
     def do_POST(self) -> None:
@@ -256,6 +367,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
+            self._rate_ok()
             status = self._api_post(self._route_path(url.path) or "", query)
         except A.ApiError as e:
             status = e.status
@@ -294,12 +406,15 @@ class Handler(BaseHTTPRequestHandler):
         key = path.removeprefix("/api/").strip("/")
         if key not in A.MON and key not in COMPOSITE:
             raise A.ApiError(404, "MON_NOT_FOUND", f"không có môn '{key}'; xem GET /api/mon")
+        self._rate_ok(compute=True)
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json":
             raise A.ApiError(415, "CONTENT_TYPE", "Content-Type phải là application/json")
         try:
             length = int(self.headers.get("Content-Length") or "0")
         except ValueError:
+            raise A.ApiError(400, "BAD_LENGTH", "Content-Length không hợp lệ")
+        if length < 0:
             raise A.ApiError(400, "BAD_LENGTH", "Content-Length không hợp lệ")
         if length > A.MAX_INPUT_BYTES:
             raise A.ApiError(413, "INPUT_TOO_LARGE", f"dữ liệu vượt {A.MAX_INPUT_BYTES // 1024} KB")
@@ -335,12 +450,44 @@ class Handler(BaseHTTPRequestHandler):
         return 200
 
 
+class Server(ThreadingHTTPServer):
+    """ThreadingHTTPServer có trần số kết nối mở cùng lúc: quá trần thì đóng ngay, không sinh thêm luồng."""
+
+    daemon_threads = True
+    request_queue_size = 64
+
+    def __init__(self, addr, handler, max_connections: int):
+        self.slots = threading.BoundedSemaphore(max_connections)
+        super().__init__(addr, handler)
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
 def make_server(cfg: Config) -> ThreadingHTTPServer:
     cfg.check()
     handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency),
                                               "hom_nay": H.Cache(cfg.hom_nay_file),
-                                              "throttle": Throttle(cfg.auth_max_fails, cfg.auth_lock_s)})
-    srv = ThreadingHTTPServer((cfg.host, cfg.port), handler)
+                                              "throttle": Throttle(cfg.auth_max_fails, cfg.auth_lock_s),
+                                              "global_throttle": GlobalThrottle(cfg.auth_global_max_fails,
+                                                                                cfg.auth_lock_s),
+                                              "rate": RateLimit(cfg.rate_per_min),
+                                              "compute_rate": RateLimit(cfg.compute_per_min),
+                                              "timeout": cfg.io_timeout})
+    srv = Server((cfg.host, cfg.port), handler, cfg.max_connections)
     srv.daemon_threads = True
     return srv
 

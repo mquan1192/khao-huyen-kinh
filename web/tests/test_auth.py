@@ -76,3 +76,88 @@ def test_trust_proxy_separates_clients():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_global_throttle_unit():
+    g = S.GlobalThrottle(max_fails=3, lock_s=60, trust_s=1000)
+    g.ok("nha", now=0)
+    assert not g.fail(now=1) and not g.fail(now=2)
+    assert g.fail(now=3)  # lần thứ 3 bật khóa chung
+    assert g.locked_for("la", now=4) > 0
+    assert g.locked_for("nha", now=4) == 0  # IP đã từng nhập đúng vẫn vào được
+    assert g.locked_for("la", now=64) == 0
+
+
+def test_rate_limit_unit():
+    r = S.RateLimit(per_min=3)
+    assert all(r.allow("a", now=0) for _ in range(3))
+    assert not r.allow("a", now=0) and r.allow("b", now=0)
+    assert r.allow("a", now=20.5)  # 3/phút: sau 20 giây hồi 1 lượt
+
+
+def test_distributed_guessing_global_lock():
+    srv, url = _start({"KHK_TOKEN": PIN, "KHK_TRUST_PROXY": "1", "KHK_AUTH_GLOBAL_MAX_FAILS": "4"})
+    try:
+        assert jreq(f"{url}/api/mon", headers=_bearer(PIN, "198.51.100.1"))[0] == 200  # người nhà vào trước
+        for i in range(4):  # mỗi IP sai một lần, không IP nào tự bị khóa
+            jreq(f"{url}/api/mon", headers=_bearer("000000", f"203.0.113.{i + 1}"))
+        s, _, d = jreq(f"{url}/api/mon", headers=_bearer(PIN, "203.0.113.99"))
+        assert s == 429 and d["error"]["code"] == "AUTH_LOCKED"  # IP lạ: chờ, dù đúng mã
+        assert jreq(f"{url}/api/mon", headers=_bearer(PIN, "198.51.100.1"))[0] == 200
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_forwarded_for_first_entry_cannot_dodge_lock():
+    """Người gửi tự ghi mục đầu của X-Forwarded-For; proxy thêm IP thật ở cuối. Đổi mục đầu không né được khóa."""
+    srv, url = _start({"KHK_TOKEN": PIN, "KHK_AUTH_MAX_FAILS": "2", "KHK_TRUST_PROXY": "1"})
+    try:
+        for i in range(2):
+            jreq(f"{url}/api/mon", headers={"Authorization": "Bearer 000000",
+                                            "X-Forwarded-For": f"10.0.0.{i}, 203.0.113.5"})
+        s = jreq(f"{url}/api/mon", headers={"Authorization": f"Bearer {PIN}",
+                                            "X-Forwarded-For": "10.9.9.9, 203.0.113.5"})[0]
+        assert s == 429
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_rate_limit_and_headers():
+    srv, url = _start({"KHK_TOKEN": PIN, "KHK_RATE_PER_MIN": "5"})
+    try:
+        codes = [jreq(f"{url}/api/health")[0] for _ in range(7)]
+        assert codes[:5] == [200] * 5 and codes[-1] == 429
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    srv, url = _start({"KHK_TOKEN": PIN, "KHK_COMPUTE_PER_MIN": "1"})
+    try:
+        body = {"question": "thử", "method": "time", "datetime": "2026-11-24 09:00"}
+        jreq(f"{url}/api/mai-hoa", body, headers=_bearer(PIN))
+        s, h, d = jreq(f"{url}/api/mai-hoa", body, headers=_bearer(PIN))
+        assert s == 429 and d["error"]["code"] == "RATE_LIMIT"
+        assert "noindex" in h["X-Robots-Tag"] and "object-src 'none'" in h["Content-Security-Policy"]
+        assert h["Cross-Origin-Opener-Policy"] == "same-origin" and "camera=()" in h["Permissions-Policy"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_idle_connection_is_dropped():
+    import socket
+    import time
+    srv, url = _start({"KHK_IO_TIMEOUT_S": "1"})
+    try:
+        port = srv.server_address[1]
+        c = socket.create_connection(("127.0.0.1", port))
+        c.sendall(b"GET / HTTP/1.1\r\n")  # không gửi hết header (kiểu slowloris)
+        c.settimeout(5)
+        t = time.monotonic()
+        assert c.recv(100) == b""  # máy chủ tự đóng
+        assert time.monotonic() - t < 4
+        c.close()
+    finally:
+        srv.shutdown()
+        srv.server_close()
