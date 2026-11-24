@@ -37,15 +37,19 @@
 <main>
   <section id="auth" hidden>
     <form id="auth-form" class="card pin-card" autocomplete="off">
-      <span class="glyph">鑰</span>
+      <span class="emblem" aria-hidden="true"><img class="em-ring" src="yinyang.svg" alt="" width="128" height="128"><img class="em-core" src="am-duong.svg" alt="" width="64" height="64"></span>
       <h2 class="serif">Mật mã gia đình</h2>
-      <input id="auth-token" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required aria-label="Mật mã" aria-describedby="auth-msg">
+      <div class="pin-wrap">
+        <div class="pin-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <input id="auth-token" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required aria-label="Mật mã" aria-describedby="auth-msg">
+      </div>
       <p id="auth-msg" class="hint" role="alert"></p>
       <button type="submit">Mở</button>
     </form>
   </section>
   <section id="home" hidden>
     <div class="home-hero">
+      <span class="emblem" aria-hidden="true"><img class="em-ring" src="yinyang.svg" alt="" width="128" height="128"><img class="em-core" src="am-duong.svg" alt="" width="64" height="64"></span>
       <h1 class="serif">Khảo Huyền Kinh</h1>
       <p class="hint" id="home-today"></p>
     </div>
