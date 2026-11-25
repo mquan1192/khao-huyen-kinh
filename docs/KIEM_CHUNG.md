@@ -178,6 +178,8 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 
 **Lớp tục lệ Việt** (web): Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian, không có trong 協紀辨方書. Giao diện tách riêng, không cộng vào điểm.
 
+**Tháng đại lợi cưới** (web, thêm ngày 2026-11-25): 協紀辨方書 卷三十六 辨譌 chép nguyên phép 「其法以女命為主子寅辰午申戌六陽年自本命前一月向前順數丑夘己未酉亥六隂年自本命後一月向後逆數第一月為大利 … 至第七月又復一轉」 và bác nó (「惑世誣民則未有如合婚大利月之尤甚者 … 今已奏准刪除」); engine cũng loại (`J2_PERSON_SITE_SOURCE_PROFILE.yaml`). KHK chỉ báo trong lớp tục lệ, không tính điểm. Test lấy chính câu tự kiểm của sách: tháng thứ 12 là chi tuổi, tháng thứ 6 là chi xung. Ra cặp tháng Tý Ngọ 6 và 12, Sửu Mùi 5 và 11, Dần Thân 2 và 8, Mão Dậu 1 và 7, Thìn Tuất 4 và 10, Tỵ Hợi 3 và 9. Chưa đối chiếu với lịch in Việt Nam; tháng theo số tháng âm lịch, tháng nhuận theo số tháng (Giả định cần xác nhận).
+
 **Nhận định của em**: mức "Khá" (5–6 điểm) gần như không xuất hiện với các việc không phải làm nhà, vì thang điểm chỉ là cách hiện ba mức của sách.
 
 ## Thẻ cổ thư (`knowledge`)

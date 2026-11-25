@@ -68,7 +68,8 @@ def _role(key: str, vi: str, main: bool, tuc: tuple[str, ...] = (), hint: str = 
 # Tục dân gian: "lấy vợ xem tuổi đàn bà, làm nhà xem tuổi đàn ông" → Kim Lâu cưới xét cô dâu, làm nhà xét chủ nhà.
 _KHAC = _role("khac", "Người thân", False, hint="Chỉ báo ngày xung tuổi để tránh mặt.")
 _WEDDING = [
-    _role("co_dau", "Cô dâu", True, ("kim_lau", "tam_tai"), "Kim Lâu khi cưới tính theo tuổi cô dâu.", first=True),
+    _role("co_dau", "Cô dâu", True, ("kim_lau", "tam_tai", "dai_loi"),
+          "Kim Lâu và tháng đại lợi khi cưới tính theo tuổi cô dâu.", first=True),
     _role("chu_re", "Chú rể", True, ("tam_tai",), first=True),
     _role("cha_me", "Bố mẹ hai bên", False, hint="Chỉ báo ngày xung tuổi để tránh mặt."), _KHAC]
 _BUILD = [
@@ -108,6 +109,31 @@ HOANG_OC_BAD = {3, 5, 6}
 # Tam Tai: nhóm tam hợp của chi năm sinh → ba năm liên tiếp phạm.
 TAM_TAI = {frozenset("申子辰"): "寅卯辰", frozenset("寅午戌"): "申酉戌",
            frozenset("亥卯未"): "巳午未", frozenset("巳酉丑"): "亥子丑"}
+
+
+# Tháng đại lợi cưới (行嫁大利月): Hiệp Kỷ quyển 36 chép phép này để bác ("惑世誣民之尤甚者"), nên KHK chỉ đưa vào lớp
+# tục lệ, không tính điểm. Nguyên văn phép: "其法以女命為主子寅辰午申戌六陽年自本命前一月向前順數丑夘己未酉亥六隂年
+# 自本命後一月向後逆數第一月為大利第二月妨媒氏首子第三月妨翁姑第四月妨女父母第五月妨夫第六月妨本身至第七月又復一轉".
+DAI_LOI = [("大利", "Đại lợi"), ("妨媒氏首子", "Kỵ người mai mối, con đầu"), ("妨翁姑", "Kỵ cha mẹ chồng"),
+           ("妨女父母", "Kỵ cha mẹ cô dâu"), ("妨夫", "Kỵ chồng"), ("妨本身", "Kỵ cô dâu")]
+DAI_LOI_SOURCE = {
+    "work": "欽定協紀辨方書", "section": "卷三十六 辨譌 · 男女合婚大利月",
+    "rule": "其法以女命為主子寅辰午申戌六陽年自本命前一月向前順數丑夘己未酉亥六隂年自本命後一月向後逆數"
+            "第一月為大利第二月妨媒氏首子第三月妨翁姑第四月妨女父母第五月妨夫第六月妨本身至第七月又復一轉",
+    "note": "右女命已上親屬若得行嫁大利月是遇吉期無諸禁忌 … 餘月各有所忌如無所忌之人則吉",
+    "critique": "惑世誣民則未有如合婚大利月之尤甚者 … 今已奏准刪除",
+}
+
+
+def dai_loi(birth_branch: str) -> dict[str, Any]:
+    """12 tháng âm lịch (tháng Giêng là Dần) với nhãn của phép đại lợi theo chi năm sinh cô dâu."""
+    i = CHI.index(birth_branch)
+    step = 1 if i % 2 == 0 else -1
+    label = {CHI[(i + step * (k + 1)) % 12]: k % 6 for k in range(12)}
+    months = [{"month": m, "branch": CHI[(m + 1) % 12], "code": DAI_LOI[label[CHI[(m + 1) % 12]]][0],
+               "vi": DAI_LOI[label[CHI[(m + 1) % 12]]][1]} for m in range(1, 13)]
+    return {"birth_branch": birth_branch, "months": months,
+            "dai_loi_months": [x["month"] for x in months if x["code"] == "大利"]}
 
 
 def year_branch(lunar_year: int) -> str:
@@ -334,9 +360,14 @@ def build(payload: Any, run: Callable[..., dict[str, Any]]) -> dict[str, Any]:
         counts[d["level"]] += 1
     warnings = list(tn.get("warnings") or [])
     tuc = tuc_viet(tn["action"], people, lunar_years)
+    thang_cuoi = ([{"person": p["name"], "role_vi": p.get("role_vi", ""), **dai_loi(p["birth_branch"])}
+                   for p in people if "dai_loi" in p.get("tuc", [])] if tn["action"] == "嫁娶" else [])
     if tuc:
         warnings.append("TUC_VIET_SEPARATE: Kim Lâu, Hoang Ốc, Tam Tai là tục dân gian Việt, không có trong Hiệp Kỷ "
                         "Biện Phương Thư; tính theo tuổi mụ và năm âm lịch, báo riêng, không tính vào điểm")
+    if thang_cuoi:
+        warnings.append("THANG_CUOI_TUC: tháng đại lợi cưới theo tuổi cô dâu là phép Hiệp Kỷ quyển 36 chép lại để bác "
+                        "(\"惑世誣民之尤甚者\"); chỉ báo như tục lệ, không tính vào điểm")
     if any(p["lunar_calendar"] == vn_lunar.PRE1968_PROFILE_ID for p in people):
         warnings.append("LUNAR_PRE1968_UTC8: người sinh trước 1968 lấy năm âm lịch theo lịch tính ở UTC+8 "
                         "(lịch in ở Việt Nam thời đó), chưa đối chiếu từng ngày với lịch in")
@@ -347,11 +378,13 @@ def build(payload: Any, run: Callable[..., dict[str, Any]]) -> dict[str, Any]:
         "ok": True, "schema": SCHEMA, "action": tn["action"], "action_vi": tn["action_vi"],
         "range": tn["range"], "people": people, "roles": roles_for(tn["action"]), "site": tn_in.get("site"),
         "needs_site": tn["action"] in HOUSE | {"安牀", "移徙"} and "site" not in tn_in,
-        "scale": SCALE, "counts": counts, "days": days, "tuc_viet": tuc,
+        "scale": SCALE, "counts": counts, "days": days, "tuc_viet": tuc, "thang_cuoi": thang_cuoi,
         "hoang_dao": {b: hoang_dao_hours(b) for b in CHI},
         "ruleset": {**tn["ruleset"], "score": "KHK_WEB_DISPLAY_SCALE_V1 (từ kết quả engine, không phải xác suất)",
                     "tuc_viet": "Kim Lâu chia 9 dư 1·3·6·8; Hoang Ốc mốc 10 tuổi cung 1; Tam Tai theo tam hợp chi năm sinh; "
                                 "Tam Nương ngày âm 3·7·13·18·22·27; Nguyệt Kỵ ngày âm 5·14·23",
+                    "thang_cuoi": {**DAI_LOI_SOURCE, "use": "chỉ báo theo tuổi cô dâu, không tính điểm; tháng tính theo "
+                                   "tháng âm lịch (tháng Giêng là Dần), tháng nhuận theo số tháng"},
                     "hoang_dao": "12 thần theo chi ngày, thứ tự như 六十日時辰定局 (Hiệp Kỷ quyển 32); chỉ tham khảo",
                     "roles": "KHK_WEB_ROLES_V1 (vai chính tính vào điểm, vai phụ chỉ báo xung)"},
         "boundaries": {**tn["boundaries"], "tuc_viet_rule_type": "FOLK_CUSTOM"},

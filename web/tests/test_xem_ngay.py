@@ -120,7 +120,7 @@ def test_roles_table_is_consistent():
         assert roles[0]["first"] and roles[0]["main"], action       # vai đầu là vai chính hiện sẵn
         assert not roles[-1]["main"], action                          # vai cuối là vai phụ để thêm tùy ý
         for r in roles:
-            assert set(r["tuc"]) <= {"kim_lau", "hoang_oc", "tam_tai"}
+            assert set(r["tuc"]) <= {"kim_lau", "hoang_oc", "tam_tai", "dai_loi"}
             assert not r["tuc"] or r["main"], (action, r["key"])    # tục chỉ xét cho vai chính
     # Cưới: Kim Lâu chỉ xét cô dâu; làm nhà: chủ nhà và người mượn tuổi.
     w = {r["key"]: r for r in X.ROLES["嫁娶"]}
@@ -152,6 +152,31 @@ def test_wedding_roles_apply_folk_rules_to_the_right_person():
     same = X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-12-31",
                     "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-11-23", "role": "co_dau"}]}, RUN)
     assert [d["score"] for d in same["days"]] == [d["score"] for d in r["days"]]
+    # Tháng đại lợi chỉ theo tuổi cô dâu (Nhâm Thân: tháng 2 và 8), chỉ báo, không đổi điểm.
+    assert [(t["person"], t["dai_loi_months"]) for t in r["thang_cuoi"]] == [("Cô dâu", [2, 8])]
+    assert any("THANG_CUOI_TUC" in w for w in r["warnings"]) and "惑世誣民" in r["ruleset"]["thang_cuoi"]["critique"]
+
+
+def test_dai_loi_follows_the_quoted_rule():
+    """「子寅辰午申戌六陽年自本命前一月向前順數 … 六隂年自本命後一月向後逆數」, sáu nhãn rồi lặp lại;
+    sách tự kiểm: "第十二月為女本命第六月為本命之衝"."""
+    for i, b in enumerate(X.CHI):
+        t = X.dai_loi(b)
+        by_branch = {m["branch"]: m["code"] for m in t["months"]}
+        step = 1 if i % 2 == 0 else -1
+        seq = [by_branch[X.CHI[(i + step * k) % 12]] for k in range(1, 13)]
+        assert seq == [c for c, _ in X.DAI_LOI] * 2, b
+        assert X.CHI[(i + step * 12) % 12] == b and by_branch[b] == "妨本身"
+        assert by_branch[X.CHI[(i + 6) % 12]] == "妨本身"
+        assert t["dai_loi_months"][1] - t["dai_loi_months"][0] == 6
+    assert X.dai_loi("子")["dai_loi_months"] == [6, 12] and X.dai_loi("丑")["dai_loi_months"] == [5, 11]
+    assert X.dai_loi("寅")["months"][0] == {"month": 1, "branch": "寅", "code": "妨本身", "vi": "Kỵ cô dâu"}
+
+
+def test_engagement_has_no_wedding_month():
+    r = X.build({"action": "納采問名", "start_date": "2027-01-01", "end_date": "2027-01-31",
+                 "people": [{"birth_date": "1992-11-23", "role": "co_dau"}]}, RUN)
+    assert r["thang_cuoi"] == [] and not any("THANG_CUOI_TUC" in w for w in r["warnings"])
 
 
 def test_borrowed_age_makes_owner_secondary():

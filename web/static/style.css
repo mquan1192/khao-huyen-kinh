@@ -320,6 +320,7 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .cn-tuc { margin-top: 24px; font-size: 14px; }
 .cn-tuc summary { color: var(--ink); }
 .cn-tuc ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.cn-tuc .cn-month { margin: 12px 0 0; }
 .cn-tuc li .chip { display: inline-block; margin-top: 4px; }
 .cn-tuc li .chip small { margin-left: 6px; }
 
