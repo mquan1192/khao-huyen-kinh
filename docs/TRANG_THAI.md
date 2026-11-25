@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 26/11/2026, 00:30 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 26/11/2026, 00:55 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,18 +8,18 @@ Cập nhật: 26/11/2026, 00:30 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `11e8e196e530fc085355e2037f0cf47f66b4465c` (PR #48) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/11e8e196e530…` |
-| Đưa lên lúc | 26/11/2026, 00:29:45; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `cacde389133e…` (PR #46, chạy từ 25/11 21:22) và `9f8663b37a2c…` |
+| Bản | `main` @ `2287b4215e3ac9a2063aceda28cd5b72f932a94d` (PR #50) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/2287b4215e3a…` |
+| Đưa lên lúc | 26/11/2026, 00:54:09; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `11e8e196e530…` (PR #48, chạy từ 26/11 00:29), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
 Quay lại bản trước:
 
 ```bash
-ln -sfn /opt/khk/releases/cacde389133e847eae4842b35aab36f7144ea995 /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/11e8e196e530fc085355e2037f0cf47f66b4465c /opt/khk/current && systemctl restart khk-web
 ```
 
-Các commit trên `main` sau `11e8e19` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+Các commit trên `main` sau `2287b42` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Nhật ký vận hành của máy chủ (dịch vụ, cấu hình, việc bảo mật còn mở) nằm ở repo `qhome-homepage`: `docs/CURRENT_STATE.md` và `docs/CHANGELOG.md`.
 
@@ -31,20 +31,21 @@ Yêu cầu của chủ nhà: người chưa biết gì về thuật số, nhất
 |---|---|---|
 | #47 (`8cc3d5e`) | Hướng dẫn cho người mới: menu 6 mục và trang Công cụ khác; nút cỡ chữ Aa (3 mức); thẻ Cách dùng / Cách đọc ở mỗi trang; chỉ từng bước trên lá số (8 bước); chạm một ô để đọc giải thích; chế độ Đọc từng ô; lời thường cho 251 thuật ngữ và 22 sao phụ mới | `web/static/huong-dan.js` (mới), `glossary.js`, `app.js`, `index.html`, `style.css`, `theme-boot.js`, `fx.js`, `fx.css` |
 | #47, lượt soát toàn trang | Thẻ hướng dẫn đổi theo bước đang làm; bấm lại mục menu thì về màn nhập; Chọn ngày mở lịch tháng trên điện thoại, nhãn lời thường; Bát Tự đọc can chi tiếng Việt; Hỏi một việc (Mai Hoa) thành bảng từng dòng; Sổ vận mệnh gấp theo mục; ô nhập 16px, nút "i" dễ chạm; sửa tràn và đè chữ ở cỡ chữ to; sửa 13 câu chú giải | `web/static/app.js`, `chon-ngay.js`, `huong-dan.js`, `glossary.js`, `style.css` |
+| #50 (`2287b42`) | Bảng giải thích ô không che lá số: màn rộng (từ 1180px) bảng đứng ở cạnh phải, màn hẹp có thanh Thu gọn; thẻ chú giải nổi trên bảng; Escape đóng thẻ chú giải trước rồi mới đóng bảng | `web/static/style.css`, `huong-dan.js`, `glossary.js`, `han.js` |
 | #48 (`11e8e19`) | Sổ vận mệnh viết bằng lời thường: không in mã máy, can chi đọc tiếng Việt kèm chữ Hán, ngày dd/mm/yyyy. JSON giữ nguyên mọi mã | `skills/khk-van-menh/scripts/so_van_menh.py` (hàm `render_md`), `SKILL.md` |
 
 Chi tiết từng thay đổi của web: `web/README.md`, mục "Hướng dẫn cho người mới".
 
 Ranh giới không đổi: không phán, không đoán; không ghép lời sách thành lời phán cho lá số; lớp sao theo sách Việt chỉ ghi vị trí. Bảng giải thích từng ô của lá số không trích lời sách cổ của từng sao; lời sách chỉ nằm ở mục Lời sách của Sổ vận mệnh, kèm câu "không phải lời đoán cho lá số này".
 
-## 3. Kiểm tra đã chạy cho bản `11e8e19`
+## 3. Kiểm tra đã chạy cho bản `2287b42`
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
 
 - `pytest skills sources knowledge web`: 993 passed, 3 skipped.
 - `migration_tools/verify_source.py`: ok.
-- Trình duyệt (Chromium không giao diện; 390 px, 1440 px, chữ to, chữ rất to, nền sáng và tối): 33 mục bấm thử của web và 9 mục của Sổ vận mệnh đều đạt; không lỗi JS, không tràn ngang.
-- Sau khi đưa lên: `khk-web` active, `api/health` 200, `api/mon` không mã trả 401; sáu tệp tĩnh chính khớp repo trên máy chủ và qua Cloudflare; chạy thử phần sinh Sổ vận mệnh trên máy chủ ra đúng bản lời thường.
+- Trình duyệt (Chromium không giao diện; 390 px, 1440 px, chữ to, chữ rất to, nền sáng và tối): 33 mục bấm thử của web và 9 mục của Sổ vận mệnh đều đạt; không lỗi JS, không tràn ngang. Riêng bảng giải thích ô (PR #50) thử ở 8 cấu hình: 390, 1024, 1180, 1440, 1920 px, chữ rất to ở 390 và 1440 px, nền tối.
+- Sau khi đưa lên: `khk-web` active, `api/health` 200, `api/mon` không mã trả 401; sáu tệp tĩnh chính khớp repo trên máy chủ và qua Cloudflare. Ở bản `11e8e19` đã chạy thử phần sinh Sổ vận mệnh trên máy chủ, ra đúng bản lời thường.
 
 Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã (em không dùng mật mã gia đình).
 
