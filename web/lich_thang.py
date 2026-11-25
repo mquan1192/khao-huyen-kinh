@@ -8,7 +8,8 @@ Mô-đun này không tự đặt quy tắc mới, chỉ gom từ các phần đ�
 - can chi năm, tháng (đổi theo tiết, xét lúc 12:00 như engine) và 24 tiết khí: khk-lich (bảng JPL DE440s);
 - nạp âm của ngày: bo_sung.nap_am (Tam Mệnh Thông Hội);
 - thần hoàng đạo, hắc đạo của NGÀY: cùng 12 thần với giờ hoàng đạo, khởi theo nguyệt kiến (SOURCE bên dưới);
-- âm lịch trước 1968: vn_lunar.solar_to_lunar_pre1968 (tính ở UTC+8), có cảnh báo.
+- âm lịch trước 1968: vn_lunar.solar_to_lunar_pre1968 (tính ở UTC+8), có cảnh báo;
+- sao trực ngày (nhị thập bát tú) và tuổi xung đủ can chi: SOURCE_TU, SOURCE_XUNG bên dưới.
 
 Không có dữ liệu cá nhân. Không phán ngày tốt xấu cho việc nào: muốn chọn ngày cho một việc thì dùng /api/xem-ngay.
 """
@@ -49,6 +50,64 @@ SOURCE = {
             "月起日則建寅之月子日為青龍丑日為明堂日起時則子日申時起青龍酉時為明堂依次順數",
     "alias": "查天德黄道又名天對明星又名寳光 … 故取名寳光以别於天德云",
 }
+
+# Nhị thập bát tú trực ngày: 28 sao luân phiên mỗi ngày một sao, không đứt quãng; thất chính lặp 7 ngày
+# (角木 亢金 氐土 房日 心月 尾火 箕水 …), nên ngày Chủ nhật (七政屬日) luôn là Phòng, Hư, Mão hoặc Tinh, đúng câu
+# "密日者乃房虚星昴四宿七政屬日". Mốc: 1/1/2000 (ordinal 730120) là sao Vị. Hiệp Kỷ chép phép này để bác bỏ khi chọn
+# ngày, nên KHK chỉ ghi sao của ngày để đối chiếu với lịch in, không tính vào việc chọn ngày.
+TU = "角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫"
+TU_VI = ("Giác", "Cang", "Đê", "Phòng", "Tâm", "Vĩ", "Cơ", "Đẩu", "Ngưu", "Nữ", "Hư", "Nguy", "Thất", "Bích",
+         "Khuê", "Lâu", "Vị", "Mão", "Tất", "Chủy", "Sâm", "Tỉnh", "Quỷ", "Liễu", "Tinh", "Trương", "Dực", "Chẩn")
+CHINH = "木金土日月火水"
+CHINH_VI = ("Mộc", "Kim", "Thổ", "Nhật", "Nguyệt", "Hỏa", "Thủy")
+SOURCE_TU = {
+    "work": "欽定協紀辨方書", "section": "卷三十六 辨譌 · 伏斷日宻日裁衣日",
+    "text": "伏斷日宻日裁衣日皆以值宿起算查二十八宿選擇之法來自西域 … 密日者乃房虚星昴四宿七政屬日 … "
+            "且西域二十八宿分屬七政其日各有宜忌與中國風俗逈然不同 … 並不可從",
+    "use": "chỉ ghi sao trực ngày để đối chiếu lịch in; Hiệp Kỷ không dùng để chọn ngày nên KHK không tính vào "
+           "Chọn ngày và không chép nghi kỵ của từng sao",
+}
+
+# Tuổi xung (Hiệp Kỷ quyển 33): chi ngày xung chi năm sinh; thêm can ngày khắc can năm sinh là thiên khắc địa xung,
+# cùng can là thiên tỷ địa xung; nạp âm ngày khắc nạp âm năm sinh mà chi xung thì sách lập bảng riêng (甲子忌戊午 …).
+SOURCE_XUNG = {
+    "work": "欽定協紀辨方書", "section": "卷三十三 用事 · 論本命",
+    "text": "本命地支切忌四柱地支衝之若又天干尅命干者名天尅地衝最凶 … 今選擇家通忌天尅地衝年月日時如甲子忌庚午之類"
+            "並忌天比地衝年月日時如甲子忌甲午之類 … 又忌日納音尅化命納音而地支相衝者 … 具表扵後",
+}
+STEM_EL = "木木火火土土金金水水"
+EL_KHAC = {"木": "土", "火": "金", "土": "水", "金": "木", "水": "火"}
+NAP_KHAC = {"Kim": "Mộc", "Mộc": "Thổ", "Thổ": "Thủy", "Thủy": "Hỏa", "Hỏa": "Kim"}
+XUNG_KIND_VI = {"天剋地衝": "Thiên khắc địa xung", "天比地衝": "Thiên tỷ địa xung", "納音剋": "Nạp âm khắc"}
+YEARS_BACK = 99
+
+
+def tu_of(d: date) -> dict[str, Any]:
+    i = (d.toordinal() + 24) % 28
+    c = i % 7
+    return {"han": TU[i], "vi": TU_VI[i], "index": i + 1, "chinh": {"han": CHINH[c], "vi": CHINH_VI[c]}}
+
+
+def xung_ages(day_gz: str, year: int) -> list[dict[str, Any]]:
+    """Năm tuổi có chi bị chi ngày xung (năm can chi), kèm loại theo quyển 33 và các năm sinh trong 0–99 tuổi."""
+    xb = X.CHI[(X.CHI.index(day_gz[1]) + 6) % 12]
+    ds, nap = day_gz[0], BS.nap_am(day_gz)["element"]
+    out = []
+    for s in STEMS[STEMS.index(ds) % 2::2]:
+        gz = s + xb
+        kinds = []
+        if s == ds:
+            kinds.append("天比地衝")
+        elif EL_KHAC[STEM_EL[STEMS.index(ds)]] == STEM_EL[STEMS.index(s)]:
+            kinds.append("天剋地衝")
+        if NAP_KHAC[nap] == BS.nap_am(gz)["element"]:
+            kinds.append("納音剋")
+        first = year - YEARS_BACK
+        y0 = first + (BS.cycle_index(gz) - (first - 4)) % 60
+        out.append({"ganzhi": gz, "vi": V.read(gz), "kinds": kinds, "kinds_vi": [XUNG_KIND_VI[k] for k in kinds],
+                    "years": list(range(y0, year + 1, 60))})
+    return out
+
 
 _cache: dict[tuple[int, int], dict[str, Any]] = {}
 _lock = threading.Lock()
@@ -148,7 +207,8 @@ def _build(year: int, month: int, run: Callable[..., dict[str, Any]]) -> dict[st
             "tiet": {"current": {"han": cur[1].name_han, "vi": cur[1].name_vi, "since": cur[0].strftime("%Y-%m-%d")},
                      "next": {"han": nxt[1].name_han, "vi": nxt[1].name_vi, "at": nxt[0].strftime("%Y-%m-%d")}},
             "alt": alt,
-            "xung": {"branch": xung, "vi": X.CHI_VI[X.CHI.index(xung)]},
+            "xung": {"branch": xung, "vi": X.CHI_VI[X.CHI.index(xung)], "ages": xung_ages(row["day_ganzhi"], year)},
+            "tu": tu_of(d),
             "folk": X.folk_day(lunar),
             "factors": V.read_all([f for f in factors if not (len(f) == 2 and f[1] == "日"
                                                               and f[0] in TRUC + STEMS + X.CHI)]),
@@ -180,6 +240,9 @@ def _build(year: int, month: int, run: Callable[..., dict[str, Any]]) -> dict[st
             "truc": "欽定協紀辨方書 卷四 建除十二神: 每月交節則疊兩值日其法從月建上起建 … 如正月建寅則寅日起建順行十二辰",
             "jie_day": "ngày giao tiết: nguyệt kiến xét lúc 12:00 (engine); nếu tiết rơi sau 12:00 thì 'alt' ghi trực và "
                        "thần ngày theo tháng mới, như lịch in tính cả ngày giao tiết vào tháng mới",
+            "tu": SOURCE_TU,
+            "xung": dict(SOURCE_XUNG, years=f"năm sinh theo năm can chi (đổi ở Tết âm lịch hoặc Lập Xuân), "
+                                             f"liệt kê các năm từ {year - YEARS_BACK} đến {year}"),
             "folk": "Tam Nương ngày âm 3·7·13·18·22·27; Nguyệt Kỵ ngày âm 5·14·23 (tục dân gian Việt)",
         },
         "boundaries": {"rule_type": "TRADITIONAL_RULE", "predictive_claim": False, "personal_data": False,

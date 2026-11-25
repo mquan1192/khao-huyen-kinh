@@ -103,6 +103,9 @@ function lvPick(r, iso) {
   lvDetail(r, r.days.find((d) => d.date === iso), true);
 }
 
+// Nhãn ngắn trên chip tuổi xung; tên đầy đủ ở thẻ chú giải "Xung mệnh".
+const LV_XUNG = { "天剋地衝": "thiên khắc", "天比地衝": "thiên tỷ", "納音剋": "nạp âm khắc" };
+
 function lvDetail(r, x, scroll) {
   const l = x.lunar, [Y, M, D] = x.date.split("-");
   // "01:00-02:59" thành "1–3h" cho gọn.
@@ -121,7 +124,9 @@ function lvDetail(r, x, scroll) {
       row("Tiết khí", `${tiet} · ${x.tiet.next.vi} ${lvDM(x.tiet.next.at)}`),
       row("Trực", x.truc ? x.truc.vi : ""),
       row("Giờ hoàng đạo", hours.map((g) => h("span", { class: "chip hd", title: g.than_vi }, g.branch_vi, h("small", {}, span(g.window))))),
-      row("Xung tuổi", x.xung.vi),
+      row("Sao", h("span", { title: `${x.tu.han} · ${x.tu.chinh.han}` }, x.tu.vi, h("small", { class: "lv-sub" }, x.tu.chinh.vi)), "Nhị thập bát tú"),
+      row("Xung tuổi", (x.xung.ages || []).map((a) => h("span", { class: "chip", title: a.years.join(", ") }, a.vi,
+        a.kinds.length ? h("small", {}, a.kinds.map((k) => LV_XUNG[k]).join(", ")) : null)), "Xung mệnh"),
       row("Ngày kỵ dân gian", x.folk.length ? x.folk.map((f) => h("span", { class: "chip warn" }, f.vi)) : null),
       row("Thần sát", x.factors.map((f) => h("span", { class: "chip", title: f.han }, f.vi)), "Thần sát trong ngày")),
     x.alt ? h("p", { class: "hint lv-alt" }, `Giao tiết sau 12 giờ. Lịch tính cả ngày theo tháng mới ghi trực ${x.alt.truc.vi}, ${x.alt.than.vi}.`) : null,

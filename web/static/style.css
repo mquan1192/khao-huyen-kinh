@@ -382,6 +382,7 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .lv-day .badge { min-width: 104px; }
 .lv-day .badge b { font-size: 20px; line-height: 1.25; white-space: nowrap; }
 .lv-day .lv-alt { margin: 24px 0 0; }
+.lv-day .lv-sub { margin-left: 8px; color: var(--muted); font-size: 14px; }
 .lv-day .lv-more { margin: 24px 0 0; font-size: 15px; }
 
 /* ---------- Chú giải (nút i) và Từ điển ---------- */

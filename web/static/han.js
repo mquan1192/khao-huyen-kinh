@@ -33,7 +33,7 @@ const HAN_GROUPS = [
   ]],
   ["Số đếm", [
     ["一", "Nhất", "một"], ["二", "Nhị", "hai"], ["三", "Tam", "ba"], ["四", "Tứ", "bốn"], ["五", "Ngũ", "năm"],
-    ["六", "Lục", "sáu"], ["七", "Thất", "bảy"], ["八", "Bát", "tám"], ["九", "Cửu", "chín"],
+    ["六", "Lục", "sáu"], ["七", "Thất", "bảy"], ["八", "Bát", "tám"], ["九", "Cửu", "chín"], ["十", "Thập", "mười"],
   ]],
   ["Tiết khí, lịch", [
     ["日", "Nhật", "ngày; mặt trời"], ["月", "Nguyệt", "tháng; mặt trăng"], ["時", "Thời", "giờ, lúc"], ["旬", "Tuần", "tuần mười ngày"],
@@ -115,6 +115,17 @@ const HAN_GROUPS = [
     ["刪", "San", "bỏ bớt"], ["卜", "Bốc", "bói"], ["協", "Hiệp", "hòa hợp"], ["紀", "Kỷ", "ghi chép; kỷ cương"], ["辨", "Biện", "phân biệt"],
     ["方", "Phương", "phương hướng"], ["欽", "Khâm", "kính; do vua ban"],
   ]],
+  // Tên sao còn thiếu ở các nhóm trên; Tâm, Đẩu, Hư, Nguy, Tỉnh, Quỷ, Tinh đã có.
+  ["Nhị thập bát tú", [
+    ["宿", "Tú", "chòm sao; đọc Túc là nghỉ lại"], ["政", "Chính", "việc cai quản; thất chính là bảy diệu"],
+    ["角", "Giác", "cái sừng; sao Giác"], ["亢", "Cang", "cổ họng; sao Cang"], ["氐", "Đê", "gốc rễ; sao Đê"],
+    ["房", "Phòng", "buồng; sao Phòng"], ["尾", "Vĩ", "đuôi; sao Vĩ"], ["箕", "Cơ", "cái nia; sao Cơ"],
+    ["牛", "Ngưu", "trâu bò; sao Ngưu"], ["女", "Nữ", "con gái; sao Nữ"], ["室", "Thất", "nhà; sao Thất"],
+    ["壁", "Bích", "vách tường; sao Bích"], ["奎", "Khuê", "sao Khuê, chủ văn chương"], ["婁", "Lâu", "sao Lâu"],
+    ["胃", "Vị", "dạ dày; sao Vị"], ["昴", "Mão", "sao Mão (chòm Tua Rua)"], ["畢", "Tất", "xong hết; sao Tất"],
+    ["觜", "Chủy", "mỏ chim; sao Chủy"], ["參", "Sâm", "sao Sâm; đọc Tham là dự vào"], ["柳", "Liễu", "cây liễu; sao Liễu"],
+    ["張", "Trương", "giương ra; sao Trương"], ["翼", "Dực", "cánh; sao Dực"], ["軫", "Chẩn", "tấm ván sau xe; sao Chẩn"],
+  ]],
 ];
 
 // Cụm có âm đọc hoặc nghĩa riêng: cụm, âm Hán Việt, nghĩa ngắn.
@@ -150,6 +161,8 @@ const HAN_WORDS = [
   ["三命通會", "Tam Mệnh Thông Hội", "sách Bát Tự đời Minh"], ["增刪卜易", "Tăng San Bốc Dịch", "sách Lục Hào"],
   ["協紀辨方書", "Hiệp Kỷ Biện Phương Thư", "sách chọn ngày đời Thanh"], ["欽定協紀辨方書", "Khâm Định Hiệp Kỷ Biện Phương Thư", "sách chọn ngày đời Thanh"],
   ["梅花易數", "Mai Hoa Dịch Số", "sách Mai Hoa"],
+  ["二十八宿", "Nhị Thập Bát Tú", "28 chòm sao trên đường đi của mặt trăng, mỗi ngày một sao trực"],
+  ["七政", "Thất Chính", "bảy diệu: Nhật, Nguyệt, Hỏa, Thủy, Mộc, Kim, Thổ"],
 ];
 
 const HAN = new Map();
