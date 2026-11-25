@@ -225,3 +225,20 @@ def test_base_path_behind_proxy():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_bat_tu_additions_reach_api_and_page(base):
+    """API Bát Tự trả nạp âm, trường sinh, tuần không, hợp xung, thần sát; trang hiện và có chú giải cho từng tên."""
+    _, _, d = jreq(f"{base}/api/bat-tu", {"birth_time": "1990-05-15 14:30", "sex": "nam", "query_year": 2026})
+    assert d["pillars"]["hour"]["nap_am"]["vi"] == "Dương Liễu Mộc" and d["pillars"]["month"]["truong_sinh"]["vi"] == "Trường Sinh"
+    assert d["tuan_khong"]["day"]["void_vi"] == ["Thân", "Dậu"] and d["relations"][0]["text_vi"] == "Ngọ hợp Mùi"
+    hit = {t["vi"] for t in d["than_sat"] if t["at"]}
+    assert {"Thiên Ất Quý Nhân", "Vong Thần", "Kiếp Sát", "Quả Tú", "Nguyệt Đức"} <= hit
+    static = A.REPO / "web" / "static"
+    app = (static / "app.js").read_text(encoding="utf-8")
+    assert "p.nap_am" in app and "r.than_sat" in app and '"Hợp xung"' in app and "ln.than_sat_hits" in app
+    gloss = (static / "glossary.js").read_text(encoding="utf-8")
+    assert "el.dataset.gloss" in gloss
+    names = {t["vi"] for t in d["than_sat"]} - {"Hàm Trì (Đào Hoa)", "Không Vong"} | {"Hàm Trì", "Nạp âm", "Can hợp", "Lục xung", "Tam hình", "Lục hại"}
+    for name in names:
+        assert f'"{name}"' in gloss or f'"{name} (Bát Tự)"' in gloss, name

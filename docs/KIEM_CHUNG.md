@@ -28,7 +28,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 
 **Chỗ còn mỏng** (không phải lỗi tính, là phạm vi chưa phủ)
 - Tử Vi mới có 14 chính tinh và khoảng 18 phụ tinh. Sách Việt thường dùng trên 100 sao.
-- Bát Tự chưa có nạp âm, vòng trường sinh, hợp xung hình hại, thần sát, tuần không.
+- Bát Tự chưa có nạp âm, vòng trường sinh, hợp xung hình hại, thần sát, tuần không. (Đã bổ sung ngày 2026-11-25, xem mục Bát Tự.)
 - Lá số Tử Vi chưa nhận người sinh trước 1968.
 - Chưa hiệu chỉnh giờ mặt trời thực.
 - Thẻ cổ thư mới 45 thẻ.
@@ -68,6 +68,16 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 **Đã kiểm**: tứ trụ như phần Lịch. Thập thần và đại vận chạy bằng operator engine đã kiểm checksum, có test.
 
 **Chưa kiểm độc lập**: tuổi khởi vận mới chỉ có test của KHK, chưa so với phần mềm ngoài.
+
+**Bổ sung ngày 2026-11-25** (`scripts/bo_sung.py`, nguồn 三命通會 quyển 1 đến 3, bản chép zh.wikisource chữ giản thể)
+- 32 câu trích trong mã đều khớp nguyên văn bản chép.
+- Đối chiếu lunar-python 1.4.9 (anh Quân cho phép cài ngày 25/11, chỉ dùng để kiểm, không phải phụ thuộc):
+  - nạp âm 60/60, riêng cặp 甲申乙酉 khác tên gọi (sách 井泉水, thư viện 泉中水)
+  - tuần không 60/60
+  - trường sinh của nhật chủ trên bốn chi: 94.768/94.768 lượt, ngày thật 1950 đến 2050
+  - ca kiểm `test_cross_check_lunar_python` tự bỏ qua khi máy không cài thư viện.
+- Hợp xung hình hại và 14 thần sát: không có thư viện ngoài để so. Kiểm bằng ca lấy từ chính ví dụ trong sách (vd 「如甲子人禄在寅，辰为金舆」, 「如辛丑人得庚寅，寅为丑孤辰」) và đếm tay.
+- Chưa an vì bản chép không đủ: Thiên Đức, Văn Xương, Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
 
 ## Tử Vi (`skills/khk-tu-vi`)
 

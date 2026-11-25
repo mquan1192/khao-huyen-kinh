@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""KHK Bát Tự CLI: tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên.
+"""KHK Bát Tự CLI: tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên,
+nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại, thần sát.
 
 Model KHÔNG tự tính. Viết JSON đầu vào, chạy script, chỉ giải thích những gì output có.
 
@@ -11,6 +12,8 @@ Nguyên tắc KHK:
 - Thập thần, nguyệt lệnh, cường nhược, đại vận, hành vận gọi đúng operator Bát Tự của engine
   (Run22504-28104), kiểm sha256 theo CHECKSUMS_FULL_RUN42854 trước khi nạp.
 - Không có "dụng thần phổ quát": cường nhược và hỷ kỵ chỉ có khi người dùng/thầy khai rõ.
+- Nạp âm, trường sinh, tuần không, hợp xung hình hại, thần sát: bo_sung.py, chép theo Tam Mệnh Thông Hội
+  quyển 1 đến 3; chỉ nêu an ở đâu, không phán cát hung.
 - Output là TRADITIONAL_RULE; không predictive_claim. Không ghi bytecode vào artifact/.
 """
 from __future__ import annotations
@@ -33,6 +36,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import khk_lich as L  # noqa: E402
+
+sys.path.insert(0, str(HERE))
+import bo_sung as BS  # noqa: E402
 
 SCHEMA = "KHK_BAT_TU_CLI_V1"
 ENGINE_RUN = 42854
@@ -185,6 +191,10 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             visible_tg.append(entry["stem_ten_god"]["han"])
         pillars[key] = entry
 
+    extra = BS.enrich(pillars)
+    for key in ("year", "month", "day", "hour"):
+        pillars[key].update(extra["pillars"][key])
+
     # Nguyệt lệnh: bản khí chi tháng.
     month_main = HIDDEN_STEMS[P["month"]["branch"]][0]
     month_tg = eng["ten_gods"].ten_god(day_stem, month_main)
@@ -217,7 +227,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         s, b = gz[0], gz[1]
         dayun.append({"index": i + 1, "ganzhi": gz,
                       "vi": f"{L.STEMS_VI[L.STEMS.index(s)]} {L.BRANCHES_VI[L.BRANCHES.index(b)]}",
-                      "stem_ten_god": _tg(eng, day_stem, s), "start_age_years": round(a, 4),
+                      "stem_ten_god": _tg(eng, day_stem, s), "nap_am": BS.nap_am(gz),
+                      "truong_sinh": BS.truong_sinh(day_stem, b), "start_age_years": round(a, 4),
                       "approx_start_local": at_age(a).strftime("%Y-%m-%d")})
     yrs = int(age0)
     months = (age0 - yrs) * 12
@@ -238,6 +249,9 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "element_tally_raw": {"basis": "4 can + bản khí 4 chi, mỗi chữ 1", "counts": tally,
                               "note": "đếm thô để tham khảo, KHÔNG phải kết luận vượng nhược"},
         "strength": strength,
+        "tuan_khong": extra["tuan_khong"],
+        "relations": extra["relations"],
+        "than_sat": extra["than_sat"],
         "dayun": dayun_info,
         "jie_context": chart["jie"],
     }
@@ -255,7 +269,13 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
                 current = d
         liunian = {"year": qy, "ganzhi": gz, "starts_at_lichun_local": lichun.to_dict(offset)["local"],
                    "stem_ten_god": _tg(eng, day_stem, gz[0]),
+                   "nap_am": BS.nap_am(gz), "truong_sinh": BS.truong_sinh(day_stem, gz[1]),
+                   "relations": BS.relations_with("liunian", gz, pillars),
+                   "than_sat_hits": BS.than_sat_hits_for(gz, pillars),
                    "dayun_in_effect_mid_year": current["ganzhi"] if current else "BEFORE_FIRST_DAYUN"}
+        if current:
+            liunian["dayun_relations"] = BS.relations_with("dayun", current["ganzhi"], pillars)
+            liunian["dayun_than_sat_hits"] = BS.than_sat_hits_for(current["ganzhi"], pillars)
         if n["natal_xiji"]:
             dy_eval = (eng["xingyun"].evaluate(_tokens(current["ganzhi"], day_stem, eng), n["natal_xiji"])
                        if current else {"state": "UNRESOLVED"})
@@ -288,7 +308,9 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     out["warnings"] = warnings
     out["ruleset"] = {"calendar_profile": L.PROFILE_ID, "hidden_stems": HIDDEN_SOURCE,
                       "year_boundary": "立春", "month_boundary": "節", "hour_boundary": "23:00 mở giờ Tý",
-                      "dayun_start_profile": start["profile"]}
+                      "dayun_start_profile": start["profile"],
+                      "bo_sung": {"profile": extra["profile"], "source": extra["source"], "variants": extra["variants"],
+                                  "not_placed": extra["not_placed"]}}
     out["boundaries"] = {"rule_type": "TRADITIONAL_RULE", "predictive_claim": False, "empirical_claim": False,
                          "universal_useful_god": False, "majority_vote": False}
     out["engine_integrity"] = {"checksum_file": f"CHECKSUMS_FULL_RUN{ENGINE_RUN}.sha256",
