@@ -44,6 +44,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | GET | `/api/trach-nhat/actions` | 93 việc của Trạch Nhật (Hán → Việt). |
 | POST | `/api/xem-ngay` | Chọn ngày dạng lịch: `{action, start_date, end_date, people:[{role, name, birth_date}], site?}` (tối đa 400 ngày, 6 người). Trả mọi ngày kèm điểm 0–10, mức, thần sát nghi/kỵ (âm Hán Việt), giờ, giờ hoàng đạo, xung hợp tuổi theo vai, và lớp tục lệ Việt tách riêng. |
 | GET | `/api/xem-ngay/roles` | Bảng vai người theo từng việc (`roles`, `default`, `max_people`) để dựng form. |
+| POST | `/api/lich-thang` | Lịch vạn niên một tháng: `{year, month}` (1901–2100). Mỗi ngày có âm lịch, can chi ngày/tháng/năm, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, ngày kỵ dân gian, thần sát trong ngày; kèm bảng giờ hoàng đạo theo chi ngày. Không có dữ liệu cá nhân, không chọn ngày cho việc nào. |
 | GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
@@ -92,6 +93,21 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 - **Điểm 0–10** chỉ là cách hiện các mức engine Trạch Nhật đã quyết: Rất hợp 9–10 (đạt lọc chặt và tuổi được ngày trợ), Hợp 7–8 (đạt lọc chặt), Khá 5–6 (chỉ có nghi khớp), Cân nhắc 3–4 (vừa nghi vừa kỵ, hoặc không có gì), Tránh 0–2 (ngày kỵ hoặc xung tuổi). Công thức ở `web/xem_ngay.py` (`SCALE`, `score`). Không phải xác suất.
 - **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian. Tám tuổi dân gian cho là không kỵ Kim Lâu (Tân Sửu, Tân Mùi, Kỷ Sửu, Kỷ Mùi, Canh Dần, Nhâm Dần, Canh Thân, Nhâm Thân) được ghi chú bên cạnh, không tự bỏ cảnh báo.
 - Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
+
+## Lịch vạn niên
+
+Trang "Lịch" (ô "Xem lịch" ở trang chủ): lịch tháng âm dương, đổi tháng bằng ‹ ›, chọn tháng, gõ năm (1901–2100). Mỗi ô có ngày dương, ngày âm (mùng 1 và rằm tô vàng), chấm vàng là ngày hoàng đạo, hình thoi xanh là ngày có tiết khí, vòng đỏ là Tam Nương hoặc Nguyệt Kỵ. Chạm một ngày để xem can chi, nạp âm, tiết khí, trực, giờ hoàng đạo, tuổi xung, thần sát trong ngày.
+
+`lich_thang.py` chỉ gom từ phần đã có, không đặt quy tắc mới:
+
+- Âm lịch, can chi ngày, nguyệt kiến, trực, thần sát trong ngày: CLI Trạch Nhật. Engine cần một việc mới chạy, nhưng thần sát của ngày không đổi theo việc (có ca kiểm), nên mô-đun gọi với một việc bất kỳ rồi bỏ phần nghi, kỵ, xếp hạng.
+- Can chi năm, tháng và 24 tiết khí: `khk-lich`, xét lúc 12:00 của ngày như engine.
+- Nạp âm: `bo_sung.nap_am`.
+- Thần hoàng đạo, hắc đạo của ngày: cùng 12 thần với giờ hoàng đạo, khởi theo nguyệt kiến. Nguyên văn (協紀辨方書 卷七 黄道黒道): 「其法則寅申青龍起子卯酉起寅辰戌起辰巳亥起午子午起申丑未起戌順行十二辰月起日則建寅之月子日為青龍丑日為明堂日起時則子日申時起青龍酉時為明堂」.
+- **Ngày giao tiết**: nếu tiết rơi sau 12:00, engine còn tính ngày đó theo tháng cũ. Lịch in thông dụng tính cả ngày theo tháng mới (「每月交節則疊兩值日」, quyển 4). Trường `alt` ghi trực và thần ngày theo cách thứ hai; trang web hiện một dòng nhắc ở đúng những ngày này (khoảng 6 đến 8 ngày mỗi năm).
+- Trước 1968 âm lịch tính ở UTC+8, có cảnh báo `LUNAR_PRE1968_UTC8`.
+
+Lịch không phán ngày tốt xấu cho việc nào; cuối thẻ ngày có lối sang "Chọn ngày".
 
 ## Chú giải ⓘ và Từ điển
 

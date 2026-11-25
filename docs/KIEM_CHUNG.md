@@ -141,6 +141,19 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Công thức 12 thần theo chi ngày (青龍 khởi Thân với ngày Tý, Ngọ; rồi Tuất, Tý, Dần, Thìn, Ngọ) khớp 47/48 ô của bảng 六十日時辰定局 (協紀辨方書 卷32) đã chép trong `artifact/`.
 - Ô còn lại (ngày 庚申, giờ 未): bản chép thiếu chữ 玉堂, không mâu thuẫn với công thức. Test: `web/tests/test_xem_ngay.py`.
 
+**Lịch vạn niên** (web, thêm ngày 2026-11-25, `web/lich_thang.py`, trang "Lịch")
+- Không đặt quy tắc mới: âm lịch, can chi ngày, trực, thần sát trong ngày lấy từ engine Trạch Nhật; can chi tháng, năm và tiết khí từ `khk-lich`; nạp âm từ `bo_sung.py`.
+- Thần hoàng đạo, hắc đạo của ngày: nguyên văn 協紀辨方書 卷七 義例五 黄道黒道 (bản Tứ Khố trên Wikisource): 「其法則寅申青龍起子卯酉起寅辰戌起辰巳亥起午子午起申丑未起戌順行十二辰月起日則建寅之月子日為青龍丑日為明堂日起時則子日申時起青龍酉時為明堂依次順數」. Cùng một phép cho ngày (theo nguyệt kiến) và cho giờ (theo chi ngày). 寶光 là tên sách đặt cho 天德 hoàng đạo để khỏi lẫn với Thiên Đức tam hợp.
+- Trực: 卷四 建除十二神 「每月交節則疊兩值日其法從月建上起建 … 如正月建寅則寅日起建順行十二辰」. Trực của engine khớp phép đếm này ở mọi ngày đã thử.
+- Đối chiếu lunar-python 1.4.9 trên 33.969 ngày (1968 đến 2060):
+  - can chi ngày, nạp âm ngày, chi xung: 33.969/33.969
+  - giờ hoàng đạo: 203.814/203.814 giờ
+  - trực và thần ngày: 33.453/33.969 theo cách của engine; 33.969/33.969 khi ngày giao tiết tính cả ngày theo tháng mới (trường `alt`)
+  - âm lịch: 32.621 ngày trùng, 1.348 ngày lệch, đều nằm trong các tháng lịch Việt Nam (UTC+7) khác lịch Trung Quốc (UTC+8), vd Tết 1985, tháng 2/2030, 2053. Đây là khác biệt múi giờ đã biết, không phải lỗi.
+- **Dị bản ngày giao tiết**: 516 ngày lệch ở trên đều là ngày giao tiết (512 ngày có tiết rơi sau 12:00, 4 ngày thuộc mục múi giờ bên dưới). Engine xét nguyệt kiến của ngày lúc 12:00 nên còn tính tháng cũ; lịch in thông dụng (và lunar-python) tính cả ngày theo tháng mới, tức trực ngày giao tiết lặp lại trực hôm trước. KHK giữ cách của engine cho thống nhất với trang Chọn ngày, và ghi kèm cách thứ hai ở `alt`, trang web nhắc một dòng ở đúng những ngày đó.
+- Trước năm 1976 engine xét trưa theo giờ UTC+8 (giờ Sài Gòn cũ), còn `khk-lich` trên lịch dùng UTC+7: 4 ngày trong giai đoạn 1968 đến 1975 hai bên lệch tháng, output có cảnh báo `MONTH_BOUNDARY`.
+- Để ngỏ: lịch chưa có nhị thập bát tú, sao tốt xấu theo Ngọc Hạp, tuổi xung theo cả can chi; âm lịch trước 1968 chưa đối chiếu với lịch in.
+
 **Lớp tục lệ Việt** (web): Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian, không có trong 協紀辨方書. Giao diện tách riêng, không cộng vào điểm.
 
 **Nhận định của em**: mức "Khá" (5–6 điểm) gần như không xuất hiện với các việc không phải làm nhà, vì thang điểm chỉ là cách hiện ba mức của sách.

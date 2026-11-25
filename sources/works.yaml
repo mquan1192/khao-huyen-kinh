@@ -189,7 +189,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "欽定協紀辨方書 (四庫全書本)", url: "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
-    note: "Engine Run35054 ghi 2 bất thường ở quyển 32 cần đối chiếu bản ảnh; không tự sửa."
+    note: "Engine Run35054 ghi 2 bất thường ở quyển 32 cần đối chiếu bản ảnh; không tự sửa. Lịch vạn niên trên web trích quyển 7 (黄道黒道: thần hoàng đạo của ngày và giờ) và quyển 4 (建除十二神: trực)."
   # ---------------- Nghiên cứu mở rộng — GĐ6 ----------------
   - id: xingxue_dacheng
     han: 星學大成
