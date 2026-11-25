@@ -1,9 +1,9 @@
 /* Hiệu ứng của giao diện kính (đi cùng fx.css). Không thư viện ngoài, không sửa nội dung trang.
-   1. Nền trời: cực quang (CSS) và sao lấp lánh trên canvas, có chòm Bắc Đẩu và Nam Đẩu, thỉnh thoảng một vệt sao băng.
-   2. Lớp trên cùng: gợn nước và bụi vàng ở chỗ vừa chạm.
-   3. Ánh sáng đi theo con trỏ hoặc ngón tay trên mặt kính; ô mục lục nghiêng theo chỗ chạm.
-   4. Lá số: chạm một cung thì sáng tam phương tứ chính.
-   Máy bật "giảm chuyển động": chỉ vẽ trời sao đứng yên, bỏ hết phần còn lại. */
+   1. Nền trời: cực quang (CSS) và sao lấp lánh trên canvas, có chòm Bắc Đẩu và Nam Đẩu.
+   2. Lá số: chạm một cung thì sáng tam phương tứ chính.
+   Từ 25/11/2026 bỏ sao băng và mọi hiệu ứng theo chuột (gợn nước, bụi vàng khi bấm; ánh sáng theo con trỏ,
+   ô nghiêng, nền lệch theo chuột) theo yêu cầu của anh Quân.
+   Máy bật "giảm chuyển động": chỉ vẽ trời sao đứng yên. */
 (function () {
   "use strict";
   const mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -13,20 +13,15 @@
   const TAU = Math.PI * 2;
   const isLight = () => root.dataset.theme === "light";
 
-  // ---------- Dựng hai lớp nền (HTML không được mang style nội tuyến nên tạo ở đây) ----------
+  // ---------- Dựng lớp nền (HTML không được mang style nội tuyến nên tạo ở đây) ----------
   const sky = document.createElement("div");
   sky.className = "fx-sky";
   sky.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 4; i++) sky.append(document.createElement("i"));
   const cv = document.createElement("canvas");
   sky.append(cv);
-  const top = document.createElement("canvas");
-  top.className = "fx-top";
-  top.setAttribute("aria-hidden", "true");
   document.body.prepend(sky);
-  document.body.append(top);
   const g = cv.getContext("2d");
-  const tg = top.getContext("2d");
 
   // Số ngẫu nhiên có hạt giống: trời sao giống nhau mỗi lần mở, không nhảy khi đổi cỡ màn hình.
   function rng(seed) {
@@ -42,24 +37,20 @@
   const BAC_DAU = { pts: [[0, .16], [.05, .44], [.31, .5], [.34, .27], [.56, .17], [.74, .06], [1, .15]], seg: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]] };
   const NAM_DAU = { pts: [[0, 0], [.24, .26], [.46, .36], [.68, .22], [.9, .5], [.66, .68]], seg: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2]] };
 
-  let W = 0, H = 0, stars = [], shoot = null, nextShoot = 0;
-  let px = 0, py = 0, tx = 0, ty = 0; // lệch theo con trỏ
+  let W = 0, H = 0, stars = [];
   let pal = null;
 
   function palette() {
     pal = isLight()
-      ? { star: ["122,87,18", "150,104,16", "165,60,40"], amp: .5, line: "rgba(122,87,18,.20)", node: "122,87,18", shoot: "168,122,16",
-          spark: ["168,122,16", "165,40,31", "122,87,18"], ring: "140,100,20", blend: "source-over" }
-      : { star: ["255,255,255", "255,232,186", "196,206,255"], amp: 1, line: "rgba(214,212,250,.20)", node: "255,236,190", shoot: "255,244,214",
-          spark: ["255,236,180", "217,189,120", "196,180,255"], ring: "232,208,150", blend: "lighter" };
+      ? { star: ["122,87,18", "150,104,16", "165,60,40"], amp: .5, line: "rgba(122,87,18,.20)", node: "122,87,18" }
+      : { star: ["255,255,255", "255,232,186", "196,206,255"], amp: 1, line: "rgba(214,212,250,.20)", node: "255,236,190" };
   }
 
   function resize() {
     W = sky.clientWidth || window.innerWidth;
     H = sky.clientHeight || window.innerHeight;
-    for (const c of [cv, top]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    tg.setTransform(DPR, 0, 0, DPR, 0, 0);
     const n = Math.max(50, Math.min(200, Math.round((W * H) / 5200)));
     const r = rng(20261125);
     stars = [];
@@ -72,7 +63,7 @@
 
   function constellation(def, ox, oy, size, t, depth) {
     const sy = (window.scrollY || 0) * .03 * depth;
-    const P = def.pts.map(([x, y]) => [ox + x * size + px * depth, oy + y * size + py * depth - sy]);
+    const P = def.pts.map(([x, y]) => [ox + x * size, oy + y * size - sy]);
     g.strokeStyle = pal.line;
     g.lineWidth = 1;
     g.beginPath();
@@ -89,13 +80,12 @@
 
   function drawSky(ms) {
     const t = ms / 1000;
-    px += (tx - px) * .06; py += (ty - py) * .06;
     const sy = window.scrollY || 0;
     g.clearRect(0, 0, W, H);
     for (const s of stars) {
       const a = s.a * (reduce ? .8 : .55 + .45 * Math.sin(t * s.tw + s.ph)) * pal.amp;
-      const x = s.x * W + px * s.d;
-      let y = (s.y * H + py * s.d - sy * .05 * s.d) % H;
+      const x = s.x * W;
+      let y = (s.y * H - sy * .05 * s.d) % H;
       if (y < 0) y += H;
       g.fillStyle = `rgba(${pal.star[s.c]},${a.toFixed(3)})`;
       if (s.big) {
@@ -108,155 +98,14 @@
     constellation(BAC_DAU, W - big - Math.max(18, W * .06), Math.max(70, H * .1), big, t, .45);
     const small = Math.min(W * .34, 210);
     constellation(NAM_DAU, Math.max(14, W * .05), H - small - Math.max(40, H * .08), small, t + 2, .3);
-    if (reduce) return;
-    if (!shoot && ms > nextShoot) {
-      const r = Math.random;
-      shoot = { x: W * (.15 + r() * .7), y: H * r() * .35, vx: (r() > .5 ? 1 : -1) * (260 + r() * 220), vy: 150 + r() * 120, t0: ms, life: 900 + r() * 400 };
-      nextShoot = ms + 7000 + r() * 9000;
-    }
-    if (shoot) {
-      const k = (ms - shoot.t0) / shoot.life;
-      if (k >= 1) shoot = null;
-      else {
-        const hx = shoot.x + shoot.vx * k, hy = shoot.y + shoot.vy * k;
-        const len = 90 * Math.sin(Math.PI * k) + 20;
-        const m = Math.hypot(shoot.vx, shoot.vy), ux = shoot.vx / m, uy = shoot.vy / m;
-        const gr = g.createLinearGradient(hx, hy, hx - ux * len, hy - uy * len);
-        gr.addColorStop(0, `rgba(${pal.shoot},${(.95 * Math.sin(Math.PI * k)).toFixed(3)})`);
-        gr.addColorStop(1, `rgba(${pal.shoot},0)`);
-        g.strokeStyle = gr; g.lineWidth = 1.6; g.lineCap = "round";
-        g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - ux * len, hy - uy * len); g.stroke();
-      }
-    }
   }
 
-  // ---------- Lớp trên: gợn nước và bụi vàng ----------
-  let parts = [], rings = [], topOn = false, lastTop = 0;
-  function sparks(x, y, n, power) {
-    if (reduce) return;
-    n = Math.min(n, 140);
-    for (let i = 0; i < n; i++) {
-      const ang = Math.random() * TAU, sp = (30 + Math.random() * 150) * power;
-      parts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 20 * power, life: 0, max: .6 + Math.random() * .9,
-        r: .8 + Math.random() * 1.8, c: (Math.random() * 3) | 0, star: Math.random() > .6 });
-    }
-    if (parts.length > 420) parts.splice(0, parts.length - 420);
-    kickTop();
-  }
-  function ring(x, y, size) {
-    if (reduce) return;
-    rings.push({ x, y, life: 0, max: .7, size });
-    kickTop();
-  }
-  function kickTop() { if (!topOn) { topOn = true; lastTop = performance.now(); requestAnimationFrame(drawTop); } }
-  function drawTop(ms) {
-    const dt = Math.min(.05, (ms - lastTop) / 1000); lastTop = ms;
-    tg.clearRect(0, 0, W, H);
-    tg.globalCompositeOperation = pal.blend;
-    rings = rings.filter((r) => (r.life += dt) < r.max);
-    for (const r of rings) {
-      const k = r.life / r.max, e = 1 - Math.pow(1 - k, 3);
-      tg.strokeStyle = `rgba(${pal.ring},${(.55 * (1 - k)).toFixed(3)})`;
-      tg.lineWidth = 1.4;
-      tg.beginPath(); tg.arc(r.x, r.y, 6 + r.size * e, 0, TAU); tg.stroke();
-      tg.strokeStyle = `rgba(${pal.ring},${(.25 * (1 - k)).toFixed(3)})`;
-      tg.beginPath(); tg.arc(r.x, r.y, 3 + r.size * .55 * e, 0, TAU); tg.stroke();
-    }
-    parts = parts.filter((p) => (p.life += dt) < p.max);
-    for (const p of parts) {
-      p.vx *= .955; p.vy = p.vy * .955 + 26 * dt;
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      const k = p.life / p.max, a = (1 - k) * (.6 + .4 * Math.sin(p.life * 22 + p.r));
-      tg.fillStyle = `rgba(${pal.spark[p.c]},${Math.max(0, a).toFixed(3)})`;
-      const r = p.r * (1 - k * .5);
-      if (p.star) { tg.fillRect(p.x - r * 2.6, p.y - .45, r * 5.2, .9); tg.fillRect(p.x - .45, p.y - r * 2.6, .9, r * 5.2); }
-      tg.beginPath(); tg.arc(p.x, p.y, r, 0, TAU); tg.fill();
-    }
-    tg.globalCompositeOperation = "source-over";
-    if (parts.length || rings.length) requestAnimationFrame(drawTop);
-    else { topOn = false; tg.clearRect(0, 0, W, H); }
-  }
-
-  let flareT = 0;
-  function flare() {
-    document.body.classList.add("fx-flare");
-    clearTimeout(flareT);
-    flareT = setTimeout(() => document.body.classList.remove("fx-flare"), 1300);
-  }
-  // Các trang gọi: burst(phần tử, số hạt) khi mở khoá hoặc gieo quẻ; refresh() sau khi vẽ lại nội dung.
+  // Các trang vẫn gọi burst() khi mở khoá hoặc gieo quẻ và refresh() sau khi vẽ lại nội dung;
+  // giữ hai hàm cho các trang đó, nhưng không còn vẽ gì.
   window.khkFx = {
-    burst(el, n) {
-      if (reduce || !el || !el.getBoundingClientRect) return;
-      const r = el.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
-      sparks(x, y, n || 60, 1.5); ring(x, y, 120); ring(x, y, 70); flare();
-    },
+    burst() {},
     refresh() {},
   };
-
-  // ---------- Chạm: gợn nước ở mọi chỗ, thêm bụi vàng trên thứ bấm được ----------
-  const HOT = "button, a, label, summary, .gl-t, .emblem, .cung[data-chi]";
-  document.addEventListener("click", (e) => {
-    const t = e.target instanceof Element ? e.target : null;
-    const m = t && t.closest(".emblem");
-    if (m && !m.classList.contains("sm") && !reduce) {
-      m.classList.remove("boost"); void m.offsetWidth; m.classList.add("boost");
-    }
-    if (reduce || !t) return;
-    let x = e.clientX, y = e.clientY;
-    const hot = t.closest(HOT);
-    if (!e.detail && hot) { const r = hot.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; } // bấm bằng bàn phím
-    if (m && !m.classList.contains("sm")) { sparks(x, y, 46, 1.25); ring(x, y, 110); return; }
-    ring(x, y, hot ? 44 : 26);
-    if (hot) sparks(x, y, 7, .5);
-  }, true);
-
-  // ---------- Ánh sáng theo con trỏ, nghiêng ô ----------
-  const SPOT = ".tile, .tuvi .cung, .qimen .cung, .card, .pillars, .hn-card";
-  let spotEl = null, tiltEl = null, raf = 0, last = null;
-  function clearSpot() { if (spotEl) { spotEl.style.removeProperty("--mx"); spotEl.style.removeProperty("--my"); spotEl = null; } }
-  function clearTilt() { if (tiltEl) { for (const k of ["--rx", "--ry", "--sc"]) tiltEl.style.removeProperty(k); tiltEl = null; } }
-  function track() {
-    raf = 0;
-    const e = last; if (!e) return;
-    const t = e.target instanceof Element ? e.target : null;
-    tx = (e.clientX - W / 2) * -.018; ty = (e.clientY - H / 2) * -.018;
-    const s = t && t.closest(SPOT);
-    if (s !== spotEl) clearSpot();
-    if (s) {
-      const r = s.getBoundingClientRect();
-      s.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
-      s.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
-      spotEl = s;
-    }
-    const tile = t && t.closest(".tile");
-    if (tile !== tiltEl) clearTilt();
-    if (tile) {
-      const r = tile.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-      tile.style.setProperty("--ry", `${(dx * 7).toFixed(2)}deg`);
-      tile.style.setProperty("--rx", `${(-dy * 9).toFixed(2)}deg`);
-      if (e.type === "pointerdown") tile.style.setProperty("--sc", ".985");
-      tiltEl = tile;
-    }
-    if (e.pointerType === "mouse") {
-      for (const em of document.querySelectorAll(".emblem:not(.sm)")) {
-        const r = em.getBoundingClientRect();
-        if (!r.width) continue;
-        const dx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 320));
-        const dy = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 320));
-        em.style.setProperty("--ry", `${(dx * 16).toFixed(1)}deg`);
-        em.style.setProperty("--rx", `${(-dy * 16).toFixed(1)}deg`);
-      }
-    }
-  }
-  function onPointer(e) { if (reduce) return; last = e; if (!raf) raf = requestAnimationFrame(track); }
-  document.addEventListener("pointermove", onPointer, { passive: true });
-  document.addEventListener("pointerdown", onPointer, { passive: true });
-  const release = (e) => { clearTilt(); if (e.pointerType === "mouse" && e.type !== "pointerup") clearSpot(); };
-  document.addEventListener("pointerup", release, { passive: true });
-  document.addEventListener("pointercancel", release, { passive: true });
-  root.addEventListener("pointerleave", release, { passive: true });
 
   // ---------- Lá số: tam phương tứ chính ----------
   const SVG = "http://www.w3.org/2000/svg";
@@ -348,10 +197,9 @@
   document.addEventListener("visibilitychange", start);
   let rsT = 0;
   window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { resize(); start(); }, 120); });
-  if (mq && mq.addEventListener) mq.addEventListener("change", () => { reduce = mq.matches; clearSpot(); clearTilt(); start(); });
+  if (mq && mq.addEventListener) mq.addEventListener("change", () => { reduce = mq.matches; start(); });
 
   palette();
   resize();
-  nextShoot = performance.now() + 2600;
   start();
 })();

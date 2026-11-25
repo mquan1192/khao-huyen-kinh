@@ -5,7 +5,6 @@
   const $ = (id) => document.getElementById(id);
   const THEME_KEY = "khk.theme";
   const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
-  const darkQuery = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   // Thứ tự Lạc Thư khi vẽ 3x3: hàng trên 4 9 2, giữa 3 5 7, dưới 8 1 6.
   const LUOSHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
   // Quái của từng cung (hào dưới lên trên, 1 = dương): Khảm 1, Khôn 2, Chấn 3, Tốn 4, Càn 6, Đoài 7, Cấn 8, Ly 9.
@@ -37,8 +36,8 @@
   };
 
   function applyTheme(mode) {
-    const dark = mode === "dark" || (mode === "auto" && darkQuery && darkQuery.matches);
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    // "Tự động" theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
+    document.documentElement.dataset.theme = window.khkTheme ? window.khkTheme.resolve(mode) : (mode === "light" ? "light" : "dark");
     document.documentElement.dataset.themeMode = mode;
     $("theme-label").textContent = THEME_LABEL[mode];
     $("theme-btn").title = "Giao diện: " + THEME_LABEL[mode];
@@ -51,7 +50,7 @@
       store.set(THEME_KEY, mode);
       applyTheme(mode);
     });
-    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
+    if (window.khkTheme) window.khkTheme.follow(() => { if (mode === "auto") applyTheme(mode); });
   }
 
   function hm(s) { return String(s || "").slice(11, 16); }

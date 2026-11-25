@@ -103,10 +103,9 @@ const GLYPH = { "tu-vi": "紫微", "bat-tu": "八字", "lich": "節氣", "luc-ha
 // ---------- giao diện Sáng / Tối / Tự động ----------
 const THEME_KEY = "khk.theme";
 const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
-const darkQuery = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+// "Tự động" theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
 function applyTheme(mode) {
-  const dark = mode === "dark" || (mode === "auto" && darkQuery && darkQuery.matches);
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.theme = window.khkTheme ? window.khkTheme.resolve(mode) : (mode === "light" ? "light" : "dark");
   document.documentElement.dataset.themeMode = mode;
   const label = $("theme-label");
   if (label) label.textContent = THEME_LABEL[mode];
@@ -120,7 +119,7 @@ function setupTheme() {
     store.set(THEME_KEY, mode);
     applyTheme(mode);
   });
-  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (mode === "auto") applyTheme(mode); });
+  if (window.khkTheme) window.khkTheme.follow(() => { if (mode === "auto") applyTheme(mode); });
 }
 
 async function todayLine() {
@@ -221,8 +220,13 @@ function setupPin() {
 
 function setNav(key) {
   for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === key);
-  const on = $("nav").querySelector(".on"); // màn hẹp: kéo mục đang mở vào tầm nhìn
-  if (on) $("nav").scrollLeft = Math.max(0, on.offsetLeft - ($("nav").clientWidth - on.offsetWidth) / 2);
+  // Màn hẹp (menu vuốt ngang): kéo mục đang mở vào giữa. Màn rộng menu xuống hàng, không cuộn nên không động tới.
+  // Đo theo khung menu chứ không theo offsetLeft (offsetLeft tính từ đầu trang, lệch bằng lề hai bên của menu).
+  const nav = $("nav"), on = nav.querySelector(".on");
+  if (on && nav.scrollWidth > nav.clientWidth) {
+    const nr = nav.getBoundingClientRect(), or = on.getBoundingClientRect();
+    nav.scrollLeft = Math.max(0, nav.scrollLeft + (or.left - nr.left) - (nav.clientWidth - or.width) / 2);
+  }
 }
 
 function showHome() {
