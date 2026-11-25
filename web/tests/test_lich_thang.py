@@ -5,6 +5,8 @@ import sys
 
 sys.dont_write_bytecode = True
 
+import importlib.util
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -54,7 +56,12 @@ def test_one_day_by_hand(nov):
     assert d["truc"] == {"han": "定", "vi": "Định"}
     # Tháng Hợi: Thanh Long khởi ở Ngọ; đếm thuận tới Mão là thần thứ 10, Nguyên (Huyền) Vũ, hắc đạo.
     assert d["than"] == {"han": "元武", "vi": "Huyền Vũ", "hoang_dao": False}
-    assert d["xung"] == {"branch": "酉", "vi": "Dậu"}
+    assert (d["xung"]["branch"], d["xung"]["vi"]) == ("酉", "Dậu")
+    # Ngày Quý Mão: Quý (Thủy) khắc Đinh (Hỏa); nạp âm Kim Bạc Kim khắc Thạch Lựu Mộc của Tân Dậu (bảng quyển 33).
+    assert [(a["ganzhi"], a["kinds"], a["years"]) for a in d["xung"]["ages"]] == [
+        ("乙酉", [], [1945, 2005]), ("丁酉", ["天剋地衝"], [1957, 2017]), ("己酉", [], [1969]),
+        ("辛酉", ["納音剋"], [1981]), ("癸酉", ["天比地衝"], [1933, 1993])]
+    assert d["tu"] == {"han": "壁", "vi": "Bích", "index": 14, "chinh": {"han": "水", "vi": "Thủy"}}
     assert d["term"] is None and d["alt"] is None
     assert d["tiet"]["current"] == {"han": "小雪", "vi": "Tiểu Tuyết", "since": "2026-11-22"}
     assert d["tiet"]["next"] == {"han": "大雪", "vi": "Đại Tuyết", "at": "2026-12-07"}
@@ -189,6 +196,53 @@ def test_page_is_wired_without_inline_code():
     assert ".lv-grid" in css and ".lv-day" in css
 
 
+# Bảng "又忌日納音尅化命納音而地支相衝者" của Hiệp Kỷ quyển 33 (bản Tứ Khố trên Wikisource), chép nguyên thứ tự:
+# năm sinh, rồi ngày kỵ (夘 viết thành 卯).
+BOOK_NAP_AM = ("甲子戊午 乙丑己未 丙寅甲申 丁卯乙酉 戊辰庚戌 己巳辛亥 庚午壬子 辛未癸丑 壬申丙寅 癸酉丁卯 甲戌壬辰 "
+               "乙亥癸巳 丙子庚午 丁丑辛未 戊寅庚申 己卯辛酉 庚辰甲戌 辛巳乙亥 壬午甲子 癸未乙丑 甲申戊寅 乙酉己卯 "
+               "丙戌戊辰 丁亥己巳 戊子丙午 己丑丁未 庚寅壬申 辛卯癸酉 壬辰丙戌 癸巳丁亥 甲午戊子 乙未己丑 丙申甲寅 "
+               "丁酉乙卯 戊戌庚辰 己亥辛巳 庚子壬午 辛丑癸未 壬寅丙申 癸卯丁酉 甲辰壬戌 乙巳癸亥 丙午庚子 丁未辛丑 "
+               "戊申庚寅 己酉辛卯 庚戌甲辰 辛亥乙巳 壬子甲午 癸丑乙未 甲寅戊申 乙卯己酉 丙辰戊戌 丁巳己亥 戊午丙子 "
+               "己未丁丑 庚申壬寅 辛酉癸卯 壬戌丙辰 癸亥丁巳")
+CYCLE = ["甲乙丙丁戊己庚辛壬癸"[i % 10] + CHI[i % 12] for i in range(60)]
+
+
+def test_tu_of_day():
+    """Sao trực ngày: mốc 1/1/2000 sao Vị; Chủ nhật (thất chính Nhật) luôn là Phòng, Hư, Mão, Tinh như sách chép."""
+    assert L.tu_of(date(2000, 1, 1))["han"] == "胃"
+    assert L.tu_of(date(2026, 11, 25))["han"] == "壁"
+    assert len(L.TU) == len(L.TU_VI) == 28 and len(set(L.TU)) == 28
+    d, seen = date(1901, 1, 6), set()  # Chủ nhật
+    while d.year <= 2100:
+        t = L.tu_of(d)
+        assert t["chinh"]["han"] == "日" and t["han"] in "房虛星昴", d
+        seen.add(t["han"])
+        nxt = L.tu_of(d + timedelta(days=1))
+        assert nxt["index"] == t["index"] % 28 + 1
+        d += timedelta(days=7)
+    assert seen == set("房虛星昴")
+
+
+def test_xung_ages_follow_engine_and_book():
+    """Loại tuổi xung khớp hàm relation() của engine (quyển 33) và bảng nạp âm của sách cho đủ 60 x 5 cặp."""
+    spec = importlib.util.spec_from_file_location(
+        "pt_j2", WEB.parent / "artifact/ENGINE/CURRENT_RUN27104/TRACH_NHAT/personal_time_compat_j2.py")
+    eng = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(eng)
+    book = {pair[:2]: pair[2:] for pair in BOOK_NAP_AM.split()}
+    assert len(book) == 60
+    for day in CYCLE:
+        ages = L.xung_ages(day, 2026)
+        assert len(ages) == 5 and {a["ganzhi"][1] for a in ages} == {CHI[(CHI.index(day[1]) + 6) % 12]}
+        for a in ages:
+            rel = eng.relation(a["ganzhi"], day)["relation"]
+            assert [k for k in a["kinds"] if k != "納音剋"] == ([rel] if rel != "衝命" else []), (day, a)
+            assert ("納音剋" in a["kinds"]) == (book[a["ganzhi"]] == day), (day, a)
+            assert a["years"] and all(1927 <= y <= 2026 and L.BS.cycle_index(a["ganzhi"]) == (y - 4) % 60
+                                      for y in a["years"])
+        assert sum("天剋地衝" in a["kinds"] for a in ages) == 1 and sum("天比地衝" in a["kinds"] for a in ages) == 1
+
+
 def test_cross_check_lunar_python():
     """Đối chiếu một năm với lunar-python nếu máy có cài (chỉ để kiểm, không phải phụ thuộc).
     Ngày giao tiết sau 12:00 so bằng cách tính "alt" (cả ngày theo tháng mới), là quy ước của thư viện đó."""
@@ -204,5 +258,6 @@ def test_cross_check_lunar_python():
             assert a["truc"]["han"].translate(t2s) == ln.getZhiXing(), d["date"]
             assert alias.get(a["than"]["han"], a["than"]["han"]).translate(t2s) == ln.getDayTianShen(), d["date"]
             assert d["xung"]["branch"] == ln.getDayChong(), d["date"]
+            assert d["tu"]["han"].translate(str.maketrans("虛婁畢參張軫", "虚娄毕参张轸")) == ln.getXiu(), d["date"]
             # Năm 2026 âm lịch Việt Nam và Trung Quốc trùng nhau từng ngày.
             assert (d["lunar"]["month"] * (-1 if d["lunar"]["is_leap"] else 1), d["lunar"]["day"]) == (ln.getMonth(), ln.getDay())

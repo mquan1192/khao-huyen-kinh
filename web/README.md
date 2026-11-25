@@ -96,7 +96,7 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 ## Lịch vạn niên
 
-Trang "Lịch" (ô "Xem lịch" ở trang chủ): lịch tháng âm dương, đổi tháng bằng ‹ ›, chọn tháng, gõ năm (1901–2100). Mỗi ô có ngày dương, ngày âm (mùng 1 và rằm tô vàng), chấm vàng là ngày hoàng đạo, hình thoi xanh là ngày có tiết khí, vòng đỏ là Tam Nương hoặc Nguyệt Kỵ. Chạm một ngày để xem can chi, nạp âm, tiết khí, trực, giờ hoàng đạo, tuổi xung, thần sát trong ngày.
+Trang "Lịch" (ô "Xem lịch" ở trang chủ): lịch tháng âm dương, đổi tháng bằng ‹ ›, chọn tháng, gõ năm (1901–2100). Mỗi ô có ngày dương, ngày âm (mùng 1 và rằm tô vàng), chấm vàng là ngày hoàng đạo, hình thoi xanh là ngày có tiết khí, vòng đỏ là Tam Nương hoặc Nguyệt Kỵ. Chạm một ngày để xem can chi, nạp âm, tiết khí, trực, giờ hoàng đạo, sao (nhị thập bát tú), tuổi xung đủ can chi, thần sát trong ngày.
 
 `lich_thang.py` chỉ gom từ phần đã có, không đặt quy tắc mới:
 
@@ -106,6 +106,8 @@ Trang "Lịch" (ô "Xem lịch" ở trang chủ): lịch tháng âm dương, đ�
 - Thần hoàng đạo, hắc đạo của ngày: cùng 12 thần với giờ hoàng đạo, khởi theo nguyệt kiến. Nguyên văn (協紀辨方書 卷七 黄道黒道): 「其法則寅申青龍起子卯酉起寅辰戌起辰巳亥起午子午起申丑未起戌順行十二辰月起日則建寅之月子日為青龍丑日為明堂日起時則子日申時起青龍酉時為明堂」.
 - **Ngày giao tiết**: nếu tiết rơi sau 12:00, engine còn tính ngày đó theo tháng cũ. Lịch in thông dụng tính cả ngày theo tháng mới (「每月交節則疊兩值日」, quyển 4). Trường `alt` ghi trực và thần ngày theo cách thứ hai; trang web hiện một dòng nhắc ở đúng những ngày này (khoảng 6 đến 8 ngày mỗi năm).
 - Trước 1968 âm lịch tính ở UTC+8, có cảnh báo `LUNAR_PRE1968_UTC8`.
+- Sao trực ngày (`tu`): 28 sao luân phiên mỗi ngày một sao, kèm thất chính. Hiệp Kỷ quyển 36 chép phép này từ Tây Vực và bảo 「並不可從」, nên chỉ ghi để đối chiếu lịch in, không chép nghi kỵ, không tính vào Chọn ngày.
+- Tuổi xung (`xung.ages`): 5 năm can chi bị chi ngày xung, mỗi năm kèm loại `天剋地衝` (can ngày khắc can năm sinh), `天比地衝` (cùng can), `納音剋` (nạp âm ngày khắc nạp âm năm sinh, theo bảng 60 tuổi của quyển 33) và các năm sinh trong 0–99 tuổi. `xung.branch`, `xung.vi` giữ như cũ.
 
 Lịch không phán ngày tốt xấu cho việc nào; cuối thẻ ngày có lối sang "Chọn ngày".
 
