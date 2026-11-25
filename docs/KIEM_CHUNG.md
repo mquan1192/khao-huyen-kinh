@@ -99,6 +99,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Kiểm 2: 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt khớp cả 19 sao, Tuần, Triệt (chỉ đọc file JSON đã công bố, không chạy code ngoài).
 - Để ngỏ: Thân chủ tuổi Tý, Ngọ; Tam Thai, Bát Tọa khi sinh tháng nhuận; phi thiên tam sát lưu niên.
 - KHK chọn: Nguyệt Đức lưu niên khởi Tý tại Tỵ (bản chép ghi tại Tý, ngờ chép sai), có ghi chú trong output.
+- **Lưu niên tứ hóa** (thêm ngày 2026-11-25): Toàn Thư không có bài riêng; KHK áp bảng tứ hóa sinh niên (Toàn Thư quyển 2) cho can năm xem, theo cách thông dụng và theo kiểu an lưu Lộc, Dương, Đà của chính sách. Test: năm xem Y cho đúng bộ tứ hóa của người sinh năm Y (10 can liền nhau), và cung ghi kèm là cung đang chứa sao. Dị bản can Canh, Nhâm, Tân giống tứ hóa sinh niên.
 
 **Sao theo sách Việt** (thêm ngày 2026-11-25, `vn_stars: true`, tier `SACH_VIET`)
 - 38 sao: vòng Thái Tuế (12) và 26 tạp diệu (Đào Hoa, Cô Thần, Quả Tú, Hoa Cái, Kiếp Sát, Phá Toái, Thiên Không, Thiên Đức, Nguyệt Đức, Thiên Quan, Thiên Phúc, Lưu Hà, Thiên Trù, Lưu Niên Văn Tinh, Thiên La, Địa Võng, Thiên Tài, Thiên Thọ, Quốc Ấn, Đường Phù, Ân Quang, Thiên Quý, Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân).

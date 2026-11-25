@@ -75,7 +75,7 @@ Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đ
 | `chart.khoi_viet_hoa_linh` | Cặp cung Khôi Việt và cặp cung khởi Hỏa Linh theo nguyên văn; có `positions` khi bật profile thứ cấp |
 | `chart.brightness_profile` | Nguồn và thang độ sáng |
 | `chart.aux_status` | `PARTIAL_BLOCKED_…` nghĩa là tháng nhuận, một số sao phụ chưa an |
-| `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân, `luu_nien_sao` (Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức theo Thái Tuế năm xem) |
+| `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân, `luu_nien_sao` (Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức theo Thái Tuế năm xem), `luu_nien_sihua` (tứ hóa theo can năm xem, kèm cung đang chứa sao; `basis` ghi rõ là cách thông dụng, Toàn Thư không có bài riêng) |
 | `self_check` | Kiểm tra cấu trúc. Nếu sai, script đã tự dừng |
 | `warnings` | Bắt buộc chuyển các mục liên quan cho người dùng. Mỗi dòng dạng `MÃ: lời tiếng Việt`; lưu ý tiếng Anh của engine niêm phong được đổi lời qua bảng `ENGINE_NOTE_VI` trong `tuvi_cli.py`, câu chưa có trong bảng mang mã `ENGINE_NOTE` |
 

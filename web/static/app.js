@@ -456,7 +456,11 @@ function renderTuVi(r) {
   const c = r.chart, hz = r.horoscope || {};
   const byBranch = Object.fromEntries(c.palaces.map((p) => [p.branch, p]));
   const sihua = Object.fromEntries((c.year_sihua || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
-  const hoa = (han) => (sihua[han] ? h("i", { class: `hoa hoa-${sihua[han]}` }, sihua[han]) : null);
+  const luuItems = (hz.luu_nien_sihua && hz.luu_nien_sihua.items) || [];
+  const luuBy = Object.fromEntries(luuItems.map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
+  // Tứ hóa sinh niên tô nền; tứ hóa lưu niên (theo can năm xem) viền đứt.
+  const hoa = (han) => [sihua[han] ? h("i", { class: `hoa hoa-${sihua[han]}` }, sihua[han]) : null,
+    luuBy[han] ? h("i", { class: `hoa luu hoa-${luuBy[han]}`, title: `Lưu niên Hóa ${luuBy[han]}` }, luuBy[han]) : null];
   // Sao theo sách Việt mang dấu ᵛ; tên sao là chữ đầu tiên của ô để chú giải tra được.
   const minorRow = (cls, list) => (list.length ? h("div", { class: cls }, list.map((s) =>
     h("span", { class: s.tier === "SACH_VIET" ? "vn" : null, title: s.note || null }, s.vi, s.tier === "SACH_VIET" ? h("sup", { "aria-label": "theo sách Việt" }, "v") : null))) : null);
@@ -470,7 +474,9 @@ function renderTuVi(r) {
           h("div", {}, `Mệnh ${c.menh.branch_vi} · Thân cư ${c.than.palace_vi} · ${c.cuc.name_vi}`),
           h("div", { class: "sihua" }, (c.year_sihua || []).map((s) => h("span", {}, s.star_vi, h("i", { class: `hoa hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", ""))))),
           c.menh_chu ? h("div", { class: "chu" }, `Mệnh chủ ${c.menh_chu.vi} · Thân chủ ${c.than_chu.vi}`) : null,
-          hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} · ${hz.nominal_age_tuoi_mu} tuổi${hz.dai_han && hz.dai_han.palace_vi ? ` · đại hạn ${hz.dai_han.palace_vi}` : ""}${hz.tieu_han ? ` · tiểu hạn ${hz.tieu_han.palace_vi}` : ""}`) : null));
+          hz.query_lunar_year ? h("div", { class: "hz" }, `Năm ${hz.query_lunar_year} · ${hz.nominal_age_tuoi_mu} tuổi${hz.dai_han && hz.dai_han.palace_vi ? ` · đại hạn ${hz.dai_han.palace_vi}` : ""}${hz.tieu_han ? ` · tiểu hạn ${hz.tieu_han.palace_vi}` : ""}`) : null,
+          luuItems.length ? h("div", { class: "sihua luu-line", "aria-label": "Tứ hóa lưu niên" }, luuItems.map((s) =>
+            h("span", {}, s.star_vi, h("i", { class: `hoa luu hoa-${s.type.replace("Hóa ", "")}` }, s.type.replace("Hóa ", ""))))) : null));
       }
       return;
     }
@@ -498,6 +504,7 @@ function renderTuVi(r) {
   mode.addEventListener("change", (e) => setFull(e.target.value === "1"));
   return h("div", {}, c.palaces.some((p) => (p.minor_stars || []).length) ? mode : null, grid, h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
+    luuItems.length ? h("span", { "data-gloss": "Tứ hóa lưu niên" }, "Viền đứt: tứ hóa lưu niên") : null,
     h("span", { class: "pick-note" }, "Chạm một cung để xem tam phương tứ chính"),
     c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null,
     c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null));

@@ -113,6 +113,23 @@ def test_horoscope_layers():
     assert h["dai_han"]["age_start"] <= 37 <= h["dai_han"]["age_end"]
     assert h["luu_nien"]["thai_tue"] == "午"
     assert h["luu_nguyet_nhat_thoi"].startswith("UNRESOLVED")
+    # Lưu niên tứ hóa năm Bính Ngọ: Đồng Lộc, Cơ Quyền, Xương Khoa, Liêm Kỵ, kèm cung đang chứa sao.
+    ls = h["luu_nien_sihua"]
+    assert ls["stem"] == "丙" and [i["star_han"] for i in ls["items"]] == ["天同", "天機", "文昌", "廉貞"]
+    where = {s["han"]: p["branch"] for p in out["chart"]["palaces"] for s in p["main_stars"] + p["aux_stars"]}
+    assert all(i["branch"] == where[i["star_han"]] for i in ls["items"])
+    assert ls["basis"]["rule_type"] == "COMMON_PRACTICE_BY_ANALOGY"
+
+
+def test_luu_nien_sihua_uses_the_natal_table_for_every_stem():
+    """Lưu niên tứ hóa của năm Y dùng đúng bảng tứ hóa sinh niên của người sinh năm Y (cùng can)."""
+    for y in range(2026, 2036):
+        flow = chart(birth_time="1990-05-15 14:30", query_year=y)
+        natal = chart(birth_time=f"{y}-06-15 10:00")["chart"]["year_sihua"]
+        assert [(i["type"], i["star_han"]) for i in flow["horoscope"]["luu_nien_sihua"]["items"]] == \
+            [(i["type"], i["star_han"]) for i in natal], y
+        has_note = any(w.startswith("TU_HOA_VARIANT_LUU_NIEN") for w in flow["warnings"])
+        assert has_note == (flow["horoscope"]["luu_nien_sihua"]["stem"] in "庚壬辛"), y
 
 
 def test_leap_month_keeps_aux_unresolved():
