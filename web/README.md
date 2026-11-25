@@ -76,7 +76,7 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 | Việc | Vai chính (tính vào điểm) | Vai thêm (chỉ báo xung) | Tục lệ Việt xét cho |
 |---|---|---|---|
-| Cưới gả, dạm hỏi | Cô dâu, chú rể | Bố mẹ hai bên, người thân | Kim Lâu: cô dâu. Tam Tai: cô dâu, chú rể |
+| Cưới gả, dạm hỏi | Cô dâu, chú rể | Bố mẹ hai bên, người thân | Kim Lâu: cô dâu. Tam Tai: cô dâu, chú rể. Tháng đại lợi (chỉ cưới): cô dâu |
 | Động thổ, sửa nhà | Chủ nhà; người mượn tuổi | Vợ hoặc chồng, người thân | Kim Lâu, Hoang Ốc, Tam Tai: chủ nhà, người mượn tuổi |
 | Chuyển nhà | Chủ nhà | Vợ hoặc chồng, người ở cùng | Tam Tai: chủ nhà |
 | Khai trương | Chủ cửa hàng | Người góp vốn, người thân | Tam Tai: chủ |
@@ -92,6 +92,7 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 
 - **Điểm 0–10** chỉ là cách hiện các mức engine Trạch Nhật đã quyết: Rất hợp 9–10 (đạt lọc chặt và tuổi được ngày trợ), Hợp 7–8 (đạt lọc chặt), Khá 5–6 (chỉ có nghi khớp), Cân nhắc 3–4 (vừa nghi vừa kỵ, hoặc không có gì), Tránh 0–2 (ngày kỵ hoặc xung tuổi). Công thức ở `web/xem_ngay.py` (`SCALE`, `score`). Không phải xác suất.
 - **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian. Tám tuổi dân gian cho là không kỵ Kim Lâu (Tân Sửu, Tân Mùi, Kỷ Sửu, Kỷ Mùi, Canh Dần, Nhâm Dần, Canh Thân, Nhâm Thân) được ghi chú bên cạnh, không tự bỏ cảnh báo.
+- **Tháng đại lợi cưới** (`thang_cuoi`, chỉ việc cưới, theo tuổi cô dâu): Hiệp Kỷ quyển 36 「男女合婚大利月」 chép phép này rồi bác là 「惑世誣民之尤甚者」, nên chỉ báo như tục lệ, không tính điểm, không tô ngày. Phép: tuổi dương (Tý, Dần, Thìn…) đếm thuận từ tháng sau chi tuổi, tuổi âm đếm nghịch từ tháng trước chi tuổi; sáu nhãn đại lợi, kỵ người mai mối và con đầu, kỵ cha mẹ chồng, kỵ cha mẹ cô dâu, kỵ chồng, kỵ cô dâu, rồi lặp lại. Tháng tính theo tháng âm lịch (tháng Giêng là Dần). Sách ghi thêm: tháng kỵ người nào mà không có người đó thì không kỵ.
 - Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
 
 ## Lịch vạn niên
