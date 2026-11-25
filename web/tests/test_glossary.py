@@ -111,5 +111,16 @@ def test_beginner_guide_wired():
     import re
     fixed = re.findall(r"^([^{\n]*)\{[^}]*font-size: \d+(?:\.\d+)?px", css, re.M)
     assert all(".seal" in sel or ".brand" in sel or "theme-btn" in sel or ".aa" in sel for sel in fixed), fixed
+    # Bảng giải thích ô: thẻ chú giải nổi trên bảng; màn rộng bảng đứng cạnh phải (không che lá số và đường nối);
+    # màn hẹp có thanh thu gọn; Escape đóng thẻ chú giải trước, bảng giữ nguyên.
+    z = {sel: int(v) for sel, v in re.findall(r"^\.(gl-pop|pc-sheet|tour) \{[^}]*?z-index: (\d+)", css, re.M)}
+    assert z["gl-pop"] > z["tour"] > z["pc-sheet"], z
+    side = re.search(r"@media \(min-width: 1180px\) \{(.*?)\n\}", css, re.S).group(1)
+    assert "right: 0" in side and "top: var(--head-h" in side and "margin-right: max(400px" in side and ".pc-fold { display: none; }" in side
+    assert 'class: "pc-fold"' in guide and '"--head-h"' in guide and "e.defaultPrevented" in guide
+    gloss = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    han = (STATIC / "han.js").read_text(encoding="utf-8")
+    assert "glossClose(); b.focus({ preventScroll: true }); ev.preventDefault();" in gloss
+    assert "hanClose(); b.focus({ preventScroll: true }); ev.preventDefault();" in han
     # Ô nhập đủ to để đọc (16px trở lên thì iOS không tự phóng trang khi chạm vào ô).
     assert re.search(r"^input, select, textarea \{[^}]*font-size: calc\(16px \* var\(--fs\)\)", css, re.M | re.S)

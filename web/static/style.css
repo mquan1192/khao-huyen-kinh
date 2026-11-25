@@ -439,7 +439,7 @@ button.gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gl-t { cursor: help; text-decoration: underline dotted color-mix(in srgb, var(--gold) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .gl-t:hover, .gl-t[aria-expanded="true"] { text-decoration-color: var(--gold); }
 .gl-t:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
-.gl-pop { position: absolute; z-index: 60; padding: 16px 18px; border-radius: 12px; color: var(--ink); font-size: calc(14.5px * var(--fs)); line-height: 1.55;
+.gl-pop { position: absolute; z-index: 80; padding: 16px 18px; border-radius: 12px; color: var(--ink); font-size: calc(14.5px * var(--fs)); line-height: 1.55;
   background: var(--card-2); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .gl-pop strong { display: block; font-size: calc(16px * var(--fs)); margin-bottom: 6px; }
 .gl-pop p { margin: 0 0 8px; }
@@ -519,6 +519,14 @@ body.pc-open main { padding-bottom: 60vh; }
 .pc-sheet { position: fixed; z-index: 65; left: 50%; bottom: 0; transform: translateX(-50%); width: min(680px, 100vw); max-height: 62vh;
   margin: 0; padding: 0; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; background: var(--g-pop); }
 .pc-sheet.card { border-radius: 18px 18px 0 0; background: var(--g-pop); }
+/* Thanh thu gọn / mở ra (màn hẹp): thu gọn thì chỉ còn thanh này và hàng nút, lá số và đường nối hiện ra. */
+.pc-sheet button.pc-fold { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  cursor: pointer; color: var(--gold); font-weight: 600; font-size: calc(14.5px * var(--fs)); border-bottom: 1px solid var(--line-soft); border-radius: 18px 18px 0 0; }
+.pc-sheet button.pc-fold:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.pc-fold::before { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.pc-min .pc-fold::before { transform: translateY(2px) rotate(-135deg); }
+.pc-min .pc-body { display: none; }
+.pc-min .pc-bar { border-bottom: 0; }
 .pc-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); }
 .pc-bar .spacer { flex: 1; }
 .pc-bar button { min-height: 44px; padding: 0 14px; }
@@ -559,6 +567,13 @@ body.embed header#top .bar { display: none; }
 body.embed main { padding-top: 12px; }
 body.embed .hero { display: none; }
 
+/* Màn rộng: bảng giải thích đứng ở cạnh phải, dưới đầu trang; trang dịch sang trái vừa đủ để lá số và đường nối không bị che. */
+@media (min-width: 1180px) {
+  .pc-sheet, .pc-sheet.card { left: auto; right: 0; top: var(--head-h, 113px); bottom: 0; transform: none; width: 400px; max-height: none; border-radius: 18px 0 0 0; }
+  .pc-sheet button.pc-fold { display: none; }
+  .pc-min .pc-body { display: block; }
+  body.pc-open main { padding-bottom: 16px; margin-right: max(400px, calc((100vw - 1040px) / 2)); }
+}
 @media (max-width: 900px) { .cn-year { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .bar { padding: 12px 16px 0; }

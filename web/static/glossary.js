@@ -629,7 +629,8 @@ document.addEventListener("click", (ev) => {
   if (glossPop && !ev.target.closest(".gl-pop")) glossClose();
 }, true);
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus(); return; }
+  // preventDefault: báo cho bảng giải thích ô (huong-dan.js) biết phím Escape này đã dùng để đóng thẻ chú giải.
+  if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus({ preventScroll: true }); ev.preventDefault(); return; }
   if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("gl-t")) { ev.preventDefault(); glossOpen(ev.target); }
 });
 window.addEventListener("resize", glossClose);
