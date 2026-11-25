@@ -203,12 +203,16 @@ function palaceList(ctx) {
 
 function motionOk() { return !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
-// Chạm một ô trên lá số: mở bảng giải nghĩa ở dưới màn hình. Có nút sang ô trước, ô sau và đóng.
+// Chạm một ô trên lá số: mở bảng giải nghĩa. Có nút sang ô trước, ô sau và đóng.
+// Màn rộng (từ 1180px): bảng đứng ở cạnh phải, trang dịch sang trái, lá số và đường nối tam phương không bị che.
+// Màn hẹp: bảng ở đáy màn hình, có thanh "Thu gọn" để nhìn lá số; thu gọn rồi thì sang ô khác vẫn giữ thu gọn.
 let pcSheet = null;
+let pcMin = false;
 function palaceClose() {
   if (!pcSheet) return;
   const back = pcSheet.back;
   pcSheet.el.remove(); pcSheet = null;
+  pcMin = false; // lần mở sau lại mở đầy đủ
   document.body.classList.remove("pc-open");
   if (back && document.contains(back)) back.focus({ preventScroll: true });
 }
@@ -220,16 +224,30 @@ function palaceOpen(ctx, name, grid, back) {
   // Chuyển ô: bấm vào ô trên lá số để tam phương tứ chính sáng theo (fx.js) và bảng đổi theo.
   const jump = (n) => { const cell = cellOf(n); if (cell) cell.click(); else palaceOpen(ctx, n, grid); };
   const nav = (k) => ctx.ordered[(i + k + ctx.ordered.length) % ctx.ordered.length].name_vi;
+  const fold = h("button", { type: "button", class: "pc-fold" });
+  const paintFold = () => {
+    el.classList.toggle("pc-min", pcMin);
+    fold.textContent = pcMin ? `Mở giải thích ô ${p.name_vi}` : "Thu gọn để xem lá số";
+    fold.setAttribute("aria-expanded", String(!pcMin));
+  };
+  fold.addEventListener("click", () => { pcMin = !pcMin; paintFold(); });
   const el = h("section", { class: "pc-sheet card", role: "dialog", "aria-label": `Giải thích ô ${p.name_vi}` },
+    fold,
     h("div", { class: "pc-bar" },
       h("button", { type: "button", class: "ghost small", onclick: () => jump(nav(-1)) }, `‹ ${nav(-1)}`),
       h("button", { type: "button", class: "ghost small", onclick: () => jump(nav(1)) }, `${nav(1)} ›`),
       h("span", { class: "spacer" }),
       h("button", { type: "button", class: "ghost small pc-close", "aria-label": "Đóng bảng giải thích", onclick: () => { const c = cellOf(p.name_vi); if (c && c.classList.contains("fx-sel")) c.click(); else palaceClose(); } }, "Đóng ✕")),
     h("div", { class: "pc-body" }, palaceCard(p, ctx, jump)));
+  paintFold();
   const prevBack = pcSheet && pcSheet.back;
   if (pcSheet) pcSheet.el.remove();
+  // Bảng cạnh phải bắt đầu ngay dưới đầu trang (đầu trang dính ở mép trên, cao thấp tùy cỡ màn hình).
+  const head = document.getElementById("top");
+  if (head) document.documentElement.style.setProperty("--head-h", `${Math.max(0, Math.round(head.getBoundingClientRect().bottom))}px`);
   document.body.append(el);
+  // Thẻ chú giải đứng theo trang, bảng đứng theo màn hình: cuộn trong bảng thì đóng thẻ chú giải cho khỏi lệch chỗ.
+  el.querySelector(".pc-body").addEventListener("scroll", () => { if (typeof glossClose === "function") glossClose(); }, { passive: true });
   if (typeof glossAttach === "function") glossAttach(el); // bảng nằm ngoài <main>: tự gắn chú giải
   document.body.classList.add("pc-open"); // chừa chỗ cuối trang để cuộn được tới các ô bị bảng che
   pcSheet = { el, name, back: back || prevBack };
@@ -241,7 +259,7 @@ document.addEventListener("click", (e) => {
   if (pcSheet && t && document.contains(t) && !t.closest(".pc-sheet, .tuvi, .gl-pop, .tour, .tuvi-mode")) palaceClose();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
+  if (e.key !== "Escape" || e.defaultPrevented) return; // Escape vừa đóng thẻ chú giải thì bảng giữ nguyên
   if (tour) { tourEnd(); return; }
   if (pcSheet && !document.querySelector(".gl-pop")) palaceClose();
 });

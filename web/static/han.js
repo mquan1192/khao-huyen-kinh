@@ -338,7 +338,7 @@ document.addEventListener("pointerout", (ev) => {
   if (hanPop && !hanPop.sticky && !(to && to.closest && to.closest(".hanzi") === hanPop.btn)) hanTimer = setTimeout(hanClose, 180);
 });
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && hanPop) { const b = hanPop.btn; hanClose(); b.focus(); return; }
+  if (ev.key === "Escape" && hanPop) { const b = hanPop.btn; hanClose(); b.focus({ preventScroll: true }); ev.preventDefault(); return; }
   if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("hanzi")) {
     ev.preventDefault();
     if (hanPop && hanPop.btn === ev.target) hanClose(); else hanOpen(ev.target, true);
