@@ -41,9 +41,9 @@ SystemCallArchitectures=native
 SystemCallFilter=@system-service
 SystemCallFilter=~@privileged @resources
 UMask=0077
-# Trần tài nguyên: lỡ bị dội yêu cầu cũng không kéo sập cả máy.
+# Trần tài nguyên: lỡ bị dội yêu cầu cũng không kéo sập cả máy. CPU tối đa 1 nhân để Homepage (máy 2 nhân) luôn còn 1 nhân.
 MemoryMax=512M
-CPUQuota=150%
+CPUQuota=100%
 TasksMax=128
 LimitNOFILE=1024
 
