@@ -1,7 +1,7 @@
 @import url("fonts.css");
 
 /* Khảo Huyền Kinh: sổ tra cứu của gia đình, lấy chất sách cổ.
-   Tối = mực đêm, Sáng = giấy dó. Mặt phẳng, kẻ mảnh, một màu nhấn (đồng thau) và son đỏ cho con dấu.
+   Tối = trời đêm, Sáng = giấy dó. File này lo bố cục, chữ và khoảng cách; chất liệu kính và hiệu ứng nằm ở fx.css, fx.js.
    Nhịp khoảng cách theo bội số 4: trong một nhóm 8–12, giữa các nhóm 24, giữa các phần 40. */
 :root, :root[data-theme="dark"] {
   --bg: #0e1117; --card: #151a23; --card-2: #1c222d; --card-solid: #151a23; --field: #10141b;
@@ -23,8 +23,6 @@
   --shadow: 0 10px 26px rgba(60, 45, 20, 0.16);
   color-scheme: light;
 }
-/* Tên cũ còn được thẻ "Hôm nay" dùng. */
-:root { --glow: none; --ring: var(--line); --glass: none; --glass-in: transparent; --glass-hi: transparent; --glass-edge: var(--line-soft); --star-op: 0; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -39,7 +37,6 @@ h1, h2, h3, .serif { font-family: "KHK Serif", "Cormorant Garamond", Georgia, se
 a { color: var(--gold); text-underline-offset: 3px; }
 ::selection { background: var(--gold); color: var(--gold-ink); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.sky { display: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
@@ -147,7 +144,7 @@ th { color: var(--muted); font-weight: 600; }
 /* Ngũ hành */
 .el-Mộc { color: var(--jade); } .el-Hỏa { color: var(--crimson); } .el-Thổ { color: var(--ochre); } .el-Kim { color: var(--silver); } .el-Thủy { color: var(--azure); }
 
-/* ---------- Huy hiệu bát quái: vòng quẻ đứng yên, âm dương xoay. Chuyển động duy nhất của trang. ---------- */
+/* ---------- Huy hiệu bát quái: vòng quẻ đứng yên, âm dương xoay ---------- */
 .emblem { --em: 104px; position: relative; display: inline-grid; place-items: center; width: var(--em); aspect-ratio: 1; flex: none; margin: 0 auto;
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .emblem img { display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
