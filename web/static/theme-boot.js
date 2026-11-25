@@ -61,4 +61,10 @@
   if (mode !== "light" && mode !== "dark") mode = "auto";
   document.documentElement.dataset.theme = resolve(mode);
   document.documentElement.dataset.themeMode = mode;
+  // Cỡ chữ đã chọn bằng nút "Aa" (Vừa, To, Rất to), đặt trước khi vẽ để chữ không nhảy cỡ.
+  // Chỉ trang có lớp text-scale (index.html); thẻ Hôm nay nhúng trong khung cố định thì giữ cỡ gốc.
+  try {
+    var t = localStorage.getItem("khk.text");
+    if ((t === "to" || t === "rat-to") && document.documentElement.classList.contains("text-scale")) document.documentElement.dataset.text = t;
+  } catch (e) { /* chế độ riêng tư */ }
 })();

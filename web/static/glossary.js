@@ -138,6 +138,30 @@ const GLOSS_ROWS = [
   ["Tử Vi", "Thiên Lương", "Hóa khí là Ấm; chủ che chở, thọ.", TS],
   ["Tử Vi", "Thất Sát", "Tướng tinh; chủ quyết liệt.", TS],
   ["Tử Vi", "Phá Quân", "Hóa khí là Hao; chủ phá cũ, hao tán.", TS],
+  // Phụ tinh trong ô: lời sách lấy theo thẻ 諸星問答論 (knowledge/cards.yaml); sao chưa có thẻ thì chỉ ghi cách an.
+  ["Tử Vi", "Tam phương tứ chính", "Bốn cung xét cùng nhau: cung đang xem, cung đối diện và hai cung tam hợp (cách bốn cung về mỗi phía).", TS, "Tam phương", "Tứ chính"],
+  ["Tử Vi", "Tả Phù", "Phụ tinh an theo tháng sinh. Sách: sao chủ tể của đế cực, ở Thân Mệnh thì các cung được giáng phúc.", TS],
+  ["Tử Vi", "Hữu Bật", "Phụ tinh an theo tháng sinh, đi đôi với Tả Phù. Sách: sao chủ tể của đế cực, ở Thân Mệnh thì tinh thông văn mặc.", TS],
+  ["Tử Vi", "Văn Xương", "Phụ tinh an theo giờ sinh. Sách: chủ khoa giáp (thi cử, đỗ đạt).", TS],
+  ["Tử Vi", "Văn Khúc", "Phụ tinh an theo giờ sinh, đi đôi với Văn Xương. Sách: chủ khoa giáp, văn chương.", TS],
+  ["Tử Vi", "Thiên Khôi (sao)", "Phụ tinh an theo can năm sinh, đi đôi với Thiên Việt. Sách: Khôi Việt là sao giữ khoa trong Đẩu, vào Mệnh thì chủ quý. Dấu ° xem mục dị bản.", TS],
+  ["Tử Vi", "Thiên Việt (sao)", "Phụ tinh an theo can năm sinh, đi đôi với Thiên Khôi. Sách: Khôi Việt là sao giữ khoa trong Đẩu, vào Mệnh thì chủ quý. Dấu ° xem mục dị bản.", TS],
+  ["Tử Vi", "Lộc Tồn", "Phụ tinh an theo can năm sinh. Sách: sao thứ ba của Bắc Đẩu, chủ quý tước, giữ nền thọ.", TS],
+  ["Tử Vi", "Thiên Mã", "Phụ tinh an theo chi năm sinh. Sách: tới Thân Mệnh thì gọi là Dịch Mã; mừng gặp Lộc Tồn, Tử Phủ, Xương Khúc.", TS],
+  ["Tử Vi", "Kình Dương", "Phụ tinh, luôn ở cung ngay sau Lộc Tồn. Cùng Đà La, Hỏa Tinh, Linh Tinh là tứ sát.", TS],
+  ["Tử Vi", "Đà La", "Phụ tinh, luôn ở cung ngay trước Lộc Tồn. Cùng Kình Dương, Hỏa Tinh, Linh Tinh là tứ sát.", TS],
+  ["Tử Vi", "Hỏa Tinh (sao)", "Phụ tinh, sách gọi là phù tinh của Nam Đẩu; cùng Kình Dương, Đà La, Linh Tinh là tứ sát. Dấu ° xem mục dị bản.", TS],
+  ["Tử Vi", "Linh Tinh (sao)", "Phụ tinh, sách gọi là sao phụ trợ của Nam Đẩu; cùng Kình Dương, Đà La, Hỏa Tinh là tứ sát. Dấu ° xem mục dị bản.", TS],
+  ["Tử Vi", "Địa Không", "Phụ tinh an theo giờ sinh, đi đôi với Địa Kiếp. Toàn Thư gọi là 天空; KHK ghi Địa Không để khỏi lẫn với Thiên Không của sách Việt.", TS],
+  ["Tử Vi", "Địa Kiếp", "Phụ tinh an theo giờ sinh, đi đôi với Địa Không. Sách: hai sao giữ Thân Mệnh, gặp lành thì lành, gặp dữ thì dữ.", TS],
+  ["Tử Vi", "Thiên Hình", "Phụ tinh an theo tháng sinh. Sách xếp vào loại sao chủ hình (hình phạt, kiện tụng).", TS],
+  ["Tử Vi", "Thiên Diêu", "Phụ tinh an theo tháng sinh. Sách: chủ phong lưu, khéo về sắc mặt, dáng vẻ.", TS],
+  ["Tử Vi", "Long Trì", "Phụ tinh an theo chi năm sinh: khởi Tý tại Thìn, đếm thuận.", TS],
+  ["Tử Vi", "Phượng Các", "Phụ tinh an theo chi năm sinh: khởi Tý tại Tuất, đếm nghịch.", TS],
+  ["Tử Vi", "Hồng Loan", "Phụ tinh an theo chi năm sinh: khởi Tý tại Mão, đếm nghịch.", TS],
+  ["Tử Vi", "Thiên Hỷ (sao)", "Phụ tinh, luôn ở cung đối diện Hồng Loan.", TS],
+  ["Tử Vi", "Thai Phụ", "Phụ tinh an theo giờ sinh: khởi giờ Tý tại Ngọ, đếm thuận.", TS],
+  ["Tử Vi", "Phong Cáo", "Phụ tinh an theo giờ sinh: khởi giờ Tý tại Dần, đếm thuận.", TS],
   // ----- Bát Tự -----
   ["Bát Tự", "Trụ", "Một cặp can (trên) chi (dưới) của năm, tháng, ngày hoặc giờ.", UH, "Trụ năm", "Trụ tháng", "Trụ ngày", "Trụ giờ"],
   ["Bát Tự", "Nhật chủ", "Can của trụ ngày, đại diện cho người đó; mọi thập thần tính từ đây.", UH, "Nhật nguyên"],
@@ -247,9 +271,275 @@ const GLOSS_ROWS = [
   ["Chọn ngày", "Tục lệ Việt", "Các tục dân gian Việt khi chọn năm làm việc lớn, không có trong sách cổ Trung Hoa mà KHK dùng.", TV],
 ];
 
+// Lời thường: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số. Hiện trước, phần chú giải
+// theo sách (cột thứ ba ở trên) để dưới "Xem thêm". Chỉ nói lại ý của chú giải và của sách, không thêm ý mới,
+// không đoán tốt xấu cho lá số. Mỗi thuật ngữ trong GLOSS_ROWS phải có đúng một dòng ở đây (test_glossary.py).
+const GLOSS_PLAIN = {
+  // Môn
+  "Chữ Hán": "Chạm vào một chữ Hán để xem cách đọc và nghĩa của chữ.",
+  "Tử Vi Đẩu Số": "Cách xem số bằng một lá số 12 ô, lập từ ngày giờ sinh âm lịch.",
+  "Bát Tự": "Cách xem số bằng 8 chữ can chi của năm, tháng, ngày, giờ sinh.",
+  "Lục Hào": "Cách gieo quẻ 6 vạch để hỏi về một việc.",
+  "Mai Hoa Dịch Số": "Cách lập quẻ nhanh từ giờ hỏi hoặc từ một con số, để hỏi về một việc.",
+  "Trạch Nhật": "Chọn ngày giờ cho một việc như cưới hỏi, làm nhà, khai trương.",
+  "Tam Thức": "Ba phép xem lớn của người xưa. KHK có Kỳ Môn, Thái Ất và Thất Chính.",
+  "Kỳ Môn Độn Giáp": "Bày 9 ô theo giờ, mỗi ô có sao, cửa và thần, để xem một thời điểm.",
+  "Sổ vận mệnh": "Sổ gộp lá số và những việc đã xảy ra trong đời một người, để so theo thời gian.",
+  "Lịch tiết khí": "Tra 24 tiết khí trong năm và can chi của một thời điểm.",
+  // Lịch
+  "Can chi": "Cách gọi năm, tháng, ngày, giờ bằng hai chữ, ví dụ Giáp Tý. Đủ 60 cặp thì lặp lại.",
+  "Tiết khí": "24 mốc thời tiết trong năm, tính theo Mặt Trời, như Lập Xuân, Hạ Chí.",
+  "Lập Xuân": "Mốc đầu xuân, khoảng ngày 4/2 dương lịch. Bát Tự đổi năm ở mốc này, không đổi ở Tết.",
+  "Canh giờ": "Một ngày chia 12 giờ, mỗi giờ dài 2 tiếng. Giờ Tý từ 23 giờ tới trước 1 giờ sáng.",
+  "Ngũ hành": "Năm hành Mộc, Hỏa, Thổ, Kim, Thủy. Hành này sinh ra hoặc khắc chế hành kia.",
+  "Lịch vạn niên": "Lịch tra từng ngày: âm lịch, can chi, tiết khí, giờ hoàng đạo. Lịch không chọn ngày hộ.",
+  "Âm lịch": "Lịch theo Mặt Trăng: mùng 1 là ngày không có trăng, năm nhuận có 13 tháng.",
+  "Giao tiết": "Ngày chuyển sang tiết khí mới. Tháng can chi đổi từ đúng giờ ấy.",
+  "Tuổi mụ": "Tuổi tính theo âm lịch: lấy năm đang xem trừ năm sinh, rồi cộng thêm 1.",
+  // Tử Vi: 12 cung
+  "Mệnh": "Ô quan trọng nhất, nói về chính người xem: tính tình, nền tảng cả đời. Nên đọc ô này trước.",
+  "Thân": "Ô nói về bản thân, sách xem cho nửa đời sau. Thân luôn nằm chung với một ô khác.",
+  "Phụ Mẫu": "Ô nói về cha mẹ, người bề trên.",
+  "Phúc Đức": "Ô nói về phúc phần, đời sống tinh thần, họ hàng.",
+  "Điền Trạch": "Ô nói về nhà cửa, đất đai.",
+  "Quan Lộc": "Ô nói về công việc, sự nghiệp.",
+  "Nô Bộc": "Ô nói về bạn bè, người giúp việc, người dưới.",
+  "Thiên Di": "Ô nói về việc đi xa, ra ngoài, quan hệ bên ngoài.",
+  "Tật Ách": "Ô nói về sức khỏe, bệnh tật.",
+  "Tài Bạch": "Ô nói về tiền bạc: cách kiếm tiền và giữ tiền.",
+  "Tử Tức": "Ô nói về con cái.",
+  "Phu Thê": "Ô nói về vợ chồng.",
+  "Huynh Đệ": "Ô nói về anh chị em.",
+  "Ngũ hành cục": "Hành và số của lá số, ví dụ Thổ ngũ cục là số 5. Vận 10 năm đầu bắt đầu từ tuổi bằng số này.",
+  "Chính tinh": "14 sao lớn của lá số, in chữ đậm. Các sao còn lại là sao phụ.",
+  "Tứ hóa": "Bốn sao được đổi thành Lộc, Quyền, Khoa, Kỵ theo năm sinh. Trên lá số là bốn nhãn màu.",
+  "Tứ hóa lưu niên": "Lộc, Quyền, Khoa, Kỵ tính theo năm đang xem, không theo năm sinh. Trên lá số có viền đứt.",
+  "° dị bản": "Dấu °: sao này có nhiều cách an. KHK theo cách thông dụng; sách Việt có thể đặt ở ô khác.",
+  "Lộc": "Nhãn Lộc: sách xem là chủ tiền bạc, việc thuận lợi.",
+  "Quyền": "Nhãn Quyền: sách xem là chủ quyền hành.",
+  "Khoa": "Nhãn Khoa: sách xem là chủ danh tiếng, học hành.",
+  "Hóa Kỵ": "Nhãn Kỵ: sách xem là chủ trở ngại, vướng mắc.",
+  "Độ sáng": "Chữ nhỏ cạnh sao cho biết sao sáng (mạnh) hay tối (yếu) ở ô đó. 7 bậc, từ sáng nhất: Miếu, Vượng, Đắc địa, Lợi ích, Bình hòa, Bất đắc địa, Hãm.",
+  "Đại hạn": "Vận 10 năm. Con số cuối mỗi ô (như 5–14) là các tuổi của vận ấy. Nhãn ĐH là vận đang đi.",
+  "Tiểu hạn": "Vận từng năm, mỗi năm rơi vào một ô. Nhãn TH là ô của năm đang xem.",
+  "Thái Tuế": "Nhãn TT: ô mang chi của năm đang xem.",
+  "Lưu niên": "Các sao và nhãn tính theo năm đang xem, không theo năm sinh.",
+  "Tràng Sinh": "Vòng 12 chữ ở góc dưới mỗi ô. Tên gọi theo các chặng của một đời: sinh, lớn, mạnh, suy, mất, rồi thai, dưỡng.",
+  "Tuần": "Nhãn Tuần: hai ô bị coi là \"trống\", tính theo năm sinh. Sách nói Hóa Khoa ngại gặp Tuần.",
+  "Triệt": "Nhãn Triệt: hai ô bị coi là \"trống\", tính theo can năm sinh. Sách nói Thiên Mã rất kỵ gặp Triệt.",
+  "Mệnh chủ": "Sao chủ của ô Mệnh, định theo vị trí ô Mệnh.",
+  "Thân chủ": "Sao chủ của ô Thân, định theo năm sinh.",
+  "Vòng Bác Sĩ": "Vòng 12 sao nhỏ, bắt đầu từ ô có Lộc Tồn. Chỉ hiện khi chọn Đủ sao.",
+  "Bác Sĩ": "Sao nhỏ đầu vòng Bác Sĩ. Sách: chủ thông minh.",
+  "Lực Sĩ": "Sao nhỏ vòng Bác Sĩ. Sách: chủ quyền.",
+  "Thanh Long (sao)": "Sao nhỏ vòng Bác Sĩ. Sách: chủ việc vui.",
+  "Tiểu Hao": "Sao nhỏ vòng Bác Sĩ. Sách: chủ hao tiền.",
+  "Tướng Quân": "Sao nhỏ vòng Bác Sĩ. Sách: chủ uy vũ.",
+  "Tấu Thư": "Sao nhỏ vòng Bác Sĩ. Sách: chủ phúc.",
+  "Phi Liêm": "Sao nhỏ vòng Bác Sĩ. Sách: chủ lẻ loi.",
+  "Hỷ Thần": "Sao nhỏ vòng Bác Sĩ. Sách: chủ việc mừng.",
+  "Bệnh Phù": "Sao nhỏ vòng Bác Sĩ. Sách: chủ mang bệnh.",
+  "Đại Hao": "Sao nhỏ vòng Bác Sĩ. Sách: chủ hao tán của tổ.",
+  "Phục Binh": "Sao nhỏ vòng Bác Sĩ. Sách: chủ chuyện điều tiếng, cãi cọ.",
+  "Quan Phủ": "Sao nhỏ cuối vòng Bác Sĩ. Sách: chủ chuyện điều tiếng, cãi cọ.",
+  "Thiên Thương": "Sao nhỏ, luôn ở ô Nô Bộc. Sách gọi là thần hao hụt.",
+  "Thiên Sứ": "Sao nhỏ, luôn ở ô Tật Ách. Sách gọi là thần đưa tin.",
+  "Tam Thai": "Sao nhỏ an theo ngày sinh. Sách kể cùng các sao tốt khi nói về người thông minh, quý hiển.",
+  "Bát Tọa": "Sao nhỏ an theo ngày sinh, đi đôi với Tam Thai. Sách kể khi nói về người quý hiển.",
+  "Thiên Khốc": "Sao nhỏ an theo năm sinh. Sách xếp vào loại sao xấu, chủ buồn phiền.",
+  "Thiên Hư": "Sao nhỏ an theo năm sinh, đi đôi với Thiên Khốc. Sách xếp vào loại sao xấu, chủ buồn phiền.",
+  "Giải Thần": "Sao nhỏ an theo năm sinh. Sách chỉ ghi cách an, không nói tốt xấu.",
+  "ᵛ sách Việt": "Dấu ᵛ: sao an theo sách Việt (Tân Biên). Sách gốc KHK dùng không có bài an sao này, nên KHK không nói tốt xấu.",
+  "Vòng Thái Tuế": "Vòng 12 sao nhỏ theo sách Việt, bắt đầu từ ô mang chi năm sinh.",
+  "Thái Tuế (sao)": "Sao nhỏ đầu vòng Thái Tuế (sách Việt), ở ô mang chi năm sinh.",
+  "Thiếu Dương": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 2 tính từ ô năm sinh.",
+  "Tang Môn": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 3 tính từ ô năm sinh.",
+  "Thiếu Âm": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 4 tính từ ô năm sinh.",
+  "Quan Phù": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 5 tính từ ô năm sinh.",
+  "Tử Phù": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 6 tính từ ô năm sinh.",
+  "Tuế Phá": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 7, đối diện ô năm sinh.",
+  "Long Đức": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 8 tính từ ô năm sinh.",
+  "Bạch Hổ (sao)": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 9 tính từ ô năm sinh.",
+  "Phúc Đức (sao)": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 10. Khác với ô Phúc Đức.",
+  "Điếu Khách": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 11 tính từ ô năm sinh.",
+  "Trực Phù (sao)": "Sao nhỏ vòng Thái Tuế (sách Việt), ô thứ 12 tính từ ô năm sinh.",
+  "Thiên Đức (sao)": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Nguyệt Đức (sao)": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Thiên Không": "Sao nhỏ theo sách Việt, ở ngay sau ô Thái Tuế. Khác với sao Địa Không.",
+  "Cô Thần": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Quả Tú": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Đào Hoa": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Hoa Cái": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Kiếp Sát": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Phá Toái": "Sao nhỏ theo sách Việt, an theo năm sinh.",
+  "Thiên Quan (sao)": "Sao nhỏ theo sách Việt, an theo can năm sinh.",
+  "Thiên Phúc": "Sao nhỏ theo sách Việt, an theo can năm sinh.",
+  "Lưu Hà": "Sao nhỏ theo sách Việt, an theo can năm sinh.",
+  "Thiên Trù": "Sao nhỏ theo sách Việt, an theo can năm sinh.",
+  "Lưu Niên Văn Tinh": "Sao nhỏ theo sách Việt, an theo can năm sinh.",
+  "Thiên La": "Sao nhỏ theo sách Việt, luôn ở ô Thìn.",
+  "Địa Võng": "Sao nhỏ theo sách Việt, luôn ở ô Tuất.",
+  "Thiên Tài (sao)": "Sao nhỏ theo sách Việt, đếm từ ô Mệnh theo năm sinh.",
+  "Thiên Thọ": "Sao nhỏ theo sách Việt, đếm từ ô Thân theo năm sinh.",
+  "Quốc Ấn": "Sao nhỏ theo sách Việt, đếm từ ô có Lộc Tồn.",
+  "Đường Phù": "Sao nhỏ theo sách Việt, đếm từ ô có Lộc Tồn.",
+  "Ân Quang": "Sao nhỏ theo sách Việt, đếm từ ô Văn Xương theo ngày sinh.",
+  "Thiên Quý": "Sao nhỏ theo sách Việt, đếm từ ô Văn Khúc theo ngày sinh.",
+  "Thiên Y": "Sao nhỏ theo sách Việt, an theo tháng sinh.",
+  "Thiên Giải": "Sao nhỏ theo sách Việt, an theo tháng sinh.",
+  "Địa Giải": "Sao nhỏ theo sách Việt, an theo tháng sinh.",
+  "Đẩu Quân": "Sao nhỏ theo sách Việt, đếm từ ô Thái Tuế theo tháng và giờ sinh.",
+  // Tử Vi: 14 chính tinh
+  "Tử Vi (sao)": "Sao chính đứng đầu. Sách gọi là đế tinh (sao vua), chủ sự tôn quý.",
+  "Thiên Cơ": "Sao chính. Sách xem là sao của mưu trí, hay đổi thay.",
+  "Thái Dương": "Sao chính, là Mặt Trời. Sách xem là chủ công danh, đàn ông, người cha.",
+  "Vũ Khúc": "Sao chính. Sách gọi là sao tiền tài.",
+  "Thiên Đồng": "Sao chính. Sách gọi là sao phúc.",
+  "Liêm Trinh": "Sao chính. Sách nói sao này đổi tính theo các sao đi cùng.",
+  "Thiên Phủ": "Sao chính. Sách xem là sao giữ kho, giữ của.",
+  "Thái Âm": "Sao chính, là Mặt Trăng. Sách xem là chủ nhà đất, phụ nữ, người mẹ.",
+  "Tham Lang": "Sao chính. Sách xem là sao của ham muốn, giao tiếp.",
+  "Cự Môn": "Sao chính. Sách xem là sao của lời ăn tiếng nói, thị phi.",
+  "Thiên Tướng": "Sao chính. Sách gọi là sao ấn (giữ ấn, giữ chức).",
+  "Thiên Lương": "Sao chính. Sách xem là sao che chở, chủ sống lâu.",
+  "Thất Sát": "Sao chính. Sách gọi là sao tướng, chủ quyết liệt.",
+  "Phá Quân": "Sao chính. Sách xem là sao phá cái cũ, chủ hao tán.",
+  // Tử Vi: phụ tinh
+  "Tam phương tứ chính": "Khi xem một ô, sách xét cùng ô đối diện và hai ô tam hợp (cách 4 ô về mỗi phía). Chạm một ô thì bốn ô này sáng lên.",
+  "Tả Phù": "Sao phụ thuộc nhóm sao tốt. Sách gọi là sao giúp sức cho Tử Vi.",
+  "Hữu Bật": "Sao phụ thuộc nhóm sao tốt, đi đôi với Tả Phù. Sách gọi là sao giúp sức cho Tử Vi.",
+  "Văn Xương": "Sao phụ thuộc nhóm sao tốt. Sách xem là sao của học hành, thi cử.",
+  "Văn Khúc": "Sao phụ thuộc nhóm sao tốt, đi đôi với Văn Xương. Sách xem là sao của học hành, văn chương.",
+  "Thiên Khôi (sao)": "Sao phụ, đi đôi với Thiên Việt. Sách nói sao này chủ sự quý hiển.",
+  "Thiên Việt (sao)": "Sao phụ, đi đôi với Thiên Khôi. Sách nói sao này chủ sự quý hiển.",
+  "Lộc Tồn": "Sao phụ thuộc nhóm sao tốt. Sách xem là sao của tước lộc, tuổi thọ.",
+  "Thiên Mã": "Sao phụ thuộc nhóm sao tốt. Sách nói sao này mừng gặp Lộc Tồn.",
+  "Kình Dương": "Sao phụ thuộc nhóm sao dữ (sát tinh). Luôn ở ngay sau ô có Lộc Tồn.",
+  "Đà La": "Sao phụ thuộc nhóm sao dữ (sát tinh). Luôn ở ngay trước ô có Lộc Tồn.",
+  "Hỏa Tinh (sao)": "Sao phụ thuộc nhóm sao dữ (sát tinh).",
+  "Linh Tinh (sao)": "Sao phụ thuộc nhóm sao dữ (sát tinh).",
+  "Địa Không": "Sao phụ thuộc nhóm sao dữ (sát tinh), đi đôi với Địa Kiếp.",
+  "Địa Kiếp": "Sao phụ thuộc nhóm sao dữ (sát tinh), đi đôi với Địa Không.",
+  "Thiên Hình": "Sao phụ. Sách xếp vào loại sao chủ về hình phạt, kiện tụng.",
+  "Thiên Diêu": "Sao phụ. Sách nói sao này chủ phong lưu, sắc đẹp.",
+  "Long Trì": "Sao phụ nhỏ. KHK chưa có lời sách về sao này nên chỉ ghi cách an.",
+  "Phượng Các": "Sao phụ nhỏ. KHK chưa có lời sách về sao này nên chỉ ghi cách an.",
+  "Hồng Loan": "Sao phụ nhỏ. KHK chưa có lời sách về sao này nên chỉ ghi cách an.",
+  "Thiên Hỷ (sao)": "Sao phụ nhỏ, luôn ở ô đối diện Hồng Loan. KHK chưa có lời sách về sao này.",
+  "Thai Phụ": "Sao phụ nhỏ. KHK chưa có lời sách về sao này nên chỉ ghi cách an.",
+  "Phong Cáo": "Sao phụ nhỏ. KHK chưa có lời sách về sao này nên chỉ ghi cách an.",
+  // Bát Tự
+  "Trụ": "Một cột 2 chữ: chữ trên là can, chữ dưới là chi. Bát Tự có 4 cột: năm, tháng, ngày, giờ.",
+  "Nhật chủ": "Chữ trên của cột ngày, đại diện cho chính người xem. Các chữ khác đều xét so với chữ này.",
+  "Nguyệt lệnh": "Chữ dưới của cột tháng. Cho biết hành nào đang mạnh theo mùa sinh.",
+  "Tàng can": "Các chữ nhỏ ẩn trong mỗi chữ dưới (chi). Chữ chính gọi là bản khí.",
+  "Thập thần": "Mười tên gọi mối quan hệ giữa một chữ với Nhật chủ, như Chính Tài, Chính Quan.",
+  "Nạp âm": "Tên hành của mỗi cặp can chi, ví dụ Giáp Tý, Ất Sửu là Hải Trung Kim (vàng trong biển).",
+  "Trường Sinh (Bát Tự)": "12 chặng của Nhật chủ khi gặp từng chi, từ Trường Sinh tới Dưỡng.",
+  "Tuần không (Bát Tự)": "Chi bị coi là \"trống\" (không vong), tính theo cột ngày hoặc cột năm.",
+  "Triệt Lộ Không Vong": "Giờ sinh bị coi là \"trống\", tính theo can của ngày sinh.",
+  "Can hợp": "Năm cặp chữ can hợp nhau, như Giáp với Kỷ.",
+  "Lục xung": "Hai chi đối nhau, như Tý với Ngọ. Có 6 cặp.",
+  "Tam hình": "Các nhóm chi \"hình\" nhau, như Dần, Tỵ, Thân.",
+  "Lục hại": "Sáu cặp chi hại nhau, như Tý với Mùi.",
+  "Thần sát": "Các sao tính theo năm, tháng, ngày sinh. KHK chỉ ghi sao ở cột nào, không nói tốt xấu.",
+  "Lộc (Bát Tự)": "Chi ứng với \"lộc\" của một can, ví dụ can Giáp có Lộc ở Dần.",
+  "Dương Nhận": "Chi đứng ngay sau Lộc, chỉ tính cho can dương (Giáp, Bính, Mậu, Canh, Nhâm).",
+  "Kim Dư": "Chi đứng sau Lộc hai bậc.",
+  "Dịch Mã": "Sao tính theo chi năm hoặc chi ngày, rơi vào Dần, Thân, Tỵ hoặc Hợi.",
+  "Tướng Tinh": "Sao tính theo chi năm hoặc chi ngày, rơi vào Tý, Ngọ, Mão hoặc Dậu.",
+  "Hoa Cái (Bát Tự)": "Sao tính theo chi năm hoặc chi ngày, rơi vào Thìn, Tuất, Sửu hoặc Mùi.",
+  "Hàm Trì": "Sao tính theo nhóm ba chi hợp nhau (tam hợp). Còn gọi là Đào Hoa.",
+  "Kiếp Sát (Bát Tự)": "Sao tính theo nhóm ba chi hợp nhau (tam hợp).",
+  "Vong Thần": "Sao tính theo nhóm ba chi hợp nhau (tam hợp).",
+  "Cô Thần (Bát Tự)": "Sao tính theo chi năm sinh.",
+  "Quả Tú (Bát Tự)": "Sao tính theo chi năm sinh.",
+  "Nguyệt Đức (Bát Tự)": "Sao tính theo chi tháng sinh, xét trên chữ trên của bốn cột.",
+  "Tỷ Kiên": "Chữ cùng hành với Nhật chủ, cùng âm dương.",
+  "Kiếp Tài": "Chữ cùng hành với Nhật chủ, khác âm dương.",
+  "Thực Thần": "Chữ do Nhật chủ sinh ra, cùng âm dương.",
+  "Thương Quan": "Chữ do Nhật chủ sinh ra, khác âm dương.",
+  "Thiên Tài": "Chữ bị Nhật chủ khắc, cùng âm dương.",
+  "Chính Tài": "Chữ bị Nhật chủ khắc, khác âm dương.",
+  "Thất Sát (Bát Tự)": "Chữ khắc Nhật chủ, cùng âm dương. Còn gọi Thiên Quan.",
+  "Chính Quan": "Chữ khắc Nhật chủ, khác âm dương.",
+  "Thiên Ấn": "Chữ sinh ra Nhật chủ, cùng âm dương. Còn gọi Kiêu.",
+  "Chính Ấn": "Chữ sinh ra Nhật chủ, khác âm dương.",
+  "Đại vận": "Vận 10 năm của Bát Tự, nối nhau đi từ cột tháng.",
+  "Khởi vận": "Tuổi bắt đầu vận 10 năm đầu tiên.",
+  "Lưu niên (Bát Tự)": "Can chi của năm đang xem, xét cùng vận 10 năm đang đi.",
+  // Kỳ Môn
+  "Độn": "Nửa năm từ Đông chí là Dương độn, nửa năm từ Hạ chí là Âm độn. Định chiều xếp các ô.",
+  "Cục": "Số từ 1 tới 9 của bàn Kỳ Môn, định theo tiết khí.",
+  "Nguyên": "Mỗi tiết chia 3 phần (Thượng, Trung, Hạ nguyên), mỗi phần 5 ngày.",
+  "Trực Phù": "Sao dẫn đầu của bàn, theo giờ.",
+  "Trực Sử": "Cửa dẫn đầu của bàn, theo giờ.",
+  "Bát môn": "Tám cửa Hưu, Sinh, Thương, Đỗ, Cảnh, Tử, Kinh, Khai, xoay theo giờ.",
+  "Cửu tinh": "Chín sao từ Thiên Bồng tới Thiên Anh, gắn với 9 ô.",
+  "Bát thần": "Tám thần từ Trực Phù tới Cửu Thiên, xếp theo giờ.",
+  "Cửu cung": "Chín ô xếp theo hình vuông Lạc Thư, mỗi ô ứng một quẻ.",
+  "Thiên bàn": "Lớp chữ trên, xoay theo giờ. Lớp dưới (địa bàn) đứng yên.",
+  // Quẻ
+  "Bát quái": "Tám quẻ gốc: Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn. Mỗi quẻ 3 vạch.",
+  "Thể": "Phần quẻ đại diện cho người hỏi.",
+  "Dụng": "Phần quẻ đại diện cho việc được hỏi.",
+  "Quẻ hỗ": "Quẻ ở giữa, sách dùng để xem việc diễn ra giữa chừng.",
+  "Quẻ biến": "Quẻ có được sau khi đổi các vạch động, sách dùng để xem kết cục.",
+  "Quẻ chủ": "Quẻ có được lúc đầu.",
+  "Hào động": "Vạch đổi từ âm sang dương hoặc ngược lại.",
+  "Thế": "Vạch đại diện cho người hỏi. Vạch Ứng đối diện là người hoặc việc bên kia.",
+  "Lục thân": "Năm tên gọi của các vạch: Phụ Mẫu, Huynh Đệ, Quan Quỷ, Thê Tài, Tử Tôn.",
+  "Lục thần": "Sáu thần như Thanh Long, Chu Tước, gắn vào 6 vạch theo ngày gieo.",
+  "Dụng thần": "Vạch ứng với điều mình hỏi, ví dụ hỏi tiền thì xem vạch Thê Tài.",
+  "Nguyệt kiến": "Chi của tháng gieo quẻ, dùng để xét vạch mạnh hay yếu.",
+  "Nhật thần": "Can chi của ngày gieo quẻ, dùng để xét vạch được giúp hay bị khắc.",
+  "Tuần không": "Hai chi \"trống\" theo ngày gieo. Vạch gặp chi này coi như tạm vắng.",
+  "Phục thần": "Vạch không hiện trong quẻ, phải tìm ẩn ở quẻ gốc cùng nhóm.",
+  "Nạp giáp": "Cách gắn can chi vào từng vạch của quẻ.",
+  // Chọn ngày
+  "Nghi": "Sách nói ngày này nên làm việc đang chọn.",
+  "Kỵ": "Sách nói ngày này nên tránh việc đang chọn.",
+  "Đạt lọc chặt": "Ngày đủ điều kiện: có điều nên làm, không có điều phải tránh, không xung tuổi, có giờ dùng được.",
+  "Cần xem lại": "Ngày chưa đủ điều kiện (thiếu điều nên làm, hoặc có cả điều phải tránh), nên trang không tự chọn.",
+  "Thập nhị trực": "12 tên Kiến, Trừ, Mãn… Bế, xoay vòng theo từng ngày trong tháng.",
+  "Thiên Đức": "Thần tốt theo tháng. Sách xếp ngày có Thiên Đức vào nhóm tốt cho nhiều việc.",
+  "Nguyệt Đức": "Thần tốt theo tháng, cùng nhóm với Thiên Đức.",
+  "Thiên Ân": "Thần tốt theo can chi của ngày.",
+  "Thiên Xá": "Thần tốt theo mùa, mỗi mùa có một ngày.",
+  "Thiên Hỷ": "Thần tốt theo tháng, hay được xét khi cưới hỏi.",
+  "Mẫu Thương": "Thần tốt theo mùa, hay được xét cho việc nhà, kho.",
+  "Thiên Ất Quý Nhân": "Sao quý nhân theo can của ngày. Giờ có sao này là giờ có quý nhân.",
+  "Tam hợp": "Ba chi hợp nhau thành một nhóm, như Thân, Tý, Thìn.",
+  "Lục hợp": "Hai chi hợp đôi, như Tý với Sửu. Có 6 cặp.",
+  "Tỷ hòa": "Chi của giờ trùng chi của ngày.",
+  "Xung mệnh": "Ngày xung với tuổi người làm việc, như ngày Tý xung tuổi Ngọ.",
+  "Thiên khắc địa xung": "Can ngày khắc can năm sinh, chi ngày xung chi năm sinh.",
+  "Thiên tỷ địa xung": "Can ngày trùng can năm sinh, chi ngày xung chi năm sinh.",
+  "Nhị thập bát tú": "28 sao luân phiên, mỗi ngày một sao. Sách không dùng để chọn ngày, lịch chỉ ghi để đối chiếu.",
+  "Nguyệt Phá": "Ngày xung với tháng. Sách xếp là thần xấu lớn.",
+  "Nguyệt Yếm": "Thần xấu theo tháng.",
+  "Hoàng đạo": "Sáu thần tốt như Thanh Long, Minh Đường. Sáu thần còn lại là hắc đạo.",
+  "Tọa nhà": "Hướng lưng nhà quay về. Làm việc nhà cần biết để xét xung.",
+  "Điểm": "Điểm 0–10 chỉ để dễ so các mức của sách, không phải phần trăm may rủi.",
+  "Bát Trạch": "Xem hướng nhà theo năm sinh: tìm cung mệnh, rồi xem 8 hướng tốt hay xấu.",
+  "Đông tứ mệnh": "Người nhóm Đông (Khảm, Ly, Chấn, Tốn) hợp các hướng nhóm Đông. Nhóm Tây là Càn, Khôn, Cấn, Đoài.",
+  "Tháng đại lợi": "Tục chọn tháng cưới theo tuổi cô dâu. Sách cổ chép lại để bác bỏ, nên KHK chỉ báo, không tính điểm.",
+  "Kim Lâu": "Tục tránh cưới hỏi, làm nhà vào năm tuổi mụ chia 9 dư 1, 3, 6 hoặc 8.",
+  "Mượn tuổi": "Chủ nhà phạm tuổi thì nhờ người không phạm đứng lễ động thổ thay.",
+  "Giờ hoàng đạo": "Sáu giờ tốt trong ngày.",
+  "Ngày hoàng đạo": "Ngày gặp một trong sáu thần tốt.",
+  "Thần sát trong ngày": "Các thần tốt, thần xấu của ngày. Tốt hay xấu còn tùy việc, xem ở mục Chọn ngày.",
+  "Tam Nương": "Sáu ngày âm lịch 3, 7, 13, 18, 22, 27. Dân gian tránh làm việc lớn.",
+  "Nguyệt Kỵ": "Ba ngày âm lịch 5, 14, 23. Dân gian tránh đi xa, khởi sự.",
+  "Nên tránh mặt": "Người phụ có tuổi xung với ngày thì nên vắng mặt lúc làm lễ. Điểm của ngày không đổi.",
+  "Hoang Ốc": "Tục tính tuổi mụ để biết năm nên tránh làm nhà.",
+  "Tam Tai": "Tục dân gian: ba năm liền theo tuổi được coi là hạn, thường tránh làm việc lớn.",
+  "Tục lệ Việt": "Các tục dân gian Việt khi chọn năm làm việc lớn. Sách cổ Trung Hoa mà KHK dùng không có các tục này.",
+};
+
 const GLOSS = new Map();
 for (const [group, term, def, src, ...alias] of GLOSS_ROWS) {
-  const e = { group, term, def, src };
+  const e = { group, term, def, src, plain: GLOSS_PLAIN[term] || def };
   for (const k of [term, ...alias]) GLOSS.set(k.toLowerCase(), e);
 }
 function glossFind(text) {
@@ -266,6 +556,7 @@ const GLOSS_SPOTS = [
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
   ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]", ".lv-day .badge",
+  ".tuvi .aux > span", ".pc [data-gloss]",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -276,12 +567,12 @@ function glossText(el) {
   return "";
 }
 // Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".bt [data-gloss], .lv-day .badge, .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+const GLOSS_INLINE = ".bt [data-gloss], .pc [data-gloss], .tuvi .aux > span, .lv-day .badge, .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
     let e = glossFind(el.dataset.gloss || glossText(el)); // data-gloss: chỗ gọi chỉ định sẵn mục cần tra
-    if (el.matches(".tuvi ul.main li, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
+    if (el.matches(".tuvi ul.main li, .tuvi .aux > span, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
     if (!e) continue;
     if (el.matches(GLOSS_INLINE)) {
       if (el.closest(".gl-t")) continue;
@@ -298,6 +589,8 @@ function glossAttach(root) {
 }
 
 let glossPop = null;
+// Thẻ rộng theo cỡ chữ đang chọn (nút "Aa"), để chữ to không làm thẻ quá dài.
+function glossScale() { return { to: 1.15, "rat-to": 1.3 }[document.documentElement.dataset.text] || 1; }
 function glossClose() { if (glossPop) { glossPop.btn.setAttribute("aria-expanded", "false"); glossPop.el.remove(); glossPop = null; } }
 function glossOpen(btn) {
   const e = GLOSS.get(btn.dataset.term);
@@ -307,15 +600,22 @@ function glossOpen(btn) {
   const el = document.createElement("div");
   el.className = "gl-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", e.term);
   const t = document.createElement("strong"); t.className = "serif"; t.textContent = e.term.replace(/ \((sao|Bát Tự|thần)\)$/, "");
-  const d = document.createElement("p"); d.textContent = e.def;
+  const d = document.createElement("p"); d.className = "gl-plain"; d.textContent = e.plain;
+  let more = null;
+  if (e.def !== e.plain) {
+    more = document.createElement("details"); more.className = "gl-more";
+    const sum = document.createElement("summary"); sum.textContent = "Xem thêm theo sách";
+    const md = document.createElement("p"); md.textContent = e.def;
+    more.append(sum, md);
+  }
   const s = document.createElement("small"); s.textContent = `Nguồn: ${e.src}`;
   // Thuật ngữ có kèm chữ Hán: thêm một dòng âm đọc và nghĩa từng chữ (han.js).
   const host = btn.classList.contains("gl") ? btn.parentElement : btn;
   const hz = typeof hanLine === "function" && host ? hanLine((host.querySelector(".han") || host).textContent) : null;
-  el.append(t, d, ...(hz ? [hz] : []), s);
+  el.append(t, d, ...(more ? [more] : []), ...(hz ? [hz] : []), s);
   if (typeof hanClose === "function") hanClose();
   document.body.append(el);
-  const r = btn.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24);
+  const r = btn.getBoundingClientRect(), w = Math.min(Math.round(320 * glossScale()), window.innerWidth - 24);
   el.style.width = w + "px";
   el.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + window.scrollX + "px";
   const below = r.bottom + 8 + el.offsetHeight < window.innerHeight;
@@ -363,10 +663,14 @@ function showTuDien() {
   const draw = () => {
     const s = q.value.trim().toLowerCase();
     list.replaceChildren(...groups.map((g) => {
-      const rows = GLOSS_ROWS.filter((r) => r[0] === g && (!s || r.slice(1).join(" ").toLowerCase().includes(s)));
+      const rows = GLOSS_ROWS.filter((r) => r[0] === g && (!s || [...r.slice(1), GLOSS_PLAIN[r[1]] || ""].join(" ").toLowerCase().includes(s)));
       if (!rows.length) return null;
       return h("section", { class: "card dict-group" }, h("h3", { class: "serif" }, g),
-        h("dl", {}, rows.flatMap(([, term, def, src]) => [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")), h("dd", {}, def, h("small", {}, ` · ${src}`))])));
+        h("dl", {}, rows.flatMap(([, term, def, src]) => {
+          const plain = GLOSS_PLAIN[term] || def;
+          return [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")),
+            h("dd", {}, plain, h("small", { class: "dict-src" }, plain === def ? `Nguồn: ${src}` : `Theo sách: ${def} · ${src}`))];
+        })));
     }).filter(Boolean), hanDict(s));
   };
   q.addEventListener("input", draw);
