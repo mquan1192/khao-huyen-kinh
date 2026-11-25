@@ -119,6 +119,20 @@ def test_la_so_has_minor_stars_and_full_mode(base):
         assert f'"{name}"' in gloss or f'"{name} (sao)"' in gloss, name
 
 
+def test_glass_layer_and_palace_pick():
+    """Lớp kính: fx.js giữ giao diện khkFx, tôn trọng "giảm chuyển động"; lá số gắn chỉ số địa chi để sáng tam phương tứ chính."""
+    static = A.REPO / "web" / "static"
+    fx = (static / "fx.js").read_text(encoding="utf-8")
+    css = (static / "fx.css").read_text(encoding="utf-8")
+    app = (static / "app.js").read_text(encoding="utf-8")
+    assert "window.khkFx" in fx and "burst(" in fx and "refresh(" in fx
+    assert "prefers-reduced-motion" in fx and "document.hidden" in fx
+    assert "(i + 4) % 12" in fx and "(i + 8) % 12" in fx and "(i + 6) % 12" in fx
+    assert '"data-chi"' in app and "子丑寅卯辰巳午未申酉戌亥" in app
+    assert "backdrop-filter" in css and "@supports not" in css and "forced-colors" in css
+    assert "http" not in css.replace("http://www.w3.org", "") and "import" not in fx
+
+
 @pytest.mark.parametrize("key,fmt", [("luc-hao", "text"), ("mai-hoa", "text"), ("trach-nhat", "text"), ("van-menh", "md")])
 def test_text_formats(base, key, fmt):
     s, _, d = jreq(f"{base}/api/{key}?format={fmt}", A.MON[key].vi_du)

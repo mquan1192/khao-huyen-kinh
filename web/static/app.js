@@ -205,7 +205,7 @@ function setupPin() {
       store.set(TOKEN_KEY, pin);
       form.classList.add("opened");
       if (window.khkFx) window.khkFx.burst(form.querySelector(".emblem"), 70);
-      setTimeout(() => location.reload(), 420);
+      setTimeout(() => location.reload(), 650); // đủ lâu để thấy vòng sáng mở khoá
       return;
     }
     let code = "";
@@ -479,7 +479,7 @@ function renderTuVi(r) {
     if (hz.dai_han && hz.dai_han.palace === b) marks.push("ĐH");
     if (hz.tieu_han && hz.tieu_han.branch === b) marks.push("TH");
     if (hz.luu_nien && hz.luu_nien.thai_tue === b) marks.push("TT");
-    grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : "") },
+    grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : ""), "data-chi": String("子丑寅卯辰巳午未申酉戌亥".indexOf(b)) },
       h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""),
         h("span", {}, p.can_chi_vi, p.tuan ? h("em", { class: "tk" }, "Tuần") : null, p.triet ? h("em", { class: "tk" }, "Triệt") : null)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
@@ -497,6 +497,7 @@ function renderTuVi(r) {
   mode.addEventListener("change", (e) => setFull(e.target.value === "1"));
   return h("div", {}, c.palaces.some((p) => (p.minor_stars || []).length) ? mode : null, grid, h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
+    h("span", { class: "pick-note" }, "Chạm một cung để xem tam phương tứ chính"),
     c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null,
     c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null));
 }
