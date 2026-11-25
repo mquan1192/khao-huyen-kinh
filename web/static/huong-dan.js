@@ -1,0 +1,328 @@
+/* Hướng dẫn cho người mới: thẻ "Cách đọc" của từng trang, phần chỉ từng bước trên lá số Tử Vi,
+   và phần giải nghĩa theo từng ô (chạm một ô, hoặc chế độ "Đọc từng ô").
+   Chỉ giải nghĩa chữ trên trang bằng lời thường (GLOSS_PLAIN trong glossary.js), không đoán tốt xấu cho lá số,
+   không ghép lời sách thành lời phán. Dùng các hàm chung của app.js (h, $, store), nạp trước app.js. */
+"use strict";
+
+// ---------- Thẻ "Cách đọc" của từng trang ----------
+// [tiêu đề, các bước, câu hỏi hay gặp [hỏi, đáp]]. Câu ngắn, mỗi câu một ý, dùng đúng tên nút trên trang.
+const HELP = {
+  "la-so": ["Cách dùng", [
+    "Chọn Dương lịch hoặc Âm lịch, theo ngày sinh mình biết.",
+    "Gõ ngày, tháng, năm và giờ sinh. Chọn Nam hoặc Nữ.",
+    "Bấm Xem lá số. Lá số hiện ngay bên dưới, kèm cách đọc.",
+  ], [
+    ["Chọn Dương lịch hay Âm lịch?", "Chọn đúng loại lịch của ngày sinh mình nhớ. Giấy khai sinh ghi ngày dương lịch."],
+    ["Không nhớ giờ sinh thì sao?", "Lá số cần giờ sinh: mỗi giờ (2 tiếng) cho ra một lá số khác. Nên hỏi người nhà cho đúng giờ."],
+    ["Sinh từ 23 giờ tới trước 0 giờ?", "Giờ Tý bắt đầu từ 23 giờ. Sách có hai cách tính ngày cho giờ này, nên trang sẽ hỏi chọn một cách."],
+    ["Tuổi trên lá số là tuổi gì?", "Tuổi mụ: lấy năm đang xem trừ năm sinh âm lịch, rồi cộng thêm 1."],
+    ["Ngày sinh đã nhập có được lưu không?", "Chỉ được nhớ trên máy này, để lần sau khỏi gõ lại."],
+  ]],
+  "chon-ngay": ["Cách dùng", [
+    "Chọn việc cần làm, ví dụ Cưới gả.",
+    "Gõ ngày sinh dương lịch của những người chính, như cô dâu, chú rể.",
+    "Chọn năm, rồi bấm Xem lịch.",
+  ]],
+  "chon-ngay-kq": ["Cách đọc lịch chọn ngày", [
+    "Màu của ngày cho biết mức hợp: nền vàng là Rất hợp, nền xanh là Hợp, số đỏ là Tránh.",
+    "Ở lịch Từng tháng, số nhỏ bên trái là ngày âm lịch, số bên phải là điểm.",
+    "Chấm đỏ dưới số là ngày kỵ theo dân gian.",
+    "Chạm một ngày để xem lý do và giờ dùng được. Ở lịch Cả năm, chạm tên tháng để xem tháng đó to hơn.",
+    "Trong phần giờ, giờ có viền vàng vừa là giờ hoàng đạo vừa hợp với ngày. Giờ bị gạch ngang thì sách loại ra.",
+    "Điểm 0–10 chỉ để dễ so các ngày, không phải phần trăm may rủi.",
+  ]],
+  "lich-van-nien": ["Cách đọc", [
+    "Mỗi ô là một ngày: số to là ngày dương lịch, số nhỏ là ngày âm lịch, dòng cuối là can chi của ngày.",
+    "Dấu chấm là ngày hoàng đạo, hình thoi là ngày có tiết khí, vòng tròn đỏ là ngày kỵ theo dân gian.",
+    "Chạm một ngày để xem chi tiết ở bên dưới: can chi, giờ hoàng đạo, tuổi xung.",
+    "Lịch chỉ ghi ngày ấy có gì. Muốn chọn ngày cho một việc thì dùng mục Chọn ngày.",
+  ]],
+  "tu-dien": ["Cách dùng", [
+    "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
+    "Mỗi mục có lời giải thích ngắn ở trên. Dòng nhỏ bên dưới là phần chi tiết và tên sách.",
+  ]],
+  "mai-hoa": ["Cách dùng", [
+    "Gõ việc muốn hỏi vào ô Việc muốn xem.",
+    "Ô Lúc khởi quẻ đã điền sẵn giờ hiện tại. Bấm Tính.",
+    "Trang lập quẻ và ghi Thể, Dụng theo sách. Trang không nói việc tốt hay xấu.",
+  ]],
+  "mai-hoa-kq": ["Cách đọc quẻ", [
+    "Hình bên trái là quẻ chủ (lúc đầu). Hình bên phải là quẻ biến (về sau).",
+    "Vạch màu đỏ là vạch động: vạch này đổi nên quẻ chủ thành quẻ biến.",
+    "Thể là người hỏi, Dụng là việc hỏi. Sách xét Thể và Dụng sinh hay khắc nhau.",
+    "Chạm chữ có gạch chân để xem nghĩa.",
+  ]],
+};
+// Các môn còn lại là công cụ cho người đã quen.
+const HELP_TOOL = ["Dành cho người đã quen", [
+  "Trang này là công cụ chuyên sâu. Người mới nên dùng Xem lá số, Chọn ngày hoặc Lịch.",
+  "Bấm Điền ví dụ để xem thử với số liệu mẫu.",
+]];
+
+// Thẻ gấp được; lần đầu mở sẵn, người xem đóng lại thì lần sau giữ đóng.
+function helpCard(id, [title, steps, faq], extra) {
+  const key = `khk.help.${id}`;
+  const box = h("details", { class: "card help", open: store.get(key) !== "0" },
+    h("summary", {}, h("span", { class: "help-q", "aria-hidden": "true" }, "?"), title),
+    h("ol", {}, steps.map((s) => h("li", {}, s))),
+    extra || null,
+    faq ? h("details", { class: "faq" }, h("summary", {}, `Câu hỏi hay gặp (${faq.length})`),
+      faq.map(([q, a]) => h("details", {}, h("summary", {}, q), h("p", {}, a)))) : null);
+  box.addEventListener("toggle", () => store.set(key, box.open ? "1" : "0"));
+  return box;
+}
+
+// Gọi từ route(): mỗi trang một thẻ; trang chủ và trang Công cụ khác không có.
+function setHelp(key, monKey) {
+  const slot = $("help");
+  if (!slot) return;
+  const def = HELP[key] || (monKey ? HELP[monKey] || HELP_TOOL : null);
+  slot.replaceChildren(...(def ? [helpCard(key || monKey, def)] : []));
+}
+// Có kết quả rồi: đổi thẻ "Cách dùng" thành thẻ "Cách đọc" của kết quả (nếu trang có), không thì bỏ thẻ cho kết quả lên đầu.
+function setHelpResult(key) {
+  const slot = $("help");
+  if (!slot) return;
+  const def = HELP[`${key}-kq`];
+  slot.replaceChildren(...(def ? [helpCard(`${key}-kq`, def)] : []));
+}
+
+// ---------- Thẻ "Cách đọc" trong các thẻ kết quả của Xem lá số ----------
+const HELP_TAB = {
+  tuvi: ["Cách đọc lá số Tử Vi", [
+    "Lá số có 12 ô, mỗi ô nói về một mảng của đời người. Đọc ô Mệnh (viền đậm) trước.",
+    "Chữ đậm là sao chính. Chữ nhỏ cạnh sao cho biết sao sáng hay tối ở ô đó: Miếu sáng nhất, Hãm tối nhất.",
+    "Nhãn màu Lộc, Quyền, Khoa, Kỵ tính theo năm sinh. Nhãn viền đứt tính theo năm đang xem.",
+    "Số cuối ô (như 5–14) là vận 10 năm theo tuổi. Nhãn ĐH là vận đang đi, TH là năm đang xem.",
+    "Chạm một ô để đọc giải thích của ô đó. Chạm chữ có gạch chân để xem nghĩa của chữ.",
+  ]],
+  battu: ["Cách đọc Bát Tự", [
+    "Bốn cột là năm, tháng, ngày, giờ sinh. Mỗi cột có 2 chữ Hán: chữ trên là can, chữ dưới là chi.",
+    "Chữ trên của cột Trụ ngày là Nhật chủ, đại diện cho người xem.",
+    "Tên nhỏ trên mỗi cột (như Chính Tài) cho biết chữ đó liên quan thế nào với Nhật chủ.",
+    "Dưới mỗi chữ Hán là hành của chữ: Mộc, Hỏa, Thổ, Kim hoặc Thủy.",
+    "Các chữ Hán nhỏ ở cuối cột là những can ẩn trong chi (tàng can).",
+    "Hàng Đại vận là các vận 10 năm, vuốt ngang để xem hết. Ô có viền vàng là vận đang đi.",
+    "Thẻ cuối trang là năm đang xem.",
+    "Chạm tên gọi bất kỳ (như Tỷ Kiên, Lục hợp) để xem nghĩa.",
+  ]],
+  nha: ["Cách đọc hướng nhà", [
+    "Ô giữa là cung mệnh theo năm sinh.",
+    "Tám ô xung quanh là tám hướng. Hướng Nam ở trên cùng.",
+    "Mỗi hướng có một sao. Chữ xanh là sao tốt, chữ đỏ là sao xấu theo sách.",
+    "Chữ vàng (Bản cung) là hướng trùng với cung mệnh.",
+    "Dòng nhỏ dưới tên sao là tên gọi khác của sao đó.",
+  ]],
+  so: ["Cách đọc Sổ vận mệnh", [
+    "Sổ viết lại lá số Tử Vi và Bát Tự thành chữ, theo từng mục. Chạm tên mục để mở.",
+    "Mục Dòng thời gian xếp các vận 10 năm của hai môn theo tuổi.",
+    "Mục Lời sách trích câu sách cổ kèm bản dịch. Đó là lời sách, không phải lời đoán cho lá số này.",
+  ]],
+};
+
+// ---------- Tử Vi: phần giải nghĩa từng ô ----------
+// Thứ tự đọc truyền thống, bắt đầu từ Mệnh (giống skills/khk-tu-vi).
+const PC_ORDER = ["Mệnh", "Huynh Đệ", "Phu Thê", "Tử Tức", "Tài Bạch", "Tật Ách", "Thiên Di", "Nô Bộc", "Quan Lộc", "Điền Trạch", "Phúc Đức", "Phụ Mẫu"];
+const HOA_GLOSS = { "Lộc": "Lộc", "Quyền": "Quyền", "Khoa": "Khoa", "Kỵ": "Hóa Kỵ" };
+
+function plainOf(name, star) {
+  const n = String(name || "").replace(/\s*\(.*\)$/, "").trim();
+  const e = (star && glossFind(n + " (sao)")) || glossFind(n);
+  return e ? e.plain : "";
+}
+
+// Dữ liệu chung cho các ô của một lá số (tính một lần trong renderTuVi).
+function palaceCtx(r) {
+  const c = r.chart, hz = r.horoscope || {};
+  const hoaOf = (list) => Object.fromEntries((list || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
+  return {
+    c, hz,
+    sihua: hoaOf(c.year_sihua),
+    luu: hoaOf(hz.luu_nien_sihua && hz.luu_nien_sihua.items),
+    byName: Object.fromEntries(c.palaces.map((p) => [p.name_vi, p])),
+    ordered: PC_ORDER.map((n) => c.palaces.find((p) => p.name_vi === n)).filter(Boolean),
+  };
+}
+
+// Một ô giải nghĩa: nghĩa của ô, các sao trong ô, vận, và các ô xem cùng. onJump(tên ô) để chuyển sang ô khác.
+function palaceCard(p, ctx, onJump) {
+  const { hz, sihua, luu } = ctx;
+  const year = hz.query_lunar_year;
+  const term = (name, gloss) => h("b", { "data-gloss": gloss || name }, name);
+  const hoaLines = (han) => [
+    sihua[han] ? h("p", { class: "pc-hoa" }, h("i", { class: `hoa hoa-${sihua[han]}` }, sihua[han]), ` theo năm sinh: ${plainOf(HOA_GLOSS[sihua[han]]).replace(/^Nhãn \S+: /, "")}`) : null,
+    luu[han] ? h("p", { class: "pc-hoa" }, h("i", { class: `hoa luu hoa-${luu[han]}` }, luu[han]), ` theo năm ${year || "đang xem"}: ${plainOf(HOA_GLOSS[luu[han]]).replace(/^Nhãn \S+: /, "")}`) : null,
+  ];
+  const star = (s, main) => h("li", {},
+    h("div", { class: "pc-star" }, term(s.vi.replace(/\s*\(.*\)$/, ""), glossFind(s.vi.replace(/\s*\(.*\)$/, "") + " (sao)") ? s.vi.replace(/\s*\(.*\)$/, "") + " (sao)" : null),
+      s.profile ? h("sup", { "aria-label": "dị bản" }, "°") : null,
+      s.brightness ? h("span", { class: "pc-bright" }, ` ${s.brightness.vi} · bậc ${s.brightness.rank}/7`) : null),
+    h("p", {}, plainOf(s.vi, true) || (main ? "" : "Sao phụ.")),
+    ...hoaLines(s.han));
+  const marks = [];
+  if (hz.dai_han && hz.dai_han.palace === p.branch) marks.push(["ĐH", `Đây là vận 10 năm đang đi${year ? ` (năm ${year})` : ""}.`]);
+  if (hz.tieu_han && hz.tieu_han.branch === p.branch) marks.push(["TH", `Tiểu hạn năm ${year || "đang xem"} ở ô này.`]);
+  if (hz.luu_nien && hz.luu_nien.thai_tue === p.branch) marks.push(["TT", `Thái Tuế năm ${year || "đang xem"} ở ô này.`]);
+  const tp = p.tam_phuong_tu_chinh || {};
+  const jump = (name) => h("button", { type: "button", class: "ghost small pc-jump", onclick: () => onJump(name) }, name);
+  const minor = p.minor_stars || [];
+  return h("article", { class: "pc", "data-name": p.name_vi, "aria-label": `Ô ${p.name_vi}` },
+    h("header", {}, h("h3", { class: "serif" }, term(p.name_vi)), h("span", { class: "pc-cz" }, p.can_chi_vi),
+      marks.length ? h("span", { class: "mk" }, marks.map((m) => m[0]).join(" ")) : null),
+    h("p", { class: "pc-what" }, plainOf(p.name_vi)),
+    p.is_than ? h("p", {}, term("Thân"), ` cũng ở ô này. ${plainOf("Thân")}`) : null,
+    p.tuan ? h("p", { class: "pc-note" }, plainOf("Tuần")) : null,
+    p.triet ? h("p", { class: "pc-note" }, plainOf("Triệt")) : null,
+    h("h4", {}, "Sao chính"),
+    p.main_stars.length
+      ? [h("p", { class: "pc-hint" }, "Bậc sáng từ 1 (Miếu, sáng nhất) tới 7 (Hãm, tối nhất)."), h("ul", { class: "pc-stars" }, p.main_stars.map((s) => star(s, true)))]
+      : h("p", { class: "pc-hint" }, "Ô này không có sao chính."),
+    p.aux_stars.length ? [h("h4", {}, "Sao phụ"), h("ul", { class: "pc-stars aux" }, p.aux_stars.map((s) => star(s, false)))] : null,
+    minor.length ? h("details", { class: "pc-minor" }, h("summary", {}, `Sao nhỏ khác (${minor.length})`),
+      h("ul", { class: "pc-stars minor" }, minor.map((s) => h("li", {},
+        h("div", { class: "pc-star" }, term(s.vi, glossFind(s.vi + " (sao)") ? s.vi + " (sao)" : null), s.tier === "SACH_VIET" ? h("sup", { "aria-label": "theo sách Việt" }, "v") : null),
+        h("p", {}, plainOf(s.vi, true)))))) : null,
+    h("h4", {}, "Vận"),
+    p.dai_han ? h("p", {}, `Vận 10 năm của ô này: từ ${p.dai_han.age_start} tới ${p.dai_han.age_end} tuổi (tuổi mụ).`) : null,
+    marks.map((m) => h("p", {}, h("b", { class: "mk" }, m[0]), " ", m[1])),
+    p.trang_sinh ? h("p", {}, "Vòng Tràng Sinh ở ô này: ", term(p.trang_sinh, "Tràng Sinh"), ".") : null,
+    tp.doi_cung ? [h("h4", {}, "Ô xem cùng"),
+      h("p", {}, "Sách xét ô này cùng ô đối diện và hai ô tam hợp (", term("tam phương tứ chính", "Tam phương tứ chính"), "):"),
+      h("div", { class: "chips pc-jumps" }, jump(tp.doi_cung), (tp.tam_hop || []).map(jump))] : null,
+    h("p", { class: "pc-foot" }, "Đây là giải nghĩa từng chữ trên lá số, không phải lời đoán."));
+}
+
+// Chế độ "Đọc từng ô": 12 ô xếp dọc theo thứ tự đọc, bắt đầu từ Mệnh.
+function palaceList(ctx) {
+  const list = h("div", { class: "pc-list" });
+  const go = (name) => { const el = list.querySelector(`.pc[data-name="${name}"]`); if (el) el.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" }); };
+  list.append(h("p", { class: "hint" }, "Đọc lần lượt từ ô Mệnh. Mỗi ô ghi nghĩa của ô, các sao trong ô và vận 10 năm."),
+    ...ctx.ordered.map((p) => palaceCard(p, ctx, go)));
+  return list;
+}
+
+function motionOk() { return !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
+// Chạm một ô trên lá số: mở bảng giải nghĩa ở dưới màn hình. Có nút sang ô trước, ô sau và đóng.
+let pcSheet = null;
+function palaceClose() {
+  if (!pcSheet) return;
+  const back = pcSheet.back;
+  pcSheet.el.remove(); pcSheet = null;
+  document.body.classList.remove("pc-open");
+  if (back && document.contains(back)) back.focus({ preventScroll: true });
+}
+function palaceOpen(ctx, name, grid, back) {
+  const p = ctx.byName[name];
+  if (!p) return;
+  const i = ctx.ordered.indexOf(p);
+  const cellOf = (n) => grid && grid.querySelector(`.cung[data-chi="${"子丑寅卯辰巳午未申酉戌亥".indexOf((ctx.byName[n] || {}).branch)}"]`);
+  // Chuyển ô: bấm vào ô trên lá số để tam phương tứ chính sáng theo (fx.js) và bảng đổi theo.
+  const jump = (n) => { const cell = cellOf(n); if (cell) cell.click(); else palaceOpen(ctx, n, grid); };
+  const nav = (k) => ctx.ordered[(i + k + ctx.ordered.length) % ctx.ordered.length].name_vi;
+  const el = h("section", { class: "pc-sheet card", role: "dialog", "aria-label": `Giải thích ô ${p.name_vi}` },
+    h("div", { class: "pc-bar" },
+      h("button", { type: "button", class: "ghost small", onclick: () => jump(nav(-1)) }, `‹ ${nav(-1)}`),
+      h("button", { type: "button", class: "ghost small", onclick: () => jump(nav(1)) }, `${nav(1)} ›`),
+      h("span", { class: "spacer" }),
+      h("button", { type: "button", class: "ghost small pc-close", "aria-label": "Đóng bảng giải thích", onclick: () => { const c = cellOf(p.name_vi); if (c && c.classList.contains("fx-sel")) c.click(); else palaceClose(); } }, "Đóng ✕")),
+    h("div", { class: "pc-body" }, palaceCard(p, ctx, jump)));
+  const prevBack = pcSheet && pcSheet.back;
+  if (pcSheet) pcSheet.el.remove();
+  document.body.append(el);
+  if (typeof glossAttach === "function") glossAttach(el); // bảng nằm ngoài <main>: tự gắn chú giải
+  document.body.classList.add("pc-open"); // chừa chỗ cuối trang để cuộn được tới các ô bị bảng che
+  pcSheet = { el, name, back: back || prevBack };
+  el.querySelector(".pc-close").focus({ preventScroll: true });
+}
+// Chạm ra ngoài lá số và ngoài bảng thì đóng bảng (fx.js cũng tắt sáng tam phương lúc đó).
+document.addEventListener("click", (e) => {
+  const t = e.target instanceof Element ? e.target : null;
+  if (pcSheet && t && document.contains(t) && !t.closest(".pc-sheet, .tuvi, .gl-pop, .tour, .tuvi-mode")) palaceClose();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (tour) { tourEnd(); return; }
+  if (pcSheet && !document.querySelector(".gl-pop")) palaceClose();
+});
+
+// Gắn vào lưới lá số: chạm ô (không phải chạm chữ có gạch chân) thì mở hoặc đóng bảng của ô đó.
+function palaceWire(grid, ctx) {
+  grid.addEventListener("click", (e) => {
+    const cell = e.target.closest(".cung[data-chi]");
+    if (!cell || e.target.closest(".gl-t, button, a")) return;
+    const p = ctx.c.palaces.find((x) => String("子丑寅卯辰巳午未申酉戌亥".indexOf(x.branch)) === cell.dataset.chi);
+    if (!p) return;
+    // fx.js chạy sau (bắt ở document): ô đang sáng mà chạm lại thì nó tắt sáng, bảng cũng đóng theo.
+    if (cell.classList.contains("fx-sel") && pcSheet && pcSheet.name === p.name_vi) palaceClose();
+    else palaceOpen(ctx, p.name_vi, grid, cell);
+  });
+  for (const p of ctx.c.palaces) {
+    const c = grid.querySelector(`.cung[data-chi="${"子丑寅卯辰巳午未申酉戌亥".indexOf(p.branch)}"]`);
+    if (c) { c.tabIndex = 0; c.setAttribute("aria-label", `Ô ${p.name_vi}, bấm để xem giải thích`); }
+  }
+  grid.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cung[data-chi]")) { e.preventDefault(); e.target.click(); }
+  });
+}
+
+// ---------- Tử Vi: chỉ từng bước trên lá số ----------
+let tour = null;
+function tourEnd() {
+  if (!tour) return;
+  tour.root.classList.remove("touring");
+  tour.root.querySelectorAll(".tour-on, .tour-cell, .tour-focus").forEach((x) => x.classList.remove("tour-on", "tour-cell", "tour-focus"));
+  tour.bar.remove();
+  document.body.classList.remove("pc-open");
+  const back = tour.back; tour = null;
+  if (back && document.contains(back)) back.focus({ preventScroll: true });
+}
+function tuviTour(root, back) {
+  const grid = root.querySelector(".tuvi");
+  if (!grid) return;
+  palaceClose();
+  if (tour) tourEnd();
+  const menh = grid.querySelector(".cung.menh");
+  const hoa = grid.querySelector(".hoa:not(.luu)");
+  const steps = [
+    [grid, "Lá số có 12 ô. Mỗi ô nói về một mảng đời: bản thân, anh em, vợ chồng, con cái, tiền bạc…"],
+    [menh, "Bắt đầu từ ô Mệnh, ô có viền đậm. Ô này nói về chính người xem."],
+    [menh && menh.querySelector("ul.main"), "Chữ đậm là sao chính. Chữ nhỏ bên cạnh cho biết sao sáng hay tối ở ô này: Miếu sáng nhất, Hãm tối nhất."],
+    [hoa && hoa.closest("li, span"), "Nhãn màu tính theo năm sinh: Lộc (tiền bạc, thuận lợi), Quyền (quyền hành), Khoa (danh tiếng, học hành), Kỵ (vướng mắc)."],
+    [menh && menh.querySelector(".aux"), "Chữ thường bên dưới là sao phụ, đi kèm sao chính."],
+    [menh && menh.querySelector(".cung-foot"), "Số như 5–14 là vận 10 năm theo tuổi. Ô có nhãn ĐH là vận đang đi, TH là năm đang xem."],
+    [grid.querySelector(".center"), "Ô giữa ghi ngày sinh âm lịch và năm đang xem."],
+    [menh, "Chạm một ô bất kỳ để đọc giải thích của ô đó. Chạm chữ có gạch chân để xem nghĩa của chữ."],
+  ].filter(([el]) => el && el.textContent.trim());
+  const text = h("p", { class: "tour-text", "aria-live": "polite" });
+  const count = h("small", { class: "tour-count" });
+  const prev = h("button", { type: "button", class: "ghost small" }, "‹ Quay lại");
+  const next = h("button", { type: "button" }, "Tiếp ›");
+  const stop = h("button", { type: "button", class: "ghost small" }, "Thôi");
+  const bar = h("section", { class: "tour card", role: "dialog", "aria-label": "Cách đọc lá số, từng bước" },
+    count, text, h("div", { class: "tour-actions" }, prev, stop, next));
+  document.body.append(bar);
+  document.body.classList.add("pc-open");
+  root.classList.add("touring");
+  tour = { root, bar, back, i: 0 };
+  const show = (i) => {
+    tour.i = i;
+    root.querySelectorAll(".tour-on, .tour-cell").forEach((x) => x.classList.remove("tour-on", "tour-cell"));
+    const [el, t] = steps[i];
+    el.classList.add("tour-on");
+    const cell = el.closest(".tuvi > *");
+    if (cell) cell.classList.add("tour-cell");
+    grid.classList.toggle("tour-focus", !!cell); // chỉ làm mờ các ô khác khi bước đang chỉ vào một ô
+    text.textContent = t;
+    count.textContent = `Bước ${i + 1} / ${steps.length}`;
+    prev.disabled = i === 0;
+    next.textContent = i === steps.length - 1 ? "Xong" : "Tiếp ›";
+    const tall = el.getBoundingClientRect().height > window.innerHeight * 0.55;
+    el.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: tall ? "start" : "center" });
+  };
+  prev.addEventListener("click", () => show(Math.max(0, tour.i - 1)));
+  next.addEventListener("click", () => (tour.i >= steps.length - 1 ? tourEnd() : show(tour.i + 1)));
+  stop.addEventListener("click", tourEnd);
+  show(0);
+  next.focus({ preventScroll: true });
+}

@@ -122,6 +122,27 @@ function setupTheme() {
   if (window.khkTheme) window.khkTheme.follow(() => { if (mode === "auto") applyTheme(mode); });
 }
 
+// ---------- cỡ chữ: Vừa / To / Rất to (theme-boot.js đặt sẵn lúc nạp trang) ----------
+const TEXT_KEY = "khk.text";
+const TEXT_LABEL = { "": "Chữ vừa", to: "Chữ to", "rat-to": "Chữ rất to" };
+function setupText() {
+  const btn = $("text-btn");
+  if (!btn) return;
+  const paint = () => {
+    const t = document.documentElement.dataset.text || "";
+    $("text-label").textContent = TEXT_LABEL[t];
+    btn.setAttribute("aria-label", `Cỡ chữ: ${TEXT_LABEL[t].replace("Chữ ", "")}. Bấm để đổi`);
+  };
+  btn.addEventListener("click", () => {
+    const next = { "": "to", to: "rat-to", "rat-to": "" }[document.documentElement.dataset.text || ""];
+    if (next) document.documentElement.dataset.text = next; else delete document.documentElement.dataset.text;
+    store.set(TEXT_KEY, next);
+    if (typeof glossClose === "function") glossClose();
+    paint();
+  });
+  paint();
+}
+
 async function todayLine() {
   try {
     const r = await api("api/hom-nay");
@@ -134,7 +155,7 @@ function loading() {
   // Huy hiệu bát quái: vòng đứng yên, âm dương xoay nhanh trong lúc tính.
   const emblem = h("span", { class: "emblem sm", "aria-hidden": "true" },
     h("img", { class: "em-ring", src: "yinyang.svg", alt: "" }), h("img", { class: "em-core", src: "am-duong.svg", alt: "" }));
-  return h("div", { class: "loading" }, emblem, h("span", {}, "Đang an bàn theo sách…"));
+  return h("div", { class: "loading" }, emblem, h("span", {}, "Đang tính theo sách…"));
 }
 
 function nowStr() {
@@ -164,6 +185,7 @@ let current = null;
 async function boot() {
   if (EMBED) document.body.classList.add("embed");
   setupTheme();
+  setupText();
   todayLine();
   if (qs.get("token")) store.set(TOKEN_KEY, qs.get("token"));
   setupPin();
@@ -173,9 +195,12 @@ async function boot() {
   if (!list.ok) { if (list.error && list.error.code === "UNAUTHORIZED") return showAuth(); return showError($("result"), list); }
   MON = list.mon;
   const nav = $("nav");
-  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"));
-  for (const m of MON) nav.append(h("a", { href: `#${m.key}`, "data-key": m.key }, m.ten));
+  // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
+  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
+    h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"));
   window.addEventListener("hashchange", route);
+  // Bấm lại mục đang mở (hash không đổi nên không có hashchange): về lại màn nhập của trang đó.
+  nav.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === (location.hash || "#")) { e.preventDefault(); route(); window.scrollTo(0, 0); } });
   route();
   new ResizeObserver(postHeight).observe(document.body);
 }
@@ -233,13 +258,13 @@ function showHome() {
   current = null;
   $("home").hidden = false; $("panel").hidden = true;
   setNav("");
-  showGuide(false);
+  showGuide(!store.get(GUIDE_KEY));
   api("api/hom-nay").then((r) => {
     if (r.ok) $("home-today").textContent = `${r.slot.date.split("-").reverse().slice(0, 2).join("/")} · ${r.ganzhi.year.vi} · ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
   }).catch(() => {});
 }
 
-// Hướng dẫn: mặc định ẩn cho gọn; nút "Cách dùng" mở, "Đóng" ẩn.
+// Hướng dẫn: lần đầu mở sẵn; bấm "Đã hiểu" thì lần sau ẩn, nút "Cách dùng" mở lại.
 const GUIDE_KEY = "khk.guide.seen";
 function showGuide(on) {
   $("guide").hidden = !on;
@@ -250,20 +275,44 @@ $("guide-show").addEventListener("click", () => { showGuide(true); $("guide").sc
 
 function route() {
   const key = location.hash.slice(1) || qs.get("mon") || (EMBED ? MON[0].key : "");
+  $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
+  palaceClose(); tourEnd();
+  const known = ["", "la-so", "chon-ngay", "lich-van-nien", "tu-dien", "cong-cu"].includes(key);
+  setHelp(known ? key : null, known ? null : (MON.find((m) => m.key === key) || MON[0] || {}).key);
   if (key === "") return showHome();
   if (key === "la-so") return showLaSo();
+  if (key === "cong-cu") return showCongCu();
   if (key === "chon-ngay") return showChonNgay();
   if (key === "lich-van-nien") return showLich();
   if (key === "tu-dien") return showTuDien();
   const mon = MON.find((m) => m.key === key) || MON[0];
   current = mon;
-  setNav(mon.key);
+  setNav("cong-cu");
   $("mon-title").textContent = mon.ten;
-  $("mon-desc").textContent = mon.mo_ta;
+  // Trang có thẻ hướng dẫn riêng (Mai Hoa, mở từ ô "Hỏi một việc" ở trang chủ) thì mô tả bằng lời thường.
+  const plain = HELP[mon.key] && glossFind(mon.ten);
+  $("mon-desc").textContent = plain ? plain.plain : mon.mo_ta;
   $("mon-glyph").textContent = GLYPH[mon.key] || "";
   buildForm(mon);
   $("result").replaceChildren();
+}
+
+// Công cụ khác: các môn chuyên sâu, mỗi môn một dòng giải thích bằng lời thường.
+function showCongCu() {
+  current = null;
+  setNav("cong-cu");
+  $("mon-title").textContent = "Công cụ khác";
+  $("mon-desc").textContent = "Các công cụ chuyên sâu cho người đã quen. Người mới nên dùng Xem lá số, Chọn ngày hoặc Lịch.";
+  $("mon-glyph").textContent = "術";
+  const form = $("form");
+  form.classList.remove("done");
+  form.replaceChildren(); form.hidden = true;
+  form.onsubmit = (e) => e.preventDefault(); form.oninput = null; form.onchange = null;
+  const plain = (m) => { const e = glossFind(m.ten); return e ? e.plain : m.mo_ta; };
+  $("result").replaceChildren(h("nav", { class: "tiles tools", "aria-label": "Công cụ khác" }, MON.map((m) =>
+    h("a", { class: "tile", href: `#${m.key}` }, h("span", { class: "glyph", "aria-hidden": "true" }, (GLYPH[m.key] || "術").slice(0, 1)),
+      h("span", { class: "tile-txt" }, h("strong", { class: "serif" }, m.ten), h("small", { class: "tile-sub" }, plain(m)))))));
 }
 
 function buildForm(mon) {
@@ -368,10 +417,12 @@ async function submit(mon) {
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
   collapseForm();
+  setHelpResult(mon.key);
   if (WITH_TEXT[mon.key]) {
     box.append(renderHexes(mon.key, r));
     const t = await api(`api/${mon.key}`, body, WITH_TEXT[mon.key]);
-    if (t.ok) box.append(h("pre", { class: "text" }, t.text));
+    // Mai Hoa: phần tóm tắt ở trên đã đủ cho người mới, bản chữ đầy đủ gấp lại. Lục Hào: bảng 6 hào là kết quả chính.
+    if (t.ok) box.append(mon.key === "mai-hoa" ? h("details", { class: "raw" }, h("summary", {}, "Bản chữ đầy đủ"), h("pre", { class: "text" }, t.text)) : h("pre", { class: "text" }, t.text));
     box.append(warnings(r), rawJson(r, false));
   } else if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
@@ -414,7 +465,7 @@ function showError(box, r) {
 
 function warnings(r) {
   const w = r.warnings || [];
-  if (!w.length) return null;
+  if (!w.length) return ""; // chuỗi rỗng: append()/replaceChildren() in null thành chữ "null"
   return h("details", { class: "warn" }, h("summary", {}, `Ghi chú nguồn (${w.length})`),
     h("ul", {}, w.map((x) => h("li", {}, typeof x === "string" ? x : JSON.stringify(x)))));
 }
@@ -448,7 +499,15 @@ function renderHexes(key, r) {
       h("span", { class: "hex-arrow", "aria-hidden": "true" }, "→"),
       hexView(r.changed.name, r.changed.name_vi, r.changed.bits));
     const rel = r.relations || {};
-    return h("div", {}, wrap, summary(`Thể ${r.body.vi} (${r.body.element_vi}), Dụng ${r.use.vi} (${r.use.element_vi}). Dụng ${rel.use ? rel.use.relation_vi : ""}; hỗ ${r.mutual.name}; động hào ${r.moving_line}.`));
+    const row = (label, gloss, ...body) => [h("dt", gloss ? { "data-gloss": gloss } : {}, label), h("dd", {}, body)];
+    return h("div", { class: "mh" }, wrap, h("dl", { class: "card mh-sum" },
+      row("Quẻ chủ", "Quẻ chủ", r.main.name_vi),
+      row("Quẻ biến", "Quẻ biến", r.changed.name_vi),
+      row("Thể (người hỏi)", "Thể", `${r.body.vi}, hành ${r.body.element_vi}`),
+      row("Dụng (việc hỏi)", "Dụng", `${r.use.vi}, hành ${r.use.element_vi}`),
+      rel.use ? row("Thể và Dụng", null, `Dụng ${rel.use.relation_vi}`) : [],
+      row("Vạch động", "Hào động", `vạch thứ ${r.moving_line}, đếm từ dưới lên`),
+      row("Quẻ hỗ", "Quẻ hỗ", h("span", { class: "han" }, r.mutual.name))));
   }
   wrap.append(hexView(r.main.name, r.main.name_vi, r.main.bits, r.moving_lines));
   if (r.changed) wrap.append(h("span", { class: "hex-arrow", "aria-hidden": "true" }, "→"), hexView(r.changed.name, r.changed.name_vi, r.changed.bits));
@@ -500,18 +559,40 @@ function renderTuVi(r) {
       h("div", { class: "cung-foot" }, h("span", {}, p.trang_sinh || ""), h("span", {}, p.dai_han ? `${p.dai_han.age_start}–${p.dai_han.age_end}` : ""), marks.length ? h("b", { class: "mk" }, marks.join(" ")) : null)));
   }));
   // Gọn: chính tinh và phụ tinh chính. Đủ sao: thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ.
-  const setFull = (on) => { grid.classList.toggle("full", on); store.set(LASO_FULL_KEY, on ? "1" : "0"); };
-  const isFull = store.get(LASO_FULL_KEY) === "1";
-  grid.classList.toggle("full", isFull);
-  const mode = h("div", { class: "seg tuvi-mode", role: "radiogroup", "aria-label": "Mức chi tiết" }, [["0", "Gọn"], ["1", "Đủ sao"]].map(([v, t]) =>
-    h("label", {}, h("input", { type: "radio", name: "tuvi-mode", value: v, checked: (v === "1") === isFull }), h("span", {}, t))));
-  mode.addEventListener("change", (e) => setFull(e.target.value === "1"));
-  return h("div", {}, c.palaces.some((p) => (p.minor_stars || []).length) ? mode : null, grid, h("p", { class: "legend" },
+  // Đọc từng ô: thay lưới bằng 12 ô xếp dọc, mỗi ô có lời giải nghĩa (huong-dan.js).
+  const ctx = palaceCtx(r);
+  const list = palaceList(ctx);
+  const hasMinor = c.palaces.some((p) => (p.minor_stars || []).length);
+  const setMode = (v) => {
+    grid.classList.toggle("full", v === "1");
+    grid.hidden = v === "2"; legend.hidden = v === "2"; list.hidden = v !== "2";
+    if (v === "2") palaceClose();
+    store.set(LASO_FULL_KEY, v);
+  };
+  let start = store.get(LASO_FULL_KEY) || "0";
+  if (start === "1" && !hasMinor) start = "0";
+  const opts = [["0", "Gọn"], ...(hasMinor ? [["1", "Đủ sao"]] : []), ["2", "Đọc từng ô"]];
+  const mode = h("div", { class: "seg tuvi-mode", role: "radiogroup", "aria-label": "Cách xem lá số" }, opts.map(([v, t]) =>
+    h("label", {}, h("input", { type: "radio", name: "tuvi-mode", value: v, checked: v === start }), h("span", {}, t))));
+  mode.addEventListener("change", (e) => setMode(e.target.value));
+  palaceWire(grid, ctx);
+  const wrap = h("div", { class: "tuvi-wrap" });
+  const tourBtn = h("button", { type: "button", class: "small", onclick: () => {
+    if (!grid.hidden) return tuviTour(wrap, tourBtn);
+    mode.querySelector('input[value="0"]').click(); // phần chỉ từng bước cần lưới lá số
+    requestAnimationFrame(() => tuviTour(wrap, tourBtn));
+  } }, "Chỉ từng bước trên lá số");
+  const help = helpCard("tuvi", HELP_TAB.tuvi, h("div", { class: "help-actions" }, tourBtn,
+    h("small", { class: "hint" }, "Muốn đọc lần lượt từng ô bằng chữ, chọn Đọc từng ô ở dưới.")));
+  const legend = h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
     luuItems.length ? h("span", { "data-gloss": "Tứ hóa lưu niên" }, "Viền đứt: tứ hóa lưu niên") : null,
-    h("span", { class: "pick-note" }, "Chạm một cung để xem tam phương tứ chính"),
+    h("span", { class: "pick-note" }, "Chạm một ô để đọc giải thích và xem tam phương tứ chính"),
     c.palaces.some((p) => p.aux_stars.some((s) => s.profile)) ? h("span", { class: "var-note" }, "° dị bản") : null,
-    c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null));
+    c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null);
+  wrap.append(help, mode, grid, legend, list);
+  setMode(start);
+  return wrap;
 }
 
 // Bát Trạch: lưới 3×3 theo Lạc thư, Nam ở trên (戴九履一), giữa là cung mệnh.
@@ -519,7 +600,7 @@ const BT_LAYOUT = ["巽", "離", "坤", "震", null, "兌", "艮", "坎", "乾"]
 function renderBatTrach(r) {
   const grid = (m, dirs) => {
     const by = Object.fromEntries(dirs.map((d) => [d.gua, d]));
-    return h("div", { class: "qimen bt-grid", role: "list", "aria-label": "Tám phương" }, BT_LAYOUT.map((g) => {
+    return h("div", { class: "qimen bt-grid", role: "list", "aria-label": "Tám hướng" }, BT_LAYOUT.map((g) => {
       if (!g) return h("div", { class: "cung bt-center", role: "listitem" }, h("strong", { class: "serif" }, `Cung ${m.vi}`),
         h("span", { "data-gloss": "Đông tứ mệnh" }, m.group_vi), h("small", {}, `${m.ganzhi_vi} · ${m.yuan.vi}`));
       const d = by[g], st = d.star;
@@ -531,8 +612,18 @@ function renderBatTrach(r) {
   const alt = r.alt ? h("div", {}, h("h3", { class: "sub" }, `Nếu tính năm theo Lập Xuân (${r.alt.menh.ganzhi_vi})`), grid(r.alt.menh, r.alt.directions)) : null;
   return h("div", { class: "bt" }, grid(r.menh, r.directions),
     h("p", { class: "legend" }, h("span", { class: "bt-key cat" }, "Sao tốt"), h("span", { class: "bt-key hung" }, "Sao xấu"), h("span", { class: "bt-key ban_cung" }, "Bản cung")),
-    h("p", { class: "hint", "data-gloss": "Bát Trạch" }, "Theo Dương Trạch Thập Thư: phương sao tốt đặt cửa, chỗ ở; phương sao xấu đặt chỗ phụ. Vợ chồng khác cung thì sách lấy cung người chồng."),
+    h("p", { class: "hint", "data-gloss": "Bát Trạch" }, "Theo sách Dương Trạch Thập Thư: hướng có sao tốt thì đặt cửa, chỗ ở; hướng có sao xấu thì đặt chỗ phụ. Vợ chồng khác cung thì sách lấy cung người chồng."),
     alt, warnings(r));
+}
+
+const CAN_VI = { 甲: "Giáp", 乙: "Ất", 丙: "Bính", 丁: "Đinh", 戊: "Mậu", 己: "Kỷ", 庚: "Canh", 辛: "Tân", 壬: "Nhâm", 癸: "Quý" };
+// "丙午" thành "Bính Ngọ": người mới đọc được, chữ Hán vẫn giữ bên cạnh.
+function ganzhiVi(gz) { return [...String(gz || "")].map((c) => CAN_VI[c] || CHI_VI[c] || c).join(" "); }
+
+// Thẻ Bát Tự của Xem lá số lúc đầu còn ẩn (chưa đo được bề rộng) nên gọi lại khi mở thẻ.
+function dayunCenter(row) {
+  const now = row && row.querySelector(".now");
+  if (now && row.clientWidth) row.scrollLeft = Math.max(0, now.offsetLeft - row.offsetLeft - (row.clientWidth - now.offsetWidth) / 2);
 }
 
 function renderBatTu(r) {
@@ -558,6 +649,8 @@ function renderBatTu(r) {
     h("div", { class: "step" + (p.ganzhi === ln.dayun_in_effect_mid_year ? " now" : "") },
       h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi · ${p.stem_ten_god ? p.stem_ten_god.vi : ""}`),
       p.truong_sinh ? h("small", { class: "ts", "data-gloss": "Trường Sinh (Bát Tự)" }, p.truong_sinh.vi) : null)));
+  // Hàng đại vận cuộn ngang: đưa sẵn vận đang đi vào giữa (chỉ cuộn trong hàng, không cuộn trang).
+  requestAnimationFrame(() => dayunCenter(dayun));
   // Hợp xung hình hại và thần sát: mỗi mục một nhãn, chạm tên để xem nghĩa.
   const PV = { year: "năm", month: "tháng", day: "ngày", hour: "giờ", liunian: "năm xem", dayun: "đại vận" };
   const REL = { can_hop: ["hop", "Can hợp"], luc_hop: ["hop", "Lục hợp"], tam_hop: ["hop", "Tam hợp"], luc_xung: ["xung", "Lục xung"],
@@ -591,10 +684,10 @@ function renderBatTu(r) {
   const mq = (P.month.hidden_stems || []).find((x) => x.main_qi);
   const monthGod = mq && mq.ten_god ? mq.ten_god.vi : r.month_command.month_ten_god;
   return h("div", { class: "bt" },
-    summary(`Nhật chủ ${r.day_master.stem} ${r.day_master.polarity} ${r.day_master.element} · nguyệt lệnh ${monthGod} · khởi vận ${(dy.start_age_vi || "").replace(/\s*\(.*\)$/, "")}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}`),
+    summary(`Nhật chủ ${ganzhiVi(r.day_master.stem)} ${r.day_master.stem} (${r.day_master.polarity} ${r.day_master.element}) · nguyệt lệnh ${monthGod} · khởi vận ${(dy.start_age_vi || "").replace(/\s*\(.*\)$/, "").replace(/(\d)\.(\d)/, "$1,$2")}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}`),
     pillars, extra, h("div", { class: "divider" }, "Đại vận"), dayun,
     ln.year ? h("div", { class: "card ln" },
-      h("p", { class: "summary" }, `Năm ${ln.year} ${ln.ganzhi}${ln.nap_am ? " " + ln.nap_am.vi : ""}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""} · đại vận ${ln.dayun_in_effect_mid_year}`),
+      h("p", { class: "summary" }, `Năm ${ln.year} ${ganzhiVi(ln.ganzhi)} ${ln.ganzhi}${ln.nap_am ? ", nạp âm " + ln.nap_am.vi : ""}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""} · đại vận đang đi ${ganzhiVi(ln.dayun_in_effect_mid_year)} ${ln.dayun_in_effect_mid_year}`),
       lnMeet.length ? h("div", { class: "chips" }, lnMeet) : null) : null);
 }
 
@@ -642,8 +735,10 @@ function renderTrachNhat(r) {
 }
 
 // Markdown tối giản cho Sổ vận mệnh: tiêu đề, danh sách, bảng, chữ đậm, trích dẫn. Không chèn HTML thô.
-function renderMd(md) {
-  const root = h("div", { class: "md card" });
+// fold: mỗi mục lớn (tiêu đề cấp 2) thành một khối gấp được, đóng sẵn, cho trang đỡ dài trên điện thoại.
+function renderMd(md, fold) {
+  const top = h("div", { class: "md card" + (fold ? " md-fold" : "") });
+  let root = top;
   const inline = (s) => {
     const parts = s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
     return parts.map((p) => (p.startsWith("**") && p.endsWith("**") ? h("strong", {}, p.slice(2, -2)) : p.startsWith("`") && p.endsWith("`") ? h("code", {}, p.slice(1, -1)) : p));
@@ -653,7 +748,8 @@ function renderMd(md) {
   const flush = () => { list = null; table = null; };
   for (const line of lines) {
     let m;
-    if ((m = line.match(/^(#{1,4})\s+(.*)/))) { flush(); root.append(h(`h${Math.min(m[1].length + 1, 5)}`, {}, inline(m[2]))); }
+    if (fold && (m = line.match(/^##\s+(.*)/))) { flush(); root = h("div", { class: "md-sec" }); top.append(h("details", {}, h("summary", { class: "serif" }, inline(m[1])), root)); }
+    else if ((m = line.match(/^(#{1,4})\s+(.*)/))) { flush(); root.append(h(`h${Math.min(m[1].length + 1, 5)}`, {}, inline(m[2]))); }
     else if ((m = line.match(/^\s*[-*]\s+(.*)/))) { table = null; if (!list) { list = h("ul"); root.append(list); } list.append(h("li", {}, inline(m[1]))); }
     else if (/^\s*\|/.test(line)) {
       list = null;
@@ -666,7 +762,7 @@ function renderMd(md) {
     else if (line.trim() === "") flush();
     else { flush(); root.append(h("p", {}, inline(line))); }
   }
-  return root;
+  return top;
 }
 
 // ---------- Xem lá số: nhập ngày giờ sinh một lần, xem cả Tử Vi, Bát Tự, Sổ vận mệnh ----------
@@ -730,32 +826,35 @@ async function submitLaSo() {
   const batIn = { sex: base.gender, query_year: base.query_year, utc_offset: base.utc_offset, birth_time: `${tv.calendar.solar_date_used} ${inp.t}` };
   if (base.late_zi_rule) batIn.late_zi_rule = base.late_zi_rule;
   const bt = await api("api/bat-tu", batIn);
+  $("help").replaceChildren();
   collapseForm([`${p2(inp.d)}/${p2(inp.m)}/${inp.y}${inp.cal === "lunar" ? (inp.leap ? " âm, nhuận" : " âm") : ""}`, inp.t, inp.g === "nam" ? "Nam" : "Nữ"]);
   const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["nha", "Hướng nhà"], ["so", "Sổ vận mệnh"]];
   const panes = {
     tuvi: h("div", {}, renderTuVi(tv), warnings(tv)),
-    battu: h("div", {}, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
+    battu: h("div", {}, bt.ok ? helpCard("battu", HELP_TAB.battu) : null, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
     nha: h("div", {}),
     so: h("div", {}),
   };
   if (!bt.ok) showError(panes.battu, bt);
   const bar = h("div", { class: "tabs", role: "tablist" });
   const show = async (k) => {
+    palaceClose(); tourEnd();
     for (const b of bar.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
     for (const [pk, el] of Object.entries(panes)) el.hidden = pk !== k;
+    if (k === "battu") dayunCenter(panes.battu.querySelector(".dayun"));
     if (k === "nha" && !panes.nha.dataset.loaded) {
       panes.nha.dataset.loaded = "1";
       panes.nha.replaceChildren(loading());
       const yp = bt.ok && bt.pillars && bt.pillars.year;
       const r = await api("api/bat-trach", { year: tv.calendar.lunar.year, gender: base.gender, ...(yp ? { year_ganzhi_lichun: yp.stem + yp.branch } : {}) });
-      panes.nha.replaceChildren(r.ok ? renderBatTrach(r) : h("div"));
+      panes.nha.replaceChildren(...(r.ok ? [helpCard("nha", HELP_TAB.nha), renderBatTrach(r)] : [h("div")]));
       if (!r.ok) showError(panes.nha, r);
     }
     if (k === "so" && !panes.so.dataset.loaded) {
       panes.so.dataset.loaded = "1";
       panes.so.replaceChildren(loading());
       const md = await api("api/van-menh", { ...tuviIn, label: "Lá số" }, "md");
-      panes.so.replaceChildren(md.ok ? renderMd(md.text) : h("div"));
+      panes.so.replaceChildren(...(md.ok ? [helpCard("so", HELP_TAB.so), renderMd(md.text, true)] : [h("div")]));
       if (!md.ok) showError(panes.so, md);
     }
     postHeight();
