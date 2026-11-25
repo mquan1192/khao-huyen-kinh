@@ -220,8 +220,13 @@ function setupPin() {
 
 function setNav(key) {
   for (const a of $("nav").children) a.classList.toggle("on", a.dataset.key === key);
-  const on = $("nav").querySelector(".on"); // màn hẹp: kéo mục đang mở vào tầm nhìn
-  if (on) $("nav").scrollLeft = Math.max(0, on.offsetLeft - ($("nav").clientWidth - on.offsetWidth) / 2);
+  // Màn hẹp (menu vuốt ngang): kéo mục đang mở vào giữa. Màn rộng menu xuống hàng, không cuộn nên không động tới.
+  // Đo theo khung menu chứ không theo offsetLeft (offsetLeft tính từ đầu trang, lệch bằng lề hai bên của menu).
+  const nav = $("nav"), on = nav.querySelector(".on");
+  if (on && nav.scrollWidth > nav.clientWidth) {
+    const nr = nav.getBoundingClientRect(), or = on.getBoundingClientRect();
+    nav.scrollLeft = Math.max(0, nav.scrollLeft + (or.left - nr.left) - (nav.clientWidth - or.width) / 2);
+  }
 }
 
 function showHome() {

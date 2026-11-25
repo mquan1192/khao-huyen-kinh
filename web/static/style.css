@@ -64,6 +64,9 @@ nav#nav::-webkit-scrollbar { display: none; }
 nav#nav a { white-space: nowrap; padding: 10px 0 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; }
 nav#nav a:hover { color: var(--ink); }
 nav#nav a.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--gold); }
+/* Màn rộng: 13 mục dài hơn khung 1040 px, nên xuống hàng để thấy đủ, không cuộn ngang (bấm không làm menu trượt).
+   Màn hẹp (dưới 721 px) giữ một hàng vuốt ngang. */
+@media (min-width: 721px) { nav#nav { flex-wrap: wrap; row-gap: 0; overflow: visible; } }
 
 /* ---------- Khung nội dung ---------- */
 main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 16px; }
@@ -97,7 +100,6 @@ form.card .dmy { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px;
 button { font: inherit; font-weight: 600; min-height: 46px; padding: 0 24px; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--gold); color: var(--gold-ink); background: var(--gold); }
 button:hover { background: var(--gold-2); border-color: var(--gold-2); }
-button:active { transform: translateY(1px); }
 button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 button.ghost:hover { background: var(--card-2); border-color: var(--faint); }
 button.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
@@ -145,13 +147,11 @@ th { color: var(--muted); font-weight: 600; }
 .el-Mộc { color: var(--jade); } .el-Hỏa { color: var(--crimson); } .el-Thổ { color: var(--ochre); } .el-Kim { color: var(--silver); } .el-Thủy { color: var(--azure); }
 
 /* ---------- Huy hiệu bát quái: vòng quẻ đứng yên, âm dương xoay ---------- */
-.emblem { --em: 104px; position: relative; display: inline-grid; place-items: center; width: var(--em); aspect-ratio: 1; flex: none; margin: 0 auto;
-  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.emblem { --em: 104px; position: relative; display: inline-grid; place-items: center; width: var(--em); aspect-ratio: 1; flex: none; margin: 0 auto; }
 .emblem img { display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .emblem .em-ring { width: 100%; height: 100%; }
 .emblem .em-core { position: absolute; width: 49.22%; height: 49.22%; animation: spin 40s linear infinite; }
-.emblem.boost .em-core { animation: spin-boost 1.6s cubic-bezier(.15, .7, .2, 1); }
-.emblem.sm { --em: 40px; margin: 0; cursor: default; }
+.emblem.sm { --em: 40px; margin: 0; }
 .loading .emblem .em-core { animation-duration: 1.6s; }
 @keyframes spin-boost { to { transform: rotate(1080deg); } }
 
