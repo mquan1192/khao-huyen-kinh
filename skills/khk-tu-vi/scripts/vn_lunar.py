@@ -139,8 +139,8 @@ def _leap_month_offset(a11: int, tz: float = TZ) -> int:
 def _check_year(year: int) -> None:
     if not MIN_YEAR <= year <= MAX_YEAR:
         raise CalendarRangeError(
-            f"year {year} outside {PROFILE_ID} range {MIN_YEAR}..{MAX_YEAR}; "
-            "historical Vietnamese calendar conversion is blocked (KHK external debt)"
+            f"năm {year} nằm ngoài phạm vi {MIN_YEAR}..{MAX_YEAR} của lịch {PROFILE_ID}; "
+            "KHK chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này"
         )
 
 
@@ -161,7 +161,7 @@ def solar_to_lunar_pre1968(dd: int, mm: int, yy: int) -> LunarDate:
     lịch in thời đó: nơi gọi phải ghi rõ profile và cảnh báo người dùng.
     """
     if not PRE1968_MIN_YEAR <= yy < MIN_YEAR:
-        raise CalendarRangeError(f"year {yy} outside {PRE1968_PROFILE_ID} range {PRE1968_MIN_YEAR}..{MIN_YEAR - 1}")
+        raise CalendarRangeError(f"năm {yy} nằm ngoài phạm vi {PRE1968_MIN_YEAR}..{MIN_YEAR - 1} của lịch {PRE1968_PROFILE_ID}")
     return _solar_to_lunar_tz(dd, mm, yy, 8.0)
 
 
@@ -200,7 +200,7 @@ def lunar_to_solar(day: int, month: int, year: int, is_leap: bool = False) -> tu
     """Return (dd, mm, yyyy). Raises ValueError for a leap month that does not exist."""
     _check_year(year)
     if not 1 <= month <= 12 or not 1 <= day <= 30:
-        raise ValueError("lunar month must be 1..12 and day 1..30")
+        raise ValueError("tháng âm lịch phải từ 1 đến 12, ngày từ 1 đến 30")
     if month < 11:
         a11 = _lunar_month_11(year - 1)
         b11 = _lunar_month_11(year)
@@ -217,17 +217,17 @@ def lunar_to_solar(day: int, month: int, year: int, is_leap: bool = False) -> tu
         if leap_month < 0:
             leap_month += 12
         if is_leap and month != leap_month:
-            raise ValueError(f"lunar year {year} has no leap month {month}")
+            raise ValueError(f"năm âm lịch {year} không nhuận tháng {month}")
         if is_leap or off >= leap_off:
             off += 1
     elif is_leap:
-        raise ValueError(f"lunar year {year} has no leap month")
+        raise ValueError(f"năm âm lịch {year} không có tháng nhuận")
     month_start = _new_moon_day(k + off)
     result = _jd_to_date(month_start + day - 1)
     # Reject day 30 in a 29-day month instead of silently rolling over.
     back = solar_to_lunar(*result)
     if (back.year, back.month, back.day, back.is_leap) != (year, month, day, is_leap):
-        raise ValueError(f"lunar date {year}-{month}-{day} (leap={is_leap}) does not exist")
+        raise ValueError(f"ngày âm lịch {day}/{month}/{year}{' nhuận' if is_leap else ''} không tồn tại")
     return result
 
 

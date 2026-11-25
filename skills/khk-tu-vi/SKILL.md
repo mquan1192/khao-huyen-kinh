@@ -77,7 +77,7 @@ Output `ok: false` sẽ có `error.code` và `ask_user`. Hỏi người dùng đ
 | `chart.aux_status` | `PARTIAL_BLOCKED_…` nghĩa là tháng nhuận, một số sao phụ chưa an |
 | `horoscope` | Có khi truyền `query_year`: tuổi mụ, đại hạn, tiểu hạn, Thái Tuế, lưu Lộc/Dương/Đà, Đẩu Quân, `luu_nien_sao` (Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù, Thiên Đức, Nguyệt Đức theo Thái Tuế năm xem) |
 | `self_check` | Kiểm tra cấu trúc. Nếu sai, script đã tự dừng |
-| `warnings` | Bắt buộc chuyển các mục liên quan cho người dùng |
+| `warnings` | Bắt buộc chuyển các mục liên quan cho người dùng. Mỗi dòng dạng `MÃ: lời tiếng Việt`; lưu ý tiếng Anh của engine niêm phong được đổi lời qua bảng `ENGINE_NOTE_VI` trong `tuvi_cli.py`, câu chưa có trong bảng mang mã `ENGINE_NOTE` |
 
 ### Bước 3 — Trình bày lá số
 Trước khi luận, nêu ngắn gọn: thông tin đã dùng, quy ước đã chọn, phần còn chưa chắc và phần đó ảnh hưởng tới cung nào. Sau đó trình bày Mệnh, Thân, Cục, tứ hóa, rồi 12 cung (bảng gọn).
