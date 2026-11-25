@@ -134,6 +134,74 @@ def load_engine(engine_dir: Path) -> dict[str, Any]:
     return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "aux_h": aux_h, "verified_modules": list(ENGINE_MODULES)}
 
 
+# --------------------------------------------------------------------------- lưu ý của engine
+
+# Engine niêm phong (artifact/ENGINE) ghi lưu ý bằng tiếng Anh. Ở đây chỉ đổi lời sang tiếng Việt và gắn mã,
+# không thêm bớt ý. Câu nào engine sinh ra mà chưa có trong bảng thì giữ nguyên văn, gắn mã ENGINE_NOTE.
+ENGINE_NOTE_VI = {
+    "rule reproduced from digital transcription; physical scan not yet collated":
+        "MENH_THAN_BAN_CHEP: phép an Mệnh, Thân lấy theo bản chép số hóa của Toàn Thư, chưa đối chiếu với bản in chụp",
+    "palace direction follows transcription phrase 男女俱從逆轉":
+        "CUNG_NGHICH: 12 cung an theo chiều nghịch, theo câu 「男女俱從逆轉」 trong bản chép",
+    "Nayin table reproduced from transmitted Quanshu transcription":
+        "NAP_AM_BAN_CHEP: bảng nạp âm dùng để định Cục lấy theo bản chép Toàn Thư lưu truyền",
+    "digital-transcription reconstruction; physical scan not yet collated":
+        "TU_VI_DUNG_LAI: bảng an sao Tử Vi theo ngày sinh dựng lại từ bản chép số hóa, chưa đối chiếu với bản in chụp",
+    "木三局 table contains a known raw-transcription defect; executable row uses cross-checked reconstruction":
+        "MOC_TAM_CUC_SUA: bảng Mộc tam cục trong bản chép có lỗi chép; hàng dùng để tính đã dựng lại và đối chiếu chéo",
+    "relative offsets reproduce the Quanshu 安南北斗諸星訣 digital transcription":
+        "CHINH_TINH_BAN_CHEP: khoảng cách giữa các chính tinh theo bài 「安南北斗諸星訣」 trong bản chép Toàn Thư",
+    "Quanshu digital transcription: 寅/申 share palace; remaining placements mirror in paired palaces":
+        "THIEN_PHU_DOI_XUNG: theo bản chép Toàn Thư, Tử Vi và Thiên Phủ đồng cung ở Dần, Thân; các cung khác đối xứng từng cặp",
+    "digital transcription; physical scan not yet collated":
+        "PHU_TINH_BAN_CHEP: phụ tinh và tứ hóa an theo bản chép số hóa, chưa đối chiếu với bản in chụp",
+    "digital transcription; not physical-scan verified":
+        "PHU_TINH_BAN_CHEP: phụ tinh và tứ hóa an theo bản chép số hóa, chưa đối chiếu với bản in chụp",
+    "庚 row is witness-conflicted: 日武陰同 / 日武同陰 / 日武同相":
+        "TU_HOA_CANH: tứ hóa can Canh mỗi bản chép một khác (日武陰同, 日武同陰, 日武同相)",
+    "庚 row is witness-conflicted; this profile explicitly selects 日武陰同":
+        "TU_HOA_CANH: tứ hóa can Canh mỗi bản chép một khác; KHK chọn 日武陰同 (Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng)",
+    "壬 row has a Quanji comparison lead conflict; this profile explicitly selects 梁紫府武":
+        "TU_HOA_NHAM: tứ hóa can Nhâm lệch với bản Toàn Tập; KHK chọn 梁紫府武 (Thiên Lương, Tử Vi, Thiên Phủ, Vũ Khúc)",
+    "primary verse gives paired locations; star-to-branch order is not promoted here":
+        "KHOI_VIET_CAP_CUNG: câu quyết gốc chỉ cho cặp cung của Khôi, Việt; chưa định sao nào ở cung nào",
+    "ordered mapping comes from a secondary practitioner explanation, not scan-collated primary text":
+        "KHOI_VIET_THU_CAP: thứ tự Khôi, Việt trong cặp cung lấy theo lời giải của người đời sau, không phải nguyên văn đã đối chiếu",
+    "primary transcription gives two starts but does not by itself formalize birth-hour advancement":
+        "HOA_LINH_CUNG_KHOI: bản chép gốc chỉ cho hai cung khởi của Hỏa, Linh; không tự nói cách đếm theo giờ sinh",
+    "hour advancement is a modern/secondary interpretive profile":
+        "HOA_LINH_THU_CAP: cách đếm Hỏa, Linh theo giờ sinh là cách hiểu của người đời sau",
+    "source transcription specifies direction/adjacent palace; age-span convention is not silently inferred":
+        "DAI_HAN_CHIEU: bản chép chỉ nói chiều đi và cung kề; khoảng tuổi của mỗi hạn không tự suy thêm",
+    "bureau-number start age is a common later operational profile; not asserted here as scan-collated Quanshu wording":
+        "DAI_HAN_KHOI_TUOI: tuổi khởi đại hạn bằng số Cục là cách dùng thông dụng của đời sau, không khẳng định là nguyên văn Toàn Thư",
+    "age-1 stepping is an explicit computational indexing profile layered on the source start/direction rule":
+        "TIEU_HAN_DEM: tiểu hạn đếm mỗi tuổi một cung là cách đánh số khi tính, đặt trên quy tắc cung khởi và chiều đi của sách",
+    "age-indexed 大限/小限 use explicitly named operational profiles":
+        "HAN_THEO_TUOI: đại hạn, tiểu hạn (大限, 小限) tính theo tuổi bằng cách dùng có ghi tên rõ, không phải nguyên văn",
+    "流月/流日/流時 intentionally unresolved pending witness/profile collation":
+        "LUU_NGUYET_CHUA_AN: lưu nguyệt, lưu nhật, lưu thời (流月, 流日, 流時) chưa an, chờ đối chiếu thêm bản",
+    "leap-month handling not established for these month-dependent auxiliary operators":
+        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận, các phụ tinh an theo tháng chưa có quy tắc nên để ngỏ",
+    "leap month: month-dependent auxiliary stars left unresolved; 身命 following-month rule is not generalized":
+        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận, các phụ tinh an theo tháng để ngỏ; quy tắc tính Mệnh Thân theo tháng sau không tự mở rộng sang các sao này",
+    "calendar state is not RESOLVED; natal computation must remain blocked/preliminary":
+        "LICH_CHUA_CHOT: ngày âm lịch chưa xác định chắc, lá số chỉ là sơ bộ",
+    "Ziwei day-boundary profile unresolved; do not silently import BaZi convention":
+        "RANH_NGAY_TU_VI: ranh giới ngày của Tử Vi (giờ Tý) chưa định; không tự lấy quy ước của Bát Tự",
+    "birth-time uncertainty requires sensitivity analysis across affected double-hours":
+        "GIO_SINH_CHUA_CHAC: giờ sinh chưa chắc, cần xét cả các giờ kề bên",
+}
+_CODED = re.compile(r"^[A-Z][A-Z0-9_]{2,}: ")
+
+
+def note_vi(w: str) -> str:
+    """Lưu ý của engine sang tiếng Việt; lưu ý KHK tự viết (đã có mã ở đầu) giữ nguyên."""
+    if _CODED.match(w):
+        return w
+    return ENGINE_NOTE_VI.get(w) or f"ENGINE_NOTE: {w}"
+
+
 # --------------------------------------------------------------------------- input
 
 def _parse_datetime(raw: str) -> tuple[int, int, int, int, int]:
@@ -141,41 +209,41 @@ def _parse_datetime(raw: str) -> tuple[int, int, int, int, int]:
     if not m:
         raise InputError(
             "INVALID_BIRTH_TIME",
-            "birth_time must be 'YYYY-MM-DD HH:MM' (giờ địa phương nơi sinh)",
+            "birth_time phải có dạng 'YYYY-MM-DD HH:MM' (giờ địa phương nơi sinh)",
             ["Anh/chị sinh ngày nào (ghi rõ dương lịch hay âm lịch), lúc mấy giờ mấy phút?"],
         )
     y, mo, d, h, mi = map(int, m.groups())
     if not (0 <= h <= 23 and 0 <= mi <= 59):
-        raise InputError("INVALID_BIRTH_TIME", "hour/minute out of range")
+        raise InputError("INVALID_BIRTH_TIME", "giờ phải từ 0 đến 23, phút từ 0 đến 59")
     return y, mo, d, h, mi
 
 
 def normalize(raw: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(raw, dict):
-        raise InputError("INVALID_INPUT", "input must be a JSON object")
+        raise InputError("INVALID_INPUT", "đầu vào phải là một đối tượng JSON")
     if not raw.get("birth_time"):
         raise InputError(
-            "MISSING_BIRTH_TIME", "birth_time is required; never default it",
+            "MISSING_BIRTH_TIME", "thiếu ngày giờ sinh (birth_time); không tự điền thay",
             ["Ngày giờ sinh (dương lịch hoặc âm lịch) là gì? Nếu không nhớ chính xác giờ, cho em khoảng giờ."],
         )
     sex_raw = str(raw.get("gender", "")).strip().lower()
     if sex_raw not in SEX_MAP:
-        raise InputError("MISSING_GENDER", "gender is required (nam/nữ): it decides đại hạn direction",
+        raise InputError("MISSING_GENDER", "thiếu giới tính (gender: nam/nữ); giới tính định chiều đại hạn",
                          ["Giới tính khi sinh là nam hay nữ? (ảnh hưởng chiều đại hạn)"])
     cal = str(raw.get("calendar_type", "")).strip().lower()
     if cal not in {"solar", "lunar"}:
-        raise InputError("MISSING_CALENDAR_TYPE", "calendar_type must be 'solar' or 'lunar'",
+        raise InputError("MISSING_CALENDAR_TYPE", "calendar_type phải là 'solar' (dương lịch) hoặc 'lunar' (âm lịch)",
                          ["Ngày sinh anh/chị đưa là dương lịch hay âm lịch?"])
     y, mo, d, h, mi = _parse_datetime(raw["birth_time"])
     is_leap = bool(raw.get("is_leap_month", False))
     if cal == "solar" and is_leap:
-        raise InputError("INVALID_INPUT", "is_leap_month only applies to calendar_type=lunar")
+        raise InputError("INVALID_INPUT", "is_leap_month (tháng nhuận) chỉ dùng khi nhập ngày âm lịch")
 
     late_zi = raw.get("late_zi_rule")
     if h == 23 and late_zi not in {"next_day", "same_day"}:
         raise InputError(
             "LATE_ZI_RULE_REQUIRED",
-            "birth at 23:xx: Tử Vi day-boundary is UNRESOLVED in KHK; user must choose next_day or same_day",
+            "sinh sau 23 giờ: KHK chưa định ranh giới ngày của Tử Vi, cần chọn next_day (tính sang hôm sau) hoặc same_day (giữ ngày cũ)",
             ["Sinh sau 23 giờ: anh/chị muốn tính sang ngày hôm sau (phổ biến) hay vẫn giữ ngày cũ? "
              "Nếu đã quen dùng một phần mềm/thầy nào thì theo cách đó."],
         )
@@ -185,7 +253,7 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         try:
             query_year = int(query_year)
         except (TypeError, ValueError):
-            raise InputError("INVALID_INPUT", "query_year must be an integer lunar year")
+            raise InputError("INVALID_INPUT", "query_year (năm xem) phải là số nguyên, tính theo năm âm lịch")
     return {
         "calendar_type": cal, "y": y, "mo": mo, "d": d, "h": h, "mi": mi, "is_leap_month": is_leap,
         "sex": SEX_MAP[sex_raw], "late_zi_rule": late_zi if h == 23 else None,
@@ -198,7 +266,7 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
 
 def _secondary_flag(v: Any, name: str = "secondary_aux_profiles") -> bool:
     if not isinstance(v, bool):
-        raise InputError("INVALID_INPUT", f"{name} must be true/false")
+        raise InputError("INVALID_INPUT", f"{name} phải là true hoặc false")
     return v
 
 
@@ -210,12 +278,12 @@ def resolve_calendar(n: dict[str, Any]) -> dict[str, Any]:
         if n["late_zi_rule"] == "next_day":
             raise InputError(
                 "CALENDAR_HISTORICAL_BLOCKED",
-                "late-Zi next_day needs day arithmetic on a calendar outside the verified range",
+                "sinh sau 23 giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng",
                 ["Ngoài phạm vi lịch kiểm chứng em không tự cộng ngày được. Anh/chị cho em ngày âm lịch "
                  "đã tính sẵn sau khi sang ngày (hoặc chọn giữ ngày cũ)?"],
             )
         if not 1 <= n["mo"] <= 12 or not 1 <= n["d"] <= 30:
-            raise InputError("INVALID_LUNAR_DATE", "lunar month must be 1..12 and day 1..30")
+            raise InputError("INVALID_LUNAR_DATE", "tháng âm lịch phải từ 1 đến 12, ngày từ 1 đến 30")
         return {"solar": None, "lunar": vn_lunar.LunarDate(n["y"], n["mo"], n["d"], n["is_leap_month"]),
                 "late_zi_applied": False, "unverified_lunar": True}
     try:
@@ -338,7 +406,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             pair_info[key].update({"placed": True, "placed_profile": res.profile_id, "placed_status": res.status,
                                    "positions": dict(res.value)})
             warnings.extend(res.warnings)
-        warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi Việt / Hỏa Linh được an theo profile thứ cấp do người "
+        warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi Việt / Hỏa Linh được an theo cách an thứ cấp do người "
                         "dùng bật; nói rõ đây không phải nguyên văn Toàn Thư")
 
     # Tạp diệu, vòng Bác Sĩ, Tuần Triệt, Mệnh chủ, Thân chủ: ngoài engine, có nhãn nguồn từng sao.
@@ -349,7 +417,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     for st in minor["stars"]:
         minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier", "note") if k in st})
     if n["vn_stars"]:
-        warnings.append("VN_STARS_ENABLED: các sao có tier SACH_VIET an theo sách Việt (Tân Biên), không có bài an trong "
+        warnings.append("VN_STARS_ENABLED: các sao thuộc lớp SACH_VIET an theo sách Việt (Tân Biên), không có bài an trong "
                         "Toàn Thư; khi luận phải nói rõ lớp nguồn")
     if minor["unresolved"]:
         warnings.append("MINOR_STARS_UNRESOLVED: " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
@@ -416,7 +484,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "menh_is_first_palace": s["十二宮"]["命"] == ming,
     }
     if not all(self_check.values()):
-        raise InputError("SELF_CHECK_FAILED", f"engine output failed structural self-check: {self_check}")
+        raise InputError("SELF_CHECK_FAILED", f"kết quả của engine không qua bước tự kiểm cấu trúc: {self_check}")
 
     horoscope = None
     if n["query_year"] is not None:
@@ -424,7 +492,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         q_stem, q_branch = "甲乙丙丁戊己庚辛壬癸"[(qy - 4) % 10], BRANCHES[(qy - 4) % 12]
         nominal_age = qy - lunar.year + 1
         if nominal_age < 1:
-            raise InputError("INVALID_INPUT", "query_year precedes birth year")
+            raise InputError("INVALID_INPUT", "năm xem (query_year) trước năm sinh")
         try:
             dyn = zd.dynamic_state(
                 ming_branch=ming, bureau=bureau, sex=n["sex"], birth_year_stem=lunar.year_stem,
@@ -433,7 +501,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
                 nominal_age=nominal_age if nominal_age >= bureau else None,
             )
         except ValueError as exc:
-            raise InputError("INVALID_INPUT", f"dynamic layer rejected input: {exc}")
+            raise InputError("INVALID_INPUT", f"lớp tính hạn không nhận đầu vào này: {exc}")
         warnings.extend(dyn.warnings)
         d = dyn.value
         by_branch = {p["branch"]: p["name_vi"] for p in palaces}
@@ -499,7 +567,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "epistemic": {"class": "TRADITIONAL_RULE", "empirical_claim": False, "predictive_claim": False,
                       "scan_verified": False},
         "engine_integrity": {"verified_modules": eng["verified_modules"], "checksum_file": f"CHECKSUMS_FULL_RUN{ENGINE_RUN}.sha256"},
-        "warnings": list(dict.fromkeys(warnings)),
+        "warnings": list(dict.fromkeys(note_vi(w) for w in warnings)),
     }
 
 

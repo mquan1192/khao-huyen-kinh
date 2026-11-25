@@ -272,3 +272,32 @@ def test_secondary_profiles_place_stars_when_enabled():
 def test_secondary_flag_must_be_bool():
     out = chart(birth_time="1990-05-15 14:30", secondary_aux_profiles="yes")
     assert out["error"]["code"] == "INVALID_INPUT"
+
+
+def test_notes_and_errors_are_vietnamese():
+    """Lưu ý của engine niêm phong (tiếng Anh) phải ra tiếng Việt kèm mã; lỗi nhập liệu cũng bằng tiếng Việt."""
+    coded = re.compile(r"^[A-Z][A-Z0-9_]{2,}: \S")
+    assert all(coded.match(v) for v in tuvi_cli.ENGINE_NOTE_VI.values())
+    seen = set()
+    for kw in (dict(birth_time="1990-05-15 14:30", query_year=2026),
+               dict(birth_time="1985-01-03 02:10", gender="nữ", secondary_aux_profiles=True, vn_stars=True, query_year=2026),
+               dict(birth_time="1993-03-10 10:00", calendar_type="lunar", is_leap_month=True, query_year=2026),
+               dict(birth_time="2001-04-05 23:30", late_zi_rule="next_day", birth_time_uncertainty_minutes=30),
+               dict(birth_time="1950-02-17 08:00", calendar_type="lunar", query_year=2026)):
+        out = chart(**kw)
+        assert out["ok"], out
+        seen.update(out["warnings"])
+    assert len(seen) >= 15
+    for w in seen:
+        assert coded.match(w) and not w.startswith("ENGINE_NOTE"), w
+        assert not re.search(r"\b(transcription|physical scan|unresolved|operational|collated)\b", w), w
+    # Câu engine chưa có trong bảng: giữ nguyên văn, gắn mã để dễ thấy.
+    assert tuvi_cli.note_vi("some new engine note") == "ENGINE_NOTE: some new engine note"
+    assert tuvi_cli.note_vi("TRUE_SOLAR_TIME_NOT_APPLIED: x") == "TRUE_SOLAR_TIME_NOT_APPLIED: x"
+    for kw, code in ((dict(birth_time="1990-05-15 25:00"), "INVALID_BIRTH_TIME"), (dict(birth_time="1990-05-15 10:00", query_year=1980), "INVALID_INPUT"),
+                     (dict(birth_time="1990-13-15 10:00", calendar_type="lunar"), "INVALID_LUNAR_DATE"),
+                     (dict(birth_time="1991-05-15 10:00", calendar_type="lunar", is_leap_month=True), "INVALID_LUNAR_DATE"),
+                     (dict(birth_time="1890-05-15 10:00"), "CALENDAR_HISTORICAL_BLOCKED"), (dict(birth_time="1990-05-15 23:10"), "LATE_ZI_RULE_REQUIRED")):
+        err = chart(**kw)["error"]
+        assert err["code"] == code, (kw, err)
+        assert not re.search(r"\b(must|is required|out of range|precedes|does not exist|has no|outside|needs)\b", err["message"]), err
