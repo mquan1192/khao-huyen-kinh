@@ -515,18 +515,54 @@ function renderBatTu(r) {
       h("span", { class: `big el-${p.stem_element}` }, p.stem), h("span", { class: "el" }, p.stem_element),
       h("span", { class: `big el-${p.branch_element}` }, p.branch), h("span", { class: "el" }, p.branch_element),
       h("span", { class: "vi" }, p.vi),
+      p.nap_am ? h("span", { class: "na", title: p.nap_am.note || null }, p.nap_am.vi) : null,
+      p.truong_sinh ? h("span", { class: "ts" }, h("span", { "data-gloss": "Trường Sinh (Bát Tự)" }, p.truong_sinh.vi),
+        p.void_by_day ? h("em", { class: "tk", "data-gloss": "Tuần không (Bát Tự)" }, "Không") : null) : null,
       h("div", { class: "hidden" }, p.hidden_stems.map((s) => h("span", { class: s.main_qi ? "main-qi" : null, title: s.main_qi ? "bản khí" : null },
         h("b", { class: `glyph el-${s.element}` }, s.stem), h("small", {}, s.ten_god ? s.ten_god.vi : "")))));
   }));
   const dayun = h("div", { class: "dayun" }, (dy.pillars || []).map((p) =>
     h("div", { class: "step" + (p.ganzhi === ln.dayun_in_effect_mid_year ? " now" : "") },
-      h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi · ${p.stem_ten_god ? p.stem_ten_god.vi : ""}`))));
+      h("b", {}, p.ganzhi), h("div", {}, p.vi), h("small", {}, `${Math.floor(p.start_age_years)} tuổi · ${p.stem_ten_god ? p.stem_ten_god.vi : ""}`),
+      p.truong_sinh ? h("small", { class: "ts", "data-gloss": "Trường Sinh (Bát Tự)" }, p.truong_sinh.vi) : null)));
+  // Hợp xung hình hại và thần sát: mỗi mục một nhãn, chạm tên để xem nghĩa.
+  const PV = { year: "năm", month: "tháng", day: "ngày", hour: "giờ", liunian: "năm xem", dayun: "đại vận" };
+  const REL = { can_hop: ["hop", "Can hợp"], luc_hop: ["hop", "Lục hợp"], tam_hop: ["hop", "Tam hợp"], luc_xung: ["xung", "Lục xung"],
+    tam_hinh: ["hinh", "Tam hình"], tam_hinh_du: ["hinh", "Tam hình"], tu_hinh: ["hinh", "Tam hình"], luc_hai: ["hai", "Lục hại"] };
+  const SAT_GLOSS = { loc: "Lộc (Bát Tự)", hoa_cai: "Hoa Cái (Bát Tự)", kiep_sat: "Kiếp Sát (Bát Tự)", co_than: "Cô Thần (Bát Tự)", qua_tu: "Quả Tú (Bát Tự)",
+    nguyet_duc: "Nguyệt Đức (Bát Tự)", khong_vong: "Tuần không (Bát Tự)", ham_tri: "Hàm Trì" };
+  const relChip = (x) => h("span", { class: `chip rel rel-${REL[x.type][0]}` }, h("b", { "data-gloss": REL[x.type][1] }, x.vi), ` ${x.text_vi}`,
+    x.transforms_to ? ` (hóa ${x.transforms_to})` : "", " ", h("i", {}, x.between.map((k) => PV[k]).join(" · ")));
+  const satChip = (id, vi, where, title) => h("span", { class: "chip sat", title: title || null }, h("b", { "data-gloss": SAT_GLOSS[id] || vi }, vi), where ? h("i", {}, where) : null);
+  const sats = new Map(); // gộp các căn cứ (theo ngày, theo năm) của cùng một sao
+  for (const t of r.than_sat || []) {
+    if (!t.at.length) continue;
+    const e = sats.get(t.id) || { vi: t.vi, at: new Set(), why: [] };
+    t.at.forEach((k) => e.at.add(k)); e.why.push(`${t.basis_vi}: ${t.targets_vi.join(", ")}`);
+    sats.set(t.id, e);
+  }
+  const order = ["year", "month", "day", "hour"];
+  const rels = r.relations || [];
+  const tk = r.tuan_khong ? r.tuan_khong.day : null;
+  const extra = r.relations ? [
+    h("div", { class: "divider" }, "Hợp xung"),
+    rels.length ? h("div", { class: "chips" }, rels.map(relChip)) : h("p", { class: "hint none" }, "Bốn trụ không có hợp, xung, hình, hại."),
+    h("div", { class: "divider" }, "Thần sát"),
+    sats.size ? h("div", { class: "chips" }, [...sats].map(([id, e]) => satChip(id, e.vi, order.filter((k) => e.at.has(k)).map((k) => PV[k]).join(" · "), e.why.join("; "))))
+      : h("p", { class: "hint none" }, "Không có thần sát nào rơi vào bốn trụ."),
+    tk ? h("p", { class: "hint tuan" }, `Trụ ngày thuộc tuần ${tk.tuan_vi}, không vong ở ${tk.void_vi.join(", ")}.`) : null,
+  ] : [];
+  const lnSat = new Map(); // một sao có thể trúng theo cả can chi năm lẫn ngày: chỉ hiện một lần
+  for (const x of ln.than_sat_hits || []) lnSat.set(x.id, { vi: x.vi, why: [...((lnSat.get(x.id) || {}).why || []), x.basis_vi] });
+  const lnMeet = [...(ln.relations || []).map(relChip), ...[...lnSat].map(([id, e]) => satChip(id, e.vi, "", e.why.join("; ")))];
   const mq = (P.month.hidden_stems || []).find((x) => x.main_qi);
   const monthGod = mq && mq.ten_god ? mq.ten_god.vi : r.month_command.month_ten_god;
-  return h("div", {},
+  return h("div", { class: "bt" },
     summary(`Nhật chủ ${r.day_master.stem} ${r.day_master.polarity} ${r.day_master.element} · nguyệt lệnh ${monthGod} · khởi vận ${(dy.start_age_vi || "").replace(/\s*\(.*\)$/, "")}, ${dy.direction === "FORWARD" ? "thuận" : "nghịch"}`),
-    pillars, h("div", { class: "divider" }, "Đại vận"), dayun,
-    ln.year ? summary(`Năm ${ln.year} ${ln.ganzhi}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""} · đại vận ${ln.dayun_in_effect_mid_year}`) : null);
+    pillars, extra, h("div", { class: "divider" }, "Đại vận"), dayun,
+    ln.year ? h("div", { class: "card ln" },
+      h("p", { class: "summary" }, `Năm ${ln.year} ${ln.ganzhi}${ln.nap_am ? " " + ln.nap_am.vi : ""}: ${ln.stem_ten_god ? ln.stem_ten_god.vi : ""} · đại vận ${ln.dayun_in_effect_mid_year}`),
+      lnMeet.length ? h("div", { class: "chips" }, lnMeet) : null) : null);
 }
 
 function renderLich(r) {

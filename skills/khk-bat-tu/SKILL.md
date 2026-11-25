@@ -7,6 +7,8 @@ description: Lập và giải thích lá số Bát Tự (Tứ Trụ, Tử Bình)
 
 Lớp dùng của Khảo Huyền Kinh cho Bát Tự. Lịch lấy từ `skills/khk-lich`; thập thần, nguyệt lệnh, cường nhược, đại vận, hành vận gọi đúng operator Run22504–28104 (kiểm sha256 trước khi nạp).
 
+Nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại và 14 thần sát do `scripts/bo_sung.py` tính theo Tam Mệnh Thông Hội quyển 1 đến 3 (ngoài engine niêm phong, có câu trích trong `ruleset.bo_sung.source`).
+
 Đọc khi cần:
 - `references/intake.md`: hỏi gì trước khi lập.
 - `references/reading-order.md`: thứ tự giải thích và cách nói.
@@ -18,6 +20,7 @@ Lớp dùng của Khảo Huyền Kinh cho Bát Tự. Lịch lấy từ `skills/k
 2. **Không tính tay.** Trụ, tàng can, thập thần, đại vận chỉ lấy từ `bat_tu_cli.py`. Script lỗi thì nói rõ mã lỗi, không tính nhẩm thay.
 3. **Không tự phán vượng nhược, không tự định dụng thần.** KHK không có "dụng thần phổ quát" (`NO_UNIVERSAL_USEFUL_GOD`). `element_tally_raw` chỉ là đếm thô. Chỉ khi người dùng hoặc thầy của họ khai `strength_state` / `natal_xiji` thì mới nói hướng hỷ kỵ, và phải nói rõ là theo khai báo đó.
 4. **Nói theo sách, không nói chắc.** Mỗi nhận xét gắn với profile (`YUANHAI_*`, `ZIPING_*`, `DITIANSUI_*`) và sách trong `sources/works.yaml`. Không nói "chắc chắn", "định mệnh", không đưa xác suất.
+4a. **Thần sát và hợp xung chỉ là dữ kiện.** Nói sao an ở trụ nào, cặp nào hợp hay xung, kèm câu sách. Không tự phán cát hung, không cộng trừ điểm. Các dị bản đã chọn nằm trong `ruleset.bo_sung.variants`, sao chưa an nằm trong `not_placed`.
 5. **Ca biên phải nói ra:** `BORN_NEAR_JIE`, `MONTH_COMMAND_*`, `TRUE_SOLAR_TIME_NOT_APPLIED` trong `warnings`.
 6. **Chỉ tiếng Việt** khi giải thích; giữ chữ Hán của can chi, thập thần trong ngoặc khi cần.
 

@@ -4,6 +4,7 @@
 "use strict";
 
 const SV = "Tử Vi Đẩu Số Tân Biên (sách Việt)";
+const TM = "Tam Mệnh Thông Hội";
 const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK = "Hiệp Kỷ Biện Phương Thư",
   MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
 
@@ -138,6 +139,27 @@ const GLOSS_ROWS = [
   ["Bát Tự", "Nguyệt lệnh", "Chi tháng sinh, cho biết hành nào đang vượng theo mùa.", UH],
   ["Bát Tự", "Tàng can", "Các can ẩn trong mỗi địa chi; bản khí là can chính, còn lại là trung khí, dư khí.", UH, "Bản khí"],
   ["Bát Tự", "Thập thần", "Mười quan hệ giữa một can và nhật chủ, theo sinh khắc và cùng hay khác âm dương.", UH],
+  ["Bát Tự", "Nạp âm", "Hai cặp can chi liền nhau trong 60 hoa giáp mang chung một hành và một tên riêng, vd Giáp Tý, Ất Sửu là Hải Trung Kim. Có 30 tên, mỗi hành 6 tên.", TM],
+  ["Bát Tự", "Trường Sinh (Bát Tự)", "Mười hai giai đoạn của nhật chủ khi gặp từng chi: Trường Sinh, Mộc Dục, Quan Đới, Lâm Quan, Đế Vượng, Suy, Bệnh, Tử, Mộ, Tuyệt, Thai, Dưỡng. Can dương đi thuận, can âm đi nghịch.", TM, "Thập nhị trường sinh"],
+  ["Bát Tự", "Tuần không (Bát Tự)", "Mỗi tuần 10 cặp can chi thiếu 2 chi. Chi nào của lá số trùng 2 chi thiếu trong tuần của trụ ngày (hoặc trụ năm) thì gọi là không vong.", TM, "Không Vong"],
+  ["Bát Tự", "Triệt Lộ Không Vong", "Tính từ can ngày sang giờ sinh: Giáp Kỷ giờ Thân Dậu, Ất Canh giờ Ngọ Mùi, Bính Tân giờ Thìn Tỵ, Đinh Nhâm giờ Dần Mão, Mậu Quý giờ Tuất Hợi.", TM],
+  ["Bát Tự", "Can hợp", "Năm cặp can hợp nhau: Giáp Kỷ, Ất Canh, Bính Tân, Đinh Nhâm, Mậu Quý. Sách ghi hành hóa ra của từng cặp, nhưng phải đủ điều kiện mới hóa.", TM, "Ngũ hợp"],
+  ["Bát Tự", "Lục xung", "Hai chi đối nhau, cách 6 vị: Tý Ngọ, Sửu Mùi, Dần Thân, Mão Dậu, Thìn Tuất, Tỵ Hợi.", TM],
+  ["Bát Tự", "Tam hình", "Ba nhóm hình: Dần Tỵ Thân (vô ân), Sửu Tuất Mùi (cậy thế), Tý Mão (vô lễ). Thìn, Ngọ, Dậu, Hợi gặp chính nó là tự hình.", TM, "Tự hình"],
+  ["Bát Tự", "Lục hại", "Sáu cặp chi hại nhau: Tý Mùi, Sửu Ngọ, Dần Tỵ, Mão Thìn, Thân Hợi, Dậu Tuất.", TM],
+  ["Bát Tự", "Thần sát", "Các sao an theo can hoặc chi của trụ năm, trụ tháng, trụ ngày. KHK chỉ nêu sao rơi vào trụ nào kèm câu sách, không tự phán tốt xấu.", TM],
+  ["Bát Tự", "Lộc (Bát Tự)", "Chi lâm quan của một can: Giáp ở Dần, Ất ở Mão, Bính Mậu ở Tỵ, Đinh Kỷ ở Ngọ, Canh ở Thân, Tân ở Dậu, Nhâm ở Hợi, Quý ở Tý.", TM],
+  ["Bát Tự", "Dương Nhận", "Chi đứng ngay sau Lộc của can dương: Giáp ở Mão, Bính Mậu ở Ngọ, Canh ở Dậu, Nhâm ở Tý. KHK không an cho can âm.", TM],
+  ["Bát Tự", "Kim Dư", "Chi đứng sau Lộc hai vị, vd Giáp có Lộc ở Dần thì Kim Dư ở Thìn.", TM],
+  ["Bát Tự", "Dịch Mã", "Theo bộ tam hợp của chi năm hoặc chi ngày: Dần Ngọ Tuất ở Thân, Thân Tý Thìn ở Dần, Tỵ Dậu Sửu ở Hợi, Hợi Mão Mùi ở Tỵ.", TM],
+  ["Bát Tự", "Tướng Tinh", "Chi đứng giữa bộ tam hợp chứa chi năm hoặc chi ngày: Tý, Ngọ, Mão hoặc Dậu.", TM],
+  ["Bát Tự", "Hoa Cái (Bát Tự)", "Chi cuối (mộ khố) của bộ tam hợp chứa chi năm hoặc chi ngày: Thìn, Tuất, Sửu hoặc Mùi.", TM],
+  ["Bát Tự", "Hàm Trì", "Chi mộc dục của bộ tam hợp: Dần Ngọ Tuất ở Mão, Tỵ Dậu Sửu ở Ngọ, Thân Tý Thìn ở Dậu, Hợi Mão Mùi ở Tý. Còn gọi Đào Hoa.", TM],
+  ["Bát Tự", "Kiếp Sát (Bát Tự)", "Chi tuyệt của bộ tam hợp: Thân Tý Thìn ở Tỵ, Dần Ngọ Tuất ở Hợi, Tỵ Dậu Sửu ở Dần, Hợi Mão Mùi ở Thân.", TM],
+  ["Bát Tự", "Vong Thần", "Chi lâm quan của bộ tam hợp: Thân Tý Thìn ở Hợi, Dần Ngọ Tuất ở Tỵ, Tỵ Dậu Sửu ở Thân, Hợi Mão Mùi ở Dần.", TM],
+  ["Bát Tự", "Cô Thần (Bát Tự)", "Theo phương của chi năm, chi kế sau phương ấy: Hợi Tý Sửu ở Dần, Dần Mão Thìn ở Tỵ, Tỵ Ngọ Mùi ở Thân, Thân Dậu Tuất ở Hợi.", TM],
+  ["Bát Tự", "Quả Tú (Bát Tự)", "Theo phương của chi năm, chi kế trước phương ấy: Hợi Tý Sửu ở Tuất, Dần Mão Thìn ở Sửu, Tỵ Ngọ Mùi ở Thìn, Thân Dậu Tuất ở Mùi.", TM],
+  ["Bát Tự", "Nguyệt Đức (Bát Tự)", "Theo chi tháng sinh: Dần Ngọ Tuất là Bính, Thân Tý Thìn là Nhâm, Hợi Mão Mùi là Giáp, Tỵ Dậu Sửu là Canh. Xét can của bốn trụ.", TM],
   ["Bát Tự", "Tỷ Kiên", "Cùng hành, cùng âm dương với nhật chủ.", UH],
   ["Bát Tự", "Kiếp Tài", "Cùng hành, khác âm dương với nhật chủ.", UH],
   ["Bát Tự", "Thực Thần", "Do nhật chủ sinh ra, cùng âm dương.", UH],
@@ -231,7 +253,7 @@ const GLOSS_SPOTS = [
   ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
-  ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note",
+  ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -242,11 +264,11 @@ function glossText(el) {
   return "";
 }
 // Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+const GLOSS_INLINE = ".bt [data-gloss], .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
-    let e = glossFind(glossText(el));
+    let e = glossFind(el.dataset.gloss || glossText(el)); // data-gloss: chỗ gọi chỉ định sẵn mục cần tra
     if (el.matches(".tuvi ul.main li, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
     if (!e) continue;
     if (el.matches(GLOSS_INLINE)) {

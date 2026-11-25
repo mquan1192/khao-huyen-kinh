@@ -65,6 +65,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "三命通會", url: "https://zh.wikisource.org/wiki/三命通會"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản Wikisource chữ giản thể, thiếu quyển 10 đến 12. Skill Bát Tự (bo_sung.py) trích quyển 1 đến 3 cho nạp âm, trường sinh, tuần không, hợp xung hình hại và thần sát."
   - id: shenfeng_tongkao
     han: 神峰通考
     vi: Thần Phong Thông Khảo
