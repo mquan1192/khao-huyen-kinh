@@ -510,6 +510,27 @@ function renderTuVi(r) {
     c.palaces.some((p) => (p.minor_stars || []).some((s) => s.tier === "SACH_VIET")) ? h("span", { class: "vn-note" }, "ᵛ sách Việt") : null));
 }
 
+// Bát Trạch: lưới 3×3 theo Lạc thư, Nam ở trên (戴九履一), giữa là cung mệnh.
+const BT_LAYOUT = ["巽", "離", "坤", "震", null, "兌", "艮", "坎", "乾"];
+function renderBatTrach(r) {
+  const grid = (m, dirs) => {
+    const by = Object.fromEntries(dirs.map((d) => [d.gua, d]));
+    return h("div", { class: "qimen bt-grid", role: "list", "aria-label": "Tám phương" }, BT_LAYOUT.map((g) => {
+      if (!g) return h("div", { class: "cung bt-center", role: "listitem" }, h("strong", { class: "serif" }, `Cung ${m.vi}`),
+        h("span", { "data-gloss": "Đông tứ mệnh" }, m.group_vi), h("small", {}, `${m.ganzhi_vi} · ${m.yuan.vi}`));
+      const d = by[g], st = d.star;
+      return h("div", { class: `cung bt-${st.group}`, role: "listitem" },
+        h("span", { class: "bt-dir" }, d.direction_vi), h("span", { class: "bt-gua" }, d.gua_vi),
+        h("b", { class: "bt-star", title: `${st.han} · ${st.nine_vi}` }, st.vi), h("small", {}, st.nine_vi));
+    }));
+  };
+  const alt = r.alt ? h("div", {}, h("h3", { class: "sub" }, `Nếu tính năm theo Lập Xuân (${r.alt.menh.ganzhi_vi})`), grid(r.alt.menh, r.alt.directions)) : null;
+  return h("div", { class: "bt" }, grid(r.menh, r.directions),
+    h("p", { class: "legend" }, h("span", { class: "bt-key cat" }, "Sao tốt"), h("span", { class: "bt-key hung" }, "Sao xấu"), h("span", { class: "bt-key ban_cung" }, "Bản cung")),
+    h("p", { class: "hint", "data-gloss": "Bát Trạch" }, "Theo Dương Trạch Thập Thư: phương sao tốt đặt cửa, chỗ ở; phương sao xấu đặt chỗ phụ. Vợ chồng khác cung thì sách lấy cung người chồng."),
+    alt, warnings(r));
+}
+
 function renderBatTu(r) {
   const cols = [["year", "Trụ năm"], ["month", "Trụ tháng"], ["day", "Trụ ngày"], ["hour", "Trụ giờ"]];
   const P = r.pillars;
@@ -706,10 +727,11 @@ async function submitLaSo() {
   if (base.late_zi_rule) batIn.late_zi_rule = base.late_zi_rule;
   const bt = await api("api/bat-tu", batIn);
   collapseForm([`${p2(inp.d)}/${p2(inp.m)}/${inp.y}${inp.cal === "lunar" ? (inp.leap ? " âm, nhuận" : " âm") : ""}`, inp.t, inp.g === "nam" ? "Nam" : "Nữ"]);
-  const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["so", "Sổ vận mệnh"]];
+  const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["nha", "Hướng nhà"], ["so", "Sổ vận mệnh"]];
   const panes = {
     tuvi: h("div", {}, renderTuVi(tv), warnings(tv)),
     battu: h("div", {}, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
+    nha: h("div", {}),
     so: h("div", {}),
   };
   if (!bt.ok) showError(panes.battu, bt);
@@ -717,6 +739,14 @@ async function submitLaSo() {
   const show = async (k) => {
     for (const b of bar.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
     for (const [pk, el] of Object.entries(panes)) el.hidden = pk !== k;
+    if (k === "nha" && !panes.nha.dataset.loaded) {
+      panes.nha.dataset.loaded = "1";
+      panes.nha.replaceChildren(loading());
+      const yp = bt.ok && bt.pillars && bt.pillars.year;
+      const r = await api("api/bat-trach", { year: tv.calendar.lunar.year, gender: base.gender, ...(yp ? { year_ganzhi_lichun: yp.stem + yp.branch } : {}) });
+      panes.nha.replaceChildren(r.ok ? renderBatTrach(r) : h("div"));
+      if (!r.ok) showError(panes.nha, r);
+    }
     if (k === "so" && !panes.so.dataset.loaded) {
       panes.so.dataset.loaded = "1";
       panes.so.replaceChildren(loading());
@@ -727,7 +757,7 @@ async function submitLaSo() {
     postHeight();
   };
   for (const [k, t] of tabs) bar.append(h("button", { type: "button", role: "tab", class: "tab", "data-k": k, onclick: () => show(k) }, t));
-  box.replaceChildren(bar, panes.tuvi, panes.battu, panes.so);
+  box.replaceChildren(bar, panes.tuvi, panes.battu, panes.nha, panes.so);
   show("tuvi");
 }
 

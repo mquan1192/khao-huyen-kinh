@@ -254,6 +254,14 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
 - 紫氣: giữ chặn, vì chưa có điểm gốc kiểm được. Điểm gốc của 圖書編 tính theo độ tú đời Minh, chưa quy đổi được.
 - 命宮 và lời luận.
 
+## Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25)
+
+- Nguồn: 陽宅十書 trong 欽定古今圖書集成 博物彙編 藝術典 卷675 (論福元第二, 起男女上中下元訣, 三元甲子福德宮定局) và 卷676 (論大遊年第三), bản chép trên Wikisource. 八宅明鏡 không có bản công khai.
+- Cung mệnh (phúc nguyên): 「弘治十七年甲子以後上元 … 嘉靖四十三年以後中元 … 萬曆五十二年以後為下元」, nam 「上元甲子起一位 … 中元甲子起巳位即巽 … 下元甲子起兌位 … 以上逆數男五寄坤宮」, nữ 「上元甲子起五位 … 中元甲子起二位即坤 … 下元甲子起八位即艮 … 以上順數女五寄艮宮」. Khớp đủ 180 dòng bảng 三元甲子福德宮定局 của sách (bảng chép nguyên trong test) và hai ví dụ trong sách (中元 乙丑 nam là Chấn, 丙寅 nữ là Tốn). Cũng trùng công thức thông dụng ngày nay (1984: nam Đoài, nữ Cấn).
+- Sao tám phương: bài 大遊年 nguyên văn tám câu; khớp đoạn 圖說 (cửa Càn) và lời dặn cho người cung Khảm, cung Ly trong mục 東四位宅圖說.
+- Sách bảo chỉ người có bát quái, nhà chỉ có tám phương (「蓋宅但可謂八方，不可謂八卦」), nên KHK không tính "trạch quái" theo hướng ngồi của nhà, không chấm điểm nhà. Các lớp khác của sách (穿宮, 元空裝卦, cửa, giếng, bếp) chưa làm.
+- Mốc năm: sách chỉ nói 「生人之年」. KHK lấy năm âm lịch (như lá số); người sinh giữa Tết và Lập Xuân được hiện thêm cung theo Lập Xuân, có lưu ý `YEAR_BOUNDARY`.
+
 ## Cách chạy lại các đối chiếu
 
 - Test trong repo: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web`.

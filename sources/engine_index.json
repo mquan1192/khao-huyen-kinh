@@ -349,6 +349,15 @@
    "artifact/ENGINE/HANDOFF/COMPACT_CONTEXT_RUN35654.md"
   ]
  },
+ "yangzhai_shishu": {
+  "han": "陽宅十書",
+  "count": 3,
+  "files": [
+   "artifact/ENGINE/BASE_RUN2004/CONTINUATION/KHK_SESSION_CHECKPOINT_RUN1405_1704.md",
+   "artifact/ENGINE/BASE_RUN2004/CONTINUATION/KHK_SESSION_CHECKPOINT_RUN1705_2004.md",
+   "artifact/ENGINE/BASE_RUN2004/SOURCES/SOURCE_LEADS_CONTINUATION_RUN2004.md"
+  ]
+ },
  "bazhai_mingjing": {
   "han": "八宅明鏡",
   "count": 0,
