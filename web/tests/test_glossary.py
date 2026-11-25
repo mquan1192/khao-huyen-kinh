@@ -77,7 +77,7 @@ def test_every_term_has_plain_line():
         assert 10 <= len(line) <= 180, term
         assert not any(b in line.lower() for b in BANNED), term
     src = JS.read_text(encoding="utf-8")
-    assert "e.plain" in src and "Xem thêm theo sách" in src and "GLOSS_PLAIN[term]" in src
+    assert "e.plain" in src and "Xem chi tiết" in src and "GLOSS_PLAIN[term]" in src
     # Sao phụ trong ô lá số cũng chạm được để xem nghĩa.
     assert ".tuvi .aux > span" in src
     for star in ("Tả Phù", "Văn Xương", "Lộc Tồn", "Kình Dương", "Địa Kiếp", "Long Trì", "Thiên Hỷ (sao)", "Tam phương tứ chính"):
@@ -93,8 +93,13 @@ def test_beginner_guide_wired():
     assert '"#cong-cu"' in app and "showCongCu" in app and "for (const m of MON) nav.append" not in app
     assert "setHelp(" in app and "palaceWire(grid, ctx)" in app and '"Đọc từng ô"' in app and "tuviTour(" in app
     guide = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
-    for key in ('"la-so"', '"chon-ngay"', '"lich-van-nien"', '"tu-dien"', '"mai-hoa"', "tuvi:", "battu:", "nha:", "so:"):
+    for key in ('"la-so"', '"chon-ngay"', '"chon-ngay-kq"', '"lich-van-nien"', '"tu-dien"', '"mai-hoa"', '"mai-hoa-kq"',
+                "tuvi:", "battu:", "nha:", "so:"):
         assert key in guide, key
+    # Có kết quả thì đổi thẻ "Cách dùng" thành thẻ "Cách đọc"; Sổ vận mệnh gấp theo mục; bấm lại menu thì về màn nhập.
+    assert "function setHelpResult(" in guide and 'setHelpResult(mon.key)' in app
+    assert 'setHelpResult("chon-ngay")' in (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
+    assert "renderMd(md.text, true)" in app and "ganzhiVi(" in app and 'nav.addEventListener("click"' in app
     assert "không phải lời đoán" in guide and not any(b in guide.lower() for b in BANNED)
     boot = (STATIC / "theme-boot.js").read_text(encoding="utf-8")
     assert '"khk.text"' in boot and "dataset.text" in boot and '"text-scale"' in boot
@@ -106,3 +111,5 @@ def test_beginner_guide_wired():
     import re
     fixed = re.findall(r"^([^{\n]*)\{[^}]*font-size: \d+(?:\.\d+)?px", css, re.M)
     assert all(".seal" in sel or ".brand" in sel or "theme-btn" in sel or ".aa" in sel for sel in fixed), fixed
+    # Ô nhập đủ to để đọc (16px trở lên thì iOS không tự phóng trang khi chạm vào ô).
+    assert re.search(r"^input, select, textarea \{[^}]*font-size: calc\(16px \* var\(--fs\)\)", css, re.M | re.S)

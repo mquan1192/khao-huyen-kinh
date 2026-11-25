@@ -298,7 +298,7 @@ const GLOSS_PLAIN = {
   "Tuổi mụ": "Tuổi tính theo âm lịch: lấy năm đang xem trừ năm sinh, rồi cộng thêm 1.",
   // Tử Vi: 12 cung
   "Mệnh": "Ô quan trọng nhất, nói về chính người xem: tính tình, nền tảng cả đời. Nên đọc ô này trước.",
-  "Thân": "Ô nói về bản thân, sách xem cho nửa đời sau. Thân luôn nằm chung với một ô khác.",
+  "Thân": "Ô nói về bản thân lúc về sau. Thân luôn nằm chung với một ô khác.",
   "Phụ Mẫu": "Ô nói về cha mẹ, người bề trên.",
   "Phúc Đức": "Ô nói về phúc phần, đời sống tinh thần, họ hàng.",
   "Điền Trạch": "Ô nói về nhà cửa, đất đai.",
@@ -344,8 +344,8 @@ const GLOSS_PLAIN = {
   "Quan Phủ": "Sao nhỏ cuối vòng Bác Sĩ. Sách: chủ chuyện điều tiếng, cãi cọ.",
   "Thiên Thương": "Sao nhỏ, luôn ở ô Nô Bộc. Sách gọi là thần hao hụt.",
   "Thiên Sứ": "Sao nhỏ, luôn ở ô Tật Ách. Sách gọi là thần đưa tin.",
-  "Tam Thai": "Sao nhỏ an theo ngày sinh. Sách kể cùng các sao tốt khi nói về người thông minh, quý hiển.",
-  "Bát Tọa": "Sao nhỏ an theo ngày sinh, đi đôi với Tam Thai. Sách kể khi nói về người quý hiển.",
+  "Tam Thai": "Sao nhỏ an theo ngày sinh. Sách kể cùng các sao tốt khi nói về người thông minh, sang quý.",
+  "Bát Tọa": "Sao nhỏ an theo ngày sinh, đi đôi với Tam Thai. Sách kể khi nói về người sang quý.",
   "Thiên Khốc": "Sao nhỏ an theo năm sinh. Sách xếp vào loại sao xấu, chủ buồn phiền.",
   "Thiên Hư": "Sao nhỏ an theo năm sinh, đi đôi với Thiên Khốc. Sách xếp vào loại sao xấu, chủ buồn phiền.",
   "Giải Thần": "Sao nhỏ an theo năm sinh. Sách chỉ ghi cách an, không nói tốt xấu.",
@@ -406,12 +406,12 @@ const GLOSS_PLAIN = {
   "Phá Quân": "Sao chính. Sách xem là sao phá cái cũ, chủ hao tán.",
   // Tử Vi: phụ tinh
   "Tam phương tứ chính": "Khi xem một ô, sách xét cùng ô đối diện và hai ô tam hợp (cách 4 ô về mỗi phía). Chạm một ô thì bốn ô này sáng lên.",
-  "Tả Phù": "Sao phụ thuộc nhóm sao tốt. Sách gọi là sao giúp sức cho Tử Vi.",
-  "Hữu Bật": "Sao phụ thuộc nhóm sao tốt, đi đôi với Tả Phù. Sách gọi là sao giúp sức cho Tử Vi.",
+  "Tả Phù": "Sao phụ thuộc nhóm sao tốt. Sách nói sao này ở ô Mệnh hoặc ô Thân thì các ô đều được thêm phúc.",
+  "Hữu Bật": "Sao phụ thuộc nhóm sao tốt, đi đôi với Tả Phù. Sách nói sao này ở ô Mệnh hoặc ô Thân thì giỏi chữ nghĩa.",
   "Văn Xương": "Sao phụ thuộc nhóm sao tốt. Sách xem là sao của học hành, thi cử.",
   "Văn Khúc": "Sao phụ thuộc nhóm sao tốt, đi đôi với Văn Xương. Sách xem là sao của học hành, văn chương.",
-  "Thiên Khôi (sao)": "Sao phụ, đi đôi với Thiên Việt. Sách nói sao này chủ sự quý hiển.",
-  "Thiên Việt (sao)": "Sao phụ, đi đôi với Thiên Khôi. Sách nói sao này chủ sự quý hiển.",
+  "Thiên Khôi (sao)": "Sao phụ, đi đôi với Thiên Việt. Sách nói sao này vào ô Mệnh thì chủ sang quý.",
+  "Thiên Việt (sao)": "Sao phụ, đi đôi với Thiên Khôi. Sách nói sao này vào ô Mệnh thì chủ sang quý.",
   "Lộc Tồn": "Sao phụ thuộc nhóm sao tốt. Sách xem là sao của tước lộc, tuổi thọ.",
   "Thiên Mã": "Sao phụ thuộc nhóm sao tốt. Sách nói sao này mừng gặp Lộc Tồn.",
   "Kình Dương": "Sao phụ thuộc nhóm sao dữ (sát tinh). Luôn ở ngay sau ô có Lộc Tồn.",
@@ -481,9 +481,9 @@ const GLOSS_PLAIN = {
   "Thiên bàn": "Lớp chữ trên, xoay theo giờ. Lớp dưới (địa bàn) đứng yên.",
   // Quẻ
   "Bát quái": "Tám quẻ gốc: Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn. Mỗi quẻ 3 vạch.",
-  "Thể": "Phần quẻ đại diện cho người hỏi.",
-  "Dụng": "Phần quẻ đại diện cho việc được hỏi.",
-  "Quẻ hỗ": "Quẻ ở giữa, sách dùng để xem việc diễn ra giữa chừng.",
+  "Thể": "Nửa quẻ không có vạch động, đại diện cho người hỏi.",
+  "Dụng": "Nửa quẻ có vạch động, đại diện cho việc được hỏi.",
+  "Quẻ hỗ": "Quẻ ghép từ các vạch ở giữa của quẻ chủ. Sách dùng để xem việc diễn ra giữa chừng.",
   "Quẻ biến": "Quẻ có được sau khi đổi các vạch động, sách dùng để xem kết cục.",
   "Quẻ chủ": "Quẻ có được lúc đầu.",
   "Hào động": "Vạch đổi từ âm sang dương hoặc ngược lại.",
@@ -500,7 +500,7 @@ const GLOSS_PLAIN = {
   "Nghi": "Sách nói ngày này nên làm việc đang chọn.",
   "Kỵ": "Sách nói ngày này nên tránh việc đang chọn.",
   "Đạt lọc chặt": "Ngày đủ điều kiện: có điều nên làm, không có điều phải tránh, không xung tuổi, có giờ dùng được.",
-  "Cần xem lại": "Ngày chưa đủ điều kiện (thiếu điều nên làm, hoặc có cả điều phải tránh), nên trang không tự chọn.",
+  "Cần xem lại": "Ngày chưa đủ điều kiện (thiếu điều nên làm, có cả điều phải tránh, hoặc chưa biết hướng lưng nhà), nên trang không tự chọn.",
   "Thập nhị trực": "12 tên Kiến, Trừ, Mãn… Bế, xoay vòng theo từng ngày trong tháng.",
   "Thiên Đức": "Thần tốt theo tháng. Sách xếp ngày có Thiên Đức vào nhóm tốt cho nhiều việc.",
   "Nguyệt Đức": "Thần tốt theo tháng, cùng nhóm với Thiên Đức.",
@@ -526,14 +526,14 @@ const GLOSS_PLAIN = {
   "Tháng đại lợi": "Tục chọn tháng cưới theo tuổi cô dâu. Sách cổ chép lại để bác bỏ, nên KHK chỉ báo, không tính điểm.",
   "Kim Lâu": "Tục tránh cưới hỏi, làm nhà vào năm tuổi mụ chia 9 dư 1, 3, 6 hoặc 8.",
   "Mượn tuổi": "Chủ nhà phạm tuổi thì nhờ người không phạm đứng lễ động thổ thay.",
-  "Giờ hoàng đạo": "Sáu giờ tốt trong ngày.",
+  "Giờ hoàng đạo": "Sáu giờ trong ngày có thần tốt, tính theo chi của ngày.",
   "Ngày hoàng đạo": "Ngày gặp một trong sáu thần tốt.",
   "Thần sát trong ngày": "Các thần tốt, thần xấu của ngày. Tốt hay xấu còn tùy việc, xem ở mục Chọn ngày.",
   "Tam Nương": "Sáu ngày âm lịch 3, 7, 13, 18, 22, 27. Dân gian tránh làm việc lớn.",
   "Nguyệt Kỵ": "Ba ngày âm lịch 5, 14, 23. Dân gian tránh đi xa, khởi sự.",
   "Nên tránh mặt": "Người phụ có tuổi xung với ngày thì nên vắng mặt lúc làm lễ. Điểm của ngày không đổi.",
   "Hoang Ốc": "Tục tính tuổi mụ để biết năm nên tránh làm nhà.",
-  "Tam Tai": "Tục dân gian: ba năm liền theo tuổi được coi là hạn, thường tránh làm việc lớn.",
+  "Tam Tai": "Tục dân gian: ba năm liền tính theo tuổi, như tuổi Thân, Tý, Thìn gặp năm Dần, Mão, Thìn.",
   "Tục lệ Việt": "Các tục dân gian Việt khi chọn năm làm việc lớn. Sách cổ Trung Hoa mà KHK dùng không có các tục này.",
 };
 
@@ -556,7 +556,7 @@ const GLOSS_SPOTS = [
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
   ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]", ".lv-day .badge",
-  ".tuvi .aux > span", ".pc [data-gloss]",
+  ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -604,7 +604,7 @@ function glossOpen(btn) {
   let more = null;
   if (e.def !== e.plain) {
     more = document.createElement("details"); more.className = "gl-more";
-    const sum = document.createElement("summary"); sum.textContent = "Xem thêm theo sách";
+    const sum = document.createElement("summary"); sum.textContent = "Xem chi tiết";
     const md = document.createElement("p"); md.textContent = e.def;
     more.append(sum, md);
   }
@@ -669,7 +669,7 @@ function showTuDien() {
         h("dl", {}, rows.flatMap(([, term, def, src]) => {
           const plain = GLOSS_PLAIN[term] || def;
           return [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")),
-            h("dd", {}, plain, h("small", { class: "dict-src" }, plain === def ? `Nguồn: ${src}` : `Theo sách: ${def} · ${src}`))];
+            h("dd", {}, plain, h("small", { class: "dict-src" }, plain === def ? `Nguồn: ${src}` : `Chi tiết: ${def} · Nguồn: ${src}`))];
         })));
     }).filter(Boolean), hanDict(s));
   };

@@ -22,24 +22,35 @@ const HELP = {
     "Chọn việc cần làm, ví dụ Cưới gả.",
     "Gõ ngày sinh dương lịch của những người chính, như cô dâu, chú rể.",
     "Chọn năm, rồi bấm Xem lịch.",
-    "Trên lịch, ô càng đậm màu càng hợp. Chạm một ngày để xem lý do và giờ dùng được.",
+  ]],
+  "chon-ngay-kq": ["Cách đọc lịch chọn ngày", [
+    "Màu của ngày cho biết mức hợp: nền vàng là Rất hợp, nền xanh là Hợp, số đỏ là Tránh.",
+    "Ở lịch Từng tháng, số nhỏ bên trái là ngày âm lịch, số bên phải là điểm.",
+    "Chấm đỏ dưới số là ngày kỵ theo dân gian.",
+    "Chạm một ngày để xem lý do và giờ dùng được. Ở lịch Cả năm, chạm tên tháng để xem tháng đó to hơn.",
+    "Trong phần giờ, giờ có viền vàng vừa là giờ hoàng đạo vừa hợp với ngày. Giờ bị gạch ngang thì sách loại ra.",
     "Điểm 0–10 chỉ để dễ so các ngày, không phải phần trăm may rủi.",
   ]],
   "lich-van-nien": ["Cách đọc", [
     "Mỗi ô là một ngày: số to là ngày dương lịch, số nhỏ là ngày âm lịch, dòng cuối là can chi của ngày.",
     "Dấu chấm là ngày hoàng đạo, hình thoi là ngày có tiết khí, vòng tròn đỏ là ngày kỵ theo dân gian.",
     "Chạm một ngày để xem chi tiết ở bên dưới: can chi, giờ hoàng đạo, tuổi xung.",
-    "Lịch chỉ ghi ngày ấy có gì. Muốn chọn ngày cho một việc, dùng mục Chọn ngày.",
+    "Lịch chỉ ghi ngày ấy có gì. Muốn chọn ngày cho một việc thì dùng mục Chọn ngày.",
   ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
-    "Mỗi mục có lời giải thích ngắn ở trên, lời theo sách và tên sách ở dòng nhỏ bên dưới.",
+    "Mỗi mục có lời giải thích ngắn ở trên. Dòng nhỏ bên dưới là phần chi tiết và tên sách.",
   ]],
   "mai-hoa": ["Cách dùng", [
     "Gõ việc muốn hỏi vào ô Việc muốn xem.",
     "Ô Lúc khởi quẻ đã điền sẵn giờ hiện tại. Bấm Tính.",
-    "Kết quả có quẻ chủ (lúc đầu) và quẻ biến (về sau).",
+    "Trang lập quẻ và ghi Thể, Dụng theo sách. Trang không nói việc tốt hay xấu.",
+  ]],
+  "mai-hoa-kq": ["Cách đọc quẻ", [
+    "Hình bên trái là quẻ chủ (lúc đầu). Hình bên phải là quẻ biến (về sau).",
+    "Vạch màu đỏ là vạch động: vạch này đổi nên quẻ chủ thành quẻ biến.",
     "Thể là người hỏi, Dụng là việc hỏi. Sách xét Thể và Dụng sinh hay khắc nhau.",
+    "Chạm chữ có gạch chân để xem nghĩa.",
   ]],
 };
 // Các môn còn lại là công cụ cho người đã quen.
@@ -55,24 +66,31 @@ function helpCard(id, [title, steps, faq], extra) {
     h("summary", {}, h("span", { class: "help-q", "aria-hidden": "true" }, "?"), title),
     h("ol", {}, steps.map((s) => h("li", {}, s))),
     extra || null,
-    faq ? h("div", { class: "faq" }, h("h3", { class: "serif" }, "Câu hỏi hay gặp"),
+    faq ? h("details", { class: "faq" }, h("summary", {}, `Câu hỏi hay gặp (${faq.length})`),
       faq.map(([q, a]) => h("details", {}, h("summary", {}, q), h("p", {}, a)))) : null);
   box.addEventListener("toggle", () => store.set(key, box.open ? "1" : "0"));
   return box;
 }
 
-// Gọi từ route(): mỗi trang một thẻ, trang chủ và trang công cụ không có.
+// Gọi từ route(): mỗi trang một thẻ; trang chủ và trang Công cụ khác không có.
 function setHelp(key, monKey) {
   const slot = $("help");
   if (!slot) return;
   const def = HELP[key] || (monKey ? HELP[monKey] || HELP_TOOL : null);
   slot.replaceChildren(...(def ? [helpCard(key || monKey, def)] : []));
 }
+// Có kết quả rồi: đổi thẻ "Cách dùng" thành thẻ "Cách đọc" của kết quả (nếu trang có), không thì bỏ thẻ cho kết quả lên đầu.
+function setHelpResult(key) {
+  const slot = $("help");
+  if (!slot) return;
+  const def = HELP[`${key}-kq`];
+  slot.replaceChildren(...(def ? [helpCard(`${key}-kq`, def)] : []));
+}
 
 // ---------- Thẻ "Cách đọc" trong các thẻ kết quả của Xem lá số ----------
 const HELP_TAB = {
   tuvi: ["Cách đọc lá số Tử Vi", [
-    "12 ô là 12 mảng của đời người. Đọc ô Mệnh (viền đậm) trước.",
+    "Lá số có 12 ô, mỗi ô nói về một mảng của đời người. Đọc ô Mệnh (viền đậm) trước.",
     "Chữ đậm là sao chính. Chữ nhỏ cạnh sao cho biết sao sáng hay tối ở ô đó: Miếu sáng nhất, Hãm tối nhất.",
     "Nhãn màu Lộc, Quyền, Khoa, Kỵ tính theo năm sinh. Nhãn viền đứt tính theo năm đang xem.",
     "Số cuối ô (như 5–14) là vận 10 năm theo tuổi. Nhãn ĐH là vận đang đi, TH là năm đang xem.",
@@ -83,17 +101,20 @@ const HELP_TAB = {
     "Chữ trên của cột Trụ ngày là Nhật chủ, đại diện cho người xem.",
     "Tên nhỏ trên mỗi cột (như Chính Tài) cho biết chữ đó liên quan thế nào với Nhật chủ.",
     "Dưới mỗi chữ Hán là hành của chữ: Mộc, Hỏa, Thổ, Kim hoặc Thủy.",
-    "Hàng Đại vận là các vận 10 năm. Ô có viền vàng là vận đang đi.",
-    "Chạm chữ có gạch chân để xem nghĩa.",
+    "Các chữ Hán nhỏ ở cuối cột là những can ẩn trong chi (tàng can).",
+    "Hàng Đại vận là các vận 10 năm, vuốt ngang để xem hết. Ô có viền vàng là vận đang đi.",
+    "Thẻ cuối trang là năm đang xem.",
+    "Chạm tên gọi bất kỳ (như Tỷ Kiên, Lục hợp) để xem nghĩa.",
   ]],
   nha: ["Cách đọc hướng nhà", [
     "Ô giữa là cung mệnh theo năm sinh.",
     "Tám ô xung quanh là tám hướng. Hướng Nam ở trên cùng.",
     "Mỗi hướng có một sao. Chữ xanh là sao tốt, chữ đỏ là sao xấu theo sách.",
-    "Sách nói: hướng sao tốt đặt cửa, chỗ ở; hướng sao xấu đặt chỗ phụ.",
+    "Chữ vàng (Bản cung) là hướng trùng với cung mệnh.",
+    "Dòng nhỏ dưới tên sao là tên gọi khác của sao đó.",
   ]],
   so: ["Cách đọc Sổ vận mệnh", [
-    "Sổ viết lại lá số Tử Vi và Bát Tự thành chữ, theo từng mục.",
+    "Sổ viết lại lá số Tử Vi và Bát Tự thành chữ, theo từng mục. Chạm tên mục để mở.",
     "Mục Dòng thời gian xếp các vận 10 năm của hai môn theo tuổi.",
     "Mục Lời sách trích câu sách cổ kèm bản dịch. Đó là lời sách, không phải lời đoán cho lá số này.",
   ]],

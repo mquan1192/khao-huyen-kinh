@@ -94,7 +94,7 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 - **Điểm 0–10** chỉ là cách hiện các mức engine Trạch Nhật đã quyết: Rất hợp 9–10 (đạt lọc chặt và tuổi được ngày trợ), Hợp 7–8 (đạt lọc chặt), Khá 5–6 (chỉ có nghi khớp), Cân nhắc 3–4 (vừa nghi vừa kỵ, hoặc không có gì), Tránh 0–2 (ngày kỵ hoặc xung tuổi). Công thức ở `web/xem_ngay.py` (`SCALE`, `score`). Không phải xác suất.
 - **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian. Tám tuổi dân gian cho là không kỵ Kim Lâu (Tân Sửu, Tân Mùi, Kỷ Sửu, Kỷ Mùi, Canh Dần, Nhâm Dần, Canh Thân, Nhâm Thân) được ghi chú bên cạnh, không tự bỏ cảnh báo.
 - **Tháng đại lợi cưới** (`thang_cuoi`, chỉ việc cưới, theo tuổi cô dâu): Hiệp Kỷ quyển 36 「男女合婚大利月」 chép phép này rồi bác là 「惑世誣民之尤甚者」, nên chỉ báo như tục lệ, không tính điểm, không tô ngày. Phép: tuổi dương (Tý, Dần, Thìn…) đếm thuận từ tháng sau chi tuổi, tuổi âm đếm nghịch từ tháng trước chi tuổi; sáu nhãn đại lợi, kỵ người mai mối và con đầu, kỵ cha mẹ chồng, kỵ cha mẹ cô dâu, kỵ chồng, kỵ cô dâu, rồi lặp lại. Tháng tính theo tháng âm lịch (tháng Giêng là Dần). Sách ghi thêm: tháng kỵ người nào mà không có người đó thì không kỵ.
-- Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
+- Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà (ô "Lưng nhà quay về hướng nào"); chưa khai thì ngày tối đa ở mức xem lại (Khá), không lên mức Hợp.
 
 ## Hướng nhà (Bát Trạch)
 
@@ -121,7 +121,7 @@ Lịch không phán ngày tốt xấu cho việc nào; cuối thẻ ngày có l�
 
 Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện thẻ chú giải, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, sao chính và sao phụ, bốn trụ, chip) thì chữ có gạch chấm vàng và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js`: chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
-- Thẻ hiện **lời thường** trước (`GLOSS_PLAIN`: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số), rồi "Xem thêm theo sách" là chú giải theo sách (`GLOSS_ROWS`, cột thứ ba), cuối cùng là tên sách. Trang Từ điển cũng xếp như vậy.
+- Thẻ hiện **lời thường** trước (`GLOSS_PLAIN`: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số), rồi "Xem chi tiết" là chú giải theo sách (`GLOSS_ROWS`, cột thứ ba), cuối cùng là tên sách. Trang Từ điển cũng xếp như vậy.
 - Lời thường chỉ nói lại ý của chú giải và của sách, không thêm ý mới, không đoán tốt xấu cho lá số. Mỗi thuật ngữ có đúng một dòng, dài không quá 180 ký tự, không dùng các chữ như "chắc chắn", "định mệnh" (`web/tests/test_glossary.py`). Viết theo bộ văn phong Writing Style Bundle 1.0.1 của anh Quân: đúng trước, rồi đủ, rõ, gọn; mỗi câu một ý.
 - Từ 25/11/2026 có thêm chú giải cho 22 phụ tinh trong ô (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Khôi, Việt, Lộc Tồn, Thiên Mã, Kình Dương, Đà La, Hỏa, Linh, Địa Không, Địa Kiếp, Thiên Hình, Thiên Diêu, Long Trì, Phượng Các, Hồng Loan, Thiên Hỷ, Thai Phụ, Phong Cáo) và mục Tam phương tứ chính. Lời sách lấy theo thẻ 諸星問答論 trong `knowledge/cards.yaml`; nhóm sao tốt, sao dữ theo `skills/khk-tu-vi/references/reading-order.md`. Sáu sao chưa có thẻ (Long Trì … Phong Cáo) chỉ ghi cách an.
 
@@ -139,6 +139,17 @@ Từ 25/11/2026, để một người chưa biết gì về thuật số cũng x
 - **Ranh giới**: bảng chỉ giải nghĩa từng chữ trên lá số và ghi rõ "không phải lời đoán". Bảng **không** trích lời sách cổ của từng sao (thẻ `knowledge/cards.yaml`): nhiều câu nói khi sao ở Thân Mệnh và có câu rất nặng (về thọ yểu, nghèo hèn); đặt vào lá số của người nhà thì thành lời phán. Lời sách vẫn ở mục Lời sách của Sổ vận mệnh.
 - Sửa nhỏ đi kèm: trang Lịch và các trang không có ghi chú nguồn không còn in chữ "null" ở cuối; nút đầu trang không đổi sang nền vàng khi rê hoặc chạm.
 
+Lượt soát toàn trang (26/11/2026), mọi trang chứ không riêng lá số:
+
+- **Thẻ theo bước đang làm**: lúc nhập là thẻ "Cách dùng"; có kết quả thì đổi sang thẻ "Cách đọc" của kết quả (`HELP["<trang>-kq"]`, hàm `setHelpResult`): Chọn ngày, Hỏi một việc. Các môn chuyên sâu có kết quả thì bỏ thẻ để kết quả lên đầu. Câu hỏi hay gặp ở Xem lá số gấp thành một dòng, form hiện ngay màn hình đầu.
+- **Bấm lại mục đang mở trên menu** thì về màn nhập của trang đó (trước đây không có gì xảy ra vì hash không đổi).
+- **Chọn ngày**: màn hẹp mở sẵn lịch Từng tháng (ô ngày to, dễ chạm), màn rộng mở Cả năm. Nhãn trong thẻ một ngày dùng lời thường: "Hợp việc này vì có", "Kỵ việc này vì có" (chú giải vẫn là Nghi, Kỵ), "Tháng cưới theo tục: Tính theo tuổi Cô dâu: tháng …". Ô hướng nhà ghi "Lưng nhà quay về hướng nào".
+- **Bát Tự**: dòng tóm tắt và thẻ năm đọc can chi bằng tiếng Việt kèm chữ Hán ("Năm 2026 Bính Ngọ 丙午 … đại vận đang đi Giáp Thân 甲申"), số lẻ viết kiểu Việt (2,5 tháng); hàng Đại vận cuộn sẵn tới vận đang đi.
+- **Hỏi một việc (Mai Hoa)**: dòng mô tả bằng lời thường; kết quả thành bảng từng dòng (Quẻ chủ, Quẻ biến, Thể, Dụng, Thể và Dụng, Vạch động, Quẻ hỗ), mỗi dòng có chú giải; bản chữ đầy đủ của CLI gấp lại. Trang vẫn không nói tốt xấu.
+- **Sổ vận mệnh** trong Xem lá số: mỗi mục lớn là một khối gấp, đóng sẵn (`renderMd(md, true)`); trang môn Sổ vận mệnh vẫn mở hết.
+- **Chữ và vùng chạm**: ô nhập 16px trở lên (iOS không tự phóng trang khi chạm ô); nút "i" to theo cỡ chữ và vùng chạm rộng hơn hình vẽ 12px mỗi phía; các dòng gấp cao hơn. Chữ to, chữ rất to: nhãn bốn trụ Bát Tự xuống hàng thay vì đè nhau, lịch Cả năm còn một cột, ô lịch tháng xếp điểm xuống dòng riêng, dòng nhập người xếp dọc, mã dài trong Sổ vận mệnh tự ngắt (hết tràn ngang).
+- **Chú giải**: sửa 13 câu lời thường cho sát lời sách hơn (Thân, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Tam Thai, Bát Tọa, Thể, Dụng, Quẻ hỗ, Cần xem lại, Giờ hoàng đạo, Tam Tai). Nhãn "Xem thêm theo sách" đổi thành "Xem chi tiết", ở Từ điển là "Chi tiết: … · Nguồn: …", vì phần này là chú giải kỹ thuật của KHK chứ không phải nguyên lời sách.
+
 ## Chữ Hán: chạm để xem âm và nghĩa
 
 Chữ Hán trên trang (can chi ở bốn trụ và đại vận, tên quẻ, tiết khí, chữ lớn đầu trang, tên sách…) chạm vào, hoặc rê chuột trên máy tính, là hiện thẻ nhỏ: chữ, âm Hán Việt, nghĩa ngắn; cụm có nghĩa riêng (立春, 七殺, 未濟…) hiện nghĩa cả cụm rồi từng chữ. Esc hoặc chạm ra ngoài để đóng.
@@ -146,7 +157,7 @@ Chữ Hán trên trang (can chi ở bốn trụ và đại vận, tên quẻ, ti
 - Dữ liệu và mã ở `static/han.js`: `HAN_GROUPS` (khoảng 340 chữ, xếp theo nhóm) và `HAN_WORDS` (khoảng 70 cụm). Trang `hom-nay.html` cũng nạp tệp này.
 - Chỉ giải nghĩa **chữ** theo tự điển Hán Việt thông dụng, không luận cát hung. Âm đọc phải khớp `web/han_viet.py` và bảng tên của các skill (tiết khí, tên quẻ, lục thân, lục thần); `web/tests/test_han.py` giữ điều đó.
 - Chữ chưa có trong bảng thì để nguyên. Câu trích cổ văn (`blockquote`) không gắn; chuỗi lẫn chữ lạ chỉ gắn các cụm có nghĩa riêng như tên sách.
-- Chữ nằm trong nút hay liên kết (ô trang chủ, ô chọn việc) không mở thẻ vì chạm vào đó là làm việc khác: ô trang chủ ghi nhỏ âm đọc bên phải, các chỗ còn lại có `title` khi rê chuột.
+- Chữ nằm trong nút hay liên kết (ô trang chủ, ô chọn việc) không mở thẻ vì chạm vào đó là làm việc khác: ô trang chủ ghi nhỏ âm đọc bên phải (màn rộng; màn hẹp ẩn đi để nhường chỗ cho dòng giải thích), các chỗ còn lại có `title` khi rê chuột.
 - Thuật ngữ đã có chú giải ⓘ mà kèm chữ Hán (chip thần sát ở Chọn ngày) thì thẻ chú giải thêm một dòng âm đọc và nghĩa từng chữ.
 - Trang Từ điển có mục "Chữ Hán" in toàn bộ bảng theo nhóm, ô tìm lọc theo chữ, âm hoặc nghĩa.
 - Tên lớp CSS của chữ gắn thẻ là `.hanzi` (lớp `.hz` đã dùng cho dòng hạn ở lá số).
