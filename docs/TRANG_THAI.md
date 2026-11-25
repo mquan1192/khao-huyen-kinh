@@ -1,0 +1,76 @@
+# Trạng thái KHK (web và bản đang chạy)
+
+Cập nhật: 26/11/2026, 00:30 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## 1. Bản đang chạy
+
+| Mục | Giá trị |
+|---|---|
+| Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
+| Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
+| Bản | `main` @ `11e8e196e530fc085355e2037f0cf47f66b4465c` (PR #48) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/11e8e196e530…` |
+| Đưa lên lúc | 26/11/2026, 00:29:45; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `cacde389133e…` (PR #46, chạy từ 25/11 21:22) và `9f8663b37a2c…` |
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/cacde389133e847eae4842b35aab36f7144ea995 /opt/khk/current && systemctl restart khk-web
+```
+
+Các commit trên `main` sau `11e8e19` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+
+Nhật ký vận hành của máy chủ (dịch vụ, cấu hình, việc bảo mật còn mở) nằm ở repo `qhome-homepage`: `docs/CURRENT_STATE.md` và `docs/CHANGELOG.md`.
+
+## 2. Đợt 25–26/11/2026: dễ hiểu cho người mới
+
+Yêu cầu của chủ nhà: người chưa biết gì về thuật số, nhất là người lớn tuổi xem trên điện thoại, vẫn xem và hiểu được; câu chữ ngắn, dễ hiểu.
+
+| PR | Nội dung | Sửa ở đâu |
+|---|---|---|
+| #47 (`8cc3d5e`) | Hướng dẫn cho người mới: menu 6 mục và trang Công cụ khác; nút cỡ chữ Aa (3 mức); thẻ Cách dùng / Cách đọc ở mỗi trang; chỉ từng bước trên lá số (8 bước); chạm một ô để đọc giải thích; chế độ Đọc từng ô; lời thường cho 251 thuật ngữ và 22 sao phụ mới | `web/static/huong-dan.js` (mới), `glossary.js`, `app.js`, `index.html`, `style.css`, `theme-boot.js`, `fx.js`, `fx.css` |
+| #47, lượt soát toàn trang | Thẻ hướng dẫn đổi theo bước đang làm; bấm lại mục menu thì về màn nhập; Chọn ngày mở lịch tháng trên điện thoại, nhãn lời thường; Bát Tự đọc can chi tiếng Việt; Hỏi một việc (Mai Hoa) thành bảng từng dòng; Sổ vận mệnh gấp theo mục; ô nhập 16px, nút "i" dễ chạm; sửa tràn và đè chữ ở cỡ chữ to; sửa 13 câu chú giải | `web/static/app.js`, `chon-ngay.js`, `huong-dan.js`, `glossary.js`, `style.css` |
+| #48 (`11e8e19`) | Sổ vận mệnh viết bằng lời thường: không in mã máy, can chi đọc tiếng Việt kèm chữ Hán, ngày dd/mm/yyyy. JSON giữ nguyên mọi mã | `skills/khk-van-menh/scripts/so_van_menh.py` (hàm `render_md`), `SKILL.md` |
+
+Chi tiết từng thay đổi của web: `web/README.md`, mục "Hướng dẫn cho người mới".
+
+Ranh giới không đổi: không phán, không đoán; không ghép lời sách thành lời phán cho lá số; lớp sao theo sách Việt chỉ ghi vị trí. Bảng giải thích từng ô của lá số không trích lời sách cổ của từng sao; lời sách chỉ nằm ở mục Lời sách của Sổ vận mệnh, kèm câu "không phải lời đoán cho lá số này".
+
+## 3. Kiểm tra đã chạy cho bản `11e8e19`
+
+GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+- `pytest skills sources knowledge web`: 993 passed, 3 skipped.
+- `migration_tools/verify_source.py`: ok.
+- Trình duyệt (Chromium không giao diện; 390 px, 1440 px, chữ to, chữ rất to, nền sáng và tối): 33 mục bấm thử của web và 9 mục của Sổ vận mệnh đều đạt; không lỗi JS, không tràn ngang.
+- Sau khi đưa lên: `khk-web` active, `api/health` 200, `api/mon` không mã trả 401; sáu tệp tĩnh chính khớp repo trên máy chủ và qua Cloudflare; chạy thử phần sinh Sổ vận mệnh trên máy chủ ra đúng bản lời thường.
+
+Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã (em không dùng mật mã gia đình).
+
+## 4. Việc còn mở
+
+| Việc | Ghi chú |
+|---|---|
+| KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
+| KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
+| KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
+| GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
+| Danh sách "Việc khác…" ở Chọn ngày | Hơn 90 việc theo sách, có cả việc triều đình; chưa lọc cho người mới |
+| Ghi chú nguồn | Phần gấp "Ghi chú nguồn" trên web còn mã ở đầu dòng (dành cho người đã quen) |
+
+Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
+
+## 5. Cách đưa một bản mới lên
+
+Cần chủ nhà duyệt trước khi merge và trước khi đưa lên.
+
+1. Chạy đủ kiểm tra ở mục 3, merge PR vào `main`.
+2. Trên máy có repo: `git archive <sha> | ssh <máy chủ> "mkdir /opt/khk/releases/<sha> && tar -x -C /opt/khk/releases/<sha>"`, rồi `chmod -R go-w` thư mục đó.
+3. So mã băm vài tệp với repo.
+4. `ln -sfn /opt/khk/releases/<sha> /opt/khk/current && systemctl restart khk-web`.
+5. Kiểm: `systemctl is-active khk-web`, `curl http://127.0.0.1:8090/api/health`, rồi so tệp tĩnh qua `https://qhome.cloud/khk/`.
+6. Giữ bản trước để quay lại; không xóa bản cũ khi chưa được duyệt.
+7. Ghi lại ở file này và ở `qhome-homepage/docs/CHANGELOG.md`, `CURRENT_STATE.md`.
+
+Không động tới: `homepage`, `almanac-widget`, `homepage-ics`, Cloudflare, crontab, tường lửa, NPM. Mật mã gia đình chỉ nằm trong `/etc/khk/khk.env`, không in ra, không ghi vào Git. Cloudflare có thể cho trình duyệt giữ tệp cũ tới 30 phút.
