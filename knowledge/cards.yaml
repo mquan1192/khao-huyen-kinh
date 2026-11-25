@@ -4,6 +4,7 @@ translation:
   by: Claude (KHK), dịch sát nghĩa
   reviewed: false
   note: Bản dịch chưa được người hiệu đính; khi trích cho người dùng phải giữ nguyên văn Hán bên cạnh.
+  revised: 'Claude (KHK) rà lượt hai ngày 2026-11-25 đối chiếu từng câu với nguyên văn: sửa 12 thẻ, ghi rõ chỗ bản chép khó đọc hoặc có lẽ chép sai; chưa đổi nguyên văn'
 cards:
 - id: tv_tu_vi
   mon: tu_vi
@@ -74,7 +75,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 問天府所主若何？
   quote: 天府屬土，南斗主令第一星也。為財帛之主宰，在斗司福權之宿，會吉皆為富貴之基，定作文昌之論。
-  vi: Thiên Phủ thuộc Thổ, là sao chủ lệnh thứ nhất của Nam Đẩu. Làm chủ tể tài bạch, trên trời là sao giữ phúc quyền; hội cát thì đều là nền phú quý, định luận như Văn Xương.
+  vi: Thiên Phủ thuộc Thổ, là sao chủ lệnh thứ nhất của Nam Đẩu. Làm chủ tể tài bạch, trên trời là sao giữ phúc quyền; hội cát thì đều là nền phú quý, định luận như Văn Xương (dịch tạm).
 - id: tv_thai_am
   mon: tu_vi
   keys:
@@ -84,8 +85,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 問太陰星所主若何？
   quote: 太陰乃水之精，為田宅主，化富，與日為配。天儀表有上弦下弦之用，黃到黑到分勢尚好，虧數定廟樂。
-  vi: Thái Âm là tinh hoa của Thủy, làm chủ Điền Trạch, hóa Phú, sánh đôi với mặt trời. Làm nghi biểu trên trời, có dụng thượng huyền, hạ huyền; (phần sau câu này khó hiểu, dịch tạm:) lúc sáng lúc tối chia
-    thế vẫn tốt, số khuyết thì định ở chỗ miếu lạc.
+  vi: Thái Âm là tinh hoa của Thủy, làm chủ Điền Trạch, hóa Phú, sánh đôi với mặt trời. Làm nghi biểu trên trời, có dụng của thượng huyền, hạ huyền. (Đoạn sau bản chép khó đọc, 黃到黑到 có lẽ là 黃道黑道; dịch tạm:) dù ở hoàng đạo hay hắc đạo, thế phân ra vẫn tốt; trăng khuyết thì định theo miếu, lạc.
 - id: tv_tham_lang
   mon: tu_vi
   keys:
@@ -95,7 +95,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 問貪狼所主若何？
   quote: 貪狼北斗解厄之神，第一星也。屬水，化氣為桃花，為標準，乃主禍福之神。
-  vi: Tham Lang là thần giải ách của Bắc Đẩu, sao thứ nhất. Thuộc Thủy, hóa khí là Đào Hoa, là tiêu chuẩn, là thần chủ họa phúc.
+  vi: Tham Lang là thần giải ách của Bắc Đẩu, sao thứ nhất. Thuộc Thủy, hóa khí là Đào Hoa, làm tiêu chuẩn (dịch tạm), là thần chủ họa phúc.
 - id: tv_cu_mon
   mon: tu_vi
   keys:
@@ -155,8 +155,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 問文昌星所主若何？
   quote: 文昌主科甲，守身命主人幽閑儒雅，清秀魁梧，博文廣記，機變異常，一舉成名，披緋衣紫，福壽雙全。縱四殺沖破不為下賤。
-  vi: Văn Xương chủ khoa giáp; thủ thân mệnh thì người nhàn nhã nho nhã, thanh tú khôi ngô, học rộng nhớ nhiều, cơ biến khác thường, một lần thi đỗ thành danh, áo đỏ áo tía, phúc thọ song toàn. Dù tứ sát
-    xung phá cũng không thành hạ tiện.
+  vi: Văn Xương chủ khoa giáp; thủ thân mệnh thì người nhàn nhã nho nhã, thanh tú khôi ngô, học rộng nhớ nhiều, cơ biến khác thường, một lần thi đỗ thành danh, mặc áo đỏ áo tía (quan phục), phúc thọ song toàn. Dù tứ sát xung phá cũng không thành hạ tiện.
 - id: tv_van_khuc
   mon: tu_vi
   keys:
@@ -166,7 +165,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问文曲星所主若何？
   quote: 文曲属水，北斗第四星也，主科甲文车之宿。其象属水，与文昌同协，吉数最为祥，临身命中作科第之客。
-  vi: Văn Khúc thuộc Thủy, là sao thứ tư của Bắc Đẩu, là sao chủ khoa giáp, văn chương. Tượng thuộc Thủy, cùng hiệp với Văn Xương, là số lành nhất; vào thân mệnh là người đỗ đạt khoa cử.
+  vi: Văn Khúc thuộc Thủy, là sao thứ tư của Bắc Đẩu, là sao chủ khoa giáp, văn chương (bản chép ghi 文车). Tượng thuộc Thủy, cùng hiệp với Văn Xương; gặp số lành thì rất tốt; vào thân mệnh là người đỗ đạt khoa cử.
 - id: tv_ta_phu
   mon: tu_vi
   keys:
@@ -197,8 +196,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问天魁天钺星所主若何？
   quote: 魁钺斗中司科之星，入命坐贵向贵，或得左右吉聚无不富贵。况二星又为上界和合之神，若魁临命，钺守身，更迭相守。
-  vi: Khôi Việt là sao giữ khoa trong Đẩu; vào mệnh thì ngồi quý hướng quý, hoặc được Tả Hữu và sao lành tụ thì không ai không phú quý. Huống hai sao lại là thần hòa hợp ở thượng giới; nếu Khôi tới mệnh,
-    Việt giữ thân, thay nhau cùng giữ.
+  vi: Khôi Việt là sao giữ khoa trong Đẩu; vào mệnh thì ngồi quý hướng quý, hoặc được Tả Hữu và sao lành tụ thì không ai không phú quý. Huống hai sao lại là thần hòa hợp ở thượng giới; nếu Khôi tới mệnh, Việt giữ thân, thay nhau cùng giữ.
 - id: tv_loc_ton
   mon: tu_vi
   keys:
@@ -238,7 +236,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问化权星所主若何？
   quote: 权星掌判生杀之神。守身命科禄相逢出将入相。
-  vi: Quyền là thần nắm việc phán xử sinh sát. Giữ thân mệnh, gặp Khoa Lộc thì ra làm tướng vào làm tướng quốc.
+  vi: Quyền là thần nắm việc phán xử sinh sát. Giữ thân mệnh, gặp Khoa Lộc thì ra ngoài làm tướng, vào triều làm tể tướng (xuất tướng nhập tướng).
 - id: tv_hoa_khoa
   mon: tu_vi
   keys:
@@ -248,7 +246,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问化科星所主若何？
   quote: 科星上界应试，主掌文墨之星。守身命权禄相逢宰臣之贵。
-  vi: Khoa là sao ứng thí ở thượng giới, chủ giữ văn mặc. Giữ thân mệnh, gặp Quyền Lộc thì quý như tể thần.
+  vi: Khoa là sao lo việc thi cử ở thượng giới, chủ giữ văn mặc. Giữ thân mệnh, gặp Quyền Lộc thì quý như bậc tể thần.
 - id: tv_hoa_ky
   mon: tu_vi
   keys:
@@ -288,7 +286,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问火星所主若何？
   quote: 火星乃南斗浮星也。
-  vi: Hỏa Tinh là sao phù (phụ) của Nam Đẩu.
+  vi: Hỏa Tinh là sao nổi (phù tinh) của Nam Đẩu.
 - id: tv_linh_tinh
   mon: tu_vi
   keys:
@@ -309,7 +307,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问天空地劫所主若何？
   quote: 希夷先生曰：二星守身命，遇吉则吉，遇凶则凶。如四杀冲照，轻者下贱，重者六畜之命。
-  vi: 'Hi Di tiên sinh nói: hai sao giữ thân mệnh, gặp lành thì lành, gặp dữ thì dữ. Nếu tứ sát xung chiếu, nhẹ thì hạ tiện, nặng thì là mệnh lục súc.'
+  vi: 'Hi Di tiên sinh nói: hai sao giữ thân mệnh, gặp lành thì lành, gặp dữ thì dữ. Nếu tứ sát xung chiếu, nhẹ thì hạ tiện, nặng thì là mệnh như lục súc.'
 - id: tv_thien_hinh
   mon: tu_vi
   keys:
@@ -329,7 +327,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问天姚星所主若何？
   quote: 天姚守身命，心性阴毒，多疑恐、善颜色、风流多婢、主淫。入庙旺主富贵多奴，居亥有学识。
-  vi: Thiên Diêu giữ thân mệnh thì tâm tính âm độc, đa nghi hay sợ, khéo lấy lòng bằng vẻ mặt, phong lưu nhiều tì thiếp, chủ dâm. Nhập miếu vượng thì chủ phú quý nhiều tôi tớ; ở Hợi thì có học thức.
+  vi: Thiên Diêu giữ thân mệnh thì tâm tính âm độc, đa nghi hay sợ, khéo về sắc mặt, dáng vẻ, phong lưu nhiều nữ tì, chủ dâm. Nhập miếu vượng thì chủ phú quý nhiều tôi tớ; ở Hợi thì có học thức.
 - id: bt_thuong_quan
   mon: bat_tu
   keys:
@@ -349,8 +347,7 @@ cards:
   page: 淵海子平
   locator: 论食神
   quote: 食神者，生我财神之谓也；如甲属木，丙属火，名盗气，故谓之『食神』。何也？殊不知丙能生我戊土中食丙之戊财，故以此名之也。
-  vi: Thực Thần là thần sinh tài cho ta; như Giáp thuộc Mộc, Bính thuộc Hỏa, gọi là đạo khí (tiết khí), nên gọi là Thực Thần. Vì sao? (dịch thoát:) Vì Bính sinh được Mậu Thổ, mà Mậu là tài của ta, nên đặt
-    tên như vậy.
+  vi: Thực Thần là thần sinh tài cho ta; như Giáp thuộc Mộc, Bính thuộc Hỏa, gọi là đạo khí (tiết khí), nên gọi là Thực Thần. Vì sao? (dịch thoát:) Vì Bính sinh được Mậu Thổ, mà Mậu là tài của ta, nên đặt tên như vậy.
 - id: bt_chinh_tai
   mon: bat_tu
   keys:
@@ -380,8 +377,7 @@ cards:
   page: 淵海子平
   locator: 论七杀
   quote: 夫七杀者，亦名偏官，喜身旺合杀、喜制伏、喜阳刃；忌身弱、忌见财，生忌无制。身旺有气为偏官，身弱无制为七杀。
-  vi: Thất Sát còn gọi là Thiên Quan; mừng thân vượng hợp sát, mừng có chế phục, mừng Dương Nhận; kỵ thân nhược, kỵ gặp tài, kỵ không có chế. Thân vượng có khí là Thiên Quan, thân nhược không chế là Thất
-    Sát.
+  vi: Thất Sát còn gọi là Thiên Quan; mừng thân vượng hợp sát, mừng có chế phục, mừng Dương Nhận; kỵ thân nhược, kỵ gặp tài, kỵ không có chế (bản chép ghi 生忌無制). Thân vượng có khí là Thiên Quan, thân nhược không chế là Thất Sát.
 - id: bt_chinh_an
   mon: bat_tu
   keys:
@@ -391,8 +387,7 @@ cards:
   page: 淵海子平
   locator: 论印綬
   quote: 所谓印？生我者，即印綬也，经曰：『有官无印，即非真官；有印无官，反成其福。』何以言之？大抵人生得物以相助相生相养，使我得万物之见成，岂不妙乎；故主人多智虑，兼丰厚。
-  vi: 'Thế nào là Ấn? Cái sinh ra ta tức là Ấn thụ. Kinh nói: ''Có quan không ấn thì chẳng phải quan thật; có ấn không quan lại thành phúc.'' Vì sao nói vậy? Đại để người đời được vật giúp, sinh, nuôi mình,
-    khiến ta có sẵn muôn vật, há chẳng tốt sao; nên chủ người nhiều trí lo, lại phong hậu.'
+  vi: 'Thế nào là Ấn? Cái sinh ra ta tức là Ấn thụ. Kinh nói: ''Có quan không ấn thì chẳng phải quan thật; có ấn không quan lại thành phúc.'' Vì sao nói vậy? Đại để người đời được vật giúp, sinh, nuôi mình, khiến ta có sẵn muôn vật, há chẳng tốt sao; nên chủ người nhiều trí lo, lại phong hậu.'
 - id: bt_thien_an
   mon: bat_tu
   keys:
@@ -422,8 +417,7 @@ cards:
   page: 淵海子平
   locator: 论阳刃
   quote: 夫阳刃者，号天上之凶星，作人间之恶杀，以禄前一位是也；如甲禄在寅，卯为阳刃。喜偏官七杀，喜印綬；忌反吟伏吟，忌魁罡，忌三合。
-  vi: Dương Nhận được gọi là hung tinh trên trời, làm ác sát ở nhân gian, là ngôi đứng trước Lộc một vị; như Giáp lộc ở Dần thì Mão là Dương Nhận. Mừng Thiên Quan Thất Sát, mừng Ấn thụ; kỵ phản ngâm phục
-    ngâm, kỵ Khôi Cương, kỵ tam hợp.
+  vi: Dương Nhận được gọi là hung tinh trên trời, làm ác sát ở nhân gian, là ngôi đứng trước Lộc một vị; như Giáp lộc ở Dần thì Mão là Dương Nhận. Mừng Thiên Quan Thất Sát, mừng Ấn thụ; kỵ phản ngâm phục ngâm, kỵ Khôi Cương, kỵ tam hợp.
 - id: bt_nguyet_lenh
   mon: bat_tu
   keys:
@@ -443,7 +437,7 @@ cards:
   page: 淵海子平
   locator: 论大运
   quote: 夫大运者，以天干曰『五运』，地支曰『六气』，故名『范气』。子平之法，大运看支，岁君看干，交运同接木。
-  vi: 'Đại vận thì thiên can gọi là ''ngũ vận'', địa chi gọi là ''lục khí'', nên gọi là ''phạm khí''. Phép Tử Bình: đại vận xem chi, tuế quân xem can, giao vận như nối cây.'
+  vi: 'Đại vận thì thiên can gọi là ''ngũ vận'', địa chi gọi là ''lục khí'', nên gọi là ''phạm khí'' (chữ 范 ở bản chép, nghĩa chưa rõ). Phép Tử Bình: đại vận xem chi, tuế quân xem can, giao vận như nối cây.'
 - id: bt_ty_kien
   mon: bat_tu
   keys:
@@ -464,4 +458,3 @@ cards:
   locator: 基础 (lấy Giáp làm ví dụ)
   quote: 见戊：为偏财、偏妻、偏妾，剋子。
   vi: '(Giáp) gặp Mậu: là Thiên Tài, là vợ lẽ, thiếp, khắc con.'
-
