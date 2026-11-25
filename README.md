@@ -30,7 +30,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources
 
 ## Web và API nhúng
 
-`web/`: máy chủ Python thuần (không cần cài thêm) gồm API JSON cho 8 môn, web một trang và đoạn nhúng một dòng `<script>`. API chỉ gọi các CLI ở trên, kết quả trùng khớp CLI.
+`web/`: máy chủ Python thuần (không cần cài thêm) gồm API JSON cho 8 môn, chọn ngày và lịch vạn niên dạng lịch tháng, web một trang và đoạn nhúng một dòng `<script>`. API chỉ gọi các CLI ở trên, kết quả trùng khớp CLI.
 
 ```bash
 python web/server.py   # http://127.0.0.1:8787

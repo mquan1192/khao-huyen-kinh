@@ -127,6 +127,7 @@ select option { background: #fffcf4; color: #221e18; }
 #home:not([hidden]) .tile { animation: tile-in .7s var(--ease) both; }
 #home:not([hidden]) .tile:nth-child(2) { animation-delay: .09s; }
 #home:not([hidden]) .tile:nth-child(3) { animation-delay: .18s; }
+#home:not([hidden]) .tile:nth-child(4) { animation-delay: .27s; }
 @keyframes bloom { from { opacity: 0; transform: scale(.72) rotate(-24deg); } }
 @keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
 
@@ -208,6 +209,8 @@ svg.fx-tam .x { stroke: var(--violet); stroke-dasharray: .02 .02; stroke-dashoff
 .cn-grid .d.lv-rat-hop { box-shadow: 0 0 14px -4px var(--lv); }
 .cn-grid .d.today { box-shadow: inset 0 0 0 1.5px var(--ink); animation: today 2.2s ease-in-out infinite alternate; }
 @keyframes today { to { box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 16px 1px var(--g-glow); } }
+.lv-grid .d.sel { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 22px -6px var(--g-glow); animation: none; }
+.lv-grid .m-hd { box-shadow: 0 0 8px var(--g-glow); }
 .sw { box-shadow: 0 0 10px -1px var(--lv); }
 .cn-day .badge { background: color-mix(in srgb, var(--lv) 12%, transparent); box-shadow: 0 0 30px -8px var(--lv), inset 0 1px 0 var(--g-hi); }
 .cn-day .badge b { text-shadow: 0 0 20px color-mix(in srgb, var(--lv) 60%, transparent); }

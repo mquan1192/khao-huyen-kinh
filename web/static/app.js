@@ -174,7 +174,7 @@ async function boot() {
   if (!list.ok) { if (list.error && list.error.code === "UNAUTHORIZED") return showAuth(); return showError($("result"), list); }
   MON = list.mon;
   const nav = $("nav");
-  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"));
+  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"));
   for (const m of MON) nav.append(h("a", { href: `#${m.key}`, "data-key": m.key }, m.ten));
   window.addEventListener("hashchange", route);
   route();
@@ -250,6 +250,7 @@ function route() {
   if (key === "") return showHome();
   if (key === "la-so") return showLaSo();
   if (key === "chon-ngay") return showChonNgay();
+  if (key === "lich-van-nien") return showLich();
   if (key === "tu-dien") return showTuDien();
   const mon = MON.find((m) => m.key === key) || MON[0];
   current = mon;

@@ -26,6 +26,9 @@ const GLOSS_ROWS = [
   ["Lịch", "Lập Xuân", "Tiết đầu năm (khoảng 4/2 dương lịch): trụ năm Bát Tự đổi tại đây, không phải ở Tết.", LI],
   ["Lịch", "Canh giờ", "Một ngày chia 12 giờ theo 12 chi, mỗi giờ 2 tiếng; giờ Tý từ 23:00 đến 00:59.", LI, "Giờ Tý"],
   ["Lịch", "Ngũ hành", "Năm hành Mộc, Hỏa, Thổ, Kim, Thủy, sinh khắc lẫn nhau; mỗi can chi thuộc một hành.", UH],
+  ["Lịch", "Lịch vạn niên", "Lịch tra từng ngày: dương lịch, âm lịch, can chi, tiết khí, trực, thần hoàng đạo, giờ hoàng đạo. Chỉ ghi ngày ấy có gì, không chọn ngày thay.", "KHK"],
+  ["Lịch", "Âm lịch", "Lịch theo tuần trăng: mùng 1 là ngày không trăng, năm nhuận có 13 tháng. KHK tính theo giờ Việt Nam nên đôi khi lệch một ngày so với lịch Trung Quốc.", LI],
+  ["Lịch", "Giao tiết", "Ngày có một tiết khí rơi vào. Can chi tháng đổi từ đúng giờ ấy; KHK xét tháng của ngày lúc 12 giờ, lịch in thường tính cả ngày theo tháng mới.", LI, "Ngày giao tiết"],
   ["Lịch", "Tuổi mụ", "Tuổi tính theo âm lịch: năm xem trừ năm sinh âm lịch rồi cộng 1.", TV],
   // ----- Tử Vi: cung -----
   ["Tử Vi", "Mệnh", "Cung gốc của lá số, an theo tháng và giờ sinh; xem bản thân, tính cách, căn bản cả đời.", TS],
@@ -227,6 +230,8 @@ const GLOSS_ROWS = [
   ["Chọn ngày", "Kim Lâu", "Tuổi mụ chia 9 dư 1, 3, 6, 8 thì phạm (Thân, Thê, Tử, Súc). Cưới xét tuổi cô dâu, làm nhà xét tuổi chủ nhà.", TV],
   ["Chọn ngày", "Mượn tuổi", "Chủ nhà phạm tuổi thì nhờ người không phạm đứng lễ động thổ thay; ngày chọn theo tuổi người đó.", TV, "Người mượn tuổi"],
   ["Chọn ngày", "Giờ hoàng đạo", "Sáu giờ trong ngày có thần tốt (Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh), an theo chi ngày.", HK],
+  ["Chọn ngày", "Ngày hoàng đạo", "Mỗi ngày ứng một trong 12 thần: Thanh Long khởi theo tháng tiết (tháng Dần, Thân ở ngày Tý…) rồi đi thuận 12 chi. Ngày gặp sáu thần tốt gọi là hoàng đạo.", HK, "Thần ngày"],
+  ["Chọn ngày", "Thần sát trong ngày", "Các thần sát mà sách an cho ngày ấy theo tháng, mùa và can chi ngày. Tốt hay xấu còn tùy việc, xem ở mục Chọn ngày.", HK],
   ["Chọn ngày", "Tam Nương", "Sáu ngày âm lịch 3, 7, 13, 18, 22, 27 mỗi tháng; dân gian tránh việc lớn.", TV, "Ngày kỵ dân gian"],
   ["Chọn ngày", "Nguyệt Kỵ", "Ba ngày âm lịch 5, 14, 23 mỗi tháng; dân gian tránh xuất hành, khởi sự.", TV],
   ["Chọn ngày", "Nên tránh mặt", "Người ở vai phụ có tuổi xung với ngày: không đổi điểm của ngày, chỉ nên vắng mặt lúc làm lễ.", TV],
@@ -253,7 +258,7 @@ const GLOSS_SPOTS = [
   ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
-  ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]",
+  ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]", ".lv-day .badge",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -264,7 +269,7 @@ function glossText(el) {
   return "";
 }
 // Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".bt [data-gloss], .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+const GLOSS_INLINE = ".bt [data-gloss], .lv-day .badge, .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
 function glossAttach(root) {
   for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;

@@ -57,6 +57,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hom_nay as H
 import xem_ngay as X  # noqa: E402
+import lich_thang as L  # noqa: E402
 import khk_api as A  # noqa: E402
 
 mimetypes.add_type("font/woff2", ".woff2")
@@ -64,7 +65,7 @@ mimetypes.add_type("font/woff2", ".woff2")
 STATIC = HERE / "static"
 API_VERSION = "1"
 # API ghép nhiều môn (không phải một CLI): tên → hàm build(payload, run).
-COMPOSITE = {"xem-ngay": X.build}
+COMPOSITE = {"xem-ngay": X.build, "lich-thang": L.build}
 
 
 class Config:

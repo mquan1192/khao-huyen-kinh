@@ -336,7 +336,7 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .cn-grid .d.lv-rat-hop { background: color-mix(in srgb, var(--lv) 46%, transparent); font-weight: 600; }
 .cn-grid .d.today { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .cn-grid .d.folk::before { content: ""; position: absolute; left: 3px; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--son); }
-.cn-grid.big { padding: 20px; }
+.cn-grid.big { padding: 20px; font-family: "KHK Sans", "Segoe UI", system-ui, sans-serif; } /* .big còn là lớp chữ Hán: lịch dùng chữ thường */
 .cn-grid.big .days { gap: 8px; }
 .cn-grid.big .d { aspect-ratio: auto; min-height: 68px; align-items: stretch; padding: 8px; justify-content: space-between; }
 .cn-grid.big .sd { font-size: 17px; font-weight: 600; }
@@ -355,6 +355,34 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .cn-day dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
 .chip.hd.both { border-color: var(--gold); font-weight: 600; }
 .chip.hd.off { color: var(--faint); text-decoration: line-through; border-style: dashed; }
+
+/* ---------- Lịch vạn niên ---------- */
+.lv-nav { display: flex; align-items: center; gap: 10px; }
+.lv-nav select { flex: 1 1 0; min-width: 0; }
+.lv-nav input { flex: 0 0 92px; width: 92px; text-align: center; }
+.lv-nav button { flex: none; }
+.lv-nav .lv-now { margin-left: 6px; }
+.lv-sum { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+.lv-sum .tk { color: var(--jade); }
+.lv-grid .d { color: var(--ink); background: none; }
+.lv-grid.big .d { min-height: 76px; }
+.lv-grid .d.sun .sd { color: var(--son); }
+.lv-grid .ld.key { color: var(--gold); font-weight: 600; }
+.lv-grid .cz { font-size: 11px; line-height: 1.2; color: var(--faint); white-space: nowrap; overflow: hidden; }
+.lv-grid .d.sel { background: color-mix(in srgb, var(--gold) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.lv-grid .lvm { position: absolute; top: 9px; right: 8px; display: flex; gap: 3px; }
+.m-hd, .m-tk, .m-fk { display: block; width: 6px; height: 6px; flex: none; }
+.m-hd { border-radius: 50%; background: var(--gold); }
+.m-tk { background: var(--jade); transform: rotate(45deg); }
+.m-fk { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--son); }
+.lv-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+.lv-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.lv-day { --lv: var(--faint); }
+.lv-day.is-hd { --lv: var(--gold); }
+.lv-day .badge { min-width: 104px; }
+.lv-day .badge b { font-size: 20px; line-height: 1.25; white-space: nowrap; }
+.lv-day .lv-alt { margin: 24px 0 0; }
+.lv-day .lv-more { margin: 24px 0 0; font-size: 15px; }
 
 /* ---------- Chú giải (nút i) và Từ điển ---------- */
 button.gl, button.gl:not(.theme-btn) { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 6px;
@@ -400,6 +428,14 @@ body.embed .hero { display: none; }
   .cn-grid.big .d { min-height: 56px; padding: 5px; }
   .cn-grid.big .sd { font-size: 14.5px; }
   .cn-grid.big .sc { right: 5px; bottom: 4px; }
+  .lv-nav { gap: 8px; flex-wrap: wrap; }
+  .lv-nav select { flex-basis: 96px; }
+  .lv-nav input { flex-basis: 84px; width: 84px; }
+  .lv-nav .lv-now { margin-left: 0; flex: 1 1 100%; }
+  .lv-grid.big .d { min-height: 58px; }
+  .lv-grid .cz { display: none; }
+  .lv-grid .lvm { top: 6px; right: 5px; gap: 2px; }
+  .m-hd, .m-tk, .m-fk { width: 5px; height: 5px; }
   .person { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
   .person select { grid-column: 1 / 3; }
   .person .del { grid-column: 3; grid-row: 1; }
