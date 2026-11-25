@@ -11,6 +11,7 @@ const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK =
 // [nhóm, thuật ngữ, giải nghĩa, nguồn, (tên khác…)]
 const GLOSS_ROWS = [
   // ----- Các môn -----
+  ["Môn", "Chữ Hán", "Chạm vào chữ Hán trên trang để xem âm Hán Việt và nghĩa ngắn của chữ. Chỉ giải nghĩa chữ, không luận tốt xấu. Bảng đầy đủ ở cuối trang Từ điển.", "tự điển Hán Việt thông dụng", "Hán tự"],
   ["Môn", "Tử Vi Đẩu Số", "Lập lá số 12 cung từ năm, tháng, ngày, giờ sinh âm lịch, an chính tinh, phụ tinh, tứ hóa để xem cả đời và từng vận.", TS, "Tử Vi"],
   ["Môn", "Bát Tự", "Bốn trụ can chi của năm, tháng, ngày, giờ sinh (8 chữ); xét ngũ hành, thập thần quanh can ngày.", UH, "Bát Tự (Tử Bình)", "Tử Bình", "Tứ Trụ"],
   ["Môn", "Lục Hào", "Gieo 6 hào thành quẻ, gắn can chi (nạp giáp), lục thân, lục thần rồi xét theo ngày tháng gieo.", TB, "Dịch bốc"],
@@ -302,7 +303,11 @@ function glossOpen(btn) {
   const t = document.createElement("strong"); t.className = "serif"; t.textContent = e.term.replace(/ \((sao|Bát Tự|thần)\)$/, "");
   const d = document.createElement("p"); d.textContent = e.def;
   const s = document.createElement("small"); s.textContent = `Nguồn: ${e.src}`;
-  el.append(t, d, s);
+  // Thuật ngữ có kèm chữ Hán: thêm một dòng âm đọc và nghĩa từng chữ (han.js).
+  const host = btn.classList.contains("gl") ? btn.parentElement : btn;
+  const hz = typeof hanLine === "function" && host ? hanLine((host.querySelector(".han") || host).textContent) : null;
+  el.append(t, d, ...(hz ? [hz] : []), s);
+  if (typeof hanClose === "function") hanClose();
   document.body.append(el);
   const r = btn.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 24);
   el.style.width = w + "px";
@@ -325,6 +330,16 @@ window.addEventListener("resize", glossClose);
 new MutationObserver(() => { clearTimeout(glossAttach.t); glossAttach.t = setTimeout(() => glossAttach(document.querySelector("main")), 60); })
   .observe(document.documentElement, { childList: true, subtree: true });
 
+// Mục "Chữ Hán" của trang Từ điển: mỗi ô một chữ và âm đọc; chạm vào chữ để xem nghĩa (han.js lo phần thẻ).
+function hanDict(s) {
+  if (typeof HAN_GROUPS === "undefined") return "";
+  const groups = HAN_GROUPS.map(([g, rows]) => [g, rows.filter(([c, r, m]) => !s || c === s || `${r} ${m}`.toLowerCase().includes(s))]).filter(([, rows]) => rows.length);
+  if (!groups.length) return "";
+  return h("section", { class: "card dict-group dict-han" }, h("h3", { class: "serif" }, "Chữ Hán"),
+    groups.map(([g, rows]) => h("div", { class: "hz-group" }, h("h4", {}, g),
+      h("div", { class: "hz-grid" }, rows.map(([c, r]) => h("span", { class: "hz-cell" }, h("b", { class: "han" }, c), h("small", {}, r)))))));
+}
+
 // Trang Từ điển: tra nhanh toàn bộ thuật ngữ theo nhóm.
 function showTuDien() {
   current = null;
@@ -346,7 +361,7 @@ function showTuDien() {
       if (!rows.length) return null;
       return h("section", { class: "card dict-group" }, h("h3", { class: "serif" }, g),
         h("dl", {}, rows.flatMap(([, term, def, src]) => [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")), h("dd", {}, def, h("small", {}, ` · ${src}`))])));
-    }).filter(Boolean));
+    }).filter(Boolean), hanDict(s));
   };
   q.addEventListener("input", draw);
   draw();

@@ -222,6 +222,10 @@ svg.fx-tam .x { stroke: var(--violet); stroke-dasharray: .02 .02; stroke-dashoff
 @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
 .gl-t { transition: text-decoration-color .2s ease, text-shadow .2s ease; }
 .gl-t:hover, .gl-t[aria-expanded="true"] { text-shadow: 0 0 14px var(--g-glow); }
+.hanzi { transition: color .2s ease, text-shadow .2s ease; }
+.hanzi:hover, .hanzi[aria-expanded="true"] { text-shadow: 0 0 14px var(--g-glow); }
+.hz-cell { background: var(--field); transition: border-color .25s ease; }
+.hz-cell:hover { border-color: var(--g-line); }
 
 /* ---------- Thẻ Hôm nay ---------- */
 .hn { gap: 14px; }
