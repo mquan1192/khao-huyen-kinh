@@ -11,6 +11,7 @@
 <script src="fx.js" defer></script>
 <script src="chon-ngay.js" defer></script>
 <script src="lich.js" defer></script>
+<script src="han.js" defer></script>
 <script src="glossary.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -48,15 +49,15 @@
       <p class="hint" id="home-today"></p>
     </div>
     <nav class="tiles" aria-label="Mục chính">
-      <a class="tile" href="#la-so"><span class="glyph" aria-hidden="true">命</span><strong class="serif">Xem lá số</strong></a>
-      <a class="tile" href="#chon-ngay"><span class="glyph" aria-hidden="true">擇</span><strong class="serif">Chọn ngày</strong></a>
-      <a class="tile" href="#lich-van-nien"><span class="glyph" aria-hidden="true">曆</span><strong class="serif">Xem lịch</strong></a>
-      <a class="tile" href="#mai-hoa"><span class="glyph" aria-hidden="true">卦</span><strong class="serif">Hỏi một việc</strong></a>
+      <a class="tile" href="#la-so"><span class="glyph" aria-hidden="true">命</span><strong class="serif">Xem lá số</strong><small class="tile-han">Mệnh</small></a>
+      <a class="tile" href="#chon-ngay"><span class="glyph" aria-hidden="true">擇</span><strong class="serif">Chọn ngày</strong><small class="tile-han">Trạch</small></a>
+      <a class="tile" href="#lich-van-nien"><span class="glyph" aria-hidden="true">曆</span><strong class="serif">Xem lịch</strong><small class="tile-han">Lịch</small></a>
+      <a class="tile" href="#mai-hoa"><span class="glyph" aria-hidden="true">卦</span><strong class="serif">Hỏi một việc</strong><small class="tile-han">Quái</small></a>
     </nav>
     <section id="guide" class="card guide" aria-labelledby="guide-title" hidden>
       <h2 id="guide-title" class="serif">Cách dùng</h2>
       <ul>
-        <li>Chạm vào chữ gạch chấm để xem nghĩa, hoặc mở <a href="#tu-dien">Từ điển</a>.</li>
+        <li>Chạm vào chữ gạch chấm hoặc chữ Hán để xem nghĩa, hoặc mở <a href="#tu-dien">Từ điển</a>.</li>
         <li>Trên lịch chọn ngày, ô càng đậm càng hợp. Chạm một ngày để xem giờ tốt.</li>
         <li>Ngày sinh đã nhập chỉ lưu trên máy này.</li>
       </ul>
@@ -67,7 +68,7 @@
   <section id="panel">
     <div class="hero">
       <div><h1 id="mon-title"></h1><p id="mon-desc" class="hint"></p></div>
-      <span class="glyph-big glyph" id="mon-glyph" aria-hidden="true"></span>
+      <span class="glyph-big glyph" id="mon-glyph"></span>
     </div>
     <form id="form" class="card" autocomplete="off"></form>
     <div id="result" aria-live="polite"></div>

@@ -113,6 +113,18 @@ Lịch không phán ngày tốt xấu cho việc nào; cuối thẻ ngày có l�
 
 Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện một câu giải nghĩa kèm sách nguồn, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, bốn trụ, chip) thì chữ có gạch chấm và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js` (`GLOSS_ROWS`): chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
+## Chữ Hán: chạm để xem âm và nghĩa
+
+Chữ Hán trên trang (can chi ở bốn trụ và đại vận, tên quẻ, tiết khí, chữ lớn đầu trang, tên sách…) chạm vào, hoặc rê chuột trên máy tính, là hiện thẻ nhỏ: chữ, âm Hán Việt, nghĩa ngắn; cụm có nghĩa riêng (立春, 七殺, 未濟…) hiện nghĩa cả cụm rồi từng chữ. Esc hoặc chạm ra ngoài để đóng.
+
+- Dữ liệu và mã ở `static/han.js`: `HAN_GROUPS` (khoảng 340 chữ, xếp theo nhóm) và `HAN_WORDS` (khoảng 70 cụm). Trang `hom-nay.html` cũng nạp tệp này.
+- Chỉ giải nghĩa **chữ** theo tự điển Hán Việt thông dụng, không luận cát hung. Âm đọc phải khớp `web/han_viet.py` và bảng tên của các skill (tiết khí, tên quẻ, lục thân, lục thần); `web/tests/test_han.py` giữ điều đó.
+- Chữ chưa có trong bảng thì để nguyên. Câu trích cổ văn (`blockquote`) không gắn; chuỗi lẫn chữ lạ chỉ gắn các cụm có nghĩa riêng như tên sách.
+- Chữ nằm trong nút hay liên kết (ô trang chủ, ô chọn việc) không mở thẻ vì chạm vào đó là làm việc khác: ô trang chủ ghi nhỏ âm đọc bên phải, các chỗ còn lại có `title` khi rê chuột.
+- Thuật ngữ đã có chú giải ⓘ mà kèm chữ Hán (chip thần sát ở Chọn ngày) thì thẻ chú giải thêm một dòng âm đọc và nghĩa từng chữ.
+- Trang Từ điển có mục "Chữ Hán" in toàn bộ bảng theo nhóm, ô tìm lọc theo chữ, âm hoặc nghĩa.
+- Tên lớp CSS của chữ gắn thẻ là `.hanzi` (lớp `.hz` đã dùng cho dòng hạn ở lá số).
+
 ## Lá số: chế độ Gọn và Đủ sao
 
 Trên lá số Tử Vi có nút chuyển **Gọn / Đủ sao** (trình duyệt nhớ lựa chọn). Gọn chỉ hiện chính tinh và phụ tinh chính. Đủ sao hiện thêm tạp diệu, vòng Bác Sĩ, Mệnh chủ, Thân chủ (`chart.palaces[].minor_stars`). Nhãn Tuần, Triệt luôn hiện ở góc cung. Trang này gọi API với `vn_stars: true`; sao theo sách Việt (không có bài an trong Toàn Thư) mang dấu ᵛ, hai vòng Bác Sĩ và Thái Tuế nằm ở dòng riêng cuối cung.

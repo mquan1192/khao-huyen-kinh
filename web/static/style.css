@@ -397,6 +397,34 @@ button.gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gl-pop strong { display: block; font-size: 16px; margin-bottom: 6px; }
 .gl-pop p { margin: 0 0 8px; }
 .gl-pop small { color: var(--faint); font-size: 12.5px; }
+
+/* Chữ Hán chạm được (han.js): chạm hoặc rê chuột để xem âm Hán Việt và nghĩa */
+.hanzi { cursor: help; border-radius: 4px; font-family: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; }
+.hanzi:hover, .hanzi[aria-expanded="true"] { color: var(--gold); }
+.hanzi:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+p .hanzi, li .hanzi, td .hanzi, dd .hanzi { text-decoration: underline dotted var(--faint); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.gl-t .hanzi, .hz-cell .hanzi { cursor: inherit; text-decoration: none; color: inherit; }
+.hz-cell .hanzi { cursor: help; }
+.hz-pop { padding: 14px 18px 16px; }
+.hz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 4px; }
+.hz-head .hz-big { font-size: 30px; line-height: 1.15; color: var(--gold); white-space: nowrap; }
+.hz-head .hz-big.long { font-size: 22px; line-height: 1.3; }
+.gl-pop .hz-head strong { margin: 0; font-size: 18px; }
+.hz-pop p { margin: 0; color: var(--muted); }
+.hz-pop dl { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: baseline; }
+.hz-pop dt { font-size: 19px; line-height: 1.2; color: var(--gold); }
+.hz-pop dd { margin: 0; color: var(--muted); }
+.hz-pop dd b { color: var(--ink); font-weight: 600; }
+.hz-pop dd b::after { content: " ·"; color: var(--faint); font-weight: 400; }
+.gl-pop .hz-line { margin: 0 0 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: 13.5px; }
+.hz-line b.han { color: var(--gold); font-weight: 400; font-size: 16px; }
+.tile .tile-han { color: var(--faint); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; }
+.dict-han .hz-group + .hz-group { margin-top: 28px; }
+.dict-han h4 { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+.hz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px; }
+.hz-cell { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border: 1px solid var(--line-soft); border-radius: 10px; }
+.hz-cell b { font-size: 24px; font-weight: 400; line-height: 1.25; }
+.hz-cell small { color: var(--muted); font-size: 12px; text-align: center; }
 .dict { display: grid; gap: 40px; }
 .dict-group h3 { margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); font-size: 22px; }
 .dict-group dl { margin: 0; display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 14px 24px; }
