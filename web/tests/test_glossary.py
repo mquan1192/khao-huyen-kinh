@@ -16,10 +16,11 @@ PROBE = r"""
 const fs = require("fs");
 const src = fs.readFileSync(process.argv[1], "utf8");
 const head = src.slice(0, src.indexOf("// Gắn ⓘ"));
-const out = new Function(head + "; return { rows: GLOSS_ROWS, find: glossFind };")();
+const out = new Function(head + "; return { rows: GLOSS_ROWS, find: glossFind, plain: GLOSS_PLAIN };")();
 const ask = JSON.parse(process.argv[2]);
 console.log(JSON.stringify({
   rows: out.rows,
+  plain: out.plain,
   found: Object.fromEntries(ask.map((q) => [q, (out.find(q) || {}).term || null])),
 }));
 """
@@ -58,3 +59,57 @@ def test_home_has_dismissible_guide():
     assert 'id="guide"' in html and 'id="guide-ok"' in html and 'id="guide-show"' in html and 'href="#tu-dien"' in html
     app = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "GUIDE_KEY" in app and "store.set(GUIDE_KEY" in app
+
+
+# Lời KHK không dùng khi nói với người xem (skills/khk-van-menh: không "chắc chắn", "định mệnh", "không tránh được").
+BANNED = ("chắc chắn", "định mệnh", "không tránh được", "sẽ gặp", "sẽ bị", "số anh", "số chị")
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="cần node")
+def test_every_term_has_plain_line():
+    """Mỗi thuật ngữ có đúng một câu lời thường, ngắn, không phán; thẻ chú giải hiện lời thường trước."""
+    r = subprocess.run(["node", "-e", PROBE, str(JS), "[]"], capture_output=True, text=True, timeout=30, check=True)
+    data = json.loads(r.stdout)
+    terms = {row[1] for row in data["rows"]}
+    plain = data["plain"]
+    assert set(plain) == terms, (terms - set(plain), set(plain) - terms)
+    for term, line in plain.items():
+        assert 10 <= len(line) <= 180, term
+        assert not any(b in line.lower() for b in BANNED), term
+    src = JS.read_text(encoding="utf-8")
+    assert "e.plain" in src and "Xem chi tiết" in src and "GLOSS_PLAIN[term]" in src
+    # Sao phụ trong ô lá số cũng chạm được để xem nghĩa.
+    assert ".tuvi .aux > span" in src
+    for star in ("Tả Phù", "Văn Xương", "Lộc Tồn", "Kình Dương", "Địa Kiếp", "Long Trì", "Thiên Hỷ (sao)", "Tam phương tứ chính"):
+        assert star in terms, star
+
+
+def test_beginner_guide_wired():
+    """Hướng dẫn người mới: nạp đúng thứ tự, menu gọn, nút cỡ chữ, thẻ Cách đọc, bảng giải nghĩa từng ô."""
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert html.index('src="glossary.js"') < html.index('src="huong-dan.js"') < html.index('src="app.js"')
+    assert 'id="text-btn"' in html and 'id="help"' in html and 'class="tile-sub"' in html
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert '"#cong-cu"' in app and "showCongCu" in app and "for (const m of MON) nav.append" not in app
+    assert "setHelp(" in app and "palaceWire(grid, ctx)" in app and '"Đọc từng ô"' in app and "tuviTour(" in app
+    guide = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+    for key in ('"la-so"', '"chon-ngay"', '"chon-ngay-kq"', '"lich-van-nien"', '"tu-dien"', '"mai-hoa"', '"mai-hoa-kq"',
+                "tuvi:", "battu:", "nha:", "so:"):
+        assert key in guide, key
+    # Có kết quả thì đổi thẻ "Cách dùng" thành thẻ "Cách đọc"; Sổ vận mệnh gấp theo mục; bấm lại menu thì về màn nhập.
+    assert "function setHelpResult(" in guide and 'setHelpResult(mon.key)' in app
+    assert 'setHelpResult("chon-ngay")' in (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
+    assert "renderMd(md.text, true)" in app and "ganzhiVi(" in app and 'nav.addEventListener("click"' in app
+    assert "không phải lời đoán" in guide and not any(b in guide.lower() for b in BANNED)
+    boot = (STATIC / "theme-boot.js").read_text(encoding="utf-8")
+    assert '"khk.text"' in boot and "dataset.text" in boot and '"text-scale"' in boot
+    assert '<html lang="vi" class="text-scale">' in html
+    assert "text-scale" not in (STATIC / "hom-nay.html").read_text(encoding="utf-8")  # thẻ nhúng giữ cỡ gốc
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    assert ':root[data-text="to"]' in css and ':root[data-text="rat-to"]' in css
+    # Chữ trong trang to theo nút "Aa"; chỉ đầu trang (tên, hai nút) giữ cỡ cố định.
+    import re
+    fixed = re.findall(r"^([^{\n]*)\{[^}]*font-size: \d+(?:\.\d+)?px", css, re.M)
+    assert all(".seal" in sel or ".brand" in sel or "theme-btn" in sel or ".aa" in sel for sel in fixed), fixed
+    # Ô nhập đủ to để đọc (16px trở lên thì iOS không tự phóng trang khi chạm vào ô).
+    assert re.search(r"^input, select, textarea \{[^}]*font-size: calc\(16px \* var\(--fs\)\)", css, re.M | re.S)

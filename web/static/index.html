@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="text-scale">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,7 @@
 <script src="lich.js" defer></script>
 <script src="han.js" defer></script>
 <script src="glossary.js" defer></script>
+<script src="huong-dan.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,6 +24,10 @@
       <span><strong>Khảo Huyền Kinh</strong><small id="today-line"></small></span>
     </a>
     <span class="spacer"></span>
+    <button type="button" id="text-btn" class="theme-btn text-btn" aria-label="Cỡ chữ: Vừa. Bấm để đổi">
+      <b class="aa" aria-hidden="true">Aa</b>
+      <span id="text-label">Chữ vừa</span>
+    </button>
     <button type="button" id="theme-btn" class="theme-btn" aria-label="Đổi giao diện sáng tối">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <span id="theme-label">Tự động</span>
@@ -49,19 +54,21 @@
       <p class="hint" id="home-today"></p>
     </div>
     <nav class="tiles" aria-label="Mục chính">
-      <a class="tile" href="#la-so"><span class="glyph" aria-hidden="true">命</span><strong class="serif">Xem lá số</strong><small class="tile-han">Mệnh</small></a>
-      <a class="tile" href="#chon-ngay"><span class="glyph" aria-hidden="true">擇</span><strong class="serif">Chọn ngày</strong><small class="tile-han">Trạch</small></a>
-      <a class="tile" href="#lich-van-nien"><span class="glyph" aria-hidden="true">曆</span><strong class="serif">Xem lịch</strong><small class="tile-han">Lịch</small></a>
-      <a class="tile" href="#mai-hoa"><span class="glyph" aria-hidden="true">卦</span><strong class="serif">Hỏi một việc</strong><small class="tile-han">Quái</small></a>
+      <a class="tile" href="#la-so"><span class="glyph" aria-hidden="true">命</span><span class="tile-txt"><strong class="serif">Xem lá số</strong><small class="tile-sub">Tử Vi, Bát Tự, hướng nhà từ ngày giờ sinh</small></span><small class="tile-han">Mệnh</small></a>
+      <a class="tile" href="#chon-ngay"><span class="glyph" aria-hidden="true">擇</span><span class="tile-txt"><strong class="serif">Chọn ngày</strong><small class="tile-sub">Ngày hợp cho cưới hỏi, làm nhà, khai trương…</small></span><small class="tile-han">Trạch</small></a>
+      <a class="tile" href="#lich-van-nien"><span class="glyph" aria-hidden="true">曆</span><span class="tile-txt"><strong class="serif">Xem lịch</strong><small class="tile-sub">Âm lịch, can chi, giờ hoàng đạo từng ngày</small></span><small class="tile-han">Lịch</small></a>
+      <a class="tile" href="#mai-hoa"><span class="glyph" aria-hidden="true">卦</span><span class="tile-txt"><strong class="serif">Hỏi một việc</strong><small class="tile-sub">Lập một quẻ Mai Hoa cho việc đang hỏi</small></span><small class="tile-han">Quái</small></a>
     </nav>
     <section id="guide" class="card guide" aria-labelledby="guide-title" hidden>
       <h2 id="guide-title" class="serif">Cách dùng</h2>
-      <ul>
-        <li>Chạm vào chữ gạch chấm hoặc chữ Hán để xem nghĩa, hoặc mở <a href="#tu-dien">Từ điển</a>.</li>
-        <li>Trên lịch chọn ngày, ô càng đậm càng hợp. Chạm một ngày để xem giờ tốt.</li>
-        <li>Ngày sinh đã nhập chỉ lưu trên máy này.</li>
-      </ul>
-      <button type="button" id="guide-ok" class="ghost small">Đóng</button>
+      <ol>
+        <li>Bấm <b>Xem lá số</b>, gõ ngày giờ sinh, rồi bấm nút Xem lá số.</li>
+        <li>Phía trên lá số có phần <b>Cách đọc</b>, và nút chỉ từng bước ngay trên lá số.</li>
+        <li>Chạm vào chữ có gạch chân để xem nghĩa. Mọi thuật ngữ đều có trong <a href="#tu-dien">Từ điển</a>.</li>
+        <li>Chữ nhỏ quá thì bấm nút <b>Aa</b> ở góc trên để chữ to hơn.</li>
+        <li>Ngày sinh đã nhập chỉ được nhớ trên máy này.</li>
+      </ol>
+      <button type="button" id="guide-ok" class="ghost small">Đã hiểu</button>
     </section>
     <p class="guide-open"><button type="button" id="guide-show" class="ghost small">Cách dùng</button></p>
   </section>
@@ -70,6 +77,7 @@
       <div><h1 id="mon-title"></h1><p id="mon-desc" class="hint"></p></div>
       <span class="glyph-big glyph" id="mon-glyph"></span>
     </div>
+    <div id="help"></div>
     <form id="form" class="card" autocomplete="off"></form>
     <div id="result" aria-live="polite"></div>
   </section>

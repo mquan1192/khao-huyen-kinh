@@ -150,7 +150,7 @@
   document.addEventListener("click", (e) => {
     const t = e.target instanceof Element ? e.target : null;
     const cell = t && t.closest(".tuvi .cung[data-chi]");
-    if (!cell) { if (picked && t && !t.closest(".gl-pop, .tuvi-mode")) clearPick(); return; }
+    if (!cell) { if (picked && t && !t.closest(".gl-pop, .tuvi-mode, .pc-sheet, .tour")) clearPick(); return; }
     if (t.closest(".gl-t, button, a")) return; // chạm tên sao là mở chú giải
     const grid = cell.closest(".tuvi");
     const again = picked && picked.cell === cell;
