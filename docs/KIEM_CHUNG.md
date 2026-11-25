@@ -24,7 +24,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 | Âm lịch | 14 ngày Tết (có 1985, 2007, 2030) và 6 tháng nhuận | Khớp |
 | Thẻ cổ thư | Đọc lại bản dịch 45 thẻ so với nguyên văn | Ý đúng; chỉnh câu chữ 2 thẻ (`tv_hoa_ky`, `tv_thien_dieu`) |
 
-**Chưa làm**: đối chiếu chéo với lunar-python và iztro trong đợt này (cần anh Quân cho phép cài thư viện ngoài).
+**Đối chiếu chéo với lunar-python và iztro**: làm ngày 2026-11-25 sau khi anh Quân cho phép cài (hai thư viện để ngoài repo, chỉ dùng để kiểm). Kết quả ở mục Bát Tự, Tử Vi và Trạch Nhật bên dưới; không phát hiện lỗi tính mới, các chỗ lệch đều là dị bản đã ghi.
 
 **Chỗ còn mỏng** (không phải lỗi tính, là phạm vi chưa phủ)
 - Tử Vi mới có 14 chính tinh và khoảng 18 phụ tinh. Sách Việt thường dùng trên 100 sao.
@@ -105,6 +105,25 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Đã kiểm: 551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt khớp cả 38 sao; một ca đếm tay trong `tests/test_sao_phu.py`.
 - **Chưa kiểm với sách in.** Nguồn là Tân Biên qua bản số hóa của Nhật Nguyệt. Khi soạn, hai bảng theo trí nhớ lệch với bản đó và đã theo bản đó, ghi dị bản: Lưu Hà can Đinh, Canh; Thiên Trù can Quý.
 - CLI mặc định tắt; trang Xem lá số bật và gắn dấu ᵛ.
+
+**Đối chiếu iztro 2.6.5** (ngày 2026-11-25; 600 lá số ngẫu nhiên, năm âm lịch 1968 đến 2030, không nhuận, bật `secondary_aux_profiles` và `vn_stars`; cùng một ngày giờ âm lịch đưa vào hai bên)
+- Khớp 600/600:
+  - Mệnh, Thân, Cục, Mệnh chủ, can 12 cung, đại hạn (7.200/7.200 cung)
+  - 14 chính tinh và độ sáng (8.400/8.400)
+  - Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Lộc Tồn, Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh, Thiên Mã
+  - Hóa Lộc, Hóa Quyền, Hóa Kỵ; Tuần, Triệt
+  - vòng Bác Sĩ (12 sao), vòng Thái Tuế (12 sao; iztro gọi 歲建, 晦氣, 貫索… cùng vị trí)
+  - 29 tạp diệu: Tam Thai, Bát Tọa, Thai Phụ, Phong Cáo, Ân Quang, Long Trì, Phượng Các, Hồng Loan, Thiên Hỷ, Thiên Hình, Thiên Diêu, Thiên Khốc, Thiên Hư, Thiên Thương, Thiên Sứ, Giải Thần (iztro gọi 年解), Thiên Tài, Thiên Thọ, Thiên Quan, Thiên Phúc, Thiên Đức, Nguyệt Đức, Thiên Không, Cô Thần, Quả Tú, Hoa Cái, Đào Hoa (咸池), Kiếp Sát, Phá Toái
+  - Thân chủ: 505/505 ca KHK đã định; 95 ca tuổi Tý, Ngọ KHK để ngỏ, sao iztro chọn đều nằm trong cặp Hỏa, Linh.
+- Lệch, đều đúng vào dị bản đã ghi (đếm theo can năm của ca lệch):
+  - Hóa Khoa: 58 ca, toàn can Nhâm (KHK Thiên Phủ theo Toàn Thư, iztro Tả Phù)
+  - Thiên Khôi: 46 ca, toàn can Tân. Thiên Việt: 163 ca, toàn can Bính, Đinh, Tân (bản chép Toàn Thư 「丙丁猪狗位」, iztro theo 豬雞)
+  - Thiên Trù: 59 ca, toàn can Quý (Tuất hay Hợi)
+  - Thiên Quý: khớp 115/600 (sách Việt đếm nghịch từ Văn Khúc, iztro đếm thuận)
+  - Vòng Tràng Sinh: năm dương khớp 3.708/3.708 cung; năm âm lệch vì Toàn Thư 「男命顺数、女命逆数」, iztro theo dương nam âm nữ.
+- Không so được: iztro không có Lưu Hà, Quốc Ấn, Đường Phù, Thiên La, Địa Võng, Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân, Lưu Niên Văn Tinh; KHK không an Thiên Vu, Thiên Nguyệt, Âm Sát, Phi Liêm theo chi năm, Giải Thần theo tháng, vòng Tướng Tinh.
+- Tháng nhuận (76 ca, 19 tháng nhuận trùng ở hai lịch): nửa sau tháng khớp như ca thường; nửa đầu lệch Mệnh, Thân vì KHK tính tháng nhuận là tháng sau (Toàn Thư), iztro tính nửa đầu vào tháng trước. Đây là quy ước đã chọn, không phải lỗi.
+- Nhận định của em: lớp `SACH_VIET` giờ có hai nguồn số hóa độc lập cùng khớp (Nhật Nguyệt và iztro) cho 17 trên 26 tạp diệu; vẫn chưa thay được việc đối chiếu bản in Tân Biên.
 
 **Khôi Việt, Hỏa Linh** (thêm ngày 2026-11-24)
 - Bản chép Toàn Thư chỉ cho cặp cung (Khôi Việt) và cặp cung khởi (Hỏa Linh), chưa định sao nào ở cung nào.
@@ -233,4 +252,5 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
 ## Cách chạy lại các đối chiếu
 
 - Test trong repo: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web`.
-- Các đối chiếu cần thư viện ngoài (lunar-python, pyswisseph, Skyfield + DE440s) không nằm trong test. Các con số ở trên là kết quả chạy ngày ghi kèm.
+- Các đối chiếu cần thư viện ngoài (lunar-python, iztro, pyswisseph, Skyfield + DE440s) không nằm trong test. Các con số ở trên là kết quả chạy ngày ghi kèm.
+- Hai ca `test_cross_check_lunar_python` (Bát Tự, lịch tháng) tự chạy khi máy có cài lunar-python, không thì bỏ qua.
