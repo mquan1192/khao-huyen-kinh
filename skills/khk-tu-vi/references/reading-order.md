@@ -33,7 +33,8 @@ Không tự tính: mỗi cung trong output đã có sẵn `tam_phuong_tu_chinh` 
 1. Lá số gốc: cấu trúc nền.
 2. Đại hạn hiện tại (`horoscope.dai_han`): cung đại hạn và tam phương tứ chính của nó.
 3. Lưu niên: cung Thái Tuế, tiểu hạn, lưu Lộc Tồn, lưu Kình Dương, lưu Đà La, Đẩu Quân.
-4. **Không** luận lưu niên tứ hóa, lưu nguyệt, lưu nhật hay lưu thời. Bản chép Toàn Thư không có bài an lưu niên tứ hóa, các phần kia engine chưa có; chỉ nói rằng KHK chưa hỗ trợ và vì sao.
+4. Lưu niên tứ hóa (`horoscope.luu_nien_sihua`): bảng tứ hóa sinh niên áp cho can năm xem. Toàn Thư không có bài riêng, KHK theo cách thông dụng (Toàn Thư an lưu Lộc, Dương, Đà theo can năm xem cùng một kiểu); khi dùng phải nói rõ điều này, và nhắc dị bản nếu năm xem can Canh, Nhâm, Tân.
+5. **Không** luận lưu nguyệt, lưu nhật hay lưu thời: engine chưa có; chỉ nói rằng KHK chưa hỗ trợ và vì sao.
 
 Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", không nói "năm nay chắc chắn sẽ...".
 

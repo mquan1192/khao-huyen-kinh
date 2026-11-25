@@ -210,6 +210,9 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .hoa { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-style: normal; font-weight: 600; font-size: 11.5px; line-height: 18px;
   color: var(--bg); background: var(--gold); vertical-align: 1px; }
 .hoa-Lộc { background: var(--jade); } .hoa-Quyền { background: var(--violet); } .hoa-Khoa { background: var(--gold); } .hoa-Kỵ { background: var(--crimson); }
+.hoa.luu { background: none; border: 1.5px dashed currentColor; line-height: 15px; padding: 0 5px; }
+.hoa-Lộc.luu { color: var(--jade); } .hoa-Quyền.luu { color: var(--violet); } .hoa-Khoa.luu { color: var(--gold); } .hoa-Kỵ.luu { color: var(--crimson); }
+.tuvi .center .luu-line { margin-top: 6px; }
 .cung-head .tk { display: block; margin-top: 3px; text-align: right; font-style: normal; font-size: 11px; font-weight: 600; color: var(--son); }
 .tuvi .minor, .tuvi .rings, .tuvi .center .chu, .legend .vn-note { display: none; }
 .tuvi.full .minor, .tuvi.full .rings { display: flex; flex-wrap: wrap; gap: 3px 10px; color: var(--faint); font-size: 12px; line-height: 1.45; }

@@ -126,12 +126,13 @@ def load_engine(engine_dir: Path) -> dict[str, Any]:
     import ziwei_birth_input as zbi  # noqa: E402
     import ziwei_core as zc  # noqa: E402
     import ziwei_dynamic as zd  # noqa: E402
+    import ziwei_auxiliary as za  # noqa: E402
     import importlib.util
     spec = importlib.util.spec_from_file_location("khk_ziwei_aux_hardened",
                                                   engine_dir / "CURRENT_RUN6404/ZIWEI/auxiliary_hardened.py")
     aux_h = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(aux_h)  # type: ignore[union-attr]
-    return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "aux_h": aux_h, "verified_modules": list(ENGINE_MODULES)}
+    return {"nce": nce, "zbi": zbi, "zc": zc, "zd": zd, "za": za, "aux_h": aux_h, "verified_modules": list(ENGINE_MODULES)}
 
 
 # --------------------------------------------------------------------------- lưu ý của engine
@@ -319,6 +320,27 @@ def _star(name: str, sihua_by_star: dict[str, str], branch: str, profile: str | 
     if profile:
         out["profile"] = profile
     return out
+
+
+# Lưu niên tứ hóa: Toàn Thư không có bài riêng, nhưng an lưu Lộc, lưu Dương, lưu Đà bằng chính bảng sinh niên theo
+# can năm xem ("假如己丑流年流禄在午、流羊在未、流陀在巳", quyển 2) và nói tới "流年昌曲", "流年禄". KHK làm theo
+# cách thông dụng (cùng iztro): lấy bảng tứ hóa sinh niên của KHK (Toàn Thư quyển 2) áp cho can năm xem.
+LUU_NIEN_SIHUA_BASIS = {
+    "rule_type": "COMMON_PRACTICE_BY_ANALOGY",
+    "table": "bảng tứ hóa sinh niên của KHK (紫微斗數全書 quyển 2), áp cho can năm xem",
+    "source": "紫微斗數全書 卷二 安流禄流羊流陀诀: 假如己丑流年流禄在午、流羊在未、流陀在巳 (an sao lưu theo can năm xem)",
+    "note": "Toàn Thư không có bài an lưu niên tứ hóa riêng; đây là cách thông dụng của các phái về sau",
+}
+
+
+def _luu_nien_sihua(za: Any, q_stem: str, palaces: list[dict[str, Any]]) -> dict[str, Any]:
+    where = {s["han"]: p for p in palaces for s in p["main_stars"] + p["aux_stars"]}
+    items = []
+    for kind, star in za.sihua(q_stem).value.items():
+        p = where.get(star)
+        items.append({"type": SIHUA_VI[kind], "star_han": star, "star_vi": STAR_VI.get(star, star),
+                      "branch": p["branch"] if p else None, "palace_vi": p["name_vi"] if p else None})
+    return {"stem": q_stem, "stem_vi": STEM_VI[q_stem], "items": items, "basis": LUU_NIEN_SIHUA_BASIS}
 
 
 LUU_NIEN_SAO_VI = {"tang_mon": "Tang Môn", "dieu_khach": "Điếu Khách", "bach_ho": "Bạch Hổ", "quan_phu": "Quan Phù",
@@ -519,9 +541,11 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             "luu_nien_sao": _luu_nien_sao(q_branch, by_branch),
             "dau_quan": {"branch": d["斗君"]["斗君"], "palace_vi": by_branch[d["斗君"]["斗君"]]},
             "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (KHK chưa có nguồn đủ chứng)",
-            "luu_nien_sihua": ("NOT_COMPUTED (bản chép Toàn Thư không có bài an lưu niên tứ hóa; chỉ có lưu Lộc, "
-                               "lưu Dương, lưu Đà đã tính ở trên. KHK không tự áp bảng tứ hóa sinh niên cho năm xem)"),
+            "luu_nien_sihua": _luu_nien_sihua(eng["za"], q_stem, palaces),
         }
+        if q_stem in TU_HOA_VARIANTS:
+            warnings.append(f"TU_HOA_VARIANT_LUU_NIEN: năm xem can {STEM_VI[q_stem]} có dị bản tứ hóa; lưu niên tứ hóa "
+                            f"dùng bảng Toàn Thư; {TU_HOA_VARIANTS[q_stem]}")
 
     # Hour-boundary sensitivity: within 15' of an odd hour boundary, flag the neighbour branch.
     if n["mi"] >= 45 and n["h"] % 2 == 0 or n["mi"] <= 15 and n["h"] % 2 == 1 or n["birth_time_uncertainty_minutes"]:

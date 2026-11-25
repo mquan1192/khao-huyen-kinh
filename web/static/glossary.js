@@ -48,6 +48,7 @@ const GLOSS_ROWS = [
   ["Tử Vi", "Ngũ hành cục", "Cục của lá số Tử Vi (Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6) theo can chi cung Mệnh; định chỗ sao Tử Vi và tuổi khởi đại hạn.", TS],
   ["Tử Vi", "Chính tinh", "14 sao chính an theo vị trí Tử Vi và Thiên Phủ; phụ tinh là các sao còn lại.", TS, "Phụ tinh"],
   ["Tử Vi", "Tứ hóa", "Bốn sao biến thành Lộc, Quyền, Khoa, Kỵ theo can năm sinh (hoặc can của vận, năm).", TS, "Tứ hóa năm sinh"],
+  ["Tử Vi", "Tứ hóa lưu niên", "Tứ hóa theo can của năm xem, dùng cùng bảng với tứ hóa năm sinh; trên lá số vẽ viền đứt. Toàn Thư không có bài riêng, đây là cách thông dụng (sách an lưu Lộc, Dương, Đà cùng kiểu).", TS, "Lưu niên tứ hóa"],
   ["Tử Vi", "° dị bản", "Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh: bản chép Toàn Thư chỉ cho cặp cung, chưa nói sao nào ở cung nào. Dấu ° là an theo cách thông dụng (Khôi Việt theo câu quyết cũ; Hỏa Linh đếm thuận theo giờ sinh). Sách Việt có cách an khác.", TS, "Dị bản", "Thiên Khôi", "Thiên Việt", "Hỏa Tinh", "Linh Tinh"],
   ["Tử Vi", "Lộc", "Hóa Lộc: sao được hóa Lộc theo can năm, sách xem là chủ tài lộc, thuận lợi.", TS, "Hóa Lộc"],
   ["Tử Vi", "Quyền", "Hóa Quyền: sao được hóa Quyền theo can năm, chủ quyền hành.", TS, "Hóa Quyền"],
