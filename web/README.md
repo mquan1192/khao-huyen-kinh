@@ -45,6 +45,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | POST | `/api/xem-ngay` | Chọn ngày dạng lịch: `{action, start_date, end_date, people:[{role, name, birth_date}], site?}` (tối đa 400 ngày, 6 người). Trả mọi ngày kèm điểm 0–10, mức, thần sát nghi/kỵ (âm Hán Việt), giờ, giờ hoàng đạo, xung hợp tuổi theo vai, và lớp tục lệ Việt tách riêng. |
 | GET | `/api/xem-ngay/roles` | Bảng vai người theo từng việc (`roles`, `default`, `max_people`) để dựng form. |
 | POST | `/api/lich-thang` | Lịch vạn niên một tháng: `{year, month}` (1901–2100). Mỗi ngày có âm lịch, can chi ngày/tháng/năm, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, ngày kỵ dân gian, thần sát trong ngày; kèm bảng giờ hoàng đạo theo chi ngày. Không có dữ liệu cá nhân, không chọn ngày cho việc nào. |
+| POST | `/api/bat-trach` | Bát Trạch: `{year, gender, year_ganzhi_lichun?}` (năm sinh âm lịch 1864–2100). Trả cung mệnh (phúc nguyên), Đông tứ hay Tây tứ mệnh, sao du niên của tám phương theo 陽宅十書. Không chấm nhà. |
 | GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
@@ -94,6 +95,10 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 - **Tục lệ Việt** (Kim Lâu, Hoang Ốc, Tam Tai) không có trong Hiệp Kỷ Biện Phương Thư: tính theo tuổi mụ và năm âm lịch, hiện riêng, không cộng vào điểm. Kim Lâu: tuổi mụ chia 9 dư 1, 3, 6, 8. Hoang Ốc: 10 tuổi ở cung 1 … 60 tuổi ở cung 6, đếm tiếp hàng đơn vị; phạm cung 3, 5, 6. Tam Tai theo nhóm tam hợp của chi năm sinh. Các cách tính này có dị bản giữa các nguồn dân gian. Tám tuổi dân gian cho là không kỵ Kim Lâu (Tân Sửu, Tân Mùi, Kỷ Sửu, Kỷ Mùi, Canh Dần, Nhâm Dần, Canh Thân, Nhâm Thân) được ghi chú bên cạnh, không tự bỏ cảnh báo.
 - **Tháng đại lợi cưới** (`thang_cuoi`, chỉ việc cưới, theo tuổi cô dâu): Hiệp Kỷ quyển 36 「男女合婚大利月」 chép phép này rồi bác là 「惑世誣民之尤甚者」, nên chỉ báo như tục lệ, không tính điểm, không tô ngày. Phép: tuổi dương (Tý, Dần, Thìn…) đếm thuận từ tháng sau chi tuổi, tuổi âm đếm nghịch từ tháng trước chi tuổi; sáu nhãn đại lợi, kỵ người mai mối và con đầu, kỵ cha mẹ chồng, kỵ cha mẹ cô dâu, kỵ chồng, kỵ cô dâu, rồi lặp lại. Tháng tính theo tháng âm lịch (tháng Giêng là Dần). Sách ghi thêm: tháng kỵ người nào mà không có người đó thì không kỵ.
 - Việc nhà (động thổ, sửa nhà, chuyển nhà) nên khai tọa nhà; chưa khai thì ngày tối đa ở mức xem lại.
+
+## Hướng nhà (Bát Trạch)
+
+Tab "Hướng nhà" trong kết quả Xem lá số: cung mệnh (phúc nguyên) theo năm sinh âm lịch và giới tính, Đông tứ hay Tây tứ mệnh, và sao của tám phương xếp theo Lạc thư (Nam ở trên). Theo 陽宅十書 (Cổ Kim Đồ Thư Tập Thành, quyển 675–676): tam nguyên và phép khởi cung nam nghịch nữ thuận, bài Đại Du Niên. Không chấm nhà, không tính hướng ngồi của nhà vì sách bảo nhà chỉ có tám phương. Chi tiết kiểm ở `docs/KIEM_CHUNG.md`.
 
 ## Lịch vạn niên
 

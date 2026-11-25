@@ -231,6 +231,8 @@ const GLOSS_ROWS = [
   ["Chọn ngày", "Hoàng đạo", "Sáu thần tốt Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh; sáu thần còn lại là hắc đạo.", HK, "Hắc đạo", "Thanh Long", "Minh Đường", "Kim Quỹ", "Bảo Quang", "Ngọc Đường", "Tư Mệnh"],
   ["Chọn ngày", "Tọa nhà", "Hướng lưng nhà quay về (tọa sơn) theo 12 chi; việc nhà cần biết để xét xung.", HK, "Nhà tọa", "Nhà tọa (hướng lưng nhà)"],
   ["Chọn ngày", "Điểm", "Cách hiện các mức của sách thành 0–10 cho dễ nhìn; không phải xác suất.", "KHK"],
+  ["Môn", "Bát Trạch", "Xem hướng nhà theo năm sinh: tìm cung mệnh (Khảm, Ly, Chấn, Tốn thuộc Đông tứ; Càn, Khôn, Cấn, Đoài thuộc Tây tứ), rồi khởi bài Đại Du Niên ra sao của tám phương. Nam số 5 gửi Khôn, nữ số 5 gửi Cấn.", "Dương Trạch Thập Thư", "Hướng nhà"],
+  ["Môn", "Đông tứ mệnh", "Người có cung mệnh Khảm, Ly, Chấn, Tốn; ba sao tốt nằm ở ba phương Đông tứ còn lại. Cung Càn, Khôn, Cấn, Đoài là Tây tứ mệnh.", "Dương Trạch Thập Thư", "Tây tứ mệnh"],
   ["Chọn ngày", "Tháng đại lợi", "Tục chọn tháng cưới theo chi năm sinh cô dâu: tuổi dương đếm thuận từ tháng sau chi tuổi, tuổi âm đếm nghịch; tháng thứ nhất và thứ bảy là đại lợi, các tháng kia kỵ một người trong nhà. Hiệp Kỷ chép lại để bác bỏ, nên KHK chỉ báo, không tính điểm.", HK, "Đại lợi"],
   ["Chọn ngày", "Kim Lâu", "Tuổi mụ chia 9 dư 1, 3, 6, 8 thì phạm (Thân, Thê, Tử, Súc). Cưới xét tuổi cô dâu, làm nhà xét tuổi chủ nhà.", TV],
   ["Chọn ngày", "Mượn tuổi", "Chủ nhà phạm tuổi thì nhờ người không phạm đứng lễ động thổ thay; ngày chọn theo tuổi người đó.", TV, "Người mượn tuổi"],

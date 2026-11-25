@@ -240,6 +240,18 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "地理辨正", url: "https://zh.wikisource.org/wiki/地理辨正"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: yangzhai_shishu
+    han: 陽宅十書
+    vi: Dương Trạch Thập Thư
+    mon: phong_thuy
+    attribution: {text: "Đề Minh Vương Quân Vinh (王君榮); chép trong Khâm Định Cổ Kim Đồ Thư Tập Thành, Nghệ Thuật Điển, Kham Dư Bộ", confidence: traditional}
+    roadmap: GD6
+    match: [陽宅十書]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "欽定古今圖書集成/博物彙編/藝術典/第675卷", url: "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷"}
+      - {kind: transcription, site: zh.wikisource, title: "欽定古今圖書集成/博物彙編/藝術典/第676卷", url: "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第676卷"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Quyển 675: 論福元第二, 起男女上中下元訣, 三元甲子福德宮定局; quyển 676: 論大遊年第三. Trang Bát Trạch của web (web/bat_trach.py) theo hai quyển này (kiểm 2026-11-25)."
   - id: bazhai_mingjing
     han: 八宅明鏡
     vi: Bát Trạch Minh Kính
