@@ -12,6 +12,8 @@ Nguyên tắc KHK:
 - Lời sách chỉ lấy từ knowledge/cards.yaml (nguyên văn Hán kèm bản dịch chưa hiệu đính).
 - Nhật ký chỉ được ĐẶT CẠNH vận hạn đang chạy lúc đó: không chấm điểm, không gán nguyên nhân,
   không dự đoán. Output là TRADITIONAL_RULE, predictive_claim = false.
+- Sổ Markdown viết cho người đọc, bằng lời thường, không in mã máy. Mã (ruleset, state, mã cảnh báo)
+  vẫn nguyên trong `--format json`.
 - Không ghi bytecode vào artifact/.
 """
 from __future__ import annotations
@@ -23,6 +25,7 @@ sys.dont_write_bytecode = True  # artifact/ niêm phong bằng checksum
 import argparse
 import importlib.util
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -110,15 +113,15 @@ def _cards(tuvi: dict | None, bazi: dict | None) -> list[dict[str, Any]]:
     if tuvi:
         menh = next(pl for pl in tuvi["chart"]["palaces"] if pl["name_vi"] == "Mệnh")
         for s in menh["main_stars"]:
-            want.append(("tu_vi", s["han"], f"chính tinh cung Mệnh ({s['vi']})"))
+            want.append(("tu_vi", s["han"], f"Sao chính ở ô Mệnh ({s['vi']})"))
         for s in tuvi["chart"]["year_sihua"]:
             want.append(("tu_vi", SIHUA_HAN[s["type"]], f"{s['type']} năm sinh vào {s['star_vi']}"))
     if bazi:
         mtg = bazi["month_command"]["month_ten_god"]
-        want.append(("bat_tu", "月令", "cách xem nguyệt lệnh"))
+        want.append(("bat_tu", "月令", "Cách xem nguyệt lệnh"))
         if mtg in TEN_GOD_HAN:
-            want.append(("bat_tu", mtg, "thập thần của nguyệt lệnh"))
-        want.append(("bat_tu", "大運", "cách khởi đại vận"))
+            want.append(("bat_tu", mtg, f"Nguyệt lệnh của lá số ({BT.TEN_GOD_VI.get(mtg, mtg)})"))
+        want.append(("bat_tu", "大運", "Cách tính vận 10 năm (đại vận)"))
     seen, out = set(), []
     for mon, key, why in want:
         for c in doc["cards"]:
@@ -246,6 +249,76 @@ def run(p: dict[str, Any]) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- markdown
+# Sổ Markdown là bản cho người đọc: mã máy đổi thành lời thường, can chi đọc tiếng Việt kèm chữ Hán,
+# ngày viết dd/mm/yyyy. Chỉ đổi cách viết; số liệu và mức chắc chắn giữ nguyên như JSON.
+
+_STEM_VI = dict(zip("甲乙丙丁戊己庚辛壬癸", L.STEMS_VI))
+_BRANCH_VI = dict(zip("子丑寅卯辰巳午未申酉戌亥", L.BRANCHES_VI))
+_GZ_RE = re.compile("([甲乙丙丁戊己庚辛壬癸])([子丑寅卯辰巳午未申酉戌亥])")
+_DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?")
+_WARN_RE = re.compile(r"^\[([^\]]+)\] (?:không lập được: )?[A-Z][A-Z0-9_]+: (.+)$", re.S)
+
+TV_CALENDAR_VI = {"VN_AMLICH_UTC7_V1": "âm lịch tính theo giờ Việt Nam (UTC+7)"}
+TV_HOUR_VI = {"DOUBLE_HOUR_ZI_23_00": "giờ Tý bắt đầu từ 23 giờ"}
+TV_DAY_VI = {"NOT_APPLICABLE_NOT_23H": "",
+             "LATE_ZI_NEXT_DAY": "sinh từ 23 giờ thì tính sang ngày hôm sau (theo lựa chọn đã khai)",
+             "LATE_ZI_SAME_DAY": "sinh từ 23 giờ thì giữ ngày cũ (theo lựa chọn đã khai)"}
+BT_CALENDAR_VI = {"KHK_LICH_TIET_KHI_JPL_V1": "tiết khí tính theo số liệu thiên văn JPL"}
+BOUNDARY_VI = {"立春": "Lập Xuân (立春)", "節": "12 tiết (節)"}
+# Trạng thái nguyệt lệnh của engine (ZIPING_MONTH_COMMAND_V1): chỉ thuật lại quy tắc của sách, không kết luận.
+MONTH_STATE_VI = {
+    "REVIEW": "KHK chưa có quy tắc nào khớp, nên không kết luận",
+    "FORMATION_SUPPORTED": "theo quy tắc của sách, có dấu hiệu đỡ cho nguyệt lệnh (thành cách)",
+    "FAILURE_RISK": "theo quy tắc của sách, có dấu hiệu làm hỏng nguyệt lệnh (phá cách)",
+    "MIXED_REQUIRES_RESCUE_ANALYSIS": "theo quy tắc của sách, có cả dấu hiệu đỡ lẫn dấu hiệu làm hỏng; cần người biết xem kỹ",
+}
+# Vượng nhược chỉ có khi người dùng khai (DITIANSUI_STRENGTH_V1); chữ Hán là nguyên chữ engine ghi.
+STRENGTH_VI = {
+    "UNRESOLVED": "chưa khai. KHK không tự định; chỉ ghi khi anh/chị hoặc thầy khai rõ",
+    "宜洩宜傷": "đã khai là vượng (mạnh). Hướng theo truyền thống: 宜洩宜傷 (tạm dịch: nên tiết bớt, nên chế bớt)",
+    "喜幫喜助": "đã khai là nhược (yếu). Hướng theo truyền thống: 喜幫喜助 (tạm dịch: mừng được giúp, được trợ)",
+    "極端不可按普通扶抑直接反推": "đã khai là cực vượng hoặc cực nhược. Hướng theo truyền thống: 極端不可按普通扶抑直接反推 "
+                                   "(tạm dịch: trường hợp cực đoan, không suy thẳng theo phép phù ức thông thường)",
+}
+
+
+def _plain(table: dict[str, str], code: Any) -> str:
+    """Lời thường của một mã; mã chưa có lời thì giữ nguyên mã để không mất thông tin."""
+    return table[code] if code in table else f"quy ước `{code}`"
+
+
+def _gz(text: Any) -> str:
+    """Can chi viết chữ Hán thành tiếng Việt kèm chữ Hán: 丙午 → Bính Ngọ 丙午."""
+    return _GZ_RE.sub(lambda m: f"{_STEM_VI[m[1]]} {_BRANCH_VI[m[2]]} {m[0]}", str(text if text is not None else ""))
+
+
+def _stem(han: str) -> str:
+    return f"{_STEM_VI[han]} {han}" if han in _STEM_VI else han
+
+
+def _dmy(text: Any) -> str:
+    """'1990-05-15 14:30' → '14:30 ngày 15/05/1990'; '1990-05-15' → '15/05/1990'. Dạng khác thì giữ nguyên."""
+    m = _DATE_RE.match(str(text if text is not None else ""))
+    if not m:
+        return str(text if text is not None else "")
+    day = f"{m[3]}/{m[2]}/{m[1]}"
+    return f"{m[4]}:{m[5]} ngày {day}" if m[4] else day
+
+
+def _num(x: float, digits: int = 1) -> str:
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def _warning_vi(w: str) -> str:
+    """'[Tử Vi] MA_CANH_BAO: lời' → 'Tử Vi: lời'. Mã cảnh báo xem ở --format json."""
+    m = _WARN_RE.match(w)
+    if not m:
+        return w
+    body = m[2].replace("engine", "KHK")
+    for han, vi in BT.TEN_GOD_VI.items():  # tên thập thần viết chữ Hán: thêm âm đọc
+        body = body.replace(han, f"{vi} {han}")
+    return f"{m[1]}: {body}"
+
 
 def _md_table(head: list[str], rows: list[list[Any]]) -> list[str]:
     cell = lambda v: str(v if v is not None else "").replace("|", "/")  # noqa: E731
@@ -254,7 +327,7 @@ def _md_table(head: list[str], rows: list[list[Any]]) -> list[str]:
 
 def render_md(r: dict[str, Any]) -> str:
     if not r.get("ok"):
-        lines = [f"# Chưa lập được sổ", "", f"Lỗi `{r['error']['code']}`: {r['error']['message']}", ""]
+        lines = ["# Chưa lập được sổ", "", f"{r['error']['message']} (mã lỗi `{r['error']['code']}`)", ""]
         lines += [f"- {q}" for q in r.get("ask_user", [])]
         return "\n".join(lines) + "\n"
     tv, bz = r["tu_vi"], r["bat_tu"]
@@ -265,34 +338,38 @@ def render_md(r: dict[str, Any]) -> str:
     out += ["## 1. Thông tin và quy ước", ""]
     inp = r["input"]
     lu = cal["lunar"]
-    out += [f"- Ngày giờ sinh khai: {inp['birth_time']} ({'âm lịch' if inp.get('calendar_type') == 'lunar' else 'dương lịch'}), "
+    tvr = tv["ruleset"]
+    day_rule = _plain(TV_DAY_VI, tvr["day_boundary"])
+    out += [f"- Ngày giờ sinh đã khai: {_dmy(inp['birth_time'])} ({'âm lịch' if inp.get('calendar_type') == 'lunar' else 'dương lịch'}), "
             f"giới tính {inp.get('gender')}, múi giờ UTC{float(inp.get('utc_offset', 7)):+g}",
-            f"- Dương lịch dùng cho Tử Vi: {cal['solar_date_used']}; âm lịch: ngày {lu['day']} tháng {lu['month']}"
-            f"{' nhuận' if lu['is_leap_month'] else ''} năm {lu['year_can_chi_vi']} ({lu['year']}); giờ {cal['hour_branch_vi']}",
-            f"- Tử Vi: lịch `{tv['ruleset']['calendar']}`, ranh giới giờ `{tv['ruleset']['hour_boundary']}`, ngày `{tv['ruleset']['day_boundary']}`"]
+            f"- Ngày dương lịch: {_dmy(cal['solar_date_used'])}. Ngày âm lịch: {lu['day']} tháng {lu['month']}"
+            f"{' nhuận' if lu['is_leap_month'] else ''} năm {lu['year_can_chi_vi']} ({lu['year']}), giờ {cal['hour_branch_vi']}",
+            f"- Tử Vi dùng {_plain(TV_CALENDAR_VI, tvr['calendar'])}; {_plain(TV_HOUR_VI, tvr['hour_boundary'])}"
+            + (f"; {day_rule}" if day_rule else "")]
     if bz:
-        out.append(f"- Bát Tự: lịch `{bz['ruleset']['calendar_profile']}`, năm đổi tại {bz['ruleset']['year_boundary']}, "
-                   f"tháng đổi tại {bz['ruleset']['month_boundary']}, giờ dương lịch dùng: {bz['normalized_input']['birth_time']}")
+        bzr = bz["ruleset"]
+        out.append(f"- Bát Tự dùng {_plain(BT_CALENDAR_VI, bzr['calendar_profile'])}: năm đổi ở {_plain(BOUNDARY_VI, bzr['year_boundary'])}, "
+                   f"tháng đổi ở {_plain(BOUNDARY_VI, bzr['month_boundary'])}. Ngày giờ dương lịch dùng: {_dmy(bz['normalized_input']['birth_time'])}")
     out.append("")
 
     out += ["## 2. Tử Vi", ""]
-    out += [f"- Mệnh tại {ch['menh']['branch_vi']}, Thân cư {ch['than']['palace_vi']} ({ch['than']['branch_vi']}), "
-            f"{ch['cuc']['name_vi']} ({ch['cuc']['nayin_vi']})",
+    out += [f"- Ô Mệnh ở {ch['menh']['branch_vi']}. Thân nằm chung ô {ch['than']['palace_vi']} ({ch['than']['branch_vi']}). "
+            f"Cục: {ch['cuc']['name_vi']} (hành {ch['cuc']['nayin_vi']})",
             "- Tứ hóa năm sinh: " + ", ".join(f"{s['star_vi']} {s['type']}" for s in ch["year_sihua"]), ""]
     rows = []
     for pl in ch["palaces"]:
         ms = ", ".join(f"{s['vi']}" + (f" ({s['brightness']['vi']})" if s.get("brightness") else "") +
-                       (f" {s['sihua']}" if s.get("sihua") else "") for s in pl["main_stars"]) or "(vô chính diệu)"
+                       (f" {s['sihua']}" if s.get("sihua") else "") for s in pl["main_stars"]) or "(không có sao chính)"
         aux = ", ".join(s["vi"] + (f" {s['sihua']}" if s.get("sihua") else "") for s in pl["aux_stars"])
         dh = pl.get("dai_han") or {}
         rows.append([pl["name_vi"] + (" (Thân)" if pl["is_than"] else ""), pl["can_chi_vi"], ms, aux,
                      f"{dh.get('age_start')}–{dh.get('age_end')}" if dh else ""])
-    out += _md_table(["Cung", "Can chi", "Chính tinh (độ sáng)", "Phụ tinh", "Đại hạn"], rows) + [""]
+    out += _md_table(["Ô (cung)", "Can chi", "Sao chính (độ sáng)", "Sao phụ", "Vận 10 năm (tuổi mụ)"], rows) + [""]
     if tv.get("horoscope"):
         h = tv["horoscope"]
-        out += [f"Năm xem {h['query_lunar_year']} {h['year_can_chi_vi']} (tuổi mụ {h['nominal_age_tuoi_mu']}): "
-                f"đại hạn cung {h['dai_han']['palace_vi']}, tiểu hạn cung {h['tieu_han']['palace_vi']}, "
-                f"Thái Tuế ở cung {h['luu_nien']['thai_tue_palace_vi']}, Đẩu Quân ở cung {h['dau_quan']['palace_vi']}.", ""]
+        out += [f"Năm xem {h['query_lunar_year']} {h['year_can_chi_vi']} ({h['nominal_age_tuoi_mu']} tuổi mụ): "
+                f"vận 10 năm (đại hạn) ở ô {h['dai_han']['palace_vi']}, vận năm (tiểu hạn) ở ô {h['tieu_han']['palace_vi']}, "
+                f"Thái Tuế ở ô {h['luu_nien']['thai_tue_palace_vi']}, Đẩu Quân ở ô {h['dau_quan']['palace_vi']}.", ""]
 
     out += ["## 3. Bát Tự", ""]
     if bz:
@@ -300,33 +377,38 @@ def render_md(r: dict[str, Any]) -> str:
         order = [("year", "Năm"), ("month", "Tháng"), ("day", "Ngày"), ("hour", "Giờ")]
         rows = [[lab, ps[k]["vi"], ps[k]["ganzhi"],
                  "Nhật chủ" if k == "day" else ps[k]["stem_ten_god"]["vi"],
-                 ", ".join(f"{x['stem']} {x['ten_god']['vi']}" for x in ps[k]["hidden_stems"])] for k, lab in order]
-        out += _md_table(["Trụ", "Can chi", "Hán", "Thập thần can", "Tàng can"], rows) + [""]
+                 ", ".join(f"{_stem(x['stem'])} {x['ten_god']['vi']}" for x in ps[k]["hidden_stems"])] for k, lab in order]
+        out += _md_table(["Cột (trụ)", "Can chi", "Chữ Hán", "Quan hệ với Nhật chủ", "Can ẩn trong chi (tàng can)"], rows) + [""]
         dm, mc = bz["day_master"], bz["month_command"]
-        out += [f"- Nhật chủ {dm['stem']} ({dm['polarity']} {dm['element']}); nguyệt lệnh {mc['month_ten_god']}, trạng thái `{mc['state']}`",
-                f"- Vượng nhược: `{bz['strength']['traditional_tendency']}` (KHK không tự định; chỉ có khi anh/chị hoặc thầy khai rõ)"]
+        mtg = mc["month_ten_god"]
+        mtg_vi = f"{BT.TEN_GOD_VI[mtg]} {mtg}" if mtg in BT.TEN_GOD_VI else mtg
+        out += [f"- Nhật chủ (chữ đại diện cho người xem): {_stem(dm['stem'])}, {dm['polarity']} {dm['element']}",
+                f"- Nguyệt lệnh: {mtg_vi}. Về thành cách hay phá cách: {_plain(MONTH_STATE_VI, mc['state'])}",
+                f"- Vượng nhược (Nhật chủ mạnh hay yếu): {_plain(STRENGTH_VI, bz['strength']['traditional_tendency'])}"]
         if bz.get("liunian"):
             ln = bz["liunian"]
-            out.append(f"- Lưu niên {ln['year']} {ln['ganzhi']} ({ln['stem_ten_god']['vi']}), bắt đầu Lập Xuân {ln['starts_at_lichun_local']}; "
-                       f"đại vận giữa năm: {ln['dayun_in_effect_mid_year']}")
+            out.append(f"- Năm xem {ln['year']} {_gz(ln['ganzhi'])} ({ln['stem_ten_god']['vi']}), tính từ Lập Xuân, {_dmy(ln['starts_at_lichun_local'])}. "
+                       f"Vận 10 năm đang đi giữa năm: {_gz(ln['dayun_in_effect_mid_year'])}")
         out.append("")
     else:
         out += ["Chưa lập được Bát Tự (xem mục Lưu ý).", ""]
 
-    out += ["## 4. Dòng thời gian", "", "### Đại hạn Tử Vi (tuổi mụ, năm âm lịch)", ""]
-    out += _md_table(["Tuổi", "Năm", "Cung", "Chính tinh"],
+    out += ["## 4. Dòng thời gian", "", "### Vận 10 năm theo Tử Vi (đại hạn; tuổi mụ, năm âm lịch)", ""]
+    out += _md_table(["Tuổi", "Năm", "Ô (cung)", "Sao chính"],
                      [[f"{x['age_start']}–{x['age_end']}", f"{x['lunar_years'][0]}–{x['lunar_years'][1]}",
-                       f"{x['palace_vi']} ({x['can_chi_vi']})", ", ".join(x["main_stars_vi"]) or "vô chính diệu"]
+                       f"{x['palace_vi']} ({x['can_chi_vi']})", ", ".join(x["main_stars_vi"]) or "không có sao chính"]
                       for x in r["timeline"]["tu_vi_dai_han"]]) + [""]
     if r["timeline"]["bat_tu_dai_van"]:
-        out += ["### Đại vận Bát Tự (tuổi thực, ngày bắt đầu ước tính)", ""]
-        out += _md_table(["Bắt đầu", "Tuổi", "Đại vận", "Thập thần can"],
-                         [[x["approx_start_local"], f"{x['start_age_years']:.1f}", f"{x['vi']} ({x['han']})", x["ten_god_vi"]]
+        out += ["### Vận 10 năm theo Bát Tự (đại vận; tuổi thực, ngày bắt đầu ước tính)", ""]
+        out += _md_table(["Bắt đầu", "Tuổi", "Đại vận", "Quan hệ với Nhật chủ"],
+                         [[_dmy(x["approx_start_local"]), _num(x["start_age_years"]), f"{x['vi']} {x['han']}", x["ten_god_vi"]]
                           for x in r["timeline"]["bat_tu_dai_van"]]) + [""]
 
-    out += ["## 5. Lời sách", "", "Nguyên văn Hán giữ nguyên; bản dịch Việt chưa được người hiệu đính.", ""]
+    out += ["## 5. Lời sách", "",
+            "Đây là lời sách nói chung về sao hoặc phép xem ấy, không phải lời đoán cho lá số này. "
+            "Nguyên văn Hán giữ nguyên; bản dịch Việt chưa được người hiệu đính.", ""]
     for c in r["cards"]:
-        out += [f"**{c['why']}** · {c['page']} › {c['locator']}", "", f"> {c['quote']}", ">", f"> {c['vi']}", ""]
+        out += [f"**{c['why']}** · Nguồn: {c['page']} › {c['locator']}", "", f"> {c['quote']}", ">", f"> {c['vi']}", ""]
 
     if r["journal"]:
         out += ["## 6. Nhật ký đặt cạnh vận hạn", "",
@@ -334,13 +416,15 @@ def render_md(r: dict[str, Any]) -> str:
         rows = []
         for j in r["journal"]:
             t, b = j.get("tu_vi") or {}, j.get("bat_tu") or {}
-            rows.append([j["date"], j["text"] + (f" [{', '.join(j['tags'])}]" if j["tags"] else ""),
-                         b.get("dayun", ""), b.get("liunian", ""),
+            rows.append([_dmy(j["date"]), j["text"] + (f" [{', '.join(j['tags'])}]" if j["tags"] else ""),
+                         b.get("dayun", ""), _gz(b.get("liunian") or ""),
                          f"{t.get('dai_han', '')}; tiểu hạn {t.get('tieu_han', '')}" if t else ""])
-        out += _md_table(["Ngày", "Sự kiện", "Đại vận", "Lưu niên", "Tử Vi (đại hạn; tiểu hạn)"], rows) + [""]
+        out += _md_table(["Ngày", "Sự kiện", "Đại vận (Bát Tự)", "Năm (Bát Tự)", "Tử Vi (đại hạn; tiểu hạn)"], rows) + [""]
 
-    out += ["## 7. Lưu ý và ranh giới", ""] + [f"- {w}" for w in r["warnings"]]
-    out += ["- Tất cả là quy tắc truyền thống (TRADITIONAL_RULE): không có khẳng định thực nghiệm hay dự đoán.", ""]
+    out += ["## 7. Lưu ý và ranh giới", "",
+            "Các dòng dưới đây ghi KHK lấy phép tính từ đâu và chỗ nào còn chưa đối chiếu.", ""]
+    out += [f"- {_warning_vi(w)}" for w in r["warnings"]]
+    out += ["- Tất cả là quy tắc truyền thống theo sách: chưa được kiểm chứng bằng thực nghiệm và không phải lời dự đoán.", ""]
     return "\n".join(out)
 
 

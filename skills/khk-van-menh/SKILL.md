@@ -52,7 +52,7 @@ PYTHONDONTWRITEBYTECODE=1 python skills/khk-van-menh/scripts/so_van_menh.py \
 Chỉ cần Python 3.10+ và `pyyaml`.
 
 ### Bước 3 — Trình bày
-Sổ có 7 mục: (1) thông tin và quy ước, (2) Tử Vi, (3) Bát Tự, (4) dòng thời gian đại hạn và đại vận, (5) lời sách, (6) nhật ký đặt cạnh vận hạn, (7) lưu ý và ranh giới. Đưa file sổ cho anh/chị, rồi tóm tắt ngắn:
+Sổ có 7 mục: (1) thông tin và quy ước, (2) Tử Vi, (3) Bát Tự, (4) dòng thời gian đại hạn và đại vận, (5) lời sách, (6) nhật ký đặt cạnh vận hạn, (7) lưu ý và ranh giới. Sổ Markdown viết bằng lời thường cho người chưa học thuật số: không in mã máy, can chi đọc tiếng Việt kèm chữ Hán (Bính Ngọ 丙午), ngày viết dd/mm/yyyy. Mã quy ước, trạng thái và mã cảnh báo xem ở `--format json`. Đưa file sổ cho anh/chị, rồi tóm tắt ngắn:
 - Quy ước đã dùng và các `warnings` quan trọng (dịch sang tiếng Việt khi cảnh báo của engine bằng tiếng Anh).
 - Năm xem đang ở đại hạn nào (Tử Vi) và đại vận, lưu niên nào (Bát Tự).
 - Muốn luận sâu phần nào thì theo thứ tự của `khk-tu-vi/references/reading-order.md` hoặc `khk-bat-tu/references/reading-order.md`.

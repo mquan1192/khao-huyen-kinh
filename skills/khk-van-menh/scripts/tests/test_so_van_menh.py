@@ -92,6 +92,40 @@ def test_markdown_sections_and_no_forbidden_words():
         assert bad not in md.lower()
 
 
+def test_markdown_is_plain_vietnamese_json_keeps_codes():
+    """Sổ Markdown viết cho người đọc: không in mã máy, can chi đọc tiếng Việt kèm chữ Hán, ngày dd/mm/yyyy.
+    Mã (ruleset, state, mã cảnh báo) vẫn nguyên trong JSON."""
+    import re
+    code = re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b|\bUNRESOLVED\b|\bREVIEW\b")
+    cases = [BASE, {**BASE, "calendar_type": "lunar", "birth_time": "1990-04-21 14:30"},
+             {**BASE, "birth_time": "1990-05-15 23:10", "late_zi_rule": "next_day"},
+             {**BASE, "strength_state": "WEAK"}, {**BASE, "birth_time": "1985-11-03 06:15", "gender": "nữ"},
+             {**BASE, "journal": [{"date": "2015-09-01", "text": "Đổi việc"}]}]
+    for inp in cases:
+        r = S.run(inp)
+        md = S.render_md(r)
+        assert not code.findall(md), code.findall(md)
+        assert "quy ước `" not in md  # mọi mã engine đang phát ra đều đã có lời thường
+        js = json.dumps(r, ensure_ascii=False)
+        assert "VN_AMLICH_UTC7_V1" in js and "TRADITIONAL_RULE" in js and "KHK_LICH_TIET_KHI_JPL_V1" in js
+        assert any(re.match(r"\[Tử Vi\] [A-Z_]+: ", w) for w in r["warnings"])  # mã cảnh báo còn trong JSON
+    r = S.run({**BASE, "query_year": 2026})
+    md = S.render_md(r)
+    assert "14:30 ngày 15/05/1990" in md and "âm lịch tính theo giờ Việt Nam" in md and "Lập Xuân (立春)" in md
+    assert "Nhật chủ (chữ đại diện cho người xem): Canh 庚" in md and "Bính Ngọ 丙午" in md and "Giáp Thân 甲申" in md
+    assert "KHK không tự định" in md and "không phải lời đoán cho lá số này" in md
+    assert "| 31/07/1997 | 7,2 | Nhâm Ngọ 壬午 |" in md
+    late = S.render_md(S.run({**BASE, "birth_time": "1990-05-15 23:10", "late_zi_rule": "same_day"}))
+    assert "sinh từ 23 giờ thì giữ ngày cũ" in late
+    weak = S.render_md(S.run({**BASE, "strength_state": "WEAK"}))
+    assert "đã khai là nhược" in weak and "喜幫喜助" in weak
+    # Mã chưa có lời thường thì giữ nguyên mã, không lặng lẽ bỏ.
+    assert S._plain(S.MONTH_STATE_VI, "NEW_STATE") == "quy ước `NEW_STATE`"
+    # Sổ lỗi: lời trước, mã lỗi sau.
+    err = S.render_md(S.run({**BASE, "gender": ""}))
+    assert err.startswith("# Chưa lập được sổ") and "(mã lỗi `MISSING_GENDER`)" in err
+
+
 def test_cli_and_example_profile():
     cli = SCRIPTS / "so_van_menh.py"
     example = SCRIPTS.parent / "examples" / "profile.example.json"
