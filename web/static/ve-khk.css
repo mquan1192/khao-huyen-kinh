@@ -44,6 +44,9 @@
 .vk-tag { font-size: calc(12px * var(--fs)); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
 .vk-tag.trich { color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent); }
 .vk-tag.so { color: var(--jade); border: 1px solid color-mix(in srgb, var(--jade) 45%, transparent); background: color-mix(in srgb, var(--jade) 10%, transparent); }
+.vk-read { margin-left: 8px; font-size: calc(12px * var(--fs)); padding: 0 8px; border-radius: 999px; white-space: nowrap; color: var(--muted); border: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); }
+.vk-read.toan_bo { color: var(--gold); border-style: solid; border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+.vk-legend .vk-read { margin-left: 0; }
 .vk-src { color: var(--azure); white-space: nowrap; }
 .vk-src.none { color: var(--faint); }
 .vk-row > a:hover .vk-src { text-decoration: underline; }

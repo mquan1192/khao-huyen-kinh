@@ -46,6 +46,15 @@
    "ten": "Kinh sử, loại thư, bút ký"
   }
  ],
+ "doc": {
+  "ngay": "2026-11-26",
+  "bo": 91,
+  "toan_bo": 80,
+  "chu": 6227876,
+  "phieu": 62381,
+  "ty_le_khop": 0.9983,
+  "diem": 42
+ },
  "sach": [
   {
    "han": "紫微斗數全書",
@@ -55,7 +64,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/紫微斗數全書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 55069,
+    "phieu": 677
+   }
   },
   {
    "han": "紫微斗數全集",
@@ -65,7 +79,8 @@
    "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "noi": null
+   "noi": null,
+   "doc": null
   },
   {
    "han": "新刻纂集紫微斗數捷覽",
@@ -75,7 +90,8 @@
    "lop": "so",
    "ban": "chua_lay_duoc",
    "url": null,
-   "noi": null
+   "noi": null,
+   "doc": null
   },
   {
    "han": "紫微斗數",
@@ -85,7 +101,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/紫微斗數",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 26545,
+    "phieu": 209
+   }
   },
   {
    "han": "淵海子平",
@@ -95,7 +116,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/淵海子平",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 46188,
+    "phieu": 616
+   }
   },
   {
    "han": "三命通會",
@@ -105,7 +131,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/三命通會",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 161413,
+    "phieu": 2134
+   }
   },
   {
    "han": "神峰通考",
@@ -115,7 +146,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/神峰通考",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 125867,
+    "phieu": 909
+   }
   },
   {
    "han": "子平真詮",
@@ -125,7 +161,8 @@
    "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "noi": null
+   "noi": null,
+   "doc": null
   },
   {
    "han": "滴天髓",
@@ -135,7 +172,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/滴天髓",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 11390,
+    "phieu": 318
+   }
   },
   {
    "han": "滴天髓闡微",
@@ -145,7 +187,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/滴天髓闡微",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 109685,
+    "phieu": 1007
+   }
   },
   {
    "han": "窮通寶鑑",
@@ -155,7 +202,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/穷通宝鉴",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 26367,
+    "phieu": 318
+   }
   },
   {
    "han": "李虛中命書",
@@ -165,7 +217,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/李虛中命書_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 21508,
+    "phieu": 164
+   }
   },
   {
    "han": "珞琭子三命消息賦註",
@@ -175,7 +232,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/珞琭子三命消息賦註_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 20864,
+    "phieu": 181
+   }
   },
   {
    "han": "玉照定真經",
@@ -185,7 +247,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/玉照定真經_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 15353,
+    "phieu": 112
+   }
   },
   {
    "han": "五行精紀",
@@ -195,7 +262,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/五行精紀",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 156064,
+    "phieu": 1857
+   }
   },
   {
    "han": "三命指迷賦",
@@ -205,7 +277,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/三命指迷賦_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 24645,
+    "phieu": 184
+   }
   },
   {
    "han": "五行大義",
@@ -215,7 +292,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/五行大義",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 64242,
+    "phieu": 664
+   }
   },
   {
    "han": "星命溯源",
@@ -225,7 +307,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/星命溯源_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 31539,
+    "phieu": 367
+   }
   },
   {
    "han": "演禽通纂",
@@ -235,7 +322,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/演禽通纂_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 22849,
+    "phieu": 361
+   }
   },
   {
    "han": "欽定協紀辨方書",
@@ -245,7 +337,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 232029,
+    "phieu": 2734
+   }
   },
   {
    "han": "欽定星曆考原",
@@ -255,7 +352,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 53319,
+    "phieu": 804
+   }
   },
   {
    "han": "玉匣記",
@@ -265,7 +367,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/玉匣記",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 40793,
+    "phieu": 659
+   }
   },
   {
    "han": "日書",
@@ -275,7 +382,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/日书",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "時憲曆",
@@ -285,7 +393,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/時憲曆",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "授時曆",
@@ -295,7 +404,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/授时历",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "新法算書",
@@ -305,7 +415,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/新法算書_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 677656,
+    "phieu": 5855
+   }
   },
   {
    "han": "曆算全書",
@@ -315,7 +430,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/歷算全書_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 625440,
+    "phieu": 4079
+   }
   },
   {
    "han": "陽宅十書",
@@ -325,7 +445,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 7775,
+    "phieu": 89
+   }
   },
   {
    "han": "地理辨正",
@@ -335,7 +460,12 @@
    "lop": "so",
    "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/地理辨正",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 9898,
+    "phieu": 87
+   }
   },
   {
    "han": "八宅明鏡",
@@ -345,7 +475,8 @@
    "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "noi": null
+   "noi": null,
+   "doc": null
   },
   {
    "han": "葬書",
@@ -355,7 +486,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/葬書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 13560,
+    "phieu": 136
+   }
   },
   {
    "han": "黃帝宅經",
@@ -365,7 +501,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/宅經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 5198,
+    "phieu": 55
+   }
   },
   {
    "han": "青囊經",
@@ -375,7 +516,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/青囊經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 5123,
+    "phieu": 45
+   }
   },
   {
    "han": "青囊奧語",
@@ -385,7 +531,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/青囊奧語",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 465,
+    "phieu": 25
+   }
   },
   {
    "han": "撼龍經",
@@ -395,7 +546,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/撼龍經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 16741,
+    "phieu": 173
+   }
   },
   {
    "han": "疑龍經",
@@ -405,7 +561,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/撼龍經/疑龍經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 9054,
+    "phieu": 117
+   }
   },
   {
    "han": "發微論",
@@ -415,7 +576,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/發微論_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 3787,
+    "phieu": 21
+   }
   },
   {
    "han": "催官篇",
@@ -425,7 +591,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/催官篇_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 17371,
+    "phieu": 245
+   }
   },
   {
    "han": "靈城精義",
@@ -435,7 +606,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/靈城精義",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 22984,
+    "phieu": 228
+   }
   },
   {
    "han": "魯班經",
@@ -445,7 +621,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/鲁班经",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "地理五訣",
@@ -455,7 +632,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/地理五訣",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "青囊序",
@@ -465,7 +643,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/青囊序",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 1026,
+    "phieu": 18
+   }
   },
   {
    "han": "天玉經",
@@ -475,7 +658,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/天玉經內傳",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 8454,
+    "phieu": 101
+   }
   },
   {
    "han": "入地眼全書",
@@ -485,7 +673,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/入地眼全書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 15287,
+    "phieu": 165
+   }
   },
   {
    "han": "梅花易數",
@@ -495,7 +688,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/梅花易數",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 33654,
+    "phieu": 431
+   }
   },
   {
    "han": "增刪卜易",
@@ -505,7 +703,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/增刪卜易",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 108478,
+    "phieu": 1159
+   }
   },
   {
    "han": "火珠林",
@@ -515,7 +718,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/火珠林",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 17009,
+    "phieu": 275
+   }
   },
   {
    "han": "卜筮正宗",
@@ -525,7 +733,12 @@
    "lop": "so",
    "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 389,
+    "phieu": 4
+   }
   },
   {
    "han": "黃金策",
@@ -535,7 +748,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/黄金策",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 17871,
+    "phieu": 185
+   }
   },
   {
    "han": "易林補遺",
@@ -545,7 +763,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/易林補遺",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 96202,
+    "phieu": 1862
+   }
   },
   {
    "han": "卜法詳考",
@@ -555,7 +778,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/卜法詳考_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 59088,
+    "phieu": 733
+   }
   },
   {
    "han": "煙波釣叟歌",
@@ -565,7 +793,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/煙波釣叟歌",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 1560,
+    "phieu": 51
+   }
   },
   {
    "han": "遁甲演義",
@@ -575,7 +808,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/遁甲演義_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 34253,
+    "phieu": 431
+   }
   },
   {
    "han": "太白陰經",
@@ -585,7 +823,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太白陰經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 58203,
+    "phieu": 996
+   }
   },
   {
    "han": "奇門遁甲統宗",
@@ -595,7 +838,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/奇門遁甲統宗",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 39350,
+    "phieu": 331
+   }
   },
   {
    "han": "武經總要",
@@ -605,7 +853,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/武經總要",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 344912,
+    "phieu": 2516
+   }
   },
   {
    "han": "太乙金鏡式經",
@@ -615,7 +868,12 @@
    "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太乙金鏡式經_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 28680,
+    "phieu": 430
+   }
   },
   {
    "han": "太乙秘書",
@@ -625,7 +883,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太乙秘書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 29577,
+    "phieu": 216
+   }
   },
   {
    "han": "星學大成",
@@ -635,7 +898,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 328809,
+    "phieu": 3853
+   }
   },
   {
    "han": "果老星宗",
@@ -645,7 +913,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/張果星宗",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 163509,
+    "phieu": 1360
+   }
   },
   {
    "han": "星命總括",
@@ -655,7 +928,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/星命總括_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 20698,
+    "phieu": 116
+   }
   },
   {
    "han": "元史",
@@ -665,7 +943,12 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/元史",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 60,
+    "phieu": 6
+   }
   },
   {
    "han": "開元占經",
@@ -675,7 +958,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/唐開元占經_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 490892,
+    "phieu": 6468
+   }
   },
   {
    "han": "乙巳占",
@@ -685,7 +973,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/乙巳占",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 104120,
+    "phieu": 1119
+   }
   },
   {
    "han": "靈臺秘苑",
@@ -695,7 +988,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/靈臺秘苑_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 78380,
+    "phieu": 1136
+   }
   },
   {
    "han": "步天歌",
@@ -705,7 +1003,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/步天歌",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 2712,
+    "phieu": 45
+   }
   },
   {
    "han": "天步真原",
@@ -715,7 +1018,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/天步真原_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 5373,
+    "phieu": 41
+   }
   },
   {
    "han": "圖書編",
@@ -725,7 +1033,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/圖書編_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 13928,
+    "phieu": 145
+   }
   },
   {
    "han": "欽定儀象考成",
@@ -735,7 +1048,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/欽定儀象考成_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 47647,
+    "phieu": 238
+   }
   },
   {
    "han": "甘石星經",
@@ -745,7 +1063,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/星經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 9689,
+    "phieu": 194
+   }
   },
   {
    "han": "觀象玩占",
@@ -755,7 +1078,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/觀象玩占",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 637,
+    "phieu": 13
+   }
   },
   {
    "han": "周易",
@@ -765,7 +1093,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 24761,
+    "phieu": 919
+   }
   },
   {
    "han": "周易正義",
@@ -775,7 +1108,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易正義",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 219386,
+    "phieu": 1898
+   }
   },
   {
    "han": "周易集解",
@@ -785,7 +1123,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易集解",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 123819,
+    "phieu": 1128
+   }
   },
   {
    "han": "周易本義",
@@ -795,7 +1138,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易本義_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 64990,
+    "phieu": 715
+   }
   },
   {
    "han": "京氏易傳",
@@ -805,7 +1153,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/京氏易傳",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 22327,
+    "phieu": 359
+   }
   },
   {
    "han": "焦氏易林",
@@ -815,7 +1168,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/焦氏易林",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 4658,
+    "phieu": 87
+   }
   },
   {
    "han": "周髀算經",
@@ -825,7 +1183,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周髀算經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 6367,
+    "phieu": 79
+   }
   },
   {
    "han": "皇極經世書",
@@ -835,7 +1198,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 245167,
+    "phieu": 904
+   }
   },
   {
    "han": "太玄經",
@@ -845,7 +1213,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/太玄經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 24104,
+    "phieu": 278
+   }
   },
   {
    "han": "潛虛",
@@ -855,7 +1228,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/潛虛",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 8810,
+    "phieu": 58
+   }
   },
   {
    "han": "洪範皇極內篇",
@@ -865,7 +1243,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/洪範皇極內篇_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 31585,
+    "phieu": 239
+   }
   },
   {
    "han": "天原發微",
@@ -875,7 +1258,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/天原發微",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 133627,
+    "phieu": 1178
+   }
   },
   {
    "han": "易通變",
@@ -885,7 +1273,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/易通變_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 258637,
+    "phieu": 1802
+   }
   },
   {
    "han": "皇極經世索隱",
@@ -895,7 +1288,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/皇極經世索隱_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 30276,
+    "phieu": 228
+   }
   },
   {
    "han": "周易參同契",
@@ -905,7 +1303,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易參同契",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 6632,
+    "phieu": 206
+   }
   },
   {
    "han": "易學啟蒙通釋",
@@ -915,7 +1318,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/易學啟蒙通釋_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 49747,
+    "phieu": 370
+   }
   },
   {
    "han": "周易乾鑿度",
@@ -925,7 +1333,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/周易乾鑿度_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 15554,
+    "phieu": 99
+   }
   },
   {
    "han": "易數鉤隱圖",
@@ -935,7 +1348,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/易數鈎隱圖_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 13569,
+    "phieu": 183
+   }
   },
   {
    "han": "靈棋經",
@@ -945,7 +1363,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/靈棋經",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 9094,
+    "phieu": 164
+   }
   },
   {
    "han": "大衍索隱",
@@ -955,7 +1378,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/大衍索隱_(四庫全書本)",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 19532,
+    "phieu": 207
+   }
   },
   {
    "han": "尚書",
@@ -965,7 +1393,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/尚書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "禮記",
@@ -975,7 +1404,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/禮記",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 1046,
+    "phieu": 0
+   }
   },
   {
    "han": "呂氏春秋",
@@ -985,7 +1419,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/呂氏春秋",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "淮南子",
@@ -995,7 +1430,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/淮南子",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 627,
+    "phieu": 12
+   }
   },
   {
    "han": "春秋繁露",
@@ -1005,7 +1445,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/春秋繁露",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "白虎通義",
@@ -1015,7 +1456,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/白虎通",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 383,
+    "phieu": 10
+   }
   },
   {
    "han": "史記",
@@ -1025,7 +1471,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/史記",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "漢書",
@@ -1035,7 +1482,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/漢書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "論衡",
@@ -1045,7 +1493,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/論衡",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "夢溪筆談",
@@ -1055,7 +1504,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/夢溪筆談",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 993,
+    "phieu": 16
+   }
   },
   {
    "han": "四庫全書總目提要",
@@ -1065,7 +1519,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/欽定四庫全書總目",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 138,
+    "phieu": 5
+   }
   },
   {
    "han": "古今圖書集成",
@@ -1075,7 +1534,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 87508,
+    "phieu": 1141
+   }
   },
   {
    "han": "抱朴子",
@@ -1085,7 +1549,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/抱朴子",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "潛夫論",
@@ -1095,7 +1560,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/潛夫論",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "風俗通義",
@@ -1105,7 +1571,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/風俗通義",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "顏氏家訓",
@@ -1115,7 +1582,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/顏氏家訓",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "困學紀聞",
@@ -1125,7 +1593,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/困學紀聞",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "容齋隨筆",
@@ -1135,7 +1604,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/容齋隨筆",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "日知錄",
@@ -1145,7 +1615,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/日知錄",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "陔餘叢考",
@@ -1155,7 +1626,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/陔餘叢考",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "十駕齋養新錄",
@@ -1165,7 +1637,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/十駕齋養新錄",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "後漢書",
@@ -1175,7 +1648,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/後漢書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "晉書",
@@ -1185,7 +1659,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/晉書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "隋書",
@@ -1195,7 +1670,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/隋書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "舊唐書",
@@ -1205,7 +1681,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/舊唐書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 121,
+    "phieu": 0
+   }
   },
   {
    "han": "新唐書",
@@ -1215,7 +1696,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/新唐書",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "宋史",
@@ -1225,7 +1707,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/宋史",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "明史",
@@ -1235,7 +1718,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/明史",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "清史稿",
@@ -1245,7 +1729,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/清史稿",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 2887,
+    "phieu": 23
+   }
   },
   {
    "han": "通志",
@@ -1255,7 +1744,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/通志",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "文獻通考",
@@ -1265,7 +1755,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/文獻通考",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "三才圖會",
@@ -1275,7 +1766,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/三才圖會",
-   "noi": "wp"
+   "noi": "wp",
+   "doc": null
   },
   {
    "han": "太平御覽",
@@ -1285,7 +1777,12 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/太平御覽",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": {
+    "cach": "doan",
+    "chu": 303,
+    "phieu": 5
+   }
   },
   {
    "han": "藝文類聚",
@@ -1295,7 +1792,8 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/藝文類聚",
-   "noi": "ws"
+   "noi": "ws",
+   "doc": null
   }
  ],
  "nhom": [

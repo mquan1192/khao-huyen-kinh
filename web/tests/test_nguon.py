@@ -68,3 +68,16 @@ def test_page_wired():
     js = (STATIC / "ve-khk.js").read_text(encoding="utf-8")
     assert "function showVeKhk" in js and "nguon.json" in js
     assert "innerHTML" not in js  # chỉ dựng bằng DOM, không chèn HTML
+
+
+def test_reading_ledger_reaches_page():
+    """Sổ sách đã đọc (sources/doc_sach_tong_hop.json) vào nguon.json và trang Về KHK: số tổng khớp sổ, mỗi sách đã đọc có dấu."""
+    so = json.loads(G.DOC.read_text(encoding="utf-8"))
+    doc = json.loads((STATIC / "nguon.json").read_text(encoding="utf-8"))
+    read = [s for s in doc["sach"] if s["doc"]]
+    assert doc["doc"]["bo"] == len(read) == so["tong"]["so_bo_da_doc"]
+    assert doc["doc"]["toan_bo"] == so["tong"]["so_bo_doc_toan_bo"] and doc["doc"]["phieu"] == so["tong"]["so_phieu"]
+    assert doc["doc"]["diem"] == len(yaml.safe_load(G.DOI_CHIEU.read_text(encoding="utf-8"))["items"])
+    assert {s["doc"]["cach"] for s in read} == {"toan_bo", "doan"}
+    js = (STATIC / "ve-khk.js").read_text(encoding="utf-8")
+    assert "d.doc" in js and '"Đã đọc"' in js and "điểm đối chiếu" in js
