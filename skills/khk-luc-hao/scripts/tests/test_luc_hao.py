@@ -142,6 +142,10 @@ def test_quai_than_reproduces_the_twelve_month_hexagrams():
     for name, branch in want.items():
         main = D.hexagram(list(by_name[name]), eng)
         assert C.quai_than(main)["branch"] == branch, name
+    # 易林補遺 卷一: 「革者二月之卦，二月建卯，恰好取初爻卯木爲身」
+    ge = next(n for n in by_name if n.endswith("革"))
+    q = C.quai_than(D.hexagram(list(by_name[ge]), eng))
+    assert q["branch"] == "卯" and q["lines"] == [1] and len(q["also_used_by"]) == 2
 
 
 def test_quai_than_is_reported_with_both_books():

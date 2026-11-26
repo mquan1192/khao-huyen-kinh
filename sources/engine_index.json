@@ -369,5 +369,77 @@
   "han": "八宅明鏡",
   "count": 0,
   "files": []
+ },
+ "wuxing_jingji": {
+  "han": "五行精紀",
+  "count": 5,
+  "files": [
+   "artifact/ENGINE/BASE_RUN2004/RESEARCH/OPEN_CONFLICTS.md",
+   "artifact/ENGINE/BASE_RUN2004/RESEARCH/RESEARCH_QUESTIONS.md",
+   "artifact/ENGINE/BASE_RUN2004/SYSTEMS/BAZI.md",
+   "artifact/ENGINE/CURRENT_RUN4204/RESEARCH/OPEN_CONFLICTS_RUN4204.md",
+   "artifact/ENGINE/LAYERS/RUN3004/RESEARCH/OPEN_CONFLICTS_POST_RUN3004.md"
+  ]
+ },
+ "sanming_zhimifu": {
+  "han": "三命指迷賦",
+  "count": 0,
+  "files": []
+ },
+ "wuxing_dayi": {
+  "han": "五行大義",
+  "count": 0,
+  "files": []
+ },
+ "xingli_kaoyuan": {
+  "han": "欽定星曆考原",
+  "count": 0,
+  "files": []
+ },
+ "yuxiaji": {
+  "han": "玉匣記",
+  "count": 0,
+  "files": []
+ },
+ "huangjin_ce": {
+  "han": "黃金策",
+  "count": 0,
+  "files": []
+ },
+ "yilin_buyi": {
+  "han": "易林補遺",
+  "count": 0,
+  "files": []
+ },
+ "taibai_yinjing": {
+  "han": "太白陰經",
+  "count": 0,
+  "files": []
+ },
+ "qimen_tongzong": {
+  "han": "奇門遁甲統宗",
+  "count": 5,
+  "files": [
+   "artifact/ENGINE/BASE_RUN2004/CONTINUATION/KHK_SESSION_CHECKPOINT_RUN1405_1704.md",
+   "artifact/ENGINE/BASE_RUN2004/CONTINUATION/KHK_SESSION_CHECKPOINT_RUN1705_2004.md",
+   "artifact/ENGINE/BASE_RUN2004/RESEARCH/RESEARCH_QUESTIONS.md",
+   "artifact/ENGINE/BASE_RUN2004/SOURCES/SOURCE_LEADS_CONTINUATION_RUN2004.md",
+   "artifact/ENGINE/SOURCES/EXTERNAL_SOURCE_REGISTRY_C9_C10_2026-09-11.md"
+  ]
+ },
+ "taiyi_mishu": {
+  "han": "太乙秘書",
+  "count": 0,
+  "files": []
+ },
+ "xingming_zongkuo": {
+  "han": "星命總括",
+  "count": 0,
+  "files": []
+ },
+ "yuanshi": {
+  "han": "元史",
+  "count": 0,
+  "files": []
  }
 }

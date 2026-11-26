@@ -29,5 +29,6 @@
   - 月孛: viễn điểm trung bình.
   - 二十八宿: 距星 Minh–Thanh, kinh độ hoàng đạo của ngày.
   - 十二次: nhiệt đới, 星紀 từ Đông chí.
+  - `cung_sach`: cung theo độ của 28 tú như sách Thất Chính chép (bảng Thụ Thời lịch, 元史 卷五十四), ranh gắn với sao và trôi theo tuế sai. Khi `near_boundary` là true thì nói rõ thiên thể nằm sát ranh, sách chép tròn độ có thể xếp sang cung bên. Luôn nói đây là cung theo sách, khác với `ci`.
 - Chưa có: 紫氣 (chưa có điểm gốc kiểm được), 命宮 và 十二宮主 (sách đã nạp không có quy tắc), mọi lời luận.
 - Sai lệch so với pyswisseph và các điểm cần lưu ý (thứ tự 觜參, ranh giới 星紀 đời Hán) ghi ở `data/PROVENANCE.md`.

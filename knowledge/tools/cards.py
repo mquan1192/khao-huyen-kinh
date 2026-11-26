@@ -74,7 +74,7 @@ def verify_online(doc: dict) -> list[str]:
     errs = []
     for c in doc["cards"]:
         if c["page"] not in pages:
-            pages[c["page"]] = re.sub(r"\s+", "", _raw(c["page"]))
+            pages[c["page"]] = re.sub(r"\s+", "", _raw(c["page"])).replace("'''", "")  # bỏ dấu in đậm của wiki
             time.sleep(1.5)
         if re.sub(r"\s+", "", c["quote"]) not in pages[c["page"]]:
             errs.append(f"{c['id']}: không thấy nguyên văn trong {c['page']}")

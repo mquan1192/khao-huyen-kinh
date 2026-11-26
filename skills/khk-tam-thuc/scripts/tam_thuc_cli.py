@@ -249,6 +249,7 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "system": "qizheng", "time": {"local": local.strftime("%Y-%m-%d %H:%M"), "utc_offset": offset,
                                       "utc": utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")},
         "frame": {"zodiac": "TROPICAL_APPARENT_ECLIPTIC_OF_DATE", "ci_profile": "TROPICAL_XINGJI_FROM_WINTER_SOLSTICE",
+                  "cung_sach_profile": "SIDEREAL_SHOUSHI_HUANGDAO_XIUDU_1281_PRECESSED",
                   "mansion_profile": "MING_QING_JUXING_ECLIPTIC_LONGITUDE_OF_DATE", "ephemeris": "JPL_DE440S_DAILY_TABLE",
                   "nodes_apogee": "MEEUS_MEAN"},
         **c,
@@ -256,6 +257,9 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "not_computed": {"ziqi": "BLOCKED_NO_VERIFIED_EPOCH", "ming_gong_houses": "NOT_IN_LOADED_SOURCE",
                          "readings": "NOT_IMPLEMENTED"},
         "warnings": [
+            "CUNG_SACH: `cung_sach` là cung tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng "
+            "Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với `ci` (mười hai thứ chia đều từ Đông chí); "
+            "`near_boundary` là sát ranh dưới 0,8°, khi đó các sách chép tròn độ có thể xếp sang cung bên cạnh",
             "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do KHK chọn, ghi rõ trong mục `frame`, không phải 'Thất Chính truyền thống' nói chung; "
             "phần luận của Thất Chính thì KHK vẫn chưa mở",
             f"LUOJI_PROFILE: {prof}{' (mặc định)' if not raw.get('luoji_profile') else ''}. 羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; "

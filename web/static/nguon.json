@@ -192,8 +192,8 @@
    "vi": "Ngũ Hành Tinh Kỷ",
    "mon": "bat_tu",
    "soan": "Tống Liêu Trung (廖中)",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/五行精紀",
    "noi": "ws"
   },
@@ -202,9 +202,19 @@
    "vi": "Tam Mệnh Chỉ Mê Phú",
    "mon": "bat_tu",
    "soan": "Đề Tống Nhạc Kha (岳珂) bổ chú",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/三命指迷賦_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "五行大義",
+   "vi": "Ngũ Hành Đại Nghĩa",
+   "mon": "bat_tu",
+   "soan": "Tùy Tiêu Cát (蕭吉)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/五行大義",
    "noi": "ws"
   },
   {
@@ -215,16 +225,6 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/星命溯源_(四庫全書本)",
-   "noi": "ws"
-  },
-  {
-   "han": "星命總括",
-   "vi": "Tinh Mệnh Tổng Quát",
-   "mon": "bat_tu",
-   "soan": "Đề Liêu Gia Luật Thuần (耶律純)",
-   "lop": "thu_muc",
-   "ban": null,
-   "url": "https://zh.wikisource.org/wiki/星命總括_(四庫全書本)",
    "noi": "ws"
   },
   {
@@ -248,12 +248,22 @@
    "noi": "ws"
   },
   {
+   "han": "欽定星曆考原",
+   "vi": "Khâm Định Tinh Lịch Khảo Nguyên",
+   "mon": "trach_nhat",
+   "soan": "Thanh Lý Quang Địa (李光地) phụng sắc biên",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
    "han": "玉匣記",
    "vi": "Ngọc Hạp Ký",
    "mon": "trach_nhat",
    "soan": "Đề Tấn Hứa Tốn (許遜)",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/玉匣記",
    "noi": "ws"
   },
@@ -286,16 +296,6 @@
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/授时历",
    "noi": "wp"
-  },
-  {
-   "han": "欽定星曆考原",
-   "vi": "Khâm Định Tinh Lịch Khảo Nguyên",
-   "mon": "trach_nhat",
-   "soan": "Thanh Lý Quang Địa (李光地) phụng sắc biên",
-   "lop": "thu_muc",
-   "ban": null,
-   "url": "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)",
-   "noi": "ws"
   },
   {
    "han": "新法算書",
@@ -532,8 +532,8 @@
    "vi": "Hoàng Kim Sách",
    "mon": "luc_hao",
    "soan": "Đề Minh Lưu Cơ (劉基)",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/黄金策",
    "noi": "ws"
   },
@@ -542,8 +542,8 @@
    "vi": "Dịch Lâm Bổ Di",
    "mon": "luc_hao",
    "soan": "Minh Trương Thế Bảo (張世寶)",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/易林補遺",
    "noi": "ws"
   },
@@ -578,23 +578,23 @@
    "noi": "ws"
   },
   {
-   "han": "奇門遁甲統宗",
-   "vi": "Kỳ Môn Độn Giáp Thống Tông",
-   "mon": "ky_mon",
-   "soan": "Bản khắc đời Minh",
-   "lop": "thu_muc",
-   "ban": null,
-   "url": "https://zh.wikisource.org/wiki/奇門遁甲統宗",
-   "noi": "ws"
-  },
-  {
    "han": "太白陰經",
    "vi": "Thái Bạch Âm Kinh",
    "mon": "ky_mon",
    "soan": "Đường Lý Thuyên (李筌)",
-   "lop": "thu_muc",
-   "ban": null,
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太白陰經",
+   "noi": "ws"
+  },
+  {
+   "han": "奇門遁甲統宗",
+   "vi": "Kỳ Môn Độn Giáp Thống Tông",
+   "mon": "ky_mon",
+   "soan": "Khuyết danh; bản khắc đời Minh",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/奇門遁甲統宗",
    "noi": "ws"
   },
   {
@@ -621,9 +621,9 @@
    "han": "太乙秘書",
    "vi": "Thái Ất Bí Thư",
    "mon": "thai_at",
-   "soan": "Tống Vương Bật (王佖)",
-   "lop": "thu_muc",
-   "ban": null,
+   "soan": "Đề Tống Vương Bật (王佖)",
+   "lop": "so",
+   "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太乙秘書",
    "noi": "ws"
   },
@@ -645,6 +645,26 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/張果星宗",
+   "noi": "ws"
+  },
+  {
+   "han": "星命總括",
+   "vi": "Tinh Mệnh Tổng Quát",
+   "mon": "that_chinh",
+   "soan": "Đề Liêu Gia Luật Thuần (耶律純)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/星命總括_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "元史",
+   "vi": "Nguyên Sử (Lịch chí, Thụ Thời lịch kinh)",
+   "mon": "that_chinh",
+   "soan": "Minh Tống Liêm (宋濂) chủ biên; Thụ Thời lịch của Quách Thủ Kính (郭守敬)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/元史",
    "noi": "ws"
   },
   {
@@ -795,16 +815,6 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/焦氏易林",
-   "noi": "ws"
-  },
-  {
-   "han": "五行大義",
-   "vi": "Ngũ Hành Đại Nghĩa",
-   "mon": "nen_tang",
-   "soan": "Tùy Tiêu Cát (蕭吉)",
-   "lop": "thu_muc",
-   "ban": null,
-   "url": "https://zh.wikisource.org/wiki/五行大義",
    "noi": "ws"
   },
   {
@@ -1215,16 +1225,6 @@
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/宋史",
-   "noi": "ws"
-  },
-  {
-   "han": "元史",
-   "vi": "Nguyên Sử (Lịch Chí, chép Thụ Thời Lịch)",
-   "mon": "kinh_su",
-   "soan": "Minh Tống Liêm (宋濂) chủ biên",
-   "lop": "thu_muc",
-   "ban": null,
-   "url": "https://zh.wikisource.org/wiki/元史",
    "noi": "ws"
   },
   {

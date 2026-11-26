@@ -61,3 +61,46 @@ def test_bat_tu_tables_equal_the_quoted_books():
     assert [BS._by_cuc(b)["kiep_sat"] for b in "子丑寅卯辰巳午未申酉戌亥"] == list("巳寅亥申" * 3)
     assert BS._SINH["戊"] == "寅" and BS._SINH["己"] == "酉"
     assert BS.truong_sinh("戊", "巳")["han"] == "臨官" and BS.truong_sinh("己", "午")["han"] == "臨官"  # Lộc = Lâm Quan
+
+
+def test_other_tables_equal_the_quoted_books():
+    """Chọn ngày, Kỳ Môn, Hướng nhà: bảng trong mã trùng đúng chuỗi chữ sách chép."""
+    import ast
+    import re
+    import yaml
+    sys.path.insert(0, str(ROOT / "web"))
+    import bat_trach as BTR
+    vote = lambda iid, sid: next(v["quote"] for r in item(iid)["readings"] for v in r["votes"] if v["source_id"] == sid)  # noqa: E731
+    # 玉匣記 大遊年歌: tám câu
+    yn = {c[0]: c[1:] for c in re.split("[，。]", vote("pt_dai_du_nien", "yuxiaji")) if c}
+    assert yn == BTR.YOU_NIAN and BTR.YOU_NIAN["乾"] == vote("pt_dai_du_nien", "yangzhai_shishu")[1:]
+    # 奇門遁甲統宗: bài 阴阳二遁顺逆起例, đủ 24 tiết
+    src = (ROOT / "artifact/ENGINE/CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py").read_text(encoding="utf-8")
+    ju = ast.literal_eval(re.search(r"JU_TABLE=(\{.*?\})\n", src).group(1))
+    trad = {"惊蜇": "驚蟄", "芒种": "芒種", "谷雨": "穀雨", "小满": "小滿", "处暑": "處暑"}
+    num = dict(zip("一二三四五六七八九", range(1, 10)))
+    got = {}
+    for clause in re.split("[，。]", vote("km_cuc_tiet_khi", "qimen_tongzong")):
+        m = re.search("([一二三四五六七八九]{3})", clause)
+        if m:
+            for t in re.findall("..", clause[:m.start()]):
+                if trad.get(t, t) in ju:
+                    got[trad.get(t, t)] = tuple(num[c] for c in m.group(1))
+    assert len(got) == 24 and got == {k: v[1:] for k, v in ju.items()}
+    assert vote("km_cuc_tiet_khi", "taibai_yinjing") == "坎冬至一七四小寒二八五大寒三九六"
+    # 天赦, 母倉: bảng của engine
+    f = {x["factor"]: x["rule"] for x in yaml.safe_load((ROOT / "artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml")
+                                                         .read_text(encoding="utf-8"))["factors"] if "rule" in x}
+    q = vote("tn_thien_xa", "wuxing_jingji")
+    assert [q[1:3], q[4:6], q[7:9], q[10:12]] == [f["天赦"][k][0] for k in ("spring", "summer", "autumn", "winter")]
+    q = vote("tn_mau_thuong", "xieji_bianfang")
+    assert q.startswith("歴例曰春亥子夏寅卯秋辰戌丑未冬申酉")
+    assert ["".join(f["母倉"][k]) for k in ("spring", "summer", "autumn", "winter")] == ["亥子", "寅卯", "辰戌丑未", "申酉"]
+    assert f["天恩"][:5] == ["甲子", "乙丑", "丙寅", "丁卯", "戊辰"] and f["天恩"][-1] == "癸丑" and len(f["天恩"]) == 15
+
+
+def test_background_books_read_are_listed():
+    doc = D.load()
+    assert len(doc["thu_muc_da_doc"]) >= 8 and doc["thu_muc_con_lai"]
+    doc["thu_muc_da_doc"].append({"han": "不存在的書", "ly_do": "x"})
+    assert any("thu_muc_da_doc" in e for e in D.validate(doc))

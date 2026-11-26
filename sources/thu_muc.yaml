@@ -8,17 +8,12 @@ works:
   # ---------------- tu_vi ----------------
   - {han: "紫微斗數", vi: "Tử Vi Đẩu Số (bản Tục Đạo Tạng)", mon: tu_vi, soan: "Khuyết danh; chép trong Vạn Lịch Tục Đạo Tạng", ws: "紫微斗數", wp: null}
   # ---------------- bat_tu ----------------
-  - {han: "五行精紀", vi: "Ngũ Hành Tinh Kỷ", mon: bat_tu, soan: "Tống Liêu Trung (廖中)", ws: "五行精紀", wp: null}
-  - {han: "三命指迷賦", vi: "Tam Mệnh Chỉ Mê Phú", mon: bat_tu, soan: "Đề Tống Nhạc Kha (岳珂) bổ chú", ws: "三命指迷賦 (四庫全書本)", wp: null}
   - {han: "星命溯源", vi: "Tinh Mệnh Tố Nguyên", mon: bat_tu, soan: "Khuyết danh; chép trong Tứ Khố Toàn Thư", ws: "星命溯源 (四庫全書本)", wp: null}
-  - {han: "星命總括", vi: "Tinh Mệnh Tổng Quát", mon: bat_tu, soan: "Đề Liêu Gia Luật Thuần (耶律純)", ws: "星命總括 (四庫全書本)", wp: null}
   - {han: "演禽通纂", vi: "Diễn Cầm Thông Toản", mon: bat_tu, soan: "Khuyết danh; chép trong Tứ Khố Toàn Thư", ws: "演禽通纂 (四庫全書本)", wp: null}
   # ---------------- trach_nhat ----------------
-  - {han: "玉匣記", vi: "Ngọc Hạp Ký", mon: trach_nhat, soan: "Đề Tấn Hứa Tốn (許遜)", ws: "玉匣記", wp: null}
   - {han: "日書", vi: "Nhật Thư (thẻ tre Thụy Hổ Địa)", mon: trach_nhat, soan: "Thẻ tre đời Tần, khai quật năm 1975", ws: null, wp: "日书"}
   - {han: "時憲曆", vi: "Thời Hiến Lịch", mon: trach_nhat, soan: "Lịch đời Thanh", ws: null, wp: "時憲曆"}
   - {han: "授時曆", vi: "Thụ Thời Lịch", mon: trach_nhat, soan: "Nguyên Quách Thủ Kính (郭守敬)", ws: null, wp: "授时历"}
-  - {han: "欽定星曆考原", vi: "Khâm Định Tinh Lịch Khảo Nguyên", mon: trach_nhat, soan: "Thanh Lý Quang Địa (李光地) phụng sắc biên", ws: "御定星厯考原 (四庫全書本)", wp: null}
   - {han: "新法算書", vi: "Tân Pháp Toán Thư", mon: trach_nhat, soan: "Minh Từ Quang Khải (徐光啟), Thang Nhược Vọng (湯若望)", ws: "新法算書 (四庫全書本)", wp: null}
   - {han: "曆算全書", vi: "Lịch Toán Toàn Thư", mon: trach_nhat, soan: "Thanh Mai Văn Đỉnh (梅文鼎)", ws: "歷算全書 (四庫全書本)", wp: null}
   # ---------------- phong_thuy ----------------
@@ -37,15 +32,10 @@ works:
   - {han: "天玉經", vi: "Thiên Ngọc Kinh", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "天玉經內傳", wp: null}
   - {han: "入地眼全書", vi: "Nhập Địa Nhãn Toàn Thư", mon: phong_thuy, soan: "Đề Tống Tĩnh Đạo hòa thượng (靜道和尚)", ws: "入地眼全書", wp: null}
   # ---------------- luc_hao ----------------
-  - {han: "黃金策", vi: "Hoàng Kim Sách", mon: luc_hao, soan: "Đề Minh Lưu Cơ (劉基)", ws: "黄金策", wp: null}
-  - {han: "易林補遺", vi: "Dịch Lâm Bổ Di", mon: luc_hao, soan: "Minh Trương Thế Bảo (張世寶)", ws: "易林補遺", wp: null}
   - {han: "卜法詳考", vi: "Bốc Pháp Tường Khảo", mon: luc_hao, soan: "Thanh Hồ Hú (胡煦)", ws: "卜法詳考 (四庫全書本)", wp: null}
   # ---------------- ky_mon ----------------
-  - {han: "奇門遁甲統宗", vi: "Kỳ Môn Độn Giáp Thống Tông", mon: ky_mon, soan: "Bản khắc đời Minh", ws: "奇門遁甲統宗", wp: null}
-  - {han: "太白陰經", vi: "Thái Bạch Âm Kinh", mon: ky_mon, soan: "Đường Lý Thuyên (李筌)", ws: "太白陰經", wp: null}
   - {han: "武經總要", vi: "Vũ Kinh Tổng Yếu", mon: ky_mon, soan: "Tống Tăng Công Lượng (曾公亮), Đinh Độ (丁度)", ws: "武經總要", wp: null}
   # ---------------- thai_at ----------------
-  - {han: "太乙秘書", vi: "Thái Ất Bí Thư", mon: thai_at, soan: "Tống Vương Bật (王佖)", ws: "太乙秘書", wp: null}
   # ---------------- that_chinh ----------------
   - {han: "開元占經", vi: "Khai Nguyên Chiêm Kinh", mon: that_chinh, soan: "Đường Cù Đàm Tất Đạt (瞿曇悉達)", ws: "唐開元占經 (四庫全書本)", wp: "開元占經"}
   - {han: "乙巳占", vi: "Ất Tỵ Chiêm", mon: that_chinh, soan: "Đường Lý Thuần Phong (李淳風)", ws: "乙巳占", wp: null}
@@ -63,7 +53,6 @@ works:
   - {han: "周易本義", vi: "Chu Dịch Bản Nghĩa", mon: nen_tang, soan: "Tống Chu Hi (朱熹)", ws: "周易本義 (四庫全書本)", wp: null}
   - {han: "京氏易傳", vi: "Kinh Thị Dịch Truyện", mon: nen_tang, soan: "Hán Kinh Phòng (京房)", ws: "京氏易傳", wp: null}
   - {han: "焦氏易林", vi: "Tiêu Thị Dịch Lâm", mon: nen_tang, soan: "Hán Tiêu Diên Thọ (焦延壽)", ws: "焦氏易林", wp: null}
-  - {han: "五行大義", vi: "Ngũ Hành Đại Nghĩa", mon: nen_tang, soan: "Tùy Tiêu Cát (蕭吉)", ws: "五行大義", wp: null}
   - {han: "周髀算經", vi: "Chu Bễ Toán Kinh", mon: nen_tang, soan: "Khuyết danh, thành sách khoảng đời Hán", ws: "周髀算經", wp: null}
   - {han: "皇極經世書", vi: "Hoàng Cực Kinh Thế Thư", mon: nen_tang, soan: "Tống Thiệu Ung (邵雍)", ws: "皇極經世書 (四庫全書本)", wp: null}
   - {han: "太玄經", vi: "Thái Huyền Kinh", mon: nen_tang, soan: "Hán Dương Hùng (揚雄)", ws: "太玄經", wp: null}
@@ -106,7 +95,6 @@ works:
   - {han: "舊唐書", vi: "Cựu Đường Thư (Lịch Chí)", mon: kinh_su, soan: "Hậu Tấn Lưu Hú (劉昫) chủ biên", ws: "舊唐書", wp: null}
   - {han: "新唐書", vi: "Tân Đường Thư (Lịch Chí, Nghệ Văn Chí)", mon: kinh_su, soan: "Tống Âu Dương Tu (歐陽修), Tống Kỳ (宋祁)", ws: "新唐書", wp: null}
   - {han: "宋史", vi: "Tống Sử (Luật Lịch Chí, Nghệ Văn Chí)", mon: kinh_su, soan: "Nguyên Thoát Thoát (脫脫) chủ biên", ws: "宋史", wp: null}
-  - {han: "元史", vi: "Nguyên Sử (Lịch Chí, chép Thụ Thời Lịch)", mon: kinh_su, soan: "Minh Tống Liêm (宋濂) chủ biên", ws: "元史", wp: null}
   - {han: "明史", vi: "Minh Sử (Lịch Chí, chép Đại Thống Lịch)", mon: kinh_su, soan: "Thanh Trương Đình Ngọc (張廷玉) chủ biên", ws: "明史", wp: null}
   - {han: "清史稿", vi: "Thanh Sử Cảo (Thời Hiến Chí)", mon: kinh_su, soan: "Dân Quốc Triệu Nhĩ Tốn (趙爾巽) chủ biên", ws: "清史稿", wp: null}
   - {han: "通志", vi: "Thông Chí", mon: kinh_su, soan: "Tống Trịnh Tiều (鄭樵)", ws: "通志", wp: null}

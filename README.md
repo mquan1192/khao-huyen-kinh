@@ -42,7 +42,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 `sources/works.yaml` liệt kê các bộ cổ thư KHK dựa vào, bản công khai đã kiểm và trạng thái; `sources/engine_index.json` chỉ ra file engine nào trích sách nào. Kiểm bằng `python sources/tools/check_sources.py` (thêm `--online` để hỏi lại Wikisource). Quy ước trích dẫn: `sources/README.md`.
 
-`sources/doi_chieu.yaml` là bảng đối chiếu chéo: cùng một bảng tính, từng sách chép thế nào, bao nhiêu sách theo mỗi cách, KHK chọn cách nào và vì sao. Bản đọc được: `docs/DOI_CHIEU_SACH.md` (sinh bằng `python sources/tools/doi_chieu.py --write`; thêm `--online` để kiểm lại từng câu trích).
+`sources/doi_chieu.yaml` là bảng đối chiếu chéo: cùng một bảng tính, từng sách chép thế nào, bao nhiêu sách theo mỗi cách, KHK chọn cách nào và vì sao. Bản đọc được: `docs/DOI_CHIEU_SACH.md` (sinh bằng `python sources/tools/doi_chieu.py --write`; thêm `--online` để kiểm lại từng câu trích). Hiện có 19 điểm trên 27 bộ sách; sách nền đã đọc mà chưa dùng được cũng ghi ở đó kèm lý do.
 
 ## Thẻ tri thức cổ thư
 
