@@ -35,6 +35,16 @@ SONG_PATTERNS = {
     ("庚", "丙"): ("白入熒", "Thái Bạch nhập Huỳnh (庚加丙)"), ("丙", "庚"): ("熒入白", "Huỳnh nhập Thái Bạch (丙加庚)"),
     ("庚", "癸"): ("大格", "Đại cách (庚加癸)"), ("庚", "己"): ("刑格", "Hình cách (庚加己)"), ("庚", "壬"): ("上格", "Thượng cách (庚加壬)"),
 }
+# Lục nghi kích hình (六儀擊刑): can nghi của trực phù trên thiên bàn rơi đúng cung này thì gọi tên cách. Chỉ gọi tên, không phán tốt xấu.
+# Bảng cách A, 6 sách cổ độc lập chép cùng bảng (doi_chieu/luc_nghi_kich_hinh.md): 武經總要 後集卷二十一,
+# 景祐遁甲符應經 (qua 欽定古今圖書集成 藝術典 卷705), 遁甲演義 卷2 (四庫全書本), 奇門遁甲統宗,
+# 煙波釣叟歌 (theo địa chi), 太白陰經 卷九 (chỉ nêu ví dụ 甲子). Dị bản 甲辰臨三宮 (古今圖書集成 卷707) là chữ nhầm 三/四
+# (chính câu đó giải 辰自刑, mà 辰 ở cung 4), nên không theo.
+# Các sách đều nói 「甲子直符加三宮」: chỉ tính can nghi đang làm trực phù (nghi của tuần giờ), không tính nghi khác tình cờ tới cung ấy.
+LIUYI_JIXING = {  # can nghi: (tuần giáp, tên Việt của tuần, cung kích hình)
+    "戊": ("甲子", "Giáp Tý", 3), "己": ("甲戌", "Giáp Tuất", 2), "庚": ("甲申", "Giáp Thân", 8),
+    "辛": ("甲午", "Giáp Ngọ", 9), "壬": ("甲辰", "Giáp Thìn", 4), "癸": ("甲寅", "Giáp Dần", 4),
+}
 
 
 class QimenError(Exception):
@@ -99,7 +109,9 @@ def plates(dun: str, ju: int, hour_gz60: int, earth: dict[int, str], stars: dict
             "heaven_stems": [s for _, s in h], "stars": [st for st, _ in h],
             "door": door_at[p], "spirit": sp[0], "spirit_source": sp[1],
             "patterns": [{"key": SONG_PATTERNS[(s, e)][0], "vi": SONG_PATTERNS[(s, e)][1], "heaven": s, "earth": e}
-                         for _, s in h for e in earth_all if (s, e) in SONG_PATTERNS],
+                         for _, s in h for e in earth_all if (s, e) in SONG_PATTERNS]
+            + [{"key": "六儀擊刑", "vi": f"Lục nghi kích hình (六儀擊刑): {s} ({LIUYI_JIXING[s][1]}) tới cung {p}", "heaven": s}
+               for _, s in h if s == lead_yi and LIUYI_JIXING[s][2] == p],
         })
     by_p = {x["palace"]: x for x in palaces}
     dunjia = []

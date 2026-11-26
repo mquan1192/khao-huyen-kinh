@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 28 điểm trên 30 bộ sách. 8 điểm có sách chép khác nhau; 4 điểm số sách không phân định được, phải quyết bằng suy luận; 3 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 29 điểm trên 30 bộ sách. 8 điểm có sách chép khác nhau; 4 điểm số sách không phân định được, phải quyết bằng suy luận; 5 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -20,6 +20,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Bát Tự | [Vòng trường sinh của can âm (陽生陰死)](#bt_am_can_nghich) | A: 3, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
 | Bát Tự | [Thiên Đức (天德)](#bt_thien_duc) | A: 7, B: 1 | A | Thêm mới vào phép tính |
 | Bát Tự | [Nguyệt Đức (月德)](#bt_nguyet_duc) | A: 6 | A | Giữ nguyên |
+| Bát Tự | [Nguyệt Đức Hợp (月德合)](#bt_nguyet_duc_hop) | A: 6 | A | Thêm mới vào phép tính |
 | Bát Tự | [Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)](#bt_sao_tam_hop) | A: 5 | A | Giữ nguyên |
 | Bát Tự | [Tuổi vào đại vận (起運)](#bt_khoi_van) | A: 6 | A | Giữ nguyên |
 | Bát Tự | [Nạp âm sáu mươi Giáp Tý (納音)](#bt_nap_am) | A: 10 | A | Giữ nguyên |
@@ -34,7 +35,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Chọn ngày | [Tam Sát (三煞)](#tn_tam_sat) | A: 4 | A | Giữ nguyên |
 | Chọn ngày | [Hoàng đạo, hắc đạo (黃道黑道)](#tn_hoang_dao) | A: 3 | A | Giữ nguyên |
 | Kỳ Môn | [Số cục theo tiết khí (陰陽遁局)](#km_cuc_tiet_khi) | A: 3 | A | Giữ nguyên |
-| Kỳ Môn | [Lục nghi kích hình (六儀擊刑)](#km_luc_nghi_kich_hinh) | A: 5 | chưa có | Chưa làm, chờ thêm nguồn |
+| Kỳ Môn | [Lục nghi kích hình (六儀擊刑)](#km_luc_nghi_kich_hinh) | A: 5 | A | Thêm mới vào phép tính |
 | Kỳ Môn | [Tên tám thần (八神)](#km_bat_than) | A: 3, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
 | Kỳ Môn | [Cung giữa gửi ở đâu (中五寄宮)](#km_trung_ngu) | A: 4 | A | Giữ nguyên |
 | Thái Ất | [Thái Ất đi cung (太乙行宮)](#ta_hanh_cung) | A: 2 | A | Giữ nguyên |
@@ -236,6 +237,24 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC)`
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「寅午戌月丙為德。亥卯未局甲旺時，申子辰逢壬水是，巳酉醜庚金生輝。」
 
 **Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản.
+
+<a id="bt_nguyet_duc_hop"></a>
+### Nguyệt Đức Hợp (月德合)
+
+Câu hỏi: Nguyệt Đức Hợp của mười hai tháng ở can nào?
+
+Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)`
+
+**Cách A (KHK chọn): Dần Ngọ Tuất ở Tân; Thân Tý Thìn ở Đinh; Hợi Mão Mùi ở Kỷ; Tỵ Dậu Sửu ở Ất.** 6 sách.
+
+- Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「月备合，如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。」 月备合 là chữ chép nhầm của 月德合.
+- Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「正月丁为天德，丙为月德，辛为月合，壬为月空。」 Nguyệt Đức Hợp gọi là 月合.
+- Ngọc Chiếu Định Chân Kinh (玉照定真經), trang `玉照定真經 (四庫全書本)`: 「寅午戌丙辛月合月德亥夘未甲巳德合申子辰丁壬徳合巳酉丑乙庚徳合」 巳 (亥夘未甲巳德合) đúng là 己; 夘 là 卯.
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰月德合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙」 巳 đúng là 己.
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「歴例曰月徳合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙」 Chép lại 星厯考原, cùng dẫn 厯例; 巳 đúng là 己.
+- Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「正月辛，二月己，三月丁，四月乙，五月辛，六月已，七月丁，」 已 đúng là 己.
+
+**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào bo_sung.py (_NGUYET_DUC_HOP), chỉ nêu vị trí, không phán cát hung.
 
 <a id="bt_sao_tam_hop"></a>
 ### Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)
@@ -485,7 +504,7 @@ Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này 
 
 Câu hỏi: Sáu nghi tới cung nào thì gọi là kích hình?
 
-Chỗ tính trong KHK: `KHK chưa có. skills/khk-tam-thuc/scripts/khk_qimen.py (SONG_PATTERNS) chỉ có các cách thiên can trên địa can như 刑格 庚加己; artifact/ENGINE/**/QIMEN/*.py không có `
+Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (LIUYI_JIXING; patterns của từng cung có key 六儀擊刑)`
 
 **Cách A (KHK chọn): 甲子 (戊) tới cung 3, 甲戌 (己) cung 2, 甲申 (庚) cung 8, 甲午 (辛) cung 9, 甲辰 (壬) cung 4, 甲寅 (癸) cung 4.** 5 sách.
 
@@ -495,7 +514,7 @@ Chỗ tính trong KHK: `KHK chưa có. skills/khk-tam-thuc/scripts/khk_qimen.py 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷35`: 「六儀擊刑何太凶甲子直符愁向東戌刑在未申刑虎寅己辰辰午刑午」 Chép bài ca, không tính phiếu riêng.
 - Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷九`: 「假令陽遁甲子，天蓬爲直符，加卯時爲擊刑，謂子卯刑，故也。」 Chỉ nêu một ví dụ 甲子 gặp 卯 rồi liệt kê tam hình (辰午酉亥四位自刑)
 
-**Kết luận (chưa làm, chờ thêm nguồn).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK chưa tính điểm này (khk_qimen.py mới có 刑格 庚加己); việc thêm vào mã để ở lần sau.
+**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK đã thêm điểm này vào khk_qimen.py (LIUYI_JIXING), chỉ gọi tên cách khi can nghi đang làm trực phù rơi đúng cung, không phán tốt xấu.
 
 <a id="km_bat_than"></a>
 ### Tên tám thần (八神)
@@ -596,16 +615,16 @@ Chỗ tính trong KHK: `web/bat_trach.py (YOU_NIAN)`
 - Lý Hư Trung Mệnh Thư (李虛中命書): 3 điểm
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註): 2 điểm
 - Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗): 4 điểm
-- Tam Mệnh Thông Hội (三命通會): 13 điểm
+- Tam Mệnh Thông Hội (三命通會): 14 điểm
 - Tam Mệnh Chỉ Mê Phú (三命指迷賦): 4 điểm
 - Thần Phong Thông Khảo (神峰通考): 12 điểm
 - Thái Bạch Âm Kinh (太白陰經): 2 điểm
 - Thái Ất Kim Kính Thức Kinh (太乙金鏡式經): 1 điểm
 - Thái Ất Bí Thư (太乙秘書): 2 điểm
 - Ngũ Hành Đại Nghĩa (五行大義): 1 điểm
-- Ngũ Hành Tinh Kỷ (五行精紀): 11 điểm
-- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 16 điểm
-- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 12 điểm
+- Ngũ Hành Tinh Kỷ (五行精紀): 12 điểm
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 17 điểm
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 13 điểm
 - Tinh Mệnh Tổng Quát (星命總括): 1 điểm
 - Tinh Học Đại Thành (星學大成): 7 điểm
 - Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 1 điểm
@@ -613,8 +632,8 @@ Chỗ tính trong KHK: `web/bat_trach.py (YOU_NIAN)`
 - Dịch Lâm Bổ Di (易林補遺): 4 điểm
 - Uyên Hải Tử Bình (淵海子平): 7 điểm
 - Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) (元史): 1 điểm
-- Ngọc Hạp Ký (玉匣記): 11 điểm
-- Ngọc Chiếu Định Chân Kinh (玉照定真經): 1 điểm
+- Ngọc Hạp Ký (玉匣記): 12 điểm
+- Ngọc Chiếu Định Chân Kinh (玉照定真經): 2 điểm
 - Tăng San Bốc Dịch (增刪卜易): 4 điểm
 - Tử Vi Đẩu Số Toàn Thư (紫微斗數全書): 3 điểm
 

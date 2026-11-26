@@ -97,7 +97,9 @@ KIM_LAU_EXEMPT = {"辛丑", "辛未", "己丑", "己未", "庚寅", "壬寅", "�
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
 # 12 thần hoàng đạo, hắc đạo của giờ: 青龍 khởi theo chi ngày (子午 ở 申, 丑未 ở 戌, 寅申 ở 子, 卯酉 ở 寅, 辰戌 ở 辰,
-# 巳亥 ở 午), rồi thuận 12 chi. Tên như 六十日時辰定局, Hiệp Kỷ quyển 32 (寶光 là 天德; 元武 là 玄武).
+# 巳亥 ở 午), rồi thuận 12 chi. Tên như 六十日時辰定局, Hiệp Kỷ quyển 32 (元武 là 玄武).
+# 寶光 là dị danh của 天德: 欽定協紀辨方書 卷7, 御定星厯考原 卷3, 玉匣記 đều chép vị thứ sáu là 天德 (doi_chieu/hoang_dao_hac_dao.md);
+# không sách nào trong kho chép 寶光. Giữ nguyên 寶光 vì là tên hiển thị và có test ghim; không đổi giá trị nào.
 HOANG_DAO_SEQ = ["青龍", "明堂", "天刑", "朱雀", "金匱", "寶光", "白虎", "玉堂", "天牢", "元武", "司命", "勾陳"]
 HOANG_DAO_GOOD = {"青龍", "明堂", "金匱", "寶光", "玉堂", "司命"}
 HOANG_DAO_START = {0: 8, 1: 10, 2: 0, 3: 2, 4: 4, 5: 6}  # chi ngày mod 6 → chi giờ có 青龍

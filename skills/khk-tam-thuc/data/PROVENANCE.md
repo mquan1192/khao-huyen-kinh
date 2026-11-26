@@ -45,6 +45,9 @@ Lấy từ Wikisource bằng `index.php?action=raw` ngày 2026-11-22.
 - 歌: tên các cách can trên can (龍返首, 鳥跌穴, 龍逃走, 虎猖狂, 蛇夭矯, 雀投江, 白入熒, 熒入白, 大格, 刑格, 上格) và 三遁.
 - 演義 卷一: 甲辰在五 天禽為直符 死門為直使.
 
+### Lục nghi kích hình (六儀擊刑)
+KHK gọi tên cách này khi can nghi đang làm trực phù (nghi của tuần giờ, như sách nói 「甲子直符加三宮」) rơi trên thiên bàn đúng cung: 戊 (甲子) cung 3, 己 (甲戌) cung 2, 庚 (甲申) cung 8, 辛 (甲午) cung 9, 壬 (甲辰) cung 4, 癸 (甲寅) cung 4 (`LIUYI_JIXING` trong `khk_qimen.py`; chỉ gọi tên, không nói tốt xấu). Đối chiếu ngày 2026-11-26 trên kho sách local: 6 sách độc lập cùng một bảng (cách A): 武經總要 後集卷二十一, 景祐遁甲符應經 (qua 欽定古今圖書集成 藝術典 卷705), 遁甲演義 卷2, 奇門遁甲統宗, 煙波釣叟歌 (theo địa chi), 太白陰經 卷九 (chỉ ví dụ 甲子). Dị bản 甲辰臨三宮 (古今圖書集成 卷707) là chữ nhầm 三/四 nên không theo. Sách nói lục giáp làm trực phù; KHK xét theo can nghi trên thiên bàn, không xét nghi có làm trực phù hay không. Chi tiết: `sources/doi_chieu.yaml`, mục `km_luc_nghi_kich_hinh`.
+
 ### Đối chiếu với ví dụ 假如 trong 遁甲演義
 - 卷二: 20/21 ví dụ can thiên bàn trên địa bàn tái tạo đúng, kèm cung trực phù tới. Cũng tái tạo đúng 5 ví dụ 三遁, 2 ví dụ bát thần (một dương, một âm) và ví dụ trực sử.
 - 卷一: tái tạo đúng ví dụ 陽遁一局 甲子, 乙丑, 丙寅 (vị trí 蓬 và 休) và 甲辰旬 天禽 死門.

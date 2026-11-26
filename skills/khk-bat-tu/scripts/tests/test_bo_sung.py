@@ -236,3 +236,86 @@ def test_cross_check_lunar_python():
             n += 1
         t += timedelta(hours=997)
     assert n > 3000
+
+
+# ---------------------------------------------------------------- Nguyệt Đức Hợp (月德合)
+
+def test_nguyet_duc_hop_table():
+    """doi_chieu/nguyet_duc.md: 寅午戌月辛, 申子辰月丁, 亥卯未月己, 巳酉丑月乙; luôn là can ngũ hợp với Nguyệt Đức."""
+    want = {"寅午戌": "辛", "申子辰": "丁", "亥卯未": "己", "巳酉丑": "乙"}
+    for group, stem in want.items():
+        for b in group:
+            assert BS._NGUYET_DUC_HOP[b] == stem
+    assert set(BS._NGUYET_DUC_HOP) == set(BS.BRANCHES)
+    for b in BS.BRANCHES:  # ngũ hợp: 甲己 乙庚 丙辛 丁壬 戊癸
+        assert abs(BS.STEMS.index(BS._NGUYET_DUC[b]) - BS.STEMS.index(BS._NGUYET_DUC_HOP[b])) == 5
+
+
+def test_nguyet_duc_hop_in_than_sat_with_source():
+    rows = BS.than_sat(P("乙卯", "己丑", "丁亥", "辛酉"))  # tháng Sửu: Nguyệt Đức 庚, Nguyệt Đức Hợp 乙 (trụ năm)
+    r = star(rows, "nguyet_duc_hop", "month_branch")
+    assert (r["han"], r["vi"], r["on"], r["targets"], r["targets_vi"], r["at"]) == ("月德合", "Nguyệt Đức Hợp", "stem", ["乙"], ["Ất"], ["year"])
+    assert r["source"]["source_id"] == "sanming_tonghui" and r["source"]["text"] and r["doi_chieu"] == "bt_nguyet_duc_hop"
+    assert star(rows, "nguyet_duc", "month_branch")["targets"] == ["庚"]
+
+
+# ---------------------------------------------------------------- Nhận can âm (dị bản, chỉ tham khảo)
+
+# Ảnh chụp `than_sat` trước khi thêm dòng tham khảo, cho lá số 乙卯 己丑 丁亥 辛酉 (chỉ thiếu Nguyệt Đức Hợp, việc riêng).
+THAN_SAT_BEFORE = [
+    ("thien_at", "day_stem", ["亥", "酉"], ["day", "hour"]), ("loc", "day_stem", ["午"], []), ("kim_du", "day_stem", ["申"], []),
+    ("thien_at", "year_stem", ["子", "申"], []), ("loc", "year_stem", ["卯"], ["year"]), ("kim_du", "year_stem", ["巳"], []),
+    ("tuong_tinh", "year_branch", ["卯"], []), ("hoa_cai", "year_branch", ["未"], []), ("dich_ma", "year_branch", ["巳"], []),
+    ("ham_tri", "year_branch", ["子"], []), ("kiep_sat", "year_branch", ["申"], []), ("vong_than", "year_branch", ["寅"], []),
+    ("tuong_tinh", "day_branch", ["卯"], ["year"]), ("hoa_cai", "day_branch", ["未"], []), ("dich_ma", "day_branch", ["巳"], []),
+    ("ham_tri", "day_branch", ["子"], []), ("kiep_sat", "day_branch", ["申"], []), ("vong_than", "day_branch", ["寅"], []),
+    ("co_than", "year_branch", ["巳"], []), ("qua_tu", "year_branch", ["丑"], ["month"]), ("thien_duc", "month_branch", ["庚"], []),
+    ("nguyet_duc", "month_branch", ["庚"], []), ("khong_vong", "day_pillar", ["午", "未"], []),
+    ("khong_vong", "year_pillar", ["子", "丑"], ["month"]), ("triet_lo", "day_stem", ["寅", "卯"], []),
+]
+
+
+def test_than_sat_unchanged_by_reference_rows():
+    p = P("乙卯", "己丑", "丁亥", "辛酉")  # can ngày Đinh, can năm Ất đều là can âm
+    now = [(r["id"], r["basis"], r["targets"], r["at"]) for r in BS.than_sat(p) if r["id"] != "nguyet_duc_hop"]
+    assert now == THAN_SAT_BEFORE
+    out = BS.enrich(p)
+    assert out["than_sat"] == BS.than_sat(p)
+    assert not [r for r in out["than_sat"] if r["id"] == "duong_nhan"], "can âm vẫn không an Dương Nhận trong than_sat"
+    assert not [r for r in out["than_sat"] if r["id"] == "duong_nhan_am"]
+
+
+def test_am_nhan_reference_rows_only_for_yin_stems():
+    yang = P("甲子", "丙寅", "戊午", "庚申")
+    assert BS.enrich(yang)["than_sat_tham_khao"] == []
+    rows = BS.enrich(P("乙卯", "己丑", "丁亥", "辛酉"))["than_sat_tham_khao"]
+    assert [(r["basis"], r["position"], r["targets"]) for r in rows] == [
+        ("day_stem", "sau_loc", ["未"]), ("day_stem", "truoc_loc", ["巳"]),
+        ("year_stem", "sau_loc", ["辰"]), ("year_stem", "truoc_loc", ["寅"])]
+    for r in rows:
+        assert r["vi"] == "Nhận can âm (dị bản, chỉ tham khảo)" and r["scored"] is False and r["variant"] is True
+        assert "Dị bản" in r["note"] and "không tính điểm" in r["note"] and "không đưa vào lời giải" in r["note"]
+        assert "at" not in r, "dòng tham khảo không trúng trụ nào, không tính điểm"
+    # chỉ một trong hai can là âm: chỉ sinh dòng cho can âm
+    mixed = BS.than_sat_tham_khao(P("乙卯", "己丑", "戊午", "辛酉"))
+    assert {r["basis"] for r in mixed} == {"year_stem"}
+
+
+@pytest.mark.parametrize("stem,sau,truoc", [("乙", "辰", "寅"), ("丁", "未", "巳"), ("己", "未", None), ("辛", "戌", "申"), ("癸", "丑", "亥")])
+def test_am_nhan_positions_per_stem(stem, sau, truoc):
+    """Sau Lộc: 乙辰 丁未 己未 辛戌 癸丑 (9 sách); trước Lộc: 乙寅 丁巳 辛申 癸亥 (滴天髓闡微), không nói can Kỷ."""
+    branch = "子" if stem != "癸" else "寅"
+    rows = BS.than_sat_tham_khao(P(stem + branch, "甲子", "壬午", "甲子"))  # can năm âm, can ngày Nhâm (dương)
+    assert [r["basis"] for r in rows] == ["year_stem"] * 2
+    assert rows[0]["targets"] == [sau] and rows[0]["source"]["source_id"] == "yilin_buyi"
+    assert len(rows[0]["source"]["books"].split(", ")) == 9
+    if truoc:
+        assert rows[1]["targets"] == [truoc] and rows[1]["source"]["source_id"] == "ditiansui_chanwei"
+    else:
+        assert rows[1]["targets"] == [] and rows[1]["targets_vi"] == [] and "không nói can Kỷ" in rows[1]["note"]
+
+
+def test_variants_sentence_names_both_positions():
+    v = next(x for x in BS.enrich(P("乙卯", "己丑", "丁亥", "辛酉"))["variants"] if x.startswith("Dương Nhận"))
+    for need in ("than_sat_tham_khao", "sau Lộc", "trước Lộc", "滴天髓闡微", "không nói can Kỷ", "không tính điểm"):
+        assert need in v

@@ -252,6 +252,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         "tuan_khong": extra["tuan_khong"],
         "relations": extra["relations"],
         "than_sat": extra["than_sat"],
+        "than_sat_tham_khao": extra["than_sat_tham_khao"],
         "dayun": dayun_info,
         "jie_context": chart["jie"],
     }
