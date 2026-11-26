@@ -1,0 +1,103 @@
+# Nguồn ngoài sổ cổ thư, hiện ở trang "Về KHK" của web. Sinh web/static/nguon.json bằng:
+#   python web/tools/gen_nguon.py --write
+# Mỗi mục phải có `chung`: [file trong repo, đoạn chữ có trong file đó] làm bằng chứng (test kiểm).
+# Không thêm nguồn mà repo chưa ghi nhận.
+
+# Sách cổ mà skill hoặc web đang trích trực tiếp (id trong sources/works.yaml).
+dang_dung:
+  yuanhai_ziping: [skills/khk-bat-tu/scripts/bat_tu_cli.py, 淵海子平]
+  sanming_tonghui: [skills/khk-bat-tu/scripts/bo_sung.py, 三命通會]
+  ziwei_quanshu: [skills/khk-tu-vi/scripts/tuvi_cli.py, 紫微斗數全書]
+  zengshan_buyi: [skills/khk-luc-hao/scripts/luc_hao_cli.py, 增刪卜易]
+  meihua_yishu: [skills/khk-mai-hoa/scripts/mai_hoa_cli.py, 梅花易數]
+  xieji_bianfang: [skills/khk-trach-nhat/scripts/trach_nhat_cli.py, 協紀辨方]
+  taiyi_jinjing: [skills/khk-tam-thuc/scripts/khk_taiyi.py, 太乙金鏡]
+  yanbo_diaosou_ge: [skills/khk-tam-thuc/scripts/khk_qimen.py, 煙波釣叟]
+  dunjia_yanyi: [skills/khk-tam-thuc/scripts/khk_qimen.py, 遁甲演義]
+  yangzhai_shishu: [web/bat_trach.py, 陽宅十書]
+
+nhom:
+  - key: sach_viet
+    ten: Sách Việt và tục lệ
+    glyph: 越
+    muc:
+      - ten: Tử Vi Đẩu Số Tân Biên
+        phu: Vân Đằng Thái Thứ Lang
+        ghi: Lớp sao theo sách Việt trên lá số Tử Vi. Chưa đối chiếu với bản in.
+        chung: [skills/khk-tu-vi/scripts/sao_phu.py, "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang)"]
+      - ten: Tục lệ dân gian
+        phu: Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ
+        ghi: Không có trong Hiệp Kỷ Biện Phương Thư. Hiện riêng, không cộng vào điểm chọn ngày.
+        chung: [docs/KIEM_CHUNG.md, "Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian"]
+  - key: thien_van
+    ten: Thiên văn và lịch
+    glyph: 曆
+    muc:
+      - ten: JPL DE440s
+        phu: Lịch thiên văn của NASA JPL
+        ghi: Tính 24 tiết khí từ năm 1900 đến 2101, chính xác tới giây.
+        url: https://naif.jpl.nasa.gov/naif/data.html
+        chung: [skills/khk-lich/data/PROVENANCE.md, "JPL DE440s"]
+      - ten: Skyfield 1.55
+        phu: Thư viện thiên văn
+        ghi: Đọc lịch JPL để dựng bảng tiết khí.
+        url: https://rhodesmill.org/skyfield/
+        chung: [skills/khk-lich/data/PROVENANCE.md, "Skyfield 1.55"]
+      - ten: Thuật toán âm lịch Hồ Ngọc Đức
+        phu: Âm lịch Việt Nam, múi giờ UTC+7
+        ghi: Đổi ngày dương sang ngày âm cho người sinh từ 1968 tới nay.
+        chung: [skills/khk-tu-vi/scripts/vn_lunar.py, "Hồ Ngọc Đức"]
+      - ten: Swiss Ephemeris
+        phu: Danh mục sao cố định
+        ghi: Kinh độ 28 sao mốc của nhị thập bát tú.
+        url: https://www.astro.com/swisseph/
+        chung: [skills/khk-tam-thuc/data/PROVENANCE.md, "Swiss Ephemeris"]
+      - ten: Đài Thiên văn Hồng Kông
+        phu: Giờ tiết khí công bố
+        ghi: Lập Xuân và Xuân Phân 2024 khớp tới phút.
+        chung: [skills/khk-lich/data/PROVENANCE.md, "Đài Thiên văn Hồng Kông"]
+  - key: doi_chieu
+    ten: Công cụ đối chiếu
+    glyph: 校
+    ghi: Chỉ dùng để so kết quả. KHK không chạy bằng các thư viện này.
+    muc:
+      - ten: lunar-python 1.4.9
+        phu: Thư viện lịch của 6tail
+        ghi: Tứ trụ khớp 20.000 trên 20.000 thời điểm ngẫu nhiên.
+        url: https://github.com/6tail/lunar-python
+        chung: [docs/KIEM_CHUNG.md, "20.000/20.000 khớp"]
+      - ten: iztro 2.6.5
+        phu: Thư viện Tử Vi mã nguồn mở
+        ghi: So 600 lá số ngẫu nhiên. Chỗ lệch đều là dị bản đã ghi.
+        url: https://github.com/SylarLong/iztro
+        chung: [docs/KIEM_CHUNG.md, "Đối chiếu iztro 2.6.5"]
+      - ten: Bộ ca kiểm Nhật Nguyệt
+        phu: Lá số mẫu đã công bố
+        ghi: 551 trên 551 lá số không nhuận khớp cả 19 sao phụ, Tuần và Triệt.
+        url: https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology
+        chung: [docs/KIEM_CHUNG.md, "551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt"]
+      - ten: pyswisseph
+        phu: Thư viện thiên văn Swiss Ephemeris
+        ghi: Chọn ngày khớp 8.372 trên 8.372 cặp việc và ngày. Vị trí thiên thể so tại 400 thời điểm.
+        url: https://github.com/astrorigin/pyswisseph
+        chung: [docs/KIEM_CHUNG.md, "8.372/8.372"]
+  - key: tham_khao
+    ten: Mã nguồn đã xem
+    glyph: 參
+    ghi: Chỉ xem để học phần hay. Phép tính của KHK vẫn lấy từ sách cổ.
+    muc:
+      - ten: Nhật Nguyệt
+        phu: Âm lịch, Tử Vi, Bát Tự
+        ghi: Bảng trường phái và bộ lá số mẫu.
+        url: https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology
+        chung: [sources/README.md, "Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology"]
+      - ten: Numerologist_skills
+        phu: FANzR-arch
+        ghi: Bộ skill thuật số.
+        url: https://github.com/FANzR-arch/Numerologist_skills
+        chung: [sources/README.md, "FANzR-arch/Numerologist_skills"]
+      - ten: taibu
+        phu: hhszzzz
+        ghi: Công cụ thuật số mã nguồn mở.
+        url: https://github.com/hhszzzz/taibu
+        chung: [sources/README.md, "hhszzzz/taibu"]

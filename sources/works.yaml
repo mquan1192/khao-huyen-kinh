@@ -230,6 +230,17 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "煙波釣叟歌", url: "https://zh.wikisource.org/wiki/煙波釣叟歌"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: dunjia_yanyi
+    han: 遁甲演義
+    vi: Độn Giáp Diễn Nghĩa
+    mon: ky_mon
+    attribution: {text: "Minh Trình Đạo Sinh (程道生); bản Tứ Khố Toàn Thư", confidence: established}
+    roadmap: GD6
+    match: [遁甲演義]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "遁甲演義 (四庫全書本)", url: "https://zh.wikisource.org/wiki/遁甲演義_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Skill Tam Thức chép quyển 1 đến 3 (skills/khk-tam-thuc/data/PROVENANCE.md) và dùng các ví dụ 假如 để kiểm phép chuyển bàn."
   - id: dili_bianzheng
     han: 地理辨正
     vi: Địa Lý Biện Chính
