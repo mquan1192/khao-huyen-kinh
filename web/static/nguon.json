@@ -11,11 +11,11 @@
   },
   {
    "key": "trach_nhat",
-   "ten": "Chọn ngày"
+   "ten": "Chọn ngày và lịch"
   },
   {
    "key": "phong_thuy",
-   "ten": "Hướng nhà"
+   "ten": "Phong thủy, hướng nhà"
   },
   {
    "key": "mai_hoa",
@@ -35,7 +35,15 @@
   },
   {
    "key": "that_chinh",
-   "ten": "Thất Chính"
+   "ten": "Thất Chính, thiên văn"
+  },
+  {
+   "key": "nen_tang",
+   "ten": "Dịch học, tượng số"
+  },
+  {
+   "key": "kinh_su",
+   "ten": "Kinh sử, loại thư, bút ký"
   }
  ],
  "sach": [
@@ -44,234 +52,1250 @@
    "vi": "Tử Vi Đẩu Số Toàn Thư",
    "mon": "tu_vi",
    "soan": "Đề Tống Trần Hi Di (陳希夷); bản khắc đời Minh",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/紫微斗數全書",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "紫微斗數全集",
    "vi": "Tử Vi Đẩu Số Toàn Tập",
    "mon": "tu_vi",
    "soan": "Bản lưu hành đời Minh-Thanh",
+   "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "dung": false
+   "noi": null
   },
   {
    "han": "新刻纂集紫微斗數捷覽",
    "vi": "Tử Vi Đẩu Số Tiệp Lãm (1581)",
    "mon": "tu_vi",
    "soan": "Bản khắc năm Vạn Lịch 9 (1581)",
+   "lop": "so",
    "ban": "chua_lay_duoc",
    "url": null,
-   "dung": false
+   "noi": null
+  },
+  {
+   "han": "紫微斗數",
+   "vi": "Tử Vi Đẩu Số (bản Tục Đạo Tạng)",
+   "mon": "tu_vi",
+   "soan": "Khuyết danh; chép trong Vạn Lịch Tục Đạo Tạng",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/紫微斗數",
+   "noi": "ws"
   },
   {
    "han": "淵海子平",
    "vi": "Uyên Hải Tử Bình",
    "mon": "bat_tu",
    "soan": "Tống Từ Thăng (徐升) biên, bản lưu hành qua hiệu đính đời Minh",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/淵海子平",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "三命通會",
    "vi": "Tam Mệnh Thông Hội",
    "mon": "bat_tu",
    "soan": "Minh Vạn Dân Anh (萬民英)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/三命通會",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "神峰通考",
    "vi": "Thần Phong Thông Khảo",
    "mon": "bat_tu",
    "soan": "Minh Trương Nam (張楠)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/神峰通考",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "子平真詮",
    "vi": "Tử Bình Chân Thuyên",
    "mon": "bat_tu",
    "soan": "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản engine dùng",
+   "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "dung": false
+   "noi": null
   },
   {
    "han": "滴天髓",
    "vi": "Trích Thiên Tủy",
    "mon": "bat_tu",
    "soan": "Tương truyền Kinh Đồ (京圖) soạn, Lưu Cơ (劉基) chú",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/滴天髓",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "滴天髓闡微",
    "vi": "Trích Thiên Tủy Xiển Vi",
    "mon": "bat_tu",
    "soan": "Thanh Nhâm Thiết Tiều (任鐵樵) chú",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/滴天髓闡微",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "窮通寶鑑",
    "vi": "Cùng Thông Bảo Giám",
    "mon": "bat_tu",
    "soan": "Thanh Dư Xuân Đài (余春台) biên lại từ Lan Giang Võng (欄江網)",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/穷通宝鉴",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "李虛中命書",
    "vi": "Lý Hư Trung Mệnh Thư",
    "mon": "bat_tu",
    "soan": "Đề Đường Lý Hư Trung (李虛中)",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/李虛中命書_(四庫全書本)",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "珞琭子三命消息賦註",
    "vi": "Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú",
    "mon": "bat_tu",
    "soan": "Phú đời Tống, nhiều nhà chú",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/珞琭子三命消息賦註_(四庫全書本)",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "玉照定真經",
    "vi": "Ngọc Chiếu Định Chân Kinh",
    "mon": "bat_tu",
    "soan": "Đề Tấn Quách Phác (郭璞)",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/玉照定真經_(四庫全書本)",
-   "dung": false
+   "noi": "ws"
+  },
+  {
+   "han": "五行精紀",
+   "vi": "Ngũ Hành Tinh Kỷ",
+   "mon": "bat_tu",
+   "soan": "Tống Liêu Trung (廖中)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/五行精紀",
+   "noi": "ws"
+  },
+  {
+   "han": "三命指迷賦",
+   "vi": "Tam Mệnh Chỉ Mê Phú",
+   "mon": "bat_tu",
+   "soan": "Đề Tống Nhạc Kha (岳珂) bổ chú",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/三命指迷賦_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "星命溯源",
+   "vi": "Tinh Mệnh Tố Nguyên",
+   "mon": "bat_tu",
+   "soan": "Khuyết danh; chép trong Tứ Khố Toàn Thư",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/星命溯源_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "星命總括",
+   "vi": "Tinh Mệnh Tổng Quát",
+   "mon": "bat_tu",
+   "soan": "Đề Liêu Gia Luật Thuần (耶律純)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/星命總括_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "演禽通纂",
+   "vi": "Diễn Cầm Thông Toản",
+   "mon": "bat_tu",
+   "soan": "Khuyết danh; chép trong Tứ Khố Toàn Thư",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/演禽通纂_(四庫全書本)",
+   "noi": "ws"
   },
   {
    "han": "欽定協紀辨方書",
    "vi": "Khâm Định Hiệp Kỷ Biện Phương Thư",
    "mon": "trach_nhat",
    "soan": "Thanh Càn Long khâm định",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)",
-   "dung": true
+   "noi": "ws"
+  },
+  {
+   "han": "玉匣記",
+   "vi": "Ngọc Hạp Ký",
+   "mon": "trach_nhat",
+   "soan": "Đề Tấn Hứa Tốn (許遜)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/玉匣記",
+   "noi": "ws"
+  },
+  {
+   "han": "日書",
+   "vi": "Nhật Thư (thẻ tre Thụy Hổ Địa)",
+   "mon": "trach_nhat",
+   "soan": "Thẻ tre đời Tần, khai quật năm 1975",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/日书",
+   "noi": "wp"
+  },
+  {
+   "han": "時憲曆",
+   "vi": "Thời Hiến Lịch",
+   "mon": "trach_nhat",
+   "soan": "Lịch đời Thanh",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/時憲曆",
+   "noi": "wp"
+  },
+  {
+   "han": "授時曆",
+   "vi": "Thụ Thời Lịch",
+   "mon": "trach_nhat",
+   "soan": "Nguyên Quách Thủ Kính (郭守敬)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/授时历",
+   "noi": "wp"
+  },
+  {
+   "han": "欽定星曆考原",
+   "vi": "Khâm Định Tinh Lịch Khảo Nguyên",
+   "mon": "trach_nhat",
+   "soan": "Thanh Lý Quang Địa (李光地) phụng sắc biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "新法算書",
+   "vi": "Tân Pháp Toán Thư",
+   "mon": "trach_nhat",
+   "soan": "Minh Từ Quang Khải (徐光啟), Thang Nhược Vọng (湯若望)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/新法算書_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "曆算全書",
+   "vi": "Lịch Toán Toàn Thư",
+   "mon": "trach_nhat",
+   "soan": "Thanh Mai Văn Đỉnh (梅文鼎)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/歷算全書_(四庫全書本)",
+   "noi": "ws"
   },
   {
    "han": "陽宅十書",
    "vi": "Dương Trạch Thập Thư",
    "mon": "phong_thuy",
    "soan": "Đề Minh Vương Quân Vinh (王君榮); chép trong Khâm Định Cổ Kim Đồ Thư Tập Thành, Nghệ Thuật Điển, Kham Dư Bộ",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "地理辨正",
    "vi": "Địa Lý Biện Chính",
    "mon": "phong_thuy",
    "soan": "Thanh Tưởng Đại Hồng (蔣大鴻)",
+   "lop": "so",
    "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/地理辨正",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "八宅明鏡",
    "vi": "Bát Trạch Minh Kính",
    "mon": "phong_thuy",
    "soan": "Đề Nhược Quán đạo nhân (箬冠道人)",
+   "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
-   "dung": false
+   "noi": null
+  },
+  {
+   "han": "葬書",
+   "vi": "Táng Thư",
+   "mon": "phong_thuy",
+   "soan": "Đề Tấn Quách Phác (郭璞)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/葬書",
+   "noi": "ws"
+  },
+  {
+   "han": "黃帝宅經",
+   "vi": "Hoàng Đế Trạch Kinh",
+   "mon": "phong_thuy",
+   "soan": "Khuyết danh; chép trong Tứ Khố Toàn Thư",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/宅經",
+   "noi": "ws"
+  },
+  {
+   "han": "青囊經",
+   "vi": "Thanh Nang Kinh",
+   "mon": "phong_thuy",
+   "soan": "Đề Hoàng Thạch Công (黃石公)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/青囊經",
+   "noi": "ws"
+  },
+  {
+   "han": "青囊奧語",
+   "vi": "Thanh Nang Áo Ngữ",
+   "mon": "phong_thuy",
+   "soan": "Đề Đường Dương Quân Tùng (楊筠松)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/青囊奧語",
+   "noi": "ws"
+  },
+  {
+   "han": "撼龍經",
+   "vi": "Hám Long Kinh",
+   "mon": "phong_thuy",
+   "soan": "Đề Đường Dương Quân Tùng (楊筠松)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/撼龍經",
+   "noi": "ws"
+  },
+  {
+   "han": "疑龍經",
+   "vi": "Nghi Long Kinh",
+   "mon": "phong_thuy",
+   "soan": "Đề Đường Dương Quân Tùng (楊筠松)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/撼龍經/疑龍經",
+   "noi": "ws"
+  },
+  {
+   "han": "發微論",
+   "vi": "Phát Vi Luận",
+   "mon": "phong_thuy",
+   "soan": "Tống Thái Nguyên Định (蔡元定)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/發微論_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "催官篇",
+   "vi": "Thôi Quan Thiên",
+   "mon": "phong_thuy",
+   "soan": "Tống Lại Văn Tuấn (賴文俊)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/催官篇_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "靈城精義",
+   "vi": "Linh Thành Tinh Nghĩa",
+   "mon": "phong_thuy",
+   "soan": "Đề Nam Đường Hà Phổ (何溥)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/靈城精義",
+   "noi": "ws"
+  },
+  {
+   "han": "魯班經",
+   "vi": "Lỗ Ban Kinh",
+   "mon": "phong_thuy",
+   "soan": "Minh Ngọ Vinh (午榮) biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/鲁班经",
+   "noi": "wp"
+  },
+  {
+   "han": "地理五訣",
+   "vi": "Địa Lý Ngũ Quyết",
+   "mon": "phong_thuy",
+   "soan": "Thanh Triệu Cửu Phong (趙九峰)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/地理五訣",
+   "noi": "wp"
+  },
+  {
+   "han": "青囊序",
+   "vi": "Thanh Nang Tự",
+   "mon": "phong_thuy",
+   "soan": "Đề Đường Tăng Văn Sán (曾文辿)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/青囊序",
+   "noi": "ws"
+  },
+  {
+   "han": "天玉經",
+   "vi": "Thiên Ngọc Kinh",
+   "mon": "phong_thuy",
+   "soan": "Đề Đường Dương Quân Tùng (楊筠松)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/天玉經內傳",
+   "noi": "ws"
+  },
+  {
+   "han": "入地眼全書",
+   "vi": "Nhập Địa Nhãn Toàn Thư",
+   "mon": "phong_thuy",
+   "soan": "Đề Tống Tĩnh Đạo hòa thượng (靜道和尚)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/入地眼全書",
+   "noi": "ws"
   },
   {
    "han": "梅花易數",
    "vi": "Mai Hoa Dịch Số",
    "mon": "mai_hoa",
    "soan": "Đề Tống Thiệu Ung (邵雍)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/梅花易數",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "增刪卜易",
    "vi": "Tăng San Bốc Dịch",
    "mon": "luc_hao",
    "soan": "Thanh Dã Hạc lão nhân (野鶴老人), Lý Văn Huy (李文輝) tăng san",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/增刪卜易",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "火珠林",
    "vi": "Hỏa Châu Lâm",
    "mon": "luc_hao",
    "soan": "Tương truyền Ma Y đạo giả (麻衣道者)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/火珠林",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "卜筮正宗",
    "vi": "Bốc Phệ Chính Tông",
    "mon": "luc_hao",
    "soan": "Thanh Vương Hồng Tự (王洪緒)",
+   "lop": "so",
    "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
-   "dung": false
+   "noi": "ws"
+  },
+  {
+   "han": "黃金策",
+   "vi": "Hoàng Kim Sách",
+   "mon": "luc_hao",
+   "soan": "Đề Minh Lưu Cơ (劉基)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/黄金策",
+   "noi": "ws"
+  },
+  {
+   "han": "易林補遺",
+   "vi": "Dịch Lâm Bổ Di",
+   "mon": "luc_hao",
+   "soan": "Minh Trương Thế Bảo (張世寶)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/易林補遺",
+   "noi": "ws"
+  },
+  {
+   "han": "卜法詳考",
+   "vi": "Bốc Pháp Tường Khảo",
+   "mon": "luc_hao",
+   "soan": "Thanh Hồ Hú (胡煦)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/卜法詳考_(四庫全書本)",
+   "noi": "ws"
   },
   {
    "han": "煙波釣叟歌",
    "vi": "Yên Ba Điếu Tẩu Ca",
    "mon": "ky_mon",
    "soan": "Tương truyền Tống Triệu Phổ (趙普)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/煙波釣叟歌",
-   "dung": true
+   "noi": "ws"
   },
   {
    "han": "遁甲演義",
    "vi": "Độn Giáp Diễn Nghĩa",
    "mon": "ky_mon",
    "soan": "Minh Trình Đạo Sinh (程道生); bản Tứ Khố Toàn Thư",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/遁甲演義_(四庫全書本)",
-   "dung": true
+   "noi": "ws"
+  },
+  {
+   "han": "奇門遁甲統宗",
+   "vi": "Kỳ Môn Độn Giáp Thống Tông",
+   "mon": "ky_mon",
+   "soan": "Bản khắc đời Minh",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/奇門遁甲統宗",
+   "noi": "ws"
+  },
+  {
+   "han": "太白陰經",
+   "vi": "Thái Bạch Âm Kinh",
+   "mon": "ky_mon",
+   "soan": "Đường Lý Thuyên (李筌)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/太白陰經",
+   "noi": "ws"
+  },
+  {
+   "han": "武經總要",
+   "vi": "Vũ Kinh Tổng Yếu",
+   "mon": "ky_mon",
+   "soan": "Tống Tăng Công Lượng (曾公亮), Đinh Độ (丁度)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/武經總要",
+   "noi": "ws"
   },
   {
    "han": "太乙金鏡式經",
    "vi": "Thái Ất Kim Kính Thức Kinh",
    "mon": "thai_at",
    "soan": "Đường Vương Hi Minh (王希明)",
+   "lop": "trich",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/太乙金鏡式經_(四庫全書本)",
-   "dung": true
+   "noi": "ws"
+  },
+  {
+   "han": "太乙秘書",
+   "vi": "Thái Ất Bí Thư",
+   "mon": "thai_at",
+   "soan": "Tống Vương Bật (王佖)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/太乙秘書",
+   "noi": "ws"
   },
   {
    "han": "星學大成",
    "vi": "Tinh Học Đại Thành",
    "mon": "that_chinh",
    "soan": "Minh Vạn Dân Anh (萬民英)",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)",
-   "dung": false
+   "noi": "ws"
   },
   {
    "han": "果老星宗",
    "vi": "Quả Lão Tinh Tông",
    "mon": "that_chinh",
    "soan": "Đề Đường Trương Quả (張果)",
+   "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/張果星宗",
-   "dung": false
+   "noi": "ws"
+  },
+  {
+   "han": "開元占經",
+   "vi": "Khai Nguyên Chiêm Kinh",
+   "mon": "that_chinh",
+   "soan": "Đường Cù Đàm Tất Đạt (瞿曇悉達)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/唐開元占經_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "乙巳占",
+   "vi": "Ất Tỵ Chiêm",
+   "mon": "that_chinh",
+   "soan": "Đường Lý Thuần Phong (李淳風)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/乙巳占",
+   "noi": "ws"
+  },
+  {
+   "han": "靈臺秘苑",
+   "vi": "Linh Đài Bí Uyển",
+   "mon": "that_chinh",
+   "soan": "Bắc Chu Dữu Quý Tài (庾季才); Tống trùng tu",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/靈臺秘苑_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "步天歌",
+   "vi": "Bộ Thiên Ca",
+   "mon": "that_chinh",
+   "soan": "Đề Tùy Đan Nguyên Tử (丹元子)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/步天歌",
+   "noi": "ws"
+  },
+  {
+   "han": "天步真原",
+   "vi": "Thiên Bộ Chân Nguyên",
+   "mon": "that_chinh",
+   "soan": "Thanh Tiết Phượng Tộ (薛鳳祚) dịch",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/天步真原_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "圖書編",
+   "vi": "Đồ Thư Biên",
+   "mon": "that_chinh",
+   "soan": "Minh Chương Hoàng (章潢)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/圖書編_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "欽定儀象考成",
+   "vi": "Khâm Định Nghi Tượng Khảo Thành",
+   "mon": "that_chinh",
+   "soan": "Thanh Đới Tiến Hiền (戴進賢) phụng sắc biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定儀象考成_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "甘石星經",
+   "vi": "Cam Thạch Tinh Kinh",
+   "mon": "that_chinh",
+   "soan": "Đề Chiến Quốc Cam Đức (甘德), Thạch Thân (石申)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/星經",
+   "noi": "ws"
+  },
+  {
+   "han": "觀象玩占",
+   "vi": "Quan Tượng Ngoạn Chiêm",
+   "mon": "that_chinh",
+   "soan": "Đề Đường Lý Thuần Phong (李淳風)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/觀象玩占",
+   "noi": "ws"
+  },
+  {
+   "han": "周易",
+   "vi": "Chu Dịch (Kinh Dịch)",
+   "mon": "nen_tang",
+   "soan": "Kinh điển đời Chu; phần Truyện tương truyền của Khổng Tử",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易",
+   "noi": "ws"
+  },
+  {
+   "han": "周易正義",
+   "vi": "Chu Dịch Chính Nghĩa",
+   "mon": "nen_tang",
+   "soan": "Ngụy Vương Bật (王弼) chú, Đường Khổng Dĩnh Đạt (孔穎達) sớ",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易正義",
+   "noi": "ws"
+  },
+  {
+   "han": "周易集解",
+   "vi": "Chu Dịch Tập Giải",
+   "mon": "nen_tang",
+   "soan": "Đường Lý Đỉnh Tộ (李鼎祚)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易集解",
+   "noi": "ws"
+  },
+  {
+   "han": "周易本義",
+   "vi": "Chu Dịch Bản Nghĩa",
+   "mon": "nen_tang",
+   "soan": "Tống Chu Hi (朱熹)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易本義_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "京氏易傳",
+   "vi": "Kinh Thị Dịch Truyện",
+   "mon": "nen_tang",
+   "soan": "Hán Kinh Phòng (京房)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/京氏易傳",
+   "noi": "ws"
+  },
+  {
+   "han": "焦氏易林",
+   "vi": "Tiêu Thị Dịch Lâm",
+   "mon": "nen_tang",
+   "soan": "Hán Tiêu Diên Thọ (焦延壽)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/焦氏易林",
+   "noi": "ws"
+  },
+  {
+   "han": "五行大義",
+   "vi": "Ngũ Hành Đại Nghĩa",
+   "mon": "nen_tang",
+   "soan": "Tùy Tiêu Cát (蕭吉)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/五行大義",
+   "noi": "ws"
+  },
+  {
+   "han": "周髀算經",
+   "vi": "Chu Bễ Toán Kinh",
+   "mon": "nen_tang",
+   "soan": "Khuyết danh, thành sách khoảng đời Hán",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周髀算經",
+   "noi": "ws"
+  },
+  {
+   "han": "皇極經世書",
+   "vi": "Hoàng Cực Kinh Thế Thư",
+   "mon": "nen_tang",
+   "soan": "Tống Thiệu Ung (邵雍)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/皇極經世書_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "太玄經",
+   "vi": "Thái Huyền Kinh",
+   "mon": "nen_tang",
+   "soan": "Hán Dương Hùng (揚雄)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/太玄經",
+   "noi": "ws"
+  },
+  {
+   "han": "潛虛",
+   "vi": "Tiềm Hư",
+   "mon": "nen_tang",
+   "soan": "Tống Tư Mã Quang (司馬光)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/潛虛",
+   "noi": "ws"
+  },
+  {
+   "han": "洪範皇極內篇",
+   "vi": "Hồng Phạm Hoàng Cực Nội Thiên",
+   "mon": "nen_tang",
+   "soan": "Tống Thái Trầm (蔡沈)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/洪範皇極內篇_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "天原發微",
+   "vi": "Thiên Nguyên Phát Vi",
+   "mon": "nen_tang",
+   "soan": "Tống Bào Vân Long (鮑雲龍)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/天原發微",
+   "noi": "ws"
+  },
+  {
+   "han": "易通變",
+   "vi": "Dịch Thông Biến",
+   "mon": "nen_tang",
+   "soan": "Tống Trương Hành Thành (張行成)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/易通變_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "皇極經世索隱",
+   "vi": "Hoàng Cực Kinh Thế Sách Ẩn",
+   "mon": "nen_tang",
+   "soan": "Tống Trương Hành Thành (張行成)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/皇極經世索隱_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "周易參同契",
+   "vi": "Chu Dịch Tham Đồng Khế",
+   "mon": "nen_tang",
+   "soan": "Hán Ngụy Bá Dương (魏伯陽)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易參同契",
+   "noi": "ws"
+  },
+  {
+   "han": "易學啟蒙通釋",
+   "vi": "Dịch Học Khải Mông Thông Thích",
+   "mon": "nen_tang",
+   "soan": "Tống Hồ Phương Bình (胡方平)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/易學啟蒙通釋_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "周易乾鑿度",
+   "vi": "Chu Dịch Càn Tạc Độ (Dịch Vĩ)",
+   "mon": "nen_tang",
+   "soan": "Sách vĩ đời Hán; Trịnh Huyền (鄭玄) chú",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/周易乾鑿度_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "易數鉤隱圖",
+   "vi": "Dịch Số Câu Ẩn Đồ",
+   "mon": "nen_tang",
+   "soan": "Tống Lưu Mục (劉牧)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/易數鈎隱圖_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "靈棋經",
+   "vi": "Linh Kỳ Kinh",
+   "mon": "nen_tang",
+   "soan": "Đề Hán Đông Phương Sóc (東方朔)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/靈棋經",
+   "noi": "ws"
+  },
+  {
+   "han": "大衍索隱",
+   "vi": "Đại Diễn Sách Ẩn",
+   "mon": "nen_tang",
+   "soan": "Tống Đinh Dị Đông (丁易東)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/大衍索隱_(四庫全書本)",
+   "noi": "ws"
+  },
+  {
+   "han": "尚書",
+   "vi": "Thượng Thư (thiên Hồng Phạm)",
+   "mon": "kinh_su",
+   "soan": "Kinh điển; thiên Hồng Phạm chép ngũ hành",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/尚書",
+   "noi": "ws"
+  },
+  {
+   "han": "禮記",
+   "vi": "Lễ Ký (thiên Nguyệt Lệnh)",
+   "mon": "kinh_su",
+   "soan": "Kinh điển; thiên Nguyệt Lệnh chép thời lệnh mười hai tháng",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/禮記",
+   "noi": "ws"
+  },
+  {
+   "han": "呂氏春秋",
+   "vi": "Lã Thị Xuân Thu",
+   "mon": "kinh_su",
+   "soan": "Tần Lã Bất Vi (呂不韋) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/呂氏春秋",
+   "noi": "ws"
+  },
+  {
+   "han": "淮南子",
+   "vi": "Hoài Nam Tử (thiên Thiên Văn Huấn)",
+   "mon": "kinh_su",
+   "soan": "Hán Lưu An (劉安) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/淮南子",
+   "noi": "ws"
+  },
+  {
+   "han": "春秋繁露",
+   "vi": "Xuân Thu Phồn Lộ",
+   "mon": "kinh_su",
+   "soan": "Hán Đổng Trọng Thư (董仲舒)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/春秋繁露",
+   "noi": "ws"
+  },
+  {
+   "han": "白虎通義",
+   "vi": "Bạch Hổ Thông Nghĩa",
+   "mon": "kinh_su",
+   "soan": "Hán Ban Cố (班固) biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/白虎通",
+   "noi": "ws"
+  },
+  {
+   "han": "史記",
+   "vi": "Sử Ký (Thiên Quan Thư, Lịch Thư, Nhật Giả Liệt Truyện)",
+   "mon": "kinh_su",
+   "soan": "Hán Tư Mã Thiên (司馬遷)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/史記",
+   "noi": "ws"
+  },
+  {
+   "han": "漢書",
+   "vi": "Hán Thư (Luật Lịch Chí, Nghệ Văn Chí)",
+   "mon": "kinh_su",
+   "soan": "Hán Ban Cố (班固)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/漢書",
+   "noi": "ws"
+  },
+  {
+   "han": "論衡",
+   "vi": "Luận Hành",
+   "mon": "kinh_su",
+   "soan": "Hán Vương Sung (王充); sách phê bình thuật số sớm nhất còn lại",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/論衡",
+   "noi": "ws"
+  },
+  {
+   "han": "夢溪筆談",
+   "vi": "Mộng Khê Bút Đàm",
+   "mon": "kinh_su",
+   "soan": "Tống Thẩm Quát (沈括)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/夢溪筆談",
+   "noi": "ws"
+  },
+  {
+   "han": "四庫全書總目提要",
+   "vi": "Tứ Khố Toàn Thư Tổng Mục Đề Yếu (Thuật Số loại)",
+   "mon": "kinh_su",
+   "soan": "Thanh Kỷ Quân (紀昀) tổng toản",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定四庫全書總目",
+   "noi": "ws"
+  },
+  {
+   "han": "古今圖書集成",
+   "vi": "Khâm Định Cổ Kim Đồ Thư Tập Thành",
+   "mon": "kinh_su",
+   "soan": "Thanh Trần Mộng Lôi (陳夢雷), Tưởng Đình Tích (蔣廷錫) biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成",
+   "noi": "ws"
+  },
+  {
+   "han": "抱朴子",
+   "vi": "Bão Phác Tử",
+   "mon": "kinh_su",
+   "soan": "Tấn Cát Hồng (葛洪)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/抱朴子",
+   "noi": "ws"
+  },
+  {
+   "han": "潛夫論",
+   "vi": "Tiềm Phu Luận",
+   "mon": "kinh_su",
+   "soan": "Hán Vương Phù (王符); có các thiên bàn về bói, tướng, mộng",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/潛夫論",
+   "noi": "ws"
+  },
+  {
+   "han": "風俗通義",
+   "vi": "Phong Tục Thông Nghĩa",
+   "mon": "kinh_su",
+   "soan": "Hán Ưng Thiệu (應劭)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/風俗通義",
+   "noi": "ws"
+  },
+  {
+   "han": "顏氏家訓",
+   "vi": "Nhan Thị Gia Huấn",
+   "mon": "kinh_su",
+   "soan": "Bắc Tề Nhan Chi Thôi (顏之推)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/顏氏家訓",
+   "noi": "ws"
+  },
+  {
+   "han": "困學紀聞",
+   "vi": "Khốn Học Kỷ Văn",
+   "mon": "kinh_su",
+   "soan": "Tống Vương Ứng Lân (王應麟)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/困學紀聞",
+   "noi": "ws"
+  },
+  {
+   "han": "容齋隨筆",
+   "vi": "Dung Trai Tùy Bút",
+   "mon": "kinh_su",
+   "soan": "Tống Hồng Mại (洪邁)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/容齋隨筆",
+   "noi": "ws"
+  },
+  {
+   "han": "日知錄",
+   "vi": "Nhật Tri Lục",
+   "mon": "kinh_su",
+   "soan": "Thanh Cố Viêm Vũ (顧炎武)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/日知錄",
+   "noi": "ws"
+  },
+  {
+   "han": "陔餘叢考",
+   "vi": "Cai Dư Tùng Khảo",
+   "mon": "kinh_su",
+   "soan": "Thanh Triệu Dực (趙翼)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/陔餘叢考",
+   "noi": "ws"
+  },
+  {
+   "han": "十駕齋養新錄",
+   "vi": "Thập Giá Trai Dưỡng Tân Lục",
+   "mon": "kinh_su",
+   "soan": "Thanh Tiền Đại Hân (錢大昕)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/十駕齋養新錄",
+   "noi": "ws"
+  },
+  {
+   "han": "後漢書",
+   "vi": "Hậu Hán Thư (Luật Lịch Chí)",
+   "mon": "kinh_su",
+   "soan": "Nam triều Tống Phạm Diệp (范曄); phần chí của Tư Mã Bưu (司馬彪)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/後漢書",
+   "noi": "ws"
+  },
+  {
+   "han": "晉書",
+   "vi": "Tấn Thư (Thiên Văn Chí, Luật Lịch Chí)",
+   "mon": "kinh_su",
+   "soan": "Đường Phòng Huyền Linh (房玄齡) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/晉書",
+   "noi": "ws"
+  },
+  {
+   "han": "隋書",
+   "vi": "Tùy Thư (Kinh Tịch Chí, Thiên Văn Chí)",
+   "mon": "kinh_su",
+   "soan": "Đường Ngụy Trưng (魏徵) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/隋書",
+   "noi": "ws"
+  },
+  {
+   "han": "舊唐書",
+   "vi": "Cựu Đường Thư (Lịch Chí)",
+   "mon": "kinh_su",
+   "soan": "Hậu Tấn Lưu Hú (劉昫) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/舊唐書",
+   "noi": "ws"
+  },
+  {
+   "han": "新唐書",
+   "vi": "Tân Đường Thư (Lịch Chí, Nghệ Văn Chí)",
+   "mon": "kinh_su",
+   "soan": "Tống Âu Dương Tu (歐陽修), Tống Kỳ (宋祁)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/新唐書",
+   "noi": "ws"
+  },
+  {
+   "han": "宋史",
+   "vi": "Tống Sử (Luật Lịch Chí, Nghệ Văn Chí)",
+   "mon": "kinh_su",
+   "soan": "Nguyên Thoát Thoát (脫脫) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/宋史",
+   "noi": "ws"
+  },
+  {
+   "han": "元史",
+   "vi": "Nguyên Sử (Lịch Chí, chép Thụ Thời Lịch)",
+   "mon": "kinh_su",
+   "soan": "Minh Tống Liêm (宋濂) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/元史",
+   "noi": "ws"
+  },
+  {
+   "han": "明史",
+   "vi": "Minh Sử (Lịch Chí, chép Đại Thống Lịch)",
+   "mon": "kinh_su",
+   "soan": "Thanh Trương Đình Ngọc (張廷玉) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/明史",
+   "noi": "ws"
+  },
+  {
+   "han": "清史稿",
+   "vi": "Thanh Sử Cảo (Thời Hiến Chí)",
+   "mon": "kinh_su",
+   "soan": "Dân Quốc Triệu Nhĩ Tốn (趙爾巽) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/清史稿",
+   "noi": "ws"
+  },
+  {
+   "han": "通志",
+   "vi": "Thông Chí",
+   "mon": "kinh_su",
+   "soan": "Tống Trịnh Tiều (鄭樵)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/通志",
+   "noi": "ws"
+  },
+  {
+   "han": "文獻通考",
+   "vi": "Văn Hiến Thông Khảo",
+   "mon": "kinh_su",
+   "soan": "Nguyên Mã Đoan Lâm (馬端臨)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/文獻通考",
+   "noi": "ws"
+  },
+  {
+   "han": "三才圖會",
+   "vi": "Tam Tài Đồ Hội",
+   "mon": "kinh_su",
+   "soan": "Minh Vương Kỳ (王圻)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikipedia.org/wiki/三才圖會",
+   "noi": "wp"
+  },
+  {
+   "han": "太平御覽",
+   "vi": "Thái Bình Ngự Lãm (Phương Thuật bộ)",
+   "mon": "kinh_su",
+   "soan": "Tống Lý Phưởng (李昉) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/太平御覽",
+   "noi": "ws"
+  },
+  {
+   "han": "藝文類聚",
+   "vi": "Nghệ Văn Loại Tụ",
+   "mon": "kinh_su",
+   "soan": "Đường Âu Dương Tuân (歐陽詢) chủ biên",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/藝文類聚",
+   "noi": "ws"
   }
  ],
  "nhom": [

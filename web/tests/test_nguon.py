@@ -20,13 +20,20 @@ def test_json_up_to_date():
 
 def test_every_work_listed_once():
     works = yaml.safe_load(G.WORKS.read_text(encoding="utf-8"))["works"]
+    thu_muc = yaml.safe_load(G.THU_MUC.read_text(encoding="utf-8"))["works"]
     doc = json.loads((STATIC / "nguon.json").read_text(encoding="utf-8"))
-    assert sorted(s["han"] for s in doc["sach"]) == sorted(w["han"] for w in works)
+    assert sorted(s["han"] for s in doc["sach"]) == sorted(w["han"] for w in works + thu_muc)
     assert {s["mon"] for s in doc["sach"]} == {m["key"] for m in doc["mon"]}
+    ledger = {w["han"] for w in works}
     for s in doc["sach"]:
-        # Có đường dẫn thì phải là bản đã định vị; chưa tìm được thì không có đường dẫn.
-        assert bool(s["url"]) == (s["ban"] in ("co", "mot_phan")), s["han"]
-        assert not s["url"] or s["url"].startswith("https://")
+        # Chỉ sách trong sổ nguồn mới được mang nhãn "đang trích" hoặc "trong sổ"; thư mục thì không.
+        assert (s["lop"] in ("trich", "so")) == (s["han"] in ledger), s["han"]
+        if s["lop"] == "thu_muc":
+            assert s["url"] and s["noi"] in ("ws", "wp"), s["han"]
+        else:
+            # Có đường dẫn thì phải là bản đã định vị; chưa tìm được thì không có đường dẫn.
+            assert bool(s["url"]) == (s["ban"] in ("co", "mot_phan")), s["han"]
+        assert not s["url"] or s["url"].startswith("https://zh.wiki")
 
 
 def _has(path: str, text: str) -> bool:
