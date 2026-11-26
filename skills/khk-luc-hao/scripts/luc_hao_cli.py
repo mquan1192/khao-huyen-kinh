@@ -101,6 +101,23 @@ def xunkong(day_index60: int) -> list[str]:
     return [D.BRANCHES[(head + 10) % 12], D.BRANCHES[(head + 11) % 12]]
 
 
+def quai_than(main: dict) -> dict:
+    """卦身 (quái thân) theo 火珠林 六亲根源: 「阳世则从子月起，阴世还当午月生，此即卦身也」.
+
+    Đếm từ hào sơ tới hào Thế: hào Thế dương thì khởi Tý, âm thì khởi Ngọ. 增刪卜易 cho là không nghiệm
+    (「野鶴曰卦身亦不驗﹐亦用世爻」), nên đây chỉ là dữ kiện in kèm, không dùng để luận.
+    """
+    w = main["world_line"]
+    yang = main["lines"][w - 1]["yang"]
+    branch = D.BRANCHES[((0 if yang else 6) + w - 1) % 12]
+    at = [l["line"] for l in main["lines"] if l["branch"] == branch]
+    return {"branch": branch, "branch_vi": D.BRANCH_VI[branch], "world_line_yang": yang, "lines": at,
+            "source": {"source_id": "huozhulin", "section": "六亲根源", "text": "阳世则从子月起，阴世还当午月生，此即卦身也"},
+            "variant": {"source_id": "zengshan_buyi", "text": "野鶴曰卦身亦不驗﹐亦用世爻",
+                        "vi": "Tăng San Bốc Dịch nói quái thân không nghiệm, chỉ dùng hào Thế"},
+            "doi_chieu": "lh_quai_than"}
+
+
 def _line_context(line: dict, month_branch: str, day_branch: str, void: list[str], eng: dict) -> dict:
     t = eng["temporal"].evaluate(line["branch"], month_branch, day_branch)
     el = line["element"]
@@ -215,7 +232,7 @@ def build(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
         "ok": True, "schema": SCHEMA, "question": str(raw["question"]).strip(),
         "time": {**tc, "xunkong": void, "xunkong_vi": [D.BRANCH_VI[b] for b in void],
                  "six_spirits_bottom_to_top": spirits},
-        "main": main, "changed": changed, "moving_lines": moving, "useful": useful_block,
+        "main": main, "changed": changed, "moving_lines": moving, "useful": useful_block, "quai_than": quai_than(main),
         "ruleset": {"source_id": "zengshan_buyi", "palace_rule": "安世應要領 (増刪卜易, Wikisource)",
                     "names": "増刪卜易/3/八卦各宮全圖", "month": "nguyệt kiến theo tiết (節)",
                     "changed_kin": "lục thân quẻ biến theo hành cung quẻ chủ",
@@ -249,7 +266,11 @@ def render_text(r: dict[str, Any]) -> str:
         ch = f" → {l['changes_to']['label_vi']} ({', '.join(TAG_VI.get(x, x) for x in l['changes_to']['tags']) or l['changes_to']['relation_vi']})" if l.get("changes_to") else ""
         rows.append(f"{l['line']} {l['spirit_vi']:<10} {l['kin']}{l['branch']}{D.ELEMENT_VI[l['element']]} {mark} {tag:<3}{ch}"
                     + (f"  [{extra}]" if extra else ""))
-    return head + "\n".join(rows) + "\n" + "".join(f"Ghi chú: {D.note_text(w)}\n" for w in r["warnings"])
+    q = r["quai_than"]
+    qt = (f"Quái thân (theo Hỏa Châu Lâm): {q['branch']} {q['branch_vi']}, "
+          + (f"ở hào {', '.join(map(str, q['lines']))}" if q["lines"] else "không hiện trên quẻ")
+          + ". Tăng San Bốc Dịch cho là không nghiệm, chỉ dùng hào Thế.\n")
+    return head + "\n".join(rows) + "\n" + qt + "".join(f"Ghi chú: {D.note_text(w)}\n" for w in r["warnings"])
 
 
 def main(argv: list[str] | None = None) -> int:

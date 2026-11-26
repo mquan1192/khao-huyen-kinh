@@ -130,3 +130,23 @@ def test_cli_text():
     p = subprocess.run([sys.executable, "-B", str(cli), "--input", "-", "--format", "text"], text=True, capture_output=True,
                        input=json.dumps({"question": "q", "month_branch": "辰", "day_ganzhi": "乙卯", "lines": [7, 8, 7, 8, 9, 7]}))
     assert p.returncode == 0 and "風火家人" in p.stdout and "Thế" in p.stdout
+
+
+def test_quai_than_reproduces_the_twelve_month_hexagrams():
+    """火珠林 「阳世则从子月起，阴世还当午月生」: với 12 quẻ tiêu tức, quái thân phải ra đúng tháng của quẻ."""
+    eng = D.load_engine()
+    by_name = {v["name"]: k for k, v in D.hexagram_index().items()}
+    want = {"乾爲天": "巳", "天風姤": "午", "天山遁": "未", "天地否": "申", "風地觀": "酉", "山地剝": "戌",
+            "坤爲地": "亥", "地雷復": "子", "地澤臨": "丑", "地天泰": "寅", "雷天大壯": "卯", "澤天夬": "辰"}
+    assert set(want) <= set(by_name), sorted(set(want) - set(by_name))
+    for name, branch in want.items():
+        main = D.hexagram(list(by_name[name]), eng)
+        assert C.quai_than(main)["branch"] == branch, name
+
+
+def test_quai_than_is_reported_with_both_books():
+    r = C.run({"question": "thử", "lines": [7, 8, 7, 9, 8, 8], "month_branch": "亥", "day_ganzhi": "甲子"})
+    q = r["quai_than"]                                   # 雷火豐: Thế hào 5 âm, Ngọ Mùi Thân Dậu Tuất
+    assert q["branch"] == "戌" and q["lines"] == [l["line"] for l in r["main"]["lines"] if l["branch"] == "戌"]
+    assert q["source"]["source_id"] == "huozhulin" and q["variant"]["source_id"] == "zengshan_buyi"
+    assert "không nghiệm" in C.render_text(r)

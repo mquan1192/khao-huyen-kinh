@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 10 điểm trên 11 bộ sách. 6 điểm có sách chép khác nhau; 2 điểm số sách không phân định được, phải quyết bằng suy luận; 1 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 13 điểm trên 13 bộ sách. 7 điểm có sách chép khác nhau; 3 điểm số sách không phân định được, phải quyết bằng suy luận; 1 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -22,6 +22,9 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Bát Tự | [Nguyệt Đức (月德)](#bt_nguyet_duc) | A: 3 | A | Giữ nguyên |
 | Bát Tự | [Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)](#bt_sao_tam_hop) | A: 3 | A | Giữ nguyên |
 | Bát Tự | [Tuổi vào đại vận (起運)](#bt_khoi_van) | A: 5 | A | Giữ nguyên |
+| Lục Hào | [Quái thân (卦身)](#lh_quai_than) | A: 1, B: 1 | B | Giữ phép tính, thêm ghi chú trong kết quả |
+| Lục Hào | [Phục thần (伏神)](#lh_phuc_than) | A: 2 | A | Giữ nguyên |
+| Thất Chính Tứ Dư | [Ranh mười hai cung (過宮度數)](#tc_cung_do) | A: 2 | chưa có | Chưa làm, chờ thêm nguồn |
 
 ## Bát Tự
 
@@ -211,16 +214,92 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bat_tu_cli.py (đại vận)`
 
 **Kết luận (giữ nguyên).** Năm sách chép như nhau, không có dị bản.
 
+## Lục Hào
+
+<a id="lh_quai_than"></a>
+### Quái thân (卦身)
+
+Câu hỏi: Có tính quái thân không, và dùng nó ra sao?
+
+Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (quai_than)`
+
+**Cách A: Có. Hào Thế dương thì đếm từ Tý, hào Thế âm thì đếm từ Ngọ, đếm từ hào sơ tới hào Thế; coi quái thân như thân thứ sáu.** 1 sách.
+
+- Hỏa Châu Lâm (火珠林), trang `火珠林`: 「曰：阳世则从子月起，阴世还当午月生，此即卦身也。」 Cùng mục: 「卦身当一亲」 (quái thân tính là một thân), và khi hào Thế gặp không vong thì xem quái thân.
+
+**Cách B (KHK chọn): Không dùng. Thử nhiều quẻ không nghiệm, chỉ xem hào Thế.** 1 sách.
+
+- Tăng San Bốc Dịch (增刪卜易), trang `增刪卜易`: 「野鶴曰卦身亦不驗﹐亦用世爻。」
+
+**Kết luận (quyết bằng suy luận, giữ phép tính, thêm ghi chú trong kết quả).** Mỗi bên một sách, số phiếu không phân định được. Suy luận: Tăng San Bốc Dịch soạn sau, tác giả nói rõ đã thử trên quẻ thật rồi mới bỏ, và toàn bộ phép an quẻ của KHK theo sách này. Vì vậy KHK vẫn không dùng quái thân để luận, nhưng nay in thêm quái thân tính theo Hỏa Châu Lâm như một dữ kiện, kèm lời Tăng San Bốc Dịch. Phép tính đã kiểm: với mười hai quẻ tiêu tức (Càn, Cấu, Độn, Bĩ, Quan, Bác, Khôn, Phục, Lâm, Thái, Đại Tráng, Quải) quái thân ra đúng tháng của quẻ.
+
+<a id="lh_phuc_than"></a>
+### Phục thần (伏神)
+
+Câu hỏi: Khi dụng thần không hiện trên quẻ thì tìm ở đâu?
+
+Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (useful.fushen)`
+
+**Cách A (KHK chọn): Tìm ở quẻ đầu của cung (quẻ thuần); hào ấy nằm phục dưới hào cùng vị trí của quẻ đang xem.** 2 sách.
+
+- Tăng San Bốc Dịch (增刪卜易), trang `增刪卜易`: 「則本宮首卦尋之﹐因本宮首卦﹐父子財官六親俱全之故耳」
+- Hỏa Châu Lâm (火珠林), trang `火珠林`: 「曰：本宫之六亲在飞象之下，为之亲王，为之伏神。」
+
+**Kết luận (giữ nguyên).** Hai sách chép như nhau, không có dị bản.
+
+## Thất Chính Tứ Dư
+
+<a id="tc_cung_do"></a>
+### Ranh mười hai cung (過宮度數)
+
+Câu hỏi: Mười hai cung chia theo mốc nào?
+
+Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qizheng.py (ci_of)`
+
+**Cách A (KHK chọn): Chia theo độ của hai mươi tám tú. Thìn từ Chẩn 10, Mão từ Đê 1, Dần từ Vĩ 3, Sửu từ Đẩu 4, Tý từ Nữ 2, Hợi từ Nguy 12, Tuất từ Khuê 1, Dậu từ Vị 3, Thân từ Tất 6, Mùi từ Tỉnh 8, Ngọ từ Liễu 3, Tỵ từ Trương 15.** 2 sách.
+
+- Quả Lão Tinh Tông (果老星宗), trang `張果星宗`: 「斗四、牛、女丑宫真。」 Bài 度数所在, đủ mười hai cung.
+- Tinh Học Đại Thành (星學大成), trang `星學大成 (四庫全書本)/卷01`: 「氐一過卯尾三寅　斗三度兮丑中陳女至一度方過子　危十二度亥中陳奎一入戌胃三酉」 Bài 約二十八宿過宫度數歌. Bốn mốc lệch đúng một độ so với bài kia (Đẩu 3, Nữ 1, Trương 14, Chẩn 9) vì cách đếm: qua hết độ thứ ba tức là vào độ thứ tư. Sách tự ghi đây là số ước lược.
+
+**Kết luận (chưa làm, chờ thêm nguồn).** Hai sách Thất Chính đều gắn ranh cung vào độ của các tú, tức theo sao thật trên trời. KHK hiện mới in mười hai thứ chia đều 30° tính từ điểm Đông chí, là một hệ khác, và chưa in cung theo cách của sách. Chưa đổi ngay vì độ trong sách là độ cổ (vòng trời 365,25 độ) đo theo xích đạo và theo sao mốc đời Nguyên Minh, còn KHK đang đo theo hoàng đạo; quy đổi sai một hai độ là sang cung khác. Việc cần làm: dựng bảng quy đổi có ca kiểm rồi mới in thêm cung theo sách, giữ mười hai thứ hiện có làm lớp tham khảo.
+
 ## Sách đã dùng để đối chiếu
 
 - Trích Thiên Tủy (滴天髓): 1 điểm
 - Trích Thiên Tủy Xiển Vi (滴天髓闡微): 1 điểm
-- Quả Lão Tinh Tông (果老星宗): 4 điểm
+- Quả Lão Tinh Tông (果老星宗): 5 điểm
+- Hỏa Châu Lâm (火珠林): 2 điểm
 - Lý Hư Trung Mệnh Thư (李虛中命書): 1 điểm
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註): 1 điểm
 - Tam Mệnh Thông Hội (三命通會): 10 điểm
 - Thần Phong Thông Khảo (神峰通考): 10 điểm
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 3 điểm
-- Tinh Học Đại Thành (星學大成): 3 điểm
+- Tinh Học Đại Thành (星學大成): 4 điểm
 - Uyên Hải Tử Bình (淵海子平): 7 điểm
 - Ngọc Chiếu Định Chân Kinh (玉照定真經): 1 điểm
+- Tăng San Bốc Dịch (增刪卜易): 2 điểm
+
+## Môn chưa đối chiếu chéo được
+
+Các môn dưới đây mới có một sách có bản công khai, nên chưa có gì để so.
+
+- Tử Vi: chỉ có Tử Vi Đẩu Số Toàn Thư (紫微斗數全書). 紫微斗數全集 và 紫微斗數捷覽 chưa có bản công khai.
+- Mai Hoa: chỉ có Mai Hoa Dịch Số (梅花易數). Sổ nguồn chỉ có một sách cho môn này.
+- Chọn ngày: chỉ có Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書). Sổ nguồn chỉ có một sách cho môn này; bảng Thiên Đức, Nguyệt Đức, Thiên Ất của sách đã được dùng làm phiếu ở phần Bát Tự.
+- Thái Ất: chỉ có Thái Ất Kim Kính Thức Kinh (太乙金鏡式經). Sổ nguồn chỉ có một sách cho môn này.
+- Hướng nhà: chỉ có Dương Trạch Thập Thư (陽宅十書). 八宅明鏡 chưa có bản công khai; 地理辨正 thuộc phái khác.
+
+## Sách có bản công khai nhưng chưa góp được vào phép tính
+
+- Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách chưa có bảng tính nào để đối chiếu. Việc tiếp theo: trích thành thẻ lời sách theo can ngày và mùa sinh.
+- Bốc Phệ Chính Tông (卜筮正宗): Bản công khai mới có bài tựa; mười bốn quyển chưa có chữ, nên chưa đọc được quy tắc nào.
+- Địa Lý Biện Chính (地理辨正): Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến 5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
+
+## Sách chưa có bản công khai
+
+Chưa đọc được nên không tính phiếu, chỉ giữ tên trong sổ nguồn.
+
+- Tử Bình Chân Thuyên (子平真詮)
+- Tử Vi Đẩu Số Toàn Tập (紫微斗數全集)
+- Tử Vi Đẩu Số Tiệp Lãm (1581) (新刻纂集紫微斗數捷覽)
+- Bát Trạch Minh Kính (八宅明鏡)

@@ -36,6 +36,16 @@ def test_vote_from_unlocated_book_is_rejected():
     assert any("chưa có bản công khai" in e for e in D.validate(doc))
 
 
+def test_every_located_book_is_accounted_for():
+    """Sách nào có bản công khai cũng phải nằm ở một trong ba chỗ: có phiếu, môn một sách, hoặc chưa dùng được (có lý do)."""
+    doc, known = D.load(), D.works()
+    voted = {v["source_id"] for it in doc["items"] for r in it["readings"] for v in r["votes"]}
+    listed = voted | {r["source_id"] for r in doc["not_used"]} | {r["source_id"] for r in doc["single_source"]}
+    located = {k for k, w in known.items() if w["status"].startswith("PUBLIC_")}
+    used_elsewhere = {"yanbo_diaosou_ge", "dunjia_yanyi"}      # Kỳ Môn: hai sách đã dùng chung, đối chiếu ở skills/khk-tam-thuc/data/PROVENANCE.md
+    assert located - listed == used_elsewhere, sorted(located - listed - used_elsewhere)
+
+
 def test_bat_tu_tables_equal_the_quoted_books():
     """Bảng trong mã trùng đúng chuỗi chữ mà sách chép (không chỉ trùng lời tóm tắt)."""
     zg = next(v["quote"] for v in item("bt_thien_at")["readings"][0]["votes"] if v["source_id"] == "guolao_xingzong")

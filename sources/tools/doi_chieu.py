@@ -73,6 +73,15 @@ def validate(doc: dict) -> list[str]:
                     errs.append(f"{iid}/{r.get('key')}: {v['source_id']} chưa có bản công khai, không được tính phiếu")
                 if not v.get("page") or not v.get("quote"):
                     errs.append(f"{iid}/{r.get('key')}: phiếu thiếu page hoặc quote")
+    for row in doc.get("not_used", []) + doc.get("single_source", []):
+        if row.get("source_id") not in known or not row.get("ly_do"):
+            errs.append(f"not_used/single_source: {row.get('source_id')} không có trong works.yaml hoặc thiếu ly_do")
+        elif not known[row["source_id"]]["status"].startswith("PUBLIC_"):
+            errs.append(f"not_used/single_source: {row['source_id']} chưa có bản công khai")
+    voted = {v["source_id"] for it in doc.get("items", []) for r in it.get("readings", []) for v in r.get("votes", [])}
+    both = voted & {r["source_id"] for r in doc.get("not_used", [])}
+    if both:
+        errs.append(f"not_used: {sorted(both)} đã có phiếu ở trên")
     return errs
 
 
@@ -123,6 +132,17 @@ def render(doc: dict) -> str:
             out += [f"**Kết luận ({how}{CHANGE[it['change']].lower()}).** " + " ".join(it["ly_do"].split())]
     out += ["", "## Sách đã dùng để đối chiếu", ""]
     out += [f"- {name(b)}: {sum(any(v['source_id'] == b for r in it['readings'] for v in r['votes']) for it in items)} điểm" for b in books]
+    mon_vi = dict(MON)
+    if doc.get("single_source"):
+        out += ["", "## Môn chưa đối chiếu chéo được", "", "Các môn dưới đây mới có một sách có bản công khai, nên chưa có gì để so.", ""]
+        out += [f"- {mon_vi[r['mon']]}: chỉ có {name(r['source_id'])}. {r['ly_do']}" for r in doc["single_source"]]
+    if doc.get("not_used"):
+        out += ["", "## Sách có bản công khai nhưng chưa góp được vào phép tính", ""]
+        out += [f"- {name(r['source_id'])}: " + " ".join(r["ly_do"].split()) for r in doc["not_used"]]
+    rest = [w for w in known.values() if not w["status"].startswith("PUBLIC_")]
+    if rest:
+        out += ["", "## Sách chưa có bản công khai", "", "Chưa đọc được nên không tính phiếu, chỉ giữ tên trong sổ nguồn.", ""]
+        out += [f"- {w['vi']} ({w['han']})" for w in rest]
     return "\n".join(out) + "\n"
 
 

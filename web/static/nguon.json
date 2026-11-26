@@ -179,7 +179,7 @@
    "vi": "Địa Lý Biện Chính",
    "mon": "phong_thuy",
    "soan": "Thanh Tưởng Đại Hồng (蔣大鴻)",
-   "ban": "co",
+   "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/地理辨正",
    "dung": false
   },
@@ -211,21 +211,21 @@
    "dung": true
   },
   {
-   "han": "卜筮正宗",
-   "vi": "Bốc Phệ Chính Tông",
-   "mon": "luc_hao",
-   "soan": "Thanh Vương Hồng Tự (王洪緒)",
-   "ban": "mot_phan",
-   "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
-   "dung": false
-  },
-  {
    "han": "火珠林",
    "vi": "Hỏa Châu Lâm",
    "mon": "luc_hao",
    "soan": "Tương truyền Ma Y đạo giả (麻衣道者)",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/火珠林",
+   "dung": true
+  },
+  {
+   "han": "卜筮正宗",
+   "vi": "Bốc Phệ Chính Tông",
+   "mon": "luc_hao",
+   "soan": "Thanh Vương Hồng Tự (王洪緒)",
+   "ban": "mot_phan",
+   "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
    "dung": false
   },
   {

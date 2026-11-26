@@ -149,6 +149,11 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - 六沖 tính ra đúng 10 quẻ sách nêu.
 - Tái tạo được ví dụ 家人之賁 và 伏神 quẻ 遁.
 
+**Đối chiếu với 火珠林 ngày 2026-11-26** (`docs/DOI_CHIEU_SACH.md`)
+- Phục thần: hai sách chép như nhau (tìm ở quẻ đầu cung).
+- Quái thân: 火珠林 dùng, 增刪卜易 bác. KHK không dùng để luận, nay in thêm `quai_than` theo 火珠林 kèm lời 增刪卜易. Kiểm: mười hai quẻ tiêu tức ra đúng tháng của quẻ.
+- 卜筮正宗: bản công khai mới có bài tựa, chưa đối chiếu được.
+
 ## Mai Hoa Dịch Số (`skills/khk-mai-hoa`)
 
 **Đã kiểm**: khớp 2 ví dụ của sách là 觀梅占 và 牡丹占.
@@ -258,6 +263,7 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
 - 十二次 chia 30° nhiệt đới, bắt đầu từ Đông chí.
 
 **Chưa làm**
+- Mười hai cung theo độ của 28 tú: 張果星宗 và 星學大成 đều chia cung theo độ tú (Sửu từ Đẩu 4, Tý từ Nữ 2, Hợi từ Nguy 12...). KHK mới có mười hai thứ chia đều từ Đông chí. Chưa in cung theo sách vì độ trong sách là độ cổ đo theo xích đạo; cần bảng quy đổi có ca kiểm (`docs/DOI_CHIEU_SACH.md`, mục tc_cung_do).
 - 紫氣: giữ chặn, vì chưa có điểm gốc kiểm được. Điểm gốc của 圖書編 tính theo độ tú đời Minh, chưa quy đổi được.
 - 命宮 và lời luận.
 
