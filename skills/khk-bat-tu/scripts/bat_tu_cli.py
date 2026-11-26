@@ -132,8 +132,8 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         raise InputError("UTC_OFFSET_REQUIRED", "sinh trước 1976 cần khai múi giờ",
                          ["Sinh ở đâu và khi đó dùng giờ nào? (miền Nam trước 6/1975 thường là UTC+8, miền Bắc UTC+7)"])
     if birth.hour == 23 and raw.get("late_zi_rule") not in ("next_day", "same_day"):
-        raise InputError("LATE_ZI_RULE_REQUIRED", "sinh 23:xx cần chọn quy tắc giờ Tý muộn",
-                         ["Sinh 23:xx: tính trụ ngày sang hôm sau (next_day) hay giữ ngày dương lịch (same_day)?"])
+        raise InputError("LATE_ZI_RULE_REQUIRED", "sinh từ 23:00 tới 23:59 thì cần chọn cách tính ngày: sang hôm sau hay giữ ngày cũ",
+                         ["Sinh từ 23:00 tới 23:59: tính trụ ngày sang hôm sau (next_day) hay giữ ngày dương lịch đó (same_day)?"])
     qy = raw.get("query_year")
     if qy is not None and not (L.MIN_YEAR <= int(qy) <= L.MAX_YEAR - 1):
         raise InputError("QUERY_YEAR_OUT_OF_RANGE", f"query_year trong {L.MIN_YEAR}-{L.MAX_YEAR - 1}")
@@ -296,15 +296,15 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     prev_utc = datetime.strptime(chart["jie"]["previous"]["utc"], "%Y-%m-%dT%H:%M:%SZ")
     next_utc = datetime.strptime(chart["jie"]["next"]["utc"], "%Y-%m-%dT%H:%M:%SZ")
     if min((birth_utc - prev_utc).total_seconds(), (next_utc - birth_utc).total_seconds()) < NEAR_JIE_SECONDS:
-        warnings.append("BORN_NEAR_JIE: sinh cách giờ giao tiết dưới 2 giờ; trụ tháng (và trụ năm nếu là Lập Xuân) "
-                        "nhạy với sai số giờ sinh")
+        warnings.append("BORN_NEAR_JIE: sinh cách giờ giao tiết chưa tới 2 giờ; giờ sinh lệch một chút là trụ tháng có thể đổi "
+                        "(cả trụ năm, nếu tiết đó là Lập Xuân)")
     if "PROFILE_REQUIRES_DETAILED_RULE_BODY" in month_cmd["signals"]:
-        warnings.append("MONTH_COMMAND_RULE_BODY_PENDING: engine chưa có quy tắc chi tiết cho nguyệt lệnh "
-                        f"{month_tg}; chỉ nêu dữ kiện, không luận thành/bại cách")
+        warnings.append("MONTH_COMMAND_RULE_BODY_PENDING: KHK chưa có quy tắc chi tiết cho nguyệt lệnh "
+                        f"{month_tg}; chỉ nêu dữ kiện, không luận thành cách hay phá cách")
     elif not month_cmd["signals"]:
-        warnings.append("MONTH_COMMAND_NO_SIGNAL: các can lộ không chạm quy tắc thành/bại nào engine có cho "
-                        f"nguyệt lệnh {month_tg}")
-    warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ, chưa hiệu chỉnh giờ Mặt Trời thực")
+        warnings.append(f"MONTH_COMMAND_NO_SIGNAL: với nguyệt lệnh {month_tg}, các can hiện trên bốn trụ không khớp quy tắc "
+                        "thành cách hay phá cách nào KHK đang có")
+    warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ nơi sinh, chưa chỉnh theo giờ Mặt Trời thực")
     out["warnings"] = warnings
     out["ruleset"] = {"calendar_profile": L.PROFILE_ID, "hidden_stems": HIDDEN_SOURCE,
                       "year_boundary": "立春", "month_boundary": "節", "hour_boundary": "23:00 mở giờ Tý",

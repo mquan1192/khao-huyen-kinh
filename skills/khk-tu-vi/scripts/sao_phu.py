@@ -175,14 +175,14 @@ def place_vn(*, year_stem: str, year_branch: str, lunar_month: int, lunar_day: i
         add("quoc_an", "國印", "Quốc Ấn", lt + 8)        # từ Lộc Tồn thuận tới cung thứ chín
         add("duong_phu", "唐符", "Đường Phù", lt - 7)    # từ Lộc Tồn nghịch tới cung thứ tám
     else:
-        unresolved += [{"id": i, "vi": v, "reason": "engine chưa an Lộc Tồn"} for i, v in (("quoc_an", "Quốc Ấn"), ("duong_phu", "Đường Phù"))]
+        unresolved += [{"id": i, "vi": v, "reason": "chưa có vị trí Lộc Tồn"} for i, v in (("quoc_an", "Quốc Ấn"), ("duong_phu", "Đường Phù"))]
 
     xuong, khuc = aux.get("文昌"), aux.get("文曲")
     if isinstance(xuong, str) and isinstance(khuc, str) and xuong in BRANCHES and khuc in BRANCHES:
         add("an_quang", "恩光", "Ân Quang", BRANCHES.index(xuong) + (d - 1) - 1)                    # Văn Xương là mùng 1, thuận tới ngày sinh, lùi một cung
         add("thien_quy", "天貴", "Thiên Quý", BRANCHES.index(khuc) - (d - 1) + 1, note="thien_quy")  # Văn Khúc là mùng 1, nghịch tới ngày sinh, lùi một cung
     else:
-        unresolved += [{"id": i, "vi": v, "reason": "engine chưa an Văn Xương, Văn Khúc"} for i, v in (("an_quang", "Ân Quang"), ("thien_quy", "Thiên Quý"))]
+        unresolved += [{"id": i, "vi": v, "reason": "chưa có vị trí Văn Xương, Văn Khúc"} for i, v in (("an_quang", "Ân Quang"), ("thien_quy", "Thiên Quý"))]
 
     by_month = (("thien_y", "天醫", "Thiên Y", 1 + (m - 1)),             # tháng Giêng ở Sửu, thuận (cùng cung Thiên Diêu)
                 ("thien_giai", "天解", "Thiên Giải", 8 + (m - 1)),       # tháng Giêng ở Thân, thuận
@@ -221,7 +221,7 @@ def place(*, year_stem: str, year_branch: str, lunar_day: int, is_leap: bool, se
         for i, (sid, han, vi) in enumerate(BAC_SI_RING):
             stars.append(_star(sid, han, vi, _b(start + step * i), "bac_si", "TOAN_THU", "bac_si"))
     else:
-        unresolved.append({"id": "bac_si", "vi": "Vòng Bác Sĩ", "reason": "engine chưa an Lộc Tồn"})
+        unresolved.append({"id": "bac_si", "vi": "Vòng Bác Sĩ", "reason": "chưa có vị trí Lộc Tồn"})
 
     stars.append(_star("thien_thuong", "天傷", "Thiên Thương", palace_branch["奴僕"], "tap_dieu", "TOAN_THU", "thuong_su"))
     stars.append(_star("thien_su", "天使", "Thiên Sứ", palace_branch["疾厄"], "tap_dieu", "TOAN_THU", "thuong_su"))

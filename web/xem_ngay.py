@@ -39,15 +39,15 @@ MAX_DAYS = 400
 # Thang hiển thị: mỗi mức là một khoảng điểm, kèm điều kiện lấy thẳng từ kết quả engine.
 SCALE = [
     {"key": "rat-hop", "vi": "Rất hợp", "min": 9, "max": 10,
-     "rule_vi": "Đạt lọc chặt và tuổi người chính được ngày trợ (tam hợp, lục hợp…). 10 điểm khi khớp từ 3 thần sát nghi trở lên."},
+     "rule_vi": "Ngày đủ điều kiện theo sách và hợp tuổi người chính (tam hợp, lục hợp…). 10 điểm khi có từ 3 thần tốt cho việc này."},
     {"key": "hop", "vi": "Hợp", "min": 7, "max": 8,
-     "rule_vi": "Đạt lọc chặt theo sách (ngày, có giờ dùng được). 8 điểm khi khớp từ 3 thần sát nghi trở lên."},
+     "rule_vi": "Ngày đủ điều kiện theo sách và có giờ dùng được. 8 điểm khi có từ 3 thần tốt cho việc này."},
     {"key": "kha", "vi": "Khá", "min": 5, "max": 6,
-     "rule_vi": "Chỉ có thần sát nghi khớp, chưa đạt lọc chặt nên cần xem lại. 6 điểm khi tuổi được ngày trợ."},
+     "rule_vi": "Ngày có thần tốt cho việc này nhưng chưa đủ điều kiện, nên cần xem lại. 6 điểm khi ngày hợp tuổi người chính."},
     {"key": "can-nhac", "vi": "Cân nhắc", "min": 3, "max": 4,
-     "rule_vi": "Vừa có nghi vừa có kỵ (4 điểm), hoặc không có thần sát nào cho việc này (3 điểm)."},
+     "rule_vi": "Ngày vừa có thần tốt vừa có thần xấu cho việc này (4 điểm), hoặc không có thần nào nói về việc này (3 điểm)."},
     {"key": "tranh", "vi": "Tránh", "min": 0, "max": 2,
-     "rule_vi": "Ngày kỵ cho việc này (1 điểm), xung tuổi người chính (2 điểm), hoặc cả hai (0 điểm)."},
+     "rule_vi": "Ngày kỵ việc này (1 điểm), ngày xung tuổi người chính (2 điểm), hoặc cả hai (0 điểm)."},
 ]
 
 # Việc nào hay xét tục lệ nào (theo thói quen dân gian Việt). Dùng khi người nhập không khai vai (API cũ).
@@ -363,24 +363,24 @@ def build(payload: Any, run: Callable[..., dict[str, Any]]) -> dict[str, Any]:
     thang_cuoi = ([{"person": p["name"], "role_vi": p.get("role_vi", ""), **dai_loi(p["birth_branch"])}
                    for p in people if "dai_loi" in p.get("tuc", [])] if tn["action"] == "嫁娶" else [])
     if tuc:
-        warnings.append("TUC_VIET_SEPARATE: Kim Lâu, Hoang Ốc, Tam Tai là tục dân gian Việt, không có trong Hiệp Kỷ "
-                        "Biện Phương Thư; tính theo tuổi mụ và năm âm lịch, báo riêng, không tính vào điểm")
+        warnings.append("TUC_VIET_SEPARATE: Kim Lâu, Hoang Ốc, Tam Tai là tục dân gian Việt, sách Hiệp Kỷ Biện Phương Thư không có. "
+                        "KHK tính theo tuổi mụ và năm âm lịch, báo riêng, không cộng vào điểm")
     if thang_cuoi:
-        warnings.append("THANG_CUOI_TUC: tháng đại lợi cưới theo tuổi cô dâu là phép Hiệp Kỷ quyển 36 chép lại để bác "
-                        "(\"惑世誣民之尤甚者\"); chỉ báo như tục lệ, không tính vào điểm")
+        warnings.append("THANG_CUOI_TUC: tháng đại lợi cưới tính theo tuổi cô dâu. Hiệp Kỷ quyển 36 chép phép này để bác bỏ "
+                        "(\"惑世誣民之尤甚者\", lừa đời dối dân hơn cả), nên KHK chỉ báo như một tục lệ, không cộng vào điểm")
     if any(p["lunar_calendar"] == vn_lunar.PRE1968_PROFILE_ID for p in people):
-        warnings.append("LUNAR_PRE1968_UTC8: người sinh trước 1968 lấy năm âm lịch theo lịch tính ở UTC+8 "
-                        "(lịch in ở Việt Nam thời đó), chưa đối chiếu từng ngày với lịch in")
+        warnings.append("LUNAR_PRE1968_UTC8: người sinh trước năm 1968: năm âm lịch tính theo múi giờ UTC+8, "
+                        "như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in")
     if any(not p["main"] for p in people):
-        warnings.append("ROLE_SECONDARY: người ở vai phụ chỉ được báo ngày xung tuổi (nên tránh mặt), "
-                        "không làm đổi điểm của ngày")
+        warnings.append("ROLE_SECONDARY: với người ở vai phụ, KHK chỉ báo ngày xung tuổi (nên tránh mặt); "
+                        "điểm của ngày không đổi")
     return {
         "ok": True, "schema": SCHEMA, "action": tn["action"], "action_vi": tn["action_vi"],
         "range": tn["range"], "people": people, "roles": roles_for(tn["action"]), "site": tn_in.get("site"),
         "needs_site": tn["action"] in HOUSE | {"安牀", "移徙"} and "site" not in tn_in,
         "scale": SCALE, "counts": counts, "days": days, "tuc_viet": tuc, "thang_cuoi": thang_cuoi,
         "hoang_dao": {b: hoang_dao_hours(b) for b in CHI},
-        "ruleset": {**tn["ruleset"], "score": "KHK_WEB_DISPLAY_SCALE_V1 (từ kết quả engine, không phải xác suất)",
+        "ruleset": {**tn["ruleset"], "score": "KHK_WEB_DISPLAY_SCALE_V1 (đổi từ các mức của sách, không phải xác suất)",
                     "tuc_viet": "Kim Lâu chia 9 dư 1·3·6·8; Hoang Ốc mốc 10 tuổi cung 1; Tam Tai theo tam hợp chi năm sinh; "
                                 "Tam Nương ngày âm 3·7·13·18·22·27; Nguyệt Kỵ ngày âm 5·14·23",
                     "thang_cuoi": {**DAI_LOI_SOURCE, "use": "chỉ báo theo tuổi cô dâu, không tính điểm; tháng tính theo "

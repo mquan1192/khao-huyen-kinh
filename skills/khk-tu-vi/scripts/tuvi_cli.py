@@ -78,16 +78,16 @@ BUREAU_VI = {2: "Thủy nhị cục", 3: "Mộc tam cục", 4: "Kim tứ cục",
 NAYIN_VI = {"金": "Kim", "木": "Mộc", "水": "Thủy", "火": "Hỏa", "土": "Thổ"}
 # Dị bản Khôi Việt (bản chép Toàn Thư: 「甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸兔蛇藏，丙丁猪狗位」).
 KHOI_VIET_VARIANTS = {
-    "丙": "dị bản: Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; iztro) thay Hợi, Tuất của bản chép Toàn Thư",
-    "丁": "dị bản: Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; iztro) thay Hợi, Tuất của bản chép Toàn Thư",
-    "辛": "dị bản thứ tự: Khôi ở Ngọ, Việt ở Dần (iztro) thay Khôi Dần, Việt Ngọ khi đọc bài ca theo thứ tự",
-    "庚": "dị bản: Ngọ, Dần (Tân Biên, theo Nhật Nguyệt) thay Sửu, Mùi của Toàn Thư",
+    "丙": "bản khác chép Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; phần mềm iztro), thay cho Hợi, Tuất của bản chép Toàn Thư",
+    "丁": "bản khác chép Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; phần mềm iztro), thay cho Hợi, Tuất của bản chép Toàn Thư",
+    "辛": "bản khác xếp ngược lại: Khôi ở Ngọ, Việt ở Dần (phần mềm iztro), thay cho Khôi ở Dần, Việt ở Ngọ khi đọc bài ca theo thứ tự",
+    "庚": "bản khác chép Ngọ, Dần (Tân Biên, theo Nhật Nguyệt), thay cho Sửu, Mùi của Toàn Thư",
 }
 # Dị bản tứ hóa chỉ để ghi chú, không dùng để tính (KHK giữ Toàn Thư làm mặc định).
 TU_HOA_VARIANTS = {
-    "庚": "dị bản: Đồng Khoa, Âm Kỵ (sách Việt, Nhật Nguyệt); Phủ Khoa, Đồng Kỵ (Trung Châu); Đồng Khoa, Tướng Kỵ",
-    "壬": "dị bản: Tả Phù Khoa thay Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)",
-    "辛": "dị bản: Thiên Lương Quyền thay Thái Dương Quyền (bản số hóa Tân Biên, chưa đối chiếu bản in)",
+    "庚": "bản khác chép: Đồng Khoa, Âm Kỵ (sách Việt, Nhật Nguyệt); Phủ Khoa, Đồng Kỵ (Trung Châu); Đồng Khoa, Tướng Kỵ",
+    "壬": "bản khác chép: Tả Phù Khoa thay cho Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)",
+    "辛": "bản khác chép: Thiên Lương Quyền thay cho Thái Dương Quyền (bản điện tử của Tân Biên, chưa so với bản in)",
 }
 SEX_MAP = {"nam": "M", "male": "M", "m": "M", "nữ": "F", "nu": "F", "female": "F", "f": "F"}
 
@@ -141,57 +141,57 @@ def load_engine(engine_dir: Path) -> dict[str, Any]:
 # không thêm bớt ý. Câu nào engine sinh ra mà chưa có trong bảng thì giữ nguyên văn, gắn mã ENGINE_NOTE.
 ENGINE_NOTE_VI = {
     "rule reproduced from digital transcription; physical scan not yet collated":
-        "MENH_THAN_BAN_CHEP: phép an Mệnh, Thân lấy theo bản chép số hóa của Toàn Thư, chưa đối chiếu với bản in chụp",
+        "MENH_THAN_BAN_CHEP: cách đặt ô Mệnh và ô Thân lấy theo bản chép điện tử của Toàn Thư, chưa so với bản in",
     "palace direction follows transcription phrase 男女俱從逆轉":
-        "CUNG_NGHICH: 12 cung an theo chiều nghịch, theo câu 「男女俱從逆轉」 trong bản chép",
+        "CUNG_NGHICH: 12 ô xếp theo chiều nghịch (ngược kim đồng hồ), theo câu 「男女俱從逆轉」 trong bản chép",
     "Nayin table reproduced from transmitted Quanshu transcription":
-        "NAP_AM_BAN_CHEP: bảng nạp âm dùng để định Cục lấy theo bản chép Toàn Thư lưu truyền",
+        "NAP_AM_BAN_CHEP: bảng nạp âm dùng để tìm Cục lấy theo bản chép Toàn Thư đang lưu truyền",
     "digital-transcription reconstruction; physical scan not yet collated":
-        "TU_VI_DUNG_LAI: bảng an sao Tử Vi theo ngày sinh dựng lại từ bản chép số hóa, chưa đối chiếu với bản in chụp",
+        "TU_VI_DUNG_LAI: bảng đặt sao Tử Vi theo ngày sinh được dựng lại từ bản chép điện tử, chưa so với bản in",
     "木三局 table contains a known raw-transcription defect; executable row uses cross-checked reconstruction":
-        "MOC_TAM_CUC_SUA: bảng Mộc tam cục trong bản chép có lỗi chép; hàng dùng để tính đã dựng lại và đối chiếu chéo",
+        "MOC_TAM_CUC_SUA: bảng Mộc tam cục trong bản chép có chỗ chép sai; hàng dùng để tính đã được dựng lại và so chéo",
     "relative offsets reproduce the Quanshu 安南北斗諸星訣 digital transcription":
-        "CHINH_TINH_BAN_CHEP: khoảng cách giữa các chính tinh theo bài 「安南北斗諸星訣」 trong bản chép Toàn Thư",
+        "CHINH_TINH_BAN_CHEP: các sao chính cách nhau mấy ô là theo bài 「安南北斗諸星訣」 trong bản chép Toàn Thư",
     "Quanshu digital transcription: 寅/申 share palace; remaining placements mirror in paired palaces":
-        "THIEN_PHU_DOI_XUNG: theo bản chép Toàn Thư, Tử Vi và Thiên Phủ đồng cung ở Dần, Thân; các cung khác đối xứng từng cặp",
+        "THIEN_PHU_DOI_XUNG: theo bản chép Toàn Thư, Tử Vi và Thiên Phủ ở chung một ô khi ở Dần hoặc Thân; ở các ô khác, hai sao đối xứng nhau từng cặp",
     "digital transcription; physical scan not yet collated":
-        "PHU_TINH_BAN_CHEP: phụ tinh và tứ hóa an theo bản chép số hóa, chưa đối chiếu với bản in chụp",
+        "PHU_TINH_BAN_CHEP: sao phụ và tứ hóa đặt theo bản chép điện tử, chưa so với bản in",
     "digital transcription; not physical-scan verified":
-        "PHU_TINH_BAN_CHEP: phụ tinh và tứ hóa an theo bản chép số hóa, chưa đối chiếu với bản in chụp",
+        "PHU_TINH_BAN_CHEP: sao phụ và tứ hóa đặt theo bản chép điện tử, chưa so với bản in",
     "庚 row is witness-conflicted: 日武陰同 / 日武同陰 / 日武同相":
-        "TU_HOA_CANH: tứ hóa can Canh mỗi bản chép một khác (日武陰同, 日武同陰, 日武同相)",
+        "TU_HOA_CANH: tứ hóa của năm Canh mỗi bản chép một khác (日武陰同, 日武同陰, 日武同相)",
     "庚 row is witness-conflicted; this profile explicitly selects 日武陰同":
-        "TU_HOA_CANH: tứ hóa can Canh mỗi bản chép một khác; KHK chọn 日武陰同 (Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng)",
+        "TU_HOA_CANH: tứ hóa của năm Canh mỗi bản chép một khác; KHK chọn 日武陰同 (Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng)",
     "壬 row has a Quanji comparison lead conflict; this profile explicitly selects 梁紫府武":
-        "TU_HOA_NHAM: tứ hóa can Nhâm lệch với bản Toàn Tập; KHK chọn 梁紫府武 (Thiên Lương, Tử Vi, Thiên Phủ, Vũ Khúc)",
+        "TU_HOA_NHAM: tứ hóa của năm Nhâm khác với bản Toàn Tập; KHK chọn 梁紫府武 (Thiên Lương, Tử Vi, Thiên Phủ, Vũ Khúc)",
     "primary verse gives paired locations; star-to-branch order is not promoted here":
-        "KHOI_VIET_CAP_CUNG: câu quyết gốc chỉ cho cặp cung của Khôi, Việt; chưa định sao nào ở cung nào",
+        "KHOI_VIET_CAP_CUNG: câu sách gốc chỉ cho biết hai ô có Khôi, Việt, chưa nói sao nào ở ô nào",
     "ordered mapping comes from a secondary practitioner explanation, not scan-collated primary text":
-        "KHOI_VIET_THU_CAP: thứ tự Khôi, Việt trong cặp cung lấy theo lời giải của người đời sau, không phải nguyên văn đã đối chiếu",
+        "KHOI_VIET_THU_CAP: sao nào ở ô nào trong cặp Khôi, Việt là theo lời giải của người đời sau, không phải nguyên văn đã so với bản in",
     "primary transcription gives two starts but does not by itself formalize birth-hour advancement":
-        "HOA_LINH_CUNG_KHOI: bản chép gốc chỉ cho hai cung khởi của Hỏa, Linh; không tự nói cách đếm theo giờ sinh",
+        "HOA_LINH_CUNG_KHOI: bản chép gốc chỉ cho hai ô bắt đầu của Hỏa, Linh, không nói cách đếm theo giờ sinh",
     "hour advancement is a modern/secondary interpretive profile":
         "HOA_LINH_THU_CAP: cách đếm Hỏa, Linh theo giờ sinh là cách hiểu của người đời sau",
     "source transcription specifies direction/adjacent palace; age-span convention is not silently inferred":
-        "DAI_HAN_CHIEU: bản chép chỉ nói chiều đi và cung kề; khoảng tuổi của mỗi hạn không tự suy thêm",
+        "DAI_HAN_CHIEU: bản chép chỉ nói đại hạn đi theo chiều nào, sang ô kề nào; KHK không tự suy thêm mỗi hạn gồm những tuổi nào",
     "bureau-number start age is a common later operational profile; not asserted here as scan-collated Quanshu wording":
-        "DAI_HAN_KHOI_TUOI: tuổi khởi đại hạn bằng số Cục là cách dùng thông dụng của đời sau, không khẳng định là nguyên văn Toàn Thư",
+        "DAI_HAN_KHOI_TUOI: lấy số Cục làm tuổi bắt đầu đại hạn là cách người đời sau thường dùng; KHK không khẳng định đó là nguyên văn Toàn Thư",
     "age-1 stepping is an explicit computational indexing profile layered on the source start/direction rule":
-        "TIEU_HAN_DEM: tiểu hạn đếm mỗi tuổi một cung là cách đánh số khi tính, đặt trên quy tắc cung khởi và chiều đi của sách",
+        "TIEU_HAN_DEM: tiểu hạn mỗi tuổi đi một ô là cách đếm khi tính; ô bắt đầu và chiều đi thì theo sách",
     "age-indexed 大限/小限 use explicitly named operational profiles":
-        "HAN_THEO_TUOI: đại hạn, tiểu hạn (大限, 小限) tính theo tuổi bằng cách dùng có ghi tên rõ, không phải nguyên văn",
+        "HAN_THEO_TUOI: đại hạn, tiểu hạn (大限, 小限) tính theo tuổi bằng cách tính thông dụng, có nêu tên rõ; không phải nguyên văn sách",
     "流月/流日/流時 intentionally unresolved pending witness/profile collation":
-        "LUU_NGUYET_CHUA_AN: lưu nguyệt, lưu nhật, lưu thời (流月, 流日, 流時) chưa an, chờ đối chiếu thêm bản",
+        "LUU_NGUYET_CHUA_AN: vận tháng, vận ngày, vận giờ (lưu nguyệt, lưu nhật, lưu thời: 流月, 流日, 流時) chưa tính, còn chờ so thêm các bản sách",
     "leap-month handling not established for these month-dependent auxiliary operators":
-        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận, các phụ tinh an theo tháng chưa có quy tắc nên để ngỏ",
+        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận: chưa có quy tắc cho các sao phụ đặt theo tháng, nên KHK chưa đặt",
     "leap month: month-dependent auxiliary stars left unresolved; 身命 following-month rule is not generalized":
-        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận, các phụ tinh an theo tháng để ngỏ; quy tắc tính Mệnh Thân theo tháng sau không tự mở rộng sang các sao này",
+        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận: các sao phụ đặt theo tháng chưa đặt; quy tắc tính Mệnh, Thân theo tháng sau không tự áp sang các sao này",
     "calendar state is not RESOLVED; natal computation must remain blocked/preliminary":
-        "LICH_CHUA_CHOT: ngày âm lịch chưa xác định chắc, lá số chỉ là sơ bộ",
+        "LICH_CHUA_CHOT: chưa xác định chắc ngày âm lịch, nên lá số mới là bản sơ bộ",
     "Ziwei day-boundary profile unresolved; do not silently import BaZi convention":
-        "RANH_NGAY_TU_VI: ranh giới ngày của Tử Vi (giờ Tý) chưa định; không tự lấy quy ước của Bát Tự",
+        "RANH_NGAY_TU_VI: Tử Vi chưa định ngày mới bắt đầu từ lúc nào trong giờ Tý; KHK không tự lấy quy ước của Bát Tự",
     "birth-time uncertainty requires sensitivity analysis across affected double-hours":
-        "GIO_SINH_CHUA_CHAC: giờ sinh chưa chắc, cần xét cả các giờ kề bên",
+        "GIO_SINH_CHUA_CHAC: giờ sinh chưa chắc, cần xem cả các giờ kề bên",
 }
 _CODED = re.compile(r"^[A-Z][A-Z0-9_]{2,}: ")
 
@@ -244,7 +244,7 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
     if h == 23 and late_zi not in {"next_day", "same_day"}:
         raise InputError(
             "LATE_ZI_RULE_REQUIRED",
-            "sinh sau 23 giờ: KHK chưa định ranh giới ngày của Tử Vi, cần chọn next_day (tính sang hôm sau) hoặc same_day (giữ ngày cũ)",
+            "sinh từ 23:00 tới 23:59: sách Tử Vi chưa nói rõ ngày mới bắt đầu lúc nào, nên cần chọn tính sang hôm sau (next_day) hoặc giữ ngày cũ (same_day)",
             ["Sinh sau 23 giờ: anh/chị muốn tính sang ngày hôm sau (phổ biến) hay vẫn giữ ngày cũ? "
              "Nếu đã quen dùng một phần mềm/thầy nào thì theo cách đó."],
         )
@@ -428,8 +428,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             pair_info[key].update({"placed": True, "placed_profile": res.profile_id, "placed_status": res.status,
                                    "positions": dict(res.value)})
             warnings.extend(res.warnings)
-        warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi Việt / Hỏa Linh được an theo cách an thứ cấp do người "
-                        "dùng bật; nói rõ đây không phải nguyên văn Toàn Thư")
+        warnings.append("SECONDARY_AUX_PROFILE_ENABLED: Khôi, Việt, Hỏa, Linh được đặt theo cách của người đời sau "
+                        "(tùy chọn đang bật); đây không phải nguyên văn Toàn Thư")
 
     # Tạp diệu, vòng Bác Sĩ, Tuần Triệt, Mệnh chủ, Thân chủ: ngoài engine, có nhãn nguồn từng sao.
     minor = sp.place(year_stem=lunar.year_stem, year_branch=lunar.year_branch, lunar_day=lunar.day,
@@ -439,10 +439,10 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     for st in minor["stars"]:
         minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier", "note") if k in st})
     if n["vn_stars"]:
-        warnings.append("VN_STARS_ENABLED: các sao thuộc lớp SACH_VIET an theo sách Việt (Tân Biên), không có bài an trong "
-                        "Toàn Thư; khi luận phải nói rõ lớp nguồn")
+        warnings.append("VN_STARS_ENABLED: các sao có dấu ᵛ (lớp SACH_VIET) đặt theo sách Việt (Tân Biên); Toàn Thư không có "
+                        "bài đặt các sao này. Khi luận phải nói rõ sao nào theo sách nào")
     if minor["unresolved"]:
-        warnings.append("MINOR_STARS_UNRESOLVED: " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
+        warnings.append("MINOR_STARS_UNRESOLVED: chưa đặt được các sao sau. " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
 
     decadal = zd.common_bureau_decadal_limits(ming, bureau=bureau, sex=n["sex"], year_stem=lunar.year_stem)
     warnings.extend(decadal.warnings)
@@ -544,26 +544,26 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
             "luu_nien_sihua": _luu_nien_sihua(eng["za"], q_stem, palaces),
         }
         if q_stem in TU_HOA_VARIANTS:
-            warnings.append(f"TU_HOA_VARIANT_LUU_NIEN: năm xem can {STEM_VI[q_stem]} có dị bản tứ hóa; lưu niên tứ hóa "
-                            f"dùng bảng Toàn Thư; {TU_HOA_VARIANTS[q_stem]}")
+            warnings.append(f"TU_HOA_VARIANT_LUU_NIEN: năm xem can {STEM_VI[q_stem]}: các sách chép tứ hóa khác nhau; tứ hóa lưu niên "
+                            f"ở đây dùng bảng Toàn Thư; {TU_HOA_VARIANTS[q_stem]}")
 
     # Hour-boundary sensitivity: within 15' of an odd hour boundary, flag the neighbour branch.
     if n["mi"] >= 45 and n["h"] % 2 == 0 or n["mi"] <= 15 and n["h"] % 2 == 1 or n["birth_time_uncertainty_minutes"]:
-        warnings.append("HOUR_BOUNDARY_SENSITIVE: giờ sinh gần ranh giới hai giờ hoặc không chắc chắn; "
-                        "chạy lại với giờ liền kề và so sánh trước khi kết luận")
+        warnings.append("HOUR_BOUNDARY_SENSITIVE: giờ sinh sát ranh giữa hai giờ, hoặc chưa chắc; "
+                        "nên xem thêm lá số của giờ kề bên và so sánh trước khi kết luận")
     kv = KHOI_VIET_VARIANTS.get(lunar.year_stem)
     if kv:
-        warnings.append(f"KHOI_VIET_VARIANT: năm can {STEM_VI[lunar.year_stem]}: {kv}. KHK giữ cặp cung theo bản chép Toàn Thư")
+        warnings.append(f"KHOI_VIET_VARIANT: năm can {STEM_VI[lunar.year_stem]}: {kv}. KHK giữ cặp ô theo bản chép Toàn Thư")
     variant = TU_HOA_VARIANTS.get(lunar.year_stem)
     if variant:
-        warnings.append(f"TU_HOA_VARIANT: năm can {STEM_VI[lunar.year_stem]} có dị bản tứ hóa. KHK dùng Toàn Thư; {variant}. "
-                        "Nói rõ phái đang dùng khi người dùng đối chiếu với sách hoặc phần mềm khác (xem references/boundaries.md)")
+        warnings.append(f"TU_HOA_VARIANT: năm can {STEM_VI[lunar.year_stem]} thì các sách chép tứ hóa khác nhau. KHK dùng Toàn Thư; {variant}. "
+                        "Khi so với sách hoặc phần mềm khác, cần nói rõ đang theo bản nào")
     if n["utc_offset"] != 7:
-        warnings.append("NON_VN_TIMEZONE: ngày âm lịch được giải theo lịch Việt Nam UTC+7; nơi sinh khác múi giờ có thể lệch ngày")
+        warnings.append("NON_VN_TIMEZONE: ngày âm lịch tính theo lịch Việt Nam (UTC+7); sinh ở nơi khác múi giờ thì có thể lệch ngày")
     if unverified:
-        warnings.append("UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người dùng cung cấp, ngoài phạm vi lịch kiểm chứng; "
-                        "không tự đối chiếu được, phải nói rõ với người dùng")
-    warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ địa phương, chưa hiệu chỉnh giờ mặt trời thực")
+        warnings.append("UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người xem tự nhập, nằm ngoài khoảng lịch KHK kiểm được; "
+                        "KHK không tự đối chiếu được, phải nói rõ điều này với người xem")
+    warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ nơi sinh, chưa chỉnh theo giờ Mặt Trời thực")
 
     return {
         "ok": True, "schema": SCHEMA, "release": RELEASE, "engine_run": ENGINE_RUN,

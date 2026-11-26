@@ -41,9 +41,12 @@ USEFUL_ALIASES = {
     "妻財": "妻財", "thê tài": "妻財", "子孫": "子孫", "tử tôn": "子孫", "世": "世", "thế": "世",
 }
 REL_VI = {
-    "SAME": "bằng hành", "B_GENERATES_A": "sinh hào", "A_GENERATES_B": "hào sinh ra (tiết khí hào)",
-    "B_CONTROLS_A": "khắc hào", "A_CONTROLS_B": "hào khắc lại",
+    "SAME": "cùng hành với hào", "B_GENERATES_A": "sinh cho hào", "A_GENERATES_B": "được hào sinh (hào bị hao)",
+    "B_CONTROLS_A": "khắc hào", "A_CONTROLS_B": "bị hào khắc",
 }
+# Nhãn hào biến của sách, kèm lời Việt cho bản chữ.
+TAG_VI = {"回頭生": "回頭生, quay lại sinh hào", "回頭克": "回頭克, quay lại khắc hào", "回頭沖": "回頭沖, quay lại xung hào",
+          "化合": "化合, hóa ra hợp với hào"}
 SIGNAL_VI = {"臨月建": "lâm nguyệt kiến", "月破": "nguyệt phá", "臨日辰": "lâm nhật thần", "日沖": "nhật xung"}
 
 
@@ -81,7 +84,7 @@ def _time_context(raw: dict[str, Any]) -> dict[str, Any]:
         fp = L.four_pillars(local, raw.get("utc_offset"), raw.get("late_zi_rule"))
     except ValueError as exc:
         if isinstance(exc, L.LichError):
-            ask = {"LATE_ZI_RULE_REQUIRED": ["Gieo lúc 23:xx: tính sang ngày hôm sau (next_day) hay giữ ngày (same_day)?"],
+            ask = {"LATE_ZI_RULE_REQUIRED": ["Gieo từ 23:00 tới 23:59: tính sang ngày hôm sau (next_day) hay giữ ngày cũ (same_day)?"],
                    "UTC_OFFSET_REQUIRED": ["Gieo ở múi giờ nào (UTC+7, UTC+8…)?"]}.get(exc.code, [])
             raise D.DichError(exc.code, str(exc), ask)
         raise D.DichError("CAST_TIME_INVALID", "cast_time phải dạng YYYY-MM-DD HH:MM")
@@ -184,8 +187,8 @@ def build(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
         present = [l["line"] for l in main["lines"] if l["kin"] == useful]
         useful_block["lines"] = present
         if len(present) > 1:
-            warnings.append("USEFUL_MULTIPLE: dụng thần xuất hiện nhiều hào; 增刪卜易 có phép chọn (động, trì thế, "
-                            "không vong…) nhưng script không tự chọn")
+            warnings.append("USEFUL_MULTIPLE: dụng thần có ở nhiều hào; 增刪卜易 có phép chọn (hào động, hào trì Thế, "
+                            "hào không vong…) nhưng KHK không tự chọn")
         if not present:
             pure = D.hexagram(D.palace_sequence(main["palace"])[0], eng)
             fs = eng["fushen"].locate(useful, [{"line": l["line"], "kin": l["kin"], "branch": l["branch"]} for l in main["lines"]],
@@ -200,13 +203,13 @@ def build(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
                 useful_block["fushen"]["hidden_time"] = _line_context(
                     {"branch": h["branch"], "element": h_el}, mb, db, void, eng)
     else:
-        warnings.append("USEFUL_NOT_CHOSEN: chưa chọn dụng thần; luận quẻ cần hỏi lại người gieo")
+        warnings.append("USEFUL_NOT_CHOSEN: chưa chọn dụng thần; muốn luận quẻ thì cần hỏi lại người gieo")
 
     if main["profiles"]["najia_witness"] == "LATER_EDITORIAL_ADDITION":
         warnings.append("NAJIA_EDITORIAL_LAYER: bảng nạp giáp lấy từ phần người chép Wikisource thêm vào đầu sách; "
-                        "đã đối chiếu khớp 64/64 với 八卦各宮全圖 (trừ 5 lỗi chép)")
+                        "đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi)")
     if tc["source"] == "USER_DECLARED":
-        warnings.append("TIME_CONTEXT_USER_DECLARED: nguyệt kiến và nhật thần do người dùng khai, không tính từ lịch")
+        warnings.append("TIME_CONTEXT_USER_DECLARED: nguyệt kiến và nhật thần do người gieo tự khai, KHK không tính từ lịch")
 
     return {
         "ok": True, "schema": SCHEMA, "question": str(raw["question"]).strip(),
@@ -243,10 +246,10 @@ def render_text(r: dict[str, Any]) -> str:
         mark = ("○" if l["yang"] else "ㄨ") if l["moving"] else ("⚊" if l["yang"] else "⚋")
         tag = "Thế" if l["shi"] else ("Ứng" if l["ying"] else "")
         extra = ", ".join(l["time"]["signals_vi"] + (["tuần không"] if l["time"]["xunkong"] else []))
-        ch = f" → {l['changes_to']['label_vi']} ({', '.join(l['changes_to']['tags']) or l['changes_to']['relation_vi']})" if l.get("changes_to") else ""
+        ch = f" → {l['changes_to']['label_vi']} ({', '.join(TAG_VI.get(x, x) for x in l['changes_to']['tags']) or l['changes_to']['relation_vi']})" if l.get("changes_to") else ""
         rows.append(f"{l['line']} {l['spirit_vi']:<10} {l['kin']}{l['branch']}{D.ELEMENT_VI[l['element']]} {mark} {tag:<3}{ch}"
                     + (f"  [{extra}]" if extra else ""))
-    return head + "\n".join(rows) + "\n" + "".join(f"! {w}\n" for w in r["warnings"])
+    return head + "\n".join(rows) + "\n" + "".join(f"Ghi chú: {D.note_text(w)}\n" for w in r["warnings"])
 
 
 def main(argv: list[str] | None = None) -> int:

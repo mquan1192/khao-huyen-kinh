@@ -34,13 +34,14 @@ import vn_lunar  # noqa: E402
 SCHEMA = "KHK_MAI_HOA_CLI_V1"
 TIME_PROFILE = "MEIHUA_TIME_NUMBER_DIGITAL_WITNESS_V1"
 # Quan hệ của một quái (dụng, hỗ, biến) đối với Thể; nhãn Hán theo operator engine.
-RELATION_VI = {"比和": "tỷ hòa với Thể", "用生體": "sinh Thể", "體生用": "được Thể sinh (Thể hao khí)",
+RELATION_VI = {"比和": "cùng hành với Thể (tỷ hòa)", "用生體": "sinh cho Thể", "體生用": "được Thể sinh (Thể bị hao)",
                "體克用": "bị Thể khắc", "用克體": "khắc Thể"}
 # 梅花易數 (trang chính): 體之氣宜盛不宜衰，盛者如春震巽木，秋乾兌金，夏離火，冬坎水，四季之月坤艮土是也。
 # 衰者如春坤艮土，秋震巽木，夏乾兌金，冬離火，四季月坎水也。
 SEASON_BY_MONTH_BRANCH = {"寅": "春", "卯": "春", "巳": "夏", "午": "夏", "申": "秋", "酉": "秋",
                           "亥": "冬", "子": "冬", "辰": "四季", "未": "四季", "戌": "四季", "丑": "四季"}
 SEASON_VI = {"春": "mùa xuân", "夏": "mùa hạ", "秋": "mùa thu", "冬": "mùa đông", "四季": "tháng tứ quý"}
+QI_VI = {"盛": "thịnh (盛)", "衰": "suy (衰)", "NOT_LISTED": "sách không xếp vào thịnh hay suy"}
 QI_STRONG = {"春": "WOOD", "夏": "FIRE", "秋": "METAL", "冬": "WATER", "四季": "EARTH"}
 QI_WEAK = {"春": "EARTH", "夏": "METAL", "秋": "WOOD", "冬": "FIRE", "四季": "WATER"}
 
@@ -67,7 +68,7 @@ def _parse_time(raw: dict[str, Any]) -> tuple[datetime, dict[str, Any]]:
     try:
         fp = L.four_pillars(local, raw.get("utc_offset"), raw.get("late_zi_rule"))
     except L.LichError as exc:
-        ask = {"LATE_ZI_RULE_REQUIRED": ["Lúc 23:xx: tính sang ngày hôm sau (next_day) hay giữ ngày (same_day)?"],
+        ask = {"LATE_ZI_RULE_REQUIRED": ["Giờ từ 23:00 tới 23:59: tính sang ngày hôm sau (next_day) hay giữ ngày cũ (same_day)?"],
                "UTC_OFFSET_REQUIRED": ["Ở múi giờ nào (UTC+7, UTC+8…)?"]}.get(exc.code, [])
         raise D.DichError(exc.code, str(exc), ask)
     return local, fp
@@ -192,11 +193,11 @@ def build(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
 
     warnings = []
     if method == "time" and not declared:
-        warnings.append("LUNAR_CALENDAR_VN: ngày âm lịch tính theo lịch Việt Nam UTC+7; lịch Trung Quốc có thể lệch 1 ngày hoặc 1 tháng ở vài năm")
+        warnings.append("LUNAR_CALENDAR_VN: ngày âm lịch tính theo lịch Việt Nam (UTC+7); ở vài năm, lịch Trung Quốc có thể lệch 1 ngày hoặc 1 tháng")
     if main["name"] in ("乾爲天", "坤爲地"):
-        warnings.append("QIAN_KUN_NO_MUTUAL: 乾坤無互，互其變卦 — hỗ quái lấy từ quẻ biến")
+        warnings.append("QIAN_KUN_NO_MUTUAL: sách nói quẻ Càn, quẻ Khôn không có quẻ hỗ (乾坤無互，互其變卦), nên quẻ hỗ lấy từ quẻ biến")
     if season and season["body_qi"] == "NOT_LISTED":
-        warnings.append("BODY_QI_NOT_LISTED: sách chỉ liệt kê trường hợp thịnh và suy; hành thể quái mùa này không thuộc hai nhóm đó")
+        warnings.append("BODY_QI_NOT_LISTED: sách chỉ kể những trường hợp khí của Thể thịnh hoặc suy; hành của quẻ Thể trong mùa này không thuộc hai nhóm đó")
 
     return {
         "ok": True, "schema": SCHEMA, "question": str(raw["question"]).strip(), "method": method,
@@ -236,10 +237,10 @@ def render_text(r: dict[str, Any]) -> str:
            f"Thể: {r['body']['han']} {r['body']['vi']} ({r['body']['element_vi']}); Dụng: {r['use']['han']} {r['use']['vi']} ({r['use']['element_vi']})"]
     for k, lab in (("use", "Dụng"), ("mutual_upper", "Hỗ trên"), ("mutual_lower", "Hỗ dưới"), ("changed", "Biến")):
         x = r["relations"][k]
-        out.append(f"  {lab}: {x['trigram']['han']} → {x['relation']} ({x['relation_vi']})")
+        out.append(f"  {lab}: {x['trigram']['han']} → {x['relation']}: {x['relation_vi']}")
     if r["season"]:
-        out.append(f"Mùa: {r['season']['season_vi']}, khí thể quái: {r['season']['body_qi']}")
-    return "\n".join(out + [f"! {w}" for w in r["warnings"]]) + "\n"
+        out.append(f"Mùa: {r['season']['season_vi']}. Khí của quẻ Thể: {QI_VI.get(r['season']['body_qi'], r['season']['body_qi'])}")
+    return "\n".join(out + [f"Ghi chú: {D.note_text(w)}" for w in r["warnings"]]) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
