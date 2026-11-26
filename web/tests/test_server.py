@@ -160,6 +160,16 @@ def test_bad_requests(base):
 def test_trach_nhat_actions(base):
     s, _, d = jreq(f"{base}/api/trach-nhat/actions")
     assert s == 200 and d["actions"]["嫁娶"]
+    # Danh sách gọn "Việc khác…" của web (CN_COMMON trong chon-ngay.js) chỉ được dùng việc engine có,
+    # không trùng nhau và không trùng 9 ô việc chính.
+    import re
+    from pathlib import Path
+    js = (Path(__file__).resolve().parents[1] / "static" / "chon-ngay.js").read_text(encoding="utf-8")
+    block = js[js.index("const CN_COMMON = ["):js.index("const CN_ALL")]
+    common = re.findall(r'"([\u3400-\u9fff]+)"', block)
+    main = re.findall(r'\["([\u3400-\u9fff]+)", "', js[js.index("const CN_ACTIONS = ["):js.index("const CN_COMMON")])
+    assert 15 <= len(common) <= 30 and len(set(common)) == len(common)
+    assert not set(common) - set(d["actions"]) and not set(common) & set(main) and len(main) == 9
 
 
 def test_static_and_security_headers(base):

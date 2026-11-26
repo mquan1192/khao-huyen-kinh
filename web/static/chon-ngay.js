@@ -8,6 +8,17 @@ const CN_ACTIONS = [
   ["移徙", "Chuyển nhà", "宅"], ["開市", "Khai trương", "市"], ["交易", "Giao dịch", "易"], ["出行", "Xuất hành", "行"],
   ["安葬", "An táng", "葬"],
 ];
+// Việc đời thường hiện trước ở ô "Việc khác…"; đủ 93 việc theo sách mở bằng mục cuối danh sách.
+// Tên việc lấy từ máy chủ (api/trach-nhat/actions), ở đây chỉ chọn và xếp nhóm.
+const CN_COMMON = [
+  ["Cúng lễ", ["祭祀", "祈福", "求嗣", "解除"]],
+  ["Nhà cửa", ["豎柱上梁", "苫蓋", "安牀", "開渠穿井", "破屋壊垣", "掃舍宇"]],
+  ["Học, việc làm, tiền bạc", ["入學", "上官赴任", "立券", "納財"]],
+  ["Gia đình, sức khỏe", ["會親友", "宴會", "求醫療病", "剃頭"]],
+  ["Vườn, chăn nuôi", ["栽種", "牧養", "納畜"]],
+  ["Mồ mả", ["破土", "啓攢"]],
+];
+const CN_ALL = "__all__";
 const CN_HOUSE = new Set(["興造動土", "修造動土", "移徙", "安牀"]);
 const CN_SITTING = [["", "(chưa rõ, bỏ qua)"], ["子", "Tý · lưng quay Bắc"], ["丑", "Sửu · Đông Bắc lệch Bắc"], ["寅", "Dần · Đông Bắc lệch Đông"],
   ["卯", "Mão · lưng quay Đông"], ["辰", "Thìn · Đông Nam lệch Đông"], ["巳", "Tỵ · Đông Nam lệch Nam"], ["午", "Ngọ · lưng quay Nam"],
@@ -48,9 +59,23 @@ function showChonNgay() {
     h("label", { class: "act" }, h("input", { type: "radio", name: "act", value: han, checked: han === action }),
       h("span", {}, h("b", { class: "glyph", "aria-hidden": "true" }, g), vi))));
   const other = h("select", { name: "other", "aria-label": "Việc khác" }, h("option", { value: "" }, "Việc khác…"));
+  let allActs = null, prevOther = "";
+  // Danh sách gọn theo nhóm; full = true thì liệt kê đủ theo thứ tự của sách (kèm chữ Hán).
+  const fillOther = (full, pick) => {
+    if (!allActs) return;
+    const first = h("option", { value: "" }, "Việc khác…");
+    if (full) other.replaceChildren(first, ...Object.entries(allActs).map(([han, vi]) => h("option", { value: han }, `${vi} ${han}`)));
+    else other.replaceChildren(first,
+      ...CN_COMMON.map(([g, hs]) => h("optgroup", { label: g }, hs.filter((x) => allActs[x]).map((x) => h("option", { value: x }, allActs[x])))),
+      h("option", { value: CN_ALL }, `Xem đủ ${Object.keys(allActs).length} việc theo sách…`));
+    other.value = pick && allActs[pick] ? pick : "";
+    prevOther = other.value;
+  };
   api("api/trach-nhat/actions").then((r) => {
     if (!r.ok) return;
-    for (const [han, vi] of Object.entries(r.actions)) other.append(h("option", { value: han, selected: han === action && !CN_ACTIONS.some((a) => a[0] === han) }, `${vi} ${han}`));
+    allActs = r.actions;
+    const mine = CN_ACTIONS.some((a) => a[0] === action) ? "" : action;
+    fillOther(!!mine && !CN_COMMON.some(([, hs]) => hs.includes(mine)), mine);
   });
   // Người theo vai của từng việc: vai chính hiện sẵn, "+ Thêm người" để thêm vai phụ (bố mẹ, người mượn tuổi…).
   const plist = h("div", { class: "people" });
@@ -134,8 +159,14 @@ function showChonNgay() {
     sync();
   });
   form.cnMem = () => ({ ...mem, [curAction()]: readPeople() });
-  other.addEventListener("change", () => { if (other.value) for (const r of form.querySelectorAll('[name="act"]')) r.checked = false; sync(); });
-  for (const r of form.querySelectorAll('[name="act"]')) r.addEventListener("change", () => { other.value = ""; sync(); });
+  other.addEventListener("change", () => {
+    // Mở danh sách đủ: giữ việc đang chọn, rồi thử mở lại ô chọn (trình duyệt không cho thì người dùng chạm lần nữa).
+    if (other.value === CN_ALL) { fillOther(true, prevOther); other.focus(); try { other.showPicker(); } catch { /* không hỗ trợ */ } return; }
+    prevOther = other.value;
+    if (other.value) for (const r of form.querySelectorAll('[name="act"]')) r.checked = false;
+    sync();
+  });
+  for (const r of form.querySelectorAll('[name="act"]')) r.addEventListener("change", () => { other.value = ""; prevOther = ""; sync(); });
   sync();
   form.onsubmit = (e) => { e.preventDefault(); submitChonNgay(curAction()); };
   form.oninput = null; form.onchange = null;
