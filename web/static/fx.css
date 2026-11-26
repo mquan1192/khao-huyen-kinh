@@ -283,7 +283,7 @@ html.fx-theming *, html.fx-theming *::before, html.fx-theming *::after { transit
 .dict > .card { margin: 0; }
 details.dict-group > summary { display: flex; align-items: baseline; gap: 16px; list-style: none; color: var(--ink); font-size: calc(22px * var(--fs)); line-height: 1.25; }
 details.dict-group > summary::-webkit-details-marker { display: none; }
-details.dict-group > summary small { margin-left: auto; color: var(--faint); font-size: calc(13px * var(--fs)); white-space: nowrap; }
+details.dict-group > summary small { margin-left: auto; color: var(--faint); font-size: calc(14px * var(--fs)); white-space: nowrap; }
 details.dict-group > summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 4px 0 0; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .25s var(--ease); }
 details.dict-group[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 details.dict-group[open] > summary { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); color: var(--gold); }
