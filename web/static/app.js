@@ -467,7 +467,17 @@ function warnings(r) {
   const w = r.warnings || [];
   if (!w.length) return ""; // chuỗi rỗng: append()/replaceChildren() in null thành chữ "null"
   return h("details", { class: "warn" }, h("summary", {}, `Ghi chú nguồn (${w.length})`),
-    h("ul", {}, w.map((x) => h("li", {}, typeof x === "string" ? x : JSON.stringify(x)))));
+    h("ul", {}, w.map((x) => { const [text, code] = warnText(x); return h("li", code ? { title: code } : {}, text); })));
+}
+
+// Ghi chú của engine có dạng "[Môn] MA_MAY: câu giải thích". Trên web chỉ in câu giải thích (viết hoa chữ đầu,
+// giữ tên môn nếu có); mã máy để ở title và vẫn còn nguyên trong JSON.
+function warnText(x) {
+  if (typeof x !== "string") return [JSON.stringify(x), ""];
+  const m = /^(\[[^\]]+\] )?([A-Z][A-Z0-9_]+): (.+)$/s.exec(x);
+  if (!m) return [x, ""];
+  const body = m[3].charAt(0).toUpperCase() + m[3].slice(1);
+  return [m[1] ? `${m[1].slice(1, -2)}: ${body}` : body, m[2]];
 }
 
 function rawJson(r, open) {

@@ -57,10 +57,13 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
-| Danh sách "Việc khác…" ở Chọn ngày | Hơn 90 việc theo sách, có cả việc triều đình; chưa lọc cho người mới |
-| Ghi chú nguồn | Phần gấp "Ghi chú nguồn" trên web còn mã ở đầu dòng (dành cho người đã quen) |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
+
+Đã làm trên `main`, **chưa đưa lên máy chủ** (bản đang chạy vẫn là `2287b42`):
+
+- Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
+- Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
 
 ## 5. Cách đưa một bản mới lên
 

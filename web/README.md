@@ -71,7 +71,7 @@ curl -s http://127.0.0.1:8787/api/tu-vi -H 'Content-Type: application/json' \
 
 ## Chọn ngày dạng lịch
 
-Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, chuyển nhà…, hoặc 93 việc của sách), nhập ngày sinh theo vai (tối đa 6 người), xem cả năm trên lịch; chạm vào ngày để xem lý do.
+Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, chuyển nhà…, hoặc "Việc khác…": 23 việc đời thường theo nhóm, mục cuối mở đủ 93 việc của sách), nhập ngày sinh theo vai (tối đa 6 người), xem cả năm trên lịch; chạm vào ngày để xem lý do.
 
 **Vai người theo việc** (`ROLES` trong `xem_ngay.py`, bản `KHK_WEB_ROLES_V1`):
 
