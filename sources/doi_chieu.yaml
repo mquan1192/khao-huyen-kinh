@@ -638,6 +638,226 @@ items:
     khk: A
     change: none
     ly_do: "Đối chiếu trên kho local ngày 2026-11-26: bốn sách Độn Giáp độc lập cùng chép gửi Khôn 2; không sách nào chép dương độn gửi Cấn. Các câu gửi Cấn tìm thấy nói về việc khác (mệnh cung nam nữ, can Mậu Kỷ trong 陰陽不將). KHK khớp."
+  - id: tn_nguyet_yem
+    mon: trach_nhat
+    ten: Nguyệt Yếm (月厭)
+    hoi: "Nguyệt Yếm của mười hai tháng ở chi nào?"
+    khk_ref: "artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml (trường 月厭 theo từng tháng; MONTH_KEYS trong factor_engine.py dòng 9)"
+    readings:
+      - key: A
+        value: "月厭 tháng 1 tại 戌, đi nghịch 12 chi (1戌 2酉 3申 4未 5午 6巳 7辰 8卯 9寅 10丑 11子 12亥); 厭對 = chi đối xung (tháng 1 tại 辰, đi nghịch)"
+        votes:
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷4", quote: "月厭者正月在戌逆行十二辰", note: "Dẫn 厯例 (和 天寶厯)"}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷04", quote: "月厭為隂謂之隂建正月起戌逆行十二辰", note: "Chép lại 考原/天寶厯, không tính độc lập"}
+          - {source_id: yuxiaji, page: "玉匣記", quote: "如正月，月厭在戌，厭對在辰，逆行十二辰", note: "Có bảng 12 tháng đủ (正月戌/厭對辰 ..."}
+          - {source_id: sanming_tonghui, page: "三命通會/卷三", quote: "有月厌，正月戊，二月酉，三月申，四月未，五月午，六月巳，七月辰，八月卯，九月寅，十月丑，十一月子，十二月亥。", note: "Giản thể 厌"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao."
+  - id: tn_nguyet_an
+    mon: trach_nhat
+    ten: Nguyệt Ân, Tứ Tướng, Thời Đức (月恩, 四相, 時德)
+    hoi: "Nguyệt Ân theo tháng, Tứ Tướng và Thời Đức theo mùa ở can chi nào?"
+    khk_ref: "artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (factor 月恩 MONTH_STEM_LOOKUP; 四相 SEASON_STEM_SET; 時徳 SEASON_BRANCH_SET)"
+    readings:
+      - key: A
+        value: "月恩 theo tháng 1..12 = 丙 丁 庚 己 戊 辛 壬 癸 庚 乙 甲 辛 (thiên can do chi tháng kiến sinh ra, dương sinh dương, âm sinh âm); 四相 xuân 丙丁, hạ 戊己, thu 壬癸, đông 甲乙; 時德 xuân 午, hạ 辰, thu 子, đông 寅"
+        votes:
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷3", quote: "月恩者正月丙二月丁三月庚四月己五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛", note: "dẫn 厯例"}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷05", quote: "月恩者正月丙二月丁三月庚四月巳五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛", note: "chép lại 厯例 như 星厯考原"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 1 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: km_cuu_tinh_bat_mon
+    mon: ky_mon
+    ten: Cung gốc của chín sao, tám cửa (九星, 八門)
+    hoi: "Chín sao và tám cửa vốn ở cung nào?"
+    khk_ref: "artifact/ENGINE/CURRENT_RUN9604/QIMEN/qimen_core.py (STARS, DOORS); khk_qimen.py nhận STARS/DOORS qua tham số plates()"
+    readings:
+      - key: A
+        value: "Sao: 蓬1 芮2 沖3 輔4 禽5(寄2) 心6 柱7 任8 英9. Cửa: 休1 死2 傷3 杜4 開6 驚7 生8 景9 (theo Hậu thiên: Khảm1 Khôn2 Chấn3 Tốn4 Càn6 Đoài7 Cấn8 Ly9)"
+        votes:
+          - {source_id: qimen_tongzong, page: "奇門遁甲統宗", quote: "一逢坎上一坎休，芮死还排第二流，更有冲伤居震位，巽逢杜辅数为头。", note: "Sách giản thể."}
+          - {source_id: dunjia_yanyi, page: "遁甲演義 (四庫全書本)/卷1", quote: "甲子在坎天蓬為直符休門為直使", note: "Thiên Bồng và Hưu cùng ở Khảm."}
+          - {source_id: taibai_yinjing, page: "太白陰經/卷九", quote: "天蓬水常主一，天芮土常主二，天冲木常主三，天輔木常主四，天禽土常主五，天心金常主六，天柱土常主七，天任土常主八，天英火常主九。"}
+          - {source_id: wuxing_dayi, page: "五行大義/5", quote: "天逢在坎。一名子經。木神。在斗居破軍星。天內在坤。", note: "Chỉ nói sao."}
+          - {source_id: yilin_buyi, page: "易林補遺/5", quote: "坎是休门，艮是生门、震是伤门、巽是杜门、离是景门、坤是死门、兑是惊门、干是开门", note: "Sách giản thể, chỉ nói cửa"}
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷2", quote: "以休門為一白死門為二黑傷門為三碧杜門為四綠中宫為五黃開門為六白驚門為七赤生門為八白景門為九紫", note: "Dẫn 黃帝遯甲經"}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷08", quote: "以休門為一白死門為二黑傷門為三碧杜門為四緑中宫為五黄開門為六白驚門為七赤生門為八白景門為九紫", note: "Chép lại 御定星厯考原 (cùng 黃帝遯甲經): không tính phiếu độc lập."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 7 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao."
+  - id: km_sieu_than
+    mon: ky_mon
+    ten: Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)
+    hoi: "Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)?"
+    khk_ref: "skills/khk-tam-thuc/scripts/tam_thuc_cli.py (qimen(): _current_term + phù đầu của ngày; profile khác CHAIBU thì PROFILE_BLOCKED; cảnh báo CHAIBU_ARRANGEMENT)"
+    readings:
+      - key: A
+        value: "超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11; 協紀 theo định khí thì "
+        votes:
+          - {source_id: dunjia_yanyi, page: "遁甲演義 (四庫全書本)/卷1", quote: "節未至而日辰符頭先到則以符頭為主而超用未來之節氣此之謂超", note: "Siêu: phù đầu tới trước tiết thì dùng luôn tiết sắp tới"}
+          - {source_id: qimen_tongzong, page: "奇門遁甲統宗", quote: "自己卯至庚寅已超十二日，是过旬也", note: "Cùng ví dụ 庚寅大雪 với 遁甲演義"}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷35", quote: "如今年甲子日冬至用冬至上元是為正授正之云者符首與節同日也", note: "正授"}
+          - {source_id: yanbo_diaosou_ge, page: "煙波釣叟歌", quote: "五日都來接一元，接氣超神為準則", note: "Chỉ nêu tên phép, không nêu ngưỡng"}
+          - {source_id: yilin_buyi, page: "易林補遺/5", quote: "奇门者，所用接气超神为主", note: "Chỉ nêu tên phép"}
+    chon: A
+    khk: none
+    change: open
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: C (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. KHK chưa theo cách này (chưa tính hoặc đang dùng phép khác); chỉ ghi nhận, chưa đổi phép tính. Độ tin: cao."
+  - id: ta_tich_nien
+    mon: thai_at
+    ten: Tích niên Thái Ất (太乙積年)
+    hoi: "Số tích niên tính từ mốc nào và chia thế nào để ra cục?"
+    khk_ref: "skills/khk-tam-thuc/scripts/khk_taiyi.py (EPOCH_YEAR=724, EPOCH_ACCUMULATED=1_937_281, year_chart; hàm chia _one_based(acc,360) rồi 72 ở dòng 99-100)"
+    readings:
+      - key: A
+        value: "Mốc 開元十二年甲子(724)=1.937.281 tính; năm khác cộng/trừ 1 mỗi năm; chia 360 (周紀/大周), rồi 72 (元法) ra cục"
+        votes:
+          - {source_id: taiyi_jinjing, page: "太乙金鏡式經 (四庫全書本)/卷01", quote: "自上元混沌甲子之嵗至今大唐〔開元十二年〕甲子嵗積得一百九十三萬七千二百八十一筭", note: "Mốc: 開元十二年(724) = 1.937.281 tính."}
+          - {source_id: taiyi_mishu, page: "太乙秘書", quote: "截得祖数一百九十三万八千一百四十五算，以大周法三百六十除之，余二百六十五算", note: "萬曆戊子(1588)=724+864: 1.937.281+864=1.938.145 khớp."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 3 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao."
+  - id: ta_thien_muc
+    mon: thai_at
+    ten: Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)
+    hoi: "Thiên Mục đi mười sáu thần thế nào ở dương độn và âm độn?"
+    khk_ref: "skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, TIANMU_YIN, RING16, count_suan, ju_chart)"
+    readings:
+      - key: A
+        value: "Thiên Mục đi vòng 16 thần, 18 bước/vòng: dương độn khởi 武德 (武德,太蔟,陰主,陰德x2,大義...), âm độn khởi 呂申 (呂申,高叢,太陽,大炅x2,大神...); ở lại hai năm tại 陰德 (dương) và 大炅 (âm); chủ toán/khách toán là số bảng của từng cục (thí dụ dương 1: 7/13)"
+        votes:
+          - {source_id: taiyi_mishu, page: "太乙秘書", quote: "太乙在一宫，天目武德（主算七", note: "Giản thể"}
+          - {source_id: taiyi_jinjing, page: "太乙金鏡式經 (四庫全書本)/卷01", quote: "推天目所在法", note: "Chỉ là mục lục"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 2 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: pt_menh_quai
+    mon: phong_thuy
+    ten: Mệnh quái Bát Trạch (命卦)
+    hoi: "Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5 gửi cung nào?"
+    khk_ref: "web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan)"
+    readings:
+      - key: A
+        value: "Nam: thượng nguyên khởi 1 (Khảm), trung 4 (Tốn), hạ 7 (Đoài), nghịch, 5 ký Khôn. Nữ: 5, 2, 8, thuận, 5 ký Cấn. Đông tứ = Chấn Tốn Khảm Ly; Tây tứ = Càn Khôn Cấn Đoài."
+        votes:
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷35", quote: "三元經曰九宫建宅男命上元甲子起坎一中元甲子起巽四下元甲子起兑七逆行九宫女命上元甲子起中五中元甲子起坤二下元甲子起艮八順行九宫", note: "Dẫn 三元經"}
+          - {source_id: yuxiaji, page: "玉匣記", quote: "凡男女五宮，男寄坤二宮，女寄艮八宮", note: "Chỉ chép phần 5 ký cung."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 3 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (1 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao."
+  - id: pt_24_son
+    mon: phong_thuy
+    ten: Hai mươi bốn sơn (二十四山)
+    hoi: "Mỗi quẻ quản ba sơn nào?"
+    khk_ref: "artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI_DIRECTIONAL_PROFILES_V1.yaml (XIEJI_24SHAN_V1.groups)"
+    readings:
+      - key: A
+        value: "8 quẻ x 3 sơn: 戌乾亥/壬子癸/丑艮寅/甲卯乙/辰巽巳/丙午丁/未坤申/庚酉辛 (24 = 8 can + 4 duy + 12 chi, bỏ 戊己)"
+        votes:
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷02", quote: "以二十四山分屬八卦則一卦筦三山戌乾亥屬乾壬子癸屬坎丑艮寅屬艮甲卯乙屬震辰巽巳屬巽丙午丁屬離未坤申屬坤庚酉辛屬兌謂之八宫", note: "Nói rõ thứ tự và cách chia"}
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷1", quote: "戌乾亥也壬子癸也丑艮寅也甲卯乙也辰巽巳也丙午丁也未坤申也庚酉辛", note: "Cùng nguồn với 協紀辨方書 (協紀chép lại 考原)"}
+          - {source_id: guolao_xingzong, page: "張果星宗", quote: "干居戌亥，坎子宫。艮立丑寅，震卯中。巽在辰巳，离午位。坤占未申，兑酉同。", note: "Chỉ nêu cặp chi theo quẻ, không liệt kê 壬癸/甲乙/丙丁/庚辛"}
+          - {source_id: taiyi_mishu, page: "太乙秘書", quote: "二黄始宫 燕吴越青 丑艮寅 三艮宫。", note: "Nhóm 戌干亥 / 丑艮寅 / 辰巽巳 / 未坤申 và 子午卯酉 ở trung cung"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (3 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: lh_luc_thu
+    mon: luc_hao
+    ten: Lục thú (六獸)
+    hoi: "Lục thú khởi từ con nào theo can ngày?"
+    khk_ref: "artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (SPIRITS, START; gọi từ skills/khk-luc-hao/scripts/luc_hao_cli.py:161)"
+    readings:
+      - key: A
+        value: "甲乙青龍, 丙丁朱雀, 戊勾陳, 己螣蛇, 庚辛白虎, 壬癸玄武; chạy từ hào sơ lên thượng"
+        votes:
+          - {source_id: zengshan_buyi, page: "增刪卜易", quote: "甲乙起靑龍，丙丁起朱雀，戊日起勾陳，己日起螣蛇，庚辛起白虎，壬癸起元武。", note: "Đủ 6 cặp can ngày"}
+          - {source_id: yilin_buyi, page: "易林補遺/1", quote: "甲乙爲青龙，其神属木名东方春季得令，應甲乙寅卯之日所主", note: "Chỉ nêu 甲乙 = 青龍 (giản thể)"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 2 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: tv_menh_chu
+    mon: tu_vi
+    ten: Mệnh chủ, Thân chủ (命主, 身主)
+    hoi: "Sao Mệnh chủ và Thân chủ theo chi nào?"
+    khk_ref: "skills/khk-tu-vi/scripts/sao_phu.py (MENH_CHU, THAN_CHU; 子午 Thân chủ xử lý riêng ở dòng ~126 là 火星/鈴星)"
+    readings:
+      - key: A
+        value: "Mệnh chủ: 子貪狼, 丑亥巨門, 寅戌祿存, 卯酉文曲, 辰申廉貞, 巳未武曲, 午破軍. Thân chủ: 子午火/鈴, 丑未天相, 寅申天梁, 卯酉天同, 辰戌文昌, 巳亥天機"
+        votes:
+          - {source_id: ziwei_quanshu, page: "紫微斗數全書/卷二", quote: "贪狼子宫，巨门丑亥宫，禄存寅戌宫，文曲卯酉宫，廉真申辰宫，武曲巳未宫，破军午宫", note: "Mệnh chủ theo chi cung Mệnh"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 1 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: bt_tieu_van
+    mon: bat_tu
+    ten: Tiểu vận (小運)
+    hoi: "Tiểu vận khởi từ đâu cho nam và nữ?"
+    khk_ref: "KHK chưa có (không thấy 小運/tieu_van trong repo)"
+    readings:
+      - key: A
+        value: "Nam 1 tuổi khởi 丙寅 đi thuận, nữ 1 tuổi khởi 壬申 đi nghịch, mỗi năm 1 vị trí"
+        votes:
+          - {source_id: wuxing_jingji, page: "五行精紀", quote: "故男一歲順起於丙寅，陰生於午，至申三陰成矣，故女命逆行，一歲起壬申。", note: "Dẫn 閻東叟書"}
+          - {source_id: li_xuzhong_mingshu, page: "李虛中命書 (四庫全書本)/卷下", quote: "小運天左地右陽備於寅隂備於申故男一嵗起於寅女一嵗起於申", note: "Chú: 甲子年男起丙寅女起壬申."}
+          - {source_id: luoluzi_fu_zhu, page: "珞琭子三命消息賦註 (四庫全書本)/卷下", quote: "寅為三陽化起泰卦故小運起丙寅申為三隂生處否卦女小運起壬申", note: "Chú giải"}
+          - {source_id: xingxue_dacheng, page: "星學大成 (四庫全書本)/卷03", quote: "凡小運不論隂陽二命男一嵗起丙寅順行女一嵗起壬申逆行一宫"}
+          - {source_id: shenfeng_tongkao, page: "神峰通考", quote: "古人以男起丙寅，女起壬申，以是定逐年祸福", note: "Tác giả chỉ thuật lại cách cổ rồi chê"}
+    chon: A
+    khk: none
+    change: open
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 5 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (1 sách), C (1 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. KHK chưa theo cách này (chưa tính hoặc đang dùng phép khác); chỉ ghi nhận, chưa đổi phép tính. Độ tin: vua."
+  - id: tc_phan_da
+    mon: that_chinh
+    ten: Phân dã (分野)
+    hoi: "Mười hai thứ và hai mươi tám tú ứng với nước nào?"
+    khk_ref: "KHK chưa có (khk_qizheng.py chỉ có bảng 十二次-chi-cung, dòng 49, không có nước/châu)"
+    readings:
+      - key: A
+        value: "Mười hai thứ ứng quốc: 角亢鄭 壽星辰 兗, 氐房心宋 大火卯 豫, 尾箕燕 析木寅, 斗牛吳 星紀丑, 女虛危齊 玄枵子, 室壁衛 娵訾亥, 奎婁魯 降婁戌, 胃昴畢趙 大梁酉, 觜參晉 實沈申, 井鬼秦 鶉首未, 柳星張周 鶉火午, 翼軫楚 鶉尾巳"
+        votes:
+          - {source_id: taibai_yinjing, page: "太白陰經/卷八", quote: "氐、房、心宋之分，于辰在卯，爲大火", note: "Cũng chép 角亢鄭 辰 壽星 兗州"}
+          - {source_id: wuxing_jingji, page: "五行精紀", quote: "角亢宮辰是鄭壽星為分野星氏房心宋蠍宮遊大火", note: "氏=氐 (chép nhầm)."}
+          - {source_id: xingxue_dacheng, page: "星學大成 (四庫全書本)/卷01", quote: "斗牛磨蝎丑吳流女虚危瓶齊子地室壁雙魚亥衛州奎婁白羊魯國戌", note: "Cùng bài ca với 五行精紀, đếm gộp 1 sách độc lập"}
+          - {source_id: xingming_zongkuo, page: "星命總括 (四庫全書本)", quote: "磨蝎得一星以分野言之在丑地吳分乃兩浙也", note: "Chỉ nói 丑 Ngô"}
+    chon: A
+    khk: none
+    change: open
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 7 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. KHK chưa theo cách này (chưa tính hoặc đang dùng phép khác); chỉ ghi nhận, chưa đổi phép tính. Độ tin: vua."
+  - id: bt_ranh_nam
+    mon: bat_tu
+    ten: Ranh năm và ranh tháng (立春, 節)
+    hoi: "Lập mệnh Bát Tự thì tháng tính theo tiết hay theo sóc, năm đổi ở Lập Xuân hay mồng một?"
+    khk_ref: "skills/khk-lich/scripts/khk_lich.py (four_pillars: lichun = tiết 315 gần nhất đã qua, year_num = lichun.utc.year; month_branch theo prev_jie)"
+    readings:
+      - key: A
+        value: "Theo tiết khí: tháng đổi ở 12 tiết, Lập Xuân mở tháng Dần; năm đi theo tháng Dần nên đổi ở Lập Xuân (giao xuân)"
+        votes:
+          - {source_id: sanming_tonghui, page: "三命通會/卷二", quote: "假如甲子阳男十二月二十四日已时生，是月也二十九日申时立春，阳男数以未来之日", note: "Ví dụ khởi đại vận: đếm tới Lập Xuân là \"tiết sắp tới\", tức tháng đổi ở tiết."}
+          - {source_id: shenfeng_tongkao, page: "神峰通考", quote: "如甲子年，甲己之年丙作首，正月逢丙寅，初一立春后一日生男，折除三日，为一岁", note: "Tháng Giêng 丙寅 gắn với Lập Xuân, can tháng độn theo can năm."}
+          - {source_id: ditiansui_chanwei, page: "滴天髓闡微", quote: "如寅月生人，立春后七日前，皆值戊土用事", note: "Nguyên chú của 滴天髓: tháng Dần đếm ngày từ Lập Xuân."}
+          - {source_id: ditiansui, page: "滴天髓/17", quote: "如寅月生人，立春後七日前，皆值戊土用事", note: "Bản gốc của câu trên"}
+          - {source_id: yuanhai_ziping, page: "淵海子平", quote: "立春念三丙火用，餘日甲木旺提纲", note: "Ca quyết nhân nguyên: tháng Dần tính từ Lập Xuân."}
+          - {source_id: luoluzi_fu_zhu, page: "珞琭子三命消息賦註 (四庫全書本)/卷下", quote: "假令隂命男三月下旬生得節氣深八嵗運乙酉年庚辰月乙丑日辛巳時", note: "Tháng và số vận tính theo tiết khí nông sâu."}
+          - {source_id: xingxue_dacheng, page: "星學大成 (四庫全書本)/卷03", quote: "只論立春驚蟄清明立夏芒種小暑立秋白露寒露立冬大雪小寒論節不論氣", note: "Mục khởi đại vận (phần bát tự trong sách Thất Chính): chỉ tính 12 tiết, không tính trung khí."}
+          - {source_id: wuxing_jingji, page: "五行精紀", quote: "並以立春為始，看立春在甚時", note: "Phép tính tiết của 12 tháng khởi từ Lập Xuân: tháng theo tiết."}
+          - {source_id: guolao_xingzong, page: "張果星宗", quote: "当分节前、气后以定四时寒暑", note: "Thất Chính định mùa và lệnh tinh theo tiết khí"}
+          - {source_id: yuxiaji, page: "玉匣記", quote: "立春節之前，乃新舊歲官交承之時", note: "Trạch nhật: thần sát năm đổi ở Lập Xuân."}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷34", quote: "謂之歳官交承如已過立春後年月凶神方位已定不可修作", note: "Trạch nhật: qua Lập Xuân thì thần sát năm mới đã định."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 8 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (4 sách), C (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
 # Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
 not_used:
   - source_id: qiongtong_baojian
