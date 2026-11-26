@@ -144,3 +144,13 @@ def test_endpoint_and_page_wiring():
     assert 'xuatMdBar("la-so", tuviIn)' in app and 'xuatMdBar("mai-hoa", body)' in app
     js = (static / "xuat-md.js").read_text(encoding="utf-8")
     assert "innerHTML" not in js and "api/xuat-md" in js
+
+
+def test_am_nhan_reference_line_only_when_it_hits_a_pillar():
+    """Nhận can âm (dị bản) hiện thành mục tham khảo riêng, chỉ khi chi ấy có trong bốn trụ; không nằm trong bảng thần sát."""
+    hit = M.build({"kind": "la-so", "input": {**LA_SO, "birth_time": "1990-01-22 10:00"}}, RUN)["text"]
+    sec = hit.split("### Tham khảo: Nhận can âm (dị bản, không tính điểm)")
+    assert len(sec) == 2 and "chi trước Lộc: Tỵ ở trụ năm, giờ" in sec[1].split("###")[0]
+    assert "Nhận can âm" not in hit.split("### Thần sát rơi vào bốn trụ")[1].split("###")[0]
+    yang = M.build({"kind": "la-so", "input": {**LA_SO, "birth_time": "1990-05-15 14:30"}}, RUN)["text"]  # ngày Canh (dương)
+    assert "Nhận can âm" not in yang

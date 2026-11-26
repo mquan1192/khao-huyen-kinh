@@ -227,6 +227,14 @@ def bat_tu_section(bt: dict, use_mermaid: bool) -> list[str]:
         lines += table([[e["vi"], ", ".join(pv.get(k, k) for k in ("year", "month", "day", "hour") if k in e["at"])]
                         for e in sats.values()], header=["Thần sát", "Ở trụ"])
         lines.append("")
+    refs = []
+    for t in bt.get("than_sat_tham_khao") or []:
+        at = [k for k in ("year", "month", "day", "hour") if ((bt.get("pillars") or {}).get(k) or {}).get("branch") in (t.get("targets") or [])]
+        if at:
+            refs.append(f"- {t.get('basis_vi', '')}, {t.get('position_vi', '')}: {', '.join(t.get('targets_vi') or [])} ở trụ "
+                        + ", ".join(pv[k] for k in at))
+    if refs:
+        lines += ["### Tham khảo: Nhận can âm (dị bản, không tính điểm)", ""] + refs + [""]
     dy, ln = bt.get("dayun") or {}, bt.get("liunian") or {}
     steps = dy.get("pillars") or []
     if steps:
