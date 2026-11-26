@@ -42,9 +42,11 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 `sources/works.yaml` liệt kê các bộ cổ thư KHK dựa vào, bản công khai đã kiểm và trạng thái; `sources/engine_index.json` chỉ ra file engine nào trích sách nào. Kiểm bằng `python sources/tools/check_sources.py` (thêm `--online` để hỏi lại Wikisource). Quy ước trích dẫn: `sources/README.md`.
 
+`sources/doi_chieu.yaml` là bảng đối chiếu chéo: cùng một bảng tính, từng sách chép thế nào, bao nhiêu sách theo mỗi cách, KHK chọn cách nào và vì sao. Bản đọc được: `docs/DOI_CHIEU_SACH.md` (sinh bằng `python sources/tools/doi_chieu.py --write`; thêm `--online` để kiểm lại từng câu trích).
+
 ## Thẻ tri thức cổ thư
 
-`knowledge/cards.yaml`: 45 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
+`knowledge/cards.yaml`: 59 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình, Trích Thiên Tủy và bốn bộ Bát Tự khác) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
 
 Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
 

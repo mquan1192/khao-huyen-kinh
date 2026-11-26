@@ -298,8 +298,10 @@
  },
  "guolao_xingzong": {
   "han": "果老星宗",
-  "count": 1,
+  "count": 3,
   "files": [
+   "artifact/ENGINE/CURRENT_RUN14204/RESEARCH/RUN14155_14204_XJBF_QIZHENG_SOURCE_RECOVERY.md",
+   "artifact/ENGINE/CURRENT_RUN14454/REGISTRIES/C26_QIZHENG_ZIQI_PROFILES_V1.yaml",
    "artifact/ENGINE/CURRENT_RUN16104/REGISTRIES/C31_TARGETED_WITNESS_RECOVERY_V1.yaml"
   ]
  },

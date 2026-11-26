@@ -118,6 +118,8 @@ def _cards(tuvi: dict | None, bazi: dict | None) -> list[dict[str, Any]]:
             want.append(("tu_vi", SIHUA_HAN[s["type"]], f"{s['type']} năm sinh vào {s['star_vi']}"))
     if bazi:
         mtg = bazi["month_command"]["month_ten_god"]
+        dm = bazi["pillars"]["day"]["stem"]
+        want.append(("bat_tu", dm, f"Nhật chủ của lá số (can ngày {bazi['pillars']['day']['vi'].split()[0]})"))
         want.append(("bat_tu", "月令", "Cách xem nguyệt lệnh"))
         if mtg in TEN_GOD_HAN:
             want.append(("bat_tu", mtg, f"Nguyệt lệnh của lá số ({BT.TEN_GOD_VI.get(mtg, mtg)})"))

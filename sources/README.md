@@ -19,9 +19,19 @@ Danh mục các bộ cổ thư mà KHK dựa vào hoặc định dựa vào. N�
 4. **Trích dẫn trong skill** ghi theo dạng `source_id` + quyển/thiên + nguyên văn ngắn, ví dụ `ziwei_quanshu 卷二 「庚：陽武陰同」`. Không trích dài, không tự sửa chữ; thấy chữ ngờ thì ghi chú, không đoán.
 5. **Có nguồn không có nghĩa là chạy được.** Một quy tắc chỉ vào engine/skill sau khi có ca kiểm.
 
-## Chưa định vị được bản công khai (2026-11-22)
+## Đối chiếu chéo giữa các sách
 
-子平真詮, 紫微斗數全集, 果老星宗, 八宅明鏡 không có trên zh.wikisource. ctext.org chặn truy cập tự động từ môi trường làm việc, cần kiểm tay.
+Chủ nhà dặn ngày 2026-11-26: không biết sách nào là chính thống, nên với mỗi bảng tính phải xem các sách chép thế nào, **lấy cách nhiều sách trùng nhất**; khi các sách lệch nhau nhiều thì suy luận kỹ và ghi lý do.
+
+- `doi_chieu.yaml`: mỗi điểm đối chiếu gồm câu hỏi, các cách chép, từng sách đứng về cách nào kèm câu trích nguyên văn, cách KHK chọn và lý do.
+- Mỗi sách một phiếu cho một cách. Sách chép lại cả hai cách thì ghi ở cả hai bên; khi đó số phiếu không phân định được và phải có lý do suy luận.
+- Sách chưa có bản công khai thì không được tính phiếu (công cụ chặn).
+- Đổi phép tính của KHK theo kết quả đối chiếu thì ghi `change: changed` hoặc `added`, và phải có ca kiểm.
+- `tools/doi_chieu.py` kiểm cấu trúc, sinh `docs/DOI_CHIEU_SACH.md`, và với `--online` tải lại Wikisource để kiểm từng câu trích.
+
+## Chưa định vị được bản công khai (kiểm lại 2026-11-26)
+
+子平真詮, 紫微斗數全集, 八宅明鏡 không có trên zh.wikisource. 果老星宗 có dưới tên 張果星宗 (tìm được ngày 2026-11-26). 卜筮正宗 mới có bài tựa, 14 quyển chưa có chữ. ctext.org chặn truy cập tự động từ môi trường làm việc, cần kiểm tay.
 
 ## Nguồn ngoài cổ thư
 

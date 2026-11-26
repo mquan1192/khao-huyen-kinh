@@ -108,6 +108,16 @@
    "noi": "ws"
   },
   {
+   "han": "神峰通考",
+   "vi": "Thần Phong Thông Khảo",
+   "mon": "bat_tu",
+   "soan": "Minh Trương Nam (張楠)",
+   "lop": "trich",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/神峰通考",
+   "noi": "ws"
+  },
+  {
    "han": "子平真詮",
    "vi": "Tử Bình Chân Thuyên",
    "mon": "bat_tu",
@@ -145,16 +155,6 @@
    "lop": "so",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/穷通宝鉴",
-   "noi": "ws"
-  },
-  {
-   "han": "神峰通考",
-   "vi": "Thần Phong Thông Khảo",
-   "mon": "bat_tu",
-   "soan": "Minh Trương Nam (張楠)",
-   "lop": "so",
-   "ban": "co",
-   "url": "https://zh.wikisource.org/wiki/神峰通考",
    "noi": "ws"
   },
   {
@@ -643,9 +643,9 @@
    "mon": "that_chinh",
    "soan": "Đề Đường Trương Quả (張果)",
    "lop": "so",
-   "ban": "chua_tim_duoc",
-   "url": null,
-   "noi": null
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/張果星宗",
+   "noi": "ws"
   },
   {
    "han": "開元占經",

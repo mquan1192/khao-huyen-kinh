@@ -669,7 +669,7 @@ function renderBatTu(r) {
   const REL = { can_hop: ["hop", "Can hợp"], luc_hop: ["hop", "Lục hợp"], tam_hop: ["hop", "Tam hợp"], luc_xung: ["xung", "Lục xung"],
     tam_hinh: ["hinh", "Tam hình"], tam_hinh_du: ["hinh", "Tam hình"], tu_hinh: ["hinh", "Tam hình"], luc_hai: ["hai", "Lục hại"] };
   const SAT_GLOSS = { loc: "Lộc (Bát Tự)", hoa_cai: "Hoa Cái (Bát Tự)", kiep_sat: "Kiếp Sát (Bát Tự)", co_than: "Cô Thần (Bát Tự)", qua_tu: "Quả Tú (Bát Tự)",
-    nguyet_duc: "Nguyệt Đức (Bát Tự)", khong_vong: "Tuần không (Bát Tự)", ham_tri: "Hàm Trì" };
+    nguyet_duc: "Nguyệt Đức (Bát Tự)", thien_duc: "Thiên Đức (Bát Tự)", khong_vong: "Tuần không (Bát Tự)", ham_tri: "Hàm Trì" };
   const relChip = (x) => h("span", { class: `chip rel rel-${REL[x.type][0]}` }, h("b", { "data-gloss": REL[x.type][1] }, x.vi), ` ${x.text_vi}`,
     x.transforms_to ? ` (hóa ${x.transforms_to})` : "", " ", h("i", {}, x.between.map((k) => PV[k]).join(" · ")));
   const satChip = (id, vi, where, title) => h("span", { class: "chip sat", title: title || null }, h("b", { "data-gloss": SAT_GLOSS[id] || vi }, vi), where ? h("i", {}, where) : null);

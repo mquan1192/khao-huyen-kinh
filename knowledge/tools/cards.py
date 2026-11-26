@@ -43,7 +43,10 @@ def validate(doc: dict) -> list[str]:
             errs.append(f"{cid}: source_id không có trong sources/works.yaml")
         if c.get("mon") not in {"tu_vi", "bat_tu"}:
             errs.append(f"{cid}: mon lạ")
-        if not str(c.get("quote", "")).endswith("。"):
+        if c.get("unpunctuated"):
+            if "四庫全書本" not in str(c.get("page", "")):
+                errs.append(f"{cid}: unpunctuated chỉ dùng cho bản Tứ Khố không chấm câu")
+        elif not str(c.get("quote", "")).endswith("。"):
             errs.append(f"{cid}: quote phải là câu trọn vẹn")
     if doc.get("translation", {}).get("reviewed") is not True and "chưa" not in doc.get("translation", {}).get("note", ""):
         errs.append("translation: thiếu ghi chú trạng thái hiệu đính")
@@ -60,7 +63,7 @@ def _raw(page: str) -> str:
             "--data-urlencode", f"title={page}", "--data-urlencode", "action=raw"]
     for attempt in range(5):
         out = subprocess.run(args, capture_output=True, text=True).stdout
-        if out and not out.lstrip().startswith("<"):
+        if out and not out.lstrip().startswith("<!DOCTYPE"):  # trang Tứ Khố mở đầu bằng chú thích <!-- -->
             return out
         time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"không tải được {page}")

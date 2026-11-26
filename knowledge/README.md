@@ -2,9 +2,9 @@
 
 `cards.yaml` gồm các "thẻ": mỗi thẻ là **một đoạn nguyên văn ngắn** trong cổ thư, kèm bản dịch Việt, nguồn và vị trí. Skill Tử Vi và Bát Tự dùng thẻ để trả lời câu "sách nói gì, ở đâu".
 
-- **Nguyên văn**: chép đúng từng chữ từ bản Wikisource (kể cả chỗ bản chép trộn chữ giản thể), không sửa. `python knowledge/tools/cards.py --verify-online` tải lại trang và kiểm từng câu; lần kiểm 2026-11-22: 45/45 khớp.
+- **Nguyên văn**: chép đúng từng chữ từ bản Wikisource (kể cả chỗ bản chép trộn chữ giản thể), không sửa. `python knowledge/tools/cards.py --verify-online` tải lại trang và kiểm từng câu; lần kiểm 2026-11-26: 59/59 khớp.
 - **Bản dịch**: do Claude dịch sát nghĩa, đã rà lượt hai ngày 2026-11-25 (sửa 12 thẻ, xem `translation.revised`), **chưa có người hiệu đính** (`translation.reviewed: false`). Chỗ khó ghi "(dịch tạm)" hoặc "(dịch thoát)". Khi trích cho người dùng phải để nguyên văn Hán bên cạnh.
-- **Nguồn**: `source_id` trỏ vào `sources/works.yaml`. Hiện có 32 thẻ Tử Vi (諸星問答論, Toàn Thư quyển 1) và 13 thẻ Bát Tự (淵海子平).
+- **Nguồn**: `source_id` trỏ vào `sources/works.yaml`. Hiện có 32 thẻ Tử Vi (諸星問答論, Toàn Thư quyển 1) và 27 thẻ Bát Tự: 13 thẻ 淵海子平, 10 thẻ nhật chủ theo 滴天髓 天干論 (mỗi can ngày một bài), và 4 thẻ nguyên lý từ 滴天髓闡微, 珞琭子三命消息賦註, 李虛中命書, 神峰通考. Hai bộ Tứ Khố không chấm câu nên thẻ ghi `unpunctuated: true`.
 - **Ranh giới**: thẻ là lời sách, không phải kết luận của KHK về một lá số. Không ghép thẻ thành lời phán.
 
 Tra nhanh: `python knowledge/tools/cards.py --key 紫微 --key 七殺`

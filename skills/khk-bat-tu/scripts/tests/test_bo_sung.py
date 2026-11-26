@@ -167,7 +167,20 @@ def test_thien_at_and_nguyet_duc():
 
 def test_every_star_has_source_and_vietnamese_name():
     for r in BS.than_sat(P("庚午", "辛巳", "庚辰", "癸未")):
-        assert r["source"]["source_id"] == "sanming_tonghui" and r["source"]["text"] and r["vi"] and r["basis_vi"]
+        want = "shenfeng_tongkao" if r["id"] == "thien_duc" else "sanming_tonghui"
+        assert r["source"]["source_id"] == want and r["source"]["text"] and r["vi"] and r["basis_vi"]
+
+
+def test_thien_duc_four_books():
+    """神峰通考 「正丁二坤，三壬四辛，五乾六甲，七癸八寅，九丙十乙，子巽丑庚」; 坤乾艮巽 xét chi 申亥寅巳."""
+    assert "".join(BS._THIEN_DUC[b] for b in "寅卯辰巳午未申酉戌亥子丑") == "丁申壬辛亥甲癸寅丙乙巳庚"
+    rows = BS.than_sat(P("丁卯", "壬寅", "丁亥", "丁未"))          # tháng Dần: Đinh, xét can
+    td = star(rows, "thien_duc", "month_branch")
+    assert td["on"] == "stem" and td["at"] == ["year", "day", "hour"] and td["doi_chieu"] == "bt_thien_duc"
+    rows = BS.than_sat(P("甲申", "丁卯", "庚申", "丙子"))          # tháng Mão: Khôn, xét chi Thân
+    td = star(rows, "thien_duc", "month_branch")
+    assert td["on"] == "branch" and td["targets_vi"] == ["Thân"] and td["at"] == ["year", "day"]
+    assert BS.than_sat_hits_for("甲申", P("甲申", "丁卯", "庚申", "丙子"))  # lưu niên trúng chi Thân
 
 
 # ---------------------------------------------------------------- qua CLI
@@ -186,7 +199,7 @@ def test_cli_carries_additions():
     assert {(x["type"], x["chars"]) for x in ln["relations"]} == {("tu_hinh", "午午"), ("can_hop", "丙辛"), ("luc_hop", "午未")}
     assert [h["id"] for h in ln["than_sat_hits"]] == ["tuong_tinh"]
     assert all("nap_am" in d and "truong_sinh" in d for d in r["dayun"]["pillars"])
-    assert r["ruleset"]["bo_sung"]["profile"] == "KHK_BAT_TU_BO_SUNG_V1" and "Thiên Đức" in r["ruleset"]["bo_sung"]["not_placed"]
+    assert r["ruleset"]["bo_sung"]["profile"] == "KHK_BAT_TU_BO_SUNG_V1" and "Thiên Đức" not in r["ruleset"]["bo_sung"]["not_placed"]
     assert r["boundaries"]["predictive_claim"] is False
 
 
