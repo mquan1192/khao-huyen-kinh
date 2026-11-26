@@ -425,6 +425,7 @@ async function submit(mon) {
     // Mai Hoa: phần tóm tắt ở trên đã đủ cho người mới, bản chữ đầy đủ gấp lại. Lục Hào: bảng 6 hào là kết quả chính.
     if (t.ok) box.append(mon.key === "mai-hoa" ? h("details", { class: "raw" }, h("summary", {}, "Bản chữ đầy đủ"), h("pre", { class: "text" }, t.text)) : h("pre", { class: "text" }, t.text));
     box.append(warnings(r), rawJson(r, false));
+    if (mon.key === "mai-hoa") box.append(xuatMdBar("mai-hoa", body));
   } else if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
     box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
@@ -810,6 +811,7 @@ function showLaSo() {
     h("div", { class: "actions" }, h("button", { type: "submit" }, "Xem lá số")));
   const late = form.querySelector('[name="late"]');
   const sync = () => {
+    if (!form.querySelector('[name="cal"]')) return; // form đã đổi sang môn khác
     const lunar = form.querySelector('[name="cal"]:checked').value === "lunar";
     form.querySelector(".leap").hidden = !lunar;
     const on = /^23:/.test(form.querySelector('[name="t"]').value);
@@ -871,7 +873,7 @@ async function submitLaSo() {
     postHeight();
   };
   for (const [k, t] of tabs) bar.append(h("button", { type: "button", role: "tab", class: "tab", "data-k": k, onclick: () => show(k) }, t));
-  box.replaceChildren(bar, panes.tuvi, panes.battu, panes.nha, panes.so);
+  box.replaceChildren(bar, panes.tuvi, panes.battu, panes.nha, panes.so, xuatMdBar("la-so", tuviIn));
   show("tuvi");
 }
 
