@@ -109,11 +109,38 @@ select option { background: #fffcf4; color: #221e18; }
 .tile:hover::after { border-color: var(--gold); }
 /* Một nhịp mở trang: huy hiệu hiện trước, ba mục lên lần lượt. */
 #home:not([hidden]) .home-hero .emblem { animation: bloom .9s var(--ease) both; }
+/* Màn mở đầu của huy hiệu ở trang chủ (khoảng 4 giây): vòng bát quái và âm dương quay nhanh, ngược chiều nhau,
+   tia sáng và sao lấp lánh tỏa ra; rồi vòng bát quái dừng, âm dương về nhịp quay chậm đều như cũ, hết lấp lánh.
+   Máy bật "giảm chuyển động" thì không có màn này (quy tắc chung ở style.css), huy hiệu hiện ngay trạng thái nghỉ. */
+#home:not([hidden]) .home-hero .em-ring { animation: em-ring-intro 3.8s cubic-bezier(.12, .7, .2, 1) both; }
+#home:not([hidden]) .home-hero .em-core { animation: em-core-intro 3.8s cubic-bezier(.15, .6, .4, .98) both, spin 40s linear 3.8s infinite; }
+.home-hero .emblem::after { content: ""; position: absolute; inset: -70%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 4deg, transparent 0deg 9deg, color-mix(in srgb, var(--gold) 62%, transparent) 15deg, transparent 21deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 43%, #000 50%, transparent 98%); mask: radial-gradient(closest-side, transparent 43%, #000 50%, transparent 98%); }
+#home:not([hidden]) .home-hero .emblem::after { animation: em-rays 3.8s ease-out both; }
+.em-sparks { position: absolute; inset: -46%; pointer-events: none; }
+.em-sparks i { position: absolute; width: 15px; aspect-ratio: 1; opacity: 0; background: #fff6d8; filter: drop-shadow(0 0 5px var(--gold));
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); }
+:root[data-theme="light"] .home-hero .emblem::after { background: repeating-conic-gradient(from 4deg, transparent 0deg 9deg, rgba(255, 255, 255, .95) 15deg, transparent 21deg 30deg); }
+:root[data-theme="light"] .em-sparks i { background: var(--gold); filter: drop-shadow(0 0 4px #fff); }
+#home:not([hidden]) .em-sparks i { animation: em-spark 1.15s ease-in-out 2 both; }
+#home .em-sparks i:nth-child(1) { left: 7%; top: 21%; animation-delay: .25s; }
+#home .em-sparks i:nth-child(2) { left: 87%; top: 15%; width: 20px; animation-delay: .55s; }
+#home .em-sparks i:nth-child(3) { left: 95%; top: 58%; width: 10px; animation-delay: .95s; }
+#home .em-sparks i:nth-child(4) { left: 86%; top: 80%; width: 16px; animation-delay: .4s; }
+#home .em-sparks i:nth-child(5) { left: 8%; top: 79%; width: 20px; animation-delay: 1.15s; }
+#home .em-sparks i:nth-child(6) { left: -1%; top: 60%; width: 10px; animation-delay: .7s; }
+#home .em-sparks i:nth-child(7) { left: 49%; top: -3%; width: 11px; animation-delay: 1.3s; }
+#home .em-sparks i:nth-child(8) { left: 33%; top: 5%; width: 9px; animation-delay: .85s; }
+@keyframes em-ring-intro { from { transform: rotate(720deg); filter: drop-shadow(0 0 26px var(--gold)) brightness(1.25); } 70% { filter: drop-shadow(0 0 18px var(--g-glow)) brightness(1.08); } to { transform: rotate(0deg); filter: drop-shadow(0 0 10px var(--g-glow)); } }
+@keyframes em-core-intro { from { transform: rotate(0deg); } to { transform: rotate(1080deg); } }
+@keyframes em-rays { from { opacity: 0; transform: rotate(0deg) scale(.7); } 14% { opacity: .9; } 62% { opacity: .5; } to { opacity: 0; transform: rotate(150deg) scale(1.08); } }
+@keyframes em-spark { from, to { opacity: 0; transform: scale(0) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(60deg); } }
 #home:not([hidden]) .tile { animation: tile-in .7s var(--ease) both; }
 #home:not([hidden]) .tile:nth-child(2) { animation-delay: .09s; }
 #home:not([hidden]) .tile:nth-child(3) { animation-delay: .18s; }
 #home:not([hidden]) .tile:nth-child(4) { animation-delay: .27s; }
-@keyframes bloom { from { opacity: 0; transform: scale(.72) rotate(-24deg); } }
+@keyframes bloom { from { opacity: 0; transform: scale(.6); } }
 @keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
 
 /* ---------- Kết quả hiện ra ---------- */
@@ -228,7 +255,39 @@ html.fx-theming *, html.fx-theming *::before, html.fx-theming *::after { transit
   .tuvi, .qimen { padding: 10px; border-radius: 20px; }
   .tile { padding: 16px 18px; }
 }
-@media (forced-colors: active) { .fx-sky, .emblem::before { display: none; } }
+@media (forced-colors: active) { .fx-sky, .emblem::before, .emblem::after, .em-sparks { display: none; } }
+
+/* ---------- Dùng hết bề ngang ở màn rộng ---------- */
+@media (min-width: 900px) {
+  /* Trang chủ và Công cụ khác: ô xếp 2 cột, không còn một cột hẹp giữa trang. */
+  .tiles, .tiles.tools { max-width: none; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .lv-nav { justify-content: center; }
+  .lv-nav select { flex: 0 1 220px; }
+}
+@media (min-width: 1000px) {
+  /* Lịch: bảng tháng bên trái, chi tiết ngày bên phải, không phải cuộn xuống mới thấy. */
+  #result:has(> .lv-grid) { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  #result:has(> .lv-grid) .lv-grid .days { gap: 4px; }
+  #result:has(> .lv-grid) .lv-grid .d { padding: 8px 6px; }
+  #result:has(> .lv-grid) > * { grid-column: 1 / -1; margin: 0; }
+  #result:has(> .lv-grid) > .lv-grid { grid-column: 1; }
+  #result:has(> .lv-grid) > #lv-detail { grid-column: 2; }
+  #lv-detail .cn-day { margin-top: 0; }
+  #lv-detail .cn-day dl { grid-template-columns: 1fr; gap: 6px; margin-top: 20px; }
+  #lv-detail .cn-day dt { margin-top: 14px; padding-top: 0; }
+  #lv-detail .cn-day dt:first-child { margin-top: 0; }
+}
+
+/* ---------- Từ điển: mỗi nhóm một ngăn gấp ---------- */
+.dict { gap: 14px; }
+.dict > .card { margin: 0; }
+details.dict-group > summary { display: flex; align-items: baseline; gap: 16px; list-style: none; color: var(--ink); font-size: calc(22px * var(--fs)); line-height: 1.25; }
+details.dict-group > summary::-webkit-details-marker { display: none; }
+details.dict-group > summary small { margin-left: auto; color: var(--faint); font-size: calc(13px * var(--fs)); white-space: nowrap; }
+details.dict-group > summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 4px 0 0; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .25s var(--ease); }
+details.dict-group[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+details.dict-group[open] > summary { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); color: var(--gold); }
+details.dict-group > summary:hover { color: var(--gold); }
 @media print { .fx-sky { display: none; } body { background: #fff; } }
 .hn-title .hint { text-wrap: balance; }
 .cn-day { margin-top: 24px; }
