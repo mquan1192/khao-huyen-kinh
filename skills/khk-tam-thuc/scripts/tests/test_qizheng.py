@@ -86,3 +86,49 @@ def test_generated_tables_match_provenance():
     for name in ("qizheng_daily_lon.csv.gz", "juxing_lon.csv"):
         sha = re.search(rf"- {re.escape(name)}: ([0-9a-f]{{64}})", text).group(1)
         assert hashlib.sha256((Z.DATA / name).read_bytes()).hexdigest() == sha
+
+
+# ---- Cung theo độ tú của sách (元史 卷五十四 黃道十二次宿度; 張果星宗, 星學大成, 星命總括 chép tròn độ) ----
+
+def test_cung_sach_boundaries_are_equal_parts_of_the_1281_equator():
+    """Sách chia đều mười hai thứ trên xích đạo: đổi mười hai ranh về xích kinh năm 1281 phải cách nhau 30° ± 0,25°."""
+    import math
+    eps = math.radians(23.5350)  # độ nghiêng hoàng đạo năm 1281
+    ra = [math.degrees(math.atan2(math.sin(math.radians(l)) * math.cos(eps), math.cos(math.radians(l)))) % 360
+          for _, _, _, l in Z.CUNG_SACH]
+    base = [(a - 30 * k) % 360 for k, a in enumerate(ra)]
+    mean = sum(base) / 12
+    assert 273.5 < mean < 274.5 and all(abs(b - mean) < 0.25 for b in base)
+    assert [b for b, *_ in Z.CUNG_SACH] == list("丑子亥戌酉申未午巳辰卯寅")
+
+
+def test_cung_sach_in_the_books_own_epoch():
+    y = Z.CUNG_SACH_EPOCH
+    for (b, x, d, lon), (b2, *_rest) in zip(Z.CUNG_SACH, Z.CUNG_SACH[1:] + Z.CUNG_SACH[:1]):
+        at = Z.cung_sach(lon + 0.01, y)
+        assert (at["branch"], at["from_xiu"], at["from_degree_co"], at["near_boundary"]) == (b, x, d, True)
+        assert Z.cung_sach(lon - 0.01, y)["branch"] != b
+        assert Z.cung_sach(lon + 15, y) == {**at, "degree_in": 15.0, "near_boundary": False}
+    # 星命總括: 「軫十度過辰至角初度始為得辰上九度」: từ ranh cung Thìn (Chẩn 10) tới đầu tú Giác là chín độ.
+    zhen_width = 18.75  # 元史 卷五十四 黃道宿度: 軫十八{{*|七十五}}
+    jiao0 = Z.CUNG_SACH[9][3] + (zhen_width - 10.0797) * 360 / 365.25
+    r = Z.cung_sach(jiao0, y)
+    assert r["branch"] == "辰" and round(r["degree_in"] * 365.25 / 360) == 9
+
+
+def test_cung_sach_drifts_with_precession():
+    """Ranh gắn với sao: tới năm 2000 trôi khoảng 10°, nên Mặt Trời ở Đông chí (270°) nằm cung Dần theo sách."""
+    shift = Z._precession_deg(2000.0) - Z._precession_deg(Z.CUNG_SACH_EPOCH)
+    assert 9.9 < shift < 10.15
+    assert Z.cung_sach(270.0, 2000.0)["branch"] == "寅" and Z.ci_of(270.0)["branch"] == "丑"
+    assert Z.cung_sach(273.856 + shift + 0.5, 2000.0)["branch"] == "丑"
+    # Sao Giác (α Vir) năm 2000 ở kinh độ 203,84°: thuộc cung Thìn (壽星), như sách xếp Giác vào cung Thìn.
+    assert Z.cung_sach(Z.juxing_of_year(2000.0)["角"], 2000.0)["branch"] == "辰"
+
+
+def test_cli_chart_has_cung_sach():
+    r = C.run({"system": "qizheng", "time": "2026-11-22 09:30", "luoji_profile": "TANG_SONG_MING"})
+    sun = r["bodies"][0]
+    assert sun["cung_sach"]["branch"] == "卯" and sun["cung_sach"]["basis"].startswith("SIDEREAL")
+    assert r["frame"]["cung_sach_profile"].startswith("SIDEREAL") and any(w.startswith("CUNG_SACH") for w in r["warnings"])
+    assert all("cung_sach" in b for b in r["bodies"])

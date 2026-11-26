@@ -105,7 +105,7 @@ def quai_than(main: dict) -> dict:
     """卦身 (quái thân) theo 火珠林 六亲根源: 「阳世则从子月起，阴世还当午月生，此即卦身也」.
 
     Đếm từ hào sơ tới hào Thế: hào Thế dương thì khởi Tý, âm thì khởi Ngọ. 增刪卜易 cho là không nghiệm
-    (「野鶴曰卦身亦不驗﹐亦用世爻」), nên đây chỉ là dữ kiện in kèm, không dùng để luận.
+    (「野鶴曰卦身亦不驗﹐亦用世爻」); 易林補遺 và 黄金策 thì dùng. KHK in kèm làm dữ kiện, không tự luận.
     """
     w = main["world_line"]
     yang = main["lines"][w - 1]["yang"]
@@ -115,6 +115,7 @@ def quai_than(main: dict) -> dict:
             "source": {"source_id": "huozhulin", "section": "六亲根源", "text": "阳世则从子月起，阴世还当午月生，此即卦身也"},
             "variant": {"source_id": "zengshan_buyi", "text": "野鶴曰卦身亦不驗﹐亦用世爻",
                         "vi": "Tăng San Bốc Dịch nói quái thân không nghiệm, chỉ dùng hào Thế"},
+            "also_used_by": ["易林補遺 (gọi là 月卦, 「凡卦身之身，用之爲重」)", "黄金策 (「世與卦身，以和為貴」)"],
             "doi_chieu": "lh_quai_than"}
 
 
@@ -269,7 +270,7 @@ def render_text(r: dict[str, Any]) -> str:
     q = r["quai_than"]
     qt = (f"Quái thân (theo Hỏa Châu Lâm): {q['branch']} {q['branch_vi']}, "
           + (f"ở hào {', '.join(map(str, q['lines']))}" if q["lines"] else "không hiện trên quẻ")
-          + ". Tăng San Bốc Dịch cho là không nghiệm, chỉ dùng hào Thế.\n")
+          + ". Dịch Lâm Bổ Di và Hoàng Kim Sách cũng dùng; Tăng San Bốc Dịch cho là không nghiệm, chỉ dùng hào Thế.\n")
     return head + "\n".join(rows) + "\n" + qt + "".join(f"Ghi chú: {D.note_text(w)}\n" for w in r["warnings"])
 
 

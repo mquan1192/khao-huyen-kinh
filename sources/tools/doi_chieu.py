@@ -20,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "sources" / "doi_chieu.yaml"
 WORKS = ROOT / "sources" / "works.yaml"
+THU_MUC = ROOT / "sources" / "thu_muc.yaml"
 OUT = ROOT / "docs" / "DOI_CHIEU_SACH.md"
 MON = [("bat_tu", "Bát Tự"), ("tu_vi", "Tử Vi"), ("luc_hao", "Lục Hào"), ("mai_hoa", "Mai Hoa"), ("trach_nhat", "Chọn ngày"),
        ("ky_mon", "Kỳ Môn"), ("thai_at", "Thái Ất"), ("that_chinh", "Thất Chính Tứ Dư"), ("phong_thuy", "Hướng nhà")]
@@ -78,6 +79,13 @@ def validate(doc: dict) -> list[str]:
             errs.append(f"not_used/single_source: {row.get('source_id')} không có trong works.yaml hoặc thiếu ly_do")
         elif not known[row["source_id"]]["status"].startswith("PUBLIC_"):
             errs.append(f"not_used/single_source: {row['source_id']} chưa có bản công khai")
+    listed = {w["han"] for w in yaml.safe_load(THU_MUC.read_text(encoding="utf-8"))["works"]}
+    for row in doc.get("thu_muc_da_doc", []):
+        if row.get("han") not in listed or not row.get("ly_do"):
+            errs.append(f"thu_muc_da_doc: {row.get('han')} không có trong thu_muc.yaml hoặc thiếu ly_do")
+    for iid, titles in (doc.get("wikisource_khac") or {}).items():
+        if iid not in seen or not titles:
+            errs.append(f"wikisource_khac: {iid} không phải id của một điểm đối chiếu, hoặc rỗng")
     voted = {v["source_id"] for it in doc.get("items", []) for r in it.get("readings", []) for v in r.get("votes", [])}
     both = voted & {r["source_id"] for r in doc.get("not_used", [])}
     if both:
@@ -130,6 +138,10 @@ def render(doc: dict) -> str:
                 out.append("")
             how = "quyết bằng suy luận, " if it.get("suy_luan") else ""
             out += [f"**Kết luận ({how}{CHANGE[it['change']].lower()}).** " + " ".join(it["ly_do"].split())]
+            other = (doc.get("wikisource_khac") or {}).get(it["id"])
+            if other:
+                out += ["", "Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này (tìm toàn văn, chưa đọc kỹ nên "
+                        "chưa tính phiếu): " + "; ".join(other) + "."]
     out += ["", "## Sách đã dùng để đối chiếu", ""]
     out += [f"- {name(b)}: {sum(any(v['source_id'] == b for r in it['readings'] for v in r['votes']) for it in items)} điểm" for b in books]
     mon_vi = dict(MON)
@@ -139,6 +151,11 @@ def render(doc: dict) -> str:
     if doc.get("not_used"):
         out += ["", "## Sách có bản công khai nhưng chưa góp được vào phép tính", ""]
         out += [f"- {name(r['source_id'])}: " + " ".join(r["ly_do"].split()) for r in doc["not_used"]]
+    if doc.get("thu_muc_da_doc"):
+        out += ["", "## Sách nền đã đọc mà chưa có điểm chung với phép tính", ""]
+        out += [f"- {r['han']}: {r['ly_do']}" for r in doc["thu_muc_da_doc"]]
+        if doc.get("thu_muc_con_lai"):
+            out += ["", " ".join(doc["thu_muc_con_lai"].split())]
     rest = [w for w in known.values() if not w["status"].startswith("PUBLIC_")]
     if rest:
         out += ["", "## Sách chưa có bản công khai", "", "Chưa đọc được nên không tính phiếu, chỉ giữ tên trong sổ nguồn.", ""]

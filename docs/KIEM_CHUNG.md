@@ -86,6 +86,12 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Thêm mới: Thiên Đức (bốn sách chép trùng nhau), nâng số thần sát lên 15.
 - Hai điểm số phiếu ngang nhau (Dương Nhận của can âm, trường sinh của Thổ) được quyết bằng suy luận, lý do ghi trong bảng.
 
+**Mở rộng cùng ngày, lần hai**: thêm 12 sách từ thư mục sách nền (五行精紀, 三命指迷賦, 五行大義, 星曆考原, 玉匣記, 黃金策, 易林補遺, 太白陰經, 奇門遁甲統宗, 太乙秘書, 星命總括, 元史 曆志), nâng lên 19 điểm trên 27 bộ sách.
+- Điểm mới: Thiên Xá, Thiên Ân, Mẫu Thương (Chọn ngày), số cục theo tiết khí (Kỳ Môn), Thái Ất đi cung, bài Đại Du Niên (Hướng nhà). Cả sáu điểm các sách chép trùng bảng KHK đang dùng; test so từng ô với câu trích.
+- Trường sinh của Thổ: sau khi thêm sách, cách "Thổ sinh ở Thân" có 6 sách, cách KHK dùng (Mậu sinh ở Dần) có 3 sách. Vẫn giữ cách KHK dùng, quyết bằng suy luận: các câu kia nói về hành Thổ của nạp âm và ngũ tính, còn bảng Lộc (9 sách không lệch) buộc vòng của can Mậu khởi ở Dần.
+- Quái thân: 3 sách dùng, 1 sách bỏ; theo số đông, KHK in quái thân và ghi rõ sách nào dùng, sách nào bỏ.
+- 8 sách nền đã đọc mà không có điểm chung, lý do ghi trong bảng; phần kinh, sử còn lại chưa đọc từng trang.
+
 ## Tử Vi (`skills/khk-tu-vi`)
 
 **Đã kiểm**: các mục sau trùng với bộ vector của Nhật Nguyệt (MIT / CC BY) và iztro:
@@ -261,9 +267,9 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
   - đổi được bằng `luoji_profile: QING_SHIXIAN`
 - 28 tú dùng 距星 Minh–Thanh. Với bộ sao này, tú 參 nằm trước tú 觜, và output có báo.
 - 十二次 chia 30° nhiệt đới, bắt đầu từ Đông chí.
+- Cung theo độ tú của sách (`cung_sach`, thêm ngày 2026-11-26): ranh lấy từ bảng 黃道十二次宿度 của Thụ Thời lịch (元史 卷五十四), là số gốc mà 張果星宗, 星學大成, 星命總括 chép tròn lại. Đã kiểm bằng vị trí 28 sao mốc năm 1281 (pyswisseph, `tools/gen_cung_do.py`): bề rộng các tú đo theo cách của sách khớp bảng 黃道宿度 trong 0,35 độ cổ; mười hai ranh cách đều 30° theo xích kinh, lệch dưới 0,25°. Ranh gắn với sao nên trôi theo tuế sai (khoảng 10,4° tính tới năm 2026), vì vậy cung theo sách lệch khoảng 14° so với mười hai thứ chia từ Đông chí; KHK in cả hai. Thiên thể sát ranh dưới 0,8° có cờ `near_boundary`. Vĩ độ hoàng đạo của thiên thể không tính (Mặt Trăng lệch tối đa khoảng 5°), giống cách sách chỉ ghi độ dọc hoàng đạo.
 
 **Chưa làm**
-- Mười hai cung theo độ của 28 tú: 張果星宗 và 星學大成 đều chia cung theo độ tú (Sửu từ Đẩu 4, Tý từ Nữ 2, Hợi từ Nguy 12...). KHK mới có mười hai thứ chia đều từ Đông chí. Chưa in cung theo sách vì độ trong sách là độ cổ đo theo xích đạo; cần bảng quy đổi có ca kiểm (`docs/DOI_CHIEU_SACH.md`, mục tc_cung_do).
 - 紫氣: giữ chặn, vì chưa có điểm gốc kiểm được. Điểm gốc của 圖書編 tính theo độ tú đời Minh, chưa quy đổi được.
 - 命宮 và lời luận.
 

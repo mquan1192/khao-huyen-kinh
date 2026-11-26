@@ -120,6 +120,9 @@ def _cards(tuvi: dict | None, bazi: dict | None) -> list[dict[str, Any]]:
         mtg = bazi["month_command"]["month_ten_god"]
         dm = bazi["pillars"]["day"]["stem"]
         want.append(("bat_tu", dm, f"Nhật chủ của lá số (can ngày {bazi['pillars']['day']['vi'].split()[0]})"))
+        mb = bazi["pillars"]["month"]["branch"]
+        want.append(("bat_tu", f"{dm}日{mb}月", "Can ngày sinh trong tháng này, theo sách Cùng Thông Bảo Giám (sách nói chung "
+                     "cho mọi người cùng can ngày và tháng sinh; KHK không tự chọn dụng thần)"))
         want.append(("bat_tu", "月令", "Cách xem nguyệt lệnh"))
         if mtg in TEN_GOD_HAN:
             want.append(("bat_tu", mtg, f"Nguyệt lệnh của lá số ({BT.TEN_GOD_VI.get(mtg, mtg)})"))

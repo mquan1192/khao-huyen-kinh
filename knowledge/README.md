@@ -4,7 +4,7 @@
 
 - **Nguyên văn**: chép đúng từng chữ từ bản Wikisource (kể cả chỗ bản chép trộn chữ giản thể), không sửa. `python knowledge/tools/cards.py --verify-online` tải lại trang và kiểm từng câu; lần kiểm 2026-11-26: 59/59 khớp.
 - **Bản dịch**: do Claude dịch sát nghĩa, đã rà lượt hai ngày 2026-11-25 (sửa 12 thẻ, xem `translation.revised`), **chưa có người hiệu đính** (`translation.reviewed: false`). Chỗ khó ghi "(dịch tạm)" hoặc "(dịch thoát)". Khi trích cho người dùng phải để nguyên văn Hán bên cạnh.
-- **Nguồn**: `source_id` trỏ vào `sources/works.yaml`. Hiện có 32 thẻ Tử Vi (諸星問答論, Toàn Thư quyển 1) và 27 thẻ Bát Tự: 13 thẻ 淵海子平, 10 thẻ nhật chủ theo 滴天髓 天干論 (mỗi can ngày một bài), và 4 thẻ nguyên lý từ 滴天髓闡微, 珞琭子三命消息賦註, 李虛中命書, 神峰通考. Hai bộ Tứ Khố không chấm câu nên thẻ ghi `unpunctuated: true`.
+- **Nguồn**: `source_id` trỏ vào `sources/works.yaml`. Hiện có 32 thẻ Tử Vi (諸星問答論, Toàn Thư quyển 1) và 27 thẻ Bát Tự: 13 thẻ 淵海子平, 10 thẻ nhật chủ theo 滴天髓 天干論 (mỗi can ngày một bài), và 4 thẻ nguyên lý từ 滴天髓闡微, 珞琭子三命消息賦註, 李虛中命書, 神峰通考. Hai bộ Tứ Khố không chấm câu nên thẻ ghi `unpunctuated: true`. Thêm 106 thẻ `dieu_hau` từ 窮通寶鑑: câu mở đầu của từng can ngày theo từng tháng sinh (khóa dạng `甲日寅月`; tháng tính theo tiết, 正月 là tháng Dần). Riêng Ất tháng Sửu bản chép không có câu mở; Đinh tháng Thân và tháng Tý dùng câu chung của mùa. Sổ vận mệnh hiện thẻ này như lời sách chung, KHK không tự chọn dụng thần.
 - **Ranh giới**: thẻ là lời sách, không phải kết luận của KHK về một lá số. Không ghép thẻ thành lời phán.
 
 Tra nhanh: `python knowledge/tools/cards.py --key 紫微 --key 七殺`

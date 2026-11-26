@@ -278,3 +278,133 @@ works:
     match: [八宅明鏡]
     editions: []
     status: SOURCE_NOT_LOCATED_PUBLIC
+  # ---------------- Sách đưa từ thư mục sách nền vào đối chiếu chéo (2026-11-26) ----------------
+  - id: wuxing_jingji
+    han: 五行精紀
+    vi: Ngũ Hành Tinh Kỷ
+    mon: bat_tu
+    attribution: {text: "Tống Liêu Trung (廖中)", confidence: established}
+    roadmap: GD1
+    match: [五行精紀]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "五行精紀", url: "https://zh.wikisource.org/wiki/五行精紀"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Một trang, chép lẫn chữ giản thể và phồn thể. Có phiếu trong sources/doi_chieu.yaml."
+  - id: sanming_zhimifu
+    han: 三命指迷賦
+    vi: Tam Mệnh Chỉ Mê Phú
+    mon: bat_tu
+    attribution: {text: "Đề Tống Nhạc Kha (岳珂) bổ chú", confidence: traditional}
+    roadmap: GD1
+    match: [三命指迷賦]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "三命指迷賦 (四庫全書本)", url: "https://zh.wikisource.org/wiki/三命指迷賦_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: wuxing_dayi
+    han: 五行大義
+    vi: Ngũ Hành Đại Nghĩa
+    mon: bat_tu
+    attribution: {text: "Tùy Tiêu Cát (蕭吉)", confidence: established}
+    roadmap: GD1
+    match: [五行大義]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "五行大義", url: "https://zh.wikisource.org/wiki/五行大義"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách nền về ngũ hành, dùng để đối chiếu chỗ sinh của Thổ. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xingli_kaoyuan
+    han: 欽定星曆考原
+    vi: Khâm Định Tinh Lịch Khảo Nguyên
+    mon: trach_nhat
+    attribution: {text: "Thanh Lý Quang Địa (李光地) phụng sắc biên", confidence: established}
+    roadmap: GD3
+    match: [欽定星曆考原]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "御定星厯考原 (四庫全書本)", url: "https://zh.wikisource.org/wiki/御定星厯考原_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách đi trước Hiệp Kỷ Biện Phương Thư. Có phiếu trong sources/doi_chieu.yaml."
+  - id: yuxiaji
+    han: 玉匣記
+    vi: Ngọc Hạp Ký
+    mon: trach_nhat
+    attribution: {text: "Đề Tấn Hứa Tốn (許遜)", confidence: traditional}
+    roadmap: GD3
+    match: [玉匣記]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "玉匣記", url: "https://zh.wikisource.org/wiki/玉匣記"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép có nhiều chữ nhầm (醜 thay 丑, 已 thay 己). Có phiếu trong sources/doi_chieu.yaml."
+  - id: huangjin_ce
+    han: 黃金策
+    vi: Hoàng Kim Sách
+    mon: luc_hao
+    attribution: {text: "Đề Minh Lưu Cơ (劉基)", confidence: traditional}
+    roadmap: GD5
+    match: [黃金策]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "黄金策", url: "https://zh.wikisource.org/wiki/黄金策"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: yilin_buyi
+    han: 易林補遺
+    vi: Dịch Lâm Bổ Di
+    mon: luc_hao
+    attribution: {text: "Minh Trương Thế Bảo (張世寶)", confidence: established}
+    roadmap: GD5
+    match: [易林補遺]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "易林補遺", url: "https://zh.wikisource.org/wiki/易林補遺"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể lẫn phồn thể. Có phiếu trong sources/doi_chieu.yaml."
+  - id: taibai_yinjing
+    han: 太白陰經
+    vi: Thái Bạch Âm Kinh
+    mon: ky_mon
+    attribution: {text: "Đường Lý Thuyên (李筌)", confidence: established}
+    roadmap: GD6
+    match: [太白陰經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "太白陰經", url: "https://zh.wikisource.org/wiki/太白陰經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Quyển 9 là phần độn giáp. Có phiếu trong sources/doi_chieu.yaml."
+  - id: qimen_tongzong
+    han: 奇門遁甲統宗
+    vi: Kỳ Môn Độn Giáp Thống Tông
+    mon: ky_mon
+    attribution: {text: "Khuyết danh; bản khắc đời Minh", confidence: uncertain}
+    roadmap: GD6
+    match: [奇門遁甲統宗]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "奇門遁甲統宗", url: "https://zh.wikisource.org/wiki/奇門遁甲統宗"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Có phiếu trong sources/doi_chieu.yaml."
+  - id: taiyi_mishu
+    han: 太乙秘書
+    vi: Thái Ất Bí Thư
+    mon: thai_at
+    attribution: {text: "Đề Tống Vương Bật (王佖)", confidence: traditional}
+    roadmap: GD6
+    match: [太乙秘書]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "太乙秘書", url: "https://zh.wikisource.org/wiki/太乙秘書"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xingming_zongkuo
+    han: 星命總括
+    vi: Tinh Mệnh Tổng Quát
+    mon: that_chinh
+    attribution: {text: "Đề Liêu Gia Luật Thuần (耶律純)", confidence: traditional}
+    roadmap: GD6
+    match: [星命總括]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "星命總括 (四庫全書本)", url: "https://zh.wikisource.org/wiki/星命總括_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+  - id: yuanshi
+    han: 元史
+    vi: Nguyên Sử (Lịch chí, Thụ Thời lịch kinh)
+    mon: that_chinh
+    attribution: {text: "Minh Tống Liêm (宋濂) chủ biên; Thụ Thời lịch của Quách Thủ Kính (郭守敬)", confidence: established}
+    roadmap: GD6
+    match: [元史]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "元史", url: "https://zh.wikisource.org/wiki/元史"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Dùng 卷五十四 (授時曆經上): 黃道宿度 và 黃道十二次宿度, gốc của bảng ranh mười hai cung. Có phiếu trong sources/doi_chieu.yaml."

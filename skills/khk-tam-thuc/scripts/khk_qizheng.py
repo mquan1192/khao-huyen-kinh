@@ -13,6 +13,9 @@ ghi rõ từng lựa chọn (profile) để không lẫn với "Thất Chính tr
 - 二十八宿: theo 距星 đời Minh–Thanh (奎宿二 觜宿二 參宿三, Wikipedia 二十八宿 dẫn 冯时 2013), kinh độ
   hoàng đạo của ngày (bảng 10 năm 1900–2100). Mỗi tú tính từ 距星 của nó tới 距星 kế tiếp theo kinh độ.
 - 十二次: chia hoàng đạo nhiệt đới 30°, 星紀 = 丑 = 摩羯 bắt đầu ở Đông chí 270° (Wikipedia 十二次).
+- Cung theo độ tú của sách (cung_sach): 張果星宗, 星學大成, 星命總括 đều chia mười hai cung theo độ của hai mươi
+  tám tú; con số gốc là bảng 黃道十二次宿度 của Thụ Thời lịch (元史 卷五十四: 斗三度七十六分八十五秒 入星紀 辰在丑 …).
+  Ranh gắn với sao nên trôi theo tuế sai; xem CUNG_SACH và tools/gen_cung_do.py (sources/doi_chieu.yaml, tc_cung_do).
 """
 from __future__ import annotations
 
@@ -45,6 +48,18 @@ DEFAULT_LUOJI_PROFILE = "TANG_SONG_MING"
 CI = [("星紀", "丑", "摩羯"), ("玄枵", "子", "寶瓶"), ("娵訾", "亥", "雙魚"), ("降婁", "戌", "白羊"), ("大梁", "酉", "金牛"),
       ("實沈", "申", "雙子"), ("鶉首", "未", "巨蟹"), ("鶉火", "午", "獅子"), ("鶉尾", "巳", "室女"), ("壽星", "辰", "天秤"),
       ("大火", "卯", "天蠍"), ("析木", "寅", "人馬")]
+# Ranh mười hai cung theo sách: (chi, tú, độ cổ trong tú theo 元史 卷五十四 黃道十二次宿度, kinh độ hoàng đạo năm 1281).
+# Cột cuối sinh bằng tools/gen_cung_do.py: lấy 距星 của tú ở xích đạo năm 1281, hạ theo vòng giờ xuống hoàng đạo
+# (cách đo 黃道宿度 của Thụ Thời lịch), cộng độ cổ × 360/365,25. Mười hai ranh này cách đều nhau 30° ± 0,2° theo
+# xích kinh năm 1281, đúng như sách chia đều mười hai thứ trên xích đạo (test kiểm).
+CUNG_SACH_EPOCH = 1281.0
+CUNG_SACH = [("丑", "斗", 3.7685, 273.856), ("子", "女", 2.0638, 301.946), ("亥", "危", 12.6491, 332.201),
+             ("戌", "奎", 1.7363, 4.390), ("酉", "胃", 3.7456, 36.438), ("申", "畢", 6.8805, 65.797),
+             ("未", "井", 8.3494, 93.530), ("午", "柳", 3.8680, 121.557), ("巳", "張", 15.2606, 151.804),
+             ("辰", "軫", 10.0797, 184.271), ("卯", "氐", 1.1452, 216.350), ("寅", "尾", 3.0115, 245.996)]
+BRANCH_VI = dict(zip("子丑寅卯辰巳午未申酉戌亥", ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]))
+NEAR_BOUNDARY_DEG = 0.8  # các sách chép tròn độ, lệch nhau tới gần một độ cổ (斗三 và 斗四)
+
 XIU_VI = {"角": "Giác", "亢": "Cang", "氐": "Đê", "房": "Phòng", "心": "Tâm", "尾": "Vĩ", "箕": "Cơ", "斗": "Đẩu",
           "牛": "Ngưu", "女": "Nữ", "虛": "Hư", "危": "Nguy", "室": "Thất", "壁": "Bích", "奎": "Khuê", "婁": "Lâu",
           "胃": "Vị", "昴": "Mão", "畢": "Tất", "觜": "Chủy", "參": "Sâm", "井": "Tỉnh", "鬼": "Quỷ", "柳": "Liễu",
@@ -154,6 +169,25 @@ def ci_of(lon: float) -> dict:
     return {"ci": c, "branch": br, "sign": sign + "宮", "degree_in": round((lon - 270) % 30, 2)}
 
 
+def _precession_deg(year_float: float) -> float:
+    """Tuế sai chung theo kinh độ (IAU 2006), tính từ J2000, đơn vị độ."""
+    t = (year_float - 2000.0) / 100.0
+    return (5028.796195 * t + 1.1054348 * t * t) / 3600.0
+
+
+def cung_sach(lon: float, year_float: float) -> dict:
+    """Cung theo độ tú của sách. lon: kinh độ hoàng đạo của ngày; ranh trôi theo tuế sai từ năm 1281."""
+    shift = _precession_deg(year_float) - _precession_deg(CUNG_SACH_EPOCH)
+    starts = [(b, x, d, (l0 + shift) % 360) for b, x, d, l0 in CUNG_SACH]
+    k = max(range(12), key=lambda i: -((lon - starts[i][3]) % 360))  # ranh gần nhất phía sau
+    b, x, d, start = starts[k]
+    into = (lon - start) % 360
+    left = (starts[(k + 1) % 12][3] - lon) % 360
+    return {"branch": b, "branch_vi": BRANCH_VI[b], "from_xiu": x, "from_xiu_vi": XIU_VI[x], "from_degree_co": d,
+            "degree_in": round(into, 2), "near_boundary": min(into, left) < NEAR_BOUNDARY_DEG,
+            "basis": "SIDEREAL_SHOUSHI_HUANGDAO_XIUDU_1281"}
+
+
 def chart(utc: datetime, luoji_profile: str) -> dict:
     if luoji_profile not in LUOJI_PROFILES:
         raise QizhengError("LUOJI_PROFILE_REQUIRED", "cần chọn quy ước tên 羅睺/計都")
@@ -168,7 +202,8 @@ def chart(utc: datetime, luoji_profile: str) -> dict:
     rows = []
     for key in (*BODIES, "ASC_NODE", "DESC_NODE", "APOGEE"):
         L = pts[key]
-        row = {"key": key, "han": names[key], "longitude": round(L, 4), "ci": ci_of(L), "mansion": mansion(L, jx)}
+        row = {"key": key, "han": names[key], "longitude": round(L, 4), "ci": ci_of(L), "cung_sach": cung_sach(L, year_f),
+               "mansion": mansion(L, jx)}
         if key in BODIES:
             row["vi"] = BODY_VI[key]
             row["speed_deg_per_day"] = round(spd[key], 4)
