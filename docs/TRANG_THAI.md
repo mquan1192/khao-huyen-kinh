@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 26/11/2026, 12:50 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 27/11/2026, 00:10 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,12 +8,30 @@ Cập nhật: 26/11/2026, 12:50 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `65bd082eb8cde3f2d56780db20e72a161c169cd9` (PR #60) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/65bd082eb8cd…` |
-| Đưa lên lúc | 26/11/2026, 12:44:46; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `2287b4215e3a…` (PR #50, chạy từ 26/11 00:54), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `4476364a20bc508feda6a7b772e49a1c5da0bb25` (PR #66) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/4476364a20bc…` |
+| Đưa lên lúc | 27/11/2026, 00:00:55; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `65bd082eb8cd…` (PR #60, chạy từ 26/11 12:44), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `65bd082` gồm 9 PR sau `2287b42`:
+Bản `4476364` gồm 5 PR sau `65bd082` (PR #61 chỉ sửa tài liệu):
+
+- #62: đối chiếu sách đợt 3. Bảng đối chiếu từ 19 lên 28 điểm; nhãn nguồn bát thần Kỳ Môn; ghi chú Tam Nương, Kim Lâu, Hoang Ốc, Tam Tai là tục lệ.
+- #63: Kỳ Môn gọi tên Lục nghi kích hình; Bát Tự thêm Nguyệt Đức Hợp vào thần sát; dòng tham khảo Nhận can âm (không tính điểm); ghi chú nguồn nạp giáp Lục Hào.
+- #64: lá số Bát Tự và file md hiện nhóm "Tham khảo: Nhận can âm"; thêm chú giải.
+- #65: đối chiếu sách đợt 4. Sổ đối chiếu 42 điểm, sổ sách đã đọc `sources/doc_sach_tong_hop.json`.
+- #66: trang Về KHK hiện số sách đã đọc (91/125 bộ, 6,2 triệu chữ, 62.381 câu trích, 42 điểm đối chiếu) và nhãn "Đã đọc" ở từng sách.
+
+Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường, không đổi `web/server.py`, `web/khk_api.py` hay `artifact/`.
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/65bd082eb8cde3f2d56780db20e72a161c169cd9 /opt/khk/current && systemctl restart khk-web
+```
+
+Các commit trên `main` sau `4476364` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+
+Bản `65bd082` (chạy từ 26/11 12:44 tới 27/11 00:00) gồm 9 PR sau `2287b42`:
 
 - #52: ô "Việc khác…" ở Chọn ngày gọn theo nhóm; "Ghi chú nguồn" không in mã máy.
 - #53: trang Về KHK, giới thiệu và toàn bộ nguồn chia nhóm.
@@ -25,15 +43,7 @@ Bản `65bd082` gồm 9 PR sau `2287b42`:
 - #59: trang Về KHK hiện thư tịch 125 bộ trong một danh sách liền.
 - #60: Sổ vận mệnh thêm 106 thẻ Cùng Thông Bảo Giám; Thất Chính in cung theo độ 28 tú; lời quái thân Lục Hào; đối chiếu thêm 12 sách nền.
 
-Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường. `web/server.py` chỉ thêm `import xuat_md` và đường `xuat-md`.
-
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/2287b4215e3ac9a2063aceda28cd5b72f932a94d /opt/khk/current && systemctl restart khk-web
-```
-
-Các commit trên `main` sau `65bd082` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+Bản đó không thêm thư viện ngoài, không đổi unit systemd hay biến môi trường; `web/server.py` chỉ thêm `import xuat_md` và đường `xuat-md`.
 
 Nhật ký vận hành của máy chủ (dịch vụ, cấu hình, việc bảo mật còn mở) nằm ở repo `qhome-homepage`: `docs/CURRENT_STATE.md` và `docs/CHANGELOG.md`.
 
@@ -55,6 +65,19 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `4476364` (27/11/2026)
+
+- Trước khi merge (máy cloud, từng PR #62–#66, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1037 passed, 3 skipped ở PR #66; `artifact/` sạch.
+- Chạy lại ở máy nhà trên `4476364` ngay trước khi đưa lên: `verify_source.py` ok; `pytest skills sources knowledge web` 1037 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: 8 tệp khớp mã băm với repo (`web/xuat_md.py`, `web/xem_ngay.py`, `web/static/app.js`, `ve-khk.js`, `nguon.json`, `skills/khk-bat-tu/scripts/bo_sung.py`, `skills/khk-tam-thuc/scripts/khk_qimen.py`, `skills/khk-luc-hao/scripts/luc_hao_cli.py`). Số tệp bằng số tệp trong Git (6.042); thư mục 755, tệp 644.
+- Sau khi đưa lên: `khk-web` active, không lỗi lúc khởi động, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` trả 401, `POST api/xuat-md` trả 401.
+- Tệp tĩnh `app.js`, `glossary.js`, `style.css`, `ve-khk.js`, `ve-khk.css`, `nguon.json` khớp repo, cả trên máy chủ lẫn qua `https://qhome.cloud/khk/`.
+- Chạy thử trên máy chủ, gọi thẳng `khk_api.run_mon` và `xuat_md.build` (không qua HTTP, không dùng mật mã, `python3 -B`; số tệp vẫn 6.042), tất cả `ok`:
+  - Bát Tự 22/01/1990 10:00 nam: có `than_sat_tham_khao` và có Nguyệt Đức Hợp.
+  - Kỳ Môn giờ 27/11/2026 00:30 (giờ này không có Lục nghi kích hình nên không in dòng đó), Lục Hào một quẻ, Sổ vận mệnh JSON và Markdown.
+  - Xuất Markdown lá số 22/01/1990 10:00: có mục "Tham khảo: Nhận can âm".
+- Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã; trình duyệt không giao diện chưa chạy cho bản này ở máy nhà.
 
 ### Bản `65bd082` (26/11/2026)
 
@@ -86,7 +109,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Đã đưa lên máy chủ trong bản `65bd082` (26/11/2026, 12:44), không còn thay đổi nào của web chờ đưa lên:
+Không còn thay đổi nào của web chờ đưa lên: các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
