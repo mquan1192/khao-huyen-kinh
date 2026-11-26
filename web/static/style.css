@@ -275,6 +275,9 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .rel-hinh { border-color: color-mix(in srgb, var(--ochre) 50%, transparent); } .rel-hinh b { color: var(--ochre); }
 .rel-hai { border-color: color-mix(in srgb, var(--violet) 55%, transparent); } .rel-hai b { color: var(--violet); }
 .chip.sat b { color: var(--gold); }
+.chips.ref { opacity: .72; align-items: center; }
+.chips.ref .chip { border-style: dashed; }
+.chips.ref .ref-tag { color: var(--muted); font-size: calc(12px * var(--fs)); }
 .bt .hint.tuan { margin-top: 16px; }
 .bt .hint.none { margin: 0; }
 .card.ln { margin-top: 24px; }

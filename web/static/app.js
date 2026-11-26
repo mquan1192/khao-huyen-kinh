@@ -681,6 +681,15 @@ function renderBatTu(r) {
     sats.set(t.id, e);
   }
   const order = ["year", "month", "day", "hour"];
+  // Nhận can âm: dị bản, chỉ tham khảo, không tính điểm. Hiện riêng, chỉ khi chi ấy có trong bốn trụ.
+  const refs = new Map();
+  for (const t of r.than_sat_tham_khao || []) {
+    const at = order.filter((k) => t.targets.includes(P[k].branch));
+    if (!at.length) continue;
+    const e = refs.get(t.id) || { vi: "Nhận can âm", at: new Set(), why: [] };
+    at.forEach((k) => e.at.add(k)); e.why.push(`${t.basis_vi}, ${t.position_vi}: ${t.targets_vi.join(", ")}`);
+    refs.set(t.id, e);
+  }
   const rels = r.relations || [];
   const tk = r.tuan_khong ? r.tuan_khong.day : null;
   const extra = r.relations ? [
@@ -689,6 +698,8 @@ function renderBatTu(r) {
     h("div", { class: "divider" }, "Thần sát"),
     sats.size ? h("div", { class: "chips" }, [...sats].map(([id, e]) => satChip(id, e.vi, order.filter((k) => e.at.has(k)).map((k) => PV[k]).join(" · "), e.why.join("; "))))
       : h("p", { class: "hint none" }, "Không có thần sát nào rơi vào bốn trụ."),
+    refs.size ? h("div", { class: "chips ref" }, h("span", { class: "ref-tag" }, "Tham khảo"),
+      [...refs].map(([id, e]) => satChip(id, e.vi, order.filter((k) => e.at.has(k)).map((k) => PV[k]).join(" · "), `${e.why.join("; ")}. Dị bản, không tính điểm.`))) : null,
     tk ? h("p", { class: "hint tuan" }, `Trụ ngày thuộc tuần ${tk.tuan_vi}, không vong ở ${tk.void_vi.join(", ")}.`) : null,
   ] : [];
   const lnSat = new Map(); // một sao có thể trúng theo cả can chi năm lẫn ngày: chỉ hiện một lần

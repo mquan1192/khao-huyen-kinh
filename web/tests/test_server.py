@@ -252,3 +252,18 @@ def test_bat_tu_additions_reach_api_and_page(base):
     names = {t["vi"] for t in d["than_sat"]} - {"Hàm Trì (Đào Hoa)", "Không Vong"} | {"Hàm Trì", "Nạp âm", "Can hợp", "Lục xung", "Tam hình", "Lục hại"}
     for name in names:
         assert f'"{name}"' in gloss or f'"{name} (Bát Tự)"' in gloss, name
+
+
+def test_am_nhan_reference_reaches_api_and_page(base):
+    """Nhận can âm: API trả ở than_sat_tham_khao (không có trong than_sat); trang hiện nhóm "Tham khảo" riêng, có chú giải."""
+    _, _, d = jreq(f"{base}/api/bat-tu", {"birth_time": "1990-01-22 10:00", "sex": "nam", "query_year": 2026})
+    rows = d["than_sat_tham_khao"]
+    assert rows and all(r["scored"] is False and r["variant"] for r in rows)
+    assert not [t for t in d["than_sat"] if t["id"] == "duong_nhan_am"]
+    P = d["pillars"]
+    assert any(P[k]["branch"] in r["targets"] for r in rows for k in ("year", "month", "day", "hour"))
+    static = A.REPO / "web" / "static"
+    app = (static / "app.js").read_text(encoding="utf-8")
+    assert "r.than_sat_tham_khao" in app and '"Tham khảo"' in app and "không tính điểm" in app
+    gloss = (static / "glossary.js").read_text(encoding="utf-8")
+    assert '"Nhận can âm"' in gloss
