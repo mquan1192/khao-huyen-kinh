@@ -439,8 +439,8 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     for st in minor["stars"]:
         minor_by_branch[st["branch"]].append({k: st[k] for k in ("id", "han", "vi", "group", "tier", "note") if k in st})
     if n["vn_stars"]:
-        warnings.append("VN_STARS_ENABLED: các sao có dấu ᵛ (lớp SACH_VIET) đặt theo sách Việt (Tân Biên); Toàn Thư không có "
-                        "bài đặt các sao này. Khi luận phải nói rõ sao nào theo sách nào")
+        warnings.append("VN_STARS_ENABLED: các sao có dấu ᵛ đặt theo sách Việt (Tân Biên); Toàn Thư không có "
+                        "bài đặt các sao này. Khi luận, tách riêng sao theo từng sách")
     if minor["unresolved"]:
         warnings.append("MINOR_STARS_UNRESOLVED: chưa đặt được các sao sau. " + "; ".join(f"{u['vi']}: {u['reason']}" for u in minor["unresolved"]))
 
@@ -562,7 +562,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         warnings.append("NON_VN_TIMEZONE: ngày âm lịch tính theo lịch Việt Nam (UTC+7); sinh ở nơi khác múi giờ thì có thể lệch ngày")
     if unverified:
         warnings.append("UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người xem tự nhập, nằm ngoài khoảng lịch KHK kiểm được; "
-                        "KHK không tự đối chiếu được, phải nói rõ điều này với người xem")
+                        "KHK không tự đối chiếu được ngày này")
     warnings.append("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ nơi sinh, chưa chỉnh theo giờ Mặt Trời thực")
 
     return {
