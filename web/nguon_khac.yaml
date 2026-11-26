@@ -10,6 +10,7 @@ dang_dung:
   shenfeng_tongkao: [skills/khk-bat-tu/scripts/bo_sung.py, 神峰通考]
   ziwei_quanshu: [skills/khk-tu-vi/scripts/tuvi_cli.py, 紫微斗數全書]
   zengshan_buyi: [skills/khk-luc-hao/scripts/luc_hao_cli.py, 增刪卜易]
+  huozhulin: [skills/khk-luc-hao/scripts/luc_hao_cli.py, 火珠林]
   meihua_yishu: [skills/khk-mai-hoa/scripts/mai_hoa_cli.py, 梅花易數]
   xieji_bianfang: [skills/khk-trach-nhat/scripts/trach_nhat_cli.py, 協紀辨方]
   taiyi_jinjing: [skills/khk-tam-thuc/scripts/khk_taiyi.py, 太乙金鏡]

@@ -232,3 +232,85 @@ items:
     khk: A
     change: none
     ly_do: Năm sách chép như nhau, không có dị bản.
+  # ------------------------------------------------------------------ Lục Hào
+  - id: lh_quai_than
+    mon: luc_hao
+    ten: Quái thân (卦身)
+    hoi: Có tính quái thân không, và dùng nó ra sao?
+    khk_ref: skills/khk-luc-hao/scripts/luc_hao_cli.py (quai_than)
+    readings:
+      - key: A
+        value: Có. Hào Thế dương thì đếm từ Tý, hào Thế âm thì đếm từ Ngọ, đếm từ hào sơ tới hào Thế; coi quái thân như thân thứ sáu
+        votes:
+          - {source_id: huozhulin, page: 火珠林, quote: "曰：阳世则从子月起，阴世还当午月生，此即卦身也。", note: "Cùng mục: 「卦身当一亲」 (quái thân tính là một thân), và khi hào Thế gặp không vong thì xem quái thân."}
+      - key: B
+        value: Không dùng. Thử nhiều quẻ không nghiệm, chỉ xem hào Thế
+        votes:
+          - {source_id: zengshan_buyi, page: 增刪卜易, quote: "野鶴曰卦身亦不驗﹐亦用世爻。"}
+    chon: B
+    khk: B
+    change: note
+    suy_luan: true
+    ly_do: >-
+      Mỗi bên một sách, số phiếu không phân định được. Suy luận: Tăng San Bốc Dịch soạn sau, tác giả nói rõ đã thử
+      trên quẻ thật rồi mới bỏ, và toàn bộ phép an quẻ của KHK theo sách này. Vì vậy KHK vẫn không dùng quái thân để
+      luận, nhưng nay in thêm quái thân tính theo Hỏa Châu Lâm như một dữ kiện, kèm lời Tăng San Bốc Dịch. Phép tính
+      đã kiểm: với mười hai quẻ tiêu tức (Càn, Cấu, Độn, Bĩ, Quan, Bác, Khôn, Phục, Lâm, Thái, Đại Tráng, Quải) quái
+      thân ra đúng tháng của quẻ.
+  - id: lh_phuc_than
+    mon: luc_hao
+    ten: Phục thần (伏神)
+    hoi: Khi dụng thần không hiện trên quẻ thì tìm ở đâu?
+    khk_ref: skills/khk-luc-hao/scripts/luc_hao_cli.py (useful.fushen)
+    readings:
+      - key: A
+        value: Tìm ở quẻ đầu của cung (quẻ thuần); hào ấy nằm phục dưới hào cùng vị trí của quẻ đang xem
+        votes:
+          - {source_id: zengshan_buyi, page: 增刪卜易, quote: "則本宮首卦尋之﹐因本宮首卦﹐父子財官六親俱全之故耳"}
+          - {source_id: huozhulin, page: 火珠林, quote: "曰：本宫之六亲在飞象之下，为之亲王，为之伏神。"}
+    chon: A
+    khk: A
+    change: none
+    ly_do: Hai sách chép như nhau, không có dị bản.
+  # ------------------------------------------------------------------ Thất Chính Tứ Dư
+  - id: tc_cung_do
+    mon: that_chinh
+    ten: Ranh mười hai cung (過宮度數)
+    hoi: Mười hai cung chia theo mốc nào?
+    khk_ref: skills/khk-tam-thuc/scripts/khk_qizheng.py (ci_of)
+    readings:
+      - key: A
+        value: Chia theo độ của hai mươi tám tú. Thìn từ Chẩn 10, Mão từ Đê 1, Dần từ Vĩ 3, Sửu từ Đẩu 4, Tý từ Nữ 2, Hợi từ Nguy 12, Tuất từ Khuê 1, Dậu từ Vị 3, Thân từ Tất 6, Mùi từ Tỉnh 8, Ngọ từ Liễu 3, Tỵ từ Trương 15
+        votes:
+          - {source_id: guolao_xingzong, page: 張果星宗, quote: "斗四、牛、女丑宫真。", note: "Bài 度数所在, đủ mười hai cung."}
+          - {source_id: xingxue_dacheng, page: "星學大成 (四庫全書本)/卷01", quote: "氐一過卯尾三寅　斗三度兮丑中陳女至一度方過子　危十二度亥中陳奎一入戌胃三酉", note: "Bài 約二十八宿過宫度數歌. Bốn mốc lệch đúng một độ so với bài kia (Đẩu 3, Nữ 1, Trương 14, Chẩn 9) vì cách đếm: qua hết độ thứ ba tức là vào độ thứ tư. Sách tự ghi đây là số ước lược."}
+    chon: A
+    khk: none
+    change: open
+    ly_do: >-
+      Hai sách Thất Chính đều gắn ranh cung vào độ của các tú, tức theo sao thật trên trời. KHK hiện mới in mười hai
+      thứ chia đều 30° tính từ điểm Đông chí, là một hệ khác, và chưa in cung theo cách của sách. Chưa đổi ngay vì
+      độ trong sách là độ cổ (vòng trời 365,25 độ) đo theo xích đạo và theo sao mốc đời Nguyên Minh, còn KHK đang
+      đo theo hoàng đạo; quy đổi sai một hai độ là sang cung khác. Việc cần làm: dựng bảng quy đổi có ca kiểm rồi
+      mới in thêm cung theo sách, giữ mười hai thứ hiện có làm lớp tham khảo.
+# Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
+not_used:
+  - source_id: qiongtong_baojian
+    ly_do: >-
+      Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn
+      QIONGTONG_CLIMATE_V1), nên sách chưa có bảng tính nào để đối chiếu. Việc tiếp theo: trích thành thẻ lời sách
+      theo can ngày và mùa sinh.
+  - source_id: bushi_zhengzong
+    ly_do: Bản công khai mới có bài tựa; mười bốn quyển chưa có chữ, nên chưa đọc được quy tắc nào.
+  - source_id: dili_bianzheng
+    ly_do: >-
+      Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến
+      5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK
+      chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
+# Môn chỉ có một sách có bản công khai, nên chưa đối chiếu chéo được.
+single_source:
+  - {mon: tu_vi, source_id: ziwei_quanshu, ly_do: "紫微斗數全集 và 紫微斗數捷覽 chưa có bản công khai."}
+  - {mon: mai_hoa, source_id: meihua_yishu, ly_do: "Sổ nguồn chỉ có một sách cho môn này."}
+  - {mon: trach_nhat, source_id: xieji_bianfang, ly_do: "Sổ nguồn chỉ có một sách cho môn này; bảng Thiên Đức, Nguyệt Đức, Thiên Ất của sách đã được dùng làm phiếu ở phần Bát Tự."}
+  - {mon: thai_at, source_id: taiyi_jinjing, ly_do: "Sổ nguồn chỉ có một sách cho môn này."}
+  - {mon: phong_thuy, source_id: yangzhai_shishu, ly_do: "八宅明鏡 chưa có bản công khai; 地理辨正 thuộc phái khác."}

@@ -333,7 +333,7 @@
    "mon": "phong_thuy",
    "soan": "Thanh Tưởng Đại Hồng (蔣大鴻)",
    "lop": "so",
-   "ban": "co",
+   "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/地理辨正",
    "noi": "ws"
   },
@@ -508,6 +508,16 @@
    "noi": "ws"
   },
   {
+   "han": "火珠林",
+   "vi": "Hỏa Châu Lâm",
+   "mon": "luc_hao",
+   "soan": "Tương truyền Ma Y đạo giả (麻衣道者)",
+   "lop": "trich",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/火珠林",
+   "noi": "ws"
+  },
+  {
    "han": "卜筮正宗",
    "vi": "Bốc Phệ Chính Tông",
    "mon": "luc_hao",
@@ -515,16 +525,6 @@
    "lop": "so",
    "ban": "mot_phan",
    "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
-   "noi": "ws"
-  },
-  {
-   "han": "火珠林",
-   "vi": "Hỏa Châu Lâm",
-   "mon": "luc_hao",
-   "soan": "Tương truyền Ma Y đạo giả (麻衣道者)",
-   "lop": "so",
-   "ban": "co",
-   "url": "https://zh.wikisource.org/wiki/火珠林",
    "noi": "ws"
   },
   {

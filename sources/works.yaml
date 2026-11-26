@@ -171,6 +171,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "火珠林", url: "https://zh.wikisource.org/wiki/火珠林"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Skill Lục Hào tính quái thân (卦身) theo mục 六亲根源 của sách này, in kèm lời 增刪卜易 cho là không nghiệm (sources/doi_chieu.yaml, lh_quai_than)."
   - id: meihua_yishu
     han: 梅花易數
     vi: Mai Hoa Dịch Số
@@ -253,8 +254,9 @@ works:
     roadmap: GD6
     match: [地理辨正]
     editions:
-      - {kind: transcription, site: zh.wikisource, title: "地理辨正", url: "https://zh.wikisource.org/wiki/地理辨正"}
-    status: PUBLIC_TRANSCRIPTION_LOCATED
+      - {kind: transcription, site: zh.wikisource, title: "地理辨正", url: "https://zh.wikisource.org/wiki/地理辨正", note: "mới chép tới quyển 2"}
+    status: PUBLIC_TRANSCRIPTION_PARTIAL
+    note: "Kiểm lại 2026-11-26: có bài tựa, quyển 1 (靑囊經) và quyển 2 (靑囊序); 靑囊奥語 và quyển 3 đến 5 chỉ có tên bài. Phái Huyền Không, không nói về Bát Trạch."
   - id: yangzhai_shishu
     han: 陽宅十書
     vi: Dương Trạch Thập Thư
