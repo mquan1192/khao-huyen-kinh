@@ -99,12 +99,13 @@ ACTION_VI = {
 WINDOWS = {"子": "23:00-00:59", "丑": "01:00-02:59", "寅": "03:00-04:59", "卯": "05:00-06:59", "辰": "07:00-08:59",
            "巳": "09:00-10:59", "午": "11:00-12:59", "未": "13:00-14:59", "申": "15:00-16:59", "酉": "17:00-18:59",
            "戌": "19:00-20:59", "亥": "21:00-22:59"}
-DECISION_VI = {"STRICT_DATE_HOUR": "đạt lọc chặt (ngày + giờ)", "STRICT_DATE": "đạt lọc chặt ngày, giờ cần xem lại",
+_NOTE_CODE = re.compile(r"^[A-Z][A-Z0-9_]{2,}: ")  # bản chữ bỏ mã ở đầu ghi chú; JSON vẫn giữ
+DECISION_VI = {"STRICT_DATE_HOUR": "đủ điều kiện (cả ngày lẫn giờ)", "STRICT_DATE": "ngày đủ điều kiện, giờ cần xem lại",
                "REVIEW": "cần xem lại", "REJECT": "kỵ"}
-REASON_VI = {"GENERIC_DATE_NOT_STRICT": "ngày chưa đạt lọc chặt chung",
-             "PERSON_SITE_REVIEW_OR_CONFLICT": "xung với tuổi người hoặc thiếu thông tin hướng nhà",
+REASON_VI = {"GENERIC_DATE_NOT_STRICT": "ngày chưa đủ điều kiện theo sách",
+             "PERSON_SITE_REVIEW_OR_CONFLICT": "ngày xung với tuổi người làm việc, hoặc chưa khai hướng lưng nhà",
              "USER_FORBIDDEN_DATE": "anh/chị đã loại ngày này", "WEEKDAY_NOT_ALLOWED": "không phải thứ trong tuần anh/chị chọn",
-             "VERIFIED_HOUR_TABLE_REQUIRED": "chưa có bảng giờ quyển 32 đã kiểm cho ngày này"}
+             "VERIFIED_HOUR_TABLE_REQUIRED": "ngày này chưa có bảng giờ (quyển 32) đã kiểm"}
 
 
 class TrachNhatError(Exception):
@@ -200,8 +201,8 @@ def _row(x: dict[str, Any]) -> dict[str, Any]:
         "person_conflicts": conflicts, "person_supports": supports,
         "hours": hours,
         "hour_source": hr["selection_state"],
-        "hour_source_vi": "bảng giờ quyển 32 (đã kiểm)" if hr["selection_state"] == "SOURCE_TABLE_READY"
-                          else "quan hệ chi ngày – chi giờ (quyển 34), đã loại giờ phá, giờ hình",
+        "hour_source_vi": "theo bảng giờ quyển 32 (đã kiểm)" if hr["selection_state"] == "SOURCE_TABLE_READY"
+                          else "theo quan hệ giữa chi ngày và chi giờ (quyển 34), đã bỏ giờ phá, giờ hình",
     }
 
 
@@ -239,13 +240,13 @@ def build(raw: dict[str, Any], engine_dir: str | None = None, use_real_swisseph:
         for x in res["rejected"]:
             seen.setdefault(x["date"], _row(x))
         rejected_rows = [seen[k] for k in sorted(seen)]
-    warnings = ["CALENDAR_SHIM: lịch của engine Trạch Nhật chạy trên bảng tiết khí JPL của khk-lich (thay swisseph)",
-                "HOUR_TABLE_PARTIAL: bảng giờ quyển 32 mới kiểm một phần; ngày chưa kiểm dùng quan hệ chi ngày – chi giờ (quyển 34)",
-                "RANKING_FORMAL: thứ tự xếp là mô hình hình thức, không phải xác suất"]
+    warnings = ["CALENDAR_SHIM: lịch dùng để chọn ngày tính theo bảng tiết khí của KHK (số liệu thiên văn JPL)",
+                "HOUR_TABLE_PARTIAL: bảng giờ ở quyển 32 mới kiểm được một phần; với ngày chưa kiểm, giờ xét theo quan hệ giữa chi ngày và chi giờ (quyển 34)",
+                "RANKING_FORMAL: thứ tự xếp hạng chỉ là cách sắp theo quy tắc của sách, không phải xác suất"]
     if action in {"嫁娶", "結婚姻", "納采問名"}:
-        warnings.append("NO_PARTNER_AGE_MATCHING: KHK không hợp tuổi vợ chồng; chỉ xét xung hợp từng người với ngày")
+        warnings.append("NO_PARTNER_AGE_MATCHING: KHK không xem hợp tuổi vợ chồng; chỉ xét từng người xung hay hợp với ngày")
     if site is None and action in {"修造動土", "興造動土", "安牀", "移徙"}:
-        warnings.append("SITE_CONTEXT_MISSING: việc này cần tọa hướng nhà (chi tọa sơn) để xét xung sơn; chưa khai nên ngày chỉ ở mức xem lại")
+        warnings.append("SITE_CONTEXT_MISSING: việc này cần biết hướng lưng nhà (tọa) để xét ngày có xung với hướng ấy không; chưa khai nên các ngày mới ở mức cần xem lại")
     return {
         "ok": True, "schema": SCHEMA, "action": action, "action_vi": ACTION_VI[action],
         "range": [s.isoformat(), e.isoformat()], "evaluated": res["evaluated_count"], "status": res["status"],
@@ -273,7 +274,7 @@ def render_text(r: dict[str, Any]) -> str:
         return f"Lỗi {r['error']['code']}: {r['error']['message']}\n" + "".join(f"- {q}\n" for q in r.get("ask_user", []))
     wd = {1: "T2", 2: "T3", 3: "T4", 4: "T5", 5: "T6", 6: "T7", 7: "CN"}
     out = [f"Việc: {r['action']} ({r['action_vi']}), {r['range'][0]} → {r['range'][1]}, xét {r['evaluated']} ngày"]
-    for title, rows in (("Đạt lọc chặt", r["strict_candidates"]), ("Cần xem lại", r["review_required"][:10])):
+    for title, rows in (("Đủ điều kiện", r["strict_candidates"]), ("Cần xem lại", r["review_required"][:10])):
         out.append(f"{title}: {len(rows)}")
         for x in rows:
             lu = f"{x['lunar']['day']}/{x['lunar']['month']}{'n' if x['lunar']['is_leap'] else ''} âm" if x["lunar"] else ""
@@ -283,7 +284,7 @@ def render_text(r: dict[str, Any]) -> str:
                        f" kỵ: {','.join(x['ji_matched']) or '-'} | giờ: {hrs}"
                        + (f" | {'; '.join(x['review_reasons_vi'])}" if x["review_reasons_vi"] else ""))
     out.append(f"Ngày kỵ: {len(r['rejected_dates'])}")
-    return "\n".join(out + [f"! {w}" for w in r["warnings"]]) + "\n"
+    return "\n".join(out + [f"Ghi chú: {_NOTE_CODE.sub('', w)}" for w in r["warnings"]]) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:

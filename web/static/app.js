@@ -332,6 +332,7 @@ function buildForm(mon) {
       h("button", { type: "button", class: "ghost", onclick: () => fillExample(mon) }, "Điền ví dụ")),
   );
   form.classList.remove("done");
+  form.oninput = null; form.onchange = null; // bỏ phần theo dõi của trang Xem lá số, nếu vừa từ đó sang
   form.onsubmit = (e) => { e.preventDefault(); submit(mon); };
   watchLateZi(form);
   if (mon.key === "trach-nhat") loadActions(form);
@@ -737,10 +738,10 @@ function renderTrachNhat(r) {
     h("td", {}, (x.ji_matched || []).join(", ") || "–"),
     h("td", {}, (x.hours || []).map((g) => `${g.branch}${g.window ? " " + g.window : ""}`).join(", ")),
     h("td", {}, (x.review_reasons_vi || []).join("; "))));
-  const head = h("tr", {}, ["Ngày", "Nghi", "Kỵ", "Giờ", "Cần xem lại vì"].map((t) => h("th", {}, t)));
+  const head = h("tr", {}, ["Ngày", "Hợp việc này vì có", "Kỵ việc này vì có", "Giờ", "Cần xem lại vì"].map((t) => h("th", {}, t)));
   return h("div", {},
-    summary(`${r.action_vi} (${r.action}), ${r.range[0]} đến ${r.range[1]}: xét ${r.evaluated} ngày, ${r.strict_candidates.length} ngày đạt lọc chặt, ${r.review_required.length} ngày cần xem lại, ${r.rejected_dates.length} ngày kỵ.`),
-    r.strict_candidates.length ? h("h3", {}, "Đạt lọc chặt") : null,
+    summary(`${r.action_vi} (${r.action}), ${r.range[0]} đến ${r.range[1]}: xét ${r.evaluated} ngày, ${r.strict_candidates.length} ngày đủ điều kiện, ${r.review_required.length} ngày cần xem lại, ${r.rejected_dates.length} ngày kỵ.`),
+    r.strict_candidates.length ? h("h3", {}, "Đủ điều kiện") : null,
     r.strict_candidates.length ? h("div", { class: "scroll" }, h("table", { class: "days" }, head.cloneNode(true), rows(r.strict_candidates))) : null,
     r.review_required.length ? h("h3", {}, "Cần xem lại") : null,
     r.review_required.length ? h("div", { class: "scroll" }, h("table", { class: "days" }, head.cloneNode(true), rows(r.review_required.slice(0, 15)))) : null);

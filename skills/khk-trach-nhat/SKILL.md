@@ -45,7 +45,7 @@ PYTHONDONTWRITEBYTECODE=1 python skills/khk-trach-nhat/scripts/trach_nhat_cli.py
 - `allowed_weekdays`: 1 = Thứ Hai … 7 = Chủ nhật. `allowed_weekdays`, `forbidden_dates` là ràng buộc của người dùng, không phải quy tắc sách.
 
 3. Trình bày:
-   - **Đạt lọc chặt** (`strict_candidates`): ngày, thứ, âm lịch, can chi, thần sát nghi khớp, giờ gợi ý (ghi rõ nguồn giờ: bảng quyển 32 hay quan hệ chi quyển 34).
+   - **Đủ điều kiện** (`strict_candidates`, trước gọi là "đạt lọc chặt"): ngày, thứ, âm lịch, can chi, thần sát nghi khớp, giờ gợi ý (ghi rõ nguồn giờ: bảng quyển 32 hay quan hệ chi quyển 34).
    - **Cần xem lại** (`review_required`): vài ngày đầu, kèm lý do (`review_reasons_vi`, kỵ khớp, xung tuổi).
    - Số ngày kỵ. Các `warnings`.
 4. Kết bằng câu nhắc:

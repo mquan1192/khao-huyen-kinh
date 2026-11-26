@@ -118,6 +118,14 @@ def load_engine(engine_dir: str | None = None) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- bát cung
 
+_NOTE_CODE = re.compile(r"^[A-Z][A-Z0-9_]{2,}: ")
+
+
+def note_text(w: str) -> str:
+    """Bỏ mã ở đầu một ghi chú ('MA_GHI_CHU: lời' thành 'lời') cho bản chữ; mã vẫn còn trong JSON."""
+    return _NOTE_CODE.sub("", str(w))
+
+
 def palace_sequence(palace: str) -> list[tuple[int, ...]]:
     """安世應要領: 八純 → biến hào 1..5 → 返變四爻 (遊魂) → 內卦再變八純 (歸魂)."""
     pure = list(TRIGRAMS[palace]["bits"] * 2)

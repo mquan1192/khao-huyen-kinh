@@ -164,14 +164,14 @@ def _build(year: int, month: int, run: Callable[..., dict[str, Any]]) -> dict[st
         iso = d.isoformat()
         row = rows.get(iso)
         if row is None:
-            raise A.ApiError(500, "CALENDAR_INCOMPLETE", f"engine không trả ngày {iso}")
+            raise A.ApiError(500, "CALENDAR_INCOMPLETE", f"phần chọn ngày không trả ngày {iso}")
         pil = K.four_pillars(datetime(d.year, d.month, d.day, 12, 0), UTC_OFFSET)["pillars"]
         if pil["day"]["han"] != row["day_ganzhi"]:
-            raise A.ApiError(500, "CALENDAR_MISMATCH", f"can chi ngày {iso} lệch giữa khk-lich và engine")
+            raise A.ApiError(500, "CALENDAR_MISMATCH", f"can chi ngày {iso} lệch giữa lịch tiết khí và phần chọn ngày")
         mb, db = row["solar_month"]["branch"], row["day_ganzhi"][1]
         if pil["month"]["branch"] != mb:
-            warnings.append(f"MONTH_BOUNDARY: ngày {iso} engine lấy nguyệt kiến {mb}, khk-lich lúc 12:00 là "
-                            f"{pil['month']['branch']}; trực và thần của ngày theo engine")
+            warnings.append(f"MONTH_BOUNDARY: ngày {iso} là ngày giao tiết: phần chọn ngày lấy tháng {mb}, còn lịch tiết khí lúc 12:00 là tháng "
+                            f"{pil['month']['branch']}; trực và thần của ngày tính theo phần chọn ngày")
         lunar, old = _lunar(row, d)
         pre1968 = pre1968 or old
         lgz = STEMS[(lunar["year"] - 4) % 10] + X.year_branch(lunar["year"])
@@ -214,8 +214,8 @@ def _build(year: int, month: int, run: Callable[..., dict[str, Any]]) -> dict[st
                                                               and f[0] in TRUC + STEMS + X.CHI)]),
         })
     if pre1968:
-        warnings.append("LUNAR_PRE1968_UTC8: âm lịch trước 1968 tính ở UTC+8 (lịch in ở Việt Nam thời đó), "
-                        "chưa đối chiếu từng ngày với lịch in")
+        warnings.append("LUNAR_PRE1968_UTC8: âm lịch trước năm 1968 tính theo múi giờ UTC+8, như lịch in ở Việt Nam thời đó; "
+                        "chưa so từng ngày với lịch in")
     months = []
     for x in days:
         key = (x["lunar"]["year"], x["lunar"]["month"], x["lunar"]["is_leap"])

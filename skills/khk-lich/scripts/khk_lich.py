@@ -160,7 +160,7 @@ def four_pillars(local: datetime, utc_offset: float | None = None, late_zi_rule:
     """
     utc, offset = to_utc(local, utc_offset)
     if local.hour == 23 and late_zi_rule not in ("next_day", "same_day"):
-        raise LichError("LATE_ZI_RULE_REQUIRED", "sinh 23:xx: chọn next_day hoặc same_day")
+        raise LichError("LATE_ZI_RULE_REQUIRED", "giờ từ 23:00 tới 23:59: cần chọn tính sang hôm sau (next_day) hoặc giữ ngày cũ (same_day)")
 
     # Năm: số Lập Xuân đã qua.
     prev_jie, next_jie = jie_around(utc)

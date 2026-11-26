@@ -102,7 +102,7 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         local = datetime.strptime(str(t), "%Y-%m-%d %H:%M")
         fp = L.four_pillars(local, raw.get("utc_offset"), raw.get("late_zi_rule"))
     except L.LichError as exc:
-        ask = {"LATE_ZI_RULE_REQUIRED": ["Lúc 23:xx: tính sang ngày hôm sau (next_day) hay giữ ngày (same_day)?"],
+        ask = {"LATE_ZI_RULE_REQUIRED": ["Giờ từ 23:00 tới 23:59: tính sang ngày hôm sau (next_day) hay giữ ngày cũ (same_day)?"],
                "UTC_OFFSET_REQUIRED": ["Ở múi giờ nào (UTC+7, UTC+8…)?"]}.get(exc.code, [])
         raise TamThucError(exc.code, str(exc), ask)
     except ValueError:
@@ -149,11 +149,11 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "three_dun": pl["three_dun"], "star_fuyin": pl["star_fuyin"], "star_fanyin": pl["star_fanyin"],
         "not_computed": {"geju_verdicts": "NOT_IMPLEMENTED", "zhirun_arrangement": "NOT_IN_ENGINE",
                          "yinpan_feigong_variants": "NOT_IMPLEMENTED"},
-        "warnings": ["QIMEN_ZHUANPAN: thiên bàn, tinh, môn, thần theo phép 轉盤 của 煙波釣叟歌 và ví dụ 遁甲演義; "
+        "warnings": ["QIMEN_ZHUANPAN: thiên bàn, sao, cửa, thần xếp theo phép chuyển bàn (轉盤) của 煙波釣叟歌 và ví dụ trong 遁甲演義; "
                      "cung 5 gửi Khôn 2. Phái 飛盤 hay 陰盤 sẽ ra bàn khác",
-                     "SPIRITS_CONVENTION: sách đã nạp chỉ ghi vị trí 直符 太陰 六合 九地 九天; tên 螣蛇 白虎 玄武 là tên thông dụng",
-                     "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không phán cát hung",
-                     "CHAIBU_ARRANGEMENT: dùng phép 拆補 (tiết đang hành + phù đầu của ngày); phép 超神接氣置閏 có thể ra cục khác ở ngày giáp ranh"],
+                     "SPIRITS_CONVENTION: sách KHK đang dùng chỉ ghi vị trí của 直符 太陰 六合 九地 九天; ba tên 螣蛇 白虎 玄武 (Đằng Xà, Bạch Hổ, Huyền Vũ) là tên thông dụng",
+                     "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không nói tốt xấu",
+                     "CHAIBU_ARRANGEMENT: dùng phép sách bổ (拆補: lấy tiết đang hành và phù đầu của ngày); phép siêu thần tiếp khí, đặt nhuận (超神接氣置閏) có thể ra cục khác ở những ngày giáp ranh"],
     }
 
 
@@ -209,12 +209,12 @@ def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                        f"chủ toán {c['host_suan']}, khách toán {c['guest_suan']}"),
         "not_computed": {"po_ji_direction": "AMBIGUOUS_IN_SOURCE", "monthly_daily_hourly_ji": "NOT_IMPLEMENTED"},
         "warnings": [
-            "TAIYI_EPOCH_JINJING: tích niên theo 太乙金鏡式經 卷一 (1.937.281 năm tới 724, 唐開元十二年 甲子). "
+            "TAIYI_EPOCH_JINJING: tích niên (số năm cộng dồn) theo 太乙金鏡式經 卷一: 1.937.281 năm tính tới năm 724 (唐開元十二年 甲子). "
             "Sách khác (如 太乙統宗寶鑑) dùng gốc khác nên ra cục khác",
-            "TAIYI_YEAR_BOUNDARY: năm tính theo can chi Thái Tuế; ngày giữa Đông chí và Lập Xuân cần xác nhận năm",
-            "GENERALS_RULE: 參將 = 大將 × 3 lấy hàng đơn vị và 算 20/30/40 → cung 2/3/4 là suy từ ví dụ trong sách, sách không viết thành công thức",
-            "PO_JI_NOT_COMPUTED: 迫 và 擊 (tiền/hậu nhất thần) chưa tính vì sách không nói rõ chiều 'tiền' trên vòng 16 thần",
-            "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (quốc vận), sách không dùng cho việc riêng hằng ngày",
+            "TAIYI_YEAR_BOUNDARY: năm tính theo can chi Thái Tuế; ngày nằm giữa Đông chí và Lập Xuân thì cần xác nhận thuộc năm nào",
+            "GENERALS_RULE: cách tính 參將 (lấy 大將 nhân 3, giữ hàng đơn vị) và cách đổi 算 20, 30, 40 thành cung 2, 3, 4 là suy ra từ ví dụ trong sách; sách không viết thành công thức",
+            "PO_JI_NOT_COMPUTED: 迫 và 擊 (xét thần đứng liền trước, liền sau) chưa tính, vì sách không nói rõ chiều nào là 'trước' trên vòng 16 thần",
+            "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (vận nước); sách không dùng cho việc riêng hằng ngày",
         ],
     }
 
@@ -256,14 +256,14 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "not_computed": {"ziqi": "BLOCKED_NO_VERIFIED_EPOCH", "ming_gong_houses": "NOT_IN_LOADED_SOURCE",
                          "readings": "NOT_IMPLEMENTED"},
         "warnings": [
-            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể KHK chọn và ghi rõ trong `frame`, không phải 'Thất Chính truyền thống' nói chung; "
-            "engine KHK vẫn để Thất Chính ở trạng thái chặn cho phần luận",
-            f"LUOJI_PROFILE: {prof}{' (mặc định)' if not raw.get('luoji_profile') else ''}. 羅睺/計都 có hai quy ước ngược nhau; "
-            "KHK mặc định theo quy ước Tống–Minh vì sách luận Thất Chính dùng quy ước này, quy ước Thanh (QING_SHIXIAN) đảo hai tên",
-            "ZIQI_BLOCKED: 紫氣 chưa tính vì chưa có điểm gốc kiểm được",
-            "MANSION_ORDER: với 距星 Minh–Thanh, kinh độ 參宿三 nhỏ hơn 觜宿二 nên thứ tự của ngày là 參 trước 觜; KHK theo thứ tự kinh độ",
-            "CI_BOUNDARY: 星紀 bắt đầu ở Đông chí (kiểu chia 12 cung nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa 星紀",
-            "APOGEE_MODEL: 月孛 theo viễn điểm trung bình Meeus, có thể lệch tới khoảng 0,13° so với mô hình khác",
+            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do KHK chọn, ghi rõ trong mục `frame`, không phải 'Thất Chính truyền thống' nói chung; "
+            "phần luận của Thất Chính thì KHK vẫn chưa mở",
+            f"LUOJI_PROFILE: {prof}{' (mặc định)' if not raw.get('luoji_profile') else ''}. 羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; "
+            "KHK mặc định theo cách gọi Tống–Minh vì sách luận Thất Chính dùng cách này; cách gọi đời Thanh (QING_SHIXIAN) đổi chỗ hai tên",
+            "ZIQI_BLOCKED: 紫氣 (Tử Khí) chưa tính, vì chưa có điểm gốc kiểm chứng được",
+            "MANSION_ORDER: theo sao mốc (距星) thời Minh–Thanh, kinh độ của 參宿三 nhỏ hơn 觜宿二, nên ở ngày này 參 đứng trước 觜; KHK xếp theo kinh độ",
+            "CI_BOUNDARY: 星紀 bắt đầu ở Đông chí (cách chia 12 cung theo tiết khí, tức kiểu nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa 星紀",
+            "APOGEE_MODEL: 月孛 (Nguyệt Bột) tính theo điểm Mặt Trăng xa Trái Đất nhất, lấy trung bình theo công thức Meeus; có thể lệch tới khoảng 0,13° so với mô hình khác",
         ],
     }
 

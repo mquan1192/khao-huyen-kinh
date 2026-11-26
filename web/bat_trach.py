@@ -134,5 +134,5 @@ def build(payload: Any, run: Any = None) -> dict[str, Any]:
                 out["alt"] = {"menh": alt, "directions": directions(alt["gua"])}
                 out["warnings"].append(
                     f"YEAR_BOUNDARY: sinh giữa Tết và Lập Xuân. Theo năm âm lịch ({me['ganzhi']}) là cung {me['vi']}; "
-                    f"theo Lập Xuân ({alt['ganzhi']}) là cung {alt['vi']}. Sách chỉ nói \"生人之年\", không nói lấy mốc nào")
+                    f"theo Lập Xuân ({alt['ganzhi']}) là cung {alt['vi']}. Sách chỉ nói \"生人之年\" (năm sinh), không nói lấy mốc nào")
     return out
