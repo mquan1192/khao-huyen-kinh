@@ -151,7 +151,8 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                          "yinpan_feigong_variants": "NOT_IMPLEMENTED"},
         "warnings": ["QIMEN_ZHUANPAN: thiên bàn, sao, cửa, thần xếp theo phép chuyển bàn (轉盤) của 煙波釣叟歌 và ví dụ trong 遁甲演義; "
                      "cung 5 gửi Khôn 2. Phái 飛盤 hay 陰盤 sẽ ra bàn khác",
-                     "SPIRITS_CONVENTION: sách KHK đang dùng chỉ ghi vị trí của 直符 太陰 六合 九地 九天; ba tên 螣蛇 白虎 玄武 (Đằng Xà, Bạch Hổ, Huyền Vũ) là tên thông dụng",
+                     "SPIRITS_CONVENTION: ba tên 螣蛇 白虎 玄武 (Đằng Xà, Bạch Hổ, Huyền Vũ) lấy theo 欽定協紀辨方書 卷35 và 遁甲演義 卷3; "
+                     "sách khác gọi vị thứ năm, thứ sáu là 勾陳 朱雀 (奇門遁甲統宗; 協紀 ghi là 一説)",
                      "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không nói tốt xấu",
                      "CHAIBU_ARRANGEMENT: dùng phép sách bổ (拆補: lấy tiết đang hành và phù đầu của ngày); phép siêu thần tiếp khí, đặt nhuận (超神接氣置閏) có thể ra cục khác ở những ngày giáp ranh"],
     }

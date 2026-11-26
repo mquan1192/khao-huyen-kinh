@@ -333,7 +333,7 @@ def enrich(pillars: dict[str, dict[str, str]]) -> dict[str, Any]:
             "not_placed": ["Văn Xương", "Học Đường", "Từ Quán", "Thái Cực", "Tam Kỳ", "Nguyên Thần", "Thiên La Địa Võng"],
             "variants": ["Trường sinh: Mậu theo Bính (sinh ở Dần), Kỷ theo Đinh (sinh ở Dậu), khớp với Lộc của Mậu ở Tỵ, Kỷ ở Ngọ mà mọi sách đều chép. "
                          "Câu 水土长生居申 (Thổ theo Thủy, sinh ở Thân) trong 神峰通考, 玉照定真經 nói về hành Thổ, không phải can Mậu Kỷ.",
-                         "Can âm đi nghịch (阳生阴死) theo 三命通會, 淵海子平, 神峰通考. 滴天髓 dặn 「陽生陰死，其論勿執」: "
+                         "Can âm đi nghịch (阳生阴死) theo 三命通會, 淵海子平, 神峰通考. Lời chú 滴天髓 dặn 「若專執生死推斷，則誤矣」: "
                          "đừng lấy riêng chữ Tử, Tuyệt của can âm mà kết luận là yếu.",
                          "Dương Nhận: chỉ an cho năm can dương theo phép Tử Bình (三命通會, 神峰通考). Phép cũ và 張果星宗 cho can âm "
                          "có Âm Nhận ở Thìn, Mùi, Tuất, Sửu.",

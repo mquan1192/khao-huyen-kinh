@@ -42,7 +42,7 @@ def test_every_located_book_is_accounted_for():
     voted = {v["source_id"] for it in doc["items"] for r in it["readings"] for v in r["votes"]}
     listed = voted | {r["source_id"] for r in doc["not_used"]} | {r["source_id"] for r in doc["single_source"]}
     located = {k for k, w in known.items() if w["status"].startswith("PUBLIC_")}
-    used_elsewhere = {"yanbo_diaosou_ge", "dunjia_yanyi"}      # Kỳ Môn: hai sách đã dùng chung, đối chiếu ở skills/khk-tam-thuc/data/PROVENANCE.md
+    used_elsewhere = set()      # Từ 2026-11-26 hai sách Kỳ Môn (煙波釣叟歌, 遁甲演義) đã có phiếu ở các điểm km_* của doi_chieu.yaml
     assert located - listed == used_elsewhere, sorted(located - listed - used_elsewhere)
 
 

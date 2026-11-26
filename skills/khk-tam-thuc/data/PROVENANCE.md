@@ -50,7 +50,7 @@ Lấy từ Wikisource bằng `index.php?action=raw` ngày 2026-11-22.
 - 卷一: tái tạo đúng ví dụ 陽遁一局 甲子, 乙丑, 丙寅 (vị trí 蓬 và 休) và 甲辰旬 天禽 死門.
 - Không tái tạo được 1 ví dụ: 卷二 "小滿上元陽五局 甲申日壬申時 … 天柱為六庚下臨九宮". Theo quy tắc chung (cùng cục đó, ví dụ 庚午時 kế bên khớp), 天柱 tới cung 2. (Nhận định của em: có thể sách nhầm, hoặc tác giả lấy theo tuần của ngày. Chưa đủ cơ sở để sửa quy tắc.)
 - Ở mọi ví dụ, cung 5 gửi Khôn 2 (天禽 và can cung 5 đi cùng cung 2). Phái gửi theo mùa (寄艮/寄坤) chưa hỗ trợ.
-- Sách đã nạp không ghi tên ba thần 前一, 前四, 前五 (theo chiều độn). KHK để tên thông dụng 螣蛇, 白虎, 玄武 và đánh dấu `CONVENTION`.
+- Sách đã nạp không ghi tên ba thần 前一, 前四, 前五 (theo chiều độn). Đối chiếu ngày 2026-11-26 trên kho sách local: 欽定協紀辨方書 卷35 và 遁甲演義 卷3 chép đủ dãy 直符 螣蛇 太陰 六合 白虎 玄武 九地 九天, nên KHK ghi nguồn bằng tên hai sách này thay cho nhãn `CONVENTION`. Dị danh: 奇門遁甲統宗 (phần định nghĩa) gọi vị thứ năm, thứ sáu là 勾陳, 朱雀; 協紀 ghi cách ấy là 一説.
 
 ## Thất Chính Tứ Dư
 Engine KHK không có hệ tọa độ Thất Chính. KHK dựng một hệ cụ thể, mỗi lựa chọn có tên trong `frame` của output.

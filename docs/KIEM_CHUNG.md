@@ -224,7 +224,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
   - đây là phép phổ biến nhất hiện nay
   - engine có sẵn bảng cục cho phép này
 - Cung 5 gửi Khôn 2: mọi ví dụ trong sách đều theo cách này.
-- Tên 螣蛇 白虎 玄武 là tên thông dụng, có đánh dấu `CONVENTION`, vì sách đã nạp không ghi tên ba thần này.
+- Tên 螣蛇 白虎 玄武 lấy theo 欽定協紀辨方書 卷35 và 遁甲演義 卷3 (đối chiếu ngày 2026-11-26); dị danh 勾陳 朱雀 cho vị thứ năm, thứ sáu có ở 奇門遁甲統宗 và là 一説 trong 協紀.
 
 **Chưa làm**: phép 置閏, phái 飛盤 và 陰盤, phán cát hung của cách cục.
 
