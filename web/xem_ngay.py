@@ -92,7 +92,8 @@ ROLES: dict[str, list[dict[str, Any]]] = {
 }
 # Tám tuổi dân gian cho là không kỵ Kim Lâu (chỉ ghi chú, không tự bỏ cảnh báo).
 KIM_LAU_EXEMPT = {"辛丑", "辛未", "己丑", "己未", "庚寅", "壬寅", "庚申", "壬申"}
-# Ngày kỵ dân gian theo ngày âm lịch.
+# Ngày kỵ dân gian theo ngày âm lịch. Tam Nương: tục lệ, chưa có nguồn cổ thư trong kho sách đã đọc (tìm ngày 2026-11-26, cả lớp chuyên môn lẫn lớp kinh sử).
+# Nguyệt Kỵ (初五十四二十三) có trong 玉匣記 và 協紀辨方書.
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
 # 12 thần hoàng đạo, hắc đạo của giờ: 青龍 khởi theo chi ngày (子午 ở 申, 丑未 ở 戌, 寅申 ở 子, 卯酉 ở 寅, 辰戌 ở 辰,
@@ -102,11 +103,12 @@ HOANG_DAO_GOOD = {"青龍", "明堂", "金匱", "寶光", "玉堂", "司命"}
 HOANG_DAO_START = {0: 8, 1: 10, 2: 0, 3: 2, 4: 4, 5: 6}  # chi ngày mod 6 → chi giờ có 青龍
 WINDOWS = ["23:00-00:59", "01:00-02:59", "03:00-04:59", "05:00-06:59", "07:00-08:59", "09:00-10:59",
            "11:00-12:59", "13:00-14:59", "15:00-16:59", "17:00-18:59", "19:00-20:59", "21:00-22:59"]
+# Kim Lâu, Hoang Ốc: tục lệ, chưa có nguồn cổ thư trong kho sách đã đọc (tìm ngày 2026-11-26, cả lớp chuyên môn lẫn lớp kinh sử).
 KIM_LAU = {1: "Kim Lâu Thân (hại bản thân)", 3: "Kim Lâu Thê (hại vợ)", 6: "Kim Lâu Tử (hại con)",
            8: "Kim Lâu Súc (hại vật nuôi, của cải)"}
 HOANG_OC = ["Nhất Cát", "Nhì Nghi", "Tam Địa Sát", "Tứ Tấn Tài", "Ngũ Thọ Tử", "Lục Hoang Ốc"]
 HOANG_OC_BAD = {3, 5, 6}
-# Tam Tai: nhóm tam hợp của chi năm sinh → ba năm liên tiếp phạm.
+# Tam Tai: nhóm tam hợp của chi năm sinh → ba năm liên tiếp phạm. Phép này là tục lệ, chưa có nguồn cổ thư trong kho sách đã đọc (tìm ngày 2026-11-26, cả lớp chuyên môn lẫn lớp kinh sử).
 TAM_TAI = {frozenset("申子辰"): "寅卯辰", frozenset("寅午戌"): "申酉戌",
            frozenset("亥卯未"): "巳午未", frozenset("巳酉丑"): "亥子丑"}
 
