@@ -1,4 +1,5 @@
-"""Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml và web/nguon_khac.yaml.
+"""Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml,
+sổ sách đã đọc sources/doc_sach_tong_hop.json và số điểm trong sources/doi_chieu.yaml.
 
     python web/tools/gen_nguon.py           # kiểm file đang có còn khớp (thoát 1 nếu lệch)
     python web/tools/gen_nguon.py --write   # ghi lại
@@ -17,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKS = ROOT / "sources" / "works.yaml"
 THU_MUC = ROOT / "sources" / "thu_muc.yaml"
 KHAC = ROOT / "web" / "nguon_khac.yaml"
+DOC = ROOT / "sources" / "doc_sach_tong_hop.json"
+DOI_CHIEU = ROOT / "sources" / "doi_chieu.yaml"
+CACH_DOC = {"toan_bo": "toan_bo", "doan_tim_trung": "doan"}  # chua_doc: không ghi
 OUT = ROOT / "web" / "static" / "nguon.json"
 
 # Thứ tự và tên môn trên trang (môn hay dùng đứng trước).
@@ -59,12 +63,24 @@ def build() -> dict:
         noi = "ws" if w.get("ws") else "wp"
         sach.append({"han": w["han"], "vi": w["vi"], "mon": w["mon"], "soan": w["soan"], "lop": "thu_muc", "ban": None,
                      "url": WIKI[noi] + w[noi].replace(" ", "_"), "noi": noi})
+    so_doc = json.loads(DOC.read_text(encoding="utf-8"))
+    read = {b["han"]: b for b in so_doc["bo"]}
+    lost = sorted(read.keys() - seen)
+    if lost:
+        raise SystemExit(f"doc_sach_tong_hop.json có sách không nằm trong thư tịch: {lost}")
+    for s in sach:
+        b = read.get(s["han"])
+        s["doc"] = {"cach": CACH_DOC[b["cach_doc"]], "chu": b["chu_da_doc"], "phieu": b["so_phieu"]} if b and b["cach_doc"] in CACH_DOC else None
+    t = so_doc["tong"]
+    diem = len(yaml.safe_load(DOI_CHIEU.read_text(encoding="utf-8"))["items"])
+    doc = {"ngay": so_doc["ngay_doc"], "bo": sum(1 for s in sach if s["doc"]), "toan_bo": sum(1 for s in sach if s["doc"] and s["doc"]["cach"] == "toan_bo"),
+           "chu": sum(s["doc"]["chu"] for s in sach if s["doc"]), "phieu": t["so_phieu"], "ty_le_khop": t["ty_le_khop"], "diem": diem}
     sach.sort(key=lambda s: (mon_keys.index(s["mon"]), LOP.index(s["lop"])))
     nhom = [{"key": g["key"], "ten": g["ten"], "glyph": g["glyph"], "ghi": g.get("ghi"),
              "muc": [{"ten": m["ten"], "phu": m.get("phu"), "ghi": m.get("ghi"), "url": m.get("url")} for m in g["muc"]]}
             for g in khac["nhom"]]
     return {"cap_nhat": str(works["access_date"]), "mon": [{"key": k, "ten": t} for k, t in MON if any(s["mon"] == k for s in sach)],
-            "sach": sach, "nhom": nhom}
+            "doc": doc, "sach": sach, "nhom": nhom}
 
 
 def dumps(doc: dict) -> str:

@@ -1,10 +1,11 @@
 "use strict";
 /* Trang "Về KHK": giới thiệu ngắn và toàn bộ nguồn, chia nhóm.
-   Dữ liệu ở nguon.json, sinh từ sources/works.yaml và web/nguon_khac.yaml (web/tools/gen_nguon.py). Không gõ tay nguồn ở đây. */
+   Dữ liệu ở nguon.json, sinh từ sổ nguồn, sổ sách đã đọc và sổ đối chiếu (web/tools/gen_nguon.py). Không gõ tay nguồn ở đây. */
 
 const VK_WAY = [
   ["源", "Theo sách cổ", "Phép tính lấy từ nguyên văn, ghi rõ sách nào, quyển nào."],
-  ["校", "Kiểm chéo", "Tính lại bằng tay, rồi so với các thư viện độc lập."],
+  ["讀", "Đọc hết sách", "Đọc từng quyển, chép câu nguyên văn, so lại từng chữ với bản gốc."],
+  ["校", "Kiểm chéo", "So nhiều sách với nhau, theo cách đa số sách cùng chép."],
   ["異", "Ghi chỗ khác nhau", "Sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào."],
   ["慎", "Không phán", "Chỉ lập bảng và giải nghĩa từng chữ. Không đoán tương lai."],
 ];
@@ -13,6 +14,8 @@ let vkData = null;
 
 const VK_LOP = { trich: "Đang trích", so: "Trong sổ nguồn" };
 const VK_NOI = { ws: "Wikisource", wp: "Wikipedia" };
+const VK_DOC = { toan_bo: "Đã đọc", doan: "Đọc đoạn liên quan" };
+const vkNum = (n) => n.toLocaleString("vi-VN");
 
 // Một dòng sách: chữ Hán, tên Việt, người soạn. Có trang công khai thì cả dòng là đường dẫn.
 function vkBook(s) {
@@ -22,7 +25,8 @@ function vkBook(s) {
   // Sách thư mục: nơi xem nằm ngay sau tên người soạn cho dòng gọn; sách đang trích và trong sổ có thêm dòng nhãn.
   const body = [
     h("span", { class: "vk-name" }, h("b", { class: "vk-han", lang: "zh-Hant" }, s.han), h("span", {}, s.vi)),
-    h("small", { class: "vk-by" }, s.soan, tag ? null : [" · ", src]),
+    h("small", { class: "vk-by" }, s.soan, tag ? null : [" · ", src],
+      s.doc ? h("span", { class: `vk-read ${s.doc.cach}`, title: `${vkNum(s.doc.chu)} chữ, ${vkNum(s.doc.phieu)} câu trích` }, VK_DOC[s.doc.cach]) : null),
     tag ? h("span", { class: "vk-meta" }, h("span", { class: `vk-tag ${s.lop}` }, tag), src) : null,
   ];
   return h("li", { class: `vk-row lop-${s.lop}` }, s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, body) : h("div", {}, body));
@@ -31,7 +35,7 @@ function vkBook(s) {
 function vkBooks(d) {
   const list = h("div", { class: "vk-books" });
   const pills = h("div", { class: "vk-pills", role: "group", "aria-label": "Lọc sách" });
-  const pick = (key) => d.sach.filter((s) => !key || (key === "trich" ? s.lop === "trich" : s.mon === key));
+  const pick = (key) => d.sach.filter((s) => !key || (key === "trich" ? s.lop === "trich" : key === "doc" ? !!s.doc : s.mon === key));
   const draw = (key) => {
     for (const b of pills.children) b.setAttribute("aria-pressed", String(b.dataset.key === key));
     const rows = pick(key);
@@ -41,13 +45,14 @@ function vkBooks(d) {
     }));
   };
   const pill = (key, ten) => h("button", { type: "button", class: "vk-pill", "data-key": key, onclick: () => draw(key) }, ten, h("small", {}, String(pick(key).length)));
-  pills.append(pill("", "Tất cả"), pill("trich", "Đang trích"), ...d.mon.map((m) => pill(m.key, m.ten.split(/[,:]/)[0])));
+  pills.append(pill("", "Tất cả"), pill("trich", "Đang trích"), pill("doc", "Đã đọc"), ...d.mon.map((m) => pill(m.key, m.ten.split(/[,:]/)[0])));
   draw("");
   return h("section", { class: "vk-sec" },
     h("h3", { class: "serif" }, "Thư tịch", h("small", {}, `${d.sach.length} bộ`)),
     h("p", { class: "hint vk-legend" },
       h("span", { class: "vk-tag trich" }, "Đang trích"), " phép tính lấy thẳng từ sách này. ",
-      h("span", { class: "vk-tag so" }, "Trong sổ nguồn"), " đã ghi sổ, chờ đối chiếu. Các sách còn lại là kinh điển của từng môn, để tra và đối chiếu về sau."),
+      h("span", { class: "vk-tag so" }, "Trong sổ nguồn"), " đã ghi sổ. ",
+      h("span", { class: "vk-read toan_bo" }, "Đã đọc"), " đọc hết, chép câu nguyên văn để đối chiếu."),
     pills, list);
 }
 
@@ -64,15 +69,15 @@ function vkGroup(g) {
 }
 
 function vkDraw(d) {
-  const used = d.sach.filter((s) => s.lop === "trich").length;
-  const tools = (d.nhom.find((g) => g.key === "doi_chieu") || { muc: [] }).muc.length;
+  const r = d.doc;
   const stat = (n, label) => h("div", { class: "card vk-stat" }, h("b", { class: "serif" }, String(n)), h("span", {}, label));
   $("result").replaceChildren(
-    h("div", { class: "vk-stats" }, stat(d.sach.length, "bộ sách trong thư tịch"), stat(used, "bộ đang trích trực tiếp"), stat(d.mon.length, "nhóm môn"), stat(tools, "công cụ đối chiếu")),
+    h("div", { class: "vk-stats" }, stat(`${r.bo}/${d.sach.length}`, "bộ sách đã đọc"), stat(`${(r.chu / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu`, "chữ Hán đã đọc"),
+      stat(vkNum(r.phieu), "câu trích nguyên văn"), stat(r.diem, "điểm đối chiếu nhiều sách")),
     h("section", { class: "card vk-way", "aria-label": "Cách làm" }, VK_WAY.map(([g, t, s]) =>
       h("div", { class: "vk-way-item" }, h("span", { class: "glyph", "aria-hidden": "true" }, g), h("div", {}, h("strong", { class: "serif" }, t), h("p", {}, s))))),
     vkBooks(d), ...d.nhom.map(vkGroup),
-    h("p", { class: "hint vk-end" }, `Sổ nguồn kiểm ngày ${d.cap_nhat.split("-").reverse().join("/")}. Kết quả chỉ để tham khảo.`));
+    h("p", { class: "hint vk-end" }, `Đọc sách ngày ${r.ngay.split("-").reverse().join("/")}, ${(r.ty_le_khop * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })}% câu trích khớp từng chữ với bản gốc. Sổ nguồn kiểm ngày ${d.cap_nhat.split("-").reverse().join("/")}. Kết quả chỉ để tham khảo.`));
 }
 
 function showVeKhk() {
