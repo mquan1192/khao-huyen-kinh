@@ -28,3 +28,12 @@ Danh mục các bộ cổ thư mà KHK dựa vào hoặc định dựa vào. N�
 Lịch thiên văn, thư viện đối chiếu và sách Việt ghi ở `web/nguon_khac.yaml`; trang "Về KHK" của web đọc từ `web/static/nguon.json` (sinh bằng `python web/tools/gen_nguon.py --write`, gộp cả `works.yaml`).
 
 Mã nguồn mở đã xem để tham khảo theo yêu cầu của chủ nhà (KHK là nền, chỉ học phần hay, không lấy làm nguồn quy tắc): `FANzR-arch/Numerologist_skills`, `Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology`, `hhszzzz/taibu`.
+
+## Thư mục kinh điển (`thu_muc.yaml`)
+
+Khác `works.yaml`: đây là sách nền và sách hay được dẫn của từng môn mà KHK **chưa** trích vào phép tính. Trang "Về KHK" hiện chúng cùng sổ nguồn nhưng không gắn nhãn "Đang trích" hay "Trong sổ nguồn".
+
+- Chỉ ghi sách có trang riêng trên zh.wikisource (`ws`) hoặc zh.wikipedia (`wp`) đã mở kiểm. Sách có tiếng mà chưa kiểm được trang nào thì không ghi.
+- Người soạn ghi theo lối thường dẫn; chỗ chỉ đề tên thì viết "Đề…", "Tương truyền…".
+- Kiểm: `python sources/tools/check_thu_muc.py` (thêm `--online` để mở lại từng trang).
+- Khi một sách bắt đầu được trích vào skill, chuyển nó sang `works.yaml` (đủ trường, có bản đã kiểm) và xóa khỏi thư mục.
