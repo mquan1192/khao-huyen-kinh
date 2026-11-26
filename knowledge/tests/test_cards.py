@@ -20,7 +20,7 @@ def test_cards_valid():
 
 def test_keys_are_terms_the_clis_emit():
     tuvi_terms = set(tuvi_cli.STAR_VI) | {"化祿", "化權", "化科", "化忌"}
-    bazi_terms = set(bat_tu_cli.TEN_GOD_VI) | {"陽刃", "月令", "大運"}
+    bazi_terms = set(bat_tu_cli.TEN_GOD_VI) | {"陽刃", "月令", "大運"} | set("甲乙丙丁戊己庚辛壬癸")
     for c in C.load()["cards"]:
         terms = tuvi_terms if c["mon"] == "tu_vi" else bazi_terms
         assert set(c["keys"]) <= terms, c["id"]

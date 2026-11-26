@@ -77,7 +77,14 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
   - trường sinh của nhật chủ trên bốn chi: 94.768/94.768 lượt, ngày thật 1950 đến 2050
   - ca kiểm `test_cross_check_lunar_python` tự bỏ qua khi máy không cài thư viện.
 - Hợp xung hình hại và 14 thần sát: không có thư viện ngoài để so. Kiểm bằng ca lấy từ chính ví dụ trong sách (vd 「如甲子人禄在寅，辰为金舆」, 「如辛丑人得庚寅，寅为丑孤辰」) và đếm tay.
-- Chưa an vì bản chép không đủ: Thiên Đức, Văn Xương, Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
+- Chưa an vì bản chép không đủ: Văn Xương, Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
+
+**Đối chiếu chéo chín bộ sách ngày 2026-11-26** (`sources/doi_chieu.yaml`, bản đọc `docs/DOI_CHIEU_SACH.md`)
+- Sách dùng: 淵海子平, 三命通會, 神峰通考, 滴天髓, 滴天髓闡微, 李虛中命書, 珞琭子三命消息賦註, 玉照定真經, cùng 協紀辨方書, 星學大成, 張果星宗 ở các bảng thần sát dùng chung.
+- 10 điểm: Thiên Ất, can tàng, Lộc, Dương Nhận, trường sinh của Thổ, can âm đi nghịch, Thiên Đức, Nguyệt Đức, các sao theo tam hợp, tuổi vào vận.
+- Kết quả: cả 10 điểm, cách KHK đang dùng là cách nhiều sách nhất hoặc cách có lý do suy luận rõ; không phải đổi phép tính nào.
+- Thêm mới: Thiên Đức (bốn sách chép trùng nhau), nâng số thần sát lên 15.
+- Hai điểm số phiếu ngang nhau (Dương Nhận của can âm, trường sinh của Thổ) được quyết bằng suy luận, lý do ghi trong bảng.
 
 ## Tử Vi (`skills/khk-tu-vi`)
 

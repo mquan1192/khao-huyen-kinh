@@ -4,8 +4,11 @@ Nằm ngoài gói engine niêm phong. Mọi bảng dưới đây chép theo 三�
 bản chép zh.wikisource (chữ giản thể, đọc ngày 2026-11-25). Câu trích trong SOURCES giữ nguyên chữ của bản chép,
 kể cả chỗ bản chép lẫn 已/巳/己. Chỉ nêu dữ kiện "an ở đâu", không phán cát hung.
 
-Chưa an (bản chép không đủ bảng hoặc dị bản chưa đối được): Thiên Đức (chỉ nêu 4 tháng đầu), Văn Xương
-(bài "文昌贵" trong bản chép hỏng chữ), Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
+Thiên Đức: 三命通會 chỉ nêu 4 tháng đầu, nên bảng đủ 12 tháng lấy theo 神峰通考, 星學大成 và 協紀辨方書 卷五
+(ba sách trùng nhau, trùng cả 4 tháng của 三命通會). Bảng đối chiếu giữa các sách: sources/doi_chieu.yaml.
+
+Chưa an (bản chép không đủ bảng hoặc dị bản chưa đối được): Văn Xương (bài "文昌贵" trong bản chép hỏng chữ),
+Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
 """
 from __future__ import annotations
 
@@ -59,6 +62,17 @@ SOURCES = {
     "qua_tu": {"section": "卷三 论孤辰寡宿", "text": "如亥子丑逐方三位，进前一辰见寅为孤，退后一辰见戌为寡"},
     "nguyet_duc": {"section": "卷三 论天月德",
                    "text": "申子辰会酉出，庚入垣于壬；亥卯未会干出，丙入垣于甲；寅午戌会卯出，甲入垣于丙；巳酉丑会子出，壬入垣于庚"},
+    "thien_duc": {"source_id": "shenfeng_tongkao", "section": "神峰通考 (论女命); 星學大成 卷一 論天德貴人歌; 協紀辨方書 卷五 天德",
+                  "text": "天德贵人，正丁二坤，三壬四辛，五乾六甲，七癸八寅，九丙十乙，子巽丑庚之例",
+                  "note": "Tháng Mão, Ngọ, Dậu, Tý sách ghi quẻ 坤 乾 艮 巽; trên lá số xét chi Thân, Hợi, Dần, Tỵ "
+                          "(神峰通考: 「二月生见申字 … 五月生见亥字 … 八月生见寅字」)."},
+}
+
+# Số sách theo từng cách ở các điểm có dị bản (chi tiết và câu trích: sources/doi_chieu.yaml, docs/DOI_CHIEU_SACH.md).
+DOI_CHIEU = {
+    "thien_at": "bt_thien_at", "loc": "bt_loc", "duong_nhan": "bt_duong_nhan", "truong_sinh": "bt_truong_sinh_tho",
+    "thien_duc": "bt_thien_duc", "nguyet_duc": "bt_nguyet_duc", "dich_ma": "bt_sao_tam_hop", "ham_tri": "bt_sao_tam_hop",
+    "kiep_sat": "bt_sao_tam_hop",
 }
 
 # --------------------------------------------------------------------------- nạp âm
@@ -208,6 +222,8 @@ def relations_with(key: str, ganzhi: str, pillars: dict[str, dict[str, str]]) ->
 
 _LOC = dict(zip(STEMS, "寅卯巳午巳午申酉亥子"))
 _THIEN_AT = {"甲": "丑未", "戊": "丑未", "庚": "丑未", "乙": "子申", "己": "子申", "丙": "亥酉", "丁": "亥酉", "壬": "卯巳", "癸": "卯巳", "辛": "午寅"}
+# Theo chi tháng. Chữ là can thì xét can bốn trụ, chữ là chi (bốn tháng giữa mùa: 坤 乾 艮 巽) thì xét chi bốn trụ.
+_THIEN_DUC = {"寅": "丁", "卯": "申", "辰": "壬", "巳": "辛", "午": "亥", "未": "甲", "申": "癸", "酉": "寅", "戌": "丙", "亥": "乙", "子": "巳", "丑": "庚"}
 _NGUYET_DUC = {"寅": "丙", "午": "丙", "戌": "丙", "申": "壬", "子": "壬", "辰": "壬", "亥": "甲", "卯": "甲", "未": "甲", "巳": "庚", "酉": "庚", "丑": "庚"}
 _CUC = {c: g for g in _TAM_HOP for c in g}                      # chi -> bộ tam hợp chứa nó
 _PHUONG = {c: g for g in ("亥子丑", "寅卯辰", "巳午未", "申酉戌") for c in g}  # chi -> phương
@@ -228,7 +244,7 @@ _NAMES = {
     "thien_at": ("天乙貴人", "Thiên Ất Quý Nhân"), "loc": ("祿", "Lộc"), "duong_nhan": ("羊刃", "Dương Nhận"), "kim_du": ("金輿", "Kim Dư"),
     "dich_ma": ("驛馬", "Dịch Mã"), "tuong_tinh": ("將星", "Tướng Tinh"), "hoa_cai": ("華蓋", "Hoa Cái"), "ham_tri": ("咸池", "Hàm Trì (Đào Hoa)"),
     "kiep_sat": ("劫煞", "Kiếp Sát"), "vong_than": ("亡神", "Vong Thần"), "co_than": ("孤辰", "Cô Thần"), "qua_tu": ("寡宿", "Quả Tú"),
-    "nguyet_duc": ("月德", "Nguyệt Đức"), "khong_vong": ("空亡", "Không Vong"), "triet_lo": ("截路空亡", "Triệt Lộ Không Vong"),
+    "thien_duc": ("天德", "Thiên Đức"), "nguyet_duc": ("月德", "Nguyệt Đức"), "khong_vong": ("空亡", "Không Vong"), "triet_lo": ("截路空亡", "Triệt Lộ Không Vong"),
 }
 _BASIS_VI = {"day_stem": "theo can ngày", "year_stem": "theo can năm", "day_branch": "theo chi ngày", "year_branch": "theo chi năm",
              "month_branch": "theo chi tháng", "day_pillar": "theo tuần của trụ ngày", "year_pillar": "theo tuần của trụ năm"}
@@ -252,6 +268,8 @@ def than_sat_targets(pillars: dict[str, dict[str, str]]) -> list[dict[str, Any]]
     phuong = _PHUONG[P["year"]["branch"]]
     rows.append(("co_than", "year_branch", "branch", [_next(phuong[2], 1)]))
     rows.append(("qua_tu", "year_branch", "branch", [_next(phuong[0], -1)]))
+    td = _THIEN_DUC[P["month"]["branch"]]
+    rows.append(("thien_duc", "month_branch", "stem" if td in STEMS else "branch", [td]))
     rows.append(("nguyet_duc", "month_branch", "stem", [_NGUYET_DUC[P["month"]["branch"]]]))
     rows.append(("khong_vong", "day_pillar", "branch", tuan_khong(P["day"]["stem"] + P["day"]["branch"])["void"]))
     rows.append(("khong_vong", "year_pillar", "branch", tuan_khong(P["year"]["stem"] + P["year"]["branch"])["void"]))
@@ -261,8 +279,11 @@ def than_sat_targets(pillars: dict[str, dict[str, str]]) -> list[dict[str, Any]]
         han, vi = _NAMES[sid]
         src = SOURCES[_SRC_KEY.get(sid, sid)]
         vis = [_s(t) if on == "stem" else _b(t) for t in targets]
-        out.append({"id": sid, "han": han, "vi": vi, "basis": basis, "basis_vi": _BASIS_VI[basis], "on": on,
-                    "targets": targets, "targets_vi": vis, "source": {"source_id": SOURCE_ID, **src}})
+        row = {"id": sid, "han": han, "vi": vi, "basis": basis, "basis_vi": _BASIS_VI[basis], "on": on,
+               "targets": targets, "targets_vi": vis, "source": {"source_id": SOURCE_ID, **src}}
+        if sid in DOI_CHIEU:
+            row["doi_chieu"] = DOI_CHIEU[sid]
+        out.append(row)
     return out
 
 
@@ -309,10 +330,16 @@ def enrich(pillars: dict[str, dict[str, str]]) -> dict[str, Any]:
     return {"profile": PROFILE_ID, "pillars": per,
             "tuan_khong": {"day": day_void, "year": year_void},
             "relations": relations(pillars), "than_sat": than_sat(pillars),
-            "not_placed": ["Thiên Đức", "Văn Xương", "Học Đường", "Từ Quán", "Thái Cực", "Tam Kỳ", "Nguyên Thần", "Thiên La Địa Võng"],
-            "variants": ["Trường sinh: theo 'hỏa thổ đồng cung' (Mậu theo Bính, Kỷ theo Đinh); có sách cho Thổ theo Thủy.",
-                         "Can âm đi nghịch (阳生阴死); có phái cho can âm đi cùng chiều can dương.",
-                         "Dương Nhận: chỉ an cho năm can dương theo lời dẫn Tử Bình; bản văn còn nêu thuyết can âm có nhận ở Thìn Mùi Tuất Sửu.",
+            "not_placed": ["Văn Xương", "Học Đường", "Từ Quán", "Thái Cực", "Tam Kỳ", "Nguyên Thần", "Thiên La Địa Võng"],
+            "variants": ["Trường sinh: Mậu theo Bính (sinh ở Dần), Kỷ theo Đinh (sinh ở Dậu), khớp với Lộc của Mậu ở Tỵ, Kỷ ở Ngọ mà mọi sách đều chép. "
+                         "Câu 水土长生居申 (Thổ theo Thủy, sinh ở Thân) trong 神峰通考, 玉照定真經 nói về hành Thổ, không phải can Mậu Kỷ.",
+                         "Can âm đi nghịch (阳生阴死) theo 三命通會, 淵海子平, 神峰通考. 滴天髓 dặn 「陽生陰死，其論勿執」: "
+                         "đừng lấy riêng chữ Tử, Tuyệt của can âm mà kết luận là yếu.",
+                         "Dương Nhận: chỉ an cho năm can dương theo phép Tử Bình (三命通會, 神峰通考). Phép cũ và 張果星宗 cho can âm "
+                         "có Âm Nhận ở Thìn, Mùi, Tuất, Sửu.",
                          "Tam hợp chỉ tính khi đủ ba chi (若三字缺一则化不成局); không báo bán hợp.",
-                         "Thiên Ất: theo thuyết Giáp Mậu Canh ở Sửu Mùi; có bản để Canh Tân ở Ngọ Dần."],
+                         "Thiên Ất: Giáp Mậu Canh ở Sửu Mùi, Tân ở Dần Ngọ theo bốn sách (三命通會, 協紀辨方書, 張果星宗, 星學大成). "
+                         "Bài vè trong 神峰通考 để Canh Tân ở Dần Ngọ.",
+                         "Thiên Đức: tháng Tý ở Tỵ (巽) theo bốn sách; một chỗ trong 神峰通考 ghi Tý, ngờ chép nhầm."],
+            "doi_chieu": "sources/doi_chieu.yaml",
             "source": {"source_id": SOURCE_ID, "edition": "zh.wikisource, chữ giản thể", "sections": SOURCES}}

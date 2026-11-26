@@ -7,7 +7,7 @@ description: Lập và giải thích lá số Bát Tự (Tứ Trụ, Tử Bình)
 
 Lớp dùng của Khảo Huyền Kinh cho Bát Tự. Lịch lấy từ `skills/khk-lich`; thập thần, nguyệt lệnh, cường nhược, đại vận, hành vận gọi đúng operator Run22504–28104 (kiểm sha256 trước khi nạp).
 
-Nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại và 14 thần sát do `scripts/bo_sung.py` tính theo Tam Mệnh Thông Hội quyển 1 đến 3 (ngoài engine niêm phong, có câu trích trong `ruleset.bo_sung.source`).
+Nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại và 15 thần sát do `scripts/bo_sung.py` tính theo Tam Mệnh Thông Hội quyển 1 đến 3 (ngoài engine niêm phong, có câu trích trong `ruleset.bo_sung.source`). Những chỗ các sách chép khác nhau (Thiên Ất, Dương Nhận, trường sinh của Thổ, Thiên Đức...) đã đối chiếu chín bộ sách, lấy cách nhiều sách trùng nhất: `docs/DOI_CHIEU_SACH.md`.
 
 Đọc khi cần:
 - `references/intake.md`: hỏi gì trước khi lập.

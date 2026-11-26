@@ -85,6 +85,15 @@
    "dung": true
   },
   {
+   "han": "神峰通考",
+   "vi": "Thần Phong Thông Khảo",
+   "mon": "bat_tu",
+   "soan": "Minh Trương Nam (張楠)",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/神峰通考",
+   "dung": true
+  },
+  {
    "han": "子平真詮",
    "vi": "Tử Bình Chân Thuyên",
    "mon": "bat_tu",
@@ -118,15 +127,6 @@
    "soan": "Thanh Dư Xuân Đài (余春台) biên lại từ Lan Giang Võng (欄江網)",
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/穷通宝鉴",
-   "dung": false
-  },
-  {
-   "han": "神峰通考",
-   "vi": "Thần Phong Thông Khảo",
-   "mon": "bat_tu",
-   "soan": "Minh Trương Nam (張楠)",
-   "ban": "co",
-   "url": "https://zh.wikisource.org/wiki/神峰通考",
    "dung": false
   },
   {
@@ -269,8 +269,8 @@
    "vi": "Quả Lão Tinh Tông",
    "mon": "that_chinh",
    "soan": "Đề Đường Trương Quả (張果)",
-   "ban": "chua_tim_duoc",
-   "url": null,
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/張果星宗",
    "dung": false
   }
  ],

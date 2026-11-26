@@ -76,6 +76,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "神峰通考", url: "https://zh.wikisource.org/wiki/神峰通考"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Skill Bát Tự lấy bảng Thiên Đức đủ 12 tháng từ sách này (trùng 星學大成 và 協紀辨方書); dùng đối chiếu ở sources/doi_chieu.yaml."
   - id: li_xuzhong_mingshu
     han: 李虛中命書
     vi: Lý Hư Trung Mệnh Thư
@@ -159,6 +160,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "卜筮正宗（河潞武子龄校本）", url: "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）", note: "mới có phần đầu"}
     status: PUBLIC_TRANSCRIPTION_PARTIAL
+    note: "Kiểm lại 2026-11-26: trang mục lục liệt kê 14 quyển nhưng mới chỉ có trang 卷前 (bài tựa); chưa quyển nào có chữ, nên chưa đối chiếu được quy tắc nào."
   - id: huozhulin
     han: 火珠林
     vi: Hỏa Châu Lâm
@@ -207,9 +209,11 @@ works:
     mon: that_chinh
     attribution: {text: "Đề Đường Trương Quả (張果)", confidence: traditional}
     roadmap: GD6
-    match: [果老星宗]
-    editions: []
-    status: SOURCE_NOT_LOCATED_PUBLIC
+    match: [果老星宗, 張果星宗]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "張果星宗", url: "https://zh.wikisource.org/wiki/張果星宗", note: "chữ giản thể, không ghi chép từ bản nào"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Tìm được ngày 2026-11-26 dưới tên 張果星宗 (tên bộ này trong Cổ Kim Đồ Thư Tập Thành). Trang không có phần đầu trang và không ghi bản gốc, nên chỉ dùng làm một phiếu khi đối chiếu (sources/doi_chieu.yaml), chưa lấy làm nguồn duy nhất cho quy tắc nào."
   - id: taiyi_jinjing
     han: 太乙金鏡式經
     vi: Thái Ất Kim Kính Thức Kinh
