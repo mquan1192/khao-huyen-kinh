@@ -244,6 +244,25 @@ items:
     khk: A
     change: none
     ly_do: Các sách đã đọc đều chép như nhau, không có dị bản.
+  - id: bt_nguyet_duc_hop
+    mon: bat_tu
+    ten: Nguyệt Đức Hợp (月德合)
+    hoi: Nguyệt Đức Hợp của mười hai tháng ở can nào?
+    khk_ref: skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)
+    readings:
+      - key: A
+        value: Dần Ngọ Tuất ở Tân; Thân Tý Thìn ở Đinh; Hợi Mão Mùi ở Kỷ; Tỵ Dậu Sửu ở Ất
+        votes:
+          - {source_id: sanming_tonghui, page: 三命通會/卷三, quote: "月备合，如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。", note: "月备合 là chữ chép nhầm của 月德合."}
+          - {source_id: wuxing_jingji, page: "五行精紀", quote: "正月丁为天德，丙为月德，辛为月合，壬为月空。", note: "Nguyệt Đức Hợp gọi là 月合."}
+          - {source_id: yuzhao_dingzhen, page: "玉照定真經 (四庫全書本)", quote: "寅午戌丙辛月合月德亥夘未甲巳德合申子辰丁壬徳合巳酉丑乙庚徳合", note: "巳 (亥夘未甲巳德合) đúng là 己; 夘 là 卯."}
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷3", quote: "厯例曰月德合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙", note: "巳 đúng là 己."}
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷05", quote: "歴例曰月徳合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙", note: "Chép lại 星厯考原, cùng dẫn 厯例; 巳 đúng là 己."}
+          - {source_id: yuxiaji, page: "玉匣記", quote: "正月辛，二月己，三月丁，四月乙，五月辛，六月已，七月丁，", note: "已 đúng là 己."}
+    chon: A
+    khk: A
+    change: added
+    ly_do: "Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào bo_sung.py (_NGUYET_DUC_HOP), chỉ nêu vị trí, không phán cát hung."
   - id: bt_sao_tam_hop
     mon: bat_tu
     ten: Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)
@@ -500,7 +519,7 @@ items:
     mon: ky_mon
     ten: Lục nghi kích hình (六儀擊刑)
     hoi: "Sáu nghi tới cung nào thì gọi là kích hình?"
-    khk_ref: "KHK chưa có. skills/khk-tam-thuc/scripts/khk_qimen.py (SONG_PATTERNS) chỉ có các cách thiên can trên địa can như 刑格 庚加己; artifact/ENGINE/**/QIMEN/*.py không có "
+    khk_ref: "skills/khk-tam-thuc/scripts/khk_qimen.py (LIUYI_JIXING; patterns của từng cung có key 六儀擊刑)"
     readings:
       - key: A
         value: "甲子 (戊) tới cung 3, 甲戌 (己) cung 2, 甲申 (庚) cung 8, 甲午 (辛) cung 9, 甲辰 (壬) cung 4, 甲寅 (癸) cung 4"
@@ -511,9 +530,9 @@ items:
           - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷35", quote: "六儀擊刑何太凶甲子直符愁向東戌刑在未申刑虎寅己辰辰午刑午", note: "Chép bài ca, không tính phiếu riêng."}
           - {source_id: taibai_yinjing, page: "太白陰經/卷九", quote: "假令陽遁甲子，天蓬爲直符，加卯時爲擊刑，謂子卯刑，故也。", note: "Chỉ nêu một ví dụ 甲子 gặp 卯 rồi liệt kê tam hình (辰午酉亥四位自刑)"}
     chon: A
-    khk: none
-    change: open
-    ly_do: "Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK chưa tính điểm này (khk_qimen.py mới có 刑格 庚加己); việc thêm vào mã để ở lần sau."
+    khk: A
+    change: added
+    ly_do: "Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK đã thêm điểm này vào khk_qimen.py (LIUYI_JIXING), chỉ gọi tên cách khi can nghi đang làm trực phù rơi đúng cung, không phán tốt xấu."
   - id: km_bat_than
     mon: ky_mon
     ten: Tên tám thần (八神)

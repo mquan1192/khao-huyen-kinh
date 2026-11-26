@@ -154,3 +154,16 @@ def test_quai_than_is_reported_with_both_books():
     assert q["branch"] == "戌" and q["lines"] == [l["line"] for l in r["main"]["lines"] if l["branch"] == "戌"]
     assert q["source"]["source_id"] == "huozhulin" and q["variant"]["source_id"] == "zengshan_buyi"
     assert "không nghiệm" in C.render_text(r)
+
+
+def test_najia_note_names_old_books_and_keeps_code():
+    """doi_chieu/nap_giap.md: bảng nạp giáp được 10 sách cổ xác nhận; hào hai, ba chỉ 增刪卜易 nêu trực tiếp."""
+    note = C.NAJIA_EDITORIAL_LAYER_NOTE
+    assert note.startswith("NAJIA_EDITORIAL_LAYER:")
+    assert sum(b in note for b in ("御定星厯考原", "欽定協紀辨方書", "易學啟蒙通釋", "易通變", "增刪卜易", "遁甲演義",
+                                   "靈城精義", "天原發微", "催官篇", "三命通會")) == 10
+    assert "10 sách" in note and "ghi chú nguồn" in note and "hào hai, hào ba chỉ 增刪卜易" in note
+    assert "lấy từ phần người chép" not in note, "lời cũ nói bảng chỉ lấy từ phần người chép thêm"
+    r = C.run({"question": "q", "month_branch": "子", "day_ganzhi": "甲子", "lines": [7] * 6})
+    if r["main"]["profiles"]["najia_witness"] == "LATER_EDITORIAL_ADDITION":
+        assert note in r["warnings"]

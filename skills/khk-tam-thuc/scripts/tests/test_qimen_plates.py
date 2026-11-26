@@ -134,3 +134,44 @@ def test_juan1_three_qi_walk_yang1(core):
         assert bp[door[1]]["door"] == door[0]
         for stem, p in pos.items():
             assert stem in bp[p]["heaven_stems"], (hour, stem, p)
+
+
+def test_liuyi_jixing_table_is_book_table_a():
+    # doi_chieu/luc_nghi_kich_hinh.md, cách A: 甲子戊 3, 甲戌己 2, 甲申庚 8, 甲午辛 9, 甲辰壬 4, 甲寅癸 4
+    assert {s: (x, p) for s, (x, _, p) in Q.LIUYI_JIXING.items()} == {
+        "戊": ("甲子", 3), "己": ("甲戌", 2), "庚": ("甲申", 8), "辛": ("甲午", 9), "壬": ("甲辰", 4), "癸": ("甲寅", 4)}
+
+
+def test_liuyi_jixing_named_exactly_when_zhifu_stem_in_its_palace(core):
+    seen = set()
+    for dun in ("YANG", "YIN"):
+        for ju in range(1, 10):
+            for h in range(60):
+                r = Q.plates(dun, ju, h, core.earth_plate(dun, ju), core.STARS, core.DOORS)
+                for x in r["palaces"]:
+                    if x["palace"] == 5:
+                        continue
+                    named = [d for d in x["patterns"] if d["key"] == "六儀擊刑"]
+                    lead = Q.XUN_YI[h - h % 10]      # nghi của tuần giờ, tức can của trực phù (sách: 甲子直符加三宮)
+                    expect = [s for s in x["heaven_stems"] if s == lead and Q.LIUYI_JIXING[s][2] == x["palace"]]
+                    assert [d["heaven"] for d in named] == expect
+                    seen.update(expect)
+                    for d in named:  # chỉ gọi tên: không có trường phán tốt xấu
+                        assert set(d) == {"key", "vi", "heaven"}
+    assert seen == set(Q.LIUYI_JIXING)  # cả sáu trường hợp đều xuất hiện ở đâu đó
+
+
+def test_liuyi_jixing_label_and_other_patterns_unchanged(core):
+    # 陽遁一局 丙寅時: 戊 ở cung 8 (青龍返首), không phải cung 3 nên không kích hình
+    r = plates(core, "YANG", 1, "丙寅")
+    assert [d["key"] for d in r["by_palace"][8]["patterns"]] == ["龍返首"]
+    # tìm một bàn có 戊 ở cung 3 và kiểm nhãn
+    for h in range(60):
+        r = Q.plates("YANG", 1, h, core.earth_plate("YANG", 1), core.STARS, core.DOORS)
+        named = [d for d in r["by_palace"][3]["patterns"] if d["key"] == "六儀擊刑"]
+        if named:
+            assert h < 10 and "戊" in r["by_palace"][3]["heaven_stems"]      # chỉ trong tuần 甲子, khi 戊 là can của trực phù
+            d = named[0]
+            assert d["vi"] == "Lục nghi kích hình (六儀擊刑): 戊 (Giáp Tý) tới cung 3"
+            return
+    raise AssertionError("không tìm thấy bàn có trực phù 戊 tới cung 3")

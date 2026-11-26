@@ -30,6 +30,13 @@ import khk_dich as D  # noqa: E402
 import khk_lich as L  # noqa: E402
 
 SCHEMA = "KHK_LUC_HAO_CLI_V1"
+# Ghi chú nguồn (không phải cảnh báo lỗi): bảng nạp giáp do người chép Wikisource thêm vào đầu sách, nhưng được 10 sách cổ xác nhận
+# (doi_chieu/nap_giap.md; nạp can đủ 8 quẻ và nạp chi hào sơ nhiều sách, nạp chi đủ 6 hào chỉ 增刪卜易).
+NAJIA_EDITORIAL_LAYER_NOTE = (
+    "NAJIA_EDITORIAL_LAYER: ghi chú nguồn, không phải lỗi. Bảng nạp giáp trong engine do người chép Wikisource thêm vào đầu sách, "
+    "đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi), và được 10 sách cổ xác nhận: 御定星厯考原, 欽定協紀辨方書, "
+    "易學啟蒙通釋, 易通變, 增刪卜易, 遁甲演義, 靈城精義, 天原發微, 催官篇, 三命通會. "
+    "Riêng địa chi của hào hai, hào ba chỉ 增刪卜易 nêu trực tiếp")
 # 動變章第七: 「○」爲陽動則變「⚋」，「ㄨ」爲陰動則變「⚊」.
 LINE_VALUES = {
     "6": (0, True), "7": (1, False), "8": (0, False), "9": (1, True),
@@ -224,8 +231,7 @@ def build(raw: dict[str, Any], engine_dir: str | None = None) -> dict[str, Any]:
         warnings.append("USEFUL_NOT_CHOSEN: chưa chọn dụng thần; muốn luận quẻ thì cần hỏi lại người gieo")
 
     if main["profiles"]["najia_witness"] == "LATER_EDITORIAL_ADDITION":
-        warnings.append("NAJIA_EDITORIAL_LAYER: bảng nạp giáp lấy từ phần người chép Wikisource thêm vào đầu sách; "
-                        "đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi)")
+        warnings.append(NAJIA_EDITORIAL_LAYER_NOTE)
     if tc["source"] == "USER_DECLARED":
         warnings.append("TIME_CONTEXT_USER_DECLARED: nguyệt kiến và nhật thần do người gieo tự khai, KHK không tính từ lịch")
 
