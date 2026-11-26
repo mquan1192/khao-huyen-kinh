@@ -37,6 +37,6 @@ function xuatMdBar(kind, input) {
     h("div", { class: "xuat-act" },
       h("button", { type: "button", class: "small", onclick: save }, "Tải file .md"),
       h("button", { type: "button", class: "ghost small", onclick: copy }, "Chép nội dung"),
-      h("label", { class: "xuat-opt", title: "Bỏ chọn nếu app đọc của anh chị không vẽ được Mermaid; nội dung vẫn đủ ở dạng bảng." }, fig, h("span", {}, "Kèm hình vẽ Mermaid"))),
+      h("label", { class: "xuat-opt", title: "Bỏ chọn nếu app đọc không vẽ được Mermaid. Nội dung vẫn đủ ở dạng bảng." }, fig, h("span", {}, "Kèm hình vẽ Mermaid"))),
     msg);
 }

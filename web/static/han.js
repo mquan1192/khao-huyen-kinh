@@ -36,7 +36,7 @@ const HAN_GROUPS = [
     ["六", "Lục", "sáu"], ["七", "Thất", "bảy"], ["八", "Bát", "tám"], ["九", "Cửu", "chín"], ["十", "Thập", "mười"],
   ]],
   ["Tiết khí, lịch", [
-    ["日", "Nhật", "ngày; mặt trời"], ["月", "Nguyệt", "tháng; mặt trăng"], ["時", "Thời", "giờ, lúc"], ["旬", "Tuần", "tuần mười ngày"],
+    ["日", "Nhật", "ngày; Mặt Trời"], ["月", "Nguyệt", "tháng; Mặt Trăng"], ["時", "Thời", "giờ, lúc"], ["旬", "Tuần", "tuần mười ngày"],
     ["曆", "Lịch", "lịch, phép tính ngày tháng"], ["節", "Tiết", "đốt, mốc; tiết trong năm"], ["氣", "Khí", "khí, hơi"],
     ["春", "Xuân", "mùa xuân"], ["夏", "Hạ", "mùa hạ"], ["秋", "Thu", "mùa thu"], ["冬", "Đông", "mùa đông"],
     ["立", "Lập", "đứng, dựng; bắt đầu"], ["分", "Phân", "chia đôi"], ["至", "Chí", "đến, tột cùng"],
@@ -131,7 +131,7 @@ const HAN_GROUPS = [
 // Cụm có âm đọc hoặc nghĩa riêng: cụm, âm Hán Việt, nghĩa ngắn.
 const HAN_WORDS = [
   ["紫微", "Tử Vi", "sao Tử Vi; tên môn Tử Vi Đẩu Số"], ["八字", "Bát Tự", "tám chữ can chi của năm, tháng, ngày, giờ sinh"],
-  ["節氣", "Tiết Khí", "24 mốc thời tiết trong năm theo vị trí mặt trời"], ["六爻", "Lục Hào", "sáu hào của một quẻ"],
+  ["節氣", "Tiết Khí", "24 mốc thời tiết trong năm theo vị trí Mặt Trời"], ["六爻", "Lục Hào", "sáu hào của một quẻ"],
   ["梅花", "Mai Hoa", "hoa mai; tên môn Mai Hoa Dịch Số"], ["擇日", "Trạch Nhật", "chọn ngày"],
   ["三式", "Tam Thức", "ba phép thức cổ: Thái Ất, Kỳ Môn, Lục Nhâm"], ["命書", "Mệnh Thư", "sách mệnh, sổ ghi vận mệnh"],
   ["立春", "Lập Xuân", "tiết bắt đầu mùa xuân"], ["雨水", "Vũ Thủy", "khí mưa ẩm"], ["驚蟄", "Kinh Trập", "tiết sâu bọ thức dậy"],
@@ -161,7 +161,7 @@ const HAN_WORDS = [
   ["三命通會", "Tam Mệnh Thông Hội", "sách Bát Tự đời Minh"], ["增刪卜易", "Tăng San Bốc Dịch", "sách Lục Hào"],
   ["協紀辨方書", "Hiệp Kỷ Biện Phương Thư", "sách chọn ngày đời Thanh"], ["欽定協紀辨方書", "Khâm Định Hiệp Kỷ Biện Phương Thư", "sách chọn ngày đời Thanh"],
   ["梅花易數", "Mai Hoa Dịch Số", "sách Mai Hoa"],
-  ["二十八宿", "Nhị Thập Bát Tú", "28 chòm sao trên đường đi của mặt trăng, mỗi ngày một sao trực"],
+  ["二十八宿", "Nhị Thập Bát Tú", "28 chòm sao trên đường đi của Mặt Trăng, mỗi ngày một sao trực"],
   ["七政", "Thất Chính", "bảy diệu: Nhật, Nguyệt, Hỏa, Thủy, Mộc, Kim, Thổ"],
 ];
 

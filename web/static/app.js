@@ -8,6 +8,8 @@ const CHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉
 const CHI_VI = { 子: "Tý", 丑: "Sửu", 寅: "Dần", 卯: "Mão", 辰: "Thìn", 巳: "Tỵ", 午: "Ngọ", 未: "Mùi", 申: "Thân", 酉: "Dậu", 戌: "Tuất", 亥: "Hợi" };
 
 // ---------- tiện ích DOM (không dùng innerHTML với dữ liệu) ----------
+// Viết hoa chữ đầu câu: thông báo của máy chủ viết thường.
+const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -84,7 +86,7 @@ const FORMS = {
     UTC,
   ],
   "van-menh": [
-    { name: "label", label: "Tên hồ sơ", placeholder: "vd: Bố" },
+    { name: "label", label: "Tên hồ sơ", placeholder: "ví dụ: Bố" },
     { name: "calendar_type", label: "Loại lịch", type: "select", options: [["solar", "Dương lịch"], ["lunar", "Âm lịch"]] },
     { name: "birth_time", label: "Ngày giờ sinh", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
@@ -229,12 +231,12 @@ function setupPin() {
       store.set(TOKEN_KEY, pin);
       form.classList.add("opened");
       if (window.khkFx) window.khkFx.burst(form.querySelector(".emblem"), 70);
-      setTimeout(() => location.reload(), 650); // đủ lâu để thấy vòng sáng mở khoá
+      setTimeout(() => location.reload(), 650); // đủ lâu để thấy vòng sáng mở khóa
       return;
     }
     let code = "";
     try { code = ((await res.json()).error || {}).message || ""; } catch { /* bỏ qua */ }
-    msg.textContent = res && res.status === 429 ? code : "Sai mật mã.";
+    msg.textContent = res && res.status === 429 && code ? `${cap(code)}.` : "Sai mật mã.";
     input.value = ""; paint();
     form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     input.focus();
@@ -462,7 +464,7 @@ function collapseForm(custom) {
 function showError(box, r) {
   const e = r.error || {};
   box.replaceChildren(h("div", { class: "card err" },
-    h("strong", {}, "Chưa tính được"), h("p", {}, e.message || "Lỗi không rõ"), h("small", {}, e.code || ""),
+    h("strong", {}, "Chưa tính được"), h("p", {}, cap(e.message || "Lỗi không rõ")), h("small", {}, e.code || ""),
     (r.ask_user || []).length ? h("ul", {}, r.ask_user.map((q) => h("li", {}, q))) : null));
 }
 

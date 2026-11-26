@@ -277,7 +277,7 @@ function palaceWire(grid, ctx) {
   });
   for (const p of ctx.c.palaces) {
     const c = grid.querySelector(`.cung[data-chi="${"子丑寅卯辰巳午未申酉戌亥".indexOf(p.branch)}"]`);
-    if (c) { c.tabIndex = 0; c.setAttribute("aria-label", `Ô ${p.name_vi}, bấm để xem giải thích`); }
+    if (c) { c.tabIndex = 0; c.setAttribute("aria-label", `Ô ${p.name_vi}, chạm để xem giải thích`); }
   }
   grid.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cung[data-chi]")) { e.preventDefault(); e.target.click(); }
