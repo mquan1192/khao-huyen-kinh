@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 26/11/2026, 00:55 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 26/11/2026, 12:50 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,18 +8,32 @@ Cập nhật: 26/11/2026, 00:55 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `2287b4215e3ac9a2063aceda28cd5b72f932a94d` (PR #50) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/2287b4215e3a…` |
-| Đưa lên lúc | 26/11/2026, 00:54:09; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `11e8e196e530…` (PR #48, chạy từ 26/11 00:29), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `65bd082eb8cde3f2d56780db20e72a161c169cd9` (PR #60) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/65bd082eb8cd…` |
+| Đưa lên lúc | 26/11/2026, 12:44:46; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `2287b4215e3a…` (PR #50, chạy từ 26/11 00:54), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+
+Bản `65bd082` gồm 9 PR sau `2287b42`:
+
+- #52: ô "Việc khác…" ở Chọn ngày gọn theo nhóm; "Ghi chú nguồn" không in mã máy.
+- #53: trang Về KHK, giới thiệu và toàn bộ nguồn chia nhóm.
+- #54: xuất file Markdown cho lá số và quẻ Mai Hoa (API mới `POST /api/xuat-md`).
+- #55: ghi chú nguồn và lời giải viết bằng lời thường (có sửa các CLI trong `skills/`).
+- #56: màn mở đầu của logo, bố cục 2 cột ở màn rộng, Từ điển gấp nhóm.
+- #57: Bát Tự đối chiếu chéo 11 bộ sách, thêm Thiên Đức, 14 thẻ lời sách mới; Sổ vận mệnh thêm bài Trích Thiên Tủy.
+- #58: Lục Hào in quái thân; Lục Hào và Thất Chính đối chiếu thêm 3 sách.
+- #59: trang Về KHK hiện thư tịch 125 bộ trong một danh sách liền.
+- #60: Sổ vận mệnh thêm 106 thẻ Cùng Thông Bảo Giám; Thất Chính in cung theo độ 28 tú; lời quái thân Lục Hào; đối chiếu thêm 12 sách nền.
+
+Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường. `web/server.py` chỉ thêm `import xuat_md` và đường `xuat-md`.
 
 Quay lại bản trước:
 
 ```bash
-ln -sfn /opt/khk/releases/11e8e196e530fc085355e2037f0cf47f66b4465c /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/2287b4215e3ac9a2063aceda28cd5b72f932a94d /opt/khk/current && systemctl restart khk-web
 ```
 
-Các commit trên `main` sau `2287b42` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+Các commit trên `main` sau `65bd082` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Nhật ký vận hành của máy chủ (dịch vụ, cấu hình, việc bảo mật còn mở) nằm ở repo `qhome-homepage`: `docs/CURRENT_STATE.md` và `docs/CHANGELOG.md`.
 
@@ -38,9 +52,21 @@ Chi tiết từng thay đổi của web: `web/README.md`, mục "Hướng dẫn 
 
 Ranh giới không đổi: không phán, không đoán; không ghép lời sách thành lời phán cho lá số; lớp sao theo sách Việt chỉ ghi vị trí. Bảng giải thích từng ô của lá số không trích lời sách cổ của từng sao; lời sách chỉ nằm ở mục Lời sách của Sổ vận mệnh, kèm câu "không phải lời đoán cho lá số này".
 
-## 3. Kiểm tra đã chạy cho bản `2287b42`
+## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `65bd082` (26/11/2026)
+
+- Trước khi merge (máy cloud): `verify_source.py` ok trước và sau; `pytest skills sources knowledge web`: 1020 passed, 3 skipped; `artifact/` sạch.
+- Chạy lại ở máy nhà ngay trước khi đưa lên: `verify_source.py` ok; pytest 1020 passed, 3 skipped.
+- Trên máy chủ, trước khi chuyển: 8 tệp khớp mã băm với repo (`web/server.py`, `web/xuat_md.py`, `web/static/app.js`, `index.html`, `nguon.json`, `skills/khk-tu-vi/scripts/tuvi_cli.py`, `skills/khk-bat-tu/scripts/bo_sung.py`, `knowledge/cards.yaml`). Số tệp bằng số tệp trong Git (6.041); thư mục 755, tệp 644.
+- Sau khi đưa lên: `khk-web` active, không lỗi lúc khởi động, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` trả 401, `POST api/xuat-md` trả 401.
+- Tệp tĩnh `app.js`, `chon-ngay.js`, `ve-khk.js`, `xuat-md.js`, `nguon.json`, `index.html` khớp repo, cả trên máy chủ lẫn qua `https://qhome.cloud/khk/`.
+- Chạy thử trên máy chủ, gọi thẳng `khk_api.run_mon` và `xuat_md.build` (không qua HTTP, không dùng mật mã; có `python3 -B` nên không sinh bytecode, số tệp vẫn 6.041): Tử Vi, Bát Tự, Thất Chính (`qizheng`), Kỳ Môn, Lục Hào, Sổ vận mệnh JSON và Markdown (6 mục, có thẻ Cùng Thông Bảo Giám), xuất Markdown lá số và quẻ Mai Hoa. Tất cả `ok`.
+- Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã; trình duyệt không giao diện chưa chạy lại cho bản này ở máy nhà.
+
+### Bản `2287b42` (26/11/2026)
 
 - `pytest skills sources knowledge web`: 993 passed, 3 skipped.
 - `migration_tools/verify_source.py`: ok.
@@ -60,7 +86,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Đã làm trên `main`, **chưa đưa lên máy chủ** (bản đang chạy vẫn là `2287b42`):
+Đã đưa lên máy chủ trong bản `65bd082` (26/11/2026, 12:44), không còn thay đổi nào của web chờ đưa lên:
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
