@@ -11,56 +11,64 @@ const VK_WAY = [
 const VK_BAN = { mot_phan: "Bản chép mới có một phần", chua_lay_duoc: "Biết nơi lưu, chưa lấy được", chua_tim_duoc: "Chưa tìm được bản công khai" };
 let vkData = null;
 
-function vkLink(url, text) {
-  return h("a", { class: "vk-link", href: url, target: "_blank", rel: "noopener noreferrer" }, text, h("span", { "aria-hidden": "true" }, " ↗"));
-}
+const VK_LOP = { trich: "Đang trích", so: "Trong sổ nguồn" };
+const VK_NOI = { ws: "Wikisource", wp: "Wikipedia" };
 
+// Một dòng sách: chữ Hán, tên Việt, người soạn. Có trang công khai thì cả dòng là đường dẫn.
 function vkBook(s) {
-  return h("li", { class: `vk-row${s.dung ? " is-used" : ""}` },
-    h("div", { class: "vk-name" }, h("b", { class: "vk-han", lang: "zh-Hant" }, s.han), h("span", {}, s.vi)),
-    h("small", { class: "vk-by" }, s.soan),
-    h("div", { class: "vk-tags" },
-      s.dung ? h("span", { class: "vk-tag used" }, "Đang dùng") : null,
-      s.url ? vkLink(s.url, s.ban === "mot_phan" ? "Bản chép (một phần)" : "Bản chép") : h("span", { class: "vk-tag none" }, VK_BAN[s.ban] || "")));
+  const src = s.url ? h("span", { class: "vk-src" }, s.ban === "mot_phan" ? "Wikisource (một phần)" : VK_NOI[s.noi], h("span", { "aria-hidden": "true" }, " ↗"))
+    : h("span", { class: "vk-src none" }, VK_BAN[s.ban] || "");
+  const tag = VK_LOP[s.lop];
+  // Sách thư mục: nơi xem nằm ngay sau tên người soạn cho dòng gọn; sách đang trích và trong sổ có thêm dòng nhãn.
+  const body = [
+    h("span", { class: "vk-name" }, h("b", { class: "vk-han", lang: "zh-Hant" }, s.han), h("span", {}, s.vi)),
+    h("small", { class: "vk-by" }, s.soan, tag ? null : [" · ", src]),
+    tag ? h("span", { class: "vk-meta" }, h("span", { class: `vk-tag ${s.lop}` }, tag), src) : null,
+  ];
+  return h("li", { class: `vk-row lop-${s.lop}` }, s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, body) : h("div", {}, body));
 }
 
 function vkBooks(d) {
   const list = h("div", { class: "vk-books" });
-  const pills = h("div", { class: "vk-pills", role: "group", "aria-label": "Lọc theo môn" });
-  // Mặc định chỉ hiện sách đang dùng cho trang ngắn; "Tất cả" và từng môn nằm ở hàng nút lọc.
-  const pick = (key) => d.sach.filter((s) => (key === "dung" ? s.dung : !key || s.mon === key));
+  const pills = h("div", { class: "vk-pills", role: "group", "aria-label": "Lọc sách" });
+  const pick = (key) => d.sach.filter((s) => !key || (key === "trich" ? s.lop === "trich" : s.mon === key));
   const draw = (key) => {
     for (const b of pills.children) b.setAttribute("aria-pressed", String(b.dataset.key === key));
-    const rows = pick(key), byMon = key === "dung" || !key;
-    list.replaceChildren(...d.mon.filter((m) => rows.some((s) => s.mon === m.key)).map((m) =>
-      h("section", { class: "vk-mon" }, byMon ? h("h4", {}, m.ten) : null,
-        h("ul", { class: "vk-list" }, rows.filter((s) => s.mon === m.key).map(vkBook)))));
+    const rows = pick(key);
+    list.replaceChildren(...d.mon.filter((m) => rows.some((s) => s.mon === m.key)).map((m) => {
+      const mine = rows.filter((s) => s.mon === m.key);
+      return h("section", { class: "vk-mon" }, h("h4", {}, m.ten, h("small", {}, String(mine.length))), h("ul", { class: "vk-list" }, mine.map(vkBook)));
+    }));
   };
   const pill = (key, ten) => h("button", { type: "button", class: "vk-pill", "data-key": key, onclick: () => draw(key) }, ten, h("small", {}, String(pick(key).length)));
-  pills.append(pill("dung", "Đang dùng"), pill("", "Tất cả"), ...d.mon.map((m) => pill(m.key, m.ten)));
-  draw("dung");
-  return h("section", { class: "card vk-group" },
-    h("h3", { class: "serif" }, h("span", { class: "glyph", "aria-hidden": "true" }, "書"), "Sách cổ"),
-    h("p", { class: "hint" }, "Đang dùng là sách KHK trích trực tiếp vào phép tính. Các sách khác đã vào sổ, chờ đối chiếu."),
+  pills.append(pill("", "Tất cả"), pill("trich", "Đang trích"), ...d.mon.map((m) => pill(m.key, m.ten.split(/[,:]/)[0])));
+  draw("");
+  return h("section", { class: "vk-sec" },
+    h("h3", { class: "serif" }, "Thư tịch", h("small", {}, `${d.sach.length} bộ`)),
+    h("p", { class: "hint vk-legend" },
+      h("span", { class: "vk-tag trich" }, "Đang trích"), " phép tính lấy thẳng từ sách này. ",
+      h("span", { class: "vk-tag so" }, "Trong sổ nguồn"), " đã ghi sổ, chờ đối chiếu. Các sách còn lại là kinh điển của từng môn, để tra và đối chiếu về sau."),
     pills, list);
 }
 
 function vkGroup(g) {
-  return h("section", { class: "card vk-group" },
-    h("h3", { class: "serif" }, h("span", { class: "glyph", "aria-hidden": "true" }, g.glyph), g.ten),
+  return h("section", { class: "vk-sec" },
+    h("h3", { class: "serif" }, g.ten, h("small", {}, String(g.muc.length))),
     g.ghi ? h("p", { class: "hint" }, g.ghi) : null,
-    h("ul", { class: "vk-list" }, g.muc.map((m) => h("li", { class: "vk-row" },
-      h("div", { class: "vk-name" }, h("b", {}, m.ten), m.phu ? h("span", {}, m.phu) : null),
-      m.ghi ? h("small", { class: "vk-by" }, m.ghi) : null,
-      m.url ? h("div", { class: "vk-tags" }, vkLink(m.url, "Trang gốc")) : null))));
+    h("ul", { class: "vk-list" }, g.muc.map((m) => {
+      const body = [h("span", { class: "vk-name" }, h("b", {}, m.ten), m.phu ? h("span", {}, m.phu) : null),
+        m.ghi ? h("small", { class: "vk-by" }, m.ghi) : null,
+        m.url ? h("span", { class: "vk-meta" }, h("span", { class: "vk-src" }, "Trang gốc", h("span", { "aria-hidden": "true" }, " ↗"))) : null];
+      return h("li", { class: "vk-row" }, m.url ? h("a", { href: m.url, target: "_blank", rel: "noopener noreferrer" }, body) : h("div", {}, body));
+    })));
 }
 
 function vkDraw(d) {
-  const used = d.sach.filter((s) => s.dung).length;
+  const used = d.sach.filter((s) => s.lop === "trich").length;
   const tools = (d.nhom.find((g) => g.key === "doi_chieu") || { muc: [] }).muc.length;
   const stat = (n, label) => h("div", { class: "card vk-stat" }, h("b", { class: "serif" }, String(n)), h("span", {}, label));
   $("result").replaceChildren(
-    h("div", { class: "vk-stats" }, stat(d.sach.length, "bộ sách cổ trong sổ nguồn"), stat(used, "bộ đang trích trực tiếp"), stat(d.mon.length, "môn"), stat(tools, "công cụ đối chiếu")),
+    h("div", { class: "vk-stats" }, stat(d.sach.length, "bộ sách trong thư tịch"), stat(used, "bộ đang trích trực tiếp"), stat(d.mon.length, "nhóm môn"), stat(tools, "công cụ đối chiếu")),
     h("section", { class: "card vk-way", "aria-label": "Cách làm" }, VK_WAY.map(([g, t, s]) =>
       h("div", { class: "vk-way-item" }, h("span", { class: "glyph", "aria-hidden": "true" }, g), h("div", {}, h("strong", { class: "serif" }, t), h("p", {}, s))))),
     vkBooks(d), ...d.nhom.map(vkGroup),

@@ -231,10 +231,10 @@ Test chạy máy chủ thật trên cổng ngẫu nhiên: cả 8 môn chạy ví
 
 ## Trang "Về KHK" (`#ve-khk`)
 
-Giới thiệu ngắn và toàn bộ nguồn, chia nhóm: sách cổ theo môn (lọc được; mặc định chỉ hiện sách đang trích trực tiếp), sách Việt và tục lệ, thiên văn và lịch, công cụ đối chiếu, mã nguồn đã xem. Trang đọc `static/nguon.json`; file này sinh từ `sources/works.yaml` và `web/nguon_khac.yaml`:
+Giới thiệu ngắn và toàn bộ nguồn trong một danh sách liền (không chia khung): thư tịch theo môn, hiện hết, có hàng nút lọc; rồi sách Việt và tục lệ, thiên văn và lịch, công cụ đối chiếu, mã nguồn đã xem. Mỗi sách thuộc một trong ba lớp: **Đang trích** (skill hoặc web lấy phép tính từ sách này), **Trong sổ nguồn** (`sources/works.yaml`, chờ đối chiếu), còn lại là thư mục kinh điển của môn (`sources/thu_muc.yaml`, KHK chưa dùng). Trang đọc `static/nguon.json`; file này sinh từ ba file trên và `web/nguon_khac.yaml`:
 
 ```bash
 python web/tools/gen_nguon.py --write
 ```
 
-Thêm sách thì sửa `works.yaml`; thêm nguồn khác thì sửa `nguon_khac.yaml` (mỗi mục cần `chung`: file trong repo và đoạn chữ làm bằng chứng). `web/tests/test_nguon.py` kiểm JSON còn khớp và bằng chứng còn đúng.
+Thêm sách thì sửa `works.yaml` hoặc `thu_muc.yaml`; thêm nguồn khác thì sửa `nguon_khac.yaml` (mỗi mục cần `chung`: file trong repo và đoạn chữ làm bằng chứng). `web/tests/test_nguon.py` kiểm JSON còn khớp và bằng chứng còn đúng.
