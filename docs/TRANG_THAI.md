@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 27/11/2026, 00:10 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 27/11/2026, 06:50 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,12 +8,28 @@ Cập nhật: 27/11/2026, 00:10 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `4476364a20bc508feda6a7b772e49a1c5da0bb25` (PR #66) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/4476364a20bc…` |
-| Đưa lên lúc | 27/11/2026, 00:00:55; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `65bd082eb8cd…` (PR #60, chạy từ 26/11 12:44), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `84a79065ceb7592174c4d2969b8e25bd342cc4af` (PR #70) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/84a79065ceb7…` |
+| Đưa lên lúc | 27/11/2026, 06:44:25; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `4476364a20bc…` (PR #66, chạy từ 27/11 00:00), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `4476364` gồm 5 PR sau `65bd082` (PR #61 chỉ sửa tài liệu):
+Bản `84a7906` gồm 3 PR sau `4476364` (PR #67 chỉ sửa tài liệu). Không PR nào đổi phép tính:
+
+- #68: câu chữ trên web: Từ điển, bảng chữ Hán, câu ngày giao tiết ở Lịch, thông báo mật mã, nút xuất file.
+- #69: lời ở mục "Ghi chú nguồn" của Tam Thức, Tử Vi, Lục Hào, Bát Tự; câu nhắc đầu Sổ vận mệnh.
+- #70: font dễ đọc cho người lớn tuổi: chữ thường Lexend, tiêu đề Noto Serif (thay Be Vietnam Pro và Cormorant); cỡ gốc 17px, giãn dòng 1.7, chữ phụ đậm hơn. 9 file font cũ trong `web/static/fonts/` thay bằng 6 file mới (`lexend-*`, `notoserif-*`).
+
+Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường, không đổi `web/khk_api.py`.
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/4476364a20bc508feda6a7b772e49a1c5da0bb25 /opt/khk/current && systemctl restart khk-web
+```
+
+Các commit trên `main` sau `84a7906` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+
+Bản `4476364` (chạy từ 27/11 00:00 tới 06:44) gồm 5 PR sau `65bd082` (PR #61 chỉ sửa tài liệu):
 
 - #62: đối chiếu sách đợt 3. Bảng đối chiếu từ 19 lên 28 điểm; nhãn nguồn bát thần Kỳ Môn; ghi chú Tam Nương, Kim Lâu, Hoang Ốc, Tam Tai là tục lệ.
 - #63: Kỳ Môn gọi tên Lục nghi kích hình; Bát Tự thêm Nguyệt Đức Hợp vào thần sát; dòng tham khảo Nhận can âm (không tính điểm); ghi chú nguồn nạp giáp Lục Hào.
@@ -22,14 +38,6 @@ Bản `4476364` gồm 5 PR sau `65bd082` (PR #61 chỉ sửa tài liệu):
 - #66: trang Về KHK hiện số sách đã đọc (91/125 bộ, 6,2 triệu chữ, 62.381 câu trích, 42 điểm đối chiếu) và nhãn "Đã đọc" ở từng sách.
 
 Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường, không đổi `web/server.py`, `web/khk_api.py` hay `artifact/`.
-
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/65bd082eb8cde3f2d56780db20e72a161c169cd9 /opt/khk/current && systemctl restart khk-web
-```
-
-Các commit trên `main` sau `4476364` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Bản `65bd082` (chạy từ 26/11 12:44 tới 27/11 00:00) gồm 9 PR sau `2287b42`:
 
@@ -65,6 +73,21 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `84a7906` (27/11/2026)
+
+- Trước khi merge (máy cloud, từng PR #68–#70, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1037 passed, 3 skipped; `artifact/` sạch.
+- Chạy lại ở máy nhà trên `84a7906` ngay trước khi đưa lên: `verify_source.py` ok; `pytest skills sources knowledge web` 1037 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: 17 tệp khớp mã băm với repo (`web/server.py`; `web/static/app.js`, `style.css`, `fonts.css`, `hom-nay.css`, `fonts/lexend-vietnamese.woff2`, `fonts/notoserif-vietnamese.woff2`, `glossary.js`, `han.js`, `lich.js`, `huong-dan.js`, `xuat-md.js`; năm CLI `tam_thuc_cli.py`, `tuvi_cli.py`, `luc_hao_cli.py`, `bat_tu_cli.py`, `so_van_menh.py`). Số tệp bằng số tệp trong Git (6.039); không tệp nào cho nhóm hay người khác ghi. `web/static/fonts/` chỉ còn 6 file `lexend-*`, `notoserif-*` và 2 file giấy phép OFL; không còn `cormorant-*`, `bevietnam-*`.
+- Sau khi đưa lên (06:44:25): `khk-web` active, không lỗi hay cảnh báo lúc khởi động, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` trả 401, `POST api/xuat-md` trả 401. `/fonts/lexend-vietnamese.woff2` và `/fonts/notoserif-vietnamese.woff2` trả 200, `font/woff2`.
+- Qua `https://qhome.cloud/khk/`: `style.css`, `fonts.css`, `app.js`, `glossary.js`, `han.js`, `lich.js`, `huong-dan.js`, `xuat-md.js` khớp repo ngay (Cloudflare không giữ tệp cũ lần này).
+- Chạy thử trên máy chủ, gọi thẳng `khk_api.run_mon` (không qua HTTP, không dùng mật mã, `python3 -B`; không sinh tệp mới, số tệp vẫn 6.039), tất cả `ok`:
+  - Tử Vi và Bát Tự 22/01/1990 10:00 nam.
+  - Kỳ Môn giờ 27/11/2026 06:30; Thất Chính cùng giờ.
+  - Thái Ất năm 2026: `warnings` có "Thái Ất Thống Tông Bảo Giám", không còn chữ 如.
+  - Lục Hào một quẻ (hào 7 8 9 7 6 8).
+  - Sổ vận mệnh (dữ liệu mẫu của API): câu nhắc đầu sổ bắt đầu bằng "Sổ này ghép các quy tắc truyền thống".
+- Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã; trình duyệt không giao diện chưa chạy ở máy nhà để xem font mới.
 
 ### Bản `4476364` (27/11/2026)
 
@@ -109,7 +132,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên: các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên: các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
