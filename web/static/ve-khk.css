@@ -2,7 +2,7 @@
 .vk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 24px; }
 .vk-stat { margin: 0; padding: 20px 16px; text-align: center; display: grid; gap: 4px; }
 .vk-stat b { font-size: calc(34px * var(--fs)); line-height: 1.1; color: var(--gold); font-weight: 600; }
-.vk-stat span { color: var(--muted); font-size: calc(13.5px * var(--fs)); line-height: 1.4; }
+.vk-stat span { color: var(--muted); font-size: calc(14.5px * var(--fs)); line-height: 1.4; }
 
 .vk-way { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
 .vk-way-item { display: flex; gap: 16px; align-items: flex-start; min-width: 0; }
@@ -19,14 +19,14 @@
 .vk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .vk-pill { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted);
   font: inherit; font-size: calc(14px * var(--fs)); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s, border-color .2s; }
-.vk-pill small { color: var(--faint); font-size: calc(12.5px * var(--fs)); }
+.vk-pill small { color: var(--faint); font-size: calc(13.5px * var(--fs)); }
 .vk-pill:hover { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
 .vk-pill[aria-pressed="true"] { color: var(--gold-ink); background: var(--gold); border-color: var(--gold); font-weight: 600; }
 .vk-pill[aria-pressed="true"] small { color: inherit; opacity: .75; }
 .vk-pill:focus-visible, .vk-row a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .vk-mon h4 { margin: 28px 0 4px; padding-bottom: 8px; display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line);
-  font-size: calc(13px * var(--fs)); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  font-size: calc(14px * var(--fs)); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
 .vk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; }
 .vk-row { border-bottom: 1px solid var(--line-soft); min-width: 0; }
 .vk-row > a, .vk-row > div { display: grid; gap: 3px; padding: 12px 0 12px 12px; border-left: 2px solid transparent; color: inherit; text-decoration: none; height: 100%; align-content: start; }
@@ -39,12 +39,12 @@
 .vk-han { font-family: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; font-size: calc(18px * var(--fs)) !important; }
 .vk-name span { color: var(--muted); font-size: calc(14.5px * var(--fs)); }
 .vk-row.lop-trich .vk-han { color: var(--gold); }
-.vk-by { color: var(--faint); font-size: calc(13px * var(--fs)); line-height: 1.45; overflow-wrap: anywhere; }
-.vk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 2px; font-size: calc(12.5px * var(--fs)); }
-.vk-tag { font-size: calc(12px * var(--fs)); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.vk-by { color: var(--faint); font-size: calc(14px * var(--fs)); line-height: 1.45; overflow-wrap: anywhere; }
+.vk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 2px; font-size: calc(13.5px * var(--fs)); }
+.vk-tag { font-size: calc(13px * var(--fs)); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
 .vk-tag.trich { color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent); }
 .vk-tag.so { color: var(--jade); border: 1px solid color-mix(in srgb, var(--jade) 45%, transparent); background: color-mix(in srgb, var(--jade) 10%, transparent); }
-.vk-read { margin-left: 8px; font-size: calc(12px * var(--fs)); padding: 0 8px; border-radius: 999px; white-space: nowrap; color: var(--muted); border: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); }
+.vk-read { margin-left: 8px; font-size: calc(13px * var(--fs)); padding: 0 8px; border-radius: 999px; white-space: nowrap; color: var(--muted); border: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); }
 .vk-read.toan_bo { color: var(--gold); border-style: solid; border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
 .vk-legend .vk-read { margin-left: 0; }
 .vk-src { color: var(--azure); white-space: nowrap; }

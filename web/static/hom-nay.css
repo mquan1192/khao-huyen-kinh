@@ -12,15 +12,15 @@
 .theme-btn.icon-only { width: 40px; height: 40px; padding: 0; justify-content: center; flex: none; min-height: 40px; }
 
 .hn-card { padding: 20px 0 24px; border-top: 1px solid var(--line-soft); }
-.hn-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+.hn-label { font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
 
 /* Tứ trụ */
 .hn-pillar-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hn-pillar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 2px; }
 .hn-pillar + .hn-pillar { border-left: 1px solid var(--line-soft); }
-.hn-pillar small { color: var(--faint); font-size: 12px; }
+.hn-pillar small { color: var(--faint); font-size: 12.5px; }
 .hn-pillar .big { font-size: 30px; line-height: 1.2; letter-spacing: .02em; }
-.hn-pillar .vi { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.hn-pillar .vi { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .hn-pillar.day .big { color: var(--gold); }
 
 /* Tiết khí: một vạch tiến độ tới tiết sau */
@@ -28,7 +28,7 @@
 .hn-term-now { display: flex; align-items: baseline; gap: 10px; }
 .hn-term-now .han { font-size: 24px; color: var(--gold); }
 .hn-term-now strong { font-size: 21px; font-weight: 600; }
-.hn-term-next { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.hn-term-next { text-align: right; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 .hn-term-next strong { color: var(--ink); font-weight: 600; }
 .hn-term-next > span[aria-hidden] { display: none; }
 .hn-orbit { position: relative; height: 3px; margin: 18px 5px 0; border-radius: 2px; background: var(--line); }
@@ -39,13 +39,13 @@
 /* Kỳ Môn: tóm tắt một dòng, rồi cửu cung Lạc Thư kẻ ô */
 .hn-chips { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 16px; }
 .hn-chips .chip { padding: 0; border: 0; background: none; border-radius: 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; display: inline-flex; align-items: baseline; gap: 4px; }
-.hn-chips .chip small { font-weight: 400; color: var(--faint); font-size: 12.5px; }
+.hn-chips .chip small { font-weight: 400; color: var(--faint); font-size: 13px; }
 .chip.shi { color: var(--gold); }
 .chip.moving { color: var(--son); }
 .chip.rel { font-weight: 400; color: var(--muted); }
 .hn-luoshu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; }
-.hn-gong { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 84px; padding: 10px 10px 12px; background: var(--bg); font-size: 12.5px; line-height: 1.35; }
-.hn-gong .num { position: absolute; right: 9px; top: 8px; font-size: 11px; line-height: 1; color: var(--faint); }
+.hn-gong { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 84px; padding: 10px 10px 12px; background: var(--bg); font-size: 13px; line-height: 1.35; }
+.hn-gong .num { position: absolute; right: 9px; top: 8px; font-size: 12px; line-height: 1; color: var(--faint); }
 .hn-gong .door { color: var(--ink); font-weight: 600; font-size: 14px; }
 .hn-gong .star { color: var(--muted); }
 .hn-gong .spirit { color: var(--faint); }
@@ -69,7 +69,7 @@
 .hn-cast-glyph { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 18px; color: var(--gold); }
 .hn-hexes { gap: 28px; padding: 4px 0 0; }
 .hn-hex { margin: 0; }
-.hn-hex figcaption { font-size: 12.5px; color: var(--muted); }
+.hn-hex figcaption { font-size: 13px; color: var(--muted); }
 .hn-hex .lines { width: 80px; gap: 6px; }
 .hn-hex .line { height: 7px; }
 .hn-hex .name { font-size: 18px; }
@@ -83,7 +83,7 @@
 @media (max-width: 420px) {
   .hn { padding: 16px 16px 8px; }
   .hn-pillar .big { font-size: 27px; }
-  .hn-gong { padding: 9px 8px 10px; font-size: 12px; }
+  .hn-gong { padding: 9px 8px 10px; font-size: 12.5px; }
 }
 @media (forced-colors: active) { .hn-orbit-fill, .hn-orbit-moon { background: Highlight; } }
 
