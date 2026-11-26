@@ -217,3 +217,13 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q web
 ```
 
 Test chạy máy chủ thật trên cổng ngẫu nhiên: cả 8 môn chạy ví dụ, kết quả API trùng CLI, lỗi giữ `ask_user`, các mã lỗi, mã truy cập, CORS, chặn đọc file ngoài `static/`, từ chối mở ra mạng khi chưa có mã.
+
+## Trang "Về KHK" (`#ve-khk`)
+
+Giới thiệu ngắn và toàn bộ nguồn, chia nhóm: sách cổ theo môn (lọc được; mặc định chỉ hiện sách đang trích trực tiếp), sách Việt và tục lệ, thiên văn và lịch, công cụ đối chiếu, mã nguồn đã xem. Trang đọc `static/nguon.json`; file này sinh từ `sources/works.yaml` và `web/nguon_khac.yaml`:
+
+```bash
+python web/tools/gen_nguon.py --write
+```
+
+Thêm sách thì sửa `works.yaml`; thêm nguồn khác thì sửa `nguon_khac.yaml` (mỗi mục cần `chung`: file trong repo và đoạn chữ làm bằng chứng). `web/tests/test_nguon.py` kiểm JSON còn khớp và bằng chứng còn đúng.

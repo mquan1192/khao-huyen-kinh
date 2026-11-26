@@ -1,0 +1,72 @@
+"""Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml và web/nguon_khac.yaml.
+
+    python web/tools/gen_nguon.py           # kiểm file đang có còn khớp (thoát 1 nếu lệch)
+    python web/tools/gen_nguon.py --write   # ghi lại
+
+Máy chủ web không cần pyyaml: nó chỉ phát file JSON đã sinh. Test web/tests/test_nguon.py giữ cho hai bên khớp.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKS = ROOT / "sources" / "works.yaml"
+KHAC = ROOT / "web" / "nguon_khac.yaml"
+OUT = ROOT / "web" / "static" / "nguon.json"
+
+# Thứ tự và tên môn trên trang (môn hay dùng đứng trước).
+MON = [("tu_vi", "Tử Vi"), ("bat_tu", "Bát Tự"), ("trach_nhat", "Chọn ngày"), ("phong_thuy", "Hướng nhà"),
+       ("mai_hoa", "Mai Hoa"), ("luc_hao", "Lục Hào"), ("ky_mon", "Kỳ Môn"), ("thai_at", "Thái Ất"),
+       ("that_chinh", "Thất Chính")]
+# Trạng thái bản công khai, nói bằng lời thường.
+BAN = {
+    "PUBLIC_TRANSCRIPTION_LOCATED": "co",
+    "PUBLIC_FACSIMILE_LOCATED": "co",
+    "PUBLIC_TRANSCRIPTION_PARTIAL": "mot_phan",
+    "SOURCE_LOCATED_ACCESS_RESTRICTED": "chua_lay_duoc",
+    "SOURCE_NOT_LOCATED_PUBLIC": "chua_tim_duoc",
+}
+
+
+def build() -> dict:
+    works = yaml.safe_load(WORKS.read_text(encoding="utf-8"))
+    khac = yaml.safe_load(KHAC.read_text(encoding="utf-8"))
+    dung = khac["dang_dung"]
+    known = {w["id"] for w in works["works"]}
+    lost = sorted(set(dung) - known)
+    if lost:
+        raise SystemExit(f"dang_dung có id không nằm trong works.yaml: {lost}")
+    mon_keys = [k for k, _ in MON]
+    sach = []
+    for w in sorted(works["works"], key=lambda w: (mon_keys.index(w["mon"]), w["id"] not in dung)):
+        eds = [e["url"] for e in w.get("editions") or [] if e.get("url")]
+        sach.append({"han": w["han"], "vi": w["vi"], "mon": w["mon"], "soan": w["attribution"]["text"],
+                     "ban": BAN[w["status"]], "url": eds[0] if eds else None, "dung": w["id"] in dung})
+    nhom = [{"key": g["key"], "ten": g["ten"], "glyph": g["glyph"], "ghi": g.get("ghi"),
+             "muc": [{"ten": m["ten"], "phu": m.get("phu"), "ghi": m.get("ghi"), "url": m.get("url")} for m in g["muc"]]}
+            for g in khac["nhom"]]
+    return {"cap_nhat": str(works["access_date"]), "mon": [{"key": k, "ten": t} for k, t in MON if any(s["mon"] == k for s in sach)],
+            "sach": sach, "nhom": nhom}
+
+
+def dumps(doc: dict) -> str:
+    return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+
+
+def main() -> int:
+    text = dumps(build())
+    if "--write" in sys.argv:
+        OUT.write_text(text, encoding="utf-8")
+        return 0
+    if not OUT.is_file() or OUT.read_text(encoding="utf-8") != text:
+        print("nguon.json lệch với works.yaml / nguon_khac.yaml; chạy lại với --write", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

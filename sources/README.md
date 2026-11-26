@@ -22,3 +22,9 @@ Danh mục các bộ cổ thư mà KHK dựa vào hoặc định dựa vào. N�
 ## Chưa định vị được bản công khai (2026-11-22)
 
 子平真詮, 紫微斗數全集, 果老星宗, 八宅明鏡 không có trên zh.wikisource. ctext.org chặn truy cập tự động từ môi trường làm việc, cần kiểm tay.
+
+## Nguồn ngoài cổ thư
+
+Lịch thiên văn, thư viện đối chiếu và sách Việt ghi ở `web/nguon_khac.yaml`; trang "Về KHK" của web đọc từ `web/static/nguon.json` (sinh bằng `python web/tools/gen_nguon.py --write`, gộp cả `works.yaml`).
+
+Mã nguồn mở đã xem để tham khảo theo yêu cầu của chủ nhà (KHK là nền, chỉ học phần hay, không lấy làm nguồn quy tắc): `FANzR-arch/Numerologist_skills`, `Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology`, `hhszzzz/taibu`.
