@@ -46,6 +46,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | GET | `/api/xem-ngay/roles` | Bảng vai người theo từng việc (`roles`, `default`, `max_people`) để dựng form. |
 | POST | `/api/lich-thang` | Lịch vạn niên một tháng: `{year, month}` (1901–2100). Mỗi ngày có âm lịch, can chi ngày/tháng/năm, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, ngày kỵ dân gian, thần sát trong ngày; kèm bảng giờ hoàng đạo theo chi ngày. Không có dữ liệu cá nhân, không chọn ngày cho việc nào. |
 | POST | `/api/bat-trach` | Bát Trạch: `{year, gender, year_ganzhi_lichun?}` (năm sinh âm lịch 1864–2100). Trả cung mệnh (phúc nguyên), Đông tứ hay Tây tứ mệnh, sao du niên của tám phương theo 陽宅十書. Không chấm nhà. |
+| POST | `/api/xuat-md` | Xuất Markdown: `{kind: "la-so" \| "mai-hoa", input: {…}, mermaid?: true}`; `input` giống dữ liệu gửi cho môn tương ứng. Trả `{filename, text}`. Không tính lại gì, máy chủ không lưu. |
 | GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
@@ -99,6 +100,16 @@ Trang "Chọn ngày": chọn việc (cưới gả, dạm hỏi, động thổ, c
 ## Hướng nhà (Bát Trạch)
 
 Tab "Hướng nhà" trong kết quả Xem lá số: cung mệnh (phúc nguyên) theo năm sinh âm lịch và giới tính, Đông tứ hay Tây tứ mệnh, và sao của tám phương xếp theo Lạc thư (Nam ở trên). Theo 陽宅十書 (Cổ Kim Đồ Thư Tập Thành, quyển 675–676): tam nguyên và phép khởi cung nam nghịch nữ thuận, bài Đại Du Niên. Không chấm nhà, không tính hướng ngồi của nhà vì sách bảo nhà chỉ có tám phương. Chi tiết kiểm ở `docs/KIEM_CHUNG.md`.
+
+## Xuất file Markdown (`xuat_md.py`, `static/xuat-md.js`)
+
+Dưới kết quả Xem lá số và Hỏi một việc có thẻ "Lưu lại để đọc": Tải file .md, Chép nội dung, và ô chọn "Kèm hình vẽ Mermaid".
+
+- File lá số gồm: bảng thông tin, lá số Tử Vi 4×4, tam phương tứ chính của cung Mệnh, Bát Tự bốn trụ, ngũ hành, hợp xung, thần sát, đại vận, hướng nhà 3×3, rồi nguyên các mục của Sổ vận mệnh (dòng thời gian, lời sách, ghi chú nguồn).
+- File quẻ Mai Hoa gồm: quẻ chủ và quẻ biến vẽ bằng ký tự, bảng Thể và Dụng, ghi chú nguồn.
+- Tương thích: hình chính là bảng Markdown thường, xuống dòng trong ô bằng `<br>`; quẻ nằm trong khối mã. Mermaid chỉ là phần thêm (sơ đồ tam phương, biểu đồ tròn ngũ hành, dòng đại vận), mỗi hình đều có bảng cùng nội dung ngay phía trên, nên trình đọc không vẽ được Mermaid cũng không mất thông tin. Không nhúng ảnh, không HTML ngoài `<br>`, không front matter.
+- Đã dựng thử bằng marked 12 và Mermaid 10.9: 12 bảng, 3 hình đều vẽ được.
+- Ranh giới giữ nguyên: file chỉ trình bày lại kết quả đã có, không thêm lời đoán.
 
 ## Lịch vạn niên
 
