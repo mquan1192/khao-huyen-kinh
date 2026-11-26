@@ -61,9 +61,10 @@
     }
   }
 
-  function constellation(def, ox, oy, size, t, depth) {
+  function constellation(def, ox, oy, size, t, depth, dim) {
     const sy = (window.scrollY || 0) * .03 * depth;
     const P = def.pts.map(([x, y]) => [ox + x * size, oy + y * size - sy]);
+    g.globalAlpha = dim;
     g.strokeStyle = pal.line;
     g.lineWidth = 1;
     g.beginPath();
@@ -76,6 +77,7 @@
       g.fillStyle = `rgba(${pal.node},${a.toFixed(3)})`;
       g.beginPath(); g.arc(x, y, 1.7, 0, TAU); g.fill();
     });
+    g.globalAlpha = 1;
   }
 
   function drawSky(ms) {
@@ -94,10 +96,18 @@
         g.fillRect(x - .3, y - s.r * 3.2, .6, s.r * 6.4);
       } else g.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2);
     }
-    const big = Math.min(W * .5, 330);
-    constellation(BAC_DAU, W - big - Math.max(18, W * .06), Math.max(70, H * .1), big, t, .45);
-    const small = Math.min(W * .34, 210);
-    constellation(NAM_DAU, Math.max(14, W * .05), H - small - Math.max(40, H * .08), small, t + 2, .3);
+    // Hai chòm sao không được nằm đè lên chữ. Màn rộng: thu vừa hai lề ngoài cột nội dung (1040px).
+    // Màn hẹp không có lề: vẽ mờ hẳn, lùi xuống dưới phần đầu trang.
+    const margin = (W - 1040) / 2;
+    if (margin >= 150) {
+      const big = Math.min(margin - 36, 330), small = Math.min(margin - 48, 210);
+      constellation(BAC_DAU, W - margin + (margin - big) / 2, Math.max(150, H * .2), big, t, .45, 1);
+      constellation(NAM_DAU, (margin - small) / 2, H - small - Math.max(40, H * .1), small, t + 2, .3, 1);
+    } else {
+      const big = Math.min(W * .5, 330), small = Math.min(W * .34, 210);
+      constellation(BAC_DAU, W - big - Math.max(18, W * .06), Math.max(190, H * .34), big, t, .45, .3);
+      constellation(NAM_DAU, Math.max(14, W * .05), H - small - Math.max(40, H * .08), small, t + 2, .3, .3);
+    }
   }
 
   // Các trang vẫn gọi burst() khi mở khoá hoặc gieo quẻ và refresh() sau khi vẽ lại nội dung;

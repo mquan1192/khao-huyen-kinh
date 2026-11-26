@@ -642,7 +642,8 @@ function hanDict(s) {
   if (typeof HAN_GROUPS === "undefined") return "";
   const groups = HAN_GROUPS.map(([g, rows]) => [g, rows.filter(([c, r, m]) => !s || c === s || `${r} ${m}`.toLowerCase().includes(s))]).filter(([, rows]) => rows.length);
   if (!groups.length) return "";
-  return h("section", { class: "card dict-group dict-han" }, h("h3", { class: "serif" }, "Chữ Hán"),
+  return h("details", { class: "card dict-group dict-han", open: !!s },
+    h("summary", {}, h("span", { class: "serif" }, "Chữ Hán"), h("small", {}, `${groups.reduce((n, [, rows]) => n + rows.length, 0)} chữ`)),
     groups.map(([g, rows]) => h("div", { class: "hz-group" }, h("h4", {}, g),
       h("div", { class: "hz-grid" }, rows.map(([c, r]) => h("span", { class: "hz-cell" }, h("b", { class: "han" }, c), h("small", {}, r)))))));
 }
@@ -666,7 +667,8 @@ function showTuDien() {
     list.replaceChildren(...groups.map((g) => {
       const rows = GLOSS_ROWS.filter((r) => r[0] === g && (!s || [...r.slice(1), GLOSS_PLAIN[r[1]] || ""].join(" ").toLowerCase().includes(s)));
       if (!rows.length) return null;
-      return h("section", { class: "card dict-group" }, h("h3", { class: "serif" }, g),
+      // Mỗi nhóm là một ngăn gấp: mở trang chỉ thấy danh sách nhóm (trước đây trang dài hơn 50 màn điện thoại); đang tìm thì mở sẵn.
+      return h("details", { class: "card dict-group", open: !!s }, h("summary", {}, h("span", { class: "serif" }, g), h("small", {}, `${rows.length} mục`)),
         h("dl", {}, rows.flatMap(([, term, def, src]) => {
           const plain = GLOSS_PLAIN[term] || def;
           return [h("dt", {}, term.replace(/ \((sao|Bát Tự|thần)\)$/, "")),
