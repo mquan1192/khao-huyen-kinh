@@ -32,3 +32,11 @@ def test_engine_bazi_profiles_have_registered_source():
     known = [m for w in C.load()["works"] for m in w["match"]]
     for n in names:
         assert any(m in n for m in known), n
+
+
+def test_thu_muc_valid():
+    """Thư mục kinh điển: đủ trường, không trùng sổ nguồn, mỗi sách có trang công khai đã kiểm."""
+    import check_thu_muc as T
+    doc = T.load()
+    assert T.validate(doc) == []
+    assert len(doc["works"]) >= 50

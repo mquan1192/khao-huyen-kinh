@@ -1,0 +1,116 @@
+# Thư mục kinh điển của từng môn. Khác sources/works.yaml: KHK CHƯA trích các sách này vào phép tính;
+# đây là sách nền và sách hay được dẫn của mỗi môn, để tra và đối chiếu về sau.
+# Chỉ ghi sách có trang riêng trên zh.wikisource (ws) hoặc zh.wikipedia (wp), đã hỏi API ngày access_date.
+# ws / wp là tên trang đúng như API trả về. Kiểm lại: python sources/tools/check_thu_muc.py --online
+version: 1
+access_date: 2026-11-26
+works:
+  # ---------------- tu_vi ----------------
+  - {han: "紫微斗數", vi: "Tử Vi Đẩu Số (bản Tục Đạo Tạng)", mon: tu_vi, soan: "Khuyết danh; chép trong Vạn Lịch Tục Đạo Tạng", ws: "紫微斗數", wp: null}
+  # ---------------- bat_tu ----------------
+  - {han: "五行精紀", vi: "Ngũ Hành Tinh Kỷ", mon: bat_tu, soan: "Tống Liêu Trung (廖中)", ws: "五行精紀", wp: null}
+  - {han: "三命指迷賦", vi: "Tam Mệnh Chỉ Mê Phú", mon: bat_tu, soan: "Đề Tống Nhạc Kha (岳珂) bổ chú", ws: "三命指迷賦 (四庫全書本)", wp: null}
+  - {han: "星命溯源", vi: "Tinh Mệnh Tố Nguyên", mon: bat_tu, soan: "Khuyết danh; chép trong Tứ Khố Toàn Thư", ws: "星命溯源 (四庫全書本)", wp: null}
+  - {han: "星命總括", vi: "Tinh Mệnh Tổng Quát", mon: bat_tu, soan: "Đề Liêu Gia Luật Thuần (耶律純)", ws: "星命總括 (四庫全書本)", wp: null}
+  - {han: "演禽通纂", vi: "Diễn Cầm Thông Toản", mon: bat_tu, soan: "Khuyết danh; chép trong Tứ Khố Toàn Thư", ws: "演禽通纂 (四庫全書本)", wp: null}
+  # ---------------- trach_nhat ----------------
+  - {han: "玉匣記", vi: "Ngọc Hạp Ký", mon: trach_nhat, soan: "Đề Tấn Hứa Tốn (許遜)", ws: "玉匣記", wp: null}
+  - {han: "日書", vi: "Nhật Thư (thẻ tre Thụy Hổ Địa)", mon: trach_nhat, soan: "Thẻ tre đời Tần, khai quật năm 1975", ws: null, wp: "日书"}
+  - {han: "時憲曆", vi: "Thời Hiến Lịch", mon: trach_nhat, soan: "Lịch đời Thanh", ws: null, wp: "時憲曆"}
+  - {han: "授時曆", vi: "Thụ Thời Lịch", mon: trach_nhat, soan: "Nguyên Quách Thủ Kính (郭守敬)", ws: null, wp: "授时历"}
+  - {han: "欽定星曆考原", vi: "Khâm Định Tinh Lịch Khảo Nguyên", mon: trach_nhat, soan: "Thanh Lý Quang Địa (李光地) phụng sắc biên", ws: "御定星厯考原 (四庫全書本)", wp: null}
+  - {han: "新法算書", vi: "Tân Pháp Toán Thư", mon: trach_nhat, soan: "Minh Từ Quang Khải (徐光啟), Thang Nhược Vọng (湯若望)", ws: "新法算書 (四庫全書本)", wp: null}
+  - {han: "曆算全書", vi: "Lịch Toán Toàn Thư", mon: trach_nhat, soan: "Thanh Mai Văn Đỉnh (梅文鼎)", ws: "歷算全書 (四庫全書本)", wp: null}
+  # ---------------- phong_thuy ----------------
+  - {han: "葬書", vi: "Táng Thư", mon: phong_thuy, soan: "Đề Tấn Quách Phác (郭璞)", ws: "葬書", wp: null}
+  - {han: "黃帝宅經", vi: "Hoàng Đế Trạch Kinh", mon: phong_thuy, soan: "Khuyết danh; chép trong Tứ Khố Toàn Thư", ws: "宅經", wp: null}
+  - {han: "青囊經", vi: "Thanh Nang Kinh", mon: phong_thuy, soan: "Đề Hoàng Thạch Công (黃石公)", ws: "青囊經", wp: null}
+  - {han: "青囊奧語", vi: "Thanh Nang Áo Ngữ", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "青囊奧語", wp: null}
+  - {han: "撼龍經", vi: "Hám Long Kinh", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "撼龍經", wp: null}
+  - {han: "疑龍經", vi: "Nghi Long Kinh", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "撼龍經/疑龍經", wp: null}
+  - {han: "發微論", vi: "Phát Vi Luận", mon: phong_thuy, soan: "Tống Thái Nguyên Định (蔡元定)", ws: "發微論 (四庫全書本)", wp: null}
+  - {han: "催官篇", vi: "Thôi Quan Thiên", mon: phong_thuy, soan: "Tống Lại Văn Tuấn (賴文俊)", ws: "催官篇 (四庫全書本)", wp: null}
+  - {han: "靈城精義", vi: "Linh Thành Tinh Nghĩa", mon: phong_thuy, soan: "Đề Nam Đường Hà Phổ (何溥)", ws: "靈城精義", wp: null}
+  - {han: "魯班經", vi: "Lỗ Ban Kinh", mon: phong_thuy, soan: "Minh Ngọ Vinh (午榮) biên", ws: null, wp: "鲁班经"}
+  - {han: "地理五訣", vi: "Địa Lý Ngũ Quyết", mon: phong_thuy, soan: "Thanh Triệu Cửu Phong (趙九峰)", ws: null, wp: "地理五訣"}
+  - {han: "青囊序", vi: "Thanh Nang Tự", mon: phong_thuy, soan: "Đề Đường Tăng Văn Sán (曾文辿)", ws: "青囊序", wp: null}
+  - {han: "天玉經", vi: "Thiên Ngọc Kinh", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "天玉經內傳", wp: null}
+  - {han: "入地眼全書", vi: "Nhập Địa Nhãn Toàn Thư", mon: phong_thuy, soan: "Đề Tống Tĩnh Đạo hòa thượng (靜道和尚)", ws: "入地眼全書", wp: null}
+  # ---------------- luc_hao ----------------
+  - {han: "黃金策", vi: "Hoàng Kim Sách", mon: luc_hao, soan: "Đề Minh Lưu Cơ (劉基)", ws: "黄金策", wp: null}
+  - {han: "易林補遺", vi: "Dịch Lâm Bổ Di", mon: luc_hao, soan: "Minh Trương Thế Bảo (張世寶)", ws: "易林補遺", wp: null}
+  - {han: "卜法詳考", vi: "Bốc Pháp Tường Khảo", mon: luc_hao, soan: "Thanh Hồ Hú (胡煦)", ws: "卜法詳考 (四庫全書本)", wp: null}
+  # ---------------- ky_mon ----------------
+  - {han: "奇門遁甲統宗", vi: "Kỳ Môn Độn Giáp Thống Tông", mon: ky_mon, soan: "Bản khắc đời Minh", ws: "奇門遁甲統宗", wp: null}
+  - {han: "太白陰經", vi: "Thái Bạch Âm Kinh", mon: ky_mon, soan: "Đường Lý Thuyên (李筌)", ws: "太白陰經", wp: null}
+  - {han: "武經總要", vi: "Vũ Kinh Tổng Yếu", mon: ky_mon, soan: "Tống Tăng Công Lượng (曾公亮), Đinh Độ (丁度)", ws: "武經總要", wp: null}
+  # ---------------- thai_at ----------------
+  - {han: "太乙秘書", vi: "Thái Ất Bí Thư", mon: thai_at, soan: "Tống Vương Bật (王佖)", ws: "太乙秘書", wp: null}
+  # ---------------- that_chinh ----------------
+  - {han: "開元占經", vi: "Khai Nguyên Chiêm Kinh", mon: that_chinh, soan: "Đường Cù Đàm Tất Đạt (瞿曇悉達)", ws: "唐開元占經 (四庫全書本)", wp: "開元占經"}
+  - {han: "乙巳占", vi: "Ất Tỵ Chiêm", mon: that_chinh, soan: "Đường Lý Thuần Phong (李淳風)", ws: "乙巳占", wp: null}
+  - {han: "靈臺秘苑", vi: "Linh Đài Bí Uyển", mon: that_chinh, soan: "Bắc Chu Dữu Quý Tài (庾季才); Tống trùng tu", ws: "靈臺秘苑 (四庫全書本)", wp: null}
+  - {han: "步天歌", vi: "Bộ Thiên Ca", mon: that_chinh, soan: "Đề Tùy Đan Nguyên Tử (丹元子)", ws: "步天歌", wp: null}
+  - {han: "天步真原", vi: "Thiên Bộ Chân Nguyên", mon: that_chinh, soan: "Thanh Tiết Phượng Tộ (薛鳳祚) dịch", ws: "天步真原 (四庫全書本)", wp: null}
+  - {han: "圖書編", vi: "Đồ Thư Biên", mon: that_chinh, soan: "Minh Chương Hoàng (章潢)", ws: "圖書編 (四庫全書本)", wp: null}
+  - {han: "欽定儀象考成", vi: "Khâm Định Nghi Tượng Khảo Thành", mon: that_chinh, soan: "Thanh Đới Tiến Hiền (戴進賢) phụng sắc biên", ws: "欽定儀象考成 (四庫全書本)", wp: null}
+  - {han: "甘石星經", vi: "Cam Thạch Tinh Kinh", mon: that_chinh, soan: "Đề Chiến Quốc Cam Đức (甘德), Thạch Thân (石申)", ws: "星經", wp: "甘石星經"}
+  - {han: "觀象玩占", vi: "Quan Tượng Ngoạn Chiêm", mon: that_chinh, soan: "Đề Đường Lý Thuần Phong (李淳風)", ws: "觀象玩占", wp: null}
+  # ---------------- nen_tang ----------------
+  - {han: "周易", vi: "Chu Dịch (Kinh Dịch)", mon: nen_tang, soan: "Kinh điển đời Chu; phần Truyện tương truyền của Khổng Tử", ws: "周易", wp: null}
+  - {han: "周易正義", vi: "Chu Dịch Chính Nghĩa", mon: nen_tang, soan: "Ngụy Vương Bật (王弼) chú, Đường Khổng Dĩnh Đạt (孔穎達) sớ", ws: "周易正義", wp: null}
+  - {han: "周易集解", vi: "Chu Dịch Tập Giải", mon: nen_tang, soan: "Đường Lý Đỉnh Tộ (李鼎祚)", ws: "周易集解", wp: null}
+  - {han: "周易本義", vi: "Chu Dịch Bản Nghĩa", mon: nen_tang, soan: "Tống Chu Hi (朱熹)", ws: "周易本義 (四庫全書本)", wp: null}
+  - {han: "京氏易傳", vi: "Kinh Thị Dịch Truyện", mon: nen_tang, soan: "Hán Kinh Phòng (京房)", ws: "京氏易傳", wp: null}
+  - {han: "焦氏易林", vi: "Tiêu Thị Dịch Lâm", mon: nen_tang, soan: "Hán Tiêu Diên Thọ (焦延壽)", ws: "焦氏易林", wp: null}
+  - {han: "五行大義", vi: "Ngũ Hành Đại Nghĩa", mon: nen_tang, soan: "Tùy Tiêu Cát (蕭吉)", ws: "五行大義", wp: null}
+  - {han: "周髀算經", vi: "Chu Bễ Toán Kinh", mon: nen_tang, soan: "Khuyết danh, thành sách khoảng đời Hán", ws: "周髀算經", wp: null}
+  - {han: "皇極經世書", vi: "Hoàng Cực Kinh Thế Thư", mon: nen_tang, soan: "Tống Thiệu Ung (邵雍)", ws: "皇極經世書 (四庫全書本)", wp: null}
+  - {han: "太玄經", vi: "Thái Huyền Kinh", mon: nen_tang, soan: "Hán Dương Hùng (揚雄)", ws: "太玄經", wp: null}
+  - {han: "潛虛", vi: "Tiềm Hư", mon: nen_tang, soan: "Tống Tư Mã Quang (司馬光)", ws: "潛虛", wp: null}
+  - {han: "洪範皇極內篇", vi: "Hồng Phạm Hoàng Cực Nội Thiên", mon: nen_tang, soan: "Tống Thái Trầm (蔡沈)", ws: "洪範皇極內篇 (四庫全書本)", wp: null}
+  - {han: "天原發微", vi: "Thiên Nguyên Phát Vi", mon: nen_tang, soan: "Tống Bào Vân Long (鮑雲龍)", ws: "天原發微", wp: null}
+  - {han: "易通變", vi: "Dịch Thông Biến", mon: nen_tang, soan: "Tống Trương Hành Thành (張行成)", ws: "易通變 (四庫全書本)", wp: null}
+  - {han: "皇極經世索隱", vi: "Hoàng Cực Kinh Thế Sách Ẩn", mon: nen_tang, soan: "Tống Trương Hành Thành (張行成)", ws: "皇極經世索隱 (四庫全書本)", wp: null}
+  - {han: "周易參同契", vi: "Chu Dịch Tham Đồng Khế", mon: nen_tang, soan: "Hán Ngụy Bá Dương (魏伯陽)", ws: "周易參同契", wp: null}
+  - {han: "易學啟蒙通釋", vi: "Dịch Học Khải Mông Thông Thích", mon: nen_tang, soan: "Tống Hồ Phương Bình (胡方平)", ws: "易學啟蒙通釋 (四庫全書本)", wp: null}
+  - {han: "周易乾鑿度", vi: "Chu Dịch Càn Tạc Độ (Dịch Vĩ)", mon: nen_tang, soan: "Sách vĩ đời Hán; Trịnh Huyền (鄭玄) chú", ws: "周易乾鑿度 (四庫全書本)", wp: null}
+  - {han: "易數鉤隱圖", vi: "Dịch Số Câu Ẩn Đồ", mon: nen_tang, soan: "Tống Lưu Mục (劉牧)", ws: "易數鈎隱圖 (四庫全書本)", wp: null}
+  - {han: "靈棋經", vi: "Linh Kỳ Kinh", mon: nen_tang, soan: "Đề Hán Đông Phương Sóc (東方朔)", ws: "靈棋經", wp: null}
+  - {han: "大衍索隱", vi: "Đại Diễn Sách Ẩn", mon: nen_tang, soan: "Tống Đinh Dị Đông (丁易東)", ws: "大衍索隱 (四庫全書本)", wp: null}
+  # ---------------- kinh_su ----------------
+  - {han: "尚書", vi: "Thượng Thư (thiên Hồng Phạm)", mon: kinh_su, soan: "Kinh điển; thiên Hồng Phạm chép ngũ hành", ws: "尚書", wp: null}
+  - {han: "禮記", vi: "Lễ Ký (thiên Nguyệt Lệnh)", mon: kinh_su, soan: "Kinh điển; thiên Nguyệt Lệnh chép thời lệnh mười hai tháng", ws: "禮記", wp: null}
+  - {han: "呂氏春秋", vi: "Lã Thị Xuân Thu", mon: kinh_su, soan: "Tần Lã Bất Vi (呂不韋) chủ biên", ws: "呂氏春秋", wp: null}
+  - {han: "淮南子", vi: "Hoài Nam Tử (thiên Thiên Văn Huấn)", mon: kinh_su, soan: "Hán Lưu An (劉安) chủ biên", ws: "淮南子", wp: null}
+  - {han: "春秋繁露", vi: "Xuân Thu Phồn Lộ", mon: kinh_su, soan: "Hán Đổng Trọng Thư (董仲舒)", ws: "春秋繁露", wp: null}
+  - {han: "白虎通義", vi: "Bạch Hổ Thông Nghĩa", mon: kinh_su, soan: "Hán Ban Cố (班固) biên", ws: "白虎通", wp: null}
+  - {han: "史記", vi: "Sử Ký (Thiên Quan Thư, Lịch Thư, Nhật Giả Liệt Truyện)", mon: kinh_su, soan: "Hán Tư Mã Thiên (司馬遷)", ws: "史記", wp: null}
+  - {han: "漢書", vi: "Hán Thư (Luật Lịch Chí, Nghệ Văn Chí)", mon: kinh_su, soan: "Hán Ban Cố (班固)", ws: "漢書", wp: null}
+  - {han: "論衡", vi: "Luận Hành", mon: kinh_su, soan: "Hán Vương Sung (王充); sách phê bình thuật số sớm nhất còn lại", ws: "論衡", wp: null}
+  - {han: "夢溪筆談", vi: "Mộng Khê Bút Đàm", mon: kinh_su, soan: "Tống Thẩm Quát (沈括)", ws: "夢溪筆談", wp: null}
+  - {han: "四庫全書總目提要", vi: "Tứ Khố Toàn Thư Tổng Mục Đề Yếu (Thuật Số loại)", mon: kinh_su, soan: "Thanh Kỷ Quân (紀昀) tổng toản", ws: "欽定四庫全書總目", wp: null}
+  - {han: "古今圖書集成", vi: "Khâm Định Cổ Kim Đồ Thư Tập Thành", mon: kinh_su, soan: "Thanh Trần Mộng Lôi (陳夢雷), Tưởng Đình Tích (蔣廷錫) biên", ws: "欽定古今圖書集成", wp: null}
+  - {han: "抱朴子", vi: "Bão Phác Tử", mon: kinh_su, soan: "Tấn Cát Hồng (葛洪)", ws: "抱朴子", wp: null}
+  - {han: "潛夫論", vi: "Tiềm Phu Luận", mon: kinh_su, soan: "Hán Vương Phù (王符); có các thiên bàn về bói, tướng, mộng", ws: "潛夫論", wp: null}
+  - {han: "風俗通義", vi: "Phong Tục Thông Nghĩa", mon: kinh_su, soan: "Hán Ưng Thiệu (應劭)", ws: "風俗通義", wp: null}
+  - {han: "顏氏家訓", vi: "Nhan Thị Gia Huấn", mon: kinh_su, soan: "Bắc Tề Nhan Chi Thôi (顏之推)", ws: "顏氏家訓", wp: null}
+  - {han: "困學紀聞", vi: "Khốn Học Kỷ Văn", mon: kinh_su, soan: "Tống Vương Ứng Lân (王應麟)", ws: "困學紀聞", wp: null}
+  - {han: "容齋隨筆", vi: "Dung Trai Tùy Bút", mon: kinh_su, soan: "Tống Hồng Mại (洪邁)", ws: "容齋隨筆", wp: null}
+  - {han: "日知錄", vi: "Nhật Tri Lục", mon: kinh_su, soan: "Thanh Cố Viêm Vũ (顧炎武)", ws: "日知錄", wp: null}
+  - {han: "陔餘叢考", vi: "Cai Dư Tùng Khảo", mon: kinh_su, soan: "Thanh Triệu Dực (趙翼)", ws: "陔餘叢考", wp: null}
+  - {han: "十駕齋養新錄", vi: "Thập Giá Trai Dưỡng Tân Lục", mon: kinh_su, soan: "Thanh Tiền Đại Hân (錢大昕)", ws: "十駕齋養新錄", wp: null}
+  - {han: "後漢書", vi: "Hậu Hán Thư (Luật Lịch Chí)", mon: kinh_su, soan: "Nam triều Tống Phạm Diệp (范曄); phần chí của Tư Mã Bưu (司馬彪)", ws: "後漢書", wp: null}
+  - {han: "晉書", vi: "Tấn Thư (Thiên Văn Chí, Luật Lịch Chí)", mon: kinh_su, soan: "Đường Phòng Huyền Linh (房玄齡) chủ biên", ws: "晉書", wp: null}
+  - {han: "隋書", vi: "Tùy Thư (Kinh Tịch Chí, Thiên Văn Chí)", mon: kinh_su, soan: "Đường Ngụy Trưng (魏徵) chủ biên", ws: "隋書", wp: null}
+  - {han: "舊唐書", vi: "Cựu Đường Thư (Lịch Chí)", mon: kinh_su, soan: "Hậu Tấn Lưu Hú (劉昫) chủ biên", ws: "舊唐書", wp: null}
+  - {han: "新唐書", vi: "Tân Đường Thư (Lịch Chí, Nghệ Văn Chí)", mon: kinh_su, soan: "Tống Âu Dương Tu (歐陽修), Tống Kỳ (宋祁)", ws: "新唐書", wp: null}
+  - {han: "宋史", vi: "Tống Sử (Luật Lịch Chí, Nghệ Văn Chí)", mon: kinh_su, soan: "Nguyên Thoát Thoát (脫脫) chủ biên", ws: "宋史", wp: null}
+  - {han: "元史", vi: "Nguyên Sử (Lịch Chí, chép Thụ Thời Lịch)", mon: kinh_su, soan: "Minh Tống Liêm (宋濂) chủ biên", ws: "元史", wp: null}
+  - {han: "明史", vi: "Minh Sử (Lịch Chí, chép Đại Thống Lịch)", mon: kinh_su, soan: "Thanh Trương Đình Ngọc (張廷玉) chủ biên", ws: "明史", wp: null}
+  - {han: "清史稿", vi: "Thanh Sử Cảo (Thời Hiến Chí)", mon: kinh_su, soan: "Dân Quốc Triệu Nhĩ Tốn (趙爾巽) chủ biên", ws: "清史稿", wp: null}
+  - {han: "通志", vi: "Thông Chí", mon: kinh_su, soan: "Tống Trịnh Tiều (鄭樵)", ws: "通志", wp: null}
+  - {han: "文獻通考", vi: "Văn Hiến Thông Khảo", mon: kinh_su, soan: "Nguyên Mã Đoan Lâm (馬端臨)", ws: "文獻通考", wp: null}
+  - {han: "三才圖會", vi: "Tam Tài Đồ Hội", mon: kinh_su, soan: "Minh Vương Kỳ (王圻)", ws: null, wp: "三才圖會"}
+  - {han: "太平御覽", vi: "Thái Bình Ngự Lãm (Phương Thuật bộ)", mon: kinh_su, soan: "Tống Lý Phưởng (李昉) chủ biên", ws: "太平御覽", wp: null}
+  - {han: "藝文類聚", vi: "Nghệ Văn Loại Tụ", mon: kinh_su, soan: "Đường Âu Dương Tuân (歐陽詢) chủ biên", ws: "藝文類聚", wp: null}
