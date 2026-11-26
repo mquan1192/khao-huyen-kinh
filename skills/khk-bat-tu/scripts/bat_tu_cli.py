@@ -286,7 +286,7 @@ def build(raw: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
                                   "xiji_source": "USER_DECLARED"}
         else:
             liunian["xingyun"] = {"state": "UNRESOLVED_NATAL_XIJI",
-                                  "note": "KHK không tự định hỷ kỵ/dụng thần; cần người dùng hoặc thầy khai natal_xiji"}
+                                  "note": "KHK không tự định hỷ kỵ, dụng thần; chỉ tính khi người xem hoặc thầy khai (natal_xiji)"}
         out["liunian"] = liunian
 
     profiles = [{"profile": "YUANHAI_TENGOD_V1", "state": "COMPUTED"}, month_cmd,

@@ -33,7 +33,7 @@ SCHEMA = "KHK_LUC_HAO_CLI_V1"
 # Ghi chú nguồn (không phải cảnh báo lỗi): bảng nạp giáp do người chép Wikisource thêm vào đầu sách, nhưng được 10 sách cổ xác nhận
 # (doi_chieu/nap_giap.md; nạp can đủ 8 quẻ và nạp chi hào sơ nhiều sách, nạp chi đủ 6 hào chỉ 增刪卜易).
 NAJIA_EDITORIAL_LAYER_NOTE = (
-    "NAJIA_EDITORIAL_LAYER: ghi chú nguồn, không phải lỗi. Bảng nạp giáp trong engine do người chép Wikisource thêm vào đầu sách, "
+    "NAJIA_EDITORIAL_LAYER: ghi chú nguồn, không phải lỗi. Bảng nạp giáp KHK dùng do người chép Wikisource thêm vào đầu sách, "
     "đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi), và được 10 sách cổ xác nhận: 御定星厯考原, 欽定協紀辨方書, "
     "易學啟蒙通釋, 易通變, 增刪卜易, 遁甲演義, 靈城精義, 天原發微, 催官篇, 三命通會. "
     "Riêng địa chi của hào hai, hào ba chỉ 增刪卜易 nêu trực tiếp")

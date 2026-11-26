@@ -108,7 +108,7 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
     except ValueError:
         raise TamThucError("TIME_INVALID", "time phải dạng YYYY-MM-DD HH:MM")
     if raw.get("profile", "CHAIBU") != "CHAIBU":
-        raise TamThucError("PROFILE_BLOCKED", "chỉ hỗ trợ phép 拆補 (sách bổ cục); 超接置閏 cần chính sách thời điểm engine chưa có")
+        raise TamThucError("PROFILE_BLOCKED", "chỉ hỗ trợ phép sách bổ (拆補); phép siêu tiếp đặt nhuận (超接置閏) KHK chưa làm")
     utc, offset = L.to_utc(local, fp["input"]["utc_offset"])
     term = _current_term(utc)
     # Phù đầu: ngày Giáp hoặc Kỷ gần nhất (kể cả hôm nay) theo trụ ngày đã dùng.
@@ -210,11 +210,11 @@ def taiyi(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                        f"chủ toán {c['host_suan']}, khách toán {c['guest_suan']}"),
         "not_computed": {"po_ji_direction": "AMBIGUOUS_IN_SOURCE", "monthly_daily_hourly_ji": "NOT_IMPLEMENTED"},
         "warnings": [
-            "TAIYI_EPOCH_JINJING: tích niên (số năm cộng dồn) theo 太乙金鏡式經 卷一: 1.937.281 năm tính tới năm 724 (唐開元十二年 甲子). "
-            "Sách khác (如 太乙統宗寶鑑) dùng gốc khác nên ra cục khác",
+            "TAIYI_EPOCH_JINJING: tích niên (số năm cộng dồn) theo Thái Ất Kim Kính Thức Kinh (太乙金鏡式經) quyển 1: 1.937.281 năm tính tới năm 724 (năm Khai Nguyên thứ 12 đời Đường, Giáp Tý). "
+            "Sách khác, như Thái Ất Thống Tông Bảo Giám (太乙統宗寶鑑), dùng gốc khác nên ra cục khác",
             "TAIYI_YEAR_BOUNDARY: năm tính theo can chi Thái Tuế; ngày nằm giữa Đông chí và Lập Xuân thì cần xác nhận thuộc năm nào",
-            "GENERALS_RULE: cách tính 參將 (lấy 大將 nhân 3, giữ hàng đơn vị) và cách đổi 算 20, 30, 40 thành cung 2, 3, 4 là suy ra từ ví dụ trong sách; sách không viết thành công thức",
-            "PO_JI_NOT_COMPUTED: 迫 và 擊 (xét thần đứng liền trước, liền sau) chưa tính, vì sách không nói rõ chiều nào là 'trước' trên vòng 16 thần",
+            "GENERALS_RULE: cách tính Tham tướng 參將 (lấy Đại tướng 大將 nhân 3, giữ hàng đơn vị) và cách đổi toán 算 20, 30, 40 thành cung 2, 3, 4 là suy ra từ ví dụ trong sách; sách không viết thành công thức",
+            "PO_JI_NOT_COMPUTED: Bách 迫 và Kích 擊 (xét thần đứng liền trước, liền sau) chưa tính, vì sách không nói rõ chiều nào là 'trước' trên vòng 16 thần",
             "TAIYI_SCALE: Thái Ất là phép xem việc lớn theo năm (vận nước); sách không dùng cho việc riêng hằng ngày",
         ],
     }
@@ -258,16 +258,16 @@ def qizheng(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "not_computed": {"ziqi": "BLOCKED_NO_VERIFIED_EPOCH", "ming_gong_houses": "NOT_IN_LOADED_SOURCE",
                          "readings": "NOT_IMPLEMENTED"},
         "warnings": [
-            "CUNG_SACH: `cung_sach` là cung tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng "
-            "Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với `ci` (mười hai thứ chia đều từ Đông chí); "
-            "`near_boundary` là sát ranh dưới 0,8°, khi đó các sách chép tròn độ có thể xếp sang cung bên cạnh",
-            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do KHK chọn, ghi rõ trong mục `frame`, không phải 'Thất Chính truyền thống' nói chung; "
+            "CUNG_SACH: cung theo sách (cung_sach) tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng "
+            "Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với cách chia đều mười hai thứ từ Đông chí (ci); "
+            "sao sát ranh dưới 0,8° (near_boundary) thì các sách chép tròn độ có thể xếp sang cung bên cạnh",
+            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do KHK chọn (ghi ở mục frame), không phải 'Thất Chính truyền thống' nói chung; "
             "phần luận của Thất Chính thì KHK vẫn chưa mở",
             f"LUOJI_PROFILE: {prof}{' (mặc định)' if not raw.get('luoji_profile') else ''}. 羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; "
             "KHK mặc định theo cách gọi Tống–Minh vì sách luận Thất Chính dùng cách này; cách gọi đời Thanh (QING_SHIXIAN) đổi chỗ hai tên",
             "ZIQI_BLOCKED: 紫氣 (Tử Khí) chưa tính, vì chưa có điểm gốc kiểm chứng được",
-            "MANSION_ORDER: theo sao mốc (距星) thời Minh–Thanh, kinh độ của 參宿三 nhỏ hơn 觜宿二, nên ở ngày này 參 đứng trước 觜; KHK xếp theo kinh độ",
-            "CI_BOUNDARY: 星紀 bắt đầu ở Đông chí (cách chia 12 cung theo tiết khí, tức kiểu nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa 星紀",
+            "MANSION_ORDER: theo sao mốc (距星) thời Minh–Thanh, kinh độ sao mốc của tú Sâm (參宿三) nhỏ hơn của tú Chủy (觜宿二), nên ở ngày này Sâm đứng trước Chủy; KHK xếp theo kinh độ",
+            "CI_BOUNDARY: thứ Tinh Kỷ (星紀) bắt đầu ở Đông chí (cách chia 12 cung theo tiết khí, tức kiểu nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa Tinh Kỷ",
             "APOGEE_MODEL: 月孛 (Nguyệt Bột) tính theo điểm Mặt Trăng xa Trái Đất nhất, lấy trung bình theo công thức Meeus; có thể lệch tới khoảng 0,13° so với mô hình khác",
         ],
     }

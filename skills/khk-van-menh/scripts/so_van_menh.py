@@ -38,9 +38,9 @@ SCHEMA = "KHK_SO_VAN_MENH_V1"
 CARDS = REPO / "knowledge" / "cards.yaml"
 TEN_GOD_HAN = {"比肩", "劫財", "食神", "傷官", "偏財", "正財", "七殺", "正官", "偏印", "正印"}
 SIHUA_HAN = {"Hóa Lộc": "化祿", "Hóa Quyền": "化權", "Hóa Khoa": "化科", "Hóa Kỵ": "化忌"}
-DISCLAIMER = ("Sổ này ghép các quy tắc truyền thống để tham khảo và tự quan sát. Nó cho thấy cấu trúc và khuynh "
-              "hướng theo sách, không phải điều đã định sẵn, chưa được kiểm chứng thực nghiệm, và không dự đoán "
-              "sự kiện. Quyết định quan trọng nên dựa trên điều kiện thực tế.")
+DISCLAIMER = ("Sổ này ghép các quy tắc truyền thống để tham khảo và tự quan sát. Sổ cho thấy cấu trúc và khuynh "
+              "hướng theo sách, không phải điều đã định sẵn. Sổ không dự đoán sự kiện và chưa được kiểm chứng "
+              "thực nghiệm. Quyết định quan trọng nên dựa trên điều kiện thực tế.")
 
 
 def _load(name: str, path: Path):
@@ -429,7 +429,7 @@ def render_md(r: dict[str, Any]) -> str:
     out += ["## 7. Lưu ý và ranh giới", "",
             "Các dòng dưới đây ghi KHK lấy phép tính từ đâu và chỗ nào còn chưa đối chiếu.", ""]
     out += [f"- {_warning_vi(w)}" for w in r["warnings"]]
-    out += ["- Tất cả là quy tắc truyền thống theo sách: chưa được kiểm chứng bằng thực nghiệm và không phải lời dự đoán.", ""]
+    out += [""]
     return "\n".join(out)
 
 
