@@ -282,7 +282,7 @@ class Handler(BaseHTTPRequestHandler):
         ip = self._client_ip()
         left = max(self.throttle.locked_for(ip), self.global_throttle.locked_for(ip))
         if left > 0:
-            raise A.ApiError(429, "AUTH_LOCKED", f"nhập sai mã nhiều lần, thử lại sau {int(left // 60) + 1} phút")
+            raise A.ApiError(429, "AUTH_LOCKED", f"nhập sai mật mã nhiều lần, thử lại sau {int(left // 60) + 1} phút")
         auth = self.headers.get("Authorization", "")
         given = auth[7:].strip() if auth.lower().startswith("bearer ") else (query.get("token") or [""])[0]
         if hmac.compare_digest(given.encode("utf-8"), self.cfg.token.encode("utf-8")):

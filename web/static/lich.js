@@ -129,7 +129,7 @@ function lvDetail(r, x, scroll) {
         a.kinds.length ? h("small", {}, a.kinds.map((k) => LV_XUNG[k]).join(", ")) : null)), "Xung mệnh"),
       row("Ngày kỵ dân gian", x.folk.length ? x.folk.map((f) => h("span", { class: "chip warn" }, f.vi)) : null),
       row("Thần sát", x.factors.map((f) => h("span", { class: "chip", title: f.han }, f.vi)), "Thần sát trong ngày")),
-    x.alt ? h("p", { class: "hint lv-alt" }, `Giao tiết sau 12 giờ. Lịch tính cả ngày theo tháng mới ghi trực ${x.alt.truc.vi}, ${x.alt.than.vi}.`) : null,
+    x.alt ? h("p", { class: "hint lv-alt" }, `Giao tiết sau 12 giờ. Lịch in tính cả ngày theo tháng mới, nên ghi trực ${x.alt.truc.vi}, ${x.alt.than.vi}.`) : null,
     h("p", { class: "lv-more" }, h("a", { href: "#chon-ngay" }, "Chọn ngày cho một việc")));
   const slot = $("lv-detail");
   slot.replaceChildren(panel);
