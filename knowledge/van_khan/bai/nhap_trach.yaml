@@ -1,0 +1,58 @@
+id: nhap_trach
+ten: Nhập trạch về nhà mới
+nhom: nha_dat
+thu_tu: 20
+ngay: {kieu: tu_chon}
+khi_cung: Ngày giờ tốt đã chọn, nên xong trước buổi chiều, không làm ban đêm. Chọn ngày ở mục Chọn ngày, việc Chuyển nhà.
+y_nghia: Xin phép thần linh nơi ở mới cho cả nhà vào ở, rồi mời gia tiên về ngự ở nhà mới.
+sam_le:
+  chung:
+    - Hương, nến, hoa tươi, ngũ quả, trầu cau
+    - Rượu, trà, nước
+    - Mâm mặn hoặc chay tùy nhà; mâm mặn thường có xôi, gà luộc, trứng
+    - Gạo, muối, tiền vàng
+    - Bếp (hoặc bếp than nhỏ) mang vào trước để nổi lửa (bds_nt)
+  nam:
+    - Heo quay và bánh tét thay bánh chưng (tvnd_nt)
+trinh_tu:
+  - Mang vào nhà trước tiên bếp, chiếu, gạo, nước (bds_nt).
+  - Mở các cửa, xông nhà cho thoáng.
+  - Bày lễ, thắp hương khấn thần linh trước, rồi khấn gia tiên ở bàn thờ mới (tvnd_nt).
+  - Nổi lửa bếp, đun nước pha trà cúng.
+  - Hương tàn hóa vàng, cả nhà cùng ăn bữa đầu ở nhà mới.
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh
+    noi_khan: Trước mâm lễ giữa nhà, hoặc trước bàn thờ Thổ công
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Đương niên Hành khiển, ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.
+      Con kính lạy các vị thần linh cai quản trong khu vực này.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, cùng gia đình chuyển đến ở tại {dia_chi}.
+      Tín chủ con thành tâm sắm lễ, hương hoa trà quả, bày lên trước án, kính cáo chư vị Tôn thần, cúi xin cho phép gia đình con được nhập trạch vào nhà mới, an cư lạc nghiệp.
+      Cúi xin các ngài giáng lâm chứng giám, phù hộ toàn gia mạnh khỏe bình an, làm ăn thuận lợi, trong nhà êm ấm.
+      Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ nơi đây cùng về thụ hưởng lễ vật.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: gia_tien
+    ten: Khấn gia tiên
+    noi_khan: Trước bàn thờ gia tiên ở nhà mới
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Con là {tin_chu}, cùng gia đình về ở nhà mới tại {dia_chi}.
+      Nhân ngày lành, con cháu thành tâm sắm lễ, thắp nén tâm hương, kính mời tổ tiên về ngự ở ngôi nhà mới này.
+      Cúi xin tổ tiên chứng giám, phù hộ con cháu bình an, hạnh phúc, mọi việc hanh thông.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Nếu chuyển bàn thờ từ nhà cũ thì ở nhà cũ thắp hương xin rước gia tiên đi trước (chưa đối chiếu nguồn).
+  - Nhà chung cư, nhà thuê dùng cùng bài, bày lễ gọn hơn.
+di_ban:
+  - muc: Giờ làm lễ
+    ghi: bds_nt khuyên xong trước 15 giờ, không làm ban đêm; tvnd_nt chỉ dặn chọn giờ tốt.
+nguon: [tvnd_nt, bds_nt]
+tin_cay: tuc_le

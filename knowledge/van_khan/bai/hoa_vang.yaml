@@ -1,0 +1,41 @@
+id: hoa_vang
+ten: Hóa vàng, tiễn ông bà sau Tết
+nhom: tet
+thu_tu: 50
+ngay: {kieu: am_co_dinh, thang: 1, ngay: 3}
+khi_cung: Thường sáng mùng 3 Tết, trước trưa; nhà bận có thể cúng mùng 4 đến mùng 10.
+y_nghia: Tạ thần linh, tiễn gia tiên về sau mấy ngày Tết, hóa vàng mã đã dâng.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau
+    - Rượu, trà, nước
+    - Mâm cỗ mặn cuối của dịp Tết, thường có gà luộc, bánh chưng hoặc bánh tét (hatinh_hv)
+    - Tiền vàng, đồ mã
+trinh_tu:
+  - Thắp hương khấn thần linh trước, rồi khấn tiễn gia tiên (voh_hv, hatinh_hv).
+  - Chờ hương tàn gần hết mới hạ lễ.
+  - Hóa vàng từng ít một ở chỗ an toàn, xong dập tro bằng nước.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn hóa vàng
+    noi_khan: Trước bàn thờ gia tiên, sau khi thắp hương thần linh
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Đương niên Hành khiển, ngài Bản cảnh Thành hoàng, các ngài Thổ địa, Táo quân, Long mạch Tôn thần.
+      Con kính lạy các cụ Tổ khảo, Tổ tỷ, nội ngoại tiên linh họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân dịp năm mới, con cháu được đón tổ tiên về ăn Tết. Nay Tết đã qua, con cháu thành tâm sắm lễ, hương hoa trà quả, kính dâng trước án, tạ ơn chư vị Tôn thần và kính tiễn tổ tiên.
+      Mấy ngày Tết con cháu có điều gì sơ suất, cúi xin tổ tiên lượng thứ.
+      Cúi xin chư vị Tôn thần, tổ tiên chứng giám, phù hộ con cháu cả năm mạnh khỏe, bình an, làm ăn thuận lợi.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Lời khấn nên đủ ba ý, tạ ơn tổ tiên đã về ăn Tết, xin phù hộ, xin lượng thứ chỗ thiếu sót (voh_hv).
+di_ban:
+  - muc: Ngày làm lễ
+    ghi: Phần đông các bản lấy mùng 3 (voh_hv, hatinh_hv); nhiều nhà làm mùng 4 đến mùng 10, theo lệ nhà.
+nguon: [voh_hv, hatinh_hv, vkct]
+tin_cay: tuc_le

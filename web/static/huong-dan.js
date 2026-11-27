@@ -41,6 +41,7 @@ const HELP = {
     "Chọn nhóm lễ, rồi chọn lễ cần cúng.",
     "Ngày âm lịch, năm can chi và tên các vị trong bài khấn đã điền sẵn. Gõ thêm tên người khấn, nơi ở.",
     "Bấm Đọc khi khấn để hiện bài chữ thật to, màn hình không tự tắt.",
+    "Cuối trang có nút tải file .md và nút in; ở hộp thoại in chọn Lưu thành PDF nếu cần file.",
   ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",

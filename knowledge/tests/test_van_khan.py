@@ -93,3 +93,25 @@ def test_every_rite_has_southern_notes_or_is_common():
     for b in VK.load_bai().values():
         if "bac" in b["sam_le"]:
             assert "nam" in b["sam_le"], b["id"]
+
+
+def test_third_batch_rites():
+    bai = VK.load_bai()
+    assert {"dong_tho", "nhap_trach", "khai_truong", "ta_dat", "mung_mot_tet", "hoa_vang", "ram_thang_gieng",
+            "via_than_tai", "thanh_minh", "ram_thang_bay"} <= set(bai)
+    for k, md in {"mung_mot_tet": (1, 1), "hoa_vang": (1, 3), "via_than_tai": (1, 10), "ram_thang_gieng": (1, 15),
+                  "ram_thang_bay": (7, 15)}.items():
+        lt = VK.lunar_of(VK.suggest_date(bai[k], date(2026, 11, 28)))
+        assert (lt.month, lt.day) == md, k
+
+
+def test_thanh_minh_follows_solar_term():
+    bai = VK.load_bai()["thanh_minh"]
+    assert VK.suggest_date(bai, date(2026, 11, 28)) == date(2027, 4, 5)
+    assert VK.suggest_date(bai, date(2027, 4, 6)) > date(2028, 4, 1)
+
+
+def test_chosen_day_rites_use_given_date():
+    r = VK.fill("dong_tho", date(2027, 3, 10), {"tin_chu": "A", "dia_chi": "B"})
+    lt = VK.lunar_of(date(2027, 3, 10))
+    assert f"ngày {lt.day} tháng {VK.thang_vi(lt.month, lt.is_leap)}" in "\n".join(r["bai_khan"][0]["loi"])

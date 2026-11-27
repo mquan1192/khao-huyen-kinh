@@ -1,0 +1,56 @@
+id: ta_dat
+ten: Tạ đất cuối năm
+nhom: nha_dat
+thu_tu: 40
+ngay: {kieu: tu_chon}
+khi_cung: Một ngày tốt trong khoảng rằm đến cuối tháng Chạp, trước khi rước ông bà về ăn Tết.
+y_nghia: Tạ ơn thần linh Thổ địa đã che chở đất ở, nơi làm ăn trong năm.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, trầu cau
+    - Xôi và gà luộc
+    - Rượu, nước, trà, trái cây
+    - Bánh chưng hoặc bánh tét
+    - Giấy tiền vàng mã
+  nam:
+    - Bánh tét, heo quay hoặc gà luộc, xôi (voh_td)
+  bac:
+    - Thêm bộ ngựa giấy năm màu có mũ áo, cờ, kiếm cho quan Thổ địa (qtm_td)
+trinh_tu:
+  - Bày lễ ngoài sân hoặc trong nhà, trước bàn thờ Thổ công (voh_td).
+  - Thắp hương, dâng lễ rồi mới đọc văn khấn (qtm_td).
+  - Khấn thần linh trước, gia tiên sau (voh_td).
+  - Hương tàn hóa vàng.
+bai_khan:
+  - id: than_linh
+    ten: Khấn tạ thần linh, Thổ địa
+    noi_khan: Ngoài sân hoặc trước bàn thờ Thổ công
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Gia đình chúng con có duyên lành đến ở nơi này. Đội ơn thần linh Thổ địa che chở một năm qua, đất được yên lành, trong ngoài êm ấm, cả nhà mạnh khỏe.
+      Nay cuối năm, chúng con sắm sửa hương hoa, lễ vật, rượu trà, bánh trái, thắp nén tâm hương dâng lên trước án, tạ ơn các ngài.
+      Cúi xin chư vị Tôn thần giáng lâm chứng giám, thụ hưởng lễ vật, tiếp tục phù hộ độ trì cho năm mới.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: gia_tien
+    ten: Khấn gia tiên
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân lễ tạ đất cuối năm, con cháu thành tâm sắm lễ, kính mời tổ tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu bình an.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Có nhà làm lễ tạ đất đầu năm thay cho cuối năm (chưa đối chiếu nguồn).
+di_ban:
+  - muc: Lễ vật
+    ghi: Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của voh_td chỉ có lễ chung. KHK để ngựa giấy ở phần miền Bắc.
+nguon: [qtm_td, voh_td]
+tin_cay: tuc_le

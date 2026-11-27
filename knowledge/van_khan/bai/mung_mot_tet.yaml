@@ -1,0 +1,54 @@
+id: mung_mot_tet
+ten: Cúng sáng mùng 1 Tết
+nhom: tet
+thu_tu: 40
+ngay: {kieu: am_co_dinh, thang: 1, ngay: 1}
+khi_cung: Sáng mùng 1 Tết, thường trước trưa, sau lễ giao thừa.
+y_nghia: Dâng lễ đầu năm lên thần linh và gia tiên, cầu một năm bình an.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau
+    - Rượu, trà, nước
+    - Mâm cỗ mặn hoặc chay tùy nhà
+  nam:
+    - Mâm cỗ như mâm tất niên: thịt kho trứng, canh khổ qua, củ kiệu, bánh tét (dmcl_tn)
+trinh_tu:
+  - Thắp hương bàn thờ thần linh trước, gia tiên sau (plo_m1).
+  - Bàn thờ chung cho thần và gia tiên thì khấn thần trước rồi khấn gia tiên một lượt (plo_m1).
+  - Mỗi bát hương thắp một nén là đủ, không cần thắp quá nhiều trong mấy ngày Tết (plo_m1).
+  - Đèn hương ngày Tết giữ đến lễ hóa vàng; đồ cúng để đến khi hóa vàng mới hạ (voh_hv).
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh
+    noi_khan: Trước bàn thờ thần linh, Thổ công
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Tài thần, Ngũ phương, Long mạch cùng chư vị Tôn thần.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, Tết Nguyên đán đầu xuân.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân tiết đầu năm, tín chủ con thành tâm sắm sửa hương hoa, lễ vật, bày ra trước án, dâng cúng chư vị Tôn thần.
+      Cúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cả nhà năm mới mạnh khỏe bình an, làm ăn thuận lợi.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: gia_tien
+    ten: Khấn gia tiên
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy các cụ Tổ khảo, Tổ tỷ, bá thúc huynh đệ, đường thượng tiên linh, nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Chúng con là {tin_chu}, ngụ tại {dia_chi}.
+      Năm cũ đã qua, năm mới đã đến. Con cháu nhớ ơn tổ tiên sinh thành, gây dựng, nay cùng toàn thể con cháu sửa sang lễ vật, hương hoa trà quả, kính dâng trước án.
+      Kính mời tổ tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu năm mới bình an, mạnh khỏe, mọi việc hanh thông.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Có bản mở đầu bằng câu lạy Đức Đương Lai Hạ Sanh Di Lặc Tôn Phật, vì ngày mùng 1 Tết là vía Phật Di Lặc (voh_m1, plo_m1, bdt_m1). Nhà theo Phật thêm câu này ở đầu.
+  - Bài này dùng được cho sáng mùng 2, mùng 3, đổi ngày cho đúng.
+di_ban:
+  - muc: Thứ tự khấn
+    ghi: Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). KHK theo thứ tự đó.
+nguon: [voh_m1, plo_m1, bdt_m1, voh_hv, dmcl_tn]
+tin_cay: tuc_le

@@ -1,0 +1,44 @@
+id: khai_truong
+ten: Khai trương, mở hàng
+nhom: nha_dat
+thu_tu: 30
+ngay: {kieu: tu_chon}
+khi_cung: Giờ tốt ngày khai trương, hoặc ngày mở hàng đầu năm. Chọn ngày ở mục Chọn ngày, việc Khai trương.
+y_nghia: Cáo với thần linh nơi đặt cửa hàng, công ty việc mở đầu làm ăn, cầu buôn bán hanh thông.
+sam_le:
+  chung:
+    - Hương, đèn, hoa tươi, ngũ quả, trầu cau
+    - Rượu, trà, nước, bánh kẹo
+    - Xôi, gà luộc hoặc heo quay
+    - Tiền vàng, giấy tiền
+  nam:
+    - Bộ tam sên (thịt heo luộc, trứng luộc, tôm luộc) (bqt_kt)
+trinh_tu:
+  - Bày lễ lên bàn lớn đặt trước cửa hàng hoặc cửa chính công ty (vtc_kt).
+  - Đến giờ tốt thì thắp đèn, thắp hương, vái ba vái rồi khấn (vtc_kt).
+  - Hương tàn hóa vàng, mở cửa đón khách đầu.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn khai trương
+    noi_khan: Trước bàn lễ ở cửa hàng, công ty
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.
+      Con kính lạy các ngài Bản cảnh Thành hoàng chư vị Đại vương.
+      Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân, chư vị Tôn thần.
+      Con kính lạy các thần linh cai quản trong khu vực này.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, mở cửa hàng (công ty) tại {dia_chi}.
+      Tín chủ con thành tâm sắm sửa hương hoa lễ vật, trầu cau trà quả, bày ra trước án. Nay chọn được ngày lành, tín chủ con khai trương, khởi đầu việc làm ăn.
+      Kính mời các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cho buôn bán hanh thông, làm ăn thuận lợi, lộc tài vượng tiến, người làm bình an.
+      Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ và hương linh trong khu vực này cùng về thụ hưởng lễ vật, phù trì cho tín chủ.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Công ty, cơ quan thì người đứng đầu khấn, xưng chức vụ và tên công ty (bqt_kt, vtc_kt).
+  - Nơi có bàn thờ Thần Tài, Ông Địa thì thắp hương bàn thờ đó trước rồi mới khấn lễ khai trương (chưa đối chiếu nguồn).
+di_ban:
+  - muc: Kết bài
+    ghi: bqt_kt có bản kết bằng "Cẩn cáo!"; vtc_kt kết bằng lời cầu phù trì. KHK kết theo lối chung.
+nguon: [bqt_kt, vtc_kt, vkct]
+tin_cay: tuc_le

@@ -413,6 +413,7 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .cn-month-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
 .cn-month-nav strong { font-size: calc(22px * var(--fs)); }
 
+.cn-day-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .cn-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .cn-day-head strong { font-size: calc(24px * var(--fs)); line-height: 1.2; }
 .cn-day .badge { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--lv); }

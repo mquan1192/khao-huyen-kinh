@@ -1,0 +1,53 @@
+id: thanh_minh
+ten: Thanh minh, tảo mộ
+nhom: tet
+thu_tu: 80
+ngay: {kieu: tiet_khi, kinh_do: 15}
+khi_cung: Tiết Thanh minh, khoảng 4 đến 5 tháng 4 dương lịch. Miền Nam nhiều nhà tảo mộ cuối năm, quanh 25 tháng Chạp, thay cho Thanh minh (sggp_tm).
+y_nghia: Con cháu ra mộ dọn cỏ, đắp đất, thắp hương, nhớ ơn ông bà.
+sam_le:
+  chung:
+    - Hương, đèn, hoa, trầu cau, trái cây
+    - Rượu, nước; xôi, gà luộc hoặc giò tùy nhà
+    - Tiền vàng
+    - Dao, cuốc, chổi để dọn mộ
+  nam:
+    - Tảo mộ cuối năm dâng đồ nhà trồng, bánh, thịt luộc, heo quay tùy nhà (sggp_tm)
+trinh_tu:
+  - Đến nghĩa trang, thắp hương khấn thần linh nơi có mộ trước, xin phép sửa sang mộ (hatinh_tm, voh_tm).
+  - Dọn cỏ, đắp đất, lau bia, cắm hoa.
+  - Bày lễ trước mộ, khấn gia tiên.
+  - Vái ba vái, chờ tuần hương rồi hóa vàng (voh_tm).
+  - Nhà ở xa không ra mộ được thì khấn ở bàn thờ gia tiên, vái về hướng có mộ (voh_tm).
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh nơi có mộ
+    noi_khan: Ở nghĩa trang, trước khi dọn mộ
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy các ngài thần linh bản xứ cai quản nơi đây.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân tiết Thanh minh, chúng con thành tâm sắm lễ, thắp nén tâm hương kính dâng trước án.
+      Kính mời chư vị Tôn thần lai lâm chứng giám, cho phép gia đình chúng con được sửa sang mộ phần tổ tiên, phù hộ cho vong linh dưới mộ được yên ổn.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: tai_mo
+    ten: Khấn tại mộ
+    noi_khan: Trước mộ, sau khi dọn xong
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy hương linh {nguoi_mat}, cùng tổ tiên nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Con là {tin_chu}, cùng con cháu đến sửa sang mộ phần, sắm lễ, hương hoa, thắp nén tâm hương dâng trước mộ.
+      Cúi xin hương linh về chứng giám lòng thành, thụ hưởng lễ vật, phù hộ con cháu bình an, mạnh khỏe.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Tảo mộ cuối năm còn có ý mời ông bà về ăn Tết (sggp_tm).
+di_ban:
+  - muc: Thời điểm
+    ghi: Thanh minh theo lối miền Bắc (hatinh_tm, voh_tm); ở Hóc Môn (TP.HCM) tảo mộ ngày 25 tháng Chạp, nay ngày nào cận Tết cũng được (sggp_tm). Web gợi ngày Thanh minh; nhà làm cuối năm thì đổi ngày.
+nguon: [hatinh_tm, voh_tm, sggp_tm]
+tin_cay: tuc_le
