@@ -3,7 +3,6 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const THEME_LABEL = { light: "Sáng", dark: "Tối" };
   // Thứ tự Lạc Thư khi vẽ 3x3: hàng trên 4 9 2, giữa 3 5 7, dưới 8 1 6.
   const LUOSHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
   // Quái của từng cung (hào dưới lên trên, 1 = dương): Khảm 1, Khôn 2, Chấn 3, Tốn 4, Càn 6, Đoài 7, Cấn 8, Ly 9.
@@ -29,28 +28,21 @@
     return el;
   }
 
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
-  };
-
-  // Một chạm là đổi Sáng/Tối; chưa chọn thì theo giờ mặt trời ở TP.HCM (theme-boot.js).
-  function paintTheme() {
-    const root = document.documentElement, theme = root.dataset.theme === "light" ? "light" : "dark";
-    const other = THEME_LABEL[theme === "light" ? "dark" : "light"].toLowerCase();
-    const auto = root.dataset.themeMode === "auto" ? ", tự đổi theo mặt trời" : "";
-    const btn = $("theme-btn");
-    $("theme-label").textContent = THEME_LABEL[theme];
-    btn.title = "Đang " + THEME_LABEL[theme].toLowerCase() + auto + ". Chạm để đổi sang " + other;
-    btn.setAttribute("aria-label", btn.title);
-    btn.setAttribute("aria-pressed", String(theme === "dark"));
-  }
+  // Ba nút riêng Sáng / Tối / Tự động; "Tự động" theo giờ mặt trời ở TP.HCM (theme-boot.js).
   function setupTheme() {
-    const kt = window.khkTheme;
-    paintTheme();
+    const seg = $("theme-seg"), kt = window.khkTheme, root = document.documentElement;
+    const paint = () => [...seg.querySelectorAll("button")].forEach((b, i) => {
+      const on = b.dataset.set === (root.dataset.themeMode || "auto");
+      b.setAttribute("aria-pressed", String(on));
+      if (on) seg.dataset.i = String(i);
+    });
+    paint();
     if (!kt) return;
-    $("theme-btn").addEventListener("click", () => { kt.toggle(); paintTheme(); });
-    kt.follow(() => { if (document.documentElement.dataset.themeMode === "auto") { kt.apply("auto"); paintTheme(); } });
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-set]");
+      if (b) { kt.set(b.dataset.set); paint(); }
+    });
+    kt.follow(() => { if (root.dataset.themeMode === "auto") kt.apply("auto"); });
   }
 
   function hm(s) { return String(s || "").slice(11, 16); }

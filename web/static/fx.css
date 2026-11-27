@@ -56,6 +56,7 @@ header#top.fx-scrolled { border-bottom-color: var(--g-line); box-shadow: 0 16px 
 .seal { background: linear-gradient(145deg, color-mix(in srgb, var(--son) 86%, #fff), var(--son) 55%, color-mix(in srgb, var(--son) 78%, #000));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 18px -2px color-mix(in srgb, var(--son) 62%, transparent); }
 .theme-btn { background: var(--card); border-color: var(--g-line); }
+.seg { background: var(--card); border-color: var(--g-line); }
 /* Nút đầu trang không đổi sang nền vàng khi rê hoặc chạm (button:hover bên dưới mạnh hơn .theme-btn). */
 .theme-btn:hover { background: var(--card-2); box-shadow: none; }
 nav#nav a { position: relative; transition: color .2s ease; }

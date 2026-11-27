@@ -102,42 +102,40 @@ const TEXT_FORMAT = { "van-menh": "md" };
 const WITH_TEXT = { "luc-hao": "text", "mai-hoa": "text" };
 const GLYPH = { "tu-vi": "紫微", "bat-tu": "八字", "lich": "節氣", "luc-hao": "六爻", "mai-hoa": "梅花", "trach-nhat": "擇日", "tam-thuc": "三式", "van-menh": "命書" };
 
-// ---------- giao diện Sáng / Tối: một chạm là đổi ----------
-// Chưa chọn thì theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
-const THEME_LABEL = { light: "Sáng", dark: "Tối" };
-function paintTheme() {
-  const root = document.documentElement, theme = root.dataset.theme === "light" ? "light" : "dark";
-  const other = THEME_LABEL[theme === "light" ? "dark" : "light"].toLowerCase();
-  const btn = $("theme-btn"), label = $("theme-label");
-  if (label) label.textContent = THEME_LABEL[theme];
-  if (!btn) return;
-  const auto = root.dataset.themeMode === "auto" ? ", tự đổi theo mặt trời" : "";
-  btn.title = `Đang ${THEME_LABEL[theme].toLowerCase()}${auto}. Chạm để đổi sang ${other}`;
-  btn.setAttribute("aria-label", btn.title);
-  btn.setAttribute("aria-pressed", String(theme === "dark"));
+// ---------- giao diện: ba nút riêng Sáng / Tối / Tự động, chạm nút nào là chọn nút đó ----------
+// "Tự động" theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
+function paintSeg(seg, value) {
+  if (!seg) return;
+  [...seg.querySelectorAll("button")].forEach((b, i) => {
+    const on = b.dataset.set === value;
+    b.setAttribute("aria-pressed", String(on));
+    if (on) seg.dataset.i = String(i);
+  });
 }
 function setupTheme() {
-  const btn = $("theme-btn"), kt = window.khkTheme;
-  paintTheme();
-  if (!kt) return;
-  if (btn) btn.addEventListener("click", () => { kt.toggle(); paintTheme(); });
-  kt.follow(() => { if (document.documentElement.dataset.themeMode === "auto") { kt.apply("auto"); paintTheme(); } });
+  const seg = $("theme-seg"), kt = window.khkTheme, root = document.documentElement;
+  const paint = () => paintSeg(seg, root.dataset.themeMode || "auto");
+  paint();
+  if (!seg || !kt) return;
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-set]");
+    if (b) { kt.set(b.dataset.set); paint(); }
+  });
+  kt.follow(() => { if (root.dataset.themeMode === "auto") kt.apply("auto"); });
 }
 
-// ---------- cỡ chữ: Vừa / To / Rất to (theme-boot.js đặt sẵn lúc nạp trang) ----------
+// ---------- cỡ chữ: ba nút riêng Vừa / To / Rất to (theme-boot.js đặt sẵn lúc nạp trang) ----------
 const TEXT_KEY = "khk.text";
-const TEXT_LABEL = { "": "Chữ vừa", to: "Chữ to", "rat-to": "Chữ rất to" };
 function setupText() {
-  const btn = $("text-btn");
-  if (!btn) return;
-  const paint = () => {
-    const t = document.documentElement.dataset.text || "";
-    $("text-label").textContent = TEXT_LABEL[t];
-    btn.setAttribute("aria-label", `Cỡ chữ: ${TEXT_LABEL[t].replace("Chữ ", "")}. Bấm để đổi`);
-  };
-  btn.addEventListener("click", () => {
-    const next = { "": "to", to: "rat-to", "rat-to": "" }[document.documentElement.dataset.text || ""];
-    if (next) document.documentElement.dataset.text = next; else delete document.documentElement.dataset.text;
+  const seg = $("text-seg"), root = document.documentElement;
+  if (!seg) return;
+  const paint = () => paintSeg(seg, root.dataset.text || "");
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-set]");
+    if (!b) return;
+    const next = b.dataset.set;
+    if (next === (root.dataset.text || "")) return;
+    if (next) root.dataset.text = next; else delete root.dataset.text;
     store.set(TEXT_KEY, next);
     if (typeof glossClose === "function") glossClose();
     paint();

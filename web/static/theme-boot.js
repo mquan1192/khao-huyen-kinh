@@ -68,16 +68,14 @@
     declare(theme);
     return mode;
   }
-  // Một chạm: đổi ngay sang màu còn lại và nhớ lựa chọn. Nếu màu mới trùng với màu theo
-  // mặt trời lúc này thì trả về "auto", để hôm sau trang lại tự đổi theo giờ.
-  function toggle() {
-    var next = root.dataset.theme === "light" ? "dark" : "light";
-    var mode = next === sunPhase().theme ? "auto" : next;
+  // Chọn hẳn một chế độ ("light", "dark" hoặc "auto") và nhớ lại cho lần sau.
+  function set(mode) {
+    mode = apply(mode);
     try { localStorage.setItem(KEY, mode); } catch (e) { /* chế độ riêng tư */ }
-    return apply(mode);
+    return mode;
   }
 
-  window.khkTheme = { sunPhase: sunPhase, resolve: resolve, follow: follow, apply: apply, toggle: toggle };
+  window.khkTheme = { sunPhase: sunPhase, resolve: resolve, follow: follow, apply: apply, set: set };
 
   var mode = "auto";
   try {
@@ -85,7 +83,7 @@
     mode = q || localStorage.getItem(KEY) || "auto";
   } catch (e) { /* chế độ riêng tư */ }
   apply(mode);
-  // Cỡ chữ đã chọn bằng nút "Aa" (Vừa, To, Rất to), đặt trước khi vẽ để chữ không nhảy cỡ.
+  // Cỡ chữ đã chọn bằng ba nút "A" (Vừa, To, Rất to), đặt trước khi vẽ để chữ không nhảy cỡ.
   // Chỉ trang có lớp text-scale (index.html); thẻ Hôm nay nhúng trong khung cố định thì giữ cỡ gốc.
   try {
     var t = localStorage.getItem("khk.text");

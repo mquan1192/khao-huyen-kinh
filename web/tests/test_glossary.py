@@ -88,7 +88,7 @@ def test_beginner_guide_wired():
     """Hướng dẫn người mới: nạp đúng thứ tự, menu gọn, nút cỡ chữ, thẻ Cách đọc, bảng giải nghĩa từng ô."""
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="glossary.js"') < html.index('src="huong-dan.js"') < html.index('src="app.js"')
-    assert 'id="text-btn"' in html and 'id="help"' in html and 'class="tile-sub"' in html
+    assert 'id="text-seg"' in html and 'id="help"' in html and 'class="tile-sub"' in html
     app = (STATIC / "app.js").read_text(encoding="utf-8")
     assert '"#cong-cu"' in app and "showCongCu" in app and "for (const m of MON) nav.append" not in app
     assert "setHelp(" in app and "palaceWire(grid, ctx)" in app and '"Đọc từng ô"' in app and "tuviTour(" in app
@@ -107,7 +107,7 @@ def test_beginner_guide_wired():
     assert "text-scale" not in (STATIC / "hom-nay.html").read_text(encoding="utf-8")  # thẻ nhúng giữ cỡ gốc
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     assert ':root[data-text="to"]' in css and ':root[data-text="rat-to"]' in css
-    # Chữ trong trang to theo nút "Aa"; chỉ đầu trang (tên, hai nút) giữ cỡ cố định.
+    # Chữ trong trang to theo ba nút "A"; chỉ đầu trang (tên, hai cụm nút) giữ cỡ cố định.
     import re
     fixed = re.findall(r"^([^{\n]*)\{[^}]*font-size: \d+(?:\.\d+)?px", css, re.M)
     assert all(".seal" in sel or ".brand" in sel or "theme-btn" in sel or ".aa" in sel for sel in fixed), fixed
