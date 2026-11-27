@@ -50,7 +50,7 @@ const HAN_GROUPS = [
     ["收", "Thu", "thu về, gặt"], ["開", "Khai", "mở"], ["閉", "Bế", "đóng"],
   ]],
   ["Tên mục, tên việc", [
-    ["考", "Khảo", "xét, tra cứu"], ["命", "Mệnh", "mệnh, số mệnh"], ["擇", "Trạch", "chọn"], ["典", "Điển", "sách mẫu mực, điển tịch"],
+    ["考", "Khảo", "xét, tra cứu"], ["命", "Mệnh", "mệnh, số mệnh"], ["擇", "Trạch", "chọn"], ["典", "Điển", "sách mẫu mực, điển tịch"], ["祝", "Chúc", "khấn, lời khấn với thần linh; chúc"],
     ["紫", "Tử", "màu tím"], ["微", "Vi", "nhỏ, tinh vi"], ["字", "Tự", "chữ"], ["梅", "Mai", "cây mai"], ["花", "Hoa", "hoa"],
     ["式", "Thức", "phép, khuôn mẫu"], ["書", "Thư", "sách"], ["易", "Dịch", "đổi, trao đổi; Kinh Dịch"],
     ["囍", "Song Hỷ", "hai chữ Hỷ ghép lại, dùng trong lễ cưới"], ["聘", "Sính", "lễ hỏi, sính lễ"], ["修", "Tu", "sửa"],

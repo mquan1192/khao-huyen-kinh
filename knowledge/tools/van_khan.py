@@ -30,8 +30,8 @@ sys.path.insert(0, str(ROOT / "skills" / "khk-tu-vi" / "scripts"))
 import vn_lunar  # noqa: E402
 
 SCHEMA = "KHK_VAN_KHAN_V1"
-NHOM = {"nha_dat": "Nhà đất, làm ăn", "vong_doi": "Vòng đời", "gio": "Giỗ", "tet": "Tết và lễ trong năm",
-        "thuong_ky": "Thường kỳ"}
+NHOM = {"tet": "Tết, lễ trong năm", "vong_doi": "Giỗ, vòng đời", "thuong_ky": "Mùng 1, rằm",
+        "nha_dat": "Nhà đất, làm ăn"}  # thứ tự hiện trên web
 NGAY_KIEU = {"am_co_dinh", "giao_thua", "hang_thang", "ngay_mat", "tu_chon"}
 LOAI_NGUON = {"co_thu", "sach_in", "bao", "dia_phuong"}
 TIN_CAY = {"co_thu", "sach_in", "tuc_le"}
@@ -160,7 +160,9 @@ def _clean(v: Any, key: str) -> str:
 
 
 def fill(bai_id: str, ngay: date | None = None, fields: dict[str, Any] | None = None, phat: bool = True,
-         today: date | None = None) -> dict[str, Any]:
+         today: date | None = None, keep_user: bool = False) -> dict[str, Any]:
+    """Điền bài khấn. keep_user=True: giữ nguyên chỗ trống người dùng ({tin_chu}…) để trình duyệt tự điền,
+    nhờ vậy tên và địa chỉ không phải gửi lên máy chủ."""
     all_bai = load_bai()
     if bai_id not in all_bai:
         raise VanKhanError("BAI_UNKNOWN", f"không có lễ {bai_id!r}")
@@ -173,6 +175,7 @@ def fill(bai_id: str, ngay: date | None = None, fields: dict[str, Any] | None = 
     d = ngay or suggest_date(bai, today or date.today())
     vals = auto_fields(bai, d)
     missing: list[str] = []
+    used: list[str] = []
     sections = []
     for bk in bai["bai_khan"]:
         lines = []
@@ -186,6 +189,10 @@ def fill(bai_id: str, ngay: date | None = None, fields: dict[str, Any] | None = 
                 k = m.group(1)
                 if k in vals:
                     return vals[k]
+                if k not in used:
+                    used.append(k)
+                if keep_user:
+                    return m.group(0)
                 if user.get(k):
                     return user[k]
                 if k not in missing:
@@ -203,6 +210,7 @@ def fill(bai_id: str, ngay: date | None = None, fields: dict[str, Any] | None = 
         "khi_cung": bai["khi_cung"], "y_nghia": bai.get("y_nghia"),
         "sam_le": bai["sam_le"], "trinh_tu": bai["trinh_tu"], "bai_khan": sections,
         "con_trong": [{"key": k, "vi": FIELDS[k]} for k in missing],
+        "truong": [{"key": k, "vi": FIELDS[k]} for k in used],
         "ghi_chu": bai.get("ghi_chu", []), "di_ban": bai.get("di_ban", []),
         "nguon": [{"id": n, "ten": nguon[n]["ten"], "url": nguon[n].get("url"), "loai": nguon[n]["loai"]}
                   for n in bai["nguon"]],
@@ -211,9 +219,12 @@ def fill(bai_id: str, ngay: date | None = None, fields: dict[str, Any] | None = 
     }
 
 
-def listing() -> list[dict[str, str]]:
-    return [{"id": b["id"], "ten": b["ten"], "nhom": b["nhom"], "nhom_vi": NHOM[b["nhom"]]}
-            for b in load_bai().values()]
+def listing() -> list[dict[str, Any]]:
+    """Các lễ theo thứ tự nhóm (NHOM) rồi thu_tu; kèm câu đầu của khi_cung để hiện trên thẻ."""
+    order = list(NHOM)
+    rows = sorted(load_bai().values(), key=lambda b: (order.index(b["nhom"]), b.get("thu_tu", 99), b["id"]))
+    return [{"id": b["id"], "ten": b["ten"], "nhom": b["nhom"], "nhom_vi": NHOM[b["nhom"]],
+             "khi": b["khi_cung"].split(". ")[0].rstrip(".") + "."} for b in rows]
 
 
 # ---------------- kiểm ----------------
@@ -252,6 +263,8 @@ def validate() -> list[str]:
             errs.append(f"{bid}: id trùng")
         ids.add(bid)
         errs += [f"{bid}: thiếu {k}" for k in REQUIRED if k not in b]
+        if not isinstance(b.get("thu_tu", 0), int):
+            errs.append(f"{bid}: thu_tu phải là số nguyên")
         if b.get("nhom") not in NHOM:
             errs.append(f"{bid}: nhom lạ")
         if b.get("ngay", {}).get("kieu") not in NGAY_KIEU:

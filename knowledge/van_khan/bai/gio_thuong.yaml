@@ -1,6 +1,7 @@
 id: gio_thuong
 ten: Giỗ thường (cát kỵ)
-nhom: gio
+nhom: vong_doi
+thu_tu: 10
 ngay: {kieu: ngay_mat}
 khi_cung: Ngày mất theo âm lịch, từ năm thứ ba trở đi. Chiều hôm trước có lễ tiên thường, hôm sau là chính kỵ.
 y_nghia: Tưởng nhớ người đã khuất vào ngày mất.
