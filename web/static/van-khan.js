@@ -23,8 +23,14 @@ function showVanKhan() {
   form.classList.remove("done");
   form.replaceChildren(); form.hidden = true;
   form.onsubmit = (e) => e.preventDefault(); form.oninput = null; form.onchange = null;
-  if (vkhBai) return vkhOpen(vkhBai);
+  if (vkhBai) return vkhOpen(vkhBai, true);
   vkhHome();
+}
+
+// Mở thẳng một bài với ngày đã chọn (gọi từ Chọn ngày).
+function vkhGo(id, ngay) {
+  vkhBai = id; vkhNgay = ngay || ""; vkhTab = "bai";
+  if (location.hash === "#van-khan") showVanKhan(); else location.hash = "#van-khan";
 }
 
 async function vkhLoadList() {
@@ -73,6 +79,57 @@ function vkhAm(r) {
   return `Âm lịch ${a.day} tháng ${VKH_THANG[a.month - 1]}${a.is_leap ? " nhuận" : ""}, năm ${a.year_vi} · ngày ${r.ngay.can_chi_ngay}`;
 }
 
+// Lời khấn thành chữ thường, điền tên và nơi ở trên máy này (dùng cho file .md và bản in).
+function vkhPlain(text) {
+  return text.replace(/\{([a-z_]+)\}/g, (_, k) => vkhGet(k).trim() || "……");
+}
+
+// Bỏ mã nguồn kiểu "(vne_tao)" ở file tải về và bản in: đã có danh sách nguồn riêng.
+const vkhNoCite = (t) => t.replace(/\s*\((?:[a-z]+_[a-z_]+(?:,\s*)?)+\)/g, "");
+
+function vkhMd(r) {
+  const L = [`# ${r.ten}`, "", `Ngày cúng: ${r.ngay.duong.split("-").reverse().join("/")} dương lịch. ${vkhAm(r)}.`, "", r.khi_cung, ""];
+  for (const s of r.bai_khan) {
+    L.push(`## ${s.ten}`, "");
+    if (s.noi_khan) L.push(`*${s.noi_khan}*`, "");
+    for (const x of s.loi) L.push(vkhPlain(x), "");
+  }
+  const sl = r.sam_le;
+  L.push("## Sắm lễ", "", ...(sl.chung || []).map((x) => `- ${vkhNoCite(x)}`));
+  for (const k of ["nam", "bac", "trung"]) if (sl[k]) L.push("", `**${VKH_MIEN[k]}**`, "", ...sl[k].map((x) => `- ${vkhNoCite(x)}`));
+  L.push("", "## Trình tự", "", ...r.trinh_tu.map((x, i) => `${i + 1}. ${vkhNoCite(x)}`), "");
+  L.push("## Nguồn", "", ...r.nguon.map((n) => `- ${n.ten}${n.url ? ` (${n.url})` : ""}`), "",
+    "Bản phổ thông KHK soạn lại theo khung chung của các bản đã so. Nhà có lệ riêng thì theo lệ nhà.", "");
+  return L.join("\n");
+}
+
+function vkhSave(r) {
+  const url = URL.createObjectURL(new Blob([vkhMd(r)], { type: "text/markdown;charset=utf-8" }));
+  const a = h("a", { href: url, download: `van-khan-${r.id}-${r.ngay.duong}.md`, hidden: true });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// Bản in: trang trắng chữ đen, đủ bài khấn, sắm lễ, trình tự. Trên hộp thoại in chọn "Lưu thành PDF" để có file.
+function vkhPrint(r) {
+  const sl = r.sam_le;
+  const ul = (xs) => h("ul", {}, xs.map((x) => h("li", {}, vkhNoCite(x))));
+  const sheet = h("div", { class: "vkh-print" },
+    h("h1", {}, r.ten),
+    h("p", { class: "vkh-print-date" }, `Ngày cúng ${r.ngay.duong.split("-").reverse().join("/")} dương lịch. ${vkhAm(r)}.`),
+    ...r.bai_khan.map((s) => h("section", {}, h("h2", {}, s.ten), s.noi_khan ? h("p", { class: "vkh-print-noi" }, s.noi_khan) : null,
+      ...s.loi.map((x) => h("p", {}, vkhPlain(x))))),
+    h("section", { class: "vkh-print-break" }, h("h2", {}, "Sắm lễ"), ul(sl.chung || []),
+      ...["nam", "bac", "trung"].filter((k) => sl[k]).map((k) => [h("h3", {}, VKH_MIEN[k]), ul(sl[k])]).flat(),
+      h("h2", {}, "Trình tự"), h("ol", {}, r.trinh_tu.map((x) => h("li", {}, vkhNoCite(x))))));
+  for (const old of document.querySelectorAll(".vkh-print")) old.remove();
+  const done = () => { sheet.remove(); document.body.classList.remove("vkh-printing"); window.removeEventListener("afterprint", done); };
+  document.body.append(sheet);
+  document.body.classList.add("vkh-printing");
+  window.addEventListener("afterprint", done);
+  window.print();
+}
+
 // Một dòng lời khấn: chỗ trống người dùng ({tin_chu}…) điền từ máy này; chưa có thì hiện "……" mờ.
 function vkhLine(text) {
   const out = [];
@@ -113,7 +170,11 @@ function vkhView(r) {
       r.truong.length ? fields : null,
       r.truong.length ? h("small", { class: "hint" }, "Tên và địa chỉ chỉ lưu trên máy này, không gửi đi.") : null,
       phatSeg),
-    tabs, body, vkhMore(r));
+    tabs, body,
+    h("div", { class: "vkh-out", role: "group", "aria-label": "Tải về, in" },
+      h("button", { type: "button", class: "vkh-read-btn", onclick: () => vkhSave(r) }, "Tải file .md"),
+      h("button", { type: "button", class: "vkh-read-btn", onclick: () => vkhPrint(r) }, "In hoặc lưu PDF")),
+    vkhMore(r));
 }
 
 const vkhLabel = (k) => ({ tin_chu: "Người khấn", dia_chi: "Nơi ở", ho: "Họ gia tiên", nguoi_mat: "Người được cúng" })[k] || k;

@@ -1,0 +1,52 @@
+id: ram_thang_bay
+ten: Rằm tháng Bảy (Vu Lan, xá tội vong nhân)
+nhom: tet
+thu_tu: 90
+ngay: {kieu: am_co_dinh, thang: 7, ngay: 15}
+khi_cung: Từ mùng 2 đến trước trưa ngày 15 tháng Bảy âm lịch (ld_r7).
+y_nghia: Lễ Vu Lan báo hiếu cha mẹ, tổ tiên, và ngày xá tội vong nhân, cúng thí cho cô hồn (vnn_r7).
+sam_le:
+  chung:
+    - Lễ Phật (nếu nhà thờ Phật) là lễ chay, hoa quả
+    - Mâm cúng gia tiên mặn hoặc chay
+    - Mâm cúng chúng sinh bày ngoài sân, trước thềm (ld_r7)
+    - Đồ cúng chúng sinh có cháo, gạo, muối, bỏng, bánh kẹo, nước, nhang đèn (vnn_r7)
+trinh_tu:
+  - Cúng Phật và gia tiên trong nhà trước, cúng chúng sinh ngoài trời sau.
+  - Bày mâm chúng sinh ngoài sân, trước cửa, khấn bài cúng chúng sinh.
+  - Cúng xong rải gạo muối ra đường, hóa vàng mã.
+bai_khan:
+  - id: gia_tien
+    ten: Khấn gia tiên tiết Vu Lan
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.
+      Con kính lạy tổ tiên nội ngoại họ {ho} và chư vị hương linh.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, gặp tiết Vu Lan, dịp Trung nguyên.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Chúng con nhớ đến tổ tiên, ông bà, cha mẹ đã sinh thành, gây dựng cơ nghiệp. Ơn đức cù lao khôn báo, nên con cháu sửa sang lễ vật, hương hoa trà quả, thắp nén tâm hương kính dâng trước án.
+      Cúi xin tổ tiên thương xót con cháu, linh thiêng về chứng giám, thụ hưởng lễ vật, phù hộ con cháu mạnh khỏe bình an, vạn sự tốt lành.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: chung_sinh
+    ten: Khấn cúng chúng sinh
+    noi_khan: Ngoài sân, trước thềm nhà
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày xá tội vong nhân.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Tín chủ con thành tâm sắm lễ cháo, gạo, muối, bánh trái, nước, hương đèn, bày ra trước sân, cúng thí các vong linh không nơi nương tựa quanh đây.
+      Kính mời các vong linh cô hồn bốn phương về đây thụ hưởng lễ vật, no lòng rồi đi, sớm được siêu thoát, đừng quấy nhiễu người trong nhà, ngoài ngõ.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Bài cúng chúng sinh trong sách cổ truyền là bài văn vần dài; KHK soạn bản văn xuôi ngắn cùng ý (vnn_r7).
+  - Nhà thờ Phật có bài lạy Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn giả (vnn_r7, ld_r7).
+di_ban:
+  - muc: Ngày cúng
+    ghi: ld_r7 ghi từ mùng 2 đến trước trưa rằm; vnn_r7 lấy ngày rằm. Cúng chúng sinh phần đông làm buổi chiều (chưa đối chiếu nguồn).
+nguon: [vnn_r7, ld_r7, vkct]
+tin_cay: tuc_le

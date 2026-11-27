@@ -8,6 +8,11 @@ const CN_ACTIONS = [
   ["移徙", "Chuyển nhà", "宅"], ["開市", "Khai trương", "市"], ["交易", "Giao dịch", "易"], ["出行", "Xuất hành", "行"],
   ["安葬", "An táng", "葬"],
 ];
+// Việc có bài khấn ở mục Văn khấn: nút mở thẳng bài với ngày đang xem.
+const CN_VAN_KHAN = {
+  "興造動土": ["dong_tho", "Bài khấn động thổ"], "修造動土": ["dong_tho", "Bài khấn động thổ"],
+  "移徙": ["nhap_trach", "Bài khấn nhập trạch"], "開市": ["khai_truong", "Bài khấn khai trương"],
+};
 // Việc đời thường hiện trước ở ô "Việc khác…"; đủ 93 việc theo sách mở bằng mục cuối danh sách.
 // Tên việc lấy từ máy chủ (api/trach-nhat/actions), ở đây chỉ chọn và xếp nhóm.
 const CN_COMMON = [
@@ -191,6 +196,7 @@ async function submitChonNgay(action) {
   const r = await api("api/xem-ngay", body);
   if (!r.ok) return showError(box, r);
   cnData = r;
+  cnData.cnAction = action;
   const today = new Date();
   cnMonth = today.getFullYear() === year ? today.getMonth() + 1 : 1;
   cnView = window.matchMedia && matchMedia("(max-width: 720px)").matches ? "month" : "year"; // màn hẹp: ô ngày to, dễ chạm
@@ -298,7 +304,10 @@ function cnDetail(x) {
       x.reasons_vi.length ? h("dt", {}, "Cần xem lại vì") : null, x.reasons_vi.length ? h("dd", {}, x.reasons_vi.join("; ")) : null,
       thang.length ? h("dt", { "data-gloss": "Tháng đại lợi" }, "Tháng cưới theo tục") : null, thang.length ? h("dd", {}, thang.join(" · ")) : null,
       tuc.length ? h("dt", {}, "Tục lệ Việt") : null, tuc.length ? h("dd", {}, tuc.map((t) => h("span", { class: "chip warn" }, `${t.person}: ${t.flags.map((f) => f.vi).join(", ")}`))) : null),
-    h("button", { type: "button", class: "ghost small", onclick: () => { slot.replaceChildren(); } }, "Đóng"));
+    h("div", { class: "cn-day-foot" },
+      CN_VAN_KHAN[cnData.cnAction] && typeof vkhGo === "function" ? h("button", { type: "button", class: "ghost small",
+        onclick: () => vkhGo(CN_VAN_KHAN[cnData.cnAction][0], x.date) }, CN_VAN_KHAN[cnData.cnAction][1]) : null,
+      h("button", { type: "button", class: "ghost small", onclick: () => { slot.replaceChildren(); } }, "Đóng")));
   const slot = $("cn-detail");
   slot.replaceChildren(panel);
   panel.scrollIntoView({ behavior: "smooth", block: "nearest" });

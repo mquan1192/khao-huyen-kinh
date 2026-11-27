@@ -123,3 +123,141 @@ nguon:
     loai: bao
     url: https://dienmaycholon.com/kinh-nghiem-mua-sam/cung-tat-nien
     ghi: Hai bài tất niên (một bài ghi theo sách "Văn khấn nôm truyền thống"); mâm cúng miền Nam có bánh tét, canh khổ qua, thịt kho, củ kiệu.
+  - id: vj_dt
+    ten: Văn khấn lễ động thổ
+    noi: VietJack (mẫu văn bản)
+    loai: bao
+    url: https://vietjack.com/mau-van-ban/van-khan-le-dong-tho.jsp
+    ghi: Bài khấn động thổ theo khung Văn khấn cổ truyền; mời vong linh quanh đất; gia chủ cuốc nhát đầu, đặt viên gạch đầu; tục mượn tuổi.
+  - id: tvnd_dt
+    ten: Văn khấn cúng động thổ xây nhà
+    noi: thuviennhadat.vn
+    loai: bao
+    url: https://thuviennhadat.vn/phap-luat/van-khan-cung-dong-tho-xay-nha-nam-2025-641381.html
+    ghi: Lễ vật (ngũ quả, xôi gà, gạo muối, tam sên nếu có); khấn Hoàng thiên Hậu thổ, Đương niên, Đương cảnh, Thổ công; mượn tuổi.
+  - id: tvnd_nt
+    ten: Văn khấn nhập trạch nhà mới chi tiết nhất
+    noi: thuviennhadat.vn
+    loai: bao
+    url: https://thuviennhadat.vn/bat-dong-san-360/van-khan-nhap-trach-nha-moi-chi-tiet-nhat-654124.html
+    ghi: Hai bài, khấn thần linh trước, gia tiên sau; mâm lễ mặn có xôi, gà, heo quay, bánh chưng hoặc bánh tét.
+  - id: bds_nt
+    ten: Thủ tục về nhà mới
+    noi: Batdongsan.com.vn Wiki
+    loai: bao
+    url: https://wiki.batdongsan.com.vn/wiki/thu-tuc-ve-nha-moi-762329
+    ghi: Chọn ngày giờ, xông nhà, mang bếp và chiếu vào trước, nổi lửa bếp; lễ vật ba phần (thức ăn, hương hoa, ngũ quả); xong trước 15 giờ.
+  - id: bqt_kt
+    ten: Văn khấn khai trương giúp làm ăn phát đạt
+    noi: Báo Thế giới và Việt Nam
+    loai: bao
+    url: https://baoquocte.vn/van-khan-khai-truong-giup-lam-an-phat-dat-chuan-nhat-2026-355045.html
+    ghi: Hai bài khai trương; lễ có bộ tam sên; mời Tiền chủ, Hậu chủ, hương linh trong khu vực.
+  - id: vtc_kt
+    ten: Cách cúng mở hàng đầu năm mới
+    noi: VTC News
+    loai: bao
+    url: https://vtcnews.vn/cach-cung-mo-hang-dau-nam-moi-ar919568.html
+    ghi: Bày lễ trước cửa hàng; kính lạy Đương niên Hành khiển, Thành hoàng, Ngũ phương, Long mạch, Tài thần, Táo quân.
+  - id: qtm_td
+    ten: Văn khấn tạ đất, cúng tạ đất đai cuối năm
+    noi: Quantrimang.com
+    loai: bao
+    url: https://quantrimang.com/cuoc-song/van-khan-ta-dat-cung-ta-dat-dai-cuoi-nam-179086
+    ghi: Lễ vật kiểu miền Bắc (gà, xôi, ngựa giấy năm màu); lời tạ ơn Thổ địa che chở đất ở.
+  - id: voh_td
+    ten: Lễ tạ đất cuối năm là gì
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/thuong-thuc/le-ta-dat-cuoi-nam-574293.html
+    ghi: Cúng ngoài sân hoặc trong nhà; lễ chung có xôi gà, bánh tét, bánh chưng, trái cây, trầu cau; hai bài thần linh và gia tiên.
+  - id: voh_m1
+    ten: Văn khấn mùng 1 Tết
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/thuong-thuc/van-khan-mung-1-tet-512232.html
+    ghi: Bài gia tiên, bài thần linh và bài chung; mời Thành hoàng, Thổ địa, Tài thần, Táo quân trước, gia tiên sau.
+  - id: plo_m1
+    ten: Mùng 1 Tết phải cúng sao cho đúng
+    noi: Báo Pháp Luật TP.HCM
+    loai: bao
+    url: https://plo.vn/mung-1-tet-phai-cung-sao-cho-dung-post422688.html
+    ghi: Bài khấn gia tiên và Thiên địa mùng 1; bàn thờ chung thì khấn gia thần trước, gia tiên sau; mỗi bát hương một nén.
+  - id: bdt_m1
+    ten: Bài văn khấn cúng gia tiên ngày mùng 1 Tết
+    noi: Báo Đầu tư
+    loai: bao
+    url: https://baodautu.vn/bai-van-khan-cung-gia-tien-ngay-mung-1-tet-d58178.html
+    ghi: Bốn bài khấn mùng 1 Tết, cùng khung với plo_m1.
+  - id: voh_hv
+    ten: Văn khấn tiễn ông bà sau Tết trong lễ hóa vàng
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/thuong-thuc/van-khan-tien-ong-ba-to-tien-sau-tet-575727.html
+    ghi: Theo Tập văn cúng gia tiên; kính lạy Hoàng thiên Hậu thổ, Đương niên, Thành hoàng, Thổ địa, Táo quân, rồi gia tiên; đồ cúng Tết đợi hóa vàng xong mới hạ.
+  - id: hatinh_hv
+    ten: Văn khấn mùng 3 Tết, bài hóa vàng
+    noi: Báo Hà Tĩnh
+    loai: bao
+    url: https://baohatinh.vn/tv/van-khan-mung-3-tet-binh-ngo-2026-bai-van-khan-hoa-vang-cung-gia-tien-than-tai-ong-vai-30778.html
+    ghi: Bài hóa vàng theo Văn khấn cổ truyền; cúng sáng sớm hoặc trước trưa mùng 3.
+  - id: vne_rg
+    ten: Nghi lễ cúng rằm tháng Giêng
+    noi: VnExpress
+    loai: bao
+    url: https://vnexpress.net/nghi-le-cung-ram-thang-gieng-4427946.html
+    ghi: Tết Nguyên tiêu, Thượng nguyên; nhiều chùa giải sao; bài khấn gia tiên ngắn.
+  - id: vtc_rg
+    ten: Văn khấn rằm tháng Giêng tại nhà
+    noi: VTC News
+    loai: bao
+    url: https://vtcnews.vn/van-khan-ram-thang-gieng-tai-nha-day-du-va-hay-nhat-d302747.html
+    ghi: Bài khấn rằm Giêng "gặp tiết Nguyên tiêu"; mời thần linh, gia tiên, Tiền chủ Hậu chủ.
+  - id: vov_rg
+    ten: Nguồn gốc Tết Nguyên tiêu và văn khấn rằm tháng Giêng
+    noi: VOV
+    loai: bao
+    url: https://vov.vn/doi-song/nguon-goc-tet-nguyen-tieu-va-van-khan-ram-thang-gieng-732130.vov
+    ghi: Cùng khung bài với vtc_rg.
+  - id: vietbao_tt
+    ten: Bài văn khấn ngày vía Thần Tài theo văn khấn cổ truyền
+    noi: Việt Báo
+    loai: bao
+    url: https://vietbao.vn/bai-van-khan-ngay-via-than-tai-nam-binh-ngo-theo-van-khan-co-truyen-582622.html
+    ghi: Bài theo Văn khấn cổ truyền; kính lạy Hoàng thiên Hậu thổ, Táo quân, Thần Tài vị tiền, Thổ địa.
+  - id: voh_tt
+    ten: Văn khấn ngày vía Thần Tài
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/song-dep/van-khan-ngay-via-than-tai-515897.html
+    ghi: Mâm cúng có tam sên, năm loại trái cây, gạo, muối, nước, giấy tiền.
+  - id: hatinh_tm
+    ten: Văn khấn Thanh minh tại nhà, nghĩa trang
+    noi: Báo Hà Tĩnh
+    loai: bao
+    url: https://baohatinh.vn/tv/van-khan-thanh-minh-2026-bai-cung-tai-nha-nghia-trang-day-du-36358.html
+    ghi: Bài khấn thần linh xin sửa sang mộ, bài tại mộ, bài tại nhà.
+  - id: voh_tm
+    ten: Văn khấn Tết Thanh minh
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/song-dep/van-khan-tet-thanh-minh-520975.html
+    ghi: Khấn thần linh nơi có mộ trước; bài cho nhà ở xa không ra mộ được; xong vái ba vái, chờ tuần hương rồi hóa vàng.
+  - id: sggp_tm
+    ten: Tảo mộ ngày giáp tết
+    noi: Báo Sài Gòn Giải Phóng
+    loai: bao
+    url: https://www.sggp.org.vn/tao-mo-ngay-giap-tet-post725624.html
+    ghi: Ở Hóc Môn (TP.HCM) tảo mộ ngày 25 tháng Chạp; nay ngày nào trước hoặc sau rằm Chạp, cận Tết cũng được.
+  - id: vnn_r7
+    ten: Bài cúng rằm tháng Bảy theo Văn khấn cổ truyền Việt Nam
+    noi: VietNamNet
+    loai: bao
+    url: https://vietnamnet.vn/bai-cung-ram-thang-bay-theo-van-khan-co-truyen-viet-nam-667829.html
+    ghi: Ba bài, Phật (Địa Tạng, Mục Kiền Liên), gia tiên tiết Vu Lan, chúng sinh (văn vần).
+  - id: ld_r7
+    ten: Văn khấn rằm tháng 7 cúng gia tiên, lễ Vu Lan
+    noi: Báo Lâm Đồng
+    loai: bao
+    url: https://baolamdong.vn/van-khan-ram-thang-7-am-lich-cung-gia-tien-cung-le-vu-lan-225884.html
+    ghi: Cúng từ mùng 2 đến trước trưa 15 tháng Bảy; lễ chúng sinh bày ngoài sân, trước thềm.

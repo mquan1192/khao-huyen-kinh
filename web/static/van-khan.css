@@ -79,3 +79,18 @@ details.vkh-mien[open] summary { margin: 0 0 8px; }
 .vkh-le:nth-child(2) { animation-delay: .06s; } .vkh-le:nth-child(3) { animation-delay: .12s; } .vkh-le:nth-child(n+4) { animation-delay: .18s; }
 .vkh-le:hover .vkh-go { text-shadow: 0 0 14px var(--g-glow, transparent); }
 .vkh-read { background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--gold) 10%, var(--bg)), var(--bg)); }
+
+/* Tải về, in. Bản in chỉ hiện khi in: trắng đen, chữ vừa đọc, mỗi bài liền mạch. */
+.vkh-out { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.vkh-print { display: none; }
+@media print {
+  body.vkh-printing > *:not(.vkh-print) { display: none !important; }
+  body.vkh-printing { background: #fff; }
+  body.vkh-printing .vkh-print { display: block; color: #000; font-family: Georgia, "Times New Roman", serif; font-size: 13pt; line-height: 1.55; }
+  .vkh-print h1 { font-size: 20pt; margin: 0 0 4pt; }
+  .vkh-print h2 { font-size: 15pt; margin: 16pt 0 6pt; break-after: avoid; }
+  .vkh-print h3 { font-size: 12pt; margin: 10pt 0 4pt; }
+  .vkh-print p { margin: 0 0 6pt; }
+  .vkh-print-date, .vkh-print-noi { font-style: italic; }
+  .vkh-print section { break-inside: auto; }
+}

@@ -1,0 +1,41 @@
+id: ram_thang_gieng
+ten: Rằm tháng Giêng (Tết Nguyên tiêu)
+nhom: tet
+thu_tu: 60
+ngay: {kieu: am_co_dinh, thang: 1, ngay: 15}
+khi_cung: Ngày 15 tháng Giêng, hoặc tối 14. Có câu "cúng cả năm không bằng rằm tháng Giêng".
+y_nghia: Rằm lớn đầu năm, còn gọi Tết Nguyên tiêu, Thượng nguyên. Nhiều nhà lên chùa cầu an, nhiều chùa làm lễ dâng sao giải hạn (vne_rg).
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau
+    - Rượu, trà, nước
+    - Mâm cỗ mặn hoặc chay; nhiều nhà cúng chay ngày này (vne_rg)
+trinh_tu:
+  - Thắp hương bàn thờ thần linh trước, gia tiên sau.
+  - Khấn bài dưới; nhà có bàn thờ Phật thì lễ Phật trước.
+  - Hương tàn thì hóa vàng, hạ lễ.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn rằm tháng Giêng
+    noi_khan: Trước bàn thờ gia tiên, sau khi thắp hương thần linh
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.
+      Con kính lạy Cao tằng Tổ khảo, Cao tằng Tổ tỷ, thúc bá đệ huynh, cô di tỷ muội nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, gặp tiết Nguyên tiêu.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Tín chủ con lòng thành sửa sang hương đăng, sắm sanh lễ vật, dâng lên trước án.
+      Kính mời ngài Bản cảnh Thành hoàng, ngài Thổ địa, ngài Táo quân, Ngũ phương, Long mạch, Tài thần giáng lâm chứng giám, thụ hưởng lễ vật.
+      Kính mời các cụ Tổ khảo, Tổ tỷ, chư vị hương linh gia tiên nội ngoại về chứng giám tâm thành, thụ hưởng lễ vật.
+      Tín chủ con lại kính mời ông bà Tiền chủ, Hậu chủ về hưởng lễ, phù hộ gia đạo năm mới vạn sự an lành, bốn mùa không hạn ách.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Lễ dâng sao giải hạn đầu năm làm ở chùa theo lệ chùa; KHK không có bài này (vne_rg).
+di_ban:
+  - muc: Lời khấn
+    ghi: vtc_rg và vov_rg cùng một khung bài "gặp tiết Nguyên tiêu"; vne_rg có bản ngắn chỉ khấn Thổ địa và gia tiên. KHK theo khung dài.
+nguon: [vtc_rg, vov_rg, vne_rg, vkct]
+tin_cay: tuc_le

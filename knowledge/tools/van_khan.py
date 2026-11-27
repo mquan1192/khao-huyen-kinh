@@ -32,7 +32,7 @@ import vn_lunar  # noqa: E402
 SCHEMA = "KHK_VAN_KHAN_V1"
 NHOM = {"tet": "Tết, lễ trong năm", "vong_doi": "Giỗ, vòng đời", "thuong_ky": "Mùng 1, rằm",
         "nha_dat": "Nhà đất, làm ăn"}  # thứ tự hiện trên web
-NGAY_KIEU = {"am_co_dinh", "giao_thua", "hang_thang", "ngay_mat", "tu_chon"}
+NGAY_KIEU = {"am_co_dinh", "giao_thua", "hang_thang", "ngay_mat", "tu_chon", "tiet_khi"}
 LOAI_NGUON = {"co_thu", "sach_in", "bao", "dia_phuong"}
 TIN_CAY = {"co_thu", "sach_in", "tuc_le"}
 REQUIRED = ("id", "ten", "nhom", "ngay", "khi_cung", "sam_le", "trinh_tu", "bai_khan", "nguon", "tin_cay")
@@ -126,6 +126,15 @@ def suggest_date(bai: dict, today: date) -> date:
             cand = last_day_of_lunar_year(y)
             if cand >= today:
                 return cand
+    if kind == "tiet_khi":  # ví dụ Thanh minh: ngày giao tiết theo giờ Việt Nam (UTC+7)
+        sys.path.insert(0, str(ROOT / "skills" / "khk-lich" / "scripts"))
+        import khk_lich  # noqa: E402  nạp muộn, chỉ lễ theo tiết khí cần
+        lon = bai["ngay"]["kinh_do"]
+        for y in (today.year, today.year + 1):
+            for t in khk_lich.terms_in_year(y):
+                cand = t.local(7.0).date()
+                if t.longitude == lon and cand >= today:
+                    return cand
     if kind == "hang_thang":
         for n in range(0, 32):
             d = today + timedelta(days=n)

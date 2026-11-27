@@ -1,0 +1,42 @@
+id: via_than_tai
+ten: Vía Thần Tài mùng 10 tháng Giêng
+nhom: tet
+thu_tu: 70
+ngay: {kieu: am_co_dinh, thang: 1, ngay: 10}
+khi_cung: Ngày mùng 10 tháng Giêng, thường buổi sáng. Mùng 10 các tháng khác cũng thắp hương Thần Tài.
+y_nghia: Tạ ơn Thần Tài, Ông Địa một năm qua và cầu tài lộc năm mới; nhà buôn bán coi trọng lễ này (vietbao_tt).
+sam_le:
+  chung:
+    - Hương, đèn cầy, hoa tươi, năm loại trái cây
+    - Rượu, nước, gạo, muối
+    - Giấy tiền vàng mã
+  nam:
+    - Bộ tam sên (một miếng thịt ba rọi, một quả trứng vịt, một con tôm hoặc cua) (voh_tt)
+    - Bàn thờ Thần Tài, Ông Địa đặt dưới đất, nhìn ra cửa
+trinh_tu:
+  - Lau bàn thờ Thần Tài, Ông Địa, thay nước, thay gạo muối.
+  - Bày lễ, thắp hương, khấn bài dưới.
+  - Hương tàn hóa vàng, hạ lễ.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn vía Thần Tài
+    noi_khan: Trước bàn thờ Thần Tài, Ông Địa
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.
+      Con kính lạy Thần Tài vị tiền.
+      Con kính lạy các ngài thần linh, Thổ địa cai quản trong xứ này.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày vía Thần Tài.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Tín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, bày ra trước án, kính mời ngài Thần Tài vị tiền.
+      Cúi xin Thần Tài thương xót tín chủ, giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù trì cả nhà an ninh khang thái, buôn bán hanh thông, tài lộc dồi dào, vạn sự tốt lành.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Tục mua vàng ngày vía Thần Tài là tục mới, không thuộc nghi lễ (chưa đối chiếu nguồn).
+di_ban:
+  - muc: Lễ vật
+    ghi: Bản của voh_tt kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); vietbao_tt chỉ ghi lễ chung. KHK không bắt buộc số lượng.
+nguon: [vietbao_tt, voh_tt, vkct]
+tin_cay: tuc_le

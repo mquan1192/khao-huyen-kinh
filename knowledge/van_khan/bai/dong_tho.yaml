@@ -1,0 +1,48 @@
+id: dong_tho
+ten: Động thổ làm nhà
+nhom: nha_dat
+thu_tu: 10
+ngay: {kieu: tu_chon}
+khi_cung: Ngày giờ tốt đã chọn theo tuổi chủ nhà, làm trước khi đào móng. Chọn ngày ở mục Chọn ngày, việc Động thổ.
+y_nghia: Trình với thần linh cai quản đất xin phép khởi công, mời vong linh quanh đất nhận lễ để việc xây yên ổn.
+sam_le:
+  chung:
+    - Hương, đèn hoặc nến, hoa tươi, ngũ quả
+    - Trầu cau, trà, rượu, nước, mỗi thứ một chén nhỏ
+    - Xôi và gà trống luộc nguyên con
+    - Một đĩa gạo, một đĩa muối để rải quanh đất sau khi cúng
+    - Tiền vàng, giấy tiền; bánh kẹo tùy nhà
+  nam:
+    - Bộ tam sên (thịt luộc, trứng luộc, tôm hoặc cua luộc) nếu có (tvnd_dt)
+trinh_tu:
+  - Bày mâm lễ ở giữa khu đất hoặc trước chỗ sẽ đào móng, quay vào trong đất.
+  - Chủ nhà quần áo chỉnh tề, thắp hương vái bốn phương tám hướng rồi quay vào mâm lễ khấn (vj_dt).
+  - Hương gần tàn thì hóa tiền vàng, rải gạo muối quanh khu đất.
+  - Chủ nhà cầm cuốc bổ mấy nhát đầu, trình xin động thổ, rồi thợ mới đào; chính tay chủ nhà đặt viên gạch đầu tiên (vj_dt).
+  - Chủ nhà phạm tuổi thì nhờ người hợp tuổi đứng lễ thay; lúc làm lễ chủ nhà lánh đi chỗ khác (vj_dt, tvnd_dt).
+bai_khan:
+  - id: chinh
+    ten: Bài khấn động thổ
+    noi_khan: Trước mâm lễ đặt trên khu đất
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy quan Đương niên Hành khiển, quan Đương cảnh Thành hoàng, ngài Thổ công, Thổ địa, Long mạch cai quản xứ này.
+      Con kính lạy các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Tín chủ con thành tâm sắm sửa hương hoa lễ vật, bày ra trước án, kính cáo các ngài: nay chọn được ngày lành, tín chủ con khởi công động thổ, dựng ngôi nhà trên mảnh đất này.
+      Cúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, cho phép tín chủ con được động thổ, phù hộ việc xây cất thuận lợi, thợ thầy bình an, công việc chóng thành.
+      Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ và các vong linh còn quanh quất nơi đây cùng về thụ hưởng lễ vật, đừng quấy quả, phù trì cho mọi việc yên lành.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Thợ cả nhiều nơi khấn thêm tổ nghề trước khi làm (chưa đối chiếu nguồn).
+  - Lễ cất nóc, đổ mái dùng được bài này, đổi chữ "động thổ" thành "cất nóc" (vj_dt).
+di_ban:
+  - muc: Số nén hương
+    ghi: Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). KHK không bắt buộc số nén.
+  - muc: Mượn tuổi
+    ghi: Có bản dặn làm giấy bán tượng trưng đất cho người mượn tuổi, lúc nhập trạch mua lại (vj_dt, tvnd_dt). Đây là tục, theo lệ nhà.
+nguon: [vj_dt, tvnd_dt, vkct]
+tin_cay: tuc_le
