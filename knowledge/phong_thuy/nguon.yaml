@@ -1,0 +1,35 @@
+# Sổ nguồn mục Phong thủy (P1). Kiểm bằng: python knowledge/tools/phong_thuy.py --check
+# Quy tắc chung của repo: phần các sách trùng nhau thì giữ, lệch thì theo bản trùng nhiều nhất và ghi dị bản.
+# P1 chỉ có phần khung (thứ tự 24 sơn, quái, Tam nguyên). Phần theo trường phái (nguyên long, âm dương Huyền Không,
+# phi tinh) chờ P0 đọc thêm sách rồi mới đưa vào.
+version: 1
+ngay_xem: '2026-11-27'
+nguon:
+  - id: tnk
+    han: 天玉經內傳
+    vi: Thiên Ngọc Kinh nội truyện
+    tac_gia: Đề Đường Dương Quân Tùng (楊筠松), có lời Ngô Công phát huy
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/天玉經內傳
+    ghi: Nêu thứ tự 24 long theo vòng (子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申…) và câu "二十四龍管三卦".
+  - id: tnan
+    han: 青囊奧語
+    vi: Thanh Nang Áo Ngữ
+    tac_gia: Đề Đường Dương Quân Tùng
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/青囊奧語
+    ghi: Câu "坤壬乙巨門從頭出…" và "二十四山有珠寶", gọi 24 phương là 24 sơn.
+  - id: dttt
+    han: 陽宅十書
+    vi: Dương Trạch Thập Thư
+    tac_gia: Đời Minh, chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–676
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷
+    ghi: Tam nguyên 180 năm, mỗi nguyên 60 năm, "弘治十七年甲子以後上元" (1504). Mô-đun Bát Trạch của KHK đã dùng.
+  - id: tnnc
+    han: 天元五歌
+    vi: Thiên Nguyên Ngũ Ca
+    tac_gia: Tưởng Đại Hồng (蔣大鴻), cuối Minh đầu Thanh
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/天元五歌
+    ghi: Mục "八卦三元氣運衰旺", câu "八卦三元並九曜" và "上下三元各有宜", khí vận chia theo tam nguyên, cửu tinh.
