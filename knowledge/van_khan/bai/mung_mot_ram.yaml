@@ -1,0 +1,54 @@
+id: mung_mot_ram
+ten: Mùng 1 và ngày rằm
+nhom: thuong_ky
+ngay: {kieu: hang_thang, ngay: [1, 15]}
+khi_cung: Sáng mùng 1 và ngày rằm (15) âm lịch mỗi tháng, hoặc tối hôm trước.
+y_nghia: Thắp hương thần linh, Thổ công (miền Nam là Ông Địa, Thần Tài) và gia tiên đầu tháng, giữa tháng.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, nước, trà, trái cây; thường là lễ chay
+  nam:
+    - Bàn thờ Ông Địa, Thần Tài đặt dưới đất gần cửa; thắp hương, thay nước, đĩa trái cây
+  bac:
+    - Thắp hương bàn thờ Thổ công và gia tiên
+trinh_tu:
+  - Thay nước, lau bàn thờ, thắp hương thần linh hoặc Ông Địa Thần Tài trước.
+  - Rồi thắp hương gia tiên.
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh, Thổ công, Thần Tài
+    noi_khan: Bàn thờ thần linh, hoặc bàn Ông Địa Thần Tài
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.
+      Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.
+      Con kính lạy ngài Bản gia Thổ địa Long mạch tôn thần, ngài Thần Tài vị tiền, Ngũ phương Ngũ thổ Phúc đức chính thần và các vị thần linh cai quản trong xứ này.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con thành tâm sửa biện hương hoa lễ vật, trà quả, bày ra trước án.
+      Cúi xin chư vị tôn thần giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ toàn gia vạn sự tốt lành, gia đạo hưng long, làm ăn thuận lợi.
+      Chúng con lễ bạc tâm thành, cúi xin phù hộ độ trì.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: gia_tien
+    ten: Khấn gia tiên
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Chúng con thành tâm sửa biện hương hoa lễ vật, dâng lên trước án.
+      Kính mời các cụ tiên linh nội ngoại về chứng giám lòng thành, thụ hưởng lễ vật, phù hộ con cháu bình an mạnh khỏe, mọi sự tốt lành.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Văn khấn mùng 1 và rằm dùng chung một bài, chỉ khác dòng ngày.
+  - Nhà không theo đạo Phật có thể bỏ các câu Nam mô.
+di_ban:
+  - muc: Đối tượng khấn
+    ghi: Bản bqt_ram và voh_ram tách riêng bài Thần Tài và bài Thổ công, các thần; bản mytour_ram gộp thần linh và gia tiên một bài. KHK gộp thần linh và Thần Tài một bài, gia tiên một bài, như cách thắp hương hai bàn thờ.
+  - muc: Ông Địa Thần Tài
+    ghi: Miền Nam thờ Ông Địa và Thần Tài chung một bàn dưới đất; bài trên đã gọi cả Thổ địa và Thần Tài.
+nguon: [vkct, bqt_ram, voh_ram, mytour_ram]
+tin_cay: tuc_le
