@@ -1,0 +1,56 @@
+id: vong_tang
+ten: Cúng 49 ngày, 100 ngày, giỗ đầu, giỗ hết
+nhom: vong_doi
+thu_tu: 20
+ngay: {kieu: ngay_mat}
+khi_cung: 49 ngày (chung thất) và 100 ngày (tốt khốc) tính từ ngày mất, ngày mất là ngày thứ nhất. Giỗ đầu (tiểu tường) tròn một năm, giỗ hết (đại tường) tròn hai năm, theo ngày âm (vnpt_tang).
+y_nghia: Các mốc trong thời gian để tang. Tốt khốc là thôi khóc; tiểu tường bỏ đồ tang nặng; sau đại tường làm lễ trừ phục (đàm tế) thì hết tang (vnpt_tang).
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, trái cây, trầu cau
+    - Rượu, trà, nước
+    - Mâm cơm cúng; trong 49 ngày đầu nhiều nhà cúng chay (chưa đối chiếu nguồn)
+    - Tiền vàng; giỗ đầu, giỗ hết có nhà đốt mã (vnpt_tang)
+trinh_tu:
+  - Thắp hương thần linh, Thổ công trước, xin cho hương linh về hưởng lễ (vts_gio).
+  - Khấn trước linh vị người mất.
+  - Lễ 49 ngày có nhà mời sư tụng kinh ở chùa hoặc tại gia (vnpt_tang).
+  - Hương tàn hóa vàng; giỗ hết xong thì chọn ngày làm lễ trừ phục (vnpt_tang).
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh, Thổ công
+    noi_khan: Trước bàn thờ thần linh hoặc Thổ công
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân ngày cúng {nguoi_mat}, tín chủ con thành tâm sắm lễ, hương hoa trà quả, kính dâng trước án.
+      Cúi xin chư vị Tôn thần chứng giám, cho phép hương linh được về hưởng lễ, phù hộ cả nhà bình an.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: huong_linh
+    ten: Khấn hương linh người mất
+    noi_khan: Trước linh vị, bàn thờ người mất
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy hương linh {nguoi_mat}, cùng tổ tiên nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Con là {tin_chu}, ngụ tại {dia_chi}, cùng toàn gia con cháu.
+      Ngày tháng thoi đưa, nay đã đến kỳ cúng (bốn mươi chín ngày, một trăm ngày, giỗ đầu hoặc giỗ hết). Con cháu nhớ công ơn sinh thành, lòng thương nhớ khôn nguôi.
+      Con cháu thành tâm sắm lễ, hương hoa trà quả, cơm canh, kính dâng trước linh vị.
+      Kính mời hương linh về chứng giám, thụ hưởng lễ vật, sớm được siêu thoát, phù hộ con cháu bình an.
+      Kính mời tổ tiên nội ngoại cùng về hưởng lễ.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Trong câu "kỳ cúng", đọc đúng kỳ của nhà mình và bỏ các kỳ còn lại.
+  - Sau giỗ hết, từ năm thứ ba trở đi là giỗ thường; xem lễ Giỗ thường.
+di_ban:
+  - muc: Giỗ hết
+    ghi: Phan Kế Bính ghi đại tường tròn hai năm, đàm tế sau đó hai tháng (vnpt_tang). Nhiều nhà nay gộp đàm tế vào giỗ hết (chưa đối chiếu nguồn).
+  - muc: Nguồn bài khấn
+    ghi: Khung bài theo bài khấn ngày giỗ (vts_gio), đổi câu nói kỳ cúng.
+nguon: [vnpt_tang, vts_gio]
+tin_cay: tuc_le

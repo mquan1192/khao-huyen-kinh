@@ -177,8 +177,8 @@ function vkhView(r) {
     vkhMore(r));
 }
 
-const vkhLabel = (k) => ({ tin_chu: "Người khấn", dia_chi: "Nơi ở", ho: "Họ gia tiên", nguoi_mat: "Người được cúng" })[k] || k;
-const vkhHint = (k) => ({ tin_chu: "Nguyễn Văn A", dia_chi: "Phường, quận, tỉnh", ho: "Nguyễn", nguoi_mat: "Hiển khảo Nguyễn Văn B" })[k] || "";
+const vkhLabel = (k) => ({ tin_chu: "Người khấn", dia_chi: "Nơi ở", ho: "Họ gia tiên", nguoi_mat: "Người được cúng", ten_be: "Tên bé" })[k] || k;
+const vkhHint = (k) => ({ tin_chu: "Nguyễn Văn A", dia_chi: "Phường, quận, tỉnh", ho: "Nguyễn", nguoi_mat: "Hiển khảo Nguyễn Văn B", ten_be: "Nguyễn Minh An" })[k] || "";
 
 function vkhTabs(tabs) {
   for (const b of tabs.children) b.setAttribute("aria-selected", String(b.dataset.key === vkhTab));

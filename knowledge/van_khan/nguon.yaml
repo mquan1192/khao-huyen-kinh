@@ -261,3 +261,58 @@ nguon:
     loai: bao
     url: https://baolamdong.vn/van-khan-ram-thang-7-am-lich-cung-gia-tien-cung-le-vu-lan-225884.html
     ghi: Cúng từ mùng 2 đến trước trưa 15 tháng Bảy; lễ chúng sinh bày ngoài sân, trước thềm.
+  - id: vnpt_tang
+    ten: Việt Nam phong tục, IX Tang ma và X Cải táng
+    tac_gia: Phan Kế Bính
+    nam: 1915
+    loai: co_thu
+    url: https://vi.wikisource.org/wiki/Việt_Nam_phong_tục/I.9
+    ghi: Chung thất (49 ngày), tốt khốc (100 ngày), tiểu tường (giỗ đầu), đại tường (giỗ hết), đàm tế; cải táng sau ba năm, cáo từ đường, khấn Thổ công chỗ mả mới. Tả tục miền Bắc đầu thế kỷ 20.
+  - id: scov_cuoi
+    ten: Lễ tục tiêu biểu của đám cưới Việt Nam
+    noi: Cổng thông tin Ủy ban Nhà nước về người Việt Nam ở nước ngoài
+    loai: bao
+    url: https://scov.gov.vn/ban-sac-van-hoa/tu-dien-van-hoa/le-tuc-tieu-bieu-cua-dam-cuoi-viet-nam.html
+    ghi: Chạm ngõ, ăn hỏi, xin dâu, rước dâu; về nhà trai cô dâu chú rể thắp hương yết tổ (lễ gia tiên) rồi chào họ hàng.
+  - id: voh_hoi
+    ten: Văn khấn lễ ăn hỏi
+    noi: VOH (Đài TP.HCM)
+    loai: bao
+    url: https://voh.com.vn/thuong-thuc/van-khan-le-an-hoi-641245.html
+    ghi: Nhà gái dâng trầu cau, nến lên bàn thờ; bố hoặc ông cô dâu thắp hương khấn gia tiên báo việc nhận lễ.
+  - id: hbs_mu
+    ten: Bài văn khấn cúng đầy tháng cho bé trai, bé gái
+    noi: Hello Bác sĩ
+    loai: bao
+    url: https://hellobacsi.com/community/nuoi-day-con/bai-van-khan-cung-day-thang-cho-be-trai-be-gai/
+    ghi: Khấn Đệ nhất, Đệ nhị, Đệ tam Thiên tiên chúa, Tam thập lục cung Tiên nương; sau lễ có tục khai hoa (bắt miếng).
+  - id: mytour_mu
+    ten: Hướng dẫn lễ cúng, văn khấn đầy tháng
+    noi: Mytour
+    loai: bao
+    url: https://mytour.vn/vi/blog/bai-viet/huong-dan-to-chuc-le-cung-van-khan-day-thang-cho-be-trai-be-gai-chuan.html
+    ghi: Cúng 12 bà Mụ và Đức Ông; 12 chén chè nhỏ, 12 đĩa xôi nhỏ cùng phần lớn cho bà Chúa.
+  - id: dmcl_tnoi
+    ten: Mâm cúng thôi nôi bé trai
+    noi: dienmaycholon.com
+    loai: bao
+    url: https://dienmaycholon.com/kinh-nghiem-mua-sam/mam-cung-thoi-noi-be-trai
+    ghi: Ba mâm (12 bà Mụ và Đức Ông, gia tiên, Thần Tài Ông Địa); xôi gấc, chè đậu, ngũ quả, hài và áo giấy, 12 miếng trầu cánh phượng.
+  - id: plo_boc
+    ten: Bốc mộ, hành trình cuối về cõi vĩnh hằng
+    noi: Báo Pháp Luật TP.HCM
+    loai: bao
+    url: https://plo.vn/boc-mo-hanh-trinh-cuoi-ve-coi-vinh-hang-post316198.html
+    ghi: Theo tục sau ba năm mới bốc mộ; thường làm ban đêm; xếp xương vào tiểu theo trình tự rồi gia quyến làm lễ.
+  - id: vtc_dn
+    ten: Văn khấn Tết Đoan ngọ theo Văn khấn cổ truyền
+    noi: VTC News
+    loai: bao
+    url: https://vtcnews.vn/van-khan-tet-doan-ngo-2026-theo-van-khan-co-truyen-ar1024282.html
+    ghi: Giờ Ngọ (11 đến 13 giờ) được xem là đẹp nhất; bài khấn thần linh và gia tiên chung một lượt.
+  - id: bqt_dn
+    ten: Văn khấn mùng 5 tháng 5, bài cúng Tết Đoan Ngọ
+    noi: Báo Thế giới và Việt Nam
+    loai: bao
+    url: https://baoquocte.vn/van-khan-mung-5-thang-5-bai-cung-tet-doan-ngo-moi-nhat-day-du-nhat-nam-2025-315791.html
+    ghi: Mâm có rượu nếp, cơm rượu, bánh tro, trái cây mùa (vải, mận, xoài), thịt vịt, chè kê.

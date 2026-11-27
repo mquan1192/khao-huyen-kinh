@@ -1,0 +1,38 @@
+id: cuoi_hoi
+ten: Lễ gia tiên ăn hỏi, cưới
+nhom: vong_doi
+thu_tu: 40
+ngay: {kieu: tu_chon}
+khi_cung: Ngày ăn hỏi, ngày cưới đã chọn. Chọn ngày ở mục Chọn ngày, việc Cưới gả hoặc Dạm hỏi.
+y_nghia: Báo với tổ tiên việc hôn nhân của con cháu; cô dâu chú rể thắp hương yết tổ (scov_cuoi).
+sam_le:
+  chung:
+    - Trầu cau, rượu, đôi nến hoặc đèn, hương, hoa
+    - Lễ vật nhà trai mang sang (bánh, trà, trái cây), nhà gái đặt lên bàn thờ (voh_hoi)
+trinh_tu:
+  - Ngày ăn hỏi, nhà trai trình lễ, nhà gái dâng lễ lên bàn thờ, bố hoặc ông cô dâu thắp hương khấn (voh_hoi).
+  - Ngày cưới, trước giờ đón dâu, mẹ chú rể mang trầu rượu sang xin dâu (scov_cuoi).
+  - Ở nhà gái, cô dâu chú rể thắp hương lạy gia tiên rồi xin phép cha mẹ đi.
+  - Về nhà trai, cha mẹ dẫn cô dâu chú rể thắp hương yết tổ, rồi chào họ hàng (scov_cuoi).
+bai_khan:
+  - id: chinh
+    ten: Bài khấn gia tiên ngày ăn hỏi, ngày cưới
+    noi_khan: Trước bàn thờ gia tiên, người khấn là bố hoặc ông
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy chư vị thần linh, Thổ công, Thổ địa, Táo quân.
+      Con kính lạy các cụ tổ tiên nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Con là {tin_chu}, ngụ tại {dia_chi}.
+      Có duyên sự: hôm nay con cháu trong nhà làm lễ (ăn hỏi hoặc thành hôn), kết duyên với nhà thông gia. Gia đình thành tâm sắm lễ, trầu cau, rượu, hương hoa, kính dâng trước án.
+      Cúi xin tổ tiên chứng giám, phù hộ cho đôi trẻ trăm năm hạnh phúc, thuận vợ thuận chồng, con cháu đầy nhà, hai họ êm ấm.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Trong câu "làm lễ", đọc đúng lễ ăn hỏi hoặc thành hôn, nói tên cô dâu, chú rể nếu muốn.
+di_ban:
+  - muc: Người khấn
+    ghi: voh_hoi ghi bố hoặc ông cô dâu khấn ở nhà gái ngày ăn hỏi; scov_cuoi ghi cha mẹ dẫn đôi trẻ yết tổ ở nhà trai. Hai bên đều khấn, mỗi nhà một lượt.
+nguon: [scov_cuoi, voh_hoi]
+tin_cay: tuc_le

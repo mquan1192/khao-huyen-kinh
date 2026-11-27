@@ -1,0 +1,54 @@
+id: cai_tang
+ten: Cải táng, bốc mộ, sang cát
+nhom: vong_doi
+thu_tu: 30
+ngay: {kieu: tu_chon}
+khi_cung: Theo tục sau ba năm trở lên (vnpt_tang, plo_boc). Ngày giờ chọn theo tuổi; xem mục Chọn ngày, việc An táng hoặc nhóm Mồ mả.
+y_nghia: Dời hài cốt từ mộ cũ sang nơi mới; báo với gia tiên và thần đất chỗ mộ cũ, mộ mới.
+sam_le:
+  chung:
+    - Hương, hoa, đèn, trầu cau, rượu, nước, trái cây
+    - Xôi, gà luộc hoặc mâm chay tùy nhà
+    - Tiền vàng
+    - Tiểu sành hoặc quách mới, vải đỏ, nước vang (hoặc rượu) để rửa xương (vnpt_tang)
+trinh_tu:
+  - Hôm trước làm lễ cáo gia tiên ở nhà thờ họ hoặc bàn thờ nhà (vnpt_tang).
+  - Ở mộ cũ khấn thần đất xin khai mộ.
+  - Nhặt xương xếp vào tiểu, che kín không để nắng rọi (vnpt_tang). Nhiều nơi làm ban đêm (plo_boc).
+  - Đến chỗ mộ mới khấn Thổ công nơi đó rồi mới táng (vnpt_tang).
+  - Xong việc thắp hương ở mộ mới, về nhà cáo gia tiên.
+bai_khan:
+  - id: mo_cu
+    ten: Khấn ở mộ cũ, xin khai mộ
+    noi_khan: Trước mộ cũ
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Sơn thần, Thổ địa, Long mạch cai quản khu mộ này.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Gia đình con có mộ của {nguoi_mat} táng tại đây. Nay chọn được ngày lành, gia đình xin cải táng, rước hài cốt sang nơi mới.
+      Cúi xin chư vị Tôn thần chứng giám, cho phép khai mộ, phù hộ mọi việc thuận lợi, người làm bình an.
+      Kính mời hương linh {nguoi_mat} chứng giám lòng thành của con cháu, yên lòng theo về nơi mới.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: mo_moi
+    ten: Khấn Thổ công chỗ mộ mới
+    noi_khan: Trước chỗ mộ mới, trước khi táng
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Thổ công, Thổ địa, Long mạch cai quản nơi đây.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, rước hài cốt {nguoi_mat} về an táng tại đây.
+      Cúi xin chư vị Tôn thần cho hương linh được nương nhờ đất này, che chở yên ổn, phù hộ con cháu bình an.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - KHK không chấm huyệt, không chọn thế đất mộ; phần này nhà nhờ người có nghề.
+  - Phan Kế Bính ghi các cớ cải táng (ván xấu, đất mối, nước, mộ phạm đường) và tục khi đào gặp điềm lạ thì không bốc (vnpt_tang).
+di_ban:
+  - muc: Giờ làm
+    ghi: plo_boc tả bốc mộ ban đêm; vnpt_tang chỉ dặn che kín không để nắng rọi. Theo lệ nhà.
+nguon: [vnpt_tang, plo_boc]
+tin_cay: tuc_le

@@ -38,6 +38,7 @@ TIN_CAY = {"co_thu", "sach_in", "tuc_le"}
 REQUIRED = ("id", "ten", "nhom", "ngay", "khi_cung", "sam_le", "trinh_tu", "bai_khan", "nguon", "tin_cay")
 FIELDS = {  # chỗ trống người dùng tự điền
     "tin_chu": "tên người khấn", "dia_chi": "nơi ở", "ho": "họ của gia tiên", "nguoi_mat": "người được cúng",
+    "ten_be": "tên bé",
 }
 AUTO = {"ngay_am", "thang_am", "nam_am", "ngay_can_chi", "nam_cu", "nam_moi",
         "hk_cu", "hb_cu", "pq_cu", "hk_moi", "hb_moi", "pq_moi"}

@@ -50,7 +50,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 ## Văn khấn
 
-`knowledge/van_khan/`: mỗi lễ một file (lúc cúng, sắm lễ, trình tự, bài khấn có chỗ trống), lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. `python knowledge/tools/van_khan.py --bai giao_thua` điền sẵn ngày âm, can chi và tên Hành khiển. Có 15 lễ: Tết và lễ trong năm (ông Táo, tất niên, giao thừa, mùng 1 Tết, hóa vàng, rằm Giêng, vía Thần Tài, Thanh minh, rằm tháng Bảy), giỗ thường, mùng 1 và rằm, nhà đất (động thổ, nhập trạch, khai trương, tạ đất). Trên web, bài khấn tải được ra file .md hoặc in, lưu PDF; tên và nơi ở chỉ điền trên máy người dùng. Xem `knowledge/van_khan/README.md`.
+`knowledge/van_khan/`: mỗi lễ một file (lúc cúng, sắm lễ, trình tự, bài khấn có chỗ trống), lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. `python knowledge/tools/van_khan.py --bai giao_thua` điền sẵn ngày âm, can chi và tên Hành khiển. Có 20 lễ: Tết và lễ trong năm (ông Táo, tất niên, giao thừa, mùng 1 Tết, hóa vàng, rằm Giêng, vía Thần Tài, Thanh minh, Đoan Ngọ, rằm tháng Bảy), giỗ và vòng đời (giỗ thường; 49 ngày, 100 ngày, giỗ đầu, giỗ hết; cải táng; lễ gia tiên ăn hỏi, cưới; cúng mụ đầy tháng, thôi nôi), mùng 1 và rằm, nhà đất (động thổ, nhập trạch, khai trương, tạ đất). Trên web, bài khấn tải được ra file .md hoặc in, lưu PDF; tên và nơi ở chỉ điền trên máy người dùng. Xem `knowledge/van_khan/README.md`.
 
 Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
 
