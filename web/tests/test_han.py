@@ -90,7 +90,7 @@ def test_pages_load_han_script():
     index = (STATIC / "index.html").read_text(encoding="utf-8")
     assert index.index('src="han.js"') < index.index('src="glossary.js"') < index.index('src="app.js"')
     assert 'src="han.js"' in (STATIC / "hom-nay.html").read_text(encoding="utf-8")
-    assert index.count('class="tile-han"') == 4 and 'id="mon-glyph"></span>' in index
+    assert index.count('class="tile-han"') == 5 and 'id="mon-glyph"></span>' in index
     # Không viết HTML thô, không kiểu nội tuyến (CSP).
     assert "innerHTML" not in JS and "style=" not in JS
     gloss = (STATIC / "glossary.js").read_text(encoding="utf-8")

@@ -1,6 +1,7 @@
 id: mung_mot_ram
 ten: Mùng 1 và ngày rằm
 nhom: thuong_ky
+thu_tu: 10
 ngay: {kieu: hang_thang, ngay: [1, 15]}
 khi_cung: Sáng mùng 1 và ngày rằm (15) âm lịch mỗi tháng, hoặc tối hôm trước.
 y_nghia: Thắp hương thần linh, Thổ công (miền Nam là Ông Địa, Thần Tài) và gia tiên đầu tháng, giữa tháng.

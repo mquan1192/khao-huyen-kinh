@@ -37,6 +37,11 @@ const HELP = {
     "Chạm một ngày để xem chi tiết ở bên dưới: can chi, giờ hoàng đạo, tuổi xung.",
     "Lịch chỉ ghi ngày ấy có gì. Muốn chọn ngày cho một việc thì dùng mục Chọn ngày.",
   ]],
+  "van-khan": ["Cách dùng", [
+    "Chọn nhóm lễ, rồi chọn lễ cần cúng.",
+    "Ngày âm lịch, năm can chi và tên các vị trong bài khấn đã điền sẵn. Gõ thêm tên người khấn, nơi ở.",
+    "Bấm Đọc khi khấn để hiện bài chữ thật to, màn hình không tự tắt.",
+  ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
     "Mỗi mục có lời giải thích ngắn ở trên. Dòng nhỏ bên dưới là phần chi tiết và tên sách.",

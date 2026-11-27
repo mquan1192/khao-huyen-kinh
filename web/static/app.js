@@ -196,7 +196,7 @@ async function boot() {
   MON = list.mon;
   const nav = $("nav");
   // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
-  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
+  nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#van-khan", "data-key": "van-khan" }, "Văn khấn"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
     h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"), h("a", { href: "#ve-khk", "data-key": "ve-khk" }, "Về KHK"));
   window.addEventListener("hashchange", route);
   // Bấm lại mục đang mở (hash không đổi nên không có hashchange): về lại màn nhập của trang đó.
@@ -278,13 +278,14 @@ function route() {
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
   palaceClose(); tourEnd();
-  const known = ["", "la-so", "chon-ngay", "lich-van-nien", "tu-dien", "cong-cu", "ve-khk"].includes(key);
+  const known = ["", "la-so", "chon-ngay", "lich-van-nien", "van-khan", "tu-dien", "cong-cu", "ve-khk"].includes(key);
   setHelp(known ? key : null, known ? null : (MON.find((m) => m.key === key) || MON[0] || {}).key);
   if (key === "") return showHome();
   if (key === "la-so") return showLaSo();
   if (key === "cong-cu") return showCongCu();
   if (key === "chon-ngay") return showChonNgay();
   if (key === "lich-van-nien") return showLich();
+  if (key === "van-khan") return showVanKhan();
   if (key === "tu-dien") return showTuDien();
   if (key === "ve-khk") return showVeKhk();
   const mon = MON.find((m) => m.key === key) || MON[0];
