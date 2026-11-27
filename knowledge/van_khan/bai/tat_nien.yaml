@@ -1,0 +1,48 @@
+id: tat_nien
+ten: Cúng tất niên, rước ông bà về ăn Tết
+nhom: tet
+ngay: {kieu: am_co_dinh, thang: 12, ngay: 30}
+khi_cung: Chiều 30 tháng Chạp (tháng thiếu thì chiều 29), trước giao thừa. Có nhà cúng sớm hơn vài ngày khi con cháu về đủ.
+y_nghia: Tạ thần linh và tổ tiên một năm, mời ông bà về ăn Tết với con cháu.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, trầu cau, rượu, trà
+    - Mâm cơm tất niên, mâm ngũ quả, giấy tiền vàng bạc
+  nam:
+    - Mâm cơm thường có bánh tét, thịt kho hột vịt, canh khổ qua nhồi thịt, chả giò, gỏi, củ kiệu, nhiều món nguội
+    - Mâm ngũ quả hay chọn mãng cầu, dừa, đu đủ, xoài, sung hoặc thơm (ý "cầu vừa đủ xài"; chưa đối chiếu đủ nguồn)
+  bac:
+    - Mâm cỗ có bánh chưng, giò, chả, dưa hành; có nhà dựng hai cây mía cạnh bàn thờ làm gậy cho ông bà (vnpt)
+trinh_tu:
+  - Dọn dẹp, lau bàn thờ gia tiên, thay nước, cắm hoa mới.
+  - Bày mâm cơm, thắp hương, khấn thần linh và gia tiên.
+  - Hết tuần hương thì vái tạ, rồi cả nhà dùng bữa tất niên.
+  - Tiền vàng để lại, hóa vào ngày đưa ông bà (mùng 3, mùng 4 hoặc mùng 7 tùy nhà).
+bai_khan:
+  - id: chinh
+    ten: Bài khấn tất niên
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.
+      Con kính lạy ngài Kim niên Đương cai Thái tuế chí đức tôn thần.
+      Con kính lạy các ngài Bản cảnh Thành hoàng, Bản xứ Thổ địa, Ngũ phương Ngũ thổ, Long mạch Tài thần, Bản gia Táo quân cùng các vị thần linh cai quản trong xứ này.
+      Con kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Trước án kính cẩn thưa trình: năm cũ sắp qua, xuân mới gần kề.
+      Chúng con cùng toàn gia sắm sửa hương hoa phẩm vật, cơm canh tất niên, dâng cúng tôn thần, phụng hiến tổ tiên.
+      Cúi xin chư vị tôn thần, liệt vị gia tiên giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật.
+      Kính mời ông bà tổ tiên về ăn Tết cùng con cháu, phù hộ toàn gia lớn bé bình an, mạnh khỏe, gia đạo hòa thuận, năm mới vạn sự tốt lành.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Miền Nam gọi lễ chiều 30 là cúng rước ông bà; ông bà ở lại ăn Tết tới lễ đưa ông bà.
+di_ban:
+  - muc: Ngày đưa ông bà, hóa vàng
+    ghi: Phan Kế Bính chép mùng 4 hóa vàng, có nhà để tới mùng 7 (vnpt). Nhiều nhà miền Nam đưa ông bà chiều mùng 3 (chưa đối chiếu nguồn). KHK để chủ nhà theo lệ nhà.
+  - muc: Lời khấn
+    ghi: Hai bản của dmcl_tn cùng khung, khác ở lời thưa trình ("Đông tàn sắp hết, năm kiệt tháng cùng…"). KHK giữ phần chung, viết lời thưa trình gọn. Mới đối chiếu hai bản lời văn; sẽ so thêm ở đợt sau.
+nguon: [vnpt, vkct, dmcl_tn]
+tin_cay: tuc_le

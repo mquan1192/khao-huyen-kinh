@@ -1,0 +1,56 @@
+# Mười hai vị Hành khiển, Hành binh, Phán quan theo chi của năm âm lịch. Dùng trong bài khấn giao thừa
+# (tiễn vị năm cũ, đón vị năm mới).
+#
+# Đối chiếu 5 bản (nguon.yaml): dinh_dukhanh, adnh_hk, ph_hk, vl_hk, hld_hk; thêm vne_gt cho năm Mão và Thìn.
+# KHK lấy cách nhiều bản trùng nhất. Chỗ lệch ghi ở di_ban.
+version: 1
+nguon_doi_chieu: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk, hld_hk]
+nam:
+  Tý:   {hanh_khien: Chu Vương, hanh_binh: Thiên Ôn, phan_quan: Lý Tào}
+  Sửu:  {hanh_khien: Triệu Vương, hanh_binh: Tam Thập Lục Thương, phan_quan: Khúc Tào}
+  Dần:  {hanh_khien: Ngụy Vương, hanh_binh: Mộc Tinh, phan_quan: Tiêu Tào}
+  Mão:  {hanh_khien: Trịnh Vương, hanh_binh: Thạch Tinh, phan_quan: Liễu Tào}
+  Thìn: {hanh_khien: Sở Vương, hanh_binh: Hỏa Tinh, phan_quan: Biểu Tào}
+  Tỵ:   {hanh_khien: Ngô Vương, hanh_binh: Thiên Hao, phan_quan: Hứa Tào}
+  Ngọ:  {hanh_khien: Tần Vương, hanh_binh: Thiên Mao, phan_quan: Ngọc Tào}
+  Mùi:  {hanh_khien: Tống Vương, hanh_binh: Ngũ Đạo, phan_quan: Lâm Tào}
+  Thân: {hanh_khien: Tề Vương, hanh_binh: Ngũ Miếu, phan_quan: Tống Tào}
+  Dậu:  {hanh_khien: Lỗ Vương, hanh_binh: Ngũ Nhạc, phan_quan: Cự Tào}
+  Tuất: {hanh_khien: Việt Vương, hanh_binh: Thiên Bá, phan_quan: Thành Tào}
+  Hợi:  {hanh_khien: Lưu Vương, hanh_binh: Ngũ Ôn, phan_quan: Nguyễn Tào}
+di_ban:
+  - nam: Sửu
+    muc: hanh_binh
+    chon: Tam Thập Lục Thương
+    phieu: {Tam Thập Lục Thương: [dinh_dukhanh, adnh_hk, vl_hk], Tam Thập Lục Phương: [ph_hk, hld_hk]}
+    ly_do: Ba bản trên năm bản.
+  - nam: Dần
+    muc: hanh_khien
+    chon: Ngụy Vương
+    phieu: {Ngụy Vương: [dinh_dukhanh, adnh_hk, ph_hk, hld_hk], Nguy Vương: [vl_hk]}
+    ly_do: Bốn bản trên năm. "Nguy" có lẽ là mất dấu khi chép.
+  - nam: Mão
+    muc: phan_quan
+    chon: Liễu Tào
+    phieu: {Liễu Tào: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk, vne_gt], Liêu Tào: [hld_hk]}
+    ly_do: Năm bản trên sáu, có cả bài khấn năm 2023 trên VnExpress.
+  - nam: Tỵ
+    muc: hanh_binh
+    chon: Thiên Hao
+    phieu: {Thiên Hao: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk], Thiên Hải: [hld_hk]}
+    ly_do: Bốn bản trên năm.
+  - nam: Ngọ
+    muc: hanh_khien
+    chon: Tần Vương
+    phieu: {Tần Vương: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk], Tấn Vương: [hld_hk]}
+    ly_do: Bốn bản trên năm. Bản hld_hk ghi năm Ngọ là Tấn Vương, Thiên Hao, Nhân Tào, lệch cả ba tên.
+  - nam: Ngọ
+    muc: hanh_binh
+    chon: Thiên Mao
+    phieu: {Thiên Mao: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk], Thiên Hao: [hld_hk]}
+    ly_do: Bốn bản trên năm.
+  - nam: Ngọ
+    muc: phan_quan
+    chon: Ngọc Tào
+    phieu: {Ngọc Tào: [dinh_dukhanh, adnh_hk, ph_hk, vl_hk], Nhân Tào: [hld_hk]}
+    ly_do: Bốn bản trên năm.

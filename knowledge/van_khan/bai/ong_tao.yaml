@@ -1,0 +1,54 @@
+id: ong_tao
+ten: Tiễn ông Công ông Táo về trời
+nhom: tet
+ngay: {kieu: am_co_dinh, thang: 12, ngay: 23}
+khi_cung: Ngày 23 tháng Chạp. Miền Nam thường cúng buổi tối, khoảng 20 đến 23 giờ, khi cả nhà đã ăn tối và thôi nấu bếp.
+y_nghia: Tiễn Táo quân về trời tâu việc trong nhà một năm qua.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến
+    - Trầu cau, rượu, nước, trà
+    - Mâm cỗ mặn hoặc chay tùy nhà, mâm ngũ quả
+    - Bộ mũ áo ông Táo (hai mũ ông, một mũ bà), giấy tiền vàng bạc
+  nam:
+    - Bộ "cò bay ngựa chạy" bằng giấy thay cho cá chép sống
+    - Đĩa đậu phộng, kẹo mè đen, kẹo thèo lèo
+  bac:
+    - Một hoặc ba con cá chép sống thả trong chậu nước, cúng xong đem phóng sinh
+trinh_tu:
+  - Lau dọn bàn thờ ông Táo và bếp trước khi cúng.
+  - Bày lễ, thắp hương, người chủ nhà đứng trước án khấn.
+  - Khấn xong chờ hương tàn chừng hai phần ba thì vái tạ.
+  - Hóa mũ áo, cò ngựa giấy và tiền vàng. Hóa chậm từng thứ, tro để nguội rồi gói bỏ thùng rác, không đổ xuống ao hồ.
+  - Nhà ở miền Bắc thả cá chép ra ao hồ sau khi cúng.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn tiễn Táo quân
+    noi_khan: Trước bàn thờ ông Táo, hoặc bàn thờ thần linh trong nhà
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.
+      Con kính lạy các ngài bản gia Thổ địa, Long mạch, Ngũ phương Ngũ thổ, Phúc đức chính thần.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày ngài Đông trù Tư mệnh Táo phủ Thần quân về trời chầu Ngọc đế.
+      Tín chủ con thành tâm sắm sửa hương hoa phẩm vật, xiêm hài áo mũ, kính dâng tôn thần. Thắp nén tâm hương, thành tâm kính bái.
+      Kính mời ngài Đông trù Tư mệnh Táo phủ Thần quân giáng lâm trước án, thụ hưởng lễ vật.
+      Trong năm qua gia đình con có điều gì sai phạm, cúi xin tôn thần gia ân xá lỗi.
+      Ngài về trời tâu xin Ngọc đế ban phước lộc, phù hộ toàn gia con trai gái già trẻ mạnh khỏe bình an, làm ăn thuận lợi, vạn sự tốt lành.
+      Chúng con lễ bạc tâm thành, cúi xin tôn thần chứng giám, phù hộ độ trì.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Táo quân là thần trong nhà nên chủ nhà tự khấn bằng lời Nôm, không cần thầy cúng hay sớ (vne_tao).
+  - Chỗ "trong năm qua có điều gì sai phạm" là chỗ chủ nhà có thể nói thêm việc tốt, việc chưa phải của nhà mình (vne_tao).
+di_ban:
+  - muc: Ngày giờ cúng
+    ghi: Miền Bắc thường cúng từ 21 đến trước trưa 23 tháng Chạp; miền Nam cúng tối 23 (tcct_tao). Có bài khuyên chọn giờ tốt trong các ngày 18 đến 23 (vne_tao).
+  - muc: Phương tiện tiễn ông Táo
+    ghi: Miền Bắc dùng cá chép sống ("mua con cá chép để làm ngựa cho Táo quân lên chầu trời", vnpt); miền Nam đốt cò ngựa giấy (tcct_tao).
+  - muc: Ngày rước ông Táo về
+    ghi: Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). KHK ghi cả hai, theo lệ nhà.
+  - muc: Lời khấn
+    ghi: Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của vne_tao mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng "Cẩn cáo, thượng hưởng".
+nguon: [vnpt, vkct, plo_tao, vnn_tao, vne_tao, tcct_tao]
+tin_cay: tuc_le

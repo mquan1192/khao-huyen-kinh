@@ -1,0 +1,125 @@
+# Sổ nguồn của mục Văn khấn. Kiểm bằng: python knowledge/tools/van_khan.py --check
+#
+# Văn khấn không có một bản chuẩn duy nhất. KHK gom nhiều bản rồi theo quy tắc chung của repo: phần nào các bản
+# trùng nhau thì giữ, phần lệch thì theo bản trùng nhiều nhất và ghi dị bản (sources/README.md).
+#
+# loai:
+#   co_thu      sách cũ đã hết bản quyền, có bản chép công khai; dùng cho tục lệ và thứ tự làm lễ
+#   sach_in     sách văn khấn in hiện đại, còn bản quyền; KHK KHÔNG chép nguyên văn, chỉ biết qua các trang
+#               trích lại, nên không tính là một phiếu riêng
+#   bao         báo hoặc cổng thông tin có trích lời khấn hoặc mô tả tục lệ; mỗi trang một phiếu
+#   dia_phuong  trang của đình, chùa, dòng họ ở địa phương
+#
+# Lời văn trên web là bản KHK soạn lại theo khung chung của các bản đã so, không chép nguyên một bản nào.
+version: 1
+ngay_xem: '2026-11-27'
+nguon:
+  - id: vnpt
+    ten: Việt Nam phong tục
+    tac_gia: Phan Kế Bính
+    nam: 1915
+    loai: co_thu
+    url: https://vi.wikisource.org/wiki/Việt_Nam_phong_tục
+    ghi: Thiên I, mục XI Kỵ nhật và XII Tứ thời tiết lạp. Tả tục miền Bắc đầu thế kỷ 20. Bản Wikisource, PD-old-80.
+  - id: vkct
+    ten: Văn khấn cổ truyền Việt Nam
+    tac_gia: Nhiều tác giả
+    nhxb: NXB Văn hóa Thông tin
+    loai: sach_in
+    ghi: Sách được báo trích lại nhiều nhất. KHK chưa có bản in trong tay; câu nào ghi theo sách này là theo các trang trích lại.
+  - id: plo_tao
+    ten: Lễ vật và bài cúng ông Táo như thế nào
+    noi: Báo Pháp Luật TP.HCM
+    loai: bao
+    url: https://plo.vn/le-vat-va-bai-cung-ong-tao-nhu-the-nao-post321932.html
+    ghi: Trích bài khấn ông Táo, ghi theo Văn khấn cổ truyền Việt Nam.
+  - id: vnn_tao
+    ten: Bài cúng Táo quân theo Văn khấn cổ truyền Việt Nam
+    noi: VietNamNet
+    loai: bao
+    url: https://vietnamnet.vn/bai-cung-tao-quan-theo-van-khan-co-truyen-viet-nam-352631.html
+  - id: vne_tao
+    ten: Nghi thức cúng ông Táo 2025
+    noi: VnExpress (nhà nghiên cứu Phạm Đình Hải)
+    loai: bao
+    url: https://vnexpress.net/nghi-thuc-cung-ong-tao-2025-4840466.html
+    ghi: Bài khấn Nôm khác lời nhưng cùng khung; dặn hóa mã chậm, không đổ tro xuống ao hồ.
+  - id: tcct_tao
+    ten: Sự khác biệt về lễ cúng ông Công ông Táo của miền Bắc, Trung, Nam
+    noi: Tạp chí Công Thương
+    loai: bao
+    url: https://tapchicongthuong.vn/su-khac-biet-thu-vi-ve-le-cung-ong-cong-ong-tao-cua-mien-bac--trung--nam-67896.htm
+    ghi: Nam Bộ cúng đêm 23 từ 20 đến 23 giờ, dùng bộ cò bay ngựa chạy bằng giấy, thêm đậu phộng và kẹo thèo lèo.
+  - id: hatinh_gt
+    ten: Văn khấn đêm giao thừa trong nhà và ngoài trời
+    noi: Cổng thông tin tỉnh Hà Tĩnh (dẫn báo Lao Động)
+    loai: bao
+    url: https://hatinh.gov.vn/vi/bai-viet/van-khan-dem-giao-thua-trong-nha-va-ngoai-troi-tet-giap-thin-2024-chi-tiet
+    ghi: Hai bài ngoài trời và trong nhà, ghi theo Văn khấn cổ truyền Việt Nam.
+  - id: vne_gt
+    ten: Nghi thức cúng giao thừa
+    noi: VnExpress
+    loai: bao
+    url: https://vnexpress.net/nghi-thuc-cung-giao-thua-4708905.html
+    ghi: Khấn tên Hành khiển, Hành binh, Phán quan năm cũ và năm mới (2023, 2024).
+  - id: vietbao_gt
+    ten: Văn khấn giao thừa Tết Bính Ngọ 2026
+    noi: Việt Báo
+    loai: bao
+    url: https://vietbao.vn/van-khan-giao-thua-tet-binh-ngo-2026-trong-nha-ngoai-troi-chuan-theo-sach-581570.html
+  - id: dinh_dukhanh
+    ten: Thập nhị hành khiển Vương hiệu
+    noi: Đình Dư Khánh, Ninh Thuận
+    loai: dia_phuong
+    url: http://dinhdukhanh.ninhthuan.org.vn/index.php/news/Nghi-thuc-te-le/Thap-nhi-hanh-khien-Vuong-hieu-330/
+    ghi: Bảng 12 năm dùng khi viết văn tế ở đình, có thêm tên Quỷ vương.
+  - id: adnh_hk
+    ten: Vương hiệu 12 quan hành khiển
+    noi: amduongnguhanh.vn
+    loai: bao
+    url: https://amduongnguhanh.vn/article/vuong-hieu-12-quan-hanh-khien
+  - id: ph_hk
+    ten: Lưu niên hành khiển
+    noi: Blog Paulus Huang
+    loai: bao
+    url: https://www.paulushuang.com/2015/01/luu-nien-hanh-khien.html
+  - id: vl_hk
+    ten: 12 vị thần Hành binh, Hành khiển và Phán quan
+    noi: vietlac.net
+    loai: bao
+    url: https://vietlac.net/12-vi-than-hanh-binh-hanh-khien-va-phan-quan-la-ai
+  - id: hld_hk
+    ten: Lưu niên Hành khiển
+    noi: Blog họ Lương Đức ở Lào Cai
+    loai: dia_phuong
+    url: http://holuongduclaocai.blogspot.com/2011/02/luu-nien-hanh-khien.html
+    ghi: Lệch các bản khác ở năm Mão, Tỵ, Ngọ (xem hanh_khien.yaml).
+  - id: bqt_ram
+    ten: Văn khấn mùng 1, ngày rằm hàng tháng
+    noi: Báo Quốc tế
+    loai: bao
+    url: https://baoquocte.vn/van-khan-mung-1-ngay-ram-hang-thang-nam-nham-dan-ngan-gon-de-nho-chuan-nhat-175475.html
+    ghi: Hai bài Thần Tài và Thổ công, các thần.
+  - id: voh_ram
+    ten: Văn khấn mùng 1 Thần Tài, Thổ Địa, gia tiên
+    noi: Đài Tiếng nói Nhân dân TP.HCM (VOH)
+    loai: bao
+    url: https://voh.com.vn/song-dep/van-khan-mung-1-520717.html
+  - id: mytour_ram
+    ten: Phong tục cúng thần linh và tổ tiên mỗi ngày và mỗi tháng
+    noi: mytour.vn
+    loai: bao
+    url: https://mytour.vn/vi/blog/bai-viet/phong-tuc-cung-than-linh-va-to-tien-moi-ngay-va-moi-thang.html
+    ghi: Có bài mùng 1 gồm cả thần linh và gia tiên, bài giỗ đầu.
+  - id: vts_gio
+    ten: Văn khấn ngày giỗ
+    noi: viettelstore.vn
+    loai: bao
+    url: https://viettelstore.vn/tin-tuc/van-khan-ngay-gio
+    ghi: Giỗ đầu, giỗ hết, giỗ thường dùng chung khung; khấn thần linh, Thổ công trước rồi mới mời gia tiên.
+  - id: dmcl_tn
+    ten: Cúng tất niên
+    noi: dienmaycholon.com
+    loai: bao
+    url: https://dienmaycholon.com/kinh-nghiem-mua-sam/cung-tat-nien
+    ghi: Hai bài tất niên (một bài ghi theo sách "Văn khấn nôm truyền thống"); mâm cúng miền Nam có bánh tét, canh khổ qua, thịt kho, củ kiệu.

@@ -48,6 +48,10 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 `knowledge/cards.yaml`: 59 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình, Trích Thiên Tủy và bốn bộ Bát Tự khác) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
 
+## Văn khấn
+
+`knowledge/van_khan/`: mỗi lễ một file (lúc cúng, sắm lễ, trình tự, bài khấn có chỗ trống), lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. `python knowledge/tools/van_khan.py --bai giao_thua` điền sẵn ngày âm, can chi và tên Hành khiển. Đợt đầu 5 lễ: ông Táo, tất niên, giao thừa, giỗ thường, mùng 1 và rằm. Xem `knowledge/van_khan/README.md`.
+
 Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
 
 Bản đang chạy, các đợt thay đổi gần đây, việc còn mở và cách đưa bản mới lên: `docs/TRANG_THAI.md`.

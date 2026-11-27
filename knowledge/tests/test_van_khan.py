@@ -1,0 +1,95 @@
+"""PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider knowledge"""
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "knowledge" / "tools"))
+sys.path.insert(0, str(ROOT / "skills" / "khk-lich" / "scripts"))
+import khk_lich as K  # noqa: E402
+import van_khan as VK  # noqa: E402
+
+
+def test_data_valid():
+    assert VK.validate() == []
+
+
+def test_five_rites_of_first_batch():
+    assert {"ong_tao", "tat_nien", "giao_thua", "gio_thuong", "mung_mot_ram"} <= set(VK.load_bai())
+
+
+def test_day_ganzhi_matches_khk_lich():
+    d = date(1990, 1, 1)
+    for _ in range(400):
+        assert VK.day_ganzhi(d) == K.four_pillars(datetime(d.year, d.month, d.day, 12, 0), 7.0)["pillars"]["day"]["vi"], d
+        d += timedelta(days=97)
+
+
+def test_hanh_khien_matches_dated_prayers():
+    # vne_gt: năm Quý Mão 2023 Trịnh vương, Thạch tinh, Liễu tào; năm Giáp Thìn 2024 Sở vương, Hỏa tinh, Biểu tào
+    assert VK.hanh_khien_of(2023) == {"hanh_khien": "Trịnh Vương", "hanh_binh": "Thạch Tinh", "phan_quan": "Liễu Tào"}
+    assert VK.hanh_khien_of(2024) == {"hanh_khien": "Sở Vương", "hanh_binh": "Hỏa Tinh", "phan_quan": "Biểu Tào"}
+
+
+@pytest.mark.parametrize("d", [date(2027, 2, 5), date(2027, 2, 6)])  # 29 Chạp Bính Ngọ và mùng 1 Đinh Mùi
+def test_giao_thua_same_years_eve_and_new_year_day(d):
+    r = VK.fill("giao_thua", d)
+    text = "\n".join(r["bai_khan"][0]["loi"])
+    assert "năm Bính Ngọ sang năm Đinh Mùi" in text
+    assert "Cựu niên Hành khiển Tần Vương" in text and "Tân niên Hành khiển Tống Vương" in text
+
+
+def test_suggest_dates():
+    bai = VK.load_bai()
+    t = VK.suggest_date(bai["ong_tao"], date(2026, 11, 28))
+    lt = VK.lunar_of(t)
+    assert (lt.month, lt.day) == (12, 23) and t > date(2026, 11, 28)
+    gt = VK.suggest_date(bai["giao_thua"], date(2026, 11, 28))
+    assert gt == date(2027, 2, 5) and VK.lunar_of(gt + timedelta(days=1)).day == 1
+    assert VK.suggest_date(bai["tat_nien"], date(2026, 11, 28)) == gt  # tháng Chạp thiếu: lấy ngày 29
+    m = VK.suggest_date(bai["mung_mot_ram"], date(2026, 11, 28))
+    assert VK.lunar_of(m).day in (1, 15) and (m - date(2026, 11, 28)).days < 16
+
+
+def test_fill_user_fields_and_blanks():
+    r = VK.fill("ong_tao", date(2027, 1, 30), {"tin_chu": "  Nguyễn   Văn A ", "dia_chi": "Quận 3, TP.HCM"})
+    text = "\n".join(r["bai_khan"][0]["loi"])
+    assert "Tín chủ con là Nguyễn Văn A, ngụ tại Quận 3, TP.HCM." in text
+    assert "ngày 23 tháng Chạp năm Bính Ngọ" in text
+    assert "{" not in text and r["con_trong"] == []
+    r2 = VK.fill("gio_thuong", date(2027, 3, 1))
+    assert {x["key"] for x in r2["con_trong"]} == {"ho", "tin_chu", "dia_chi", "nguoi_mat"}
+    assert all("{" not in line for s in r2["bai_khan"] for line in s["loi"])
+
+
+def test_phat_lines_optional():
+    on = VK.fill("mung_mot_ram", date(2027, 1, 7))
+    off = VK.fill("mung_mot_ram", date(2027, 1, 7), phat=False)
+    assert any("Nam mô" in x for x in on["bai_khan"][0]["loi"])
+    assert not any("Nam mô" in x for s in off["bai_khan"] for x in s["loi"])
+    assert not any(x.startswith("[phat]") for s in on["bai_khan"] for x in s["loi"])
+
+
+def test_bad_input():
+    with pytest.raises(VK.VanKhanError) as e:
+        VK.fill("khong_co", date(2027, 1, 1))
+    assert e.value.code == "BAI_UNKNOWN"
+    with pytest.raises(VK.VanKhanError) as e:
+        VK.fill("ong_tao", date(2027, 1, 1), {"email": "x"})
+    assert e.value.code == "FIELD_UNKNOWN"
+    with pytest.raises(VK.VanKhanError) as e:
+        VK.fill("ong_tao", date(2027, 1, 1), {"tin_chu": "a" * 200})
+    assert e.value.code == "FIELD_TOO_LONG"
+    with pytest.raises(VK.VanKhanError) as e:
+        VK.fill("ong_tao", date(1900, 1, 1))
+    assert e.value.code == "DATE_OUT_OF_RANGE"
+
+
+def test_every_rite_has_southern_notes_or_is_common():
+    # Anh Quân chốt lối miền Nam làm gốc (27/11/2026): lễ nào có khác vùng thì phải có mục sam_le.nam
+    for b in VK.load_bai().values():
+        if "bac" in b["sam_le"]:
+            assert "nam" in b["sam_le"], b["id"]

@@ -1,0 +1,55 @@
+id: gio_thuong
+ten: Giỗ thường (cát kỵ)
+nhom: gio
+ngay: {kieu: ngay_mat}
+khi_cung: Ngày mất theo âm lịch, từ năm thứ ba trở đi. Chiều hôm trước có lễ tiên thường, hôm sau là chính kỵ.
+y_nghia: Tưởng nhớ người đã khuất vào ngày mất.
+sam_le:
+  chung:
+    - Hương, hoa, đèn hoặc nến, trầu cau, rượu, trà, mâm ngũ quả
+    - Mâm cơm cúng, ưu tiên món người mất lúc sống ưa thích
+    - Giấy tiền vàng bạc tùy nhà
+trinh_tu:
+  - Chiều hôm trước (tiên thường) khấn thần linh, Thổ công xin phép, rồi khấn mời gia tiên.
+  - Ngày chính kỵ khấn thần linh trước, gia tiên sau.
+  - Hết tuần hương thì vái tạ, hóa tiền vàng, rồi con cháu dùng cơm.
+bai_khan:
+  - id: than_linh
+    ten: Khấn thần linh, Thổ công
+    noi_khan: Bàn thờ thần linh hoặc trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.
+      Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.
+      Con kính lạy ngài Bản gia Thổ công, Thổ địa, Long mạch tôn thần và các vị thần linh cai quản trong xứ này.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Nhân ngày giỗ của {nguoi_mat}, chúng con thành tâm sắm sửa hương hoa lễ vật, kính cáo chư vị tôn thần.
+      Cúi xin chư vị chứng giám lòng thành, cho phép gia quyến làm lễ, cho hương linh {nguoi_mat} về hưởng lễ.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+  - id: gia_tien
+    ten: Khấn gia tiên
+    noi_khan: Trước bàn thờ gia tiên
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Con kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày giỗ của {nguoi_mat}.
+      Tín chủ con là {tin_chu} cùng toàn gia, ngụ tại {dia_chi}.
+      Năm qua tháng lại, ngày giỗ lại về. Nhớ công ơn sinh thành dưỡng dục, chúng con thành tâm sửa biện hương hoa, cơm canh lễ vật, dâng lên trước án.
+      Kính mời hương linh {nguoi_mat} về trước án, chứng giám lòng thành, thụ hưởng lễ vật.
+      Kính mời các cụ tiên linh nội ngoại cùng về hưởng lễ.
+      Cúi xin phù hộ con cháu bình an mạnh khỏe, gia đạo hòa thuận, công việc hanh thông.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Phan Kế Bính chép tục miền Bắc đầu thế kỷ 20, mâm giỗ "phải có một bát cơm úp vào một quả trứng luộc làm đầu" (vnpt).
+  - "Chỗ {nguoi_mat} ghi cách xưng và tên, ví dụ: Hiển khảo (cha) Nguyễn Văn A, Hiển tỷ (mẹ) Trần Thị B."
+  - Giỗ đầu và giỗ hết dùng chung khung này, chỉ nói rõ là giỗ đầu hay giỗ hết (vts_gio). Hai bài đó làm ở đợt sau.
+di_ban:
+  - muc: Ngày làm giỗ
+    ghi: Phan Kế Bính chép "chiều hôm trước là cúng tiên thường, hôm sau mới là ngày chính kỵ" (vnpt). Nhà nào làm cỗ mời khách ngày nào là theo lệ nhà.
+  - muc: Lời khấn
+    ghi: Bản vts_gio và mytour_ram cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh KHK viết gọn theo phần chung của hai bản.
+nguon: [vnpt, vkct, vts_gio, mytour_ram]
+tin_cay: tuc_le
