@@ -3,7 +3,7 @@
     {"action": "list"}                                   → các nhóm và các lễ
     {"bai": "giao_thua", "ngay": "2027-02-05", "phat": true} → lễ đã điền ngày âm, can chi, Hành khiển
 
-Chỗ trống của người dùng ({tin_chu}, {dia_chi}, {ho}, {nguoi_mat}) được giữ nguyên để trình duyệt tự điền:
+Chỗ trống của người dùng ({tin_chu}, {dia_chi}, {ho}, {nguoi_mat}, {ten_be}) được giữ nguyên để trình duyệt tự điền:
 tên và địa chỉ không gửi lên máy chủ. Dữ liệu và phép điền ở knowledge/tools/van_khan.py.
 """
 from __future__ import annotations

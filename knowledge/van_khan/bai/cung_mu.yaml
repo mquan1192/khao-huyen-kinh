@@ -1,0 +1,45 @@
+id: cung_mu
+ten: Cúng mụ, đầy tháng và thôi nôi
+nhom: vong_doi
+thu_tu: 50
+ngay: {kieu: tu_chon}
+khi_cung: Đầy tháng khi bé tròn một tháng tuổi; thôi nôi khi bé tròn một tuổi, tính theo ngày âm.
+y_nghia: Tạ ơn 12 bà Mụ, bà Chúa và Đức Ông đã nặn hình, che chở cho mẹ tròn con vuông, cầu bé hay ăn chóng lớn (mytour_mu).
+sam_le:
+  chung:
+    - Mâm cúng bà Mụ gồm 12 chén chè, 12 đĩa xôi nhỏ và phần lớn hơn cho bà Chúa (mytour_mu, dmcl_tnoi)
+    - Hương, đèn, hoa, ngũ quả, rượu, nước
+    - 12 miếng trầu cánh phượng kèm một lá trầu, quả cau nguyên; hài và áo giấy (dmcl_tnoi)
+    - Bộ tam sên (thịt ba chỉ luộc, trứng vịt luộc, tôm luộc)
+  nam:
+    - Xôi gấc, chè đậu trắng hoặc chè trôi nước (mytour_mu, dmcl_tnoi)
+    - Thôi nôi thường bày ba mâm cho bà Mụ và Đức Ông, gia tiên, Thần Tài Ông Địa (dmcl_tnoi)
+trinh_tu:
+  - Cúng gia tiên, báo tin bé đầy tháng hoặc tròn tuổi.
+  - Bày mâm bà Mụ, bố mẹ bế bé đứng trước mâm khấn.
+  - Khấn xong vái ba vái, cắm hương lên các bát hương trên mâm.
+  - Đầy tháng có tục khai hoa (bắt miếng); thôi nôi có tục cho bé bốc đồ vật (hbs_mu).
+  - Hương tàn hóa vàng, hài áo giấy.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn bà Mụ
+    noi_khan: Trước mâm cúng bà Mụ, bố mẹ bế bé
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      Chúng con kính lạy Đệ nhất Thiên tỷ đại tiên chúa.
+      Chúng con kính lạy Đệ nhị Thiên đế đại tiên chúa.
+      Chúng con kính lạy Đệ tam Thiên Mụ đại tiên chúa.
+      Chúng con kính lạy mười hai bà Mụ, Đức Ông và Tam thập lục cung chư vị Tiên nương.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, là ngày lành.
+      Vợ chồng chúng con là {tin_chu}, ngụ tại {dia_chi}, sinh được con đặt tên là {ten_be}.
+      Nhân ngày (đầy tháng hoặc thôi nôi) của cháu, chúng con thành tâm sắm sửa hương hoa lễ vật, bày lên trước án.
+      Nhờ ơn chư vị Tiên bà, các đấng thần linh, tổ tiên nội ngoại, mẹ tròn con vuông. Chúng con cúi xin chư vị giáng lâm chứng giám, thụ hưởng lễ vật, phù hộ cho cháu hay ăn chóng lớn, ngủ ngoan, mạnh khỏe, mẹ cháu được bình an.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Trong câu "Nhân ngày", đọc "đầy tháng" hoặc "thôi nôi" cho đúng.
+di_ban:
+  - muc: Lễ vật
+    ghi: mytour_mu ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; dmcl_tnoi không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). KHK để cháo là tùy nhà.
+nguon: [hbs_mu, mytour_mu, dmcl_tnoi]
+tin_cay: tuc_le

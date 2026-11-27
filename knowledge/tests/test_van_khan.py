@@ -115,3 +115,14 @@ def test_chosen_day_rites_use_given_date():
     r = VK.fill("dong_tho", date(2027, 3, 10), {"tin_chu": "A", "dia_chi": "B"})
     lt = VK.lunar_of(date(2027, 3, 10))
     assert f"ngày {lt.day} tháng {VK.thang_vi(lt.month, lt.is_leap)}" in "\n".join(r["bai_khan"][0]["loi"])
+
+
+def test_fourth_batch_rites():
+    bai = VK.load_bai()
+    assert {"vong_tang", "cai_tang", "cuoi_hoi", "cung_mu", "doan_ngo"} <= set(bai)
+    lt = VK.lunar_of(VK.suggest_date(bai["doan_ngo"], date(2026, 11, 28)))
+    assert (lt.month, lt.day) == (5, 5)
+    r = VK.fill("cung_mu", date(2027, 3, 10), {"ten_be": "Minh An"})
+    assert any("đặt tên là Minh An" in x for x in r["bai_khan"][0]["loi"])
+    r = VK.fill("cai_tang", date(2027, 3, 10))
+    assert {x["key"] for x in r["con_trong"]} >= {"tin_chu", "nguoi_mat"}

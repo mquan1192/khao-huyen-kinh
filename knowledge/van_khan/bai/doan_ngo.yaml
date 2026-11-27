@@ -1,0 +1,39 @@
+id: doan_ngo
+ten: Tết Đoan Ngọ (mùng 5 tháng 5)
+nhom: tet
+thu_tu: 85
+ngay: {kieu: am_co_dinh, thang: 5, ngay: 5}
+khi_cung: Ngày mùng 5 tháng 5 âm lịch; nhiều nhà cúng giờ Ngọ, 11 đến 13 giờ (vtc_dn).
+y_nghia: Tết "giết sâu bọ" giữa năm; dâng lễ thần linh và gia tiên.
+sam_le:
+  chung:
+    - Hương, hoa, đèn, trà, rượu
+    - Rượu nếp (cơm rượu), bánh tro, trái cây mùa như vải, mận, xoài (bqt_dn)
+    - Mâm mặn tùy nhà, có nơi cúng thịt vịt, chè kê (bqt_dn)
+trinh_tu:
+  - Thắp hương thần linh trước, gia tiên sau, khấn chung một bài.
+  - Hương tàn hóa vàng; sáng sớm cả nhà ăn rượu nếp, trái cây.
+bai_khan:
+  - id: chinh
+    ten: Bài khấn Tết Đoan Ngọ
+    noi_khan: Trước bàn thờ gia tiên, sau khi thắp hương thần linh
+    loi: |
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+      [phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.
+      Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.
+      Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.
+      Con kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.
+      Hôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày Tết Đoan Ngọ.
+      Tín chủ con là {tin_chu}, ngụ tại {dia_chi}.
+      Tín chủ con thành tâm sửa sang hương đăng, sắm sanh lễ vật, hoa trà quả dâng lên trước án.
+      Kính mời ngài Bản cảnh Thành hoàng, ngài Thổ địa, ngài Táo quân, Ngũ phương, Long mạch, Tài thần giáng lâm chứng giám, thụ hưởng lễ vật.
+      Kính mời các cụ Tổ khảo, Tổ tỷ, chư vị hương linh gia tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu mạnh khỏe, bình an.
+      Chúng con lễ bạc tâm thành, cúi xin chứng giám.
+      [phat]Nam mô A Di Đà Phật! (ba lần)
+ghi_chu:
+  - Giờ Ngọ là giờ phần đông các bản nhắc, không bắt buộc (vtc_dn).
+di_ban:
+  - muc: Lễ vật
+    ghi: bqt_dn kể thêm thịt vịt, chè kê; vtc_dn chỉ ghi lễ chung. Tùy nhà.
+nguon: [vtc_dn, bqt_dn, vkct]
+tin_cay: tuc_le
