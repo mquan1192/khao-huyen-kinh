@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 27/11/2026, 06:50 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 27/11/2026, 16:30 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,26 +8,33 @@ Cập nhật: 27/11/2026, 06:50 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `84a79065ceb7592174c4d2969b8e25bd342cc4af` (PR #70) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/84a79065ceb7…` |
-| Đưa lên lúc | 27/11/2026, 06:44:25; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `4476364a20bc…` (PR #66, chạy từ 27/11 00:00), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `931809967ac3cf9f4cd978dbb0f66a32e40a669c` (PR #73) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/931809967ac3…` |
+| Đưa lên lúc | 27/11/2026, 16:11:26; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `84a79065ceb7…` (PR #70, chạy từ 27/11 06:44 tới 16:11), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `84a7906` gồm 3 PR sau `4476364` (PR #67 chỉ sửa tài liệu). Không PR nào đổi phép tính:
+Bản `9318099` gồm 2 PR sau `84a7906` (PR #71 chỉ sửa tài liệu). Không PR nào đổi phép tính:
+
+- #72: chặn trình duyệt tự ép nền tối. Thẻ meta `color-scheme` đổi theo giao diện đang hiện (`only light` hoặc `only dark`), thêm thẻ meta `darkreader-lock`, CSS `color-scheme: only light / only dark`.
+- #73: mỗi lựa chọn một nút riêng. Cụm ba nút Sáng, Tối, Tự động (`#theme-seg`) và cụm ba nút cỡ chữ Vừa, To, Rất to (`#text-seg`) thay hai nút bấm xoay vòng cũ. Màn hẹp dưới 720px, đầu trang chỉ giữ con dấu. Khóa localStorage không đổi (`khk.theme`, `khk.text`).
+
+File sửa trong `web/static`: `theme-boot.js`, `app.js`, `hom-nay.js`, `index.html`, `hom-nay.html`, `style.css`, `fx.css`, `hom-nay.css`; thêm `web/tests/test_theme.py`. Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường; `web/server.py`, `web/khk_api.py`, `skills/` không đổi.
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/84a79065ceb7592174c4d2969b8e25bd342cc4af /opt/khk/current && systemctl restart khk-web
+```
+
+Các commit trên `main` sau `9318099` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+
+Bản `84a7906` (chạy từ 27/11 06:44 tới 16:11) gồm 3 PR sau `4476364` (PR #67 chỉ sửa tài liệu). Không PR nào đổi phép tính:
 
 - #68: câu chữ trên web: Từ điển, bảng chữ Hán, câu ngày giao tiết ở Lịch, thông báo mật mã, nút xuất file.
 - #69: lời ở mục "Ghi chú nguồn" của Tam Thức, Tử Vi, Lục Hào, Bát Tự; câu nhắc đầu Sổ vận mệnh.
 - #70: font dễ đọc cho người lớn tuổi: chữ thường Lexend, tiêu đề Noto Serif (thay Be Vietnam Pro và Cormorant); cỡ gốc 17px, giãn dòng 1.7, chữ phụ đậm hơn. 9 file font cũ trong `web/static/fonts/` thay bằng 6 file mới (`lexend-*`, `notoserif-*`).
 
 Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường, không đổi `web/khk_api.py`.
-
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/4476364a20bc508feda6a7b772e49a1c5da0bb25 /opt/khk/current && systemctl restart khk-web
-```
-
-Các commit trên `main` sau `84a7906` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Bản `4476364` (chạy từ 27/11 00:00 tới 06:44) gồm 5 PR sau `65bd082` (PR #61 chỉ sửa tài liệu):
 
@@ -73,6 +80,23 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `9318099` (27/11/2026)
+
+- Trước khi merge (máy cloud, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1039 passed, 3 skipped; `artifact/` sạch.
+- Chạy lại ở máy nhà trên `9318099` ngay trước khi đưa lên: `verify_source.py` ok; `pytest skills sources knowledge web` 1039 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: 10 tệp khớp mã băm với repo (`web/server.py`; `web/static/theme-boot.js`, `app.js`, `hom-nay.js`, `index.html`, `hom-nay.html`, `style.css`, `fx.css`, `hom-nay.css`; `web/tests/test_theme.py`). Số tệp bằng số tệp trong Git (6.040); không tệp nào cho nhóm hay người khác ghi.
+- Sau khi đưa lên (16:11:26): `khk-web` active, không lỗi hay cảnh báo lúc khởi động, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` trả 401, `POST api/xuat-md` trả 401. `/` và `/hom-nay.html` có `<meta name="color-scheme" content="light dark">` và `<meta name="darkreader-lock">`; `/theme-boot.js` có `function set(mode)`; trang chủ có `id="theme-seg"` và `id="text-seg"`.
+- Qua `https://qhome.cloud/khk/`: `theme-boot.js`, `app.js`, `hom-nay.js`, `style.css`, `fx.css`, `hom-nay.css` khớp repo ngay; `index.html`, `hom-nay.html` cũng khớp từng byte (lần này Cloudflare không chèn script).
+- Trình duyệt (Chromium không giao diện, trên trang thật, bề ngang 1440px và điện thoại 390px):
+  - Bấm Sáng, Tối, Tự động: giao diện, nút đang chọn, thẻ meta `only <giao diện>` và `color-scheme` đều đổi đúng; tải lại vẫn giữ. Tự động ra sáng (16:15–16:25, trước khi mặt trời lặn).
+  - Bấm Vừa, To, Rất to: chữ 17px, 19,55px, 22,1px; tải lại vẫn giữ.
+  - `hom-nay.html` theo giao diện đã lưu, nút của trang này cũng đổi được.
+  - 390px: đầu trang ẩn tên, chỉ còn con dấu; hai cụm nút vừa màn; không tràn ngang ở cả ba cỡ chữ. Không lỗi JS.
+  - Ô "Huyền Kinh" trên qhome.cloud hiện biểu tượng, trạng thái HTTP 200.
+  - Lần chạy đầu ở 390px tải lại trang nhanh hơn giới hạn của chính `khk-web` (`KHK_RATE_PER_MIN` 240 yêu cầu mỗi IP mỗi phút, mọi đường dẫn) nên bị 429; chạy lại, cách 8 giây mỗi lần tải, đạt hết. Người dùng thường không chạm mức này.
+  - Chữ 考 trên con dấu hiện ô vuông chỉ ở máy nhà, vì máy này không có font chữ Hán.
+- Chưa kiểm: bấm thử bằng tay trên điện thoại thật (và sau khi nhập mật mã); chế độ tự tối của Samsung Internet, Chrome Android trên máy thật.
 
 ### Bản `84a7906` (27/11/2026)
 
@@ -132,7 +156,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên: các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên: các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
