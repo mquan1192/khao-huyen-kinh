@@ -22,10 +22,11 @@
       <h1 class="serif">Hôm nay theo KHK</h1>
       <p id="hn-when" class="hint">…</p>
     </div>
-    <button type="button" id="theme-btn" class="theme-btn icon-only" aria-label="Đổi giao diện sáng tối" aria-pressed="false">
-      <span class="theme-ic" aria-hidden="true"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
-      <span id="theme-label" class="sr-only">Tối</span>
-    </button>
+    <div id="theme-seg" class="seg" role="group" aria-label="Giao diện" data-i="2">
+      <button type="button" data-set="light" aria-pressed="false" aria-label="Giao diện sáng" title="Sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg></button>
+      <button type="button" data-set="dark" aria-pressed="false" aria-label="Giao diện tối" title="Tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" data-set="auto" aria-pressed="true" aria-label="Tự động: sáng ban ngày, tối ban đêm" title="Tự động theo mặt trời"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
   </header>
 
   <section class="hn-card hn-pillars" aria-label="Can chi">

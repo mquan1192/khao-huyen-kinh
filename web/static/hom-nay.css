@@ -9,7 +9,8 @@
 .hn-title h1 { margin: 0; font-size: 22px; line-height: 1.15; }
 .hn-title .hint { margin: 4px 0 0; font-size: 13.5px; }
 .hn-title .today-line { color: var(--ink); font-weight: 600; }
-.theme-btn.icon-only { width: 40px; height: 40px; padding: 0; justify-content: center; flex: none; min-height: 40px; }
+.hn-head .seg { --sw: 34px; }
+@media (max-width: 420px) { .hn-head { gap: 10px; } .hn-head .seg { --sw: 32px; } .hn-title h1 { font-size: 19px; } }
 
 .hn-card { padding: 20px 0 24px; border-top: 1px solid var(--line-soft); }
 .hn-label { font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 14px; }

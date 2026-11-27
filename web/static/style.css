@@ -65,12 +65,26 @@ header#top { position: sticky; top: 0; z-index: 5; background: var(--bg); border
   color: var(--muted); background: transparent; border: 1px solid var(--line-soft); cursor: pointer; }
 .theme-btn:hover { color: var(--ink); border-color: var(--line); }
 .theme-btn svg { width: 18px; height: 18px; }
-/* Nút Sáng/Tối: hiện mặt trời khi đang sáng, trăng khi đang tối; chấm vàng = đang tự đổi theo mặt trời. */
-.theme-ic { position: relative; display: inline-grid; width: 18px; height: 18px; }
-.theme-ic svg { grid-area: 1 / 1; transition: opacity .35s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
-:root[data-theme="light"] .ic-moon, :root:not([data-theme="light"]) .ic-sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
-:root[data-theme-mode="auto"] .theme-ic::after { content: ""; position: absolute; right: -4px; top: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
-@media (prefers-reduced-motion: reduce) { .theme-ic svg { transition: none; } }
+/* Cụm nút đầu trang (Cỡ chữ; Sáng, Tối, Tự động): mỗi lựa chọn một nút, chạm nút nào chọn nút đó.
+   Miếng sáng trượt tới nút đang chọn (data-i do app.js đặt). */
+.seg { --sw: 38px; position: relative; display: inline-flex; flex: none; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-soft); }
+.seg::before { content: ""; position: absolute; top: 3px; left: 3px; width: var(--sw); height: calc(100% - 6px); border-radius: 9px;
+  background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 30%, transparent); transition: transform .32s cubic-bezier(.3, 1.3, .5, 1); }
+.seg[data-i="1"]::before { transform: translateX(100%); }
+.seg[data-i="2"]::before { transform: translateX(200%); }
+.seg button, .seg button:hover { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: var(--sw); height: 34px; border-radius: 9px;
+  color: var(--faint); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--gold); }
+.seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.seg svg { width: 18px; height: 18px; transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+.seg button[aria-pressed="true"] svg { transform: rotate(18deg) scale(1.08); }
+.seg .aa { font-family: "KHK Serif", Georgia, serif; font-weight: 700; line-height: 1; }
+.seg .aa.s1 { font-size: 13px; }
+.seg .aa.s2 { font-size: 16px; }
+.seg .aa.s3 { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) { .seg::before, .seg svg { transition: none; } }
 nav#nav { max-width: 1040px; margin: 0 auto; padding: 6px 20px 0; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
 nav#nav::-webkit-scrollbar { display: none; }
 nav#nav a { white-space: nowrap; padding: 10px 0 12px; color: var(--muted); text-decoration: none; font-size: calc(15px * var(--fs)); border-bottom: 2px solid transparent; }
@@ -489,7 +503,6 @@ p .hanzi, li .hanzi, td .hanzi, dd .hanzi { text-decoration: underline dotted va
 .dict-group dd small { color: var(--faint); }
 
 /* ---------- Hướng dẫn cho người mới (huong-dan.js) ---------- */
-.text-btn .aa { font-family: "KHK Serif", Georgia, serif; font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
 .tile-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tile-sub { color: var(--muted); font-size: calc(14px * var(--fs)); line-height: 1.45; }
 .tiles.tools { max-width: 640px; margin: 0 auto; }
@@ -589,14 +602,15 @@ body.embed .hero { display: none; }
   nav#nav { padding: 4px 16px 0; gap: 22px; }
   main { padding: 28px 16px 16px; }
   .card { padding: 20px 18px; }
-  .brand small, .theme-btn > span:not(.theme-ic) { display: none; }
-  .theme-btn { padding: 0 10px; }
+  .brand small { display: none; }
+  .bar { gap: 10px; }
+  /* Màn hẹp: hai cụm nút cần chỗ, đầu trang chỉ giữ con dấu (tên trang đã có ở phần mở đầu). */
+  .brand strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tuvi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pc-sheet { max-height: 72vh; }
   .pc-body { padding: 16px 18px 24px; }
   details.help > ol { padding-left: 44px; padding-right: 18px; }
   .help-actions, .faq { padding-left: 18px; padding-right: 18px; }
-  .text-btn { padding: 0 10px; }
   .tuvi .center { grid-column: 1 / -1; grid-row: 1; min-height: 0; padding: 8px 8px 20px; }
   .tuvi .cung, .qimen .cung { min-height: 0; padding: 14px 12px; }
   .cn-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

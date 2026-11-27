@@ -1,4 +1,4 @@
-"""Giao diện Sáng/Tối: trang tự khai báo màu để trình duyệt không ép tối, nút một chạm."""
+"""Giao diện Sáng/Tối: trang tự khai báo màu để trình duyệt không ép tối, mỗi lựa chọn một nút riêng."""
 from pathlib import Path
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
@@ -16,16 +16,25 @@ def test_trang_khai_bao_mau_va_khoa_dark_reader():
         assert '<meta name="darkreader-lock">' in head, page
         # theme-boot.js phải nạp đồng bộ, trước CSS, để không nháy màu
         assert head.index('<script src="theme-boot.js"></script>') < head.index('rel="stylesheet"'), page
-        assert 'class="ic-sun"' in html and 'class="ic-moon"' in html, page
+        # Ba nút riêng: Sáng, Tối, Tự động
+        assert 'id="theme-seg"' in html, page
+        for mode in ("light", "dark", "auto"):
+            assert f'data-set="{mode}"' in html, (page, mode)
     css = read("style.css")
     assert "color-scheme: only dark;" in css and "color-scheme: only light;" in css
 
 
-def test_nut_mot_cham():
+def test_moi_lua_chon_mot_nut():
     boot = read("theme-boot.js")
-    assert "function toggle()" in boot and '"only light"' in boot and '"only dark"' in boot
+    assert "function set(mode)" in boot and '"only light"' in boot and '"only dark"' in boot
     for js in ("app.js", "hom-nay.js"):
         src = read(js)
-        assert "kt.toggle()" in src, js
-        # không còn vòng ba nấc Tự động, Sáng, Tối
-        assert 'dark: "auto"' not in src and '"Tự động"' not in src, js
+        assert "kt.set(b.dataset.set)" in src, js
+        # không còn nút xoay vòng hay nút lật
+        assert 'dark: "auto"' not in src and "toggle()" not in src, js
+    html, app = read("index.html"), read("app.js")
+    # Cỡ chữ cũng ba nút riêng: Vừa, To, Rất to
+    assert 'id="text-seg"' in html
+    for size in ("", "to", "rat-to"):
+        assert f'data-set="{size}"' in html, size
+    assert '"rat-to": ""' not in app
