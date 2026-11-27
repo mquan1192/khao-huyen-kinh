@@ -3,8 +3,7 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const THEME_KEY = "khk.theme";
-  const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
+  const THEME_LABEL = { light: "Sáng", dark: "Tối" };
   // Thứ tự Lạc Thư khi vẽ 3x3: hàng trên 4 9 2, giữa 3 5 7, dưới 8 1 6.
   const LUOSHU = [4, 9, 2, 3, 5, 7, 8, 1, 6];
   // Quái của từng cung (hào dưới lên trên, 1 = dương): Khảm 1, Khôn 2, Chấn 3, Tốn 4, Càn 6, Đoài 7, Cấn 8, Ly 9.
@@ -35,22 +34,23 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
   };
 
-  function applyTheme(mode) {
-    // "Tự động" theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
-    document.documentElement.dataset.theme = window.khkTheme ? window.khkTheme.resolve(mode) : (mode === "light" ? "light" : "dark");
-    document.documentElement.dataset.themeMode = mode;
-    $("theme-label").textContent = THEME_LABEL[mode];
-    $("theme-btn").title = "Giao diện: " + THEME_LABEL[mode];
+  // Một chạm là đổi Sáng/Tối; chưa chọn thì theo giờ mặt trời ở TP.HCM (theme-boot.js).
+  function paintTheme() {
+    const root = document.documentElement, theme = root.dataset.theme === "light" ? "light" : "dark";
+    const other = THEME_LABEL[theme === "light" ? "dark" : "light"].toLowerCase();
+    const auto = root.dataset.themeMode === "auto" ? ", tự đổi theo mặt trời" : "";
+    const btn = $("theme-btn");
+    $("theme-label").textContent = THEME_LABEL[theme];
+    btn.title = "Đang " + THEME_LABEL[theme].toLowerCase() + auto + ". Chạm để đổi sang " + other;
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(theme === "dark"));
   }
   function setupTheme() {
-    let mode = document.documentElement.dataset.themeMode || "auto";
-    applyTheme(mode);
-    $("theme-btn").addEventListener("click", () => {
-      mode = { auto: "light", light: "dark", dark: "auto" }[mode] || "auto";
-      store.set(THEME_KEY, mode);
-      applyTheme(mode);
-    });
-    if (window.khkTheme) window.khkTheme.follow(() => { if (mode === "auto") applyTheme(mode); });
+    const kt = window.khkTheme;
+    paintTheme();
+    if (!kt) return;
+    $("theme-btn").addEventListener("click", () => { kt.toggle(); paintTheme(); });
+    kt.follow(() => { if (document.documentElement.dataset.themeMode === "auto") { kt.apply("auto"); paintTheme(); } });
   }
 
   function hm(s) { return String(s || "").slice(11, 16); }

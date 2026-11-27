@@ -102,26 +102,26 @@ const TEXT_FORMAT = { "van-menh": "md" };
 const WITH_TEXT = { "luc-hao": "text", "mai-hoa": "text" };
 const GLYPH = { "tu-vi": "紫微", "bat-tu": "八字", "lich": "節氣", "luc-hao": "六爻", "mai-hoa": "梅花", "trach-nhat": "擇日", "tam-thuc": "三式", "van-menh": "命書" };
 
-// ---------- giao diện Sáng / Tối / Tự động ----------
-const THEME_KEY = "khk.theme";
-const THEME_LABEL = { auto: "Tự động", light: "Sáng", dark: "Tối" };
-// "Tự động" theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
-function applyTheme(mode) {
-  document.documentElement.dataset.theme = window.khkTheme ? window.khkTheme.resolve(mode) : (mode === "light" ? "light" : "dark");
-  document.documentElement.dataset.themeMode = mode;
-  const label = $("theme-label");
-  if (label) label.textContent = THEME_LABEL[mode];
+// ---------- giao diện Sáng / Tối: một chạm là đổi ----------
+// Chưa chọn thì theo giờ mặt trời mọc, lặn ở TP.HCM (theme-boot.js), giống qhome.cloud.
+const THEME_LABEL = { light: "Sáng", dark: "Tối" };
+function paintTheme() {
+  const root = document.documentElement, theme = root.dataset.theme === "light" ? "light" : "dark";
+  const other = THEME_LABEL[theme === "light" ? "dark" : "light"].toLowerCase();
+  const btn = $("theme-btn"), label = $("theme-label");
+  if (label) label.textContent = THEME_LABEL[theme];
+  if (!btn) return;
+  const auto = root.dataset.themeMode === "auto" ? ", tự đổi theo mặt trời" : "";
+  btn.title = `Đang ${THEME_LABEL[theme].toLowerCase()}${auto}. Chạm để đổi sang ${other}`;
+  btn.setAttribute("aria-label", btn.title);
+  btn.setAttribute("aria-pressed", String(theme === "dark"));
 }
 function setupTheme() {
-  const btn = $("theme-btn");
-  let mode = document.documentElement.dataset.themeMode || "auto";
-  applyTheme(mode);
-  if (btn) btn.addEventListener("click", () => {
-    mode = { auto: "light", light: "dark", dark: "auto" }[mode];
-    store.set(THEME_KEY, mode);
-    applyTheme(mode);
-  });
-  if (window.khkTheme) window.khkTheme.follow(() => { if (mode === "auto") applyTheme(mode); });
+  const btn = $("theme-btn"), kt = window.khkTheme;
+  paintTheme();
+  if (!kt) return;
+  if (btn) btn.addEventListener("click", () => { kt.toggle(); paintTheme(); });
+  kt.follow(() => { if (document.documentElement.dataset.themeMode === "auto") { kt.apply("auto"); paintTheme(); } });
 }
 
 // ---------- cỡ chữ: Vừa / To / Rất to (theme-boot.js đặt sẵn lúc nạp trang) ----------

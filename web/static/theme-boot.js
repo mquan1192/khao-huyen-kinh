@@ -51,16 +51,40 @@
     arm();
   }
 
-  window.khkTheme = { sunPhase: sunPhase, resolve: resolve, follow: follow };
+  var KEY = "khk.theme";
+  var root = document.documentElement;
+
+  // Báo cho trình duyệt biết trang đang tự vẽ nền sáng hay tối. "only" chặn Chrome, Edge,
+  // Samsung Internet tự đảo màu (auto dark) lên giao diện của KHK.
+  function declare(theme) {
+    var m = document.querySelector('meta[name="color-scheme"]');
+    if (m) m.setAttribute("content", theme === "light" ? "only light" : "only dark");
+  }
+  function apply(mode) {
+    if (mode !== "light" && mode !== "dark") mode = "auto";
+    var theme = resolve(mode);
+    root.dataset.theme = theme;
+    root.dataset.themeMode = mode;
+    declare(theme);
+    return mode;
+  }
+  // Một chạm: đổi ngay sang màu còn lại và nhớ lựa chọn. Nếu màu mới trùng với màu theo
+  // mặt trời lúc này thì trả về "auto", để hôm sau trang lại tự đổi theo giờ.
+  function toggle() {
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    var mode = next === sunPhase().theme ? "auto" : next;
+    try { localStorage.setItem(KEY, mode); } catch (e) { /* chế độ riêng tư */ }
+    return apply(mode);
+  }
+
+  window.khkTheme = { sunPhase: sunPhase, resolve: resolve, follow: follow, apply: apply, toggle: toggle };
 
   var mode = "auto";
   try {
     var q = new URLSearchParams(location.search).get("theme");
-    mode = q || localStorage.getItem("khk.theme") || "auto";
+    mode = q || localStorage.getItem(KEY) || "auto";
   } catch (e) { /* chế độ riêng tư */ }
-  if (mode !== "light" && mode !== "dark") mode = "auto";
-  document.documentElement.dataset.theme = resolve(mode);
-  document.documentElement.dataset.themeMode = mode;
+  apply(mode);
   // Cỡ chữ đã chọn bằng nút "Aa" (Vừa, To, Rất to), đặt trước khi vẽ để chữ không nhảy cỡ.
   // Chỉ trang có lớp text-scale (index.html); thẻ Hôm nay nhúng trong khung cố định thì giữ cỡ gốc.
   try {
