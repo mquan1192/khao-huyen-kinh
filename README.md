@@ -54,7 +54,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 ## Phong thủy
 
-`knowledge/phong_thuy/`: bước P1, khung tra cứu 24 sơn (độ, quái, phương) và Tam nguyên cửu vận theo năm. `python knowledge/tools/phong_thuy.py --huong 172` cho tọa hướng, `--nam 2026` cho nguyên và vận. Không chấm nhà; nguyên long, phi tinh để sau khi đọc đủ sách. Xem `knowledge/phong_thuy/README.md`.
+`knowledge/phong_thuy/`: khung tra cứu 24 sơn (độ, quái, phương), Tam nguyên cửu vận và sao năm bay chín cung, đã đối chiếu kho sách ở bước P0. `python knowledge/tools/phong_thuy.py --huong 172` cho tọa hướng, `--nam 2026` cho vận và sao năm. Trang `#phong-thuy` có ba phần: Tọa hướng (vòng la bàn), Vận năm, Theo tuổi (Bát Trạch). API `POST /api/phong-thuy` (`web/phong_thuy_api.py`). Không chấm nhà; vận bàn, sơn tinh, hướng tinh chờ sách. Xem `knowledge/phong_thuy/README.md`.
 
 Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
 

@@ -51,8 +51,22 @@ def test_yuan_matches_bat_trach():
 
 
 def test_inference_is_labeled():
-    assert any("Suy luận" in x for x in P.van_of(2026)["ghi_chu"])
-    assert any("Suy luận" in x for x in P.toa_huong(10)["ghi_chu"])
+    # Vận 20 năm còn là suy luận; 15 độ mỗi sơn và mốc Lập Xuân đã có sách (P0, 28/11/2026).
+    notes = P.van_of(2026)["ghi_chu"]
+    assert any("Suy luận" in x and "20 năm" in x for x in notes) and any("Lập Xuân" in x and "xkbf" in x for x in notes)
+    assert not any("Suy luận" in x for x in P.toa_huong(10)["ghi_chu"])
+    assert any("xkbf" in x and "15 độ" in x for x in P.toa_huong(10)["ghi_chu"])
+
+
+def test_nien_tinh_follows_xkbf():
+    # xkbf quyển 8: Giáp Tý Thượng nguyên Nhất Bạch, Trung nguyên Tứ Lục, Hạ nguyên Thất Xích vào giữa.
+    assert [P.nien_tinh(y)["so"] for y in (1684, 1744, 1804, 1864, 1924, 1984)] == [1, 4, 7, 1, 4, 7]
+    # 「甲子一白入中宫二黑在乾三碧在兌四緑在艮五黄在離六白在坎七赤在坤八白在震九紫在巽」
+    assert [(c["cung"], c["so"]) for c in P.nien_tinh(1684)["cung"]] == list(zip("中乾兌艮離坎坤震巽", range(1, 10)))
+    # Mỗi năm lùi một sao: 2024 Tam Bích, 2025 Nhị Hắc, 2026 Nhất Bạch, 2027 Cửu Tử.
+    assert [P.van_of(y)["nien"]["sao"] for y in (2024, 2025, 2026, 2027)] == ["Tam Bích", "Nhị Hắc", "Nhất Bạch", "Cửu Tử"]
+    r = P.nien_tinh(2026)["cung"]
+    assert sorted(c["so"] for c in r) == list(range(1, 10)) and r[4] == {**r[4], "cung": "離", "phuong": "Nam", "so": 5}
 
 
 @pytest.mark.parametrize("bad,code", [("10", "DEGREE_INVALID"), (float("nan"), "DEGREE_INVALID"), (True, "DEGREE_INVALID")])

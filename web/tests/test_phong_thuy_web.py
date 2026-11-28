@@ -1,0 +1,57 @@
+"""Trang và API Phong thủy. PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider web"""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.dont_write_bytecode = True
+WEB = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WEB))
+import khk_api as A  # noqa: E402
+import phong_thuy_api as PTA  # noqa: E402
+import server as S  # noqa: E402
+
+STATIC = WEB / "static"
+
+
+def test_registered_as_composite():
+    assert S.COMPOSITE["phong-thuy"] is PTA.build
+
+
+def test_toa_huong_and_van():
+    r = PTA.build({"action": "toa_huong", "huong": 172})
+    assert r["ok"] and r["goi"] == "Tọa Nhâm hướng Bính"
+    v = PTA.build({"action": "van", "nam": 2026})
+    assert v["van"]["so"] == 9 and v["nien"]["sao"] == "Nhất Bạch" and len(v["nien"]["cung"]) == 9
+
+
+def test_son_list_for_ring():
+    son = PTA.build({"action": "son"})["son"]
+    assert len(son) == 24 and son[1] == {"han": "子", "vi": "Tý", "tam": 0, "que": "坎", "que_vi": "Khảm"}
+
+
+@pytest.mark.parametrize("payload,code", [
+    ([], "INPUT_NOT_OBJECT"), ({}, "ACTION_UNKNOWN"), ({"action": "x"}, "ACTION_UNKNOWN"),
+    ({"action": "toa_huong", "huong": "10"}, "DEGREE_INVALID"), ({"action": "toa_huong"}, "DEGREE_INVALID"),
+    ({"action": "van", "nam": 1400}, "YEAR_OUT_OF_RANGE"), ({"action": "van", "nam": 2026.5}, "YEAR_INVALID"),
+    ({"action": "van", "nam": 2026, "huong": 1}, "FIELD_UNKNOWN"), ({"action": "son", "x": 1}, "FIELD_UNKNOWN"),
+])
+def test_bad_input(payload, code):
+    with pytest.raises(A.ApiError) as e:
+        PTA.build(payload)
+    assert e.value.code == code
+
+
+def test_page_wiring():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    assert html.index('src="phong-thuy.js"') < html.index('src="app.js"') and 'href="phong-thuy.css"' in html
+    assert 'href="#phong-thuy"' in html
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert 'if (key === "phong-thuy") return showPhongThuy();' in app and '"data-key": "phong-thuy"' in app
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    assert "innerHTML" not in js and "style=" not in js
+    # Vòng la bàn tính sơn trên trình duyệt đúng như công cụ Python.
+    assert "(d - 337.5) % 360) + 360) % 360 / 15" in js and "createElementNS" in js
+    # Hướng theo tuổi dùng lại API Bát Trạch đang chạy.
+    assert 'api("api/bat-trach", { year: y, gender: gioi })' in js and "renderBatTrach(r)" in js
+    assert '"phong-thuy": ["Cách dùng"' in (STATIC / "huong-dan.js").read_text(encoding="utf-8")

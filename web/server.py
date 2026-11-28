@@ -61,6 +61,7 @@ import lich_thang as L  # noqa: E402
 import bat_trach as B  # noqa: E402
 import xuat_md as M  # noqa: E402
 import van_khan_api as VKA  # noqa: E402
+import phong_thuy_api as PTA  # noqa: E402
 import khk_api as A  # noqa: E402
 
 mimetypes.add_type("font/woff2", ".woff2")
@@ -68,7 +69,7 @@ mimetypes.add_type("font/woff2", ".woff2")
 STATIC = HERE / "static"
 API_VERSION = "1"
 # API ghép nhiều môn (không phải một CLI): tên → hàm build(payload, run).
-COMPOSITE = {"xem-ngay": X.build, "lich-thang": L.build, "bat-trach": B.build, "xuat-md": M.build, "van-khan": VKA.build}
+COMPOSITE = {"xem-ngay": X.build, "lich-thang": L.build, "bat-trach": B.build, "xuat-md": M.build, "van-khan": VKA.build, "phong-thuy": PTA.build}
 
 
 class Config:
