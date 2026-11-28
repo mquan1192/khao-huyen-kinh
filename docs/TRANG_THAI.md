@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 28/11/2026, 09:20 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 28/11/2026, 10:50 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,12 +8,27 @@ Cập nhật: 28/11/2026, 09:20 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `db4057885f02d5f5a3a37d3689e42ba76733a684` (PR #79) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/db4057885f02…` |
-| Đưa lên lúc | 28/11/2026, 08:53:07; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `931809967ac3…` (PR #73, chạy từ 27/11 16:11 tới 28/11 08:53), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `8d17bbbc8a4457d005ca0672771a69f068084991` (PR #82) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/8d17bbbc8a44…` |
+| Đưa lên lúc | 28/11/2026, 10:34:12; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `db40578` gồm 5 PR sau `9318099` (PR #74 chỉ sửa tài liệu). Có mục mới Văn khấn; phép tính của các môn cũ không đổi:
+Bản `8d17bbb` gồm 2 PR sau `db40578` (PR #80 chỉ sửa tài liệu). Có mục mới Phong thủy; phép tính của các môn cũ không đổi:
+
+- #81: thêm `.claude/` (bộ skill KB 2.0.5, gói văn phong 1.2.0) và `kb/`. Chỉ dùng cho Claude Code; web không đọc, không đổi gì khi chạy.
+- #82: API `POST /api/phong-thuy` (`web/phong_thuy_api.py`, đăng ký trong `web/server.py`), trang `#phong-thuy` (Tọa hướng có vòng la bàn, Vận năm có chín cung sao năm, Theo tuổi), ô thứ 6 ở trang chủ, mục Phong thủy trên menu. `knowledge/tools/phong_thuy.py` thêm sao năm.
+
+File mã đổi: `web/server.py`, `web/phong_thuy_api.py` (mới), `knowledge/tools/phong_thuy.py`, `knowledge/phong_thuy/nguon.yaml`, `son24.yaml`; trong `web/static`: `app.js`, `han.js`, `huong-dan.js`, `index.html`, `phong-thuy.js` (mới), `phong-thuy.css` (mới). `knowledge/tools/phong_thuy.py` cần PyYAML; trên máy chủ đã có sẵn (6.0.2), không cài thêm. Không đổi unit systemd, không đổi biến môi trường, `web/khk_api.py` không đổi.
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/db4057885f02d5f5a3a37d3689e42ba76733a684 /opt/khk/current && systemctl restart khk-web
+```
+
+PR #83 (`07a1ff2`) nhập vào `main` lúc 10:36, sau khi bản này đã lên. PR này đổi dữ liệu web đọc (`web/static/nguon.json`, `web/nguon_khac.yaml`, `knowledge/phong_thuy/nguon.yaml`), nên **chưa có trên máy chủ** và cần một lần đưa lên riêng (xem mục 4).
+
+Bản `db40578` (chạy từ 28/11 08:53 tới 10:34) gồm 5 PR sau `9318099` (PR #74 chỉ sửa tài liệu). Có mục mới Văn khấn; phép tính của các môn cũ không đổi:
 
 - #75: dữ liệu `knowledge/van_khan/` (`nguon.yaml`, `hanh_khien.yaml`, `bai/*.yaml`) và công cụ `knowledge/tools/van_khan.py`.
 - #76: API `POST /api/van-khan` (`web/van_khan_api.py`, đăng ký trong `web/server.py`), trang `#van-khan` (`web/static/van-khan.js`, `van-khan.css`), ô thứ 5 ở trang chủ, chế độ Đọc khi khấn.
@@ -23,13 +38,7 @@ Bản `db40578` gồm 5 PR sau `9318099` (PR #74 chỉ sửa tài liệu). Có m
 
 Tên người khấn, nơi ở, tên bé chỉ lưu trong localStorage của máy người dùng (khóa `khk.vk.*`), không gửi lên máy chủ. File mã đổi: `web/server.py`, `web/van_khan_api.py` (mới), `knowledge/tools/van_khan.py` (mới); trong `web/static`: `app.js`, `chon-ngay.js`, `han.js`, `huong-dan.js`, `index.html`, `style.css`, `van-khan.js` (mới), `van-khan.css` (mới). `knowledge/tools/van_khan.py` cần PyYAML; trên máy chủ đã có sẵn (6.0.2, `/usr/bin/python3` 3.13.5), không cài thêm. Không đổi unit systemd, không đổi biến môi trường, `web/khk_api.py` không đổi.
 
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/931809967ac3cf9f4cd978dbb0f66a32e40a669c /opt/khk/current && systemctl restart khk-web
-```
-
-Các commit trên `main` sau `db40578` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+Các commit trên `main` chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Bản `9318099` (chạy từ 27/11 16:11 tới 28/11 08:53) gồm 2 PR sau `84a7906` (PR #71 chỉ sửa tài liệu). Không PR nào đổi phép tính:
 
@@ -90,6 +99,27 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `8d17bbb` (28/11/2026)
+
+- Trước khi merge (máy cloud, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1110 passed, 3 skipped; `artifact/` sạch.
+- Chạy lại ở máy nhà trên `8d17bbb` ngay trước khi đưa lên (Python 3.12.3, pytest 9.2.0, PyYAML 6.0.4 trong venv tạm): `verify_source.py` ok; `pytest skills sources knowledge web` 1110 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `db40578`, `khk-web` active. 9 tệp khớp mã băm với repo (`web/server.py`, `web/phong_thuy_api.py`, `knowledge/tools/phong_thuy.py`, `knowledge/phong_thuy/nguon.yaml`; `web/static/phong-thuy.js`, `phong-thuy.css`, `app.js`, `han.js`, `index.html`). Số tệp bằng số tệp trong Git (6.225); không tệp nào cho nhóm hay người khác ghi. Nạp thử `phong_thuy_api` và `server` trong thư mục bản mới (`python3 -B`, tài khoản `khk-web`, PyYAML 6.0.2): được, không sinh tệp mới.
+- Sau khi đưa lên (10:34:12): `khk-web` active, không lỗi hay cảnh báo lúc khởi động và sau các bước kiểm, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` và `api/phong-thuy` trả 401.
+- Có mã (đọc trong `/etc/khk/khk.env` trên máy chủ, không in ra), gọi thẳng `http://127.0.0.1:8090`:
+  - `POST api/phong-thuy` `{"action":"toa_huong","huong":172}`: `ok: true`, `goi` là "Tọa Nhâm hướng Bính".
+  - `POST api/phong-thuy` `{"action":"van","nam":2026}`: Hạ nguyên 1984–2043, vận 9 (2024–2043), sao năm Nhất Bạch.
+  - `POST api/phong-thuy` `{"action":"son"}`: 24 sơn.
+  - `POST api/van-khan` `{"action":"list"}`: `ok: true`, 20 lễ trong 4 nhóm.
+- Trang chủ có `href="#phong-thuy"`; `src="phong-thuy.js"` đứng trước `src="app.js"`.
+- Qua `https://qhome.cloud/khk/`: `phong-thuy.js`, `phong-thuy.css`, `app.js`, `han.js` và `index.html` khớp repo ngay.
+- Trình duyệt (Chromium headless shell 1248 qua Playwright 1.63, bề ngang 1440px và điện thoại 390px), 25/25 mục đạt:
+  - Các bước cần mật mã chạy trên chính mã `8d17bbb` ở máy nhà (`web/server.py`, cổng 8095, mã thử riêng), vì em không nhập mật mã gia đình vào trình duyệt.
+  - Tọa hướng: gõ 172, kim xoay (`--rot: 172deg`), vòng hiện chữ Hán 24 sơn, kết quả "Tọa Nhâm hướng Bính".
+  - Vận năm: 2026 ra vận 9; lưới 9 cung có Nhất Bạch ở giữa, Ngũ Hoàng ở Nam (Ly).
+  - Theo tuổi: 1992, Nam, ra lưới Bát Trạch, ô giữa "Cung Cấn · Tây tứ mệnh".
+  - Văn khấn và Chọn ngày mở được; không cuộn ngang; không lỗi console.
+  - Thẻ Hôm nay qua `https://qhome.cloud/khk/hom-nay.html`: HTTP 200, hiện ngày 28/11/2026 và tứ trụ.
 
 ### Bản `db40578` (28/11/2026)
 
@@ -189,7 +219,9 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên: các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Chờ đưa lên: PR #83 (`07a1ff2`, nhập 28/11 10:36) đổi trang Về KHK (thêm nhóm Văn khấn, sách phong thủy đang tìm bản, hai sách Huyền Không) qua `web/static/nguon.json`, `web/nguon_khac.yaml` và `knowledge/phong_thuy/nguon.yaml`; còn lại là `kb/` và `sources/thu_muc.yaml`. Cần chủ nhà duyệt một lần đưa lên.
+
+Đã lên: các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
