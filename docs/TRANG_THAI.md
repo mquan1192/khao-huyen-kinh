@@ -241,7 +241,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Thay đổi của web chờ đưa lên: `main` @ `85bf176afd258d2d62b647a60db3ecd9412e7778` (PR #93), gồm 8 PR sau `7a4c318` (PR #85 chỉ sửa tài liệu). Chủ nhà dặn ngày 28/11/2026: làm xong cả đợt rồi mới đưa lên một lần. Prompt đưa lên: `/mnt/project-files/khk-giao-dien/prompt-deploy-sau-pr93.md`.
+Thay đổi của web chờ đưa lên: `main` @ `aa66d891fef93d1dbf12041570aefb7608c090b9` (PR #95), gồm 9 PR sau `7a4c318` (PR #85, #94 chỉ sửa tài liệu). Chủ nhà dặn ngày 28/11/2026: làm xong cả đợt rồi mới đưa lên một lần. Prompt đưa lên: `/mnt/project-files/khk-giao-dien/prompt-deploy-sau-pr95.md` (thay cho bản sau PR #93, chưa chạy).
 
 - #86: `knowledge/phong_thuy/bo_tri.yaml` (bố trí nhà theo tám cung, thiên 論福元第二), API thêm `action: bo_tri`.
 - #87: `ngu_hanh.yaml` (bài 五行生剋訣, 25 cặp), `noi_hinh.yaml` (19 câu thiên 8), `cai_tao.yaml` (12 cách sửa có sách); API thêm `ngu_hanh`, `noi_hinh`, `xem_nha` (gộp các bước cho một căn, không cộng điểm).
@@ -251,8 +251,9 @@ Thay đổi của web chờ đưa lên: `main` @ `85bf176afd258d2d62b647a60db3ec
 - #91: tấm "Giải thích vận"; sao năm tách riêng. Chú giải chọn nghĩa theo nhóm của trang (`data-gloss-group`).
 - #92: ví dụ cho mười thập thần; thẻ Cách dùng cho Lục Hào, Trạch Nhật, Tam Thức, Lịch tiết khí.
 - #93: Từ điển thêm Thước Lỗ Ban đủ hai mặt và Môn Quang; chưa làm phép đo cửa vì sách không cho độ dài ngày nay.
+- #95: đá trấn theo thiên 10 論符鎮 (quyển 678) vào cách sửa có sách; `tuc_le.yaml` (mới) gồm 6 mục nhãn "Tục lệ, chưa có sách"; chế độ Chung cư với hai nút Theo cửa căn hộ / Theo ban công (API `xem_nha` thêm `ban_cong`, `lay`, trả `doi_chieu`, `tuc_le`). Từ điển thêm Vật trấn, Thạch Cảm Đương.
 
-File mã đổi so với `7a4c318`: `knowledge/tools/phong_thuy.py`, `knowledge/phong_thuy/bo_tri.yaml`, `cai_tao.yaml`, `ngu_hanh.yaml`, `noi_hinh.yaml` (bốn tệp mới), `web/phong_thuy_api.py`; trong `web/static`: `app.js`, `fx.css`, `glossary.js`, `han.js`, `huong-dan.js`, `phong-thuy.css`, `phong-thuy.js`, `style.css`. Không đổi `web/server.py`, `web/khk_api.py`, unit systemd, biến môi trường; không cài thêm gói.
+File mã đổi so với `7a4c318`: `knowledge/tools/phong_thuy.py`, `knowledge/phong_thuy/bo_tri.yaml`, `cai_tao.yaml`, `ngu_hanh.yaml`, `noi_hinh.yaml`, `tuc_le.yaml` (năm tệp mới), `nguon.yaml`, `web/phong_thuy_api.py`; trong `web/static`: `app.js`, `fx.css`, `glossary.js`, `han.js`, `huong-dan.js`, `phong-thuy.css`, `phong-thuy.js`, `style.css`. Không đổi `web/server.py`, `web/khk_api.py`, unit systemd, biến môi trường; không cài thêm gói.
 
 Các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
