@@ -95,7 +95,7 @@ async function ptHome() {
       h("button", { type: "button", "data-m": k, "aria-pressed": String(PT.mode === k), onclick: () => ptMode(k) },
         h("b", {}, t), h("small", {}, sub))));
   PT_UI.mode = mode;
-  ptPut(box, h("section", { class: "pt pt-flow" }, mode,
+  ptPut(box, h("section", { class: "pt pt-flow", "data-gloss-group": "Phong thủy" }, mode,
     h("ol", { class: "pt-steps" }, ...Object.values(steps).map((x) => x.el)),
     h("p", { class: "hint pt-foot", "data-gloss-scan": "" },
       "Xét theo Bát Trạch của Dương Trạch Thập Thư. Trang chỉ kể điều sách nói, không cộng điểm, không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu.")));
@@ -397,9 +397,12 @@ function ptStep4() {
       h("h3", { class: "serif pt-goi" }, h("span", { "data-gloss": "Vận" }, `Vận ${r.van.so}`), `, sao ${r.van.sao}`),
       h("p", { class: "pt-sub" }, h("span", { "data-gloss": "Tam nguyên" }, r.nguyen.vi), ` ${r.nguyen.tu}–${r.nguyen.den} · vận ${r.van.so} từ ${r.van.tu} đến ${r.van.den}`),
       strip, h("p", { class: "legend pt-yuan" }, h("span", {}, "Vận 1–3 Thượng nguyên"), h("span", {}, "4–6 Trung nguyên"), h("span", {}, "7–9 Hạ nguyên")),
-      h("h3", { class: "serif pt-goi pt-nien-t" }, `Sao năm ${y}: ${r.nien.sao} vào giữa`),
-      ptNien(r.nien), PT_UI.vanOut,
-      h("p", { class: "hint" }, "Sao năm đổi ở Lập Xuân (khoảng 4/2 dương lịch), không đổi ở Tết."),
+      ptVanLaGi(r, y, start),
+      h("section", { class: "pt-nien-box" },
+        h("h3", { class: "serif pt-goi pt-nien-t" }, `Sao năm ${y}: ${r.nien.sao} vào giữa`),
+        h("p", { class: "pt-sub", "data-gloss-scan": "" }, "Vận đổi 20 năm một lần, sao năm đổi mỗi năm. Hai thứ này khác nhau. Mỗi năm một trong chín sao vào ô giữa, tám sao còn lại xếp ra tám phương theo thứ tự cố định."),
+        ptNien(r.nien), PT_UI.vanOut,
+        h("p", { class: "hint" }, "Sao năm đổi ở Lập Xuân (khoảng 4/2 dương lịch), không đổi ở Tết.")),
       ptNotes(r.ghi_chu));
     ptVanDoor();
     postHeight();
@@ -409,6 +412,19 @@ function ptStep4() {
     onclick: () => { num.value = String(Number(num.value || now) + k); go(); } }, k < 0 ? "‹" : "›");
   ptPut(body, h("label", { class: "row" }, h("span", {}, "Năm cần xem"), h("span", { class: "pt-year" }, step(-1), num, step(1))), out);
   go();
+}
+
+// Tấm "Vận là gì": ba đoạn ngắn cho người chưa biết gì, số năm lấy theo năm đang xem.
+// Lời văn theo kế hoạch 28/11/2026, mục 7; phần chưa có sách ghi rõ là suy luận.
+function ptVanLaGi(r, y, start) {
+  const end = start + 9 * PT_VAN_YEARS;
+  const last = r.van.so === 9 ? ` Đây là vận cuối của vòng. Năm ${end} bắt đầu vòng mới, vận 1.` : "";
+  const para = (lead, text) => h("p", { "data-gloss-scan": "" }, h("b", {}, lead), " ", text);
+  return h("details", { class: "pt-more pt-vlg", open: "" }, h("summary", {}, "Giải thích vận"),
+    para("Vận là gì.", "Người xưa chia thời gian thành từng vòng 180 năm. Mỗi vòng có ba chặng 60 năm, gọi là Thượng nguyên, Trung nguyên, Hạ nguyên. Mỗi chặng lại chia ba, mỗi phần 20 năm, gọi là một vận. Cả vòng có chín vận, đánh số 1 đến 9."),
+    para("Đang ở đâu.", `Năm ${y} nằm trong vận ${r.van.so}, kéo dài từ ${r.van.tu} đến ${r.van.den}.${last}`),
+    para(`Vận ${r.van.so} nghĩa là gì.`, `Mỗi vận mang tên một trong chín sao. Vận ${r.van.so} mang tên sao ${r.van.sao}. Tên chín sao là số và màu: Nhất Bạch là một trắng, Nhị Hắc hai đen, Tam Bích ba xanh biếc, Tứ Lục bốn xanh lục, Ngũ Hoàng năm vàng, Lục Bạch sáu trắng, Thất Xích bảy đỏ, Bát Bạch tám trắng, Cửu Tử chín tím. Phái Huyền Không coi sao của vận đang chạy là sao mạnh nhất trong 20 năm đó và dùng nó để xét hướng nhà.`),
+    para("Phần nào chắc, phần nào chưa.", "Vòng 180 năm và ba chặng 60 năm có ghi trong hai sách KHK đã đọc. Cách chia mỗi vận 20 năm là cách các sách Huyền Không đời sau dùng; KHK chưa có sách nói thẳng, nên ghi là suy luận. KHK cũng chưa xét nhà theo vận, vì chưa có sách gốc của phép này. Trang này xét nhà theo Bát Trạch ở bước 1 đến bước 3."));
 }
 
 // Sao năm bay vào phương cửa nhà nào (chỉ nêu, sách Bát Trạch không xét sao năm với cửa).

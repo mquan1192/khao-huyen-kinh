@@ -224,3 +224,12 @@
   .pt-print-foot { margin-top: 16pt; font-style: italic; font-size: 10pt; }
 }
 .pt-star.ghi { color: var(--muted); }
+
+/* Bước 4: tấm "Vận là gì" và phần sao năm tách riêng. */
+.pt-vlg { margin: 24px 0 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--gold) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+.pt-vlg > summary { padding: 0; }
+.pt-vlg p { margin: 0 0 12px; line-height: 1.6; }
+.pt-vlg p:last-child { margin-bottom: 0; }
+.pt-vlg b { color: var(--gold); }
+.pt-nien-box { margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line-soft); }
+.pt-nien-box .pt-nien-t { margin-top: 0; }
