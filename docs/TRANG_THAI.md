@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 28/11/2026, 11:20 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 28/11/2026, 14:35 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -241,7 +241,20 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên: các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Thay đổi của web chờ đưa lên: `main` @ `85bf176afd258d2d62b647a60db3ecd9412e7778` (PR #93), gồm 8 PR sau `7a4c318` (PR #85 chỉ sửa tài liệu). Chủ nhà dặn ngày 28/11/2026: làm xong cả đợt rồi mới đưa lên một lần. Prompt đưa lên: `/mnt/project-files/khk-giao-dien/prompt-deploy-sau-pr93.md`.
+
+- #86: `knowledge/phong_thuy/bo_tri.yaml` (bố trí nhà theo tám cung, thiên 論福元第二), API thêm `action: bo_tri`.
+- #87: `ngu_hanh.yaml` (bài 五行生剋訣, 25 cặp), `noi_hinh.yaml` (19 câu thiên 8), `cai_tao.yaml` (12 cách sửa có sách); API thêm `ngu_hanh`, `noi_hinh`, `xem_nha` (gộp các bước cho một căn, không cộng điểm).
+- #88: tra nghĩa mới: chữ gạch chấm chạm được, bỏ nút ⓘ rời; nút 典 nổi mở danh sách "Từ trên trang này", hai nút Gọn và Kèm nghĩa (khóa localStorage `khk.gloss`); điện thoại mở tấm trượt từ dưới lên. Từ điển thêm 34 mục Phong thủy.
+- #89: trang Phong thủy thành luồng năm bước, hai lối vào (Đang chọn nhà, so tối đa 3 căn; Nhà đang ở). Khóa localStorage mới `khk.pt.flow`. Trang dùng lại kết quả đã tính vì máy chủ giới hạn 30 phép tính mỗi phút.
+- #90: tờ tổng hợp tải file .md và In hoặc lưu PDF, soạn trên trình duyệt.
+- #91: tấm "Giải thích vận"; sao năm tách riêng. Chú giải chọn nghĩa theo nhóm của trang (`data-gloss-group`).
+- #92: ví dụ cho mười thập thần; thẻ Cách dùng cho Lục Hào, Trạch Nhật, Tam Thức, Lịch tiết khí.
+- #93: Từ điển thêm Thước Lỗ Ban đủ hai mặt và Môn Quang; chưa làm phép đo cửa vì sách không cho độ dài ngày nay.
+
+File mã đổi so với `7a4c318`: `knowledge/tools/phong_thuy.py`, `knowledge/phong_thuy/bo_tri.yaml`, `cai_tao.yaml`, `ngu_hanh.yaml`, `noi_hinh.yaml` (bốn tệp mới), `web/phong_thuy_api.py`; trong `web/static`: `app.js`, `fx.css`, `glossary.js`, `han.js`, `huong-dan.js`, `phong-thuy.css`, `phong-thuy.js`, `style.css`. Không đổi `web/server.py`, `web/khk_api.py`, unit systemd, biến môi trường; không cài thêm gói.
+
+Các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
