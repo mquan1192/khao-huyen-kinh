@@ -4,6 +4,7 @@
     python knowledge/tools/phong_thuy.py --huong 172.5        # độ la bàn của hướng nhà (mặt nhà nhìn ra)
     python knowledge/tools/phong_thuy.py --nam 2026           # vận và sao năm
     python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao   # bảng kiểm thế đất quanh nhà
+    python knowledge/tools/phong_thuy.py --bo-tri 坎           # sách dặn bố trí nhà thế nào cho người cung Khảm
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -64,6 +65,10 @@ def load_son() -> list[dict]:
 
 def load_the_dat() -> dict:
     return _yaml("the_dat.yaml")
+
+
+def load_bo_tri() -> dict:
+    return _yaml("bo_tri.yaml")
 
 
 def load_nguon() -> dict[str, dict]:
@@ -156,6 +161,75 @@ def the_dat(chon: Any = None) -> dict[str, Any]:
                         "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu."]}
 
 
+GUA8 = "乾坎艮震巽離坤兌"
+SAO_KEY = "生天延伏禍六五絕"
+BO_TRI_VIEC = ("o", "trach", "cua", "loi", "gieng", "bep", "coi_xay", "chuong", "nuoc")
+
+
+def bo_tri(cung: Any) -> dict[str, Any]:
+    """Lời sách dặn bố trí nhà cho người có cung mệnh `cung` (một chữ trong 乾坎艮震巽離坤兌). Chỉ chép và dịch, không chấm."""
+    if not isinstance(cung, str) or len(cung) != 1 or cung not in GUA8:
+        raise PhongThuyError("CUNG_INVALID", "cung là một trong 乾 坎 艮 震 巽 離 坤 兌")
+    d = load_bo_tri()
+    c = d["cung"][cung]
+    muc = []
+    for m in c["muc"]:
+        row = {"viec": m["viec"], "ten": d["viec"][m["viec"]], "han": m["han"], "dich": m["dich"]}
+        if m.get("phuong"):
+            row["phuong"] = [{"cung": g, "vi": CUNG_VI[g], "phuong": CUNG_PHUONG[g], "sao": s}
+                             for g, s in zip(m["phuong"], m["sao"])]
+        if m.get("ky"):
+            row["ky"] = [{"cung": g, "vi": CUNG_VI[g], "phuong": CUNG_PHUONG[g]} for g in m["ky"]]
+        if m.get("ghi"):
+            row["ghi"] = m["ghi"]
+        muc.append(row)
+    return {"ok": True, "schema": SCHEMA, "cung": cung, "vi": CUNG_VI[cung], "nhom": c["nhom"], "quyet": c["quyet"],
+            "nguon": {"id": d["nguon"], "quyen": d["quyen"], "muc": d["muc_sach"]},
+            "muc": muc,
+            "nguyen_tac": [{k: x[k] for k in ("id", "han", "dich")} for x in d["nguyen_tac"]],
+            "vo_chong": d["vo_chong"],
+            "ghi_chu": ["Lời sách theo dttt quyển 675, thiên 論福元第二; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                        "Sách viết cho nhà có sân, nhiều dãy: \"dãy phía nam\" là dãy nhà nằm ở phía nam của sân. "
+                        "(Suy luận từ dữ liệu hiện có: sách không định nghĩa.)",
+                        "Áp cho nhà ống, chung cư ngày nay là cách hiểu của người đọc; KHK chỉ chép và dịch lời sách, "
+                        "không kết luận nhà tốt hay xấu."]}
+
+
+def _validate_bo_tri(nguon: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    d = load_bo_tri()
+    if d["nguon"] not in nguon:
+        errs.append(f"bo_tri: nguồn {d['nguon']} không có trong nguon.yaml")
+    if set(d["cung"]) != set(GUA8):
+        errs.append("bo_tri: phải đủ 8 cung")
+    for x in d["nguyen_tac"]:
+        if not all(x.get(k) for k in ("id", "han", "dich")):
+            errs.append(f"bo_tri: nguyên tắc {x.get('id')} thiếu trường")
+    for k in ("dong", "tay"):
+        if not all(d["vo_chong"].get(k, {}).get(f) for f in ("ten", "han", "dich")):
+            errs.append(f"bo_tri: vo_chong.{k} thiếu trường")
+    for g, c in d["cung"].items():
+        if c.get("nhom") != ("dong" if g in "震巽坎離" else "tay"):
+            errs.append(f"bo_tri: {g} sai nhóm")
+        if len(c.get("quyet", "")) != 8 or c["quyet"][0] != g:
+            errs.append(f"bo_tri: {g} câu quyết phải 8 chữ, mở bằng tên cung")
+        if sorted(m["viec"] for m in c["muc"]) != sorted(BO_TRI_VIEC):
+            errs.append(f"bo_tri: {g} phải có đủ 9 việc, mỗi việc một mục")
+        for m in c["muc"]:
+            if m["viec"] not in d["viec"] or not m.get("han") or not m.get("dich"):
+                errs.append(f"bo_tri: {g}/{m.get('viec')} thiếu trường")
+            ph, sao = m.get("phuong") or [], m.get("sao") or []
+            if len(ph) != len(sao) or any(p not in GUA8 for p in ph) or any(s is not None and s not in SAO_KEY for s in sao):
+                errs.append(f"bo_tri: {g}/{m['viec']} phuong và sao không khớp")
+            # Sao sách gọi tên phải khớp câu quyết du niên của chính cung đó (đếm theo vòng 乾坎艮震巽離坤兌).
+            i = GUA8.index(g)
+            ring = {g: "伏"} | {GUA8[(i + k + 1) % 8]: c["quyet"][k + 1] for k in range(7)}
+            for p, s in zip(ph, sao):
+                if s is not None and p in GUA8 and ring[p] != s:
+                    errs.append(f"bo_tri: {g}/{m['viec']} sách gọi {p} là {s}, câu quyết cho {ring[p]}")
+    return errs
+
+
 def validate() -> list[str]:
     errs: list[str] = []
     nguon = load_nguon()
@@ -188,6 +262,7 @@ def validate() -> list[str]:
         seen.add(m["id"])
         if m["nhom"] not in keys or m["loai"] not in LOAI_THE_DAT or not all(m.get(k) for k in ("han", "viec", "dich")):
             errs.append(f"the_dat: mục {m['id']} thiếu trường hoặc sai nhóm, loại")
+    errs += _validate_bo_tri(nguon)
     for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
@@ -200,6 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--huong", type=float, help="độ la bàn của hướng nhà")
     p.add_argument("--nam", type=int)
     p.add_argument("--the-dat", help="các mã mục thế đất, cách nhau bằng dấu phẩy")
+    p.add_argument("--bo-tri", help="cung mệnh, một chữ trong 乾坎艮震巽離坤兌")
     a = p.parse_args(argv)
     try:
         if a.check:
@@ -212,6 +288,9 @@ def main(argv: list[str] | None = None) -> int:
         if a.the_dat is not None:
             r = the_dat([x for x in a.the_dat.split(",") if x])
             print(json.dumps({k: r[k] for k in ("ok", "chon", "dem", "du_tu_linh", "ghi_chu")}, ensure_ascii=False, indent=1))
+            return 0
+        if a.bo_tri is not None:
+            print(json.dumps(bo_tri(a.bo_tri), ensure_ascii=False, indent=1))
             return 0
         if a.nam is not None:
             print(json.dumps(van_of(a.nam), ensure_ascii=False, indent=1))

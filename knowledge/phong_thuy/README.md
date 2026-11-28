@@ -6,6 +6,7 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - Tam nguyên cửu vận theo năm. Ví dụ năm 2024 đến 2043 là vận 9, Hạ nguyên.
 - Sao năm (Tử Bạch) vào trung cung và bay thuận chín cung. Ví dụ năm 2026 Nhất Bạch vào giữa.
 - `the_dat.yaml`: bảng kiểm thế đất quanh nhà, 37 câu của Dương Trạch Thập Thư (mục 論宅外形第一), mỗi câu ghi nguyên văn và nghĩa. Chỉ đếm câu khớp, không chấm điểm.
+- `bo_tri.yaml`: lời sách dặn bố trí nhà theo từng cung mệnh (thiên 論福元第二 của Dương Trạch Thập Thư): gian nên ở, nhà quay hướng nào, cửa, lối đi, giếng, bếp, cối xay, chuồng, đường thoát nước; kèm cách chia gian khi vợ chồng khác nhóm và phép ngăn riêng từng phần nhà (截路分房). 89 câu Hán đã so từng chữ với bản Wikisource ngày 28/11/2026.
 
 Phần này không chấm nhà và không phán tốt xấu.
 
@@ -14,6 +15,7 @@ python knowledge/tools/phong_thuy.py --check
 python knowledge/tools/phong_thuy.py --huong 172     # Tọa Nhâm hướng Bính
 python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (2024–2043), sao năm Nhất Bạch
 python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
+python knowledge/tools/phong_thuy.py --bo-tri 坎       # người cung Khảm: cửa Đông Nam là Sinh Khí…
 ```
 
 ## Quy ước

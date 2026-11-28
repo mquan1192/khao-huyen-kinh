@@ -92,3 +92,30 @@ def test_the_dat_from_dttt():
     assert all(m["loai"] in P.LOAI_THE_DAT for m in d["muc"])
     r = P.the_dat(["phai_thap", "dong_tay_dai"])
     assert r["dem"] == {"cat": 0, "hung": 1, "ghi": 1} and not r["du_tu_linh"]
+
+
+def test_bo_tri_from_dttt():
+    import bat_trach as B
+    d = P.load_bo_tri()
+    assert d["nguon"] == "dttt" and d["quyen"] == 675 and d["muc_sach"] == "論福元第二"
+    for g, c in d["cung"].items():
+        # Câu quyết du niên trong bo_tri phải trùng bảng đang chạy của mô-đun Bát Trạch.
+        assert c["quyet"] == g + B.YOU_NIAN[g]
+        assert c["nhom"] == ("dong" if g in B.EAST else "tay")
+        star = {x["gua"]: x["star"]["han"] for x in B.directions(g)}
+        for m in c["muc"]:
+            for p, s in zip(m.get("phuong") or [], m.get("sao") or []):
+                if s is not None:
+                    assert star[p] == B.STAR[s]["han"], (g, m["viec"], p)
+        # Cửa sách khuyên không bao giờ rơi vào phương sao xấu của cung đó.
+        cua = next(m for m in c["muc"] if m["viec"] == "cua")
+        bad = {x["gua"] for x in B.directions(g) if x["star"]["group"] == "hung"}
+        assert not bad & set(cua["phuong"]), g
+    r = P.bo_tri("坎")
+    assert r["nhom"] == "dong" and [m["viec"] for m in r["muc"]][:3] == ["o", "trach", "cua"]
+    assert r["muc"][2]["phuong"][0] == {"cung": "巽", "vi": "Tốn", "phuong": "Đông Nam", "sao": "生"}
+    assert any("Suy luận" in x for x in r["ghi_chu"])
+    for bad_in in ("", "中", "坎離", 1, None):
+        with pytest.raises(P.PhongThuyError) as e:
+            P.bo_tri(bad_in)
+        assert e.value.code == "CUNG_INVALID"

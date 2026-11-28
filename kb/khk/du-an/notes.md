@@ -9,6 +9,8 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-28 · Chủ dự án yêu cầu thiết kế lại Phong thủy thành một luồng từ trên xuống cho việc mua nhà và định hướng nhà, có cách cải tạo, lớp ngũ hành, giải thích Tam nguyên cửu vận; viết lại lời giải toàn web cho người mới và làm cách tra nghĩa tiện hơn nút ⓘ; xong hết mới deploy một lượt. Kế hoạch 9 PR đang chờ duyệt. Nguồn chính: Dương Trạch Thập Thư thiên 1 đến 9 (Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675 đến 677).
+- 2026-11-28 · Bố trí nhà theo cung mệnh (`knowledge/phong_thuy/bo_tri.yaml`): chép và dịch thiên 論福元第二, 8 cung, mỗi cung 9 việc; 89 câu Hán đã so từng chữ với bản Wikisource. Chỉ một sách, chưa có sách thứ hai đối chiếu.
 - 2026-11-28 · Thế đất (Loan đầu dương trạch) làm thành bảng kiểm 37 câu của Dương Trạch Thập Thư (論宅外形第一), chỉ đếm câu khớp, không chấm điểm. Thước Lỗ Ban chưa làm: Lỗ Ban Kinh chưa có bản công khai, số đo thước ở Việt Nam chưa tìm được sách gốc.
 - 2026-11-28 · Phong thủy P0 (đọc kho sách, 1.696 phiếu): chốt 24 sơn chia đều 15 độ, Tý ở giữa chính Bắc; Tam nguyên 180 năm; năm đổi ở Lập Xuân; sao năm bay thuận theo Lạc thư (Hiệp Kỷ Biện Phương Thư quyển 8, 12, 33). Vận 20 năm vẫn ghi suy luận. Anh Quân chốt: chờ tìm được Thẩm Thị Huyền Không Học rồi mới đọc và làm vận bàn, sơn tinh, hướng tinh.
 - 2026-11-28 · Cài bộ skill KB 2.0.5 và gói văn phong 1.2.0 vào repo. KB dự án nằm ở `kb/khk/du-an/`, sinh lại bằng `python sources/tools/kb_dong_bo.py --write`; pytest kiểm KB còn khớp repo. Gói quy trình nhóm 1.1.1 không cài (cần PowerShell 7 và nhiều phiên theo vai, dự án đang chạy theo PR).

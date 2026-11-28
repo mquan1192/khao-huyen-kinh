@@ -68,3 +68,13 @@ def test_the_dat_counts_only():
     js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
     # Lựa chọn thế đất chỉ lưu trên máy, không gửi lên máy chủ.
     assert 'api("api/phong-thuy", { action: "the_dat" })' in js and 'ptSet("dat"' in js
+
+
+def test_bo_tri_action():
+    r = PTA.build({"action": "bo_tri", "cung": "兌"})
+    assert r["ok"] and r["vi"] == "Đoài" and len(r["muc"]) == 9 and r["vo_chong"]["tay"]["han"]
+    for payload, code in [({"action": "bo_tri"}, "CUNG_INVALID"), ({"action": "bo_tri", "cung": "中"}, "CUNG_INVALID"),
+                          ({"action": "bo_tri", "cung": "坎", "x": 1}, "FIELD_UNKNOWN")]:
+        with pytest.raises(A.ApiError) as e:
+            PTA.build(payload)
+        assert e.value.code == code
