@@ -102,6 +102,8 @@ def test_tong_hop_luu():
     assert "function ptBlocks()" in js and "ptBlocks()) {" in js and js.count("ptBlocks()") >= 3
     assert 'type: "text/markdown;charset=utf-8"' in js and "window.print()" in js and "khk-phong-thuy-" in js
     assert "body.pt-printing > *:not(.pt-print) { display: none !important; }" in css
+    # Bản in trắng đen: chữ con (cả ô tiêu đề bảng so căn) không lấy màu --muted của giao diện.
+    assert "body.pt-printing .pt-print * { color: #000; }" in css
     # Lời nhắc giới hạn đi kèm cả file và bản in.
     assert js.count("không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu") >= 2
 
