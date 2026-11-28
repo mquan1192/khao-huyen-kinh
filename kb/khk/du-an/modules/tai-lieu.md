@@ -1,0 +1,62 @@
+# Tài liệu dự án và cách kiểm
+
+<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `0a519815b6fb` · State: current
+
+## Khảo Huyền Kinh — GitHub source tree (`README.md`)
+
+- Skills (outside the sealed package) (`README.md:11`)
+- Web và API nhúng (`README.md:31`)
+- Sổ nguồn cổ thư (`README.md:41`)
+- Thẻ tri thức cổ thư (`README.md:47`)
+- Văn khấn (`README.md:51`)
+- Phong thủy (`README.md:55`)
+- KB dự án và bộ skill cho Claude Code (`README.md:61`)
+- Kiểm tra trước khi merge (thay cho CI) (`README.md:73`)
+
+## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
+
+- Tóm tắt (`docs/DOI_CHIEU_SACH.md:11`)
+- Bát Tự (`docs/DOI_CHIEU_SACH.md:58`)
+- Tử Vi (`docs/DOI_CHIEU_SACH.md:389`)
+- Lục Hào (`docs/DOI_CHIEU_SACH.md:417`)
+- Chọn ngày (`docs/DOI_CHIEU_SACH.md:484`)
+- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:593`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:701`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:745`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:781`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:827`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:860`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:867`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:873`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:886`)
+
+## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
+
+- Rà soát độc lập ngày 2026-11-24 (`docs/KIEM_CHUNG.md:11`)
+- Lịch và tiết khí (`skills/khk-lich`) (`docs/KIEM_CHUNG.md:36`)
+- Âm lịch Việt Nam (`skills/khk-tu-vi/scripts/vn_lunar.py`) (`docs/KIEM_CHUNG.md:49`)
+- Bát Tự (`skills/khk-bat-tu`) (`docs/KIEM_CHUNG.md:66`)
+- Tử Vi (`skills/khk-tu-vi`) (`docs/KIEM_CHUNG.md:95`)
+- Lục Hào (`skills/khk-luc-hao`) (`docs/KIEM_CHUNG.md:150`)
+- Mai Hoa Dịch Số (`skills/khk-mai-hoa`) (`docs/KIEM_CHUNG.md:163`)
+- Trạch Nhật (`skills/khk-trach-nhat`) (`docs/KIEM_CHUNG.md:171`)
+- Thẻ cổ thư (`knowledge`) (`docs/KIEM_CHUNG.md:203`)
+- Kỳ Môn Độn Giáp (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:209`)
+- Thái Ất (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:231`)
+- Thất Chính Tứ Dư (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:249`)
+- Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25) (`docs/KIEM_CHUNG.md:276`)
+- Cách chạy lại các đối chiếu (`docs/KIEM_CHUNG.md:284`)
+
+## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
+
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:5`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:75`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:90`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:181`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:197`)
+
+## Kiểm trước khi merge
+
+Bốn bước trong `README.md`, mục "Kiểm tra trước khi merge". Bước 2 (pytest) có kiểm KB còn khớp repo.

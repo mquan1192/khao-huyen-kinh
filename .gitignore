@@ -6,3 +6,12 @@ dist/
 # Hồ sơ cá nhân của Sổ vận mệnh: dữ liệu riêng, không commit
 profiles/
 *.private.json
+
+# Bộ skill KB và văn phong: chỉ mục, log, sao lưu là của từng máy
+process-log/
+.writing-style/install-record.json
+00_UpdateDocs/session.json
+00_UpdateDocs/staging/*
+00_UpdateDocs/locks/*
+!00_UpdateDocs/staging/.keep
+!00_UpdateDocs/locks/.keep

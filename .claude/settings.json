@@ -1,0 +1,109 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','kbwatch.py');sys.argv=[p];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','sources','tools','kb_dong_bo.py');sys.argv=[p,'--hook'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','kbroute.py');sys.argv=[p];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','stylewatch.py');os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','kbguard.py');sys.argv=[p,'pre'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','kbguard.py');sys.argv=[p,'post'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','stylewatch.py');os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','.claude','hooks','kbguard.py');sys.argv=[p,'stop'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py status *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py search *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py query *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py explore *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py read *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py related *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py path *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py impact *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py map *)",
+      "Bash(python -I -S .claude/hooks/kbscope.py *)",
+      "Bash(python sources/tools/kb_dong_bo.py)",
+      "Bash(python sources/tools/kb_dong_bo.py --write)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py update *)",
+      "Bash(python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py verify *)"
+    ]
+  }
+}

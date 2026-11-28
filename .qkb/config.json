@@ -1,0 +1,40 @@
+{
+  "project_name": "khk",
+  "knowledge_paths": [
+    "kb",
+    "docs",
+    "knowledge",
+    "sources",
+    "skills",
+    "web",
+    "README.md"
+  ],
+  "source_paths": [
+    "skills",
+    "web",
+    "knowledge/tools",
+    "sources/tools",
+    "migration_tools"
+  ],
+  "project_roots": [
+    "kb"
+  ],
+  "history_paths": [
+    "kb/**/history/**"
+  ],
+  "exclude_patterns": [
+    "00_UpdateDocs/**",
+    "artifact/**",
+    "web/static/**",
+    "**/__pycache__/**",
+    "sources/engine_index.json"
+  ],
+  "issue_id_patterns": [
+    "OPEN-\\d+",
+    "OP-\\d+"
+  ],
+  "usage_log": {
+    "path": "",
+    "query_text": false
+  }
+}

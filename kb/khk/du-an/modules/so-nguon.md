@@ -1,0 +1,80 @@
+# Sổ nguồn cổ thư
+
+<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+
+- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `2cc28ee41126` · State: current
+
+## Tổng số
+
+- `sources/works.yaml`: 38 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `sources/thu_muc.yaml`: 87 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
+- Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
+
+## Số bộ theo môn
+
+| Môn | works.yaml | thu_muc.yaml |
+|---|---|---|
+| Bát Tự (`bat_tu`) | 13 | 2 |
+| Kinh sử (`kinh_su`) | 0 | 34 |
+| Kỳ Môn (`ky_mon`) | 4 | 1 |
+| Lục Hào (`luc_hao`) | 5 | 1 |
+| Mai Hoa (`mai_hoa`) | 1 | 0 |
+| Sách nền (`nen_tang`) | 0 | 20 |
+| Phong thủy (`phong_thuy`) | 3 | 14 |
+| Thái Ất (`thai_at`) | 2 | 0 |
+| Thất Chính (`that_chinh`) | 4 | 9 |
+| Trạch Nhật (`trach_nhat`) | 3 | 5 |
+| Tử Vi (`tu_vi`) | 3 | 1 |
+
+## Sách trong works.yaml
+
+| Mã | Sách | Chữ Hán | Môn | Trạng thái |
+|---|---|---|---|---|
+| `yuanhai_ziping` | Uyên Hải Tử Bình | 淵海子平 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `ziping_zhenquan` | Tử Bình Chân Thuyên | 子平真詮 | `bat_tu` | SOURCE_NOT_LOCATED_PUBLIC |
+| `ditiansui` | Trích Thiên Tủy | 滴天髓 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `ditiansui_chanwei` | Trích Thiên Tủy Xiển Vi | 滴天髓闡微 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `qiongtong_baojian` | Cùng Thông Bảo Giám | 窮通寶鑑 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `sanming_tonghui` | Tam Mệnh Thông Hội | 三命通會 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `shenfeng_tongkao` | Thần Phong Thông Khảo | 神峰通考 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `li_xuzhong_mingshu` | Lý Hư Trung Mệnh Thư | 李虛中命書 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `luoluzi_fu_zhu` | Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú | 珞琭子三命消息賦註 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `yuzhao_dingzhen` | Ngọc Chiếu Định Chân Kinh | 玉照定真經 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `ziwei_quanshu` | Tử Vi Đẩu Số Toàn Thư | 紫微斗數全書 | `tu_vi` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `ziwei_quanji` | Tử Vi Đẩu Số Toàn Tập | 紫微斗數全集 | `tu_vi` | SOURCE_NOT_LOCATED_PUBLIC |
+| `ziwei_jielan_1581` | Tử Vi Đẩu Số Tiệp Lãm (1581) | 新刻纂集紫微斗數捷覽 | `tu_vi` | SOURCE_LOCATED_ACCESS_RESTRICTED |
+| `zengshan_buyi` | Tăng San Bốc Dịch | 增刪卜易 | `luc_hao` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `bushi_zhengzong` | Bốc Phệ Chính Tông | 卜筮正宗 | `luc_hao` | PUBLIC_TRANSCRIPTION_PARTIAL |
+| `huozhulin` | Hỏa Châu Lâm | 火珠林 | `luc_hao` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `meihua_yishu` | Mai Hoa Dịch Số | 梅花易數 | `mai_hoa` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xieji_bianfang` | Khâm Định Hiệp Kỷ Biện Phương Thư | 欽定協紀辨方書 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xingxue_dacheng` | Tinh Học Đại Thành | 星學大成 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `guolao_xingzong` | Quả Lão Tinh Tông | 果老星宗 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `taiyi_jinjing` | Thái Ất Kim Kính Thức Kinh | 太乙金鏡式經 | `thai_at` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `yanbo_diaosou_ge` | Yên Ba Điếu Tẩu Ca | 煙波釣叟歌 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `dunjia_yanyi` | Độn Giáp Diễn Nghĩa | 遁甲演義 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `dili_bianzheng` | Địa Lý Biện Chính | 地理辨正 | `phong_thuy` | PUBLIC_TRANSCRIPTION_PARTIAL |
+| `yangzhai_shishu` | Dương Trạch Thập Thư | 陽宅十書 | `phong_thuy` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `bazhai_mingjing` | Bát Trạch Minh Kính | 八宅明鏡 | `phong_thuy` | SOURCE_NOT_LOCATED_PUBLIC |
+| `wuxing_jingji` | Ngũ Hành Tinh Kỷ | 五行精紀 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `sanming_zhimifu` | Tam Mệnh Chỉ Mê Phú | 三命指迷賦 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `wuxing_dayi` | Ngũ Hành Đại Nghĩa | 五行大義 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xingli_kaoyuan` | Khâm Định Tinh Lịch Khảo Nguyên | 欽定星曆考原 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `yuxiaji` | Ngọc Hạp Ký | 玉匣記 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `huangjin_ce` | Hoàng Kim Sách | 黃金策 | `luc_hao` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `yilin_buyi` | Dịch Lâm Bổ Di | 易林補遺 | `luc_hao` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `taibai_yinjing` | Thái Bạch Âm Kinh | 太白陰經 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `qimen_tongzong` | Kỳ Môn Độn Giáp Thống Tông | 奇門遁甲統宗 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `taiyi_mishu` | Thái Ất Bí Thư | 太乙秘書 | `thai_at` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xingming_zongkuo` | Tinh Mệnh Tổng Quát | 星命總括 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `yuanshi` | Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) | 元史 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
+
+## Quy ước
+
+- Quy ước (`sources/README.md:9`)
+- Đối chiếu chéo giữa các sách (`sources/README.md:22`)
+- Chưa định vị được bản công khai (kiểm lại 2026-11-26) (`sources/README.md:32`)
+- Nguồn ngoài cổ thư (`sources/README.md:36`)
+- Thư mục kinh điển (`thu_muc.yaml`) (`sources/README.md:42`)
+
+Kiểm: `python sources/tools/check_sources.py`, `python sources/tools/check_thu_muc.py`.
