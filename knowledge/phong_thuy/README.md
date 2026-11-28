@@ -7,6 +7,10 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - Sao năm (Tử Bạch) vào trung cung và bay thuận chín cung. Ví dụ năm 2026 Nhất Bạch vào giữa.
 - `the_dat.yaml`: bảng kiểm thế đất quanh nhà, 37 câu của Dương Trạch Thập Thư (mục 論宅外形第一), mỗi câu ghi nguyên văn và nghĩa. Chỉ đếm câu khớp, không chấm điểm.
 - `bo_tri.yaml`: lời sách dặn bố trí nhà theo từng cung mệnh (thiên 論福元第二 của Dương Trạch Thập Thư): gian nên ở, nhà quay hướng nào, cửa, lối đi, giếng, bếp, cối xay, chuồng, đường thoát nước; kèm cách chia gian khi vợ chồng khác nhóm và phép ngăn riêng từng phần nhà (截路分房). 89 câu Hán đã so từng chữ với bản Wikisource ngày 28/11/2026.
+- `ngu_hanh.yaml`: bài 五行生剋訣 (quyển 676): sao du niên hành gì rơi vào phương hành gì thì sách nói sao; đủ 25 cặp hành.
+- `noi_hinh.yaml`: bảng kiểm trong nhà, 19 câu của thiên 論宅內形第八 (quyển 677): cửa và lối đi, dáng nhà, bếp, sinh hoạt.
+- `cai_tao.yaml`: 12 cách sửa có câu sách (dời cửa, ngăn riêng từng phần, dời bếp sang phương xấu, phần cao ở phương tốt, đá chắn đường đâm, lấp ao sau nhà…), mỗi cách ghi lúc nào dùng và cách hiểu cho nhà ngày nay (ghi là suy luận). Không có vật phẩm hóa giải vì sách không nói.
+- `xem_nha` (trong công cụ): gộp người ở, hướng nhà, chỗ cửa, bếp, phòng ngủ, thế đất, trong nhà thành một danh sách điều sách nói tốt, kỵ, tùy lúc, kèm cách sửa. Không cộng điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
 
@@ -16,6 +20,8 @@ python knowledge/tools/phong_thuy.py --huong 172     # Tọa Nhâm hướng Bín
 python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (2024–2043), sao năm Nhất Bạch
 python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
 python knowledge/tools/phong_thuy.py --bo-tri 坎       # người cung Khảm: cửa Đông Nam là Sinh Khí…
+python knowledge/tools/phong_thuy.py --ngu-hanh 坎     # tám phương: sao hành gì vào phương hành gì
+python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'
 ```
 
 ## Quy ước

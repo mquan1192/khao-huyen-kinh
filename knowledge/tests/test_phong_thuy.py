@@ -119,3 +119,68 @@ def test_bo_tri_from_dttt():
         with pytest.raises(P.PhongThuyError) as e:
             P.bo_tri(bad_in)
         assert e.value.code == "CUNG_INVALID"
+
+
+def test_sao_matches_bat_trach():
+    import bat_trach as B
+    for k, st in P.SAO.items():
+        b = B.STAR[k]
+        assert (st["han"], st["vi"], st["cuu"], st["hanh"]) == (b["han"], b["vi"], b["nine_vi"], b["element"])
+        assert st["tot"] == (b["group"] != "hung")
+    for g in P.GUA8:
+        assert P._ring(g) == {x["gua"]: next(k for k, v in B.STAR.items() if v["han"] == x["star"]["han"])
+                              for x in B.directions(g)}
+
+
+@pytest.mark.parametrize("sao,cung,qh", [("金", "木", "sao_khac_cung"), ("金", "水", "sao_sinh_cung"),
+                                         ("金", "火", "cung_khac_sao"), ("金", "土", "cung_sinh_sao"), ("木", "木", "ty_hoa")])
+def test_quan_he(sao, cung, qh):
+    assert P.quan_he(sao, cung) == qh
+
+
+def test_ngu_hanh_from_dttt():
+    d = P.load_ngu_hanh()
+    assert d["quyen"] == 676 and d["muc_sach"] == "五行生剋訣" and len(d["ca"]) == 25
+    r = P.ngu_hanh("坎")
+    by = {x["cung"]: x for x in r["phuong"]}
+    # Người cung Khảm: Sinh Khí (Mộc) ở Tốn (Mộc), cùng hành, sách nói tốt.
+    assert by["巽"]["sao"]["key"] == "生" and by["巽"]["quan_he"] == "ty_hoa" and by["巽"]["sach"]["ket"] == "tot"
+    # Diên Niên (Kim) ở Ly (Hỏa): phương khắc sao.
+    assert by["離"]["sao"]["key"] == "延" and by["離"]["quan_he"] == "cung_khac_sao" and by["離"]["sach"]["ket"] == "xau"
+    assert by["坎"]["sach"] is None  # Phục Vị: sách không nói
+    # Sách tách riêng Vũ Khúc và Phá Quân khi Kim vào Thủy.
+    ca = {(c["sao"], c["cung"]): c for c in d["ca"]}
+    assert ca[("金", "水")]["theo_sao"] == {"延": "tot", "絕": "xau"}
+
+
+def test_noi_hinh_and_cai_tao():
+    r = P.noi_hinh(["xuyen_tam", "truoc_thap_sau_cao"])
+    assert r["dem"] == {"cat": 1, "hung": 1, "ghi": 0} and r["nguon"]["quyen"] == 677
+    with pytest.raises(P.PhongThuyError):
+        P.noi_hinh(["x"])
+    ids = {c["id"] for c in P.load_cai_tao()["muc"]}
+    assert {"doi_cua", "ngan_rieng", "bep_phuong_xau", "cao_thap", "da_chan_duong"} <= ids
+    text = " ".join(c["dich"] + c.get("nay", "") for c in P.load_cai_tao()["muc"])
+    for word in ("gương bát quái", "tỳ hưu", "chuông gió"):
+        assert word not in text.replace("không có vật phẩm", "")
+
+
+def test_xem_nha_lists_without_score():
+    r = P.xem_nha({"nguoi": ["坎"], "huong": 180, "bep": "艮", "phong": "巽"})
+    assert r["toa_huong"]["goi"] == "Tọa Tý hướng Ngọ" and r["cua"] == "離"
+    sao = {m["cho"]: m for m in r["muc"] if m["nhom"] == "sao"}
+    assert sao["cua"]["sao"]["key"] == "延" and sao["cua"]["loai"] == "hop"
+    assert sao["bep"]["sao"]["key"] == "五" and sao["bep"]["loai"] == "hop"   # bếp ở phương xấu là đúng sách
+    assert sao["phong"]["sao"]["key"] == "生" and sao["toa"]["loai"] == "ghi"
+    assert r["dem"]["ky"] == 0 and r["cai_tao"] == [] and "diem" not in r
+    # Nhà mặt Tây cho người cung Khảm: sách dặn không nên ở; vợ khác nhóm thì có cách chia gian.
+    r = P.xem_nha({"nguoi": ["坎", "乾"], "huong": 270, "bep": "巽", "the_dat": ["duong_dam"]})
+    nhom = [m["nhom"] for m in r["muc"] if m["loai"] in ("ky", "ghi")]
+    assert "trach" in nhom and "vo_chong" in nhom and "the_dat" in nhom
+    fix = {c["id"] for c in r["cai_tao"]}
+    assert {"doi_cua", "ngan_rieng", "bep_phuong_xau", "da_chan_duong"} <= fix
+    for bad, code in [({"nguoi": []}, "NGUOI_INVALID"), ({"nguoi": ["中"], "huong": 1}, "CUNG_INVALID"),
+                      ({"nguoi": ["坎"]}, "DEGREE_INVALID"), ({"nguoi": ["坎"], "huong": 1, "x": 1}, "FIELD_UNKNOWN")]:
+        with pytest.raises(P.PhongThuyError) as e:
+            P.xem_nha(bad)
+        assert e.value.code == code

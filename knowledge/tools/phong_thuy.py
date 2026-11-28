@@ -5,6 +5,7 @@
     python knowledge/tools/phong_thuy.py --nam 2026           # vận và sao năm
     python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao   # bảng kiểm thế đất quanh nhà
     python knowledge/tools/phong_thuy.py --bo-tri 坎           # sách dặn bố trí nhà thế nào cho người cung Khảm
+    python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'   # gộp các bước cho một căn
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -69,6 +70,18 @@ def load_the_dat() -> dict:
 
 def load_bo_tri() -> dict:
     return _yaml("bo_tri.yaml")
+
+
+def load_ngu_hanh() -> dict:
+    return _yaml("ngu_hanh.yaml")
+
+
+def load_noi_hinh() -> dict:
+    return _yaml("noi_hinh.yaml")
+
+
+def load_cai_tao() -> dict:
+    return _yaml("cai_tao.yaml")
 
 
 def load_nguon() -> dict[str, dict]:
@@ -137,14 +150,7 @@ LOAI_THE_DAT = {"cat": "Sách nói tốt", "hung": "Sách nói kỵ", "ghi": "S�
 def the_dat(chon: Any = None) -> dict[str, Any]:
     """Bảng kiểm thế đất (dttt, 論宅外形第一). `chon` là các mục người dùng thấy đúng với nhà mình; chỉ đếm, không chấm điểm."""
     d = load_the_dat()
-    ids = [m["id"] for m in d["muc"]]
-    if chon is None:
-        chon = []
-    if not isinstance(chon, list) or not all(isinstance(x, str) for x in chon):
-        raise PhongThuyError("CHON_INVALID", "chon là danh sách mã mục")
-    lost = sorted(set(chon) - set(ids))
-    if lost:
-        raise PhongThuyError("CHON_UNKNOWN", "mã mục không có: " + ", ".join(lost))
+    chon = _ids(chon, [m["id"] for m in d["muc"]])
     hit = [m for m in d["muc"] if m["id"] in set(chon)]
     tu_linh = [m["id"] for m in d["muc"] if m["nhom"] == "tu_linh"]
     dem = {k: sum(1 for m in hit if m["loai"] == k) for k in LOAI_THE_DAT}
@@ -195,6 +201,196 @@ def bo_tri(cung: Any) -> dict[str, Any]:
                         "không kết luận nhà tốt hay xấu."]}
 
 
+# Tám sao du niên (dttt thiên 3, mục 吉星三 凶星五); trùng bảng STAR của web/bat_trach.py (ca kiểm so hai bảng).
+SAO = {
+    "生": {"han": "生氣", "vi": "Sinh Khí", "cuu": "Tham Lang", "hanh": "木", "tot": True},
+    "天": {"han": "天乙", "vi": "Thiên Ất", "cuu": "Cự Môn", "hanh": "土", "tot": True},
+    "延": {"han": "延年", "vi": "Diên Niên", "cuu": "Vũ Khúc", "hanh": "金", "tot": True},
+    "伏": {"han": "伏位", "vi": "Phục Vị", "cuu": "Phụ Bật", "hanh": "木", "tot": True},
+    "禍": {"han": "禍害", "vi": "Họa Hại", "cuu": "Lộc Tồn", "hanh": "土", "tot": False},
+    "六": {"han": "六煞", "vi": "Lục Sát", "cuu": "Văn Khúc", "hanh": "水", "tot": False},
+    "五": {"han": "五鬼", "vi": "Ngũ Quỷ", "cuu": "Liêm Trinh", "hanh": "火", "tot": False},
+    "絕": {"han": "絕命", "vi": "Tuyệt Mệnh", "cuu": "Phá Quân", "hanh": "金", "tot": False},
+}
+HANH_VI = {"木": "Mộc", "火": "Hỏa", "土": "Thổ", "金": "Kim", "水": "Thủy"}
+SINH = {"木": "火", "火": "土", "土": "金", "金": "水", "水": "木"}
+KHAC = {"木": "土", "土": "水", "水": "火", "火": "金", "金": "木"}
+
+
+def quan_he(sao_hanh: str, cung_hanh: str) -> str:
+    if sao_hanh == cung_hanh:
+        return "ty_hoa"
+    if SINH[sao_hanh] == cung_hanh:
+        return "sao_sinh_cung"
+    if SINH[cung_hanh] == sao_hanh:
+        return "cung_sinh_sao"
+    return "sao_khac_cung" if KHAC[sao_hanh] == cung_hanh else "cung_khac_sao"
+
+
+def _ring(cung: str) -> dict[str, str]:
+    """Sao du niên của tám phương cho người cung `cung`, đếm theo câu quyết trong bo_tri.yaml."""
+    q = load_bo_tri()["cung"][cung]["quyet"]
+    i = GUA8.index(cung)
+    return {cung: "伏"} | {GUA8[(i + k + 1) % 8]: q[k + 1] for k in range(7)}
+
+
+def _cung(v: Any, field: str = "cung") -> str:
+    if not isinstance(v, str) or len(v) != 1 or v not in GUA8:
+        raise PhongThuyError("CUNG_INVALID", f"{field} là một trong 乾 坎 艮 震 巽 離 坤 兌")
+    return v
+
+
+def ngu_hanh(cung: Any) -> dict[str, Any]:
+    """Tám phương của người cung `cung`: sao gì, hành gì, rơi vào phương hành gì, sách 五行生剋訣 nói sao."""
+    cung = _cung(cung)
+    d = load_ngu_hanh()
+    ca = {(c["sao"], c["cung"]): c for c in d["ca"]}
+    rows = []
+    for g, k in sorted(_ring(cung).items(), key=lambda x: "坎艮震巽離坤兌乾".index(x[0])):
+        st, gh = SAO[k], d["hanh_cung"][g]
+        row = {"cung": g, "vi": CUNG_VI[g], "phuong": CUNG_PHUONG[g], "hanh_cung": gh, "hanh_cung_vi": HANH_VI[gh],
+               "sao": {"key": k, **st, "hanh_vi": HANH_VI[st["hanh"]]},
+               "quan_he": quan_he(st["hanh"], gh), "quan_he_vi": d["quan_he"][quan_he(st["hanh"], gh)]}
+        c = ca[(st["hanh"], gh)]
+        if k == "伏":
+            row["sach"] = None  # bài này không nói riêng cho Phục Vị
+        else:
+            row["sach"] = {"ket": c.get("theo_sao", {}).get(k, c["ket"]), "han": c["han"], "dich": c["dich"],
+                           **({"han_them": c["han_them"]} if c.get("han_them") else {})}
+        rows.append(row)
+    return {"ok": True, "schema": SCHEMA, "cung": cung, "vi": CUNG_VI[cung], "hanh": d["hanh_cung"][cung],
+            "nguon": {"id": d["nguon"], "quyen": d["quyen"], "muc": d["muc_sach"]}, "tong": d["tong"],
+            "phuong": rows,
+            "ghi_chu": ["Lời sách theo bài 五行生剋訣, dttt quyển 676; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                        "Bài này không nói riêng cho Phục Vị; KHK để trống, không tự suy ra."]}
+
+
+def noi_hinh(chon: Any = None) -> dict[str, Any]:
+    """Bảng kiểm trong nhà (dttt thiên 8). Chỉ đếm câu khớp, không chấm điểm."""
+    d = load_noi_hinh()
+    ids = [m["id"] for m in d["muc"]]
+    chon = _ids(chon, ids)
+    hit = [m for m in d["muc"] if m["id"] in set(chon)]
+    return {"ok": True, "schema": SCHEMA,
+            "nguon": {"id": d["nguon"], "quyen": d["quyen"], "muc": d["muc_sach"]},
+            "loai": LOAI_THE_DAT,
+            "nhom": [{"key": g["key"], "ten": g["ten"], "ghi": g.get("ghi")} for g in d["nhom"]],
+            "muc": [{k: m[k] for k in ("id", "nhom", "loai", "han", "viec", "dich")} for m in d["muc"]],
+            "chon": [m["id"] for m in hit], "dem": {k: sum(1 for m in hit if m["loai"] == k) for k in LOAI_THE_DAT},
+            "ghi_chu": ["Câu sách theo dttt quyển 677, thiên 論宅內形第八; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                        "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu."]}
+
+
+def _ids(chon: Any, ids: list[str]) -> list[str]:
+    if chon is None:
+        return []
+    if not isinstance(chon, list) or not all(isinstance(x, str) for x in chon):
+        raise PhongThuyError("CHON_INVALID", "chon là danh sách mã mục")
+    lost = sorted(set(chon) - set(ids))
+    if lost:
+        raise PhongThuyError("CHON_UNKNOWN", "mã mục không có: " + ", ".join(lost))
+    return chon
+
+
+def xem_nha(p: Any) -> dict[str, Any]:
+    """Gộp các bước cho một căn nhà: người ở (cung mệnh), hướng nhà, chỗ đặt cửa, bếp, phòng ngủ, thế đất, trong nhà.
+
+    Trả về danh sách điều sách nói, chia ba loại (hop: sách nói tốt, ky: sách nói kỵ, ghi: tùy lúc), cùng cách sửa có
+    sách cho từng điều kỵ. Không cộng điểm, không kết luận nhà tốt hay xấu.
+    """
+    if not isinstance(p, dict):
+        raise PhongThuyError("INPUT_INVALID", "đầu vào là một object")
+    extra = set(p) - {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh"}
+    if extra:
+        raise PhongThuyError("FIELD_UNKNOWN", "trường không dùng: " + ", ".join(sorted(extra)))
+    nguoi = p.get("nguoi")
+    if not isinstance(nguoi, list) or not 1 <= len(nguoi) <= 2:
+        raise PhongThuyError("NGUOI_INVALID", "nguoi là danh sách 1 hoặc 2 cung mệnh, người đầu là chủ nhà")
+    nguoi = [_cung(x, "nguoi") for x in nguoi]
+    th = toa_huong(p.get("huong"))
+    huong_g, toa_g = th["huong"]["que"], th["toa"]["que"]
+    cua = _cung(p["cua"], "cua") if p.get("cua") is not None else huong_g  # mặc định cửa ở mặt tiền
+    bep = _cung(p["bep"], "bep") if p.get("bep") is not None else None
+    phong = _cung(p["phong"], "phong") if p.get("phong") is not None else None
+    td = the_dat(p.get("the_dat"))
+    nh = noi_hinh(p.get("noi_hinh"))
+    bt = load_bo_tri()
+    nhh = {(c["sao"], c["cung"]): c for c in load_ngu_hanh()["ca"]}
+    hanh_cung = load_ngu_hanh()["hanh_cung"]
+    muc: list[dict[str, Any]] = []
+    trig: dict[str, Any] = {"sao_xau": set(), "bep_tot": False, "khac_nhom": False,
+                            "the_dat": set(td["chon"]), "noi_hinh": set(nh["chon"])}
+
+    def at(cung: str, g: str, vai: str, cho: str) -> None:
+        k = _ring(cung)[g]
+        st = SAO[k]
+        sach = nhh[(st["hanh"], hanh_cung[g])]
+        ket_nh = None if k == "伏" else sach.get("theo_sao", {}).get(k, sach["ket"])
+        good = st["tot"] if cho != "bep" else not st["tot"]  # bếp ngược lại: sách muốn bếp ở phương xấu
+        # Tọa (lưng nhà) chỉ ghi lại: sách xét theo cửa và hướng nhà (mục trach), không xét riêng sao ở tọa.
+        loai = "ghi" if cho == "toa" else "hop" if good else "ky"
+        muc.append({"loai": loai, "nhom": "sao", "cho": cho, "vai": vai, "cung": g,
+                    "phuong": CUNG_PHUONG[g], "sao": {"key": k, **st},
+                    "ngu_hanh": {"quan_he": quan_he(st["hanh"], hanh_cung[g]), "ket": ket_nh}})
+        if cho == "bep" and st["tot"]:
+            trig["bep_tot"] = True
+        elif cho != "bep" and not st["tot"] and vai == "chu":
+            trig["sao_xau"].add({"cua": "cua", "phong": "o", "toa": "cao"}[cho])
+
+    chu = nguoi[0]
+    at(chu, cua, "chu", "cua")
+    at(chu, toa_g, "chu", "toa")
+    if bep:
+        at(chu, bep, "chu", "bep")
+    for i, c in enumerate(nguoi):
+        if phong:
+            at(c, phong, "chu" if i == 0 else "nguoi_2", "phong")
+    if len(nguoi) == 2:
+        nhom = [bt["cung"][c]["nhom"] for c in nguoi]
+        if nhom[0] != nhom[1]:
+            trig["khac_nhom"] = True
+            vc = bt["vo_chong"][nhom[0]]
+            muc.append({"loai": "ghi", "nhom": "vo_chong", "ten": vc["ten"], "han": vc["han"], "dich": vc["dich"]})
+    # Hướng nhà mà sách dặn không nên ở (cho người chủ).
+    tr = next(m for m in bt["cung"][chu]["muc"] if m["viec"] == "trach")
+    if huong_g in (tr.get("ky") or []):
+        muc.append({"loai": "ky", "nhom": "trach", "ten": f"Nhà mặt {CUNG_PHUONG[huong_g]}", "han": tr["han"],
+                    "dich": tr["dich"]})
+        trig["sao_xau"].add("cua")
+    for src, rows in (("the_dat", td["muc"]), ("noi_hinh", nh["muc"])):
+        chosen = set(td["chon"] if src == "the_dat" else nh["chon"])
+        for m in rows:
+            if m["id"] in chosen:
+                muc.append({"loai": {"cat": "hop", "hung": "ky", "ghi": "ghi"}[m["loai"]], "nhom": src, "id": m["id"],
+                            "ten": m["viec"], "han": m["han"], "dich": m["dich"]})
+    sua = []
+    for c in load_cai_tao()["muc"]:
+        k = c.get("khi") or {}
+        why = []
+        if set(k.get("sao_xau") or []) & trig["sao_xau"]:
+            why.append("sao_xau")
+        if k.get("bep_tot") and trig["bep_tot"]:
+            why.append("bep_tot")
+        if k.get("khac_nhom") and trig["khac_nhom"]:
+            why.append("khac_nhom")
+        for src in ("the_dat", "noi_hinh"):
+            if set(k.get(src) or []) & trig[src]:
+                why.append(src)
+        if why:
+            sua.append({**{x: c[x] for x in ("id", "ten", "han", "dich", "quyen", "muc_sach")},
+                        **({"nay": c["nay"]} if c.get("nay") else {}), "vi_sao": why})
+    dem = {k: sum(1 for m in muc if m["loai"] == k) for k in ("hop", "ky", "ghi")}
+    return {"ok": True, "schema": SCHEMA, "toa_huong": {k: th[k] for k in ("goi", "huong", "toa")},
+            "nguoi": [{"cung": c, "vi": CUNG_VI[c], "nhom": bt["cung"][c]["nhom"]} for c in nguoi],
+            "cua": cua, "bep": bep, "phong": phong, "muc": muc, "dem": dem, "cai_tao": sua,
+            "ghi_chu": ["Xét theo Bát Trạch của Dương Trạch Thập Thư (dttt). Phái Huyền Không xét khác, KHK chưa có sách gốc.",
+                        "Cửa mặc định ở mặt tiền, tức cùng phương với hướng nhà; cửa ở chỗ khác thì chọn lại phương của cửa.",
+                        "Phương của cửa, bếp, phòng tính từ giữa nhà nhìn ra. (Suy luận từ dữ liệu hiện có: sách nói "
+                        "\"宅東北\" mà không nói đứng ở đâu.)",
+                        "KHK chỉ liệt kê điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu. Không thay "
+                        "cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu."]}
+
+
 def _validate_bo_tri(nguon: dict[str, dict]) -> list[str]:
     errs: list[str] = []
     d = load_bo_tri()
@@ -227,6 +423,45 @@ def _validate_bo_tri(nguon: dict[str, dict]) -> list[str]:
             for p, s in zip(ph, sao):
                 if s is not None and p in GUA8 and ring[p] != s:
                     errs.append(f"bo_tri: {g}/{m['viec']} sách gọi {p} là {s}, câu quyết cho {ring[p]}")
+    return errs
+
+
+def _validate_ngu_hanh_cai_tao(nguon: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    d = load_ngu_hanh()
+    pairs = {(c["sao"], c["cung"]) for c in d["ca"]}
+    if len(d["ca"]) != 25 or pairs != {(a, b) for a in SINH for b in SINH}:
+        errs.append("ngu_hanh: phải đủ 25 ca, mỗi cặp hành sao và hành phương một ca")
+    for c in d["ca"]:
+        if c["quan_he"] != quan_he(c["sao"], c["cung"]):
+            errs.append(f"ngu_hanh: {c['sao']} vào {c['cung']} sai quan hệ")
+        if c["ket"] not in ("tot", "xau", "tron_khong") or not c.get("han") or not c.get("dich"):
+            errs.append(f"ngu_hanh: {c['sao']} vào {c['cung']} thiếu trường")
+        for k, v in (c.get("theo_sao") or {}).items():
+            if k not in SAO or SAO[k]["hanh"] != c["sao"] or v not in ("tot", "xau"):
+                errs.append(f"ngu_hanh: {c['sao']} vào {c['cung']} theo_sao {k} sai")
+    nh = load_noi_hinh()
+    keys = {g["key"] for g in nh["nhom"]}
+    seen: set[str] = set()
+    for m in nh["muc"]:
+        if m["id"] in seen or m["nhom"] not in keys or m["loai"] not in LOAI_THE_DAT or not all(m.get(k) for k in ("han", "viec", "dich")):
+            errs.append(f"noi_hinh: mục {m['id']} trùng mã, thiếu trường hoặc sai nhóm")
+        seen.add(m["id"])
+    ct = load_cai_tao()
+    td = {m["id"] for m in load_the_dat()["muc"]}
+    for d0, name in ((ct, "cai_tao"), (nh, "noi_hinh"), (d, "ngu_hanh")):
+        if d0["nguon"] not in nguon:
+            errs.append(f"{name}: nguồn {d0['nguon']} không có trong nguon.yaml")
+    for c in ct["muc"]:
+        k = c.get("khi") or {}
+        if not all(c.get(x) for x in ("id", "ten", "han", "dich", "quyen", "muc_sach")):
+            errs.append(f"cai_tao: {c.get('id')} thiếu trường")
+        if set(k) - {"sao_xau", "bep_tot", "khac_nhom", "the_dat", "noi_hinh"}:
+            errs.append(f"cai_tao: {c['id']} khi có khóa lạ")
+        if set(k.get("sao_xau") or []) - {"cua", "o", "cao"}:
+            errs.append(f"cai_tao: {c['id']} sao_xau lạ")
+        if set(k.get("the_dat") or []) - td or set(k.get("noi_hinh") or []) - seen:
+            errs.append(f"cai_tao: {c['id']} trỏ tới mục không có")
     return errs
 
 
@@ -263,6 +498,7 @@ def validate() -> list[str]:
         if m["nhom"] not in keys or m["loai"] not in LOAI_THE_DAT or not all(m.get(k) for k in ("han", "viec", "dich")):
             errs.append(f"the_dat: mục {m['id']} thiếu trường hoặc sai nhóm, loại")
     errs += _validate_bo_tri(nguon)
+    errs += _validate_ngu_hanh_cai_tao(nguon)
     for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
@@ -276,6 +512,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--nam", type=int)
     p.add_argument("--the-dat", help="các mã mục thế đất, cách nhau bằng dấu phẩy")
     p.add_argument("--bo-tri", help="cung mệnh, một chữ trong 乾坎艮震巽離坤兌")
+    p.add_argument("--ngu-hanh", help="cung mệnh: ngũ hành sao và phương")
+    p.add_argument("--xem-nha", help="JSON: nguoi, huong, cua, bep, phong, the_dat, noi_hinh")
     a = p.parse_args(argv)
     try:
         if a.check:
@@ -288,6 +526,12 @@ def main(argv: list[str] | None = None) -> int:
         if a.the_dat is not None:
             r = the_dat([x for x in a.the_dat.split(",") if x])
             print(json.dumps({k: r[k] for k in ("ok", "chon", "dem", "du_tu_linh", "ghi_chu")}, ensure_ascii=False, indent=1))
+            return 0
+        if a.ngu_hanh is not None:
+            print(json.dumps(ngu_hanh(a.ngu_hanh), ensure_ascii=False, indent=1))
+            return 0
+        if a.xem_nha is not None:
+            print(json.dumps(xem_nha(json.loads(a.xem_nha)), ensure_ascii=False, indent=1))
             return 0
         if a.bo_tri is not None:
             print(json.dumps(bo_tri(a.bo_tri), ensure_ascii=False, indent=1))
