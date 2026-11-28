@@ -89,6 +89,10 @@ def load_tuc_le() -> dict:
     return _yaml("tuc_le.yaml")
 
 
+def load_the_nuoc() -> dict:
+    return _yaml("the_nuoc.yaml")
+
+
 def load_boi_mach() -> dict:
     return _yaml("boi_mach.yaml")
 
@@ -453,6 +457,24 @@ def the_dat(chon: Any = None) -> dict[str, Any]:
                         "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu."]}
 
 
+def the_nuoc(chon: Any = None) -> dict[str, Any]:
+    """Bảng kiểm thế nước đồng bằng (Thủy Long Kinh quyển 671, Quản Thị quyển 663, Táng Kinh Dực quyển 670). Chỉ đếm."""
+    d = load_the_nuoc()
+    nguon = load_nguon()
+    chon = _ids(chon, [m["id"] for m in d["muc"]])
+    hit = [m for m in d["muc"] if m["id"] in set(chon)]
+    return {"ok": True, "schema": SCHEMA, "loai": LOAI_THE_DAT,
+            "nhom": [{"key": g["key"], "ten": g["ten"], "ghi": g.get("ghi")} for g in d["nhom"]],
+            "muc": [{**{k: m[k] for k in ("id", "nhom", "loai", "han", "viec", "dich", "quyen", "muc_sach")},
+                     "nguon": {"id": m["nguon"], "vi": nguon[m["nguon"]]["vi"]}} for m in d["muc"]],
+            "chon": [m["id"] for m in hit], "dem": {k: sum(1 for m in hit if m["loai"] == k) for k in LOAI_THE_DAT},
+            "ghi_chu": ["Câu sách theo Thủy Long Kinh quyển 671 (bài 自然水法 và lời các hình), thêm Quản Thị Địa Lý Chỉ Mông quyển 663 "
+                        "và Táng Kinh Dực quyển 670; mỗi sách mới có một bản chép.",
+                        "Thủy Long Kinh nói cho đất đồng bằng lấy nước làm mạch (平洋只以水為龍), chung cho nhà ở và mộ. KHK chỉ "
+                        "dùng cho nhà ở và đã bỏ phần đoán về con trưởng, con út, đỗ đạt.",
+                        "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu."]}
+
+
 GOC_BOI_MACH = {"duong": "Sách nói cho nhà ở", "am": "Sách nói cho mộ phần, KHK chỉ lấy phần nguyên lý", "chung": "Sách nói chung cho thế đất"}
 _BM_KEYS = ("id", "nhom", "ten", "han", "dich", "goc", "ban", "muc_sach")
 
@@ -460,19 +482,22 @@ _BM_KEYS = ("id", "nhom", "ten", "han", "dich", "goc", "ban", "muc_sach")
 def _bm_item(m: dict, nguon: dict[str, dict]) -> dict[str, Any]:
     return {**{k: m[k] for k in _BM_KEYS}, "nguon": {"id": m["nguon"], "vi": nguon[m["nguon"]]["vi"], "han": nguon[m["nguon"]]["han"]},
             "the_dat": list((m.get("khi") or {}).get("the_dat") or []),
+            "the_nuoc": list((m.get("khi") or {}).get("the_nuoc") or []),
             **({k: m[k] for k in ("quyen", "nay", "di_ban") if m.get(k)})}
 
 
-def boi_mach(chon: Any = None) -> dict[str, Any]:
+def boi_mach(chon: Any = None, nuoc: Any = None) -> dict[str, Any]:
     """Bồi bổ và giữ mạch: câu sách về sửa thế đất, điều làm đứt mạch, khơi nước. `chon` là các mục thế đất đã bấm
     (mã ở the_dat.yaml); câu liên quan được đánh dấu `lien_quan`. Chỉ kể lời sách, không chấm, không hướng dẫn đặt mộ."""
     d = load_boi_mach()
     nguon = load_nguon()
     chon = set(_ids(chon, [m["id"] for m in load_the_dat()["muc"]]))
+    nuoc = set(_ids(nuoc, [m["id"] for m in load_the_nuoc()["muc"]]))
     muc = []
     for m in d["muc"]:
         x = _bm_item(m, nguon)
-        x["lien_quan"] = sorted(set((m.get("khi") or {}).get("the_dat") or []) & chon)
+        k = m.get("khi") or {}
+        x["lien_quan"] = sorted(set(k.get("the_dat") or []) & chon) + sorted(set(k.get("the_nuoc") or []) & nuoc)
         muc.append(x)
     tt = d["truyen_thuyet"]
     return {"ok": True, "schema": SCHEMA, "goc": GOC_BOI_MACH,
@@ -618,7 +643,7 @@ def xem_nha(p: Any) -> dict[str, Any]:
     """
     if not isinstance(p, dict):
         raise PhongThuyError("INPUT_INVALID", "đầu vào là một object")
-    extra = set(p) - {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh", "ban_cong", "lay"}
+    extra = set(p) - {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh", "the_nuoc", "ban_cong", "lay"}
     if extra:
         raise PhongThuyError("FIELD_UNKNOWN", "trường không dùng: " + ", ".join(sorted(extra)))
     nguoi = p.get("nguoi")
@@ -642,6 +667,7 @@ def xem_nha(p: Any) -> dict[str, Any]:
     phong = _cung(p["phong"], "phong") if p.get("phong") is not None else None
     td = the_dat(p.get("the_dat"))
     nh = noi_hinh(p.get("noi_hinh"))
+    tw = the_nuoc(p.get("the_nuoc"))
     bt = load_bo_tri()
     nhh = {(c["sao"], c["cung"]): c for c in load_ngu_hanh()["ca"]}
     hanh_cung = load_ngu_hanh()["hanh_cung"]
@@ -685,8 +711,8 @@ def xem_nha(p: Any) -> dict[str, Any]:
         muc.append({"loai": "ky", "nhom": "trach", "ten": f"Nhà mặt {CUNG_PHUONG[huong_g]}", "han": tr["han"],
                     "dich": tr["dich"]})
         trig["sao_xau"].add("cua")
-    for src, rows in (("the_dat", td["muc"]), ("noi_hinh", nh["muc"])):
-        chosen = set(td["chon"] if src == "the_dat" else nh["chon"])
+    for src, r0 in (("the_dat", td), ("noi_hinh", nh), ("the_nuoc", tw)):
+        rows, chosen = r0["muc"], set(r0["chon"])
         for m in rows:
             if m["id"] in chosen:
                 muc.append({"loai": {"cat": "hop", "hung": "ky", "ghi": "ghi"}[m["loai"]], "nhom": src, "id": m["id"],
@@ -726,8 +752,12 @@ def xem_nha(p: Any) -> dict[str, Any]:
         tuc.append(x)
     tuc.sort(key=lambda x: not x["vi_sao"])
     ng = load_nguon()
-    boi = [{**_bm_item(m, ng), "vi_sao": ["the_dat"]} for m in load_boi_mach()["muc"]
-           if set((m.get("khi") or {}).get("the_dat") or []) & trig["the_dat"]]
+    boi = []
+    for m in load_boi_mach()["muc"]:
+        k = m.get("khi") or {}
+        why = [x for x, got in (("the_dat", trig["the_dat"]), ("the_nuoc", set(tw["chon"]))) if set(k.get(x) or []) & got]
+        if why:
+            boi.append({**_bm_item(m, ng), "vi_sao": why})
     doi_chieu = None
     if bc:
         g = bc["huong"]["que"]
@@ -843,6 +873,15 @@ def _validate_boi_mach(nguon: dict[str, dict]) -> list[str]:
     d = load_boi_mach()
     keys = {g["key"] for g in d["nhom"]}
     td = {m["id"] for m in load_the_dat()["muc"]}
+    w = load_the_nuoc()
+    tn = {m["id"] for m in w["muc"]}
+    wk = {g["key"] for g in w["nhom"]}
+    if len(tn) != len(w["muc"]):
+        errs.append("the_nuoc: trùng mã")
+    for m in w["muc"]:
+        if (m.get("nhom") not in wk or m.get("loai") not in LOAI_THE_DAT or m.get("nguon") not in nguon
+                or not all(m.get(k) for k in ("id", "han", "viec", "dich", "quyen", "muc_sach"))):
+            errs.append(f"the_nuoc: mục {m.get('id')} thiếu trường hoặc sai nhóm, loại, nguồn")
     seen: set[str] = set()
     for m in d["muc"]:
         mid = m.get("id")
@@ -852,7 +891,8 @@ def _validate_boi_mach(nguon: dict[str, dict]) -> list[str]:
         seen.add(mid)
         if m["nhom"] not in keys or m["goc"] not in GOC_BOI_MACH or m["ban"] not in (1, 2) or m["nguon"] not in nguon:
             errs.append(f"boi_mach: {mid} sai nhóm, gốc, số bản hoặc nguồn")
-        if set(m.get("khi") or {}) - {"the_dat"} or not set((m.get("khi") or {}).get("the_dat") or []) <= td:
+        if (set(m.get("khi") or {}) - {"the_dat", "the_nuoc"} or not set((m.get("khi") or {}).get("the_dat") or []) <= td
+                or not set((m.get("khi") or {}).get("the_nuoc") or []) <= tn):
             errs.append(f"boi_mach: {mid} khi trỏ tới mục không có")
         if m["goc"] == "am" and m["nhom"] == "cach_boi" and not m.get("nay"):
             errs.append(f"boi_mach: {mid} gốc âm trạch phải có dòng nay nói cách hiểu cho đất ở")
@@ -934,7 +974,7 @@ def validate() -> list[str]:
     errs += _validate_ngu_hanh_cai_tao(nguon)
     errs += _validate_huyen_khong(nguon)
     errs += _validate_boi_mach(nguon)
-    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj", "tttkh"):
+    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj", "tttkh", "pvl", "tas", "htk", "qtdl", "bst", "tbk", "tkd", "tlk"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
     return errs
@@ -948,8 +988,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--the-dat", help="các mã mục thế đất, cách nhau bằng dấu phẩy")
     p.add_argument("--bo-tri", help="cung mệnh, một chữ trong 乾坎艮震巽離坤兌")
     p.add_argument("--ngu-hanh", help="cung mệnh: ngũ hành sao và phương")
+    p.add_argument("--the-nuoc", nargs="?", const="", help="bảng kiểm thế nước đồng bằng; kèm các mã mục, cách nhau bằng dấu phẩy")
     p.add_argument("--boi-mach", nargs="?", const="", help="bồi bổ, giữ mạch; kèm các mã mục thế đất đã chọn, cách nhau bằng dấu phẩy")
-    p.add_argument("--xem-nha", help="JSON: nguoi, huong, cua, bep, phong, the_dat, noi_hinh, ban_cong")
+    p.add_argument("--xem-nha", help="JSON: nguoi, huong, cua, bep, phong, the_dat, noi_hinh, the_nuoc, ban_cong")
     p.add_argument("--phi-tinh", help='JSON: {"huong": 172, "nam": 2015} hoặc {"huong": 172, "van": 8}; "the": tu_dong|co|khong; "nam_xem": năm muốn xem sao năm')
     a = p.parse_args(argv)
     try:
@@ -963,6 +1004,10 @@ def main(argv: list[str] | None = None) -> int:
         if a.the_dat is not None:
             r = the_dat([x for x in a.the_dat.split(",") if x])
             print(json.dumps({k: r[k] for k in ("ok", "chon", "dem", "du_tu_linh", "ghi_chu")}, ensure_ascii=False, indent=1))
+            return 0
+        if a.the_nuoc is not None:
+            r = the_nuoc([x for x in a.the_nuoc.split(",") if x])
+            print(json.dumps({k: r[k] for k in ("ok", "chon", "dem", "ghi_chu")}, ensure_ascii=False, indent=1))
             return 0
         if a.boi_mach is not None:
             print(json.dumps(boi_mach([x for x in a.boi_mach.split(",") if x]), ensure_ascii=False, indent=1))

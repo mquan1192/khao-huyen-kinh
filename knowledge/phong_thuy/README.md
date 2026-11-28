@@ -11,6 +11,9 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - `noi_hinh.yaml`: bảng kiểm trong nhà, 19 câu của thiên 論宅內形第八 (quyển 677): cửa và lối đi, dáng nhà, bếp, sinh hoạt.
 - `cai_tao.yaml`: 12 cách sửa có câu sách (dời cửa, ngăn riêng từng phần, dời bếp sang phương xấu, phần cao ở phương tốt, đá chắn đường đâm, lấp ao sau nhà…), mỗi cách ghi lúc nào dùng và cách hiểu cho nhà ngày nay (ghi là suy luận). Không có vật phẩm hóa giải vì sách không nói.
 - `huyen_khong.yaml`: phi tinh Huyền Không theo *Thẩm Thị Huyền Không Học* (沈氏玄空學, mã `tttkh`): vận 20 năm, vận bàn, sơn tinh, hướng tinh, thuận nghịch theo nguyên long, sao thế khi kiêm hướng từ 3° trở lên, các cách đáo sơn đáo hướng, thượng sơn hạ thủy, phục ngâm, phản ngâm, nhập tù. Mỗi quy tắc ghi quyển, mục, câu Hán và nghĩa. Đã so với bảng lập sẵn trong sách: hạ quái 216/216 dòng, khởi tinh 428/432 nửa bàn (4 chỗ sách chép sai, ghi trong `knowledge/tests/data/`).
+- `boi_mach.yaml`: bồi bổ và giữ mạch, 30 câu của chín sách cổ (Phát Vi Luận, Táng Thư, Hoàng Đế Trạch Kinh, Quản Thị Địa Lý Chỉ Mông, Bác Sơn Thiên, Thần Bảo Kinh, Táng Kinh Dực, Thủy Long Kinh, Thiên Nguyên Ngũ Ca), chia năm nhóm: sức người làm được gì, chỗ không sửa được, điều làm đứt mạch, cách đắp và chắn, khơi nước. Câu gốc âm trạch chỉ lấy phần nguyên lý. Phần `truyen_thuyet` (trấn yểm, xây tháp trấn, khai mở long mạch) mang nhãn "Truyền thuyết, chưa có sách", không hướng dẫn cách làm.
+- `the_nuoc.yaml`: bảng kiểm thế nước đồng bằng (sông, rạch, kênh quanh nhà), 22 câu của Thủy Long Kinh quyển 671, Quản Thị quyển 663, Táng Kinh Dực quyển 670. Chỉ đếm câu khớp.
+- Huyền Không bổ sung (trong `huyen_khong.yaml`, Thẩm thị quyển 1 và 2): thành môn (hai cung kề cung trước mặt, sơn cùng nguyên với hướng, dùng được khi sơn ứng với số vận bàn là âm), chính thần và linh thần của vận, năm Ngũ Hoàng bay tới phía sau nhà thì kỵ xây sửa, phương Thái Tuế của năm.
 - `xem_nha` (trong công cụ): gộp người ở, hướng nhà, chỗ cửa, bếp, phòng ngủ, thế đất, trong nhà thành một danh sách điều sách nói tốt, kỵ, tùy lúc, kèm cách sửa. Không cộng điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
@@ -23,6 +26,9 @@ python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
 python knowledge/tools/phong_thuy.py --bo-tri 坎       # người cung Khảm: cửa Đông Nam là Sinh Khí…
 python knowledge/tools/phong_thuy.py --ngu-hanh 坎     # tám phương: sao hành gì vào phương hành gì
 python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 180, "nam": 2015}'   # Tọa Tý hướng Ngọ, vận 8
+python knowledge/tools/phong_thuy.py --boi-mach ao_moi   # câu sách về bồi bổ, giữ mạch; đánh dấu câu dính tới mục thế đất đã chọn
+python knowledge/tools/phong_thuy.py --the-nuoc om_nha,dam_thang   # thế nước đồng bằng theo Thủy Long Kinh
+python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 0, "nam": 2015, "nam_xem": 2026}'   # thêm thành môn, Ngũ Hoàng và Thái Tuế năm 2026
 python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'
 ```
 
@@ -37,4 +43,7 @@ python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180,
 - **Vận 20 năm**: theo *Thẩm Thị Huyền Không Học* quyển 4 (玄空浅说) và quyển 5. Chỉ một sách nói thẳng, kết quả ghi rõ là một nguồn.
 - **Thước Lỗ Ban**: chưa làm. Lỗ Ban Kinh (魯班經) chưa có bản chép công khai; các số đo thước ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) và tên cung chưa tìm được sách gốc, các trang mạng ghi khác nhau.
 - **Phi tinh là một phái**: nguyên long, âm dương, sao thế theo riêng *Thẩm Thị Huyền Không Học*. Âm dương 24 sơn khớp *Thiên Ngọc Kinh* ở 10/24 sơn; các phái khác chia khác, KHK không trộn. Ngưỡng 3° dùng sao thế lấy từ lời Thân Thính Thiền chép ở quyển 5.
-- **Chưa làm**: thành môn (城門), thủy pháp, sao năm và sao tháng chồng lên bàn nhà, mệnh quái. Sách có nói nhưng cần xét nước và đường thật quanh nhà.
+- **Thành môn chính ở bốn hướng góc**: sách chỉ nêu ví dụ cho bốn hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ và ghi là suy luận.
+- **Thái Tuế cùng tới (年盘太岁并临)**: ví dụ trong sách chưa đủ rõ để lập phép tính, KHK chỉ nêu phương Thái Tuế.
+- **Trấn yểm, khai mở long mạch**: sách đã đọc không dạy cách làm; chỉ ghi là truyền thuyết.
+- **Chưa làm**: sao tháng, thất tinh đả kiếp, tam ban quái, bảng 24 lộ của Trạch Kinh (phương hình họa, phúc đức), hình vẽ của Thủy Long Kinh (Wikisource không có hình).

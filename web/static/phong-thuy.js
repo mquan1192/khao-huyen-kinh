@@ -20,8 +20,8 @@ const PT_HANH = { 木: "Mộc", 火: "Hỏa", 土: "Thổ", 金: "Kim", 水: "Th
 const PT_CHO = { cua: "Cửa chính", toa: "Lưng nhà", bep: "Bếp", phong: "Phòng ngủ" };
 const PT_KET = { tot: "sách nói tốt", xau: "sách nói xấu", tron_khong: "sách nói tốt trước, xấu sau" };
 const PT_WHY = { sao_xau: "cửa hoặc chỗ ở rơi vào sao xấu", bep_tot: "bếp ở phương sao tốt", khac_nhom: "hai người khác nhóm",
-  the_dat: "thế đất quanh nhà", noi_hinh: "hình thế trong nhà" };
-let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null, ptBoi = null;
+  the_dat: "thế đất quanh nhà", noi_hinh: "hình thế trong nhà", the_nuoc: "thế nước quanh nhà" };
+let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null, ptBoi = null, ptNuoc = null;
 let PT = null;        // trạng thái luồng, xem ptLoad()
 const ptMenh = [];    // kết quả Bát Trạch của từng người (theo thứ tự trong PT.nguoi)
 let ptNH = null;      // ngũ hành tám phương của chủ nhà
@@ -58,6 +58,7 @@ function ptLoad() {
     if (c.ban_cong === undefined || (c.ban_cong !== "" && !Number.isFinite(Number(c.ban_cong)))) c.ban_cong = "";
     if (c.lay === "ban_cong" && c.ban_cong === "") c.lay = "cua";
     if (!(Number.isInteger(c.xay) && c.xay >= 1504 && c.xay <= 2400)) c.xay = "";
+    if (!Array.isArray(c.the_nuoc)) c.the_nuoc = [];
   }
   PT = s;
 }
@@ -90,6 +91,7 @@ async function ptHome() {
   if (!ptSon) need.push(api("api/phong-thuy", { action: "son" }).then((r) => { if (r.ok) ptSon = r.son; return r; }));
   if (!ptDat) need.push(api("api/phong-thuy", { action: "the_dat" }).then((r) => { if (r.ok) ptDat = r; return r; }));
   if (!ptNoi) need.push(api("api/phong-thuy", { action: "noi_hinh" }).then((r) => { if (r.ok) ptNoi = r; return r; }));
+  if (!ptNuoc) need.push(api("api/phong-thuy", { action: "the_nuoc" }).then((r) => { if (r.ok) ptNuoc = r; return r; }));
   if (!ptBoi) need.push(api("api/phong-thuy", { action: "boi_mach" }).then((r) => { if (r.ok) ptBoi = r; return r; }));
   const bad = (await Promise.all(need)).find((r) => !r.ok);
   if (bad) return showError(box, bad);
@@ -231,7 +233,7 @@ function ptHouseBar() {
   if (PT.can.length < PT_MAX_CAN) {
     bar.append(h("button", { type: "button", class: "pt-house-add", onclick: () => {
       const cur = ptCan();
-      PT.can.push({ kieu: cur.kieu, lay: cur.lay, ban_cong: cur.ban_cong, huong: cur.huong, cua: "", bep: "", phong: "", the_dat: [], noi_hinh: [] });
+      PT.can.push({ kieu: cur.kieu, lay: cur.lay, ban_cong: cur.ban_cong, huong: cur.huong, cua: "", bep: "", phong: "", the_dat: [], noi_hinh: [], the_nuoc: [] });
       PT.i = PT.can.length - 1; ptSave(); ptHouse();
     } }, "+ Thêm căn"));
   }
@@ -388,11 +390,12 @@ function ptStep3() {
   };
   PT_UI.fills = [];
   const checks = (data, key, title, lead) => {
-    const set = new Set(c[key].filter((x) => data.muc.some((m) => m.id === x)));
+    const set = new Set((c[key] || []).filter((x) => data.muc.some((m) => m.id === x)));
     const n = h("span", { class: "pt-count" });
     const paint = () => {
       c[key] = [...set]; ptSave();
-      if (key === "the_dat") { ptSet("dat", c[key].join(",")); if (PT_UI.boiPaint) PT_UI.boiPaint(); }
+      if (key === "the_dat") ptSet("dat", c[key].join(","));
+      if (key !== "noi_hinh" && PT_UI.boiPaint) PT_UI.boiPaint();
       n.textContent = set.size ? `đã chọn ${set.size}` : "";
       for (const b of box.querySelectorAll(".pt-dat-item")) b.setAttribute("aria-pressed", String(set.has(b.dataset.id)));
     };
@@ -418,12 +421,13 @@ function ptStep3() {
     h("p", { class: "hint", "data-gloss-scan": "" }, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của KHK. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư."),
     h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: sách có Thước Lỗ Ban, nhưng không cho độ dài theo đơn vị ngày nay, nên KHK chưa làm phép đo."),
     checks(ptDat, "the_dat", "Quanh nhà", "Bấm những điều đúng với quanh nhà. Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính."),
+    checks(ptNuoc, "the_nuoc", "Sông, rạch, kênh quanh nhà", "Dành cho nhà ở đồng bằng, gần sông rạch. Bấm những điều đúng với dòng nước quanh nhà. Theo Thủy Long Kinh."),
     checks(ptNoi, "noi_hinh", "Trong nhà", "Bấm những điều đúng với bên trong căn nhà."),
     ptBoiMach(c));
   postHeight();
 }
 
-// Bồi bổ và giữ mạch: tấm đọc, không bấm chọn. Câu dính tới điều đã bấm ở "Quanh nhà" đứng đầu nhóm và có nhãn.
+// Bồi bổ và giữ mạch: tấm đọc, không bấm chọn. Câu dính tới điều đã bấm ở "Quanh nhà" và "Sông, rạch" đứng đầu nhóm, có nhãn.
 function ptBoiSrc(m) {
   return `${m.nguon.vi}${m.quyen ? `, quyển ${m.quyen}` : ""}, ${m.muc_sach}${m.ban === 2 ? " · đã so hai bản" : ""}`;
 }
@@ -439,8 +443,8 @@ function ptBoiMach(c) {
   const d = ptBoi, t = d.truyen_thuyet;
   const sum = h("summary", {}), body = h("div", {});
   PT_UI.boiPaint = () => {
-    const chon = new Set(c.the_dat);
-    const isHit = (m) => m.the_dat.some((x) => chon.has(x));
+    const chon = new Set(c.the_dat), nuoc = new Set(c.the_nuoc || []);
+    const isHit = (m) => m.the_dat.some((x) => chon.has(x)) || m.the_nuoc.some((x) => nuoc.has(x));
     const n = d.muc.filter(isHit).length;
     sum.replaceChildren("Bồi bổ và giữ mạch ", n ? h("span", { class: "pt-count" }, `${n} câu liên quan`) : "");
     body.replaceChildren(...d.nhom.map((g) => h("section", { class: "pt-dat-g" },
@@ -638,7 +642,7 @@ async function ptStep5() {
   const res = await Promise.all(cans.map((c) => ptApi("api/phong-thuy", { action: "xem_nha", nguoi, huong: c.huong,
     ...(c.cua ? { cua: c.cua } : {}), ...(c.bep ? { bep: c.bep } : {}), ...(c.phong ? { phong: c.phong } : {}),
     ...(c.kieu === "cc" && c.ban_cong !== "" ? { ban_cong: c.ban_cong, lay: c.lay } : {}),
-    the_dat: c.the_dat, noi_hinh: c.noi_hinh })));
+    the_dat: c.the_dat, noi_hinh: c.noi_hinh, ...((c.the_nuoc || []).length ? { the_nuoc: c.the_nuoc } : {}) })));
   const bad = res.find((r) => !r.ok);
   if (bad) return showError(body, bad);
   // Tính theo ban công: mục "cửa" là ban công.

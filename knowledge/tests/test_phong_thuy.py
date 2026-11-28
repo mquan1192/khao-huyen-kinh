@@ -233,9 +233,9 @@ def test_chung_cu_cua_hay_ban_cong():
 def test_boi_mach_co_sach():
     """Bồi bổ và giữ mạch: mỗi câu có nguồn trong sổ, câu gốc âm trạch có dòng cách hiểu cho đất ở, truyền thuyết tách riêng."""
     r = P.boi_mach(["ao_moi", "nuoc_dam"])
-    assert r["ok"] and len(r["muc"]) == 29 and {g["key"] for g in r["nhom"]} == {"nguyen_ly", "gioi_han", "dut_mach", "cach_boi", "khoi_nuoc"}
+    assert r["ok"] and len(r["muc"]) == 30 and {g["key"] for g in r["nhom"]} == {"nguyen_ly", "gioi_han", "dut_mach", "cach_boi", "khoi_nuoc"}
     by = {m["id"]: m for m in r["muc"]}
-    assert by["dao_san"]["lien_quan"] == ["ao_moi"] and by["nuoc_san_ngang"]["lien_quan"] == ["nuoc_dam"] and r["dem_lien_quan"] == 4
+    assert by["dao_san"]["lien_quan"] == ["ao_moi"] and by["nuoc_san_ngang"]["lien_quan"] == ["nuoc_dam"] and r["dem_lien_quan"] == 5
     assert by["chi_sua_sa_thuy"]["nguon"]["vi"] == "Táng Kinh Dực" and by["chi_sua_sa_thuy"]["quyen"] == 670
     assert "障空補闕，祇可施之砂水及水口" in by["chi_sua_sa_thuy"]["han"] and "山骨培補終不應" in by["khoi_nuoc"]["han"]
     assert by["tang_cao_dao_bua"]["goc"] == "duong" and by["noi_mach"]["goc"] == "am" and "Suy luận" in by["noi_mach"]["nay"]
@@ -249,3 +249,19 @@ def test_boi_mach_co_sach():
         P.boi_mach(["khong_co"])
     x = P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_dat": ["ao_moi"]})
     assert [m["id"] for m in x["boi_mach"]] == ["dao_san"] and not P.xem_nha({"nguoi": ["坎"], "huong": 180})["boi_mach"]
+
+
+def test_the_nuoc_thuy_long_kinh():
+    """Thế nước đồng bằng: 22 câu, ba sách; chỉ đếm; câu nước đâm thẳng kéo theo cách sửa có sách (ao hứng, gò chắn)."""
+    r = P.the_nuoc(["om_nha", "dam_thang", "ngang_vua"])
+    assert r["ok"] and len(r["muc"]) == 22 and r["dem"] == {"cat": 1, "hung": 1, "ghi": 1}
+    assert {m["nguon"]["id"] for m in r["muc"]} == {"tlk", "qtdl", "tkd"} and "diem" not in r
+    by = {m["id"]: m for m in r["muc"]}
+    assert by["dam_thang"]["han"] == "直則衝，曲則朝" and by["ban_co"]["loai"] == "hung" and by["ra_khuat"]["quyen"] == 670
+    with pytest.raises(P.PhongThuyError):
+        P.the_nuoc(["la"])
+    x = P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_nuoc": ["dam_thang", "om_nha"]})
+    assert [m["id"] for m in x["boi_mach"]] == ["ho_chan_nuoc_dam"] and x["boi_mach"][0]["vi_sao"] == ["the_nuoc"]
+    assert sum(1 for m in x["muc"] if m["nhom"] == "the_nuoc") == 2
+    b = P.boi_mach(None, ["phan_cung"])
+    assert [m["id"] for m in b["muc"] if m["lien_quan"]] == ["nan_tron"]

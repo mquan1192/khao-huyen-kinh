@@ -54,7 +54,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 ## Phong thủy
 
-`knowledge/phong_thuy/`: khung tra cứu 24 sơn (độ, quái, phương), Tam nguyên cửu vận và sao năm bay chín cung, đã đối chiếu kho sách ở bước P0. `python knowledge/tools/phong_thuy.py --huong 172` cho tọa hướng, `--nam 2026` cho vận và sao năm. Trang `#phong-thuy` có bốn phần: Tọa hướng (vòng la bàn), Vận năm, Theo tuổi (Bát Trạch), Thế đất (bảng kiểm theo Dương Trạch Thập Thư). API `POST /api/phong-thuy` (`web/phong_thuy_api.py`). Không chấm nhà; vận bàn, sơn tinh, hướng tinh chờ sách. Xem `knowledge/phong_thuy/README.md`.
+`knowledge/phong_thuy/`: khung tra cứu 24 sơn (độ, quái, phương), Tam nguyên cửu vận và sao năm bay chín cung, đã đối chiếu kho sách ở bước P0. `python knowledge/tools/phong_thuy.py --huong 172` cho tọa hướng, `--nam 2026` cho vận và sao năm. Trang `#phong-thuy` có bốn phần: Tọa hướng (vòng la bàn), Vận năm, Theo tuổi (Bát Trạch), Thế đất (bảng kiểm theo Dương Trạch Thập Thư). API `POST /api/phong-thuy` (`web/phong_thuy_api.py`). Bước Thế đất có thêm bảng kiểm thế nước (Thủy Long Kinh, Quản Thị Địa Lý Chỉ Mông, Táng Kinh Dực) và tấm "Bồi bổ và giữ mạch theo sách" (`boi_mach.yaml`, chín sách): điều sách cho làm, giới hạn, điều làm đứt mạch, cách khơi nước; trấn yểm và khai mở long mạch ghi riêng là truyền thuyết, chưa có sách. Bước phi tinh Huyền Không (Thẩm Thị Huyền Không Học) có thành môn, chính thần và linh thần, Ngũ Hoàng và Thái Tuế của năm. Không chấm nhà, không chấm huyệt. Xem `knowledge/phong_thuy/README.md`.
 
 Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của KHK): `docs/KIEM_CHUNG.md`.
 
