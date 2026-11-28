@@ -50,6 +50,29 @@ const HELP = {
     "Bước 5 kể điều sách nói hợp, điều sách nói kỵ và cách sửa có trong sách. Trang không cộng điểm.",
     "Chạm chữ có gạch chấm để xem nghĩa. Lựa chọn chỉ lưu trên máy này.",
   ]],
+  "luc-hao": ["Cách dùng", [
+    "Lục Hào là cách xem một việc bằng quẻ gieo: gieo sáu lần, mỗi lần được một vạch (hào), xếp từ dưới lên.",
+    "Gõ việc muốn xem. Ô Lúc gieo quẻ đã điền sẵn giờ hiện tại.",
+    "Ghi sáu số 6, 7, 8 hoặc 9 theo quy ước của cách gieo mình dùng, từ hào dưới cùng lên. Chưa gieo thì bấm Điền ví dụ để xem thử.",
+    "Dụng thần là hào đại diện cho việc hỏi. Theo sách: hỏi tiền là Thê Tài, hỏi công việc là Quan Quỷ, hỏi nhà cửa, giấy tờ là Phụ Mẫu. Chưa chắc thì để trống.",
+    "Trang an quẻ theo sách Tăng San Bốc Dịch, không nói việc thành hay hỏng.",
+  ]],
+  "trach-nhat": ["Cách dùng", [
+    "Trạch Nhật là bản chuyên sâu của mục Chọn ngày, theo sách Hiệp Kỷ Biện Phương Thư. Người mới nên dùng Chọn ngày.",
+    "Chọn việc, rồi chọn khoảng ngày cần tìm.",
+    "Có thể gõ can chi năm sinh của người làm việc (ví dụ 庚午) để trang ghi ngày nào xung với tuổi đó.",
+    "Kết quả chia ba nhóm: ngày đủ điều kiện, ngày cần xem lại, ngày bị loại; mỗi ngày kèm lý do theo sách và giờ dùng được.",
+  ]],
+  "tam-thuc": ["Cách dùng", [
+    "Tam Thức gồm ba phép cổ: Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư. Đây là công cụ cho người đã quen.",
+    "Chọn một phép ở ô Thức. Kỳ Môn và Thất Chính cần thời điểm; Thái Ất chỉ cần năm.",
+    "Trang lập bàn theo sách và ghi nguồn, không đoán việc tốt xấu.",
+  ]],
+  "lich": ["Cách dùng", [
+    "Trang này tra lịch theo tiết khí, phần nền của Bát Tự. Người mới nên dùng mục Lịch.",
+    "Ô Tra có ba việc: bốn trụ của một thời điểm, 24 tiết khí của một năm, và số ngày tới tiết để tính tuổi khởi vận 10 năm.",
+    "Gõ thời điểm hoặc năm tùy việc đã chọn, rồi bấm Tính.",
+  ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
     "Mỗi mục có lời giải thích ngắn ở trên. Dòng nhỏ bên dưới là phần chi tiết và tên sách.",
@@ -125,6 +148,7 @@ const HELP_TAB = {
     "Mỗi hướng có một sao. Chữ xanh là sao tốt, chữ đỏ là sao xấu theo sách.",
     "Chữ vàng (Bản cung) là hướng trùng với cung mệnh.",
     "Dòng nhỏ dưới tên sao là tên gọi khác của sao đó.",
+    "Muốn xét một căn nhà cụ thể (hướng cửa, bếp, phòng ngủ, cách sửa) thì mở trang Phong thủy.",
   ]],
   so: ["Cách đọc Sổ vận mệnh", [
     "Sổ viết lại lá số Tử Vi và Bát Tự thành chữ, theo từng mục. Chạm tên mục để mở.",

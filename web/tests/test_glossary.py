@@ -128,3 +128,28 @@ def test_beginner_guide_wired():
     assert "hanClose(); b.focus({ preventScroll: true }); ev.preventDefault();" in han
     # Ô nhập đủ to để đọc (16px trở lên thì iOS không tự phóng trang khi chạm vào ô).
     assert re.search(r"^input, select, textarea \{[^}]*font-size: calc\(16px \* var\(--fs\)\)", css, re.M | re.S)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="cần node")
+def test_every_fixed_gloss_resolves():
+    """Chữ nào trang gắn sẵn data-gloss cũng phải tra được trong Từ điển (không có gạch chấm mà chạm vào không ra gì)."""
+    import re
+    terms = set()
+    for f in STATIC.glob("*.js"):
+        terms |= set(re.findall(r'"data-gloss": "([^"]+)"', f.read_text(encoding="utf-8")))
+    terms = sorted(terms)
+    assert terms
+    r = subprocess.run(["node", "-e", PROBE, str(JS), json.dumps(terms, ensure_ascii=False)],
+                       capture_output=True, text=True, timeout=30, check=True)
+    found = json.loads(r.stdout)["found"]
+    assert [t for t in terms if not found[t]] == []
+
+
+def test_tool_pages_have_plain_help():
+    """Trang công cụ chuyên sâu cũng có thẻ Cách dùng viết bằng lời thường, nói rõ người mới nên dùng trang nào."""
+    hd = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+    for key in ("luc-hao", "trach-nhat", "tam-thuc", "lich", "mai-hoa", "phong-thuy"):
+        assert f'  "{key}": ["Cách dùng", [' in hd, key
+    assert "Người mới nên dùng Chọn ngày" in hd and "Người mới nên dùng mục Lịch" in hd
+    # Lục Hào không tự gán mặt đồng xu (các phái ghi khác nhau): chỉ nói "theo quy ước của cách gieo mình dùng".
+    assert "theo quy ước của cách gieo mình dùng" in hd

@@ -156,12 +156,12 @@ Tổng 187 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 28359 | `f239e77714ad` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10194 | `713892c67bd6` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 93307 | `77a5b2bdc495` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 94097 | `560749bbc026` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29478 | `23c6b57cf3a4` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 6299 | `3ae2eaf00a4a` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3581 | `1c9041eca3e2` | `modules/web-api.md` | current |
 | `web/static/hom-nay.js` | 9857 | `0c85dfab68f1` | `modules/web-api.md` | current |
-| `web/static/huong-dan.js` | 24446 | `b7c9c130d76a` | `modules/web-api.md` | current |
+| `web/static/huong-dan.js` | 26678 | `99b198ccc7b6` | `modules/web-api.md` | current |
 | `web/static/index.html` | 7510 | `4da22abede24` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9108 | `9c06b82d325e` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 48539 | `b8883d3b25b2` | `modules/web-api.md` | current |
@@ -178,7 +178,7 @@ Tổng 187 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/yinyang.svg` | 3740 | `2f55a44f631c` | `modules/web-api.md` | current |
 | `web/tests/test_auth.py` | 6883 | `88ed08fa048d` | `modules/web-api.md` | current |
 | `web/tests/test_bat_trach.py` | 7444 | `b54bf7e2b34d` | `modules/web-api.md` | current |
-| `web/tests/test_glossary.py` | 7862 | `c798be89bc3a` | `modules/web-api.md` | current |
+| `web/tests/test_glossary.py` | 9298 | `a3bd0760e1bc` | `modules/web-api.md` | current |
 | `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 4861 | `c42f35cfc994` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
