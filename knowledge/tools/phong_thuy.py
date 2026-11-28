@@ -3,6 +3,7 @@
     python knowledge/tools/phong_thuy.py --check
     python knowledge/tools/phong_thuy.py --huong 172.5        # độ la bàn của hướng nhà (mặt nhà nhìn ra)
     python knowledge/tools/phong_thuy.py --nam 2026           # vận và sao năm
+    python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao   # bảng kiểm thế đất quanh nhà
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -59,6 +60,10 @@ def _yaml(name: str) -> Any:
 
 def load_son() -> list[dict]:
     return _yaml("son24.yaml")["son"]
+
+
+def load_the_dat() -> dict:
+    return _yaml("the_dat.yaml")
 
 
 def load_nguon() -> dict[str, dict]:
@@ -121,6 +126,36 @@ def nien_tinh(year: int) -> dict[str, Any]:
     return {"so": s, "sao": NINE_STAR[s - 1], "cung": cung}
 
 
+LOAI_THE_DAT = {"cat": "Sách nói tốt", "hung": "Sách nói kỵ", "ghi": "Sách nói tùy lúc"}
+
+
+def the_dat(chon: Any = None) -> dict[str, Any]:
+    """Bảng kiểm thế đất (dttt, 論宅外形第一). `chon` là các mục người dùng thấy đúng với nhà mình; chỉ đếm, không chấm điểm."""
+    d = load_the_dat()
+    ids = [m["id"] for m in d["muc"]]
+    if chon is None:
+        chon = []
+    if not isinstance(chon, list) or not all(isinstance(x, str) for x in chon):
+        raise PhongThuyError("CHON_INVALID", "chon là danh sách mã mục")
+    lost = sorted(set(chon) - set(ids))
+    if lost:
+        raise PhongThuyError("CHON_UNKNOWN", "mã mục không có: " + ", ".join(lost))
+    hit = [m for m in d["muc"] if m["id"] in set(chon)]
+    tu_linh = [m["id"] for m in d["muc"] if m["nhom"] == "tu_linh"]
+    dem = {k: sum(1 for m in hit if m["loai"] == k) for k in LOAI_THE_DAT}
+    return {"ok": True, "schema": SCHEMA,
+            "nguon": {"id": d["nguon"], "quyen": d["quyen"], "muc": d["muc_sach"]},
+            "loai": LOAI_THE_DAT,
+            "nhom": [{"key": g["key"], "ten": g["ten"], "ghi": g.get("ghi")} for g in d["nhom"]],
+            "muc": [{k: m[k] for k in ("id", "nhom", "loai", "han", "viec", "dich")} for m in d["muc"]],
+            "chon": [m["id"] for m in hit], "dem": dem,
+            "du_tu_linh": bool(tu_linh) and all(x in set(chon) for x in tu_linh),
+            "ghi_chu": ["Câu sách theo dttt quyển 675, mục 論宅外形第一; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                        "Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính. (Suy luận từ dữ liệu hiện có: "
+                        "sách không nói đứng ở đâu.)",
+                        "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu."]}
+
+
 def validate() -> list[str]:
     errs: list[str] = []
     nguon = load_nguon()
@@ -142,6 +177,17 @@ def validate() -> list[str]:
             errs.append(f"son24: ba sơn từ {son[i]['han']} khác quái")
     if [c["so"] for c in nien_tinh(NIEN_EPOCH)["cung"]] != list(range(1, 10)):
         errs.append("nien_tinh: Giáp Tý 1684 phải là Nhất Bạch vào giữa, Nhị Hắc ở Càn…")
+    td = load_the_dat()
+    keys = {g["key"] for g in td["nhom"]}
+    seen: set[str] = set()
+    if td["nguon"] not in nguon:
+        errs.append(f"the_dat: nguồn {td['nguon']} không có trong nguon.yaml")
+    for m in td["muc"]:
+        if m["id"] in seen:
+            errs.append(f"the_dat: trùng mã {m['id']}")
+        seen.add(m["id"])
+        if m["nhom"] not in keys or m["loai"] not in LOAI_THE_DAT or not all(m.get(k) for k in ("han", "viec", "dich")):
+            errs.append(f"the_dat: mục {m['id']} thiếu trường hoặc sai nhóm, loại")
     for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
@@ -153,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--check", action="store_true")
     p.add_argument("--huong", type=float, help="độ la bàn của hướng nhà")
     p.add_argument("--nam", type=int)
+    p.add_argument("--the-dat", help="các mã mục thế đất, cách nhau bằng dấu phẩy")
     a = p.parse_args(argv)
     try:
         if a.check:
@@ -161,6 +208,10 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if errs else 0
         if a.huong is not None:
             print(json.dumps(toa_huong(a.huong), ensure_ascii=False, indent=1))
+            return 0
+        if a.the_dat is not None:
+            r = the_dat([x for x in a.the_dat.split(",") if x])
+            print(json.dumps({k: r[k] for k in ("ok", "chon", "dem", "du_tu_linh", "ghi_chu")}, ensure_ascii=False, indent=1))
             return 0
         if a.nam is not None:
             print(json.dumps(van_of(a.nam), ensure_ascii=False, indent=1))
