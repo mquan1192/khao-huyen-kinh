@@ -44,11 +44,11 @@ const HELP = {
     "Cuối trang có nút tải file .md và nút in; ở hộp thoại in chọn Lưu thành PDF nếu cần file.",
   ]],
   "phong-thuy": ["Cách dùng", [
-    "Tọa hướng: đứng trong nhà nhìn ra cửa chính, đo độ bằng la bàn rồi gõ vào ô, hoặc kéo thanh trượt.",
-    "Kim vàng chỉ hướng (mặt nhà), nửa kim đứt chỉ tọa (lưng nhà). Độ sát ranh hai sơn thì đo lại vài chỗ.",
-    "Vận năm: gõ năm để xem năm đó thuộc nguyên nào, vận mấy, và chín cung của sao năm.",
-    "Theo tuổi: gõ năm sinh âm lịch, chọn Nam hoặc Nữ để xem tám hướng theo Bát Trạch.",
-    "Thế đất: bấm những điều đúng với quanh nhà mình để xem sách xưa nói gì. Trang chỉ đếm câu sách, không chấm điểm.",
+    "Chọn lối vào: Đang chọn nhà để so 2 đến 3 căn, hoặc Nhà đang ở.",
+    "Làm lần lượt từ bước 1 xuống bước 5. Bước sau lấy kết quả của bước trước.",
+    "Bước 2: đứng trong nhà, nhìn thẳng ra cửa chính, đo độ bằng la bàn rồi gõ vào ô. Độ sát ranh hai sơn thì đo lại vài chỗ.",
+    "Bước 5 kể điều sách nói hợp, điều sách nói kỵ và cách sửa có trong sách. Trang không cộng điểm.",
+    "Chạm chữ có gạch chấm để xem nghĩa. Lựa chọn chỉ lưu trên máy này.",
   ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
