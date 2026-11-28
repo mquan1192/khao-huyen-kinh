@@ -9,6 +9,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-28 · Tờ tổng hợp Phong thủy có nút Tải file .md và In hoặc lưu PDF; cả hai soạn trên máy người xem từ kết quả bước 5, không gửi gì lên máy chủ. Bảng so các căn tô màu theo lời sách cho từng chỗ (bếp ở sao tốt là kỵ), không theo sao tốt xấu.
 - 2026-11-28 · Trang Phong thủy bỏ bốn thẻ rời, thay bằng một luồng năm bước từ trên xuống (Người ở, Hướng nhà, Trong và ngoài nhà, Thời vận, Tổng hợp và cách sửa) với hai lối vào riêng: Đang chọn nhà (so tối đa 3 căn theo từng mục, không cộng điểm) và Nhà đang ở. Trang dùng lại kết quả đã tính cho cùng câu hỏi vì máy chủ giới hạn 30 phép tính mỗi phút cho mỗi máy.
 - 2026-11-28 · Tra nghĩa mới: chạm vào chữ có gạch chấm (bỏ nút ⓘ rời), thẻ nghĩa có dòng "Ở đây", từ liên quan và nút quay lại; điện thoại mở tấm trượt từ dưới lên. Nút 典 nổi góc phải mở danh sách "Từ trên trang này" và hai nút riêng Gọn / Kèm nghĩa (Kèm nghĩa ghi nghĩa ngắn ngay sau từ, trừ bảng dày). Từ điển thêm 34 mục Phong thủy theo Dương Trạch Thập Thư.
 - 2026-11-28 · Phong thủy thêm ngũ hành sao và phương (五行生剋訣, 25 cặp), bảng kiểm trong nhà (19 câu thiên 8), 12 cách sửa có câu sách, và phép gộp `xem_nha` cho một căn. Theo đề xuất trong kế hoạch: không cộng điểm cho căn nhà, không có vật phẩm hóa giải dân gian, chung cư lấy cửa căn hộ làm cửa chính (suy luận). Toàn bộ câu Hán đã so với bản Wikisource quyển 675 đến 677.

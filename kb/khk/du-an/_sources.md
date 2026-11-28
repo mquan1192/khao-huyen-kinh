@@ -165,8 +165,8 @@ Tổng 187 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/index.html` | 7510 | `4da22abede24` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9108 | `9c06b82d325e` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 48539 | `b8883d3b25b2` | `modules/web-api.md` | current |
-| `web/static/phong-thuy.css` | 17363 | `1c3e5b5edc1c` | `modules/web-api.md` | current |
-| `web/static/phong-thuy.js` | 33860 | `09ccad464d92` | `modules/web-api.md` | current |
+| `web/static/phong-thuy.css` | 18563 | `ac2ac2916215` | `modules/web-api.md` | current |
+| `web/static/phong-thuy.js` | 40449 | `e42e38057054` | `modules/web-api.md` | current |
 | `web/static/style.css` | 55321 | `9c2982947dca` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7205 | `ee12380ba706` | `modules/web-api.md` | current |
@@ -183,7 +183,7 @@ Tổng 187 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_hom_nay.py` | 4861 | `c42f35cfc994` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 3916 | `39bc70a04159` | `modules/web-api.md` | current |
-| `web/tests/test_phong_thuy_web.py` | 5004 | `071fb1440d98` | `modules/web-api.md` | current |
+| `web/tests/test_phong_thuy_web.py` | 5743 | `f91fae472702` | `modules/web-api.md` | current |
 | `web/tests/test_server.py` | 13870 | `1dcfe77af52e` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 3576 | `b1354f3478f0` | `modules/web-api.md` | current |

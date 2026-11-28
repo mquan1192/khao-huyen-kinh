@@ -205,3 +205,22 @@
 .pt-dat-clear { min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
 .pt-dat-clear:hover { color: var(--ink); border-color: var(--gold); }
 .pt-fix p { font-size: calc(15px * var(--fs)); }
+
+/* Lưu: thanh nút cuối bước 5 và bản in trắng đen chỉ có tờ tổng hợp. */
+.pt-save { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line-soft); }
+.pt-print { display: none; }
+@media print {
+  body.pt-printing > *:not(.pt-print) { display: none !important; }
+  body.pt-printing { background: #fff; }
+  body.pt-printing .pt-print { display: block; color: #000; font-family: Georgia, "Times New Roman", serif; font-size: 12pt; line-height: 1.5; }
+  .pt-print h1 { font-size: 19pt; margin: 0 0 6pt; }
+  .pt-print h2 { font-size: 15pt; margin: 16pt 0 6pt; break-after: avoid; }
+  .pt-print h3 { font-size: 12.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+  .pt-print p { margin: 0 0 6pt; }
+  .pt-print ul { margin: 0 0 6pt; padding-left: 18pt; }
+  .pt-print li { margin: 0 0 3pt; }
+  .pt-print table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; }
+  .pt-print th, .pt-print td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  .pt-print-foot { margin-top: 16pt; font-style: italic; font-size: 10pt; }
+}
+.pt-star.ghi { color: var(--muted); }

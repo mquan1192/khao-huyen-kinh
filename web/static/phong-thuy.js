@@ -448,7 +448,8 @@ async function ptStep5() {
     ...res.map((r, i) => (res.length > 1
       ? h("details", { class: "pt-more", open: i === PT.i ? "" : null }, h("summary", {}, `Chi tiết căn ${i + 1}: ${r.toa_huong.goi}`), ptSheet(r))
       : ptSheet(r))),
-    ptNotes(res[0].ghi_chu));
+    ptNotes(res[0].ghi_chu),
+    ptSaveBar());
   postHeight();
 }
 
@@ -456,7 +457,8 @@ async function ptStep5() {
 function ptCompare(res) {
   const sao = (r, cho, vai) => {
     const m = r.muc.find((x) => x.nhom === "sao" && x.cho === cho && (x.vai || "chu") === (vai || "chu"));
-    return m ? h("span", { class: `pt-star ${m.sao.tot ? "tot" : "xau"}` }, `${m.phuong} · ${m.sao.vi}`) : h("span", { class: "faint" }, "chưa chọn");
+    // Màu theo lời sách cho chỗ đó (bếp ở sao tốt là kỵ), không theo sao tốt xấu.
+    return m ? h("span", { class: `pt-star ${{ hop: "tot", ky: "xau", ghi: "ghi" }[m.loai]}` }, `${m.phuong} · ${m.sao.vi}`) : h("span", { class: "faint" }, "chưa chọn");
   };
   const rows = [
     ["Hướng nhà", (r) => r.toa_huong.goi],
@@ -473,20 +475,25 @@ function ptCompare(res) {
     h("tbody", {}, ...rows.map(([t, f]) => h("tr", {}, h("th", { scope: "row" }, t), ...res.map((r) => h("td", {}, f(r))))))));
 }
 
+// Lời của một mục, dùng chung cho trang, file .md và bản in.
+function ptMucText(m) {
+  if (m.nhom !== "sao") return { title: m.ten, why: m.dich, nh: "", han: m.han || "" };
+  const who = m.vai === "nguoi_2" ? " (người thứ hai)" : "";
+  const why = m.cho === "bep"
+    ? (m.sao.tot ? "Sách dặn bếp đặt ở phương sao xấu để đè cái xấu; đây là phương sao tốt." : "Bếp ở phương sao xấu, đúng lời sách dặn.")
+    : m.cho === "toa" ? "Sách xét theo cửa và hướng nhà, không xét riêng lưng nhà. Ghi lại để biết."
+    : m.sao.tot ? "Phương sao tốt: sách dặn đặt cửa và chỗ ở." : "Phương sao xấu: sách dặn dùng làm chỗ phụ.";
+  const nh = m.ngu_hanh && m.ngu_hanh.ket ? `Ngũ hành: sao ${PT_HANH[m.sao.hanh]} vào phương ${PT_HANH[ptCungHanh(m.cung)]}, ${PT_KET[m.ngu_hanh.ket]}.` : "";
+  return { pre: `${PT_CHO[m.cho]}${who} ở ${m.phuong}: `, sao: m.sao.vi, title: `${PT_CHO[m.cho]}${who} ở ${m.phuong}: ${m.sao.vi}`, why, nh, han: "" };
+}
+
 function ptMuc(m) {
-  if (m.nhom === "sao") {
-    const who = m.vai === "nguoi_2" ? " (người thứ hai)" : "";
-    const why = m.cho === "bep"
-      ? (m.sao.tot ? "Sách dặn bếp đặt ở phương sao xấu để đè cái xấu; đây là phương sao tốt." : "Bếp ở phương sao xấu, đúng lời sách dặn.")
-      : m.cho === "toa" ? "Sách xét theo cửa và hướng nhà, không xét riêng lưng nhà. Ghi lại để biết."
-      : m.sao.tot ? "Phương sao tốt: sách dặn đặt cửa và chỗ ở." : "Phương sao xấu: sách dặn dùng làm chỗ phụ.";
-    return h("li", { class: `pt-muc ${m.loai}` },
-      h("b", {}, `${PT_CHO[m.cho]}${who} ở ${m.phuong}: `, h("span", { "data-gloss": ptSaoGloss(m.sao.vi) }, m.sao.vi)),
-      h("small", { "data-gloss-scan": "" }, why),
-      m.ngu_hanh && m.ngu_hanh.ket ? h("small", {}, `Ngũ hành: sao ${PT_HANH[m.sao.hanh]} vào phương ${PT_HANH[ptCungHanh(m.cung)]}, ${PT_KET[m.ngu_hanh.ket]}.`) : null);
-  }
-  return h("li", { class: `pt-muc ${m.loai}` }, h("b", {}, m.ten), h("small", {}, m.dich),
-    m.han ? h("small", { lang: "zh-Hant", class: "pt-dat-han" }, m.han) : null);
+  const t = ptMucText(m);
+  return h("li", { class: `pt-muc ${m.loai}` },
+    t.sao ? h("b", {}, t.pre, h("span", { "data-gloss": ptSaoGloss(t.sao) }, t.sao)) : h("b", {}, t.title),
+    h("small", { "data-gloss-scan": "" }, t.why),
+    t.nh ? h("small", {}, t.nh) : null,
+    t.han ? h("small", { lang: "zh-Hant", class: "pt-dat-han" }, t.han) : null);
 }
 const ptCungHanh = (g) => ({ 坎: "水", 離: "火", 震: "木", 巽: "木", 乾: "金", 兌: "金", 坤: "土", 艮: "土" }[g]);
 
@@ -585,4 +592,117 @@ function ptNotes(list) {
       const m = /\((Suy luận[^)]*|Giả định[^)]*)\)\s*$/.exec(x);
       return h("li", {}, m ? x.slice(0, m.index) : x, m ? h("em", {}, m[1]) : null);
     })));
+}
+
+// ---------- Lưu: file .md và bản in, soạn trên máy này từ kết quả bước 5 (không gọi thêm máy chủ) ----------
+const PT_LOAI = [["ky", "Sách nói kỵ"], ["hop", "Sách nói hợp"], ["ghi", "Ghi lại để biết"]];
+
+// Nội dung tờ tổng hợp dưới dạng khối: {t: h1|h2|h3|p|li|table, x: chữ hoặc bảng}. File .md và bản in cùng đọc danh sách này.
+function ptBlocks() {
+  const res = PT_UI.xem || [], B = [];
+  const add = (t, x) => B.push({ t, x });
+  const today = new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  add("h1", res.length > 1 ? `Phong thủy: so ${res.length} căn nhà` : "Phong thủy: xem căn nhà");
+  add("p", `Lập ngày ${today}. Xét theo Bát Trạch của Dương Trạch Thập Thư. Trang chỉ kể điều sách nói, không cộng điểm.`);
+  add("h2", "Người ở");
+  ptMenh.forEach((r, i) => {
+    if (!r) return;
+    const p = PT.nguoi[i], m = r.menh;
+    add("li", `${i === 0 ? "Chủ nhà" : "Người thứ hai"}: sinh năm ${p.nam} (${m.ganzhi_vi}), ${p.gioi === "nu" ? "nữ" : "nam"}, cung ${m.vi} (${m.gua}), ${m.group_vi}.`);
+  });
+  if (res.length > 1) {
+    const sao = (r, cho) => {
+      const m = r.muc.find((x) => x.nhom === "sao" && x.cho === cho && x.vai === "chu");
+      return m ? `${m.phuong}, ${m.sao.vi} (${{ hop: "sách nói hợp", ky: "sách nói kỵ", ghi: "ghi lại" }[m.loai]})` : "chưa chọn";
+    };
+    add("h2", "So các căn");
+    add("table", [["", ...res.map((_, i) => `Căn ${i + 1}`)],
+      ["Hướng nhà", ...res.map((r) => r.toa_huong.goi)],
+      ...["cua", "toa", "bep", "phong"].map((k) => [PT_CHO[k], ...res.map((r) => sao(r, k))]),
+      ["Điều sách nói hợp", ...res.map((r) => String(r.dem.hop))],
+      ["Điều sách nói kỵ", ...res.map((r) => String(r.dem.ky))],
+      ["Cách sửa có sách", ...res.map((r) => String(r.cai_tao.length))]]);
+  }
+  res.forEach((r, i) => {
+    const th = r.toa_huong;
+    add("h2", `${res.length > 1 ? `Căn ${i + 1}: ` : ""}${th.goi}`);
+    add("p", `Hướng ${th.huong.do}° (${th.huong.phuong}). Có ${r.dem.hop} điều sách nói hợp, ${r.dem.ky} điều sách nói kỵ, ${r.dem.ghi} điều ghi lại.`);
+    for (const [k, t] of PT_LOAI) {
+      const ms = r.muc.filter((m) => m.loai === k);
+      if (!ms.length) continue;
+      add("h3", t);
+      for (const m of ms) {
+        const x = ptMucText(m);
+        add("li", [x.title + ".", x.why, x.nh].filter(Boolean).join(" "));
+      }
+      if (k === "ky" && r.cai_tao.length) {
+        add("h3", "Cách sửa có trong sách");
+        for (const c of r.cai_tao) {
+          add("li", `${c.ten}. ${c.dich}${c.nay ? ` Nhà ngày nay: ${c.nay}` : ""} (Dương Trạch Thập Thư, quyển ${c.quyen}, ${c.muc_sach}; vì ${c.vi_sao.map((w) => PT_WHY[w] || w).join(", ")}.)`);
+        }
+      }
+    }
+  });
+  if (PT_UI.van) {
+    const v = PT_UI.van;
+    add("h2", "Thời vận");
+    add("p", `Năm ${PT_UI.y} thuộc ${v.nguyen.vi} (${v.nguyen.tu}–${v.nguyen.den}), vận ${v.van.so} sao ${v.van.sao} (${v.van.tu}–${v.van.den}). Sao năm vào giữa: ${v.nien.sao}.`);
+  }
+  if (res[0]) { add("h2", "Ghi chú"); for (const g of res[0].ghi_chu) add("li", g); }
+  return B;
+}
+
+function ptMd() {
+  const L = [];
+  let list = false;
+  for (const b of ptBlocks()) {
+    if (b.t !== "li" && list) { L.push(""); list = false; }
+    if (b.t === "h1") L.push(`# ${b.x}`, "");
+    else if (b.t === "h2") L.push(`## ${b.x}`, "");
+    else if (b.t === "h3") L.push(`### ${b.x}`, "");
+    else if (b.t === "p") L.push(b.x, "");
+    else if (b.t === "li") { L.push(`- ${b.x}`); list = true; }
+    else if (b.t === "table") {
+      const row = (r) => `| ${r.map((c) => String(c).replace(/\|/g, "\\|")).join(" | ")} |`;
+      L.push(row(b.x[0]), `|${b.x[0].map(() => " --- ").join("|")}|`, ...b.x.slice(1).map(row), "");
+    }
+  }
+  L.push("", "---", "", "*Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu. File này do người xem tự tải về; máy chủ không lưu dữ liệu.*", "");
+  return L.join("\n");
+}
+
+function ptSaveBar() {
+  const msg = h("small", { class: "hint", role: "status" });
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([ptMd()], { type: "text/markdown;charset=utf-8" }));
+    const name = `khk-phong-thuy-${new Date().toISOString().slice(0, 10)}.md`;
+    const a = h("a", { href: url, download: name, hidden: true });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    msg.textContent = `Đã tải ${name}`;
+  };
+  return h("div", { class: "pt-save" },
+    h("button", { type: "button", class: "small", onclick: save }, "Tải file .md"),
+    h("button", { type: "button", class: "ghost small", onclick: ptPrint }, "In hoặc lưu PDF"), msg);
+}
+
+// Bản in: trang trắng chữ đen, chỉ tờ tổng hợp. Trên hộp thoại in chọn "Lưu thành PDF" để có file.
+function ptPrint() {
+  const sheet = h("div", { class: "pt-print" });
+  let ul = null;
+  for (const b of ptBlocks()) {
+    if (b.t === "li") { if (!ul) { ul = h("ul", {}); sheet.append(ul); } ul.append(h("li", {}, b.x)); continue; }
+    ul = null;
+    if (b.t === "table") {
+      sheet.append(h("table", {}, h("thead", {}, h("tr", {}, ...b.x[0].map((c) => h("th", {}, c)))),
+        h("tbody", {}, ...b.x.slice(1).map((r) => h("tr", {}, h("th", {}, r[0]), ...r.slice(1).map((c) => h("td", {}, c)))))));
+    } else sheet.append(h(b.t, {}, b.x));
+  }
+  sheet.append(h("p", { class: "pt-print-foot" }, "Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu."));
+  for (const old of document.querySelectorAll(".pt-print")) old.remove();
+  const done = () => { sheet.remove(); document.body.classList.remove("pt-printing"); window.removeEventListener("afterprint", done); };
+  document.body.append(sheet);
+  document.body.classList.add("pt-printing");
+  window.addEventListener("afterprint", done);
+  window.print();
 }
