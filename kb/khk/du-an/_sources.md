@@ -14,7 +14,7 @@ Tổng 182 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 2042 | `b5fa54ec5b77` | `modules/phong-thuy.md` | current |
-| `knowledge/phong_thuy/nguon.yaml` | 3116 | `1303a203c754` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/nguon.yaml` | 4224 | `2f203e6bdd6c` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/son24.yaml` | 2719 | `2473d8a82398` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/cards.py` | 4106 | `7ed3ca17aca5` | `modules/the-tri-thuc.md` | current |
 | `knowledge/tools/phong_thuy.py` | 9168 | `9d3b44c93173` | `modules/phong-thuy.md` | current |
@@ -121,7 +121,7 @@ Tổng 182 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `sources/doc_sach_tong_hop.json` | 46668 | `d78c4f79e274` | `modules/so-nguon.md` | current |
 | `sources/doi_chieu.yaml` | 87793 | `4f1374613ad8` | `modules/doi-chieu-sach.md` | current |
 | `sources/engine_index.json` | 21353 | `d5c8b04c44a7` | `modules/so-nguon.md` | current |
-| `sources/thu_muc.yaml` | 15014 | `b67a0e48d7d7` | `modules/so-nguon.md` | current |
+| `sources/thu_muc.yaml` | 15281 | `3298e0fb5e59` | `modules/so-nguon.md` | current |
 | `sources/tools/doi_chieu.py` | 11825 | `aa5c9c80e503` | `modules/doi-chieu-sach.md` | current |
 | `sources/works.yaml` | 21039 | `c46863057df9` | `modules/so-nguon.md` | current |
 | `web/Dockerfile` | 1159 | `ef9b66935817` | `modules/web-api.md` | current |
@@ -133,7 +133,7 @@ Tổng 182 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/hom_nay.py` | 8067 | `4953ec5b49f4` | `modules/web-api.md` | current |
 | `web/khk_api.py` | 7770 | `bf375ce4cbf3` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
-| `web/nguon_khac.yaml` | 5683 | `dee71cf721bb` | `modules/so-nguon.md`, `modules/web-api.md` | current |
+| `web/nguon_khac.yaml` | 8456 | `4c53052ab322` | `modules/so-nguon.md`, `modules/web-api.md` | current |
 | `web/phong_thuy_api.py` | 1777 | `982c3de1160a` | `modules/web-api.md` | current |
 | `web/server.py` | 25438 | `059d369e82da` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
@@ -159,7 +159,7 @@ Tổng 182 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/huong-dan.js` | 24347 | `9fc959f8350c` | `modules/web-api.md` | current |
 | `web/static/index.html` | 7501 | `c4f64349eda5` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9108 | `9c06b82d325e` | `modules/web-api.md` | current |
-| `web/static/nguon.json` | 45499 | `c2a5ae5d274d` | `modules/web-api.md` | current |
+| `web/static/nguon.json` | 48539 | `b8883d3b25b2` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 7493 | `19808d011917` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 11938 | `4ebbfa311105` | `modules/web-api.md` | current |
 | `web/static/style.css` | 51670 | `2c3a9b4de94f` | `modules/web-api.md` | current |

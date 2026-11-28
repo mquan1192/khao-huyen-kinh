@@ -48,3 +48,13 @@ nguon:
     loai: co_thu
     url: https://zh.wikisource.org/wiki/玉匣記
     ghi: Mục "洛書九宮順行圖" (cửu tinh bay thuận) và "安葬從權法" (Lập Xuân là lúc đổi năm của các thần).
+
+# Sách cần cho Huyền Không mà chưa có bản chép công khai máy lấy được (P0, 28/11/2026). Chưa đọc, chưa trích.
+# Sách còn bản quyền chỉ ghi tên, không tải.
+sach_thieu:
+  - {han: 沈氏玄空學, vi: Thẩm Thị Huyền Không Học, tac_gia: Thẩm Trúc Nhưng (沈竹礽); in 1925, ghi: "Sách quyết định cho vận 20 năm, sơn tinh, hướng tinh. Wikisource thiếu trang, ctext không có."}
+  - {han: 地理辨正疏, vi: Địa Lý Biện Chính Sớ, tac_gia: Trương Tâm Ngôn (張心言) 1827, ghi: "Có trên ctext, chưa lấy được."}
+  - {han: 羅經透解, vi: La Kinh Thấu Giải, tac_gia: Thanh Vương Đạo Hanh (王道亨), ghi: "Sách về la bàn; chưa tìm được bản công khai."}
+  - {han: 陽宅三要, vi: Dương Trạch Tam Yếu, tac_gia: Thanh Triệu Cửu Phong (趙九峰), ghi: "Chưa tìm được bản công khai."}
+  - {han: 宅運新案, vi: Trạch Vận Tân Án, tac_gia: Vưu Tích Âm (尤惜陰), Thân Thính Thiền (申聽禪), thập niên 1930, ghi: "Coi như còn bản quyền, chỉ ghi tên."}
+

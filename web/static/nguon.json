@@ -681,6 +681,28 @@
    }
   },
   {
+   "han": "天元五歌",
+   "vi": "Thiên Nguyên Ngũ Ca",
+   "mon": "phong_thuy",
+   "soan": "Thanh Tưởng Đại Hồng (蔣大鴻)",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/天元五歌",
+   "noi": "ws",
+   "doc": null
+  },
+  {
+   "han": "玄機賦",
+   "vi": "Huyền Cơ Phú",
+   "mon": "phong_thuy",
+   "soan": "Khuyết danh",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/玄機賦",
+   "noi": "ws",
+   "doc": null
+  },
+  {
    "han": "梅花易數",
    "vi": "Mai Hoa Dịch Số",
    "mon": "mai_hoa",
@@ -1813,6 +1835,76 @@
      "ten": "Tục lệ dân gian",
      "phu": "Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ",
      "ghi": "Không có trong Hiệp Kỷ Biện Phương Thư. Hiện riêng, không cộng vào điểm chọn ngày.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "key": "van_khan",
+   "ten": "Văn khấn",
+   "glyph": "祝",
+   "ghi": "Lối miền Nam làm gốc, ghi chỗ miền Bắc, miền Trung làm khác. Mỗi lễ so nhiều nguồn; lời khấn soạn lại, không chép nguyên bài.",
+   "muc": [
+    {
+     "ten": "Việt Nam phong tục",
+     "phu": "Phan Kế Bính, 1915",
+     "ghi": "Giỗ, tết, tang ma, cải táng. Tả tục miền Bắc đầu thế kỷ 20.",
+     "url": "https://vi.wikisource.org/wiki/Việt_Nam_phong_tục"
+    },
+    {
+     "ten": "Văn khấn cổ truyền Việt Nam",
+     "phu": "NXB Văn hóa Thông tin",
+     "ghi": "Sách được báo trích lại nhiều nhất. KHK chưa có bản in, câu theo sách này là theo các trang trích lại.",
+     "url": null
+    },
+    {
+     "ten": "Báo và đài",
+     "phu": "VOH, Pháp Luật TP.HCM, Sài Gòn Giải Phóng, VnExpress, VTC, VOV…",
+     "ghi": "46 bài báo về sắm lễ, trình tự và bài khấn của 20 lễ.",
+     "url": null
+    },
+    {
+     "ten": "Bảng Hành khiển 12 năm",
+     "phu": "Đình Dư Khánh (Ninh Thuận) và 4 bản khác",
+     "ghi": "Tên quan Hành khiển, Hành binh, Phán quan đọc trong lễ giao thừa. Theo cách nhiều bản trùng nhất.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "key": "phong_thuy_thieu",
+   "ten": "Phong thủy, sách đang tìm bản",
+   "glyph": "羅",
+   "ghi": "Sách cần cho phi tinh Huyền Không (vận bàn, sơn tinh, hướng tinh). Chưa có bản chép công khai, nên KHK chưa đọc và chưa làm phần đó.",
+   "muc": [
+    {
+     "ten": "沈氏玄空學 Thẩm Thị Huyền Không Học",
+     "phu": "Thẩm Trúc Nhưng, in 1925",
+     "ghi": "Sách quyết định cho vận 20 năm, sơn tinh, hướng tinh.",
+     "url": null
+    },
+    {
+     "ten": "地理辨正疏 Địa Lý Biện Chính Sớ",
+     "phu": "Trương Tâm Ngôn, 1827",
+     "ghi": "Có trên ctext, chưa lấy được.",
+     "url": null
+    },
+    {
+     "ten": "羅經透解 La Kinh Thấu Giải",
+     "phu": "Vương Đạo Hanh, đời Thanh",
+     "ghi": "Sách về la bàn.",
+     "url": null
+    },
+    {
+     "ten": "陽宅三要 Dương Trạch Tam Yếu",
+     "phu": "Triệu Cửu Phong, đời Thanh",
+     "ghi": null,
+     "url": null
+    },
+    {
+     "ten": "宅運新案 Trạch Vận Tân Án",
+     "phu": "Vưu Tích Âm, Thân Thính Thiền, thập niên 1930",
+     "ghi": "Coi như còn bản quyền, chỉ ghi tên.",
      "url": null
     }
    ]
