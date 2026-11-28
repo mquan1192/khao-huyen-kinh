@@ -306,7 +306,8 @@ const GLOSS_ROWS = [
   ["Phong thủy", "Trung cung", "Ô giữa của chín cung Lạc thư; sao năm vào ô này trước rồi mới bay ra tám phương.", HK],
   ["Phong thủy", "Huyền Không", "Phái phong thủy xét nhà theo vận 20 năm và sao bay (vận bàn, sơn tinh, hướng tinh). KHK chưa có sách gốc Thẩm Thị Huyền Không Học nên chưa xét.", "sổ nguồn KHK"],
   ["Phong thủy", "Kiêm hướng", "Hướng nằm sát ranh hai sơn. Thiên Ngọc Kinh nhắc tên mà không cho độ số, KHK chưa tính.", "Thiên Ngọc Kinh"],
-  ["Phong thủy", "Thước Lỗ Ban", "Thước đo cửa, mặt trước chia 8 phần Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát (mục 用門尺法). Sách không cho số đo quy ra đơn vị ngày nay, KHK chưa làm phép đo.", DT, "Môn xích"],
+  ["Phong thủy", "Thước Lỗ Ban", "Thước cửa (門尺, người sau gọi 魯班尺). Mặt trước 8 phần: Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát; mặt sau 8 phần từ Quý Nhân tới Tể Tướng, tốt xấu như mặt trước. Đo cửa, giường, đồ dùng cho rơi vào chữ tốt. Sách không cho độ dài theo đơn vị ngày nay.", DT, "Môn xích"],
+  ["Phong thủy", "Môn Quang", "Sao xem ngày làm cửa (門光星). Sách dặn làm, sửa, đặt cửa nên dùng sao này; tháng đủ đếm từ dưới lên, tháng thiếu đếm từ trên xuống.", DT, "Môn quang tinh"],
 ];
 
 // Lời thường: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số. Hiện trước, phần chú giải
@@ -609,7 +610,8 @@ const GLOSS_PLAIN = {
   "Trung cung": "Ô ở giữa trong lưới chín ô.",
   "Huyền Không": "Một phái phong thủy xét nhà theo thời vận. KHK chưa có sách gốc của phái này nên chưa xét.",
   "Kiêm hướng": "Hướng nhà nằm sát ranh giữa hai phần của la bàn. Nên đo lại ở vài chỗ.",
-  "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu. KHK chưa làm phép đo vì sách không cho số đo ngày nay.",
+  "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu; đo cửa cho rơi vào phần tốt. KHK chưa làm phép đo vì sách không cho độ dài ngày nay.",
+  "Môn Quang": "Sao dùng để chọn ngày làm hoặc sửa cửa.",
 };
 
 // Một tên có thể thuộc hai nhóm (ví dụ "Thượng nguyên" ở Kỳ Môn là 5 ngày, ở Phong thủy là 60 năm).
