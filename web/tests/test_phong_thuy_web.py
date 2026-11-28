@@ -110,9 +110,9 @@ def test_tong_hop_luu():
 
 def test_van_la_gi():
     js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
-    # Bước 4 giải thích vận bằng lời thường, ghi rõ phần suy luận; sao năm tách riêng khỏi vận 20 năm.
+    # Bước 4 giải thích vận bằng lời thường, ghi rõ vận 20 năm chỉ một sách nói thẳng; sao năm tách riêng khỏi vận 20 năm.
     assert "function ptVanLaGi(r, y, start)" in js and "ptVanLaGi(r, y, start)," in js
-    for s in ("vòng 180 năm", "mỗi phần 20 năm, gọi là một vận", "nên ghi là suy luận", "Vận đổi 20 năm một lần, sao năm đổi mỗi năm"):
+    for s in ("vòng 180 năm", "mỗi phần 20 năm, gọi là một vận", "nên KHK ghi rõ là một nguồn", "Vận đổi 20 năm một lần, sao năm đổi mỗi năm"):
         assert s in js, s
     assert 'class: "pt-nien-box"' in js
     # Trang Phong thủy tra "Thượng nguyên" theo nghĩa Tam nguyên (60 năm), không theo Kỳ Môn (5 ngày).
@@ -132,3 +132,30 @@ def test_chung_cu_va_tuc_le():
         assert s in js, s
     # Tục lệ để trong khối gập, tách khỏi "Cách sửa có trong sách"; file .md và bản in cũng ghi nhãn.
     assert 'h("details", { class: "pt-more pt-tuc" }' in js and "Tục lệ dân gian (${r.tuc_le.nhan.toLowerCase()})" in js
+
+
+def test_phi_tinh_action():
+    r = PTA.build({"action": "phi_tinh", "huong": 180, "nam": 2015})
+    assert r["ok"] and r["toa_huong"]["goi"] == "Tọa Tý hướng Ngọ" and r["van"]["so"] == 8 and len(r["cung"]) == 9
+    assert r["pham"] == "ha_thuy" and r["dem"]["ky"] >= 1
+    r = PTA.build({"action": "phi_tinh", "huong": 184, "van": 3})
+    assert r["kiem"]["dung_the"] and r["pham"] == "dao_son_dao_huong"
+    for payload, code in (({"action": "phi_tinh", "huong": 180}, "VAN_INVALID"),
+                          ({"action": "phi_tinh", "huong": 180, "van": 1, "nguoi": ["坎"]}, "FIELD_UNKNOWN")):
+        with pytest.raises(A.ApiError) as e:
+            PTA.build(payload)
+        assert e.value.code == code
+
+
+def test_phi_tinh_panel():
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    # Bước 4: ô năm xây xong lưu theo từng căn, gọi API phi_tinh với hướng của bước 2; lưới chín ô Nam ở trên.
+    assert "ptPhiTinhBox()," in js and 'action: "phi_tinh"' in js and "ptCan().xay" in js
+    assert "PT_NIEN_LAYOUT.map(cell)" in js and "ptPhiTinhSoon();" in js
+    # Có ghi nguồn một sách và đưa vào tờ tổng hợp (.md, in).
+    assert "Theo Thẩm Thị Huyền Không Học" in js and "Phi tinh (Huyền Không, theo Thẩm Thị Huyền Không Học)" in js
+    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    for t in ("Phi tinh", "Vận bàn", "Sơn tinh", "Hướng tinh", "Đáo sơn đáo hướng", "Thượng sơn hạ thủy", "Nhập tù", "Phục ngâm", "Sao thế"):
+        assert f'["Phong thủy", "{t}"' in gl and f'  "{t}": "' in gl, t
+    css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
+    assert ".pt-pt-n.vuong" in css

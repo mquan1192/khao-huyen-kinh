@@ -10,6 +10,7 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - `ngu_hanh.yaml`: bài 五行生剋訣 (quyển 676): sao du niên hành gì rơi vào phương hành gì thì sách nói sao; đủ 25 cặp hành.
 - `noi_hinh.yaml`: bảng kiểm trong nhà, 19 câu của thiên 論宅內形第八 (quyển 677): cửa và lối đi, dáng nhà, bếp, sinh hoạt.
 - `cai_tao.yaml`: 12 cách sửa có câu sách (dời cửa, ngăn riêng từng phần, dời bếp sang phương xấu, phần cao ở phương tốt, đá chắn đường đâm, lấp ao sau nhà…), mỗi cách ghi lúc nào dùng và cách hiểu cho nhà ngày nay (ghi là suy luận). Không có vật phẩm hóa giải vì sách không nói.
+- `huyen_khong.yaml`: phi tinh Huyền Không theo *Thẩm Thị Huyền Không Học* (沈氏玄空學, mã `tttkh`): vận 20 năm, vận bàn, sơn tinh, hướng tinh, thuận nghịch theo nguyên long, sao thế khi kiêm hướng từ 3° trở lên, các cách đáo sơn đáo hướng, thượng sơn hạ thủy, phục ngâm, phản ngâm, nhập tù. Mỗi quy tắc ghi quyển, mục, câu Hán và nghĩa. Đã so với bảng lập sẵn trong sách: hạ quái 216/216 dòng, khởi tinh 428/432 nửa bàn (4 chỗ sách chép sai, ghi trong `knowledge/tests/data/`).
 - `xem_nha` (trong công cụ): gộp người ở, hướng nhà, chỗ cửa, bếp, phòng ngủ, thế đất, trong nhà thành một danh sách điều sách nói tốt, kỵ, tùy lúc, kèm cách sửa. Không cộng điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
@@ -21,6 +22,7 @@ python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (20
 python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
 python knowledge/tools/phong_thuy.py --bo-tri 坎       # người cung Khảm: cửa Đông Nam là Sinh Khí…
 python knowledge/tools/phong_thuy.py --ngu-hanh 坎     # tám phương: sao hành gì vào phương hành gì
+python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 180, "nam": 2015}'   # Tọa Tý hướng Ngọ, vận 8
 python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'
 ```
 
@@ -32,6 +34,7 @@ python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180,
   - Tam nguyên 180 năm, mỗi nguyên 60 năm; Giáp Tý 1504 và 1684 là Thượng nguyên (*Dương Trạch Thập Thư*, xkbf quyển 8), khớp với mô-đun Bát Trạch.
   - Năm đổi ở Lập Xuân (xkbf, *Ngọc Hạp Ký*; sách nói gián tiếp).
   - Sao năm bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn (xkbf quyển 8, *Ngọc Hạp Ký*).
-- **Còn suy luận**: mỗi vận 20 năm. Kho sách đã đọc chưa có câu nào nói thẳng; kết quả ghi rõ điểm này.
+- **Vận 20 năm**: theo *Thẩm Thị Huyền Không Học* quyển 4 (玄空浅说) và quyển 5. Chỉ một sách nói thẳng, kết quả ghi rõ là một nguồn.
 - **Thước Lỗ Ban**: chưa làm. Lỗ Ban Kinh (魯班經) chưa có bản chép công khai; các số đo thước ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) và tên cung chưa tìm được sách gốc, các trang mạng ghi khác nhau.
-- **Để bước sau**: vận bàn, sơn tinh, hướng tinh, nguyên long, âm dương Huyền Không, kiêm hướng, thế quái. Kho chưa có sách nói thẳng, và ba điểm nguyên long, âm dương, thế quái các sách đã đọc còn lệch nhau. Chờ tìm được *Thẩm Thị Huyền Không Học* (沈氏玄空學) rồi chốt theo quy tắc trùng nhiều sách nhất.
+- **Phi tinh là một phái**: nguyên long, âm dương, sao thế theo riêng *Thẩm Thị Huyền Không Học*. Âm dương 24 sơn khớp *Thiên Ngọc Kinh* ở 10/24 sơn; các phái khác chia khác, KHK không trộn. Ngưỡng 3° dùng sao thế lấy từ lời Thân Thính Thiền chép ở quyển 5.
+- **Chưa làm**: thành môn (城門), thủy pháp, sao năm và sao tháng chồng lên bàn nhà, mệnh quái. Sách có nói nhưng cần xét nước và đường thật quanh nhà.

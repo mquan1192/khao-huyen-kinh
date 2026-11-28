@@ -1,4 +1,4 @@
-"""Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch) bay cửu cung. Chỉ là khung tra cứu, không chấm nhà.
+"""Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà.
 
     python knowledge/tools/phong_thuy.py --check
     python knowledge/tools/phong_thuy.py --huong 172.5        # độ la bàn của hướng nhà (mặt nhà nhìn ra)
@@ -6,6 +6,7 @@
     python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao   # bảng kiểm thế đất quanh nhà
     python knowledge/tools/phong_thuy.py --bo-tri 坎           # sách dặn bố trí nhà thế nào cho người cung Khảm
     python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'   # gộp các bước cho một căn
+    python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 180, "nam": 2015}'   # Huyền Không: vận bàn, sơn tinh, hướng tinh
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -33,9 +34,9 @@ YUAN = (("上元", "Thượng nguyên"), ("中元", "Trung nguyên"), ("下元",
 VAN_YEARS = 20  # 60 năm một nguyên chia ba vận (xem ghi chú VAN_NOTE)
 YUAN_NOTE = ("Tam nguyên 180 năm, mỗi nguyên 60 năm; Giáp Tý 1684 là Thượng nguyên (xkbf quyển 8, dttt quyển 675), "
              "nên 1864 và 2044 cũng là Thượng nguyên.")
-VAN_NOTE = ("Mỗi nguyên chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh. "
-            "(Suy luận từ dữ liệu hiện có: kho sách đã đọc chưa có câu nào nói vận 20 năm; "
-            "cách chia này theo các sách Huyền Không đời sau, chờ Thẩm Thị Huyền Không Học.)")
+VAN_NOTE = ("Mỗi nguyên chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh, theo Thẩm Thị Huyền Không Học "
+            "(tttkh quyển 4: \"又分为三运，每运二十年…如同治三年甲子交上元\"). Một sách nói thẳng; các sách khác KHK đã đọc "
+            "chỉ nói tam nguyên 60 năm.")
 YEAR_NOTE = ("Năm phong thủy đổi ở Lập Xuân, không ở Tết: xkbf và yhj gọi Lập Xuân là lúc \"新舊歲官交承\". "
              "Sinh hay làm việc giữa Tết và Lập Xuân thì tính theo năm cũ. Sách nói gián tiếp, 2 sách đồng ý, 0 sách khác.")
 NIEN_NOTE = ("Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn "
@@ -146,6 +147,187 @@ def nien_tinh(year: int) -> dict[str, Any]:
     cung = [{"cung": c, "vi": CUNG_VI[c], "phuong": CUNG_PHUONG[c], "so": (s - 1 + i) % 9 + 1,
              "sao": NINE_STAR[(s - 1 + i) % 9]} for i, c in enumerate(LUO_PATH)]
     return {"so": s, "sao": NINE_STAR[s - 1], "cung": cung}
+
+
+# ---------- Huyền Không phi tinh theo Thẩm Thị Huyền Không Học (tttkh), dữ liệu ở huyen_khong.yaml ----------
+# Số Lạc thư của chín cung; ba sơn của một cung theo thứ tự vòng là địa, thiên, nhân nguyên (Nhâm Tý Quý, Sửu Cấn Dần…).
+LUO_NUM = {"坎": 1, "坤": 2, "震": 3, "巽": 4, "中": 5, "乾": 6, "兌": 7, "艮": 8, "離": 9}
+NUM_LUO = {v: k for k, v in LUO_NUM.items()}
+NGUYEN_POS = ("dia", "thien", "nhan")
+PHAM = {"dao_son_dao_huong": "当旺", "thuong_son_ha_thuy": "上山下水", "thuong_son": "上山", "ha_thuy": "下水"}
+
+
+def load_huyen_khong() -> dict:
+    return _yaml("huyen_khong.yaml")
+
+
+def _hk_tables() -> tuple[dict[int, str], dict[str, tuple[int, int]], set[str], dict[str, int]]:
+    """Ba sơn của mỗi cung (theo số Lạc thư), vị trí của mỗi sơn, các sơn dương, sao thế của mỗi sơn."""
+    son = load_son()
+    pal: dict[int, str] = {}
+    for i in range(0, 24, 3):
+        pal[LUO_NUM[son[i]["que"]]] = "".join(s["han"] for s in son[i:i + 3])
+    loc = {c: (n, k) for n, chars in pal.items() for k, c in enumerate(chars)}
+    hk = load_huyen_khong()
+    duong = set("".join(hk["nguyen_long"][x]["duong"] for x in ("thien", "nhan", "dia")))
+    return pal, loc, duong, hk["the_quai_sao"]["sao"]
+
+
+def _bay(center: int, thuan: bool) -> dict[int, int]:
+    """Số ở ô giữa rồi bay thuận (giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn) hoặc nghịch: cung số n nhận số nào."""
+    return {n: (center - 1 + (n - 5 if thuan else 5 - n)) % 9 + 1 for n in range(1, 10)}
+
+
+def _ban(van: int, son: str, the: bool) -> dict[str, Any]:
+    """Vận bàn và hai bàn sao cho nhà tọa `son`, xây ở vận `van`. `the`: dùng sao thế (thế quái) khi kiêm hướng."""
+    pal, loc, duong, the_sao = _hk_tables()
+    n, k = loc[son]
+    hn = 10 - n
+    huong = pal[hn][k]
+    van_ban = _bay(van, True)
+    out: dict[str, Any] = {"son": son, "huong": huong, "cung_son": n, "cung_huong": hn, "van_ban": van_ban}
+    for name, pn, ch in (("son_tinh", n, son), ("huong_tinh", hn, huong)):
+        den = van_ban[pn]
+        # Số 5 không có phương: thuận nghịch xét theo chính sơn hay hướng của nhà, và không có sao thế.
+        ref = ch if den == 5 else pal[den][k]
+        vao = the_sao[ref] if the and den != 5 else den
+        thuan = ref in duong
+        out[name] = {"den": den, "vao": vao, "di": "thuan" if thuan else "nghich", "theo": ref,
+                     "doi": vao != den, "ban": _bay(vao, thuan)}
+    s, h = out["son_tinh"]["ban"], out["huong_tinh"]["ban"]
+    up, down = h[n] == van, s[hn] == van  # hướng tinh vượng ra sau lưng: thượng sơn; sơn tinh vượng ra trước mặt: hạ thủy
+    out["pham"] = ("dao_son_dao_huong" if s[n] == van and h[hn] == van else
+                   "thuong_son_ha_thuy" if up and down else "thuong_son" if up else "ha_thuy" if down else None)
+    fu = [x for x in ("son_tinh", "huong_tinh") if out[x]["vao"] == 5 and out[x]["di"] == "thuan"]
+    out["phuc_ngam"] = fu
+    out["phan_ngam"] = van == 5 and son in load_huyen_khong()["phan_ngam_van5"]
+    hv = out["huong_tinh"]["vao"]
+    out["nhap_tu"] = None if hv == 5 else {"van": hv, "sau": ((hv - van) % 9) * VAN_YEARS}
+    return out
+
+
+def _kiem(toa: dict) -> dict[str, Any] | None:
+    """Tọa lệch khỏi giữa sơn: lệch sang sơn kề cùng quái cùng âm dương thì kiêm được; khác âm dương là sai (差錯);
+    sang quái khác là ra khỏi quái (出卦). Xét theo tọa, vì hướng đối 180 độ nên lệch như nhau."""
+    _, loc, duong, _ = _hk_tables()
+    ke = toa["ke"]["han"]
+    if loc[ke][0] != loc[toa["han"]][0]:
+        loai = "xuat_quai"
+    elif (ke in duong) != (toa["han"] in duong):
+        loai = "sai_am_duong"
+    else:
+        loai = "kiem_duoc"
+    return {"lech": abs(toa["lech"]), "ke": toa["ke"], "loai": loai}
+
+
+def _hk_rule(hk: dict, rid: str) -> dict[str, Any]:
+    r = next(x for x in hk["quy_tac"] if x["id"] == rid)
+    return {k: r[k] for k in ("id", "ten", "han", "dich", "quyen", "muc")}
+
+
+def phi_tinh(p: Any) -> dict[str, Any]:
+    """Phi tinh Huyền Không cho một căn: vận bàn, sơn tinh, hướng tinh, cách phạm theo Thẩm thị.
+
+    p: {"huong": độ la bàn của hướng nhà, "nam": năm xây xong hoặc sửa lớn} hoặc {"huong", "van": 1–9}.
+    "the": "tu_dong" (mặc định: lệch từ 3 độ thì dùng thế quái), "co" hoặc "khong".
+    """
+    if not isinstance(p, dict):
+        raise PhongThuyError("INPUT_INVALID", "đầu vào là một object")
+    extra = set(p) - {"huong", "nam", "van", "the"}
+    if extra:
+        raise PhongThuyError("FIELD_UNKNOWN", "trường không dùng: " + ", ".join(sorted(extra)))
+    hk = load_huyen_khong()
+    th = toa_huong(p.get("huong"))
+    if (p.get("nam") is None) == (p.get("van") is None):
+        raise PhongThuyError("VAN_INVALID", "cho một trong hai: nam (năm xây xong hoặc sửa lớn) hoặc van (1–9)")
+    if p.get("nam") is not None:
+        vo = van_of(p["nam"])
+        van = vo["van"]["so"]
+        van_info = {"so": van, "sao": NINE_STAR[van - 1], "tu": vo["van"]["tu"], "den": vo["van"]["den"], "nam": p["nam"]}
+    else:
+        van = p["van"]
+        if isinstance(van, bool) or not isinstance(van, int) or not 1 <= van <= 9:
+            raise PhongThuyError("VAN_INVALID", "van là số nguyên 1–9")
+        van_info = {"so": van, "sao": NINE_STAR[van - 1]}
+    the = p.get("the", "tu_dong")
+    if the not in ("tu_dong", "co", "khong"):
+        raise PhongThuyError("THE_INVALID", "the là tu_dong, co hoặc khong")
+    toa = th["toa"]
+    kiem = _kiem(toa)
+    dung_the = the == "co" or (the == "tu_dong" and kiem["lech"] >= hk["nguong_the_do"])
+    ha = _ban(van, toa["han"], False)
+    b = _ban(van, toa["han"], True) if dung_the else ha
+    sn, hn = b["cung_son"], b["cung_huong"]
+    cung = []
+    for g in LUO_PATH:
+        n = LUO_NUM[g]
+        cung.append({"cung": g, "vi": CUNG_VI[g], "phuong": CUNG_PHUONG[g], "so": n, "van": b["van_ban"][n],
+                     "son": b["son_tinh"]["ban"][n], "huong": b["huong_tinh"]["ban"][n],
+                     "la": "son" if n == sn else "huong" if n == hn else None})
+    cach: list[dict[str, Any]] = []
+
+    def add(rid: str, loai: str, giai: str) -> None:
+        cach.append({**_hk_rule(hk, rid), "loai": loai, "giai": giai})
+
+    vs = NINE_STAR[van - 1]
+    if b["pham"] == "dao_son_dao_huong":
+        add("dao_son_dao_huong", "tot", f"Sao {vs} (sao mạnh của vận {van}) của bàn sơn nằm sau lưng nhà, của bàn hướng nằm "
+            "trước mặt nhà, đúng chỗ. Sách gọi là đáo sơn đáo hướng, cách đặt hướng tốt.")
+    elif b["pham"] == "thuong_son_ha_thuy":
+        add("ky_thuong_son", "ky", f"Sao {vs} của bàn sơn chạy ra trước mặt nhà, của bàn hướng chạy ra sau lưng: đổi chỗ "
+            "cho nhau. Sách gọi là thượng sơn hạ thủy, cách đặt hướng kỵ nhất.")
+    elif b["pham"] == "ha_thuy":
+        add("dao_son_dao_huong", "ky", f"Cả hai sao {vs} đều nằm trước mặt nhà; sao của bàn sơn lẽ ra ở sau lưng. Sách ghi "
+            "là phạm hạ thủy (犯下水).")
+    elif b["pham"] == "thuong_son":
+        add("dao_son_dao_huong", "ky", f"Cả hai sao {vs} đều nằm sau lưng nhà; sao của bàn hướng lẽ ra ở trước mặt. Sách "
+            "ghi là phạm thượng sơn (犯上山).")
+    for x in b["phuc_ngam"]:
+        add("phuc_ngam", "ky", f"Bàn {'sơn' if x == 'son_tinh' else 'hướng'} có số 5 vào giữa và đi thuận, nên ô nào cũng "
+            "gặp lại đúng số của mình. Sách gọi là phục ngâm, họa nặng hơn thượng sơn hạ thủy.")
+    if b["phan_ngam"]:
+        add("phan_ngam_5", "ky", "Vận 5 và nhà nằm trên trục Đông Bắc, Tây Nam: sách ghi phạm phản ngâm, kèm thượng sơn "
+            "hạ thủy.")
+    nt = b["nhap_tu"]
+    if nt:
+        tu = van_info.get("tu")
+        nam_tu = tu + nt["sau"] if tu is not None else None
+        when = f", tức khoảng năm {nam_tu}" if nam_tu else ""
+        luc = (f"ngay trong vận {van} lúc xây" if not nt["sau"] else
+               f"tới vận {nt['van']}{when} (sau {nt['sau']} năm tính từ đầu vận xây)")
+        add("nhap_tu", "ghi", f"Bàn hướng có số {nt['van']} ở giữa, nên {luc}, sách nói nhà nhập tù, khí suy. Có cửa "
+            "hoặc nước ở phương đối diện thì sách nói có thể không tù.")
+        nt = {**nt, "nam": nam_tu}
+    else:
+        add("nhap_tu", "ghi", "Bàn hướng có số 5 ở giữa; sách nói số 5 vào giữa thì không nhập tù.")
+    if dung_the:
+        doi = [("sơn" if x == "son_tinh" else "hướng") for x in ("son_tinh", "huong_tinh") if b[x]["doi"]]
+        add("the_quai", "ghi", (f"Hướng lệch {kiem['lech']}° khỏi giữa sơn, nên dùng sao thế. Bàn {' và '.join(doi)} "
+                                "đổi số vào giữa." if doi else
+                                f"Hướng lệch {kiem['lech']}° khỏi giữa sơn, nên xét sao thế; ở nhà này sao thế trùng số cũ, bàn không đổi."))
+    if kiem["lech"] >= hk["nguong_the_do"] and kiem["loai"] != "kiem_duoc":
+        add("kiem_sai", "ky", ("Hướng lệch sang sơn " + kiem["ke"]["vi"] + (" khác quái" if kiem["loai"] == "xuat_quai"
+                               else " khác âm dương") + ". Sách gọi là " + ("ra khỏi quái (出卦)" if kiem["loai"] == "xuat_quai"
+                               else "sai âm dương (差錯)") + " và dặn nên tránh."))
+    the_out = None
+    if dung_the:
+        the_out = {x: {k: b[x][k] for k in ("den", "vao", "di", "theo", "doi")} for x in ("son_tinh", "huong_tinh")}
+    return {"ok": True, "schema": SCHEMA, "toa_huong": {k: th[k] for k in ("goi", "huong", "toa")},
+            "van": van_info, "kiem": {**kiem, "dung_the": dung_the},
+            "son_tinh": {k: ha["son_tinh"][k] for k in ("den", "vao", "di", "theo")},
+            "huong_tinh": {k: ha["huong_tinh"][k] for k in ("den", "vao", "di", "theo")},
+            "the_quai": the_out, "cung": cung, "pham": b["pham"], "nhap_tu": nt,
+            "cach": cach, "dem": {k: sum(1 for c in cach if c["loai"] == k) for k in ("tot", "ky", "ghi")},
+            "ghi_chu": [
+                "Theo Thẩm Thị Huyền Không Học (沈氏玄空學), một sách, một phái. Các sách trước không nói rõ cách lập bàn, "
+                "nên KHK không đếm được đa số sách. Phép tính khớp bảng lập sẵn 216 dòng của chính sách.",
+                "Vận lấy theo năm xây xong hoặc năm sửa lớn của căn nhà: sách ghi mỗi căn theo vận lúc xây, sửa (修造). "
+                "Chung cư lấy năm tòa nhà xây xong. (Suy luận từ dữ liệu hiện có: sách không nói về chung cư, cũng không "
+                "nói về năm dọn vào.)",
+                "Hướng đo như ở bước 2. Lệch khỏi giữa sơn từ 3 độ thì dùng sao thế (phần phụ của 申聽禪 trong sách; "
+                "Thẩm thị nói lệch ba bốn phân).",
+                "Sách còn xét nước, cửa, đường đi ở từng phương với sao (城門, 零正); KHK chưa làm phần này.",
+                "KHK chỉ kể điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu."]}
 
 
 LOAI_THE_DAT = {"cat": "Sách nói tốt", "hung": "Sách nói kỵ", "ghi": "Sách nói tùy lúc"}
@@ -422,7 +604,7 @@ def xem_nha(p: Any) -> dict[str, Any]:
             "nguoi": [{"cung": c, "vi": CUNG_VI[c], "nhom": bt["cung"][c]["nhom"]} for c in nguoi],
             "cua": cua, "bep": bep, "phong": phong, "muc": muc, "dem": dem, "cai_tao": sua,
             "tuc_le": {"nhan": tl["nhan"], "muc": tuc}, "lay": lay, "doi_chieu": doi_chieu,
-            "ghi_chu": ["Xét theo Bát Trạch của Dương Trạch Thập Thư (dttt). Phái Huyền Không xét khác, KHK chưa có sách gốc.",
+            "ghi_chu": ["Xét theo Bát Trạch của Dương Trạch Thập Thư (dttt). Phái Huyền Không xét khác: xem phi tinh ở bước 4 (Thẩm Thị Huyền Không Học).",
                         "Cửa mặc định ở mặt tiền, tức cùng phương với hướng nhà; cửa ở chỗ khác thì chọn lại phương của cửa.",
                         *(["Đang tính theo ban công: coi ban công là chỗ đón nắng gió thay cho cửa. Sách không nói về chung cư; "
                            "đây là cách hiểu cho nhà ngày nay. (Suy luận từ dữ liệu hiện có.)"] if lay == "ban_cong" else []),
@@ -521,6 +703,35 @@ def _validate_ngu_hanh_cai_tao(nguon: dict[str, dict]) -> list[str]:
     return errs
 
 
+def _validate_huyen_khong(nguon: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    hk = load_huyen_khong()
+    if hk["nguon"] not in nguon:
+        errs.append(f"huyen_khong: nguồn {hk['nguon']} không có trong nguon.yaml")
+    pal, loc, duong, the_sao = _hk_tables()
+    nl = hk["nguyen_long"]
+    seen = "".join(nl[x][y] for x in ("thien", "nhan", "dia") for y in ("am", "duong"))
+    if sorted(seen) != sorted(s["han"] for s in load_son()):
+        errs.append("huyen_khong: nguyen_long phải chia đủ 24 sơn, mỗi sơn một lần")
+    for x, pos in (("dia", 0), ("thien", 1), ("nhan", 2)):
+        if set(nl[x]["am"] + nl[x]["duong"]) != {chars[pos] for chars in pal.values()}:
+            errs.append(f"huyen_khong: {x} nguyên phải là sơn thứ {pos + 1} của mỗi cung")
+    if set(the_sao) != set(loc) or any(v not in (1, 2, 6, 7, 9) for v in the_sao.values()):
+        errs.append("huyen_khong: the_quai_sao phải đủ 24 sơn, sao là 1, 2, 6, 7, 9")
+    # Sách: 24 sơn có 13 chữ dùng được sao thế (sao thế khác số cung của chính sơn đó), 11 chữ không.
+    if sum(1 for c, v in the_sao.items() if v != loc[c][0]) != 13:
+        errs.append("huyen_khong: số sơn có sao thế khác số cung phải là 13 (論起星)")
+    ids = {r["id"] for r in hk["quy_tac"]}
+    for need in ("van_20", "van_ban", "phi_tinh", "dao_son_dao_huong", "ky_thuong_son", "nhap_tu", "phuc_ngam",
+                 "phan_ngam_5", "the_quai", "kiem_sai", "nguong_do"):
+        if need not in ids:
+            errs.append(f"huyen_khong: thiếu quy tắc {need}")
+    for r in hk["quy_tac"]:
+        if not all(r.get(k) for k in ("id", "ten", "han", "dich", "quyen", "muc")):
+            errs.append(f"huyen_khong: quy tắc {r.get('id')} thiếu trường")
+    return errs
+
+
 def validate() -> list[str]:
     errs: list[str] = []
     nguon = load_nguon()
@@ -555,7 +766,8 @@ def validate() -> list[str]:
             errs.append(f"the_dat: mục {m['id']} thiếu trường hoặc sai nhóm, loại")
     errs += _validate_bo_tri(nguon)
     errs += _validate_ngu_hanh_cai_tao(nguon)
-    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj"):
+    errs += _validate_huyen_khong(nguon)
+    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj", "tttkh"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
     return errs
@@ -570,6 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--bo-tri", help="cung mệnh, một chữ trong 乾坎艮震巽離坤兌")
     p.add_argument("--ngu-hanh", help="cung mệnh: ngũ hành sao và phương")
     p.add_argument("--xem-nha", help="JSON: nguoi, huong, cua, bep, phong, the_dat, noi_hinh, ban_cong")
+    p.add_argument("--phi-tinh", help='JSON: {"huong": 172, "nam": 2015} hoặc {"huong": 172, "van": 8}; "the": tu_dong|co|khong')
     a = p.parse_args(argv)
     try:
         if a.check:
@@ -588,6 +801,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.xem_nha is not None:
             print(json.dumps(xem_nha(json.loads(a.xem_nha)), ensure_ascii=False, indent=1))
+            return 0
+        if a.phi_tinh is not None:
+            print(json.dumps(phi_tinh(json.loads(a.phi_tinh)), ensure_ascii=False, indent=1))
             return 0
         if a.bo_tri is not None:
             print(json.dumps(bo_tri(a.bo_tri), ensure_ascii=False, indent=1))
