@@ -48,6 +48,7 @@ const HELP = {
     "Kim vàng chỉ hướng (mặt nhà), nửa kim đứt chỉ tọa (lưng nhà). Độ sát ranh hai sơn thì đo lại vài chỗ.",
     "Vận năm: gõ năm để xem năm đó thuộc nguyên nào, vận mấy, và chín cung của sao năm.",
     "Theo tuổi: gõ năm sinh âm lịch, chọn Nam hoặc Nữ để xem tám hướng theo Bát Trạch.",
+    "Thế đất: bấm những điều đúng với quanh nhà mình để xem sách xưa nói gì. Trang chỉ đếm câu sách, không chấm điểm.",
   ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",

@@ -55,3 +55,16 @@ def test_page_wiring():
     # Hướng theo tuổi dùng lại API Bát Trạch đang chạy.
     assert 'api("api/bat-trach", { year: y, gender: gioi })' in js and "renderBatTrach(r)" in js
     assert '"phong-thuy": ["Cách dùng"' in (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+
+
+def test_the_dat_counts_only():
+    r = PTA.build({"action": "the_dat", "chon": ["thanh_long", "bach_ho", "chu_tuoc", "huyen_vu", "truoc_cao"]})
+    assert r["dem"] == {"cat": 4, "hung": 1, "ghi": 0} and r["du_tu_linh"] and len(r["muc"]) == 37
+    assert "diem" not in r and any("không cộng thành điểm" in x for x in r["ghi_chu"])
+    for payload, code in [({"action": "the_dat", "chon": "x"}, "CHON_INVALID"), ({"action": "the_dat", "chon": ["x"]}, "CHON_UNKNOWN")]:
+        with pytest.raises(A.ApiError) as e:
+            PTA.build(payload)
+        assert e.value.code == code
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    # Lựa chọn thế đất chỉ lưu trên máy, không gửi lên máy chủ.
+    assert 'api("api/phong-thuy", { action: "the_dat" })' in js and 'ptSet("dat"' in js

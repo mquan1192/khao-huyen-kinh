@@ -3,6 +3,7 @@
     {"action": "toa_huong", "huong": 172.5}   → sơn của hướng và tọa, độ lệch khỏi tâm sơn
     {"action": "van", "nam": 2026}            → Tam nguyên, vận, sao chủ vận
     {"action": "son"}                         → 24 sơn (để vẽ vòng la bàn)
+    {"action": "the_dat", "chon": ["thanh_long"]} → bảng kiểm thế đất quanh nhà theo sách, đếm câu khớp
 
 Chỉ là khung tra cứu, không chấm nhà. Dữ liệu và phép tính ở knowledge/tools/phong_thuy.py.
 """
@@ -21,7 +22,7 @@ _spec = importlib.util.spec_from_file_location("khk_phong_thuy", A.REPO / "knowl
 PT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PT)
 
-FIELDS = {"toa_huong": {"huong"}, "van": {"nam"}, "son": set()}
+FIELDS = {"toa_huong": {"huong"}, "van": {"nam"}, "son": set(), "the_dat": {"chon"}}
 
 
 def build(payload: Any, run: Any = None) -> dict[str, Any]:
@@ -29,7 +30,7 @@ def build(payload: Any, run: Any = None) -> dict[str, Any]:
         raise A.ApiError(400, "INPUT_NOT_OBJECT", "thân yêu cầu phải là một JSON object")
     action = payload.get("action")
     if action not in FIELDS:
-        raise A.ApiError(422, "ACTION_UNKNOWN", "action là toa_huong, van hoặc son")
+        raise A.ApiError(422, "ACTION_UNKNOWN", "action là toa_huong, van, son hoặc the_dat")
     extra = set(payload) - FIELDS[action] - {"action"}
     if extra:
         raise A.ApiError(422, "FIELD_UNKNOWN", "trường không dùng: " + ", ".join(sorted(extra)))
@@ -37,6 +38,8 @@ def build(payload: Any, run: Any = None) -> dict[str, Any]:
         if action == "son":
             return {"ok": True, "schema": PT.SCHEMA,
                     "son": [{k: s[k] for k in ("han", "vi", "tam", "que", "que_vi")} for s in PT.load_son()]}
+        if action == "the_dat":
+            return PT.the_dat(payload.get("chon"))
         if action == "toa_huong":
             return PT.toa_huong(payload.get("huong"))
         return PT.van_of(payload.get("nam"))

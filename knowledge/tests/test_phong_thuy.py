@@ -80,3 +80,15 @@ def test_bad_year():
     with pytest.raises(P.PhongThuyError) as e:
         P.van_of(1400)
     assert e.value.code == "YEAR_OUT_OF_RANGE"
+
+
+def test_the_dat_from_dttt():
+    d = P.load_the_dat()
+    assert d["nguon"] == "dttt" and d["quyen"] == 675 and d["muc_sach"] == "論宅外形第一"
+    han = {m["id"]: m["han"] for m in d["muc"]}
+    # Bốn phía theo nguyên văn 「凡宅，左有流水，謂之青龍；右有長道，謂之白虎；前有汙池，謂之朱雀；後有丘陵，謂之元武，為最貴地」.
+    assert [han[k] for k in ("thanh_long", "bach_ho", "chu_tuoc", "huyen_vu")] == [
+        "左有流水，謂之青龍", "右有長道，謂之白虎", "前有汙池，謂之朱雀", "後有丘陵，謂之元武"]
+    assert all(m["loai"] in P.LOAI_THE_DAT for m in d["muc"])
+    r = P.the_dat(["phai_thap", "dong_tay_dai"])
+    assert r["dem"] == {"cat": 0, "hung": 1, "ghi": 1} and not r["du_tu_linh"]

@@ -4,11 +4,11 @@
 "use strict";
 
 const PT_KEY = "khk.pt.";               // + tab, huong, nam, sinh, gioi
-const PT_TAB = [["toa", "Tọa hướng"], ["van", "Vận năm"], ["tuoi", "Theo tuổi"]];
+const PT_TAB = [["toa", "Tọa hướng"], ["van", "Vận năm"], ["tuoi", "Theo tuổi"], ["dat", "Thế đất"]];
 const PT_SVG = "http://www.w3.org/2000/svg";
 const PT_VAN_YEARS = 20;
 const PT_SAO = ["Nhất Bạch", "Nhị Hắc", "Tam Bích", "Tứ Lục", "Ngũ Hoàng", "Lục Bạch", "Thất Xích", "Bát Bạch", "Cửu Tử"];
-let ptSon = null, ptTimer = 0;
+let ptSon = null, ptTimer = 0, ptDat = null;
 
 const ptGet = (k, d) => store.get(PT_KEY + k) || d;
 const ptSet = (k, v) => store.set(PT_KEY + k, String(v));
@@ -39,7 +39,7 @@ async function ptHome() {
   const show = (k) => {
     ptSet("tab", k);
     for (const b of tabs.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
-    pane.replaceChildren(k === "van" ? ptVan() : k === "tuoi" ? ptTuoi() : ptToa());
+    pane.replaceChildren(k === "van" ? ptVan() : k === "tuoi" ? ptTuoi() : k === "dat" ? ptDatView() : ptToa());
     postHeight();
   };
   for (const [k, t] of PT_TAB) tabs.append(h("button", { type: "button", role: "tab", "data-k": k, onclick: () => show(k) }, t));
@@ -212,6 +212,45 @@ function ptNien(n) {
       h("span", { class: "pt-cung-p" }, g === "中" ? "Giữa" : `${c.phuong} · ${c.vi}`),
       h("b", { class: "serif" }, String(c.so)), h("small", {}, c.sao));
   }));
+}
+
+// Thế đất: bảng kiểm theo Dương Trạch Thập Thư. Người dùng bấm những điều đúng với nhà mình; trang chỉ đếm câu sách khớp.
+// Lựa chọn chỉ lưu trên máy này (khk.pt.dat).
+function ptDatView() {
+  const box = h("div", { class: "pt-dat" }, loading());
+  const draw = (d) => {
+    let chon = new Set((ptGet("dat", "") || "").split(",").filter((x) => d.muc.some((m) => m.id === x)));
+    const sum = h("div", { class: "pt-dat-sum", "aria-live": "polite" });
+    const paint = () => {
+      ptSet("dat", [...chon].join(","));
+      const hit = d.muc.filter((m) => chon.has(m.id));
+      const n = (k) => hit.filter((m) => m.loai === k).length;
+      const tl = d.muc.filter((m) => m.nhom === "tu_linh");
+      sum.replaceChildren(...[
+        h("span", { class: "pt-dat-n cat" }, h("b", {}, String(n("cat"))), "câu sách nói tốt"),
+        h("span", { class: "pt-dat-n hung" }, h("b", {}, String(n("hung"))), "câu sách nói kỵ"),
+        n("ghi") ? h("span", { class: "pt-dat-n ghi" }, h("b", {}, String(n("ghi"))), "câu tùy lúc") : null,
+        tl.every((m) => chon.has(m.id)) ? h("span", { class: "pt-dat-tl" }, "Đủ bốn phía: sách gọi là đất quý nhất") : null].filter(Boolean));
+      for (const b of box.querySelectorAll(".pt-dat-item")) b.setAttribute("aria-pressed", String(chon.has(b.dataset.id)));
+    };
+    const item = (m) => h("button", { type: "button", class: `pt-dat-item ${m.loai}`, "data-id": m.id, "aria-pressed": "false",
+      onclick: () => { if (chon.has(m.id)) chon.delete(m.id); else chon.add(m.id); paint(); } },
+      h("span", { class: "pt-dat-viec" }, m.viec),
+      h("span", { class: "pt-dat-sach" }, h("small", { class: "pt-dat-tag" }, d.loai[m.loai]), h("span", { lang: "zh-Hant", class: "pt-dat-han" }, m.han)),
+      h("small", { class: "pt-dat-dich" }, m.dich));
+    const groups = d.nhom.map((g) => h("section", { class: "pt-dat-g" }, h("h3", { class: "serif" }, g.ten), g.ghi ? h("p", { class: "hint" }, g.ghi) : null,
+      h("div", { class: "pt-dat-list" }, d.muc.filter((m) => m.nhom === g.key).map(item))));
+    box.replaceChildren(
+      h("p", { class: "hint" }, "Bấm những điều đúng với nhà mình. Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính."),
+      ...groups, sum,
+      h("div", { class: "pt-dat-foot" }, h("button", { type: "button", class: "pt-dat-clear", onclick: () => { chon = new Set(); paint(); } }, "Bỏ chọn hết")),
+      ptNotes(d.ghi_chu) || "");
+    paint();
+    postHeight();
+  };
+  if (ptDat) draw(ptDat);
+  else api("api/phong-thuy", { action: "the_dat" }).then((r) => { if (!r.ok) return showError(box, r); ptDat = r; draw(r); });
+  return box;
 }
 
 // Ghi chú của công cụ: tách phần đánh dấu (Suy luận…) / (Giả định…) cho dễ thấy.
