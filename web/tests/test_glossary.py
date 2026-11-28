@@ -46,8 +46,12 @@ def test_rows_and_lookup():
         group, term, definition, src = row[:4]
         assert group and term and len(definition) >= 10 and src, row
         assert len(definition) <= 260, term  # chú giải phải gọn
-        keys += [k.lower() for k in [term, *row[4:]]]
-    assert len(keys) == len(set(keys)), "trùng thuật ngữ hoặc tên khác"
+        keys += [(group, k.lower()) for k in [term, *row[4:]]]
+    # Trong một nhóm không trùng tên. Khác nhóm thì được (trang chọn theo data-gloss-group), nhưng chỉ những tên đã duyệt.
+    assert len(keys) == len(set(keys)), "trùng thuật ngữ hoặc tên khác trong một nhóm"
+    from collections import Counter
+    cross = sorted(k for k, n in Counter(k for _, k in keys).items() if n > 1)
+    assert cross == ["hạ nguyên", "thượng nguyên", "trung nguyên"], cross
     found = data["found"]
     assert found["không có thuật ngữ này"] is None
     for q in ask[:-1]:

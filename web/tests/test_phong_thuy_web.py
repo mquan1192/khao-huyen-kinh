@@ -104,3 +104,16 @@ def test_tong_hop_luu():
     assert "body.pt-printing > *:not(.pt-print) { display: none !important; }" in css
     # Lời nhắc giới hạn đi kèm cả file và bản in.
     assert js.count("không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu") >= 2
+
+
+def test_van_la_gi():
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    # Bước 4 giải thích vận bằng lời thường, ghi rõ phần suy luận; sao năm tách riêng khỏi vận 20 năm.
+    assert "function ptVanLaGi(r, y, start)" in js and "ptVanLaGi(r, y, start)," in js
+    for s in ("vòng 180 năm", "mỗi phần 20 năm, gọi là một vận", "nên ghi là suy luận", "Vận đổi 20 năm một lần, sao năm đổi mỗi năm"):
+        assert s in js, s
+    assert 'class: "pt-nien-box"' in js
+    # Trang Phong thủy tra "Thượng nguyên" theo nghĩa Tam nguyên (60 năm), không theo Kỳ Môn (5 ngày).
+    assert '"data-gloss-group": "Phong thủy"' in js
+    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    assert "function glossPick(key, el)" in gl and "glossPick(m[1].toLowerCase(), host)" in gl

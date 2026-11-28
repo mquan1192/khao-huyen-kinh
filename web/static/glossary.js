@@ -300,7 +300,7 @@ const GLOSS_ROWS = [
   ["Phong thủy", "Tương sinh", "Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim, Kim sinh Thủy, Thủy sinh Mộc.", UH],
   ["Phong thủy", "Tương khắc", "Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc.", UH],
   ["Phong thủy", "Sao sinh phương", "Bài 五行生剋訣: so hành của sao với hành của phương nó rơi vào. Sinh nhau phần nhiều tốt, khắc nhau phần nhiều xấu; vài ca sách nói riêng.", DT, "Phương sinh sao", "Sao khắc phương", "Phương khắc sao", "Cùng hành"],
-  ["Phong thủy", "Tam nguyên", "Vòng 180 năm chia ba nguyên, mỗi nguyên 60 năm (một vòng Giáp Tý): Thượng, Trung, Hạ nguyên. 1864 và 2044 mở Thượng nguyên.", HK, "Tam Nguyên Cửu Vận"],
+  ["Phong thủy", "Tam nguyên", "Vòng 180 năm chia ba nguyên, mỗi nguyên 60 năm (một vòng Giáp Tý): Thượng, Trung, Hạ nguyên. 1864 và 2044 mở Thượng nguyên.", HK, "Tam Nguyên Cửu Vận", "Thượng nguyên", "Trung nguyên", "Hạ nguyên"],
   ["Phong thủy", "Vận", "Mỗi nguyên chia ba vận, mỗi vận 20 năm, cả vòng 9 vận. Cách chia 20 năm theo sách Huyền Không đời sau, KHK ghi là suy luận. Vận 9: 2024–2043.", HK, "Cửu vận", "Vận 9"],
   ["Phong thủy", "Sao năm", "Chín sao Nhất Bạch tới Cửu Tử. Mỗi năm một sao vào giữa rồi bay thuận chín cung theo Lạc thư; đổi sao ở Lập Xuân.", HK, "Tử Bạch", "Nhất Bạch", "Nhị Hắc", "Tam Bích", "Tứ Lục", "Ngũ Hoàng", "Lục Bạch", "Thất Xích", "Bát Bạch", "Cửu Tử"],
   ["Phong thủy", "Trung cung", "Ô giữa của chín cung Lạc thư; sao năm vào ô này trước rồi mới bay ra tám phương.", HK],
@@ -612,17 +612,29 @@ const GLOSS_PLAIN = {
   "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu. KHK chưa làm phép đo vì sách không cho số đo ngày nay.",
 };
 
-const GLOSS = new Map();
+// Một tên có thể thuộc hai nhóm (ví dụ "Thượng nguyên" ở Kỳ Môn là 5 ngày, ở Phong thủy là 60 năm).
+// GLOSS giữ mục đầu tiên; GLOSS_ALL giữ hết để chọn theo nhóm của trang (thuộc tính data-gloss-group).
+const GLOSS = new Map(), GLOSS_ALL = new Map();
 for (const [group, term, def, src, ...alias] of GLOSS_ROWS) {
   const e = { group, term, def, src, plain: GLOSS_PLAIN[term] || def };
-  for (const k of [term, ...alias]) GLOSS.set(k.toLowerCase(), e);
+  for (const k of [term, ...alias]) {
+    const key = k.toLowerCase();
+    if (!GLOSS.has(key)) GLOSS.set(key, e);
+    GLOSS_ALL.set(key, [...(GLOSS_ALL.get(key) || []), e]);
+  }
 }
-function glossFind(text) {
+function glossPick(key, el) {
+  const all = GLOSS_ALL.get(key);
+  if (!all) return null;
+  const g = el && el.closest && el.closest("[data-gloss-group]");
+  return (g && all.find((e) => e.group === g.dataset.glossGroup)) || all[0];
+}
+function glossFind(text, el) {
   const t = (text || "").replace(/\s+/g, " ").trim().toLowerCase();
   if (!t) return null;
-  if (GLOSS.has(t)) return GLOSS.get(t);
+  if (GLOSS.has(t)) return glossPick(t, el);
   const head = t.split(/ · | – |: |\(/)[0].trim();
-  return GLOSS.get(head) || null;
+  return GLOSS.has(head) ? glossPick(head, el) : null;
 }
 
 // Gắn ⓘ (nay là gạch chấm dưới chữ): các chỗ là thuật ngữ (đầu cung, nhãn trụ, thập thần, cửa, nhãn lịch…).
@@ -682,7 +694,7 @@ function glossScan(host, seen) {
     let m, last = 0;
     const frag = document.createDocumentFragment();
     while ((m = re.exec(text))) {
-      const e = GLOSS.get(m[1].toLowerCase());
+      const e = glossPick(m[1].toLowerCase(), host);
       if (!e || seen.has(e.term)) continue;
       seen.add(e.term);
       frag.append(text.slice(last, m.index));
@@ -696,7 +708,7 @@ function glossAttach(root) {
   root = root || document;
   for (const el of root.querySelectorAll(GLOSS_SPOTS.join(","))) {
     if (el.classList.contains("gl-t") || el.closest(".gl-pop, button, a, summary")) continue;
-    let e = glossFind(el.dataset.gloss || glossText(el)); // data-gloss: chỗ gọi chỉ định sẵn mục cần tra
+    let e = glossFind(el.dataset.gloss || glossText(el), el); // data-gloss: chỗ gọi chỉ định sẵn mục cần tra
     if (el.matches(".tuvi ul.main li, .tuvi .aux > span, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
     if (e) glossMark(el, e);
   }
@@ -743,7 +755,8 @@ function glossBody(pop, e, host) {
   const rel = [];
   const re = glossRe(); re.lastIndex = 0;
   for (const m of `${e.plain} ${e.def}`.matchAll(re)) {
-    const x = GLOSS.get(m[1].toLowerCase());
+    const all = GLOSS_ALL.get(m[1].toLowerCase()) || [];
+    const x = all.find((y) => y.group === e.group) || all[0]; // tên trùng hai nhóm: lấy mục cùng nhóm
     if (x && x.term !== e.term && !rel.includes(x)) rel.push(x);
   }
   if (rel.length) {
