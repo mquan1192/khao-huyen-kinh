@@ -647,3 +647,37 @@ body.embed .hero { display: none; }
   .dict-group dd { margin-bottom: 16px; }
 }
 @media (forced-colors: active) { .seal { forced-color-adjust: none; } }
+
+/* ---------- Tra nghĩa: chạm thẳng vào chữ, tấm trượt từ đáy trên điện thoại, nút 典 liệt kê từ trên trang ---------- */
+.gl-short { display: block; margin: 2px 0 6px; color: var(--muted); font-size: calc(13.5px * var(--fs)); line-height: 1.45; font-weight: 400; }
+.gl-pop .gl-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; padding-right: 28px; }
+.gl-pop .gl-top strong { margin: 0; }
+.gl-back { all: unset; cursor: pointer; color: var(--gold); font-size: calc(14px * var(--fs)); }
+.gl-back:focus-visible, .gl-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.gl-ctx { padding: 8px 10px; border-radius: 10px; background: var(--card); color: var(--ink); }
+.gl-ctx b { color: var(--gold); font-weight: 600; margin-right: 4px; }
+.gl-rel { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.gl-rel .chip, .gl-terms .chip { cursor: pointer; border: 1px solid var(--line-soft); background: var(--card); color: var(--ink); }
+.gl-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 74vh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 26px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; transition: transform .18s ease; }
+@media (min-width: 721px) { .gl-sheet { left: 50%; right: auto; width: min(560px, calc(100vw - 48px)); transform: translateX(-50%); bottom: 24px; border-radius: 22px; } }
+.gl-grip { position: absolute; top: 9px; left: 50%; width: 42px; height: 4px; margin-left: -21px; border-radius: 4px; background: var(--line); }
+.gl-x { all: unset; position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; color: var(--muted); font-size: calc(22px * var(--fs)); line-height: 1; }
+.gl-seg { display: inline-flex; gap: 4px; padding: 3px; margin: 10px 0 18px; border-radius: 12px; border: 1px solid var(--line-soft); background: var(--card); }
+.gl-seg button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 9px; color: var(--muted); font-size: calc(14px * var(--fs)); }
+.gl-seg button[aria-pressed="true"] { color: var(--gold); background: var(--card-2); }
+.gl-seg button:focus-visible { outline: 2px solid var(--gold); }
+.gl-terms { display: grid; grid-template-columns: max-content 1fr; gap: 12px 14px; margin: 0; align-items: baseline; }
+.gl-terms dd { margin: 0; color: var(--muted); }
+@media (max-width: 480px) { .gl-terms { grid-template-columns: 1fr; gap: 4px; } .gl-terms dd { margin-bottom: 10px; } }
+.gloss-fab { all: unset; box-sizing: border-box; position: fixed; z-index: 60; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 52px; height: 52px;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: var(--gold); background: var(--card-2); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.gloss-fab .serif { font-size: calc(24px * var(--fs)); line-height: 1; }
+.gloss-fab .gloss-n { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px;
+  background: var(--gold); color: var(--gold-ink); font: 600 12px/20px system-ui, sans-serif; text-align: center; }
+.gloss-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.gloss-fab[hidden] { display: none; }
+@media print { .gloss-fab, .gl-pop { display: none !important; } }
+/* Chừa chỗ cho nút 典 để không che dòng cuối trang. */
+body:has(#gloss-fab:not([hidden])) main { padding-bottom: 88px; }

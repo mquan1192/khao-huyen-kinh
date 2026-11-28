@@ -1,10 +1,11 @@
-/* Chú giải ⓘ: một câu ngắn cho mỗi thuật ngữ, chạm mới hiện, không thêm chữ lên trang.
+/* Chú giải: một câu ngắn cho mỗi thuật ngữ. Thuật ngữ có gạch chấm dưới chữ, chạm vào chữ để xem nghĩa.
    Chỉ giải nghĩa thuật ngữ (là gì, tính thế nào), không phán cát hung. Nguồn: tên sách trong sổ nguồn KHK.
    Tự gắn ⓘ vào các chỗ có thuật ngữ sau mỗi lần vẽ kết quả; trang #tu-dien liệt kê toàn bộ. */
 "use strict";
 
 const SV = "Tử Vi Đẩu Số Tân Biên (sách Việt)";
 const TM = "Tam Mệnh Thông Hội";
+const DT = "Dương Trạch Thập Thư";
 const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK = "Hiệp Kỷ Biện Phương Thư",
   MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
 
@@ -271,6 +272,41 @@ const GLOSS_ROWS = [
   ["Chọn ngày", "Hoang Ốc", "Đếm tuổi mụ trên 6 cung (10 tuổi ở cung 1); phạm Tam Địa Sát, Ngũ Thọ Tử, Lục Hoang Ốc thì tránh làm nhà.", TV],
   ["Chọn ngày", "Tam Tai", "Ba năm liên tiếp theo nhóm tam hợp của tuổi (ví dụ Thân Tý Thìn gặp năm Dần, Mão, Thìn).", TV],
   ["Chọn ngày", "Tục lệ Việt", "Các tục dân gian Việt khi chọn năm làm việc lớn, không có trong sách cổ Trung Hoa mà KHK dùng.", TV],
+  // ----- Phong thủy -----
+  ["Phong thủy", "Phong thủy", "Môn xét nơi ở theo hướng nhà, thế đất quanh nhà, bố trí trong nhà và thời vận. KHK theo Dương Trạch Thập Thư (nhà ở) và Hiệp Kỷ Biện Phương Thư (la bàn, tam nguyên).", DT],
+  ["Phong thủy", "Dương trạch", "Dương trạch là nhà của người sống, âm trạch là mộ phần. KHK chỉ xét dương trạch; âm trạch chỉ có văn khấn và thẻ tri thức.", DT, "Âm trạch"],
+  ["Phong thủy", "La bàn", "Đĩa chia nhiều vòng quanh kim nam châm. Vòng 24 sơn dùng để đọc tọa hướng; sách dặn định hướng đọc ở vòng Chính châm.", HK, "La kinh"],
+  ["Phong thủy", "24 sơn", "Vòng tròn chia 24 phần đều nhau, mỗi phần 15°, gọi tên theo can, chi và quái (Nhâm, Tý, Quý, Sửu…). Tý ở giữa chính Bắc.", HK, "Hai mươi bốn sơn", "Sơn"],
+  ["Phong thủy", "Tọa hướng", "Tọa là phía lưng nhà, hướng là phía mặt nhà nhìn ra; hai phía đối nhau 180°. Gọi theo tên sơn, ví dụ Tọa Tý hướng Ngọ.", HK, "Tọa"],
+  ["Phong thủy", "Chính châm", "Vòng 24 sơn chính trên la bàn (正針). Sách dặn định hướng dùng vòng này; vòng Trung châm và Phùng châm lệch nửa sơn, dùng việc khác.", HK],
+  ["Phong thủy", "Cung mệnh", "Quái của một người, tính từ năm sinh âm lịch và nam hay nữ (sách gọi 福元, phúc nguyên). Từ cung này khởi ra sao của tám phương.", DT, "Phúc nguyên", "Mệnh quái"],
+  ["Phong thủy", "Du niên", "Bài khởi tám sao cho tám phương từ cung mệnh: Sinh Khí, Thiên Ất, Diên Niên, Phục Vị là tốt; Họa Hại, Lục Sát, Ngũ Quỷ, Tuyệt Mệnh là xấu.", DT, "Đại Du Niên"],
+  ["Phong thủy", "Sinh Khí", "Sao tốt trong tám sao du niên, ứng Tham Lang, hành Mộc. Sách dặn phương sao tốt để mở cửa, đi lối và ở.", DT],
+  ["Phong thủy", "Thiên Ất (Bát Trạch)", "Sao tốt trong tám sao du niên, ứng Cự Môn, hành Thổ. Sách Việt hay gọi là Thiên Y.", DT, "Thiên Ất"],
+  ["Phong thủy", "Diên Niên", "Sao tốt trong tám sao du niên, ứng Vũ Khúc, hành Kim.", DT],
+  ["Phong thủy", "Phục Vị", "Phương trùng với chính cung mệnh, ứng Phụ Bật, hành Mộc. Sách xếp vào phương tốt và gọi cửa ở đây là cửa Phúc Đức (福德門).", DT],
+  ["Phong thủy", "Họa Hại", "Sao xấu trong tám sao du niên, ứng Lộc Tồn, hành Thổ. Sách dặn phương sao xấu để đặt cối xay, chuồng, bếp.", DT],
+  ["Phong thủy", "Lục Sát", "Sao xấu trong tám sao du niên, ứng Văn Khúc, hành Thủy.", DT],
+  ["Phong thủy", "Ngũ Quỷ", "Sao xấu trong tám sao du niên, ứng Liêm Trinh, hành Hỏa.", DT],
+  ["Phong thủy", "Tuyệt Mệnh", "Sao xấu trong tám sao du niên, ứng Phá Quân, hành Kim.", DT],
+  ["Phong thủy", "Tứ linh", "Bốn phía quanh nhà theo sách: trái có nước chảy là Thanh Long, phải có đường dài là Bạch Hổ, trước có ao là Chu Tước, sau có gò là Huyền Vũ. Đủ bốn là đất quý nhất.", DT, "Chu Tước"],
+  ["Phong thủy", "Loan đầu", "Phép xét hình thế đất, nước, đường đi quanh nhà. KHK làm thành bảng kiểm theo câu sách, chỉ đếm câu khớp.", DT, "Thế đất"],
+  ["Phong thủy", "Nội hình", "Hình thế bên trong nhà: cửa, lối đi, dáng nhà, chỗ đặt bếp (thiên 論宅內形 của Dương Trạch Thập Thư).", DT],
+  ["Phong thủy", "Minh đường (nhà)", "Khoảng trống sáng sủa trước cửa nhà. Sách dặn đừng dựng thêm nhà che trước cửa làm hỏng minh đường.", DT],
+  ["Phong thủy", "Xuyên tâm sát", "Cửa và lối đi đâm thẳng xuyên qua nhà (穿心殺). Sách xếp vào kỵ.", DT],
+  ["Phong thủy", "Tiệt lộ phân phòng", "Trong nhà có tường ngăn và mở cửa trên tường đó thì phần bên trong tính lại từ cửa đó (截路分房). Sách gọi là phép quan trọng nhất.", DT, "Ngăn riêng"],
+  ["Phong thủy", "Hỏa am", "Tên sách gọi bếp (火唵). Sách dặn bếp chỉ đặt ở phương xấu, không đặt ở phương tốt.", DT],
+  ["Phong thủy", "Cửa Quỷ", "Sách dặn không mở cửa đúng sơn Cấn (giữa phía Đông Bắc); phép khác gọi chỗ đó là cửa Quỷ (鬼門).", DT, "Quỷ môn"],
+  ["Phong thủy", "Tương sinh", "Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim, Kim sinh Thủy, Thủy sinh Mộc.", UH],
+  ["Phong thủy", "Tương khắc", "Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc.", UH],
+  ["Phong thủy", "Sao sinh phương", "Bài 五行生剋訣: so hành của sao với hành của phương nó rơi vào. Sinh nhau phần nhiều tốt, khắc nhau phần nhiều xấu; vài ca sách nói riêng.", DT, "Phương sinh sao", "Sao khắc phương", "Phương khắc sao", "Cùng hành"],
+  ["Phong thủy", "Tam nguyên", "Vòng 180 năm chia ba nguyên, mỗi nguyên 60 năm (một vòng Giáp Tý): Thượng, Trung, Hạ nguyên. 1864 và 2044 mở Thượng nguyên.", HK, "Tam Nguyên Cửu Vận"],
+  ["Phong thủy", "Vận", "Mỗi nguyên chia ba vận, mỗi vận 20 năm, cả vòng 9 vận. Cách chia 20 năm theo sách Huyền Không đời sau, KHK ghi là suy luận. Vận 9: 2024–2043.", HK, "Cửu vận", "Vận 9"],
+  ["Phong thủy", "Sao năm", "Chín sao Nhất Bạch tới Cửu Tử. Mỗi năm một sao vào giữa rồi bay thuận chín cung theo Lạc thư; đổi sao ở Lập Xuân.", HK, "Tử Bạch", "Nhất Bạch", "Nhị Hắc", "Tam Bích", "Tứ Lục", "Ngũ Hoàng", "Lục Bạch", "Thất Xích", "Bát Bạch", "Cửu Tử"],
+  ["Phong thủy", "Trung cung", "Ô giữa của chín cung Lạc thư; sao năm vào ô này trước rồi mới bay ra tám phương.", HK],
+  ["Phong thủy", "Huyền Không", "Phái phong thủy xét nhà theo vận 20 năm và sao bay (vận bàn, sơn tinh, hướng tinh). KHK chưa có sách gốc Thẩm Thị Huyền Không Học nên chưa xét.", "sổ nguồn KHK"],
+  ["Phong thủy", "Kiêm hướng", "Hướng nằm sát ranh hai sơn. Thiên Ngọc Kinh nhắc tên mà không cho độ số, KHK chưa tính.", "Thiên Ngọc Kinh"],
+  ["Phong thủy", "Thước Lỗ Ban", "Thước đo cửa, mặt trước chia 8 phần Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát (mục 用門尺法). Sách không cho số đo quy ra đơn vị ngày nay, KHK chưa làm phép đo.", DT, "Môn xích"],
 ];
 
 // Lời thường: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số. Hiện trước, phần chú giải
@@ -539,6 +575,41 @@ const GLOSS_PLAIN = {
   "Hoang Ốc": "Tục tính tuổi mụ để biết năm nên tránh làm nhà.",
   "Tam Tai": "Tục dân gian: ba năm liền tính theo tuổi, như tuổi Thân, Tý, Thìn gặp năm Dần, Mão, Thìn.",
   "Tục lệ Việt": "Các tục dân gian Việt khi chọn năm làm việc lớn. Sách cổ Trung Hoa mà KHK dùng không có các tục này.",
+  // Phong thủy
+  "Phong thủy": "Cách người xưa xét nhà ở: hướng nhà, đất quanh nhà, bố trí trong nhà và thời vận.",
+  "Dương trạch": "Dương trạch là nhà ở của người sống. Âm trạch là mộ phần.",
+  "La bàn": "Đồ đo hướng. Ứng dụng la bàn trên điện thoại cũng cho ra số độ.",
+  "24 sơn": "La bàn chia 24 phần bằng nhau, mỗi phần 15 độ, mỗi phần có một tên như Tý, Ngọ.",
+  "Tọa hướng": "Tọa là phía sau lưng nhà, hướng là phía mặt nhà nhìn ra. Hai phía đối nhau.",
+  "Chính châm": "Vòng chính trên la bàn, dùng để đọc hướng nhà.",
+  "Cung mệnh": "Một trong tám quẻ, tính từ năm sinh và nam hay nữ. Cho biết phương nào hợp với người đó.",
+  "Du niên": "Cách gắn tám sao tốt xấu cho tám phương, tính từ cung mệnh của người.",
+  "Sinh Khí": "Sao tốt. Phương có sao này hợp để mở cửa và ở.",
+  "Thiên Ất (Bát Trạch)": "Sao tốt, sách Việt hay gọi là Thiên Y.",
+  "Diên Niên": "Sao tốt, ứng sao Vũ Khúc.",
+  "Phục Vị": "Phương trùng với cung mệnh của người. Sách xếp vào phương tốt.",
+  "Họa Hại": "Sao xấu. Sách dặn phương sao xấu để đặt bếp, cối xay, chuồng.",
+  "Lục Sát": "Sao xấu, ứng sao Văn Khúc. Phương sao xấu sách dặn để đặt chỗ phụ.",
+  "Ngũ Quỷ": "Sao xấu, ứng sao Liêm Trinh. Phương sao xấu sách dặn để đặt chỗ phụ.",
+  "Tuyệt Mệnh": "Sao xấu, ứng sao Phá Quân. Phương sao xấu sách dặn để đặt chỗ phụ.",
+  "Tứ linh": "Bốn phía quanh nhà: trái, phải, trước, sau. Sách nói đủ cả bốn là đất quý nhất.",
+  "Loan đầu": "Xét hình đất, nước, đường đi quanh nhà.",
+  "Nội hình": "Hình thế bên trong nhà: cửa, lối đi, dáng nhà, chỗ đặt bếp.",
+  "Minh đường (nhà)": "Khoảng trống sáng sủa trước cửa nhà.",
+  "Xuyên tâm sát": "Cửa trước và cửa sau thẳng một đường xuyên qua nhà. Sách xếp vào kỵ.",
+  "Tiệt lộ phân phòng": "Ngăn nhà bằng tường và mở cửa riêng, thì phần bên trong được xét riêng từ cửa đó.",
+  "Hỏa am": "Tên sách gọi bếp. Sách dặn đặt bếp ở phương xấu, không đặt ở phương tốt.",
+  "Cửa Quỷ": "Đúng giữa phía Đông Bắc. Sách dặn không mở cửa ngay chỗ này.",
+  "Tương sinh": "Hành này nuôi hành kia: cây cháy thành lửa, lửa thành tro đất, đất chứa kim, kim tụ nước, nước nuôi cây.",
+  "Tương khắc": "Hành này chế hành kia: rễ cây xuyên đất, đất ngăn nước, nước dập lửa, lửa nung kim, dao chặt cây.",
+  "Sao sinh phương": "So hành của sao với hành của phương. Sinh nhau thường tốt, khắc nhau thường xấu.",
+  "Tam nguyên": "Vòng 180 năm, gồm ba chặng 60 năm: Thượng, Trung, Hạ nguyên.",
+  "Vận": "Một chặng 20 năm trong vòng 180 năm. Hiện là vận 9, từ 2024 đến 2043.",
+  "Sao năm": "Mỗi năm một trong chín sao vào giữa nhà, tám sao kia rải ra tám phương. Đổi sao ở Lập Xuân.",
+  "Trung cung": "Ô ở giữa trong lưới chín ô.",
+  "Huyền Không": "Một phái phong thủy xét nhà theo thời vận. KHK chưa có sách gốc của phái này nên chưa xét.",
+  "Kiêm hướng": "Hướng nhà nằm sát ranh giữa hai phần của la bàn. Nên đo lại ở vài chỗ.",
+  "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu. KHK chưa làm phép đo vì sách không cho số đo ngày nay.",
 };
 
 const GLOSS = new Map();
@@ -554,13 +625,13 @@ function glossFind(text) {
   return GLOSS.get(head) || null;
 }
 
-// Gắn ⓘ: chỉ ở các chỗ là thuật ngữ (đầu cung, nhãn trụ, thập thần, cửa, nhãn lịch…), không quét cả trang.
+// Gắn ⓘ (nay là gạch chấm dưới chữ): các chỗ là thuật ngữ (đầu cung, nhãn trụ, thập thần, cửa, nhãn lịch…).
 const GLOSS_SPOTS = [
   ".cung-head b", ".tuvi ul.main li", ".pillar .lbl", ".pillar .god", ".divider", ".qimen .door", ".qimen .cung-head b",
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
   ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]", ".lv-day .badge",
-  ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]",
+  ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]", ".pt [data-gloss]",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
@@ -570,74 +641,229 @@ function glossText(el) {
   }
   return "";
 }
-// Chỗ dày chữ (ô cung, trụ, chip): chạm thẳng vào thuật ngữ, không thêm nút "i" cho đỡ rối.
-const GLOSS_INLINE = ".bt [data-gloss], .pc [data-gloss], .tuvi .aux > span, .lv-day .badge, .tuvi .minor span, .tuvi .rings span, .cung-head .tk, .cung-head b, .tuvi ul.main li, .pillar .lbl, .pillar .god, .qimen .door, .hex small, .cn-day .chip, .chip small, .dayun .step small, .hn-mai-chips .chip";
+// Mọi chỗ thuật ngữ đều chạm thẳng vào chữ (gạch chấm mảnh bên dưới), không còn nút "i" riêng.
+// Đoạn văn có data-gloss-scan: tự tìm thuật ngữ trong câu và gạch chân lần xuất hiện đầu của mỗi thuật ngữ.
+const GLOSS_DENSE = ".tuvi, .pillars, .qimen, .cn-grid, .lv-grid, .hex, .pt-ring, .pt-nien";
+let GLOSS_RE = null;
+function glossRe() {
+  if (GLOSS_RE) return GLOSS_RE;
+  // Chỉ tự tìm tên có từ hai chữ trở lên: tên một chữ (Mệnh, Sinh, Vận…) dễ khớp nhầm, chỉ tra qua data-gloss.
+  // Tên có ngoặc (ví dụ "Thiên Ất (Bát Trạch)") cũng chỉ tra qua data-gloss.
+  const keys = [...GLOSS.keys()].filter((k) => !k.includes("(") && k.includes(" "))
+    .sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  GLOSS_RE = new RegExp(`(?<![\\p{L}\\p{N}])(${keys.join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  return GLOSS_RE;
+}
+function glossMark(el, e) {
+  if (el.classList.contains("gl-t")) return;
+  el.classList.add("gl-t"); el.tabIndex = 0; el.setAttribute("role", "button");
+  el.setAttribute("aria-expanded", "false"); el.dataset.term = e.term.toLowerCase();
+  glossShort(el, e);
+}
+// Chế độ "Kèm nghĩa": một dòng nghĩa nhỏ ngay dưới thuật ngữ (trừ chỗ dày chữ như ô lá số, trụ, lưới lịch).
+function glossShort(el, e) {
+  const has = el.nextElementSibling && el.nextElementSibling.classList.contains("gl-short");
+  const want = document.documentElement.dataset.gloss === "kem" && !el.closest(GLOSS_DENSE + ", .gl-pop, .gl-short, summary, h1, h2");
+  if (want && !has) {
+    const s = document.createElement("span"); s.className = "gl-short"; s.setAttribute("aria-hidden", "true");
+    s.textContent = e.plain.split(/(?<=\.)\s/)[0];
+    el.after(s);
+  } else if (!want && has) el.nextElementSibling.remove();
+}
+function glossScan(host, seen) {
+  const re = glossRe();
+  const walk = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, { acceptNode: (n) =>
+    n.parentElement.closest(".gl-t, .gl-short, button, a, summary, input, textarea, select, .hanzi, [lang='zh-Hant'], svg") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) nodes.push(n);
+  for (const n of nodes) {
+    const text = n.textContent;
+    re.lastIndex = 0;
+    let m, last = 0;
+    const frag = document.createDocumentFragment();
+    while ((m = re.exec(text))) {
+      const e = GLOSS.get(m[1].toLowerCase());
+      if (!e || seen.has(e.term)) continue;
+      seen.add(e.term);
+      frag.append(text.slice(last, m.index));
+      const sp = document.createElement("span"); sp.textContent = m[1]; glossMark(sp, e);
+      frag.append(sp); last = m.index + m[1].length;
+    }
+    if (last) { frag.append(text.slice(last)); n.replaceWith(frag); }
+  }
+}
 function glossAttach(root) {
-  for (const el of (root || document).querySelectorAll(GLOSS_SPOTS.join(","))) {
-    if (el.classList.contains("gl-t") || el.querySelector(":scope > .gl") || el.closest(".gl-pop, button, a, summary")) continue;
+  root = root || document;
+  for (const el of root.querySelectorAll(GLOSS_SPOTS.join(","))) {
+    if (el.classList.contains("gl-t") || el.closest(".gl-pop, button, a, summary")) continue;
     let e = glossFind(el.dataset.gloss || glossText(el)); // data-gloss: chỗ gọi chỉ định sẵn mục cần tra
     if (el.matches(".tuvi ul.main li, .tuvi .aux > span, .tuvi .minor span, .tuvi .rings span")) e = glossFind(glossText(el).trim() + " (sao)") || e;
-    if (!e) continue;
-    if (el.matches(GLOSS_INLINE)) {
-      if (el.closest(".gl-t")) continue;
-      el.classList.add("gl-t"); el.tabIndex = 0; el.setAttribute("role", "button");
-      el.setAttribute("aria-expanded", "false"); el.dataset.term = e.term.toLowerCase();
-      continue;
-    }
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "gl"; b.textContent = "i";
-    b.setAttribute("aria-label", `Giải thích: ${e.term}`); b.setAttribute("aria-expanded", "false");
-    b.dataset.term = e.term.toLowerCase();
-    el.append(" ", b);
+    if (e) glossMark(el, e);
   }
+  for (const host of root.querySelectorAll("[data-gloss-scan]")) {
+    if (host.dataset.glossDone) continue;
+    host.dataset.glossDone = "1";
+    glossScan(host, new Set([...host.querySelectorAll(".gl-t")].map((x) => (GLOSS.get(x.dataset.term) || {}).term)));
+  }
+  glossFab();
 }
 
+// Thẻ nghĩa. Màn hẹp: tấm kính trượt lên từ đáy, kéo xuống để đóng. Màn rộng: thẻ nổi cạnh chữ.
+// Ba tầng: nghĩa một câu; "Ở đây" (data-ctx của chỗ đang xem, nếu có); chi tiết và nguồn. Thuật ngữ nhắc tới trong thẻ
+// cũng chạm được, có nút quay lại.
 let glossPop = null;
-// Thẻ rộng theo cỡ chữ đang chọn (nút "Aa"), để chữ to không làm thẻ quá dài.
+// Thẻ rộng theo cỡ chữ đang chọn (cụm nút chữ), để chữ to không làm thẻ quá dài.
 function glossScale() { return { to: 1.15, "rat-to": 1.3 }[document.documentElement.dataset.text] || 1; }
-function glossClose() { if (glossPop) { glossPop.btn.setAttribute("aria-expanded", "false"); glossPop.el.remove(); glossPop = null; } }
-function glossOpen(btn) {
-  const e = GLOSS.get(btn.dataset.term);
-  if (!e) return;
-  if (glossPop && glossPop.btn === btn) return glossClose();
-  glossClose();
-  const el = document.createElement("div");
-  el.className = "gl-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", e.term);
-  const t = document.createElement("strong"); t.className = "serif"; t.textContent = e.term.replace(/ \((sao|Bát Tự|thần)\)$/, "");
-  const d = document.createElement("p"); d.className = "gl-plain"; d.textContent = e.plain;
-  let more = null;
-  if (e.def !== e.plain) {
-    more = document.createElement("details"); more.className = "gl-more";
-    const sum = document.createElement("summary"); sum.textContent = "Xem chi tiết";
-    const md = document.createElement("p"); md.textContent = e.def;
-    more.append(sum, md);
-  }
-  const s = document.createElement("small"); s.textContent = `Nguồn: ${e.src}`;
-  // Thuật ngữ có kèm chữ Hán: thêm một dòng âm đọc và nghĩa từng chữ (han.js).
-  const host = btn.classList.contains("gl") ? btn.parentElement : btn;
-  const hz = typeof hanLine === "function" && host ? hanLine((host.querySelector(".han") || host).textContent) : null;
-  el.append(t, d, ...(more ? [more] : []), ...(hz ? [hz] : []), s);
-  if (typeof hanClose === "function") hanClose();
-  document.body.append(el);
-  const r = btn.getBoundingClientRect(), w = Math.min(Math.round(320 * glossScale()), window.innerWidth - 24);
-  el.style.width = w + "px";
-  el.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + window.scrollX + "px";
-  const below = r.bottom + 8 + el.offsetHeight < window.innerHeight;
-  el.style.top = (below ? r.bottom + 8 : r.top - el.offsetHeight - 8) + window.scrollY + "px";
-  btn.setAttribute("aria-expanded", "true");
-  glossPop = { el, btn };
+const glossNarrow = () => window.matchMedia("(max-width: 720px)").matches;
+function glossClose() {
+  if (!glossPop) return;
+  if (glossPop.btn) glossPop.btn.setAttribute("aria-expanded", "false");
+  glossPop.el.remove(); glossPop = null;
 }
+function glossEl(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+function glossBody(pop, e, host) {
+  const top = glossEl("div", "gl-top");
+  if (pop.stack.length) {
+    const back = glossEl("button", "gl-back", "‹ " + pop.stack[pop.stack.length - 1].term.replace(/ \((.*)\)$/, ""));
+    back.type = "button"; back.setAttribute("aria-label", "Quay lại");
+    back.onclick = () => { const prev = pop.stack.pop(); glossBody(pop, prev, null); };
+    top.append(back);
+  }
+  const t = glossEl("strong", "serif", e.term.replace(/ \((sao|Bát Tự|thần|Bát Trạch|nhà)\)$/, ""));
+  top.append(t);
+  const kids = [top, glossEl("p", "gl-plain", e.plain)];
+  const ctx = host && host.closest && host.closest("[data-ctx]");
+  if (ctx && ctx.dataset.ctx) { const c = glossEl("p", "gl-ctx"); c.append(glossEl("b", null, "Ở đây "), ctx.dataset.ctx); kids.push(c); }
+  if (e.def !== e.plain) {
+    const more = glossEl("details", "gl-more");
+    more.append(glossEl("summary", null, "Xem chi tiết"), glossEl("p", null, e.def));
+    kids.push(more);
+  }
+  // Thuật ngữ liên quan có trong lời giải: chạm để xem tiếp.
+  const rel = [];
+  const re = glossRe(); re.lastIndex = 0;
+  for (const m of `${e.plain} ${e.def}`.matchAll(re)) {
+    const x = GLOSS.get(m[1].toLowerCase());
+    if (x && x.term !== e.term && !rel.includes(x)) rel.push(x);
+  }
+  if (rel.length) {
+    const r = glossEl("div", "gl-rel");
+    for (const x of rel.slice(0, 6)) {
+      const b = glossEl("button", "chip", x.term.replace(/ \((.*)\)$/, "")); b.type = "button";
+      b.onclick = () => { pop.stack.push(pop.e); glossBody(pop, x, null); };
+      r.append(b);
+    }
+    kids.push(r);
+  }
+  const hz = typeof hanLine === "function" && host ? hanLine((host.querySelector(".han") || host).textContent) : null;
+  if (hz) kids.push(hz);
+  kids.push(glossEl("small", null, `Nguồn: ${e.src}`));
+  pop.e = e;
+  pop.body.replaceChildren(...kids);
+  pop.el.setAttribute("aria-label", e.term);
+}
+function glossOpen(btn, entry) {
+  const e = entry || GLOSS.get(btn && btn.dataset.term);
+  if (!e) return;
+  if (glossPop && btn && glossPop.btn === btn) return glossClose();
+  glossClose();
+  if (typeof hanClose === "function") hanClose();
+  const sheet = glossNarrow() || !btn;
+  const el = glossEl("div", "gl-pop" + (sheet ? " gl-sheet" : ""));
+  el.setAttribute("role", "dialog");
+  const body = glossEl("div", "gl-body");
+  if (sheet) {
+    const grip = glossEl("span", "gl-grip"); grip.setAttribute("aria-hidden", "true");
+    const x = glossEl("button", "gl-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Đóng");
+    x.onclick = glossClose;
+    el.append(grip, x);
+  }
+  el.append(body);
+  glossPop = { el, btn, body, stack: [], e };
+  glossBody(glossPop, e, btn);
+  document.body.append(el);
+  if (sheet) {
+    // Kéo tấm xuống quá 70px thì đóng.
+    let y0 = null;
+    el.addEventListener("touchstart", (ev) => { y0 = el.scrollTop <= 0 ? ev.touches[0].clientY : null; }, { passive: true });
+    el.addEventListener("touchmove", (ev) => { if (y0 != null) el.style.transform = `translateY(${Math.max(0, ev.touches[0].clientY - y0)}px)`; }, { passive: true });
+    el.addEventListener("touchend", (ev) => {
+      if (y0 != null && ev.changedTouches[0].clientY - y0 > 70) glossClose(); else el.style.transform = "";
+      y0 = null;
+    });
+  } else {
+    const r = btn.getBoundingClientRect(), w = Math.min(Math.round(340 * glossScale()), window.innerWidth - 24);
+    el.style.width = w + "px";
+    el.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + window.scrollX + "px";
+    const below = r.bottom + 8 + el.offsetHeight < window.innerHeight;
+    el.style.top = (below ? r.bottom + 8 : r.top - el.offsetHeight - 8) + window.scrollY + "px";
+  }
+  if (btn) btn.setAttribute("aria-expanded", "true");
+}
+
+// Nút nổi "典": mở danh sách thuật ngữ có trên trang đang xem, kèm cụm hai nút Gọn / Kèm nghĩa.
+const GLOSS_MODE_KEY = "khk.gloss";
+function glossMode(m) {
+  const root = document.documentElement;
+  if (m) { root.dataset.gloss = m; try { localStorage.setItem(GLOSS_MODE_KEY, m); } catch (_) { /* máy chặn lưu */ } }
+  else { try { root.dataset.gloss = localStorage.getItem(GLOSS_MODE_KEY) === "kem" ? "kem" : "gon"; } catch (_) { root.dataset.gloss = "gon"; } }
+  for (const el of document.querySelectorAll(".gl-t")) { const e = GLOSS.get(el.dataset.term); if (e) glossShort(el, e); }
+}
+function glossFab() {
+  const main = document.querySelector("main");
+  const terms = main ? [...new Set([...main.querySelectorAll(".gl-t")].map((x) => x.dataset.term))] : [];
+  let fab = document.getElementById("gloss-fab");
+  if (!fab) {
+    fab = glossEl("button", "gloss-fab"); fab.id = "gloss-fab"; fab.type = "button";
+    fab.setAttribute("aria-label", "Nghĩa các từ trên trang này");
+    const g = glossEl("span", "serif", "典"); g.setAttribute("aria-hidden", "true");
+    fab.append(g, glossEl("b", "gloss-n"));
+    fab.onclick = (ev) => { ev.stopPropagation(); glossList(); };
+    document.body.append(fab);
+  }
+  // Chỉ ghi khi đổi, để không tự gây thêm thay đổi DOM (MutationObserver sẽ gọi lại vòng lặp).
+  if (fab.hidden !== terms.length < 2) fab.hidden = terms.length < 2;
+  const n = fab.querySelector(".gloss-n");
+  if (n.textContent !== String(terms.length)) n.textContent = String(terms.length);
+}
+function glossList() {
+  const main = document.querySelector("main");
+  const terms = [...new Set([...main.querySelectorAll(".gl-t")].map((x) => x.dataset.term))].map((k) => GLOSS.get(k)).filter(Boolean);
+  glossClose();
+  const el = glossEl("div", "gl-pop gl-sheet gl-list"); el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Từ trên trang này");
+  const x = glossEl("button", "gl-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Đóng"); x.onclick = glossClose;
+  const seg = glossEl("div", "gl-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Cách hiện nghĩa");
+  for (const [m, t] of [["gon", "Gọn"], ["kem", "Kèm nghĩa"]]) {
+    const b = glossEl("button", null, t); b.type = "button";
+    b.setAttribute("aria-pressed", String(document.documentElement.dataset.gloss === m));
+    b.onclick = (ev) => { ev.stopPropagation(); glossMode(m); for (const y of seg.children) y.setAttribute("aria-pressed", String(y === b)); };
+    seg.append(b);
+  }
+  const list = glossEl("dl", "gl-terms");
+  for (const e of terms) {
+    const dt = glossEl("dt"); const b = glossEl("button", "chip", e.term.replace(/ \((.*)\)$/, "")); b.type = "button";
+    b.onclick = (ev) => { ev.stopPropagation(); glossOpen(null, e); };
+    dt.append(b); list.append(dt, glossEl("dd", null, e.plain));
+  }
+  const body = glossEl("div", "gl-body");
+  body.append(glossEl("strong", "serif", "Từ trên trang này"), seg, list);
+  el.append(glossEl("span", "gl-grip"), x, body);
+  document.body.append(el);
+  glossPop = { el, btn: null, body, stack: [], e: null };
+}
+
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest && ev.target.closest("button.gl, .gl-t");
+  const b = ev.target.closest && ev.target.closest(".gl-t");
   if (b) { ev.preventDefault(); ev.stopPropagation(); glossOpen(b); return; }
   if (glossPop && !ev.target.closest(".gl-pop")) glossClose();
 }, true);
 document.addEventListener("keydown", (ev) => {
   // preventDefault: báo cho bảng giải thích ô (huong-dan.js) biết phím Escape này đã dùng để đóng thẻ chú giải.
-  if (ev.key === "Escape" && glossPop) { const b = glossPop.btn; glossClose(); b.focus({ preventScroll: true }); ev.preventDefault(); return; }
+  if (ev.key === "Escape" && glossPop) { const b = glossPop.btn || document.getElementById("gloss-fab") || document.body; glossClose(); b.focus({ preventScroll: true }); ev.preventDefault(); return; }
   if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("gl-t")) { ev.preventDefault(); glossOpen(ev.target); }
 });
-window.addEventListener("resize", glossClose);
+window.addEventListener("resize", () => { if (glossPop && !glossPop.el.classList.contains("gl-sheet")) glossClose(); });
+glossMode();
 new MutationObserver(() => { clearTimeout(glossAttach.t); glossAttach.t = setTimeout(() => glossAttach(document.querySelector("main")), 60); })
   .observe(document.documentElement, { childList: true, subtree: true });
 

@@ -621,13 +621,13 @@ function renderBatTrach(r) {
       const d = by[g], st = d.star;
       return h("div", { class: `cung bt-${st.group}`, role: "listitem" },
         h("span", { class: "bt-dir" }, d.direction_vi), h("span", { class: "bt-gua" }, d.gua_vi),
-        h("b", { class: "bt-star", title: `${st.han} · ${st.nine_vi}` }, st.vi), h("small", {}, st.nine_vi));
+        h("b", { class: "bt-star", title: `${st.han} · ${st.nine_vi}`, "data-gloss": st.han === "天乙" ? "Thiên Ất (Bát Trạch)" : st.vi }, st.vi), h("small", {}, st.nine_vi));
     }));
   };
   const alt = r.alt ? h("div", {}, h("h3", { class: "sub" }, `Nếu tính năm theo Lập Xuân (${r.alt.menh.ganzhi_vi})`), grid(r.alt.menh, r.alt.directions)) : null;
   return h("div", { class: "bt" }, grid(r.menh, r.directions),
     h("p", { class: "legend" }, h("span", { class: "bt-key cat" }, "Sao tốt"), h("span", { class: "bt-key hung" }, "Sao xấu"), h("span", { class: "bt-key ban_cung" }, "Bản cung")),
-    h("p", { class: "hint", "data-gloss": "Bát Trạch" }, "Theo sách Dương Trạch Thập Thư: hướng có sao tốt thì đặt cửa, chỗ ở; hướng có sao xấu thì đặt chỗ phụ. Vợ chồng khác cung thì sách lấy cung người chồng."),
+    h("p", { class: "hint", "data-gloss-scan": "" }, "Theo sách Dương Trạch Thập Thư: hướng có sao tốt thì đặt cửa, chỗ ở; hướng có sao xấu thì đặt chỗ phụ. Vợ chồng khác cung thì sách lấy cung người chồng."),
     alt, warnings(r));
 }
 

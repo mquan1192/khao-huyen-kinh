@@ -9,6 +9,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-28 · Tra nghĩa mới: chạm vào chữ có gạch chấm (bỏ nút ⓘ rời), thẻ nghĩa có dòng "Ở đây", từ liên quan và nút quay lại; điện thoại mở tấm trượt từ dưới lên. Nút 典 nổi góc phải mở danh sách "Từ trên trang này" và hai nút riêng Gọn / Kèm nghĩa (Kèm nghĩa ghi nghĩa ngắn ngay sau từ, trừ bảng dày). Từ điển thêm 34 mục Phong thủy theo Dương Trạch Thập Thư.
 - 2026-11-28 · Phong thủy thêm ngũ hành sao và phương (五行生剋訣, 25 cặp), bảng kiểm trong nhà (19 câu thiên 8), 12 cách sửa có câu sách, và phép gộp `xem_nha` cho một căn. Theo đề xuất trong kế hoạch: không cộng điểm cho căn nhà, không có vật phẩm hóa giải dân gian, chung cư lấy cửa căn hộ làm cửa chính (suy luận). Toàn bộ câu Hán đã so với bản Wikisource quyển 675 đến 677.
 - 2026-11-28 · Chủ dự án yêu cầu thiết kế lại Phong thủy thành một luồng từ trên xuống cho việc mua nhà và định hướng nhà, có cách cải tạo, lớp ngũ hành, giải thích Tam nguyên cửu vận; viết lại lời giải toàn web cho người mới và làm cách tra nghĩa tiện hơn nút ⓘ; xong hết mới deploy một lượt. Kế hoạch 9 PR đang chờ duyệt. Nguồn chính: Dương Trạch Thập Thư thiên 1 đến 9 (Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675 đến 677).
 - 2026-11-28 · Bố trí nhà theo cung mệnh (`knowledge/phong_thuy/bo_tri.yaml`): chép và dịch thiên 論福元第二, 8 cung, mỗi cung 9 việc; 89 câu Hán đã so từng chữ với bản Wikisource. Chỉ một sách, chưa có sách thứ hai đối chiếu.
