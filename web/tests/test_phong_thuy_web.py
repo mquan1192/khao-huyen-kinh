@@ -93,3 +93,14 @@ def test_xem_nha_action():
     with pytest.raises(A.ApiError) as e:
         PTA.build({"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "diem": 1})
     assert e.value.code == "FIELD_UNKNOWN"
+
+
+def test_tong_hop_luu():
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
+    # File .md và bản in soạn trên máy từ cùng một danh sách khối, không gọi thêm máy chủ.
+    assert "function ptBlocks()" in js and "ptBlocks()) {" in js and js.count("ptBlocks()") >= 3
+    assert 'type: "text/markdown;charset=utf-8"' in js and "window.print()" in js and "khk-phong-thuy-" in js
+    assert "body.pt-printing > *:not(.pt-print) { display: none !important; }" in css
+    # Lời nhắc giới hạn đi kèm cả file và bản in.
+    assert js.count("không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu") >= 2
