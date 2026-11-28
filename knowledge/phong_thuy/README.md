@@ -5,6 +5,7 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - `son24.yaml`: 24 sơn, độ tâm của mỗi sơn, quái và phương.
 - Tam nguyên cửu vận theo năm. Ví dụ năm 2024 đến 2043 là vận 9, Hạ nguyên.
 - Sao năm (Tử Bạch) vào trung cung và bay thuận chín cung. Ví dụ năm 2026 Nhất Bạch vào giữa.
+- `the_dat.yaml`: bảng kiểm thế đất quanh nhà, 37 câu của Dương Trạch Thập Thư (mục 論宅外形第一), mỗi câu ghi nguyên văn và nghĩa. Chỉ đếm câu khớp, không chấm điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
 
@@ -12,6 +13,7 @@ Phần này không chấm nhà và không phán tốt xấu.
 python knowledge/tools/phong_thuy.py --check
 python knowledge/tools/phong_thuy.py --huong 172     # Tọa Nhâm hướng Bính
 python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (2024–2043), sao năm Nhất Bạch
+python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
 ```
 
 ## Quy ước
@@ -23,4 +25,5 @@ python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (20
   - Năm đổi ở Lập Xuân (xkbf, *Ngọc Hạp Ký*; sách nói gián tiếp).
   - Sao năm bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn (xkbf quyển 8, *Ngọc Hạp Ký*).
 - **Còn suy luận**: mỗi vận 20 năm. Kho sách đã đọc chưa có câu nào nói thẳng; kết quả ghi rõ điểm này.
+- **Thước Lỗ Ban**: chưa làm. Lỗ Ban Kinh (魯班經) chưa có bản chép công khai; các số đo thước ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) và tên cung chưa tìm được sách gốc, các trang mạng ghi khác nhau.
 - **Để bước sau**: vận bàn, sơn tinh, hướng tinh, nguyên long, âm dương Huyền Không, kiêm hướng, thế quái. Kho chưa có sách nói thẳng, và ba điểm nguyên long, âm dương, thế quái các sách đã đọc còn lệch nhau. Chờ tìm được *Thẩm Thị Huyền Không Học* (沈氏玄空學) rồi chốt theo quy tắc trùng nhiều sách nhất.
