@@ -3,3 +3,9 @@
 profiles/
 *.private.json
 .venv
+.claude/
+.qkb/
+.writing-style/
+00_UpdateDocs/
+kb/
+process-log/

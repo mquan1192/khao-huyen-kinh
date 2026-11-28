@@ -1,0 +1,29 @@
+# khk/du-an: quyết định và điểm còn mở
+
+Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở mà mã nguồn không tự nói ra. Sửa trang này qua PR; `kb_dong_bo.py` không đụng tới.
+
+## Thứ tự ưu tiên nguồn
+
+- Mã và dữ liệu trong repo > tài liệu trong `docs/` > trang KB. Trang KB lệch với repo thì repo đúng, và phải sinh lại KB.
+- Giữa các sách cổ: theo quy tắc ở `topics/quy-tac-chon-di-ban.md`.
+
+## Quyết định (mới nhất ở trên)
+
+- 2026-11-28 · Cài bộ skill KB 2.0.5 và gói văn phong 1.2.0 vào repo. KB dự án nằm ở `kb/khk/du-an/`, sinh lại bằng `python sources/tools/kb_dong_bo.py --write`; pytest kiểm KB còn khớp repo. Gói quy trình nhóm 1.1.1 không cài (cần PowerShell 7 và nhiều phiên theo vai, dự án đang chạy theo PR).
+- 2026-11-27 · Văn khấn lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. Âm trạch chỉ làm văn khấn tạ mộ, cải táng và thẻ tri thức, không chấm huyệt. Làm Văn khấn trước, Phong thủy sau.
+- 2026-11-27 · Nút bấm: mỗi lựa chọn một nút riêng (Sáng, Tối, Tự động; cỡ chữ cũng vậy), không dùng nút xoay vòng.
+- 2026-11-26 · Dương Nhận: luận Bát Tự chỉ dùng Nhận của 5 can dương (theo Tử Bình). Nhận can âm chỉ là dòng tham khảo dị bản, không tính điểm. Xem `bt_duong_nhan` trong `sources/doi_chieu.yaml`.
+- 2026-11-26 · Sách lệch nhau: lấy cách trùng nhiều sách nhất; lệch nhiều thì suy luận kỹ và ghi lý do (`sources/doi_chieu.yaml`, khóa `rule`).
+- 2026-11-26 · Kho sách đã đọc và KB cổ thư để trên máy riêng của chủ dự án, không nằm trong repo. Repo chỉ giữ sổ tổng hợp `sources/doc_sach_tong_hop.json`.
+- 2026-11-25 · Chữ Hán trên web có âm đọc và giải nghĩa. Vận năm cả nhà và Hồ sơ người nhà không làm, mỗi người tự xem.
+- 2026-11-24 · Web vào bằng mã 6 số để hạn chế người lạ, không coi là bảo mật; mã không ghi vào git. Lịch xem ngày có dạng lịch, xem được theo năm, có chú giải và thang điểm.
+- 2026-11-23 · Điểm dị bản khó kiểm chứng: tự kiểm rồi chọn cách có cơ sở nhất, ghi chú dị bản.
+- 2026-11-22 · GitHub Actions không chạy được; trước khi merge kiểm tay 4 bước trong `README.md`.
+- 2026-11-21 · Tứ hóa giữ bảng theo Tử Vi Đẩu Số Toàn Thư, ghi chú dị bản cho can Canh, Nhâm, Tân.
+- 2026-11-21 · Sản phẩm dùng cho gia đình; lời giải chỉ tiếng Việt. KHK là nền, repo khác chỉ học phần hay.
+
+## Điểm còn mở
+
+- **OPEN-001** · Trạng thái: mở · Ảnh hưởng: `skills/khk-tam-thuc/scripts/khk_qimen.py` · Nguồn: đối chiếu sách 2026-11-26. Kỳ Môn: 6 sách chép phép siêu thần tiếp khí, KHK đang theo phép sách bổ; chưa kiểm số ngày khác cục.
+- **OPEN-002** · Trạng thái: mở · Ảnh hưởng: `knowledge/cards.yaml` · Nguồn: `knowledge/README.md`. Bản dịch thẻ cổ thư chưa có người hiệu đính.
+- **OPEN-003** · Trạng thái: mở · Ảnh hưởng: `knowledge/phong_thuy/README.md` · Nguồn: kế hoạch Phong thủy 2026-11-27. Nguyên long, phi tinh chờ đọc đủ sách (bước P0).
