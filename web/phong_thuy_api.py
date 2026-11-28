@@ -12,7 +12,8 @@
     {"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "bep": "艮", ...} → gộp các bước cho một căn, kèm cách sửa,
                                               tục lệ (nhãn chưa có sách); chung cư thêm "ban_cong" (độ) và "lay": cua | ban_cong
     {"action": "phi_tinh", "huong": 180, "nam": 2015} → Huyền Không theo Thẩm Thị Huyền Không Học: vận bàn, sơn tinh,
-                                              hướng tinh, cách phạm; "van": 1–9 thay cho "nam"; "the": tu_dong | co | khong
+                                              hướng tinh, cách phạm; "van": 1–9 thay cho "nam"; "the": tu_dong | co | khong;
+                                              "nam_xem": năm muốn xem (Ngũ Hoàng, Thái Tuế của năm đó với căn nhà)
 
 Chỉ là khung tra cứu, không chấm nhà. Dữ liệu và phép tính ở knowledge/tools/phong_thuy.py.
 """
@@ -32,7 +33,7 @@ PT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PT)
 
 FIELDS = {"toa_huong": {"huong"}, "van": {"nam"}, "son": set(), "the_dat": {"chon"}, "bo_tri": {"cung"}, "ngu_hanh": {"cung"}, "noi_hinh": {"chon"}, "boi_mach": {"chon"},
-          "phi_tinh": {"huong", "nam", "van", "the"},
+          "phi_tinh": {"huong", "nam", "van", "the", "nam_xem"},
           "xem_nha": {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh", "ban_cong", "lay"}}
 
 

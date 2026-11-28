@@ -145,3 +145,44 @@ def test_phi_tinh_bad_input(p, code):
     with pytest.raises(P.PhongThuyError) as e:
         P.phi_tinh(p)
     assert e.value.code == code
+
+
+def test_thanh_mon_theo_sach():
+    """Thành môn (quyển 1, 论城门): ví dụ 巽山乾向 thành môn 子 dùng được ở vận 2, 4, 5, 7, 9; hướng 午 lấy 巽 坤,
+    丙 lấy 辰 未, 丁 lấy 巳 申; bốn thành môn chính của bốn hướng chính."""
+    dung = []
+    for v in range(1, 10):
+        r = P.phi_tinh({"huong": TAM["乾"], "van": v})
+        dung.append(next(x for x in r["thanh_mon"] if x["son"]["han"] == "子")["dung_duoc"])
+    assert [v for v, ok in enumerate(dung, 1) if ok] == [2, 4, 5, 7, 9]
+    for huong, hai in (("午", "巽坤"), ("丙", "辰未"), ("丁", "巳申")):
+        assert {x["son"]["han"] for x in P.phi_tinh({"huong": TAM[huong], "van": 1})["thanh_mon"]} == set(hai)
+    for huong, chinh in (("卯", "艮"), ("午", "巽"), ("酉", "坤"), ("子", "乾")):
+        tm = P.phi_tinh({"huong": TAM[huong], "van": 1})["thanh_mon"]
+        assert [x["son"]["han"] for x in tm if x["chinh"]] == [chinh] and all(x["chinh_theo"] == "sach" for x in tm if x["chinh"])
+    # Hướng góc: thành môn chính theo hợp số Hà Đồ, ghi là suy luận.
+    tm = P.phi_tinh({"huong": TAM["乾"], "van": 1})["thanh_mon"]
+    assert [x["chinh_theo"] for x in tm if x["chinh"]] == ["suy_luan"]
+    # Án trong sách: vận 2, 子山午向, nước ở 巽 "正合城门一吉".
+    tm = P.phi_tinh({"huong": TAM["午"], "van": 2})["thanh_mon"]
+    assert next(x for x in tm if x["son"]["han"] == "巽")["dung_duoc"]
+
+
+def test_linh_chinh_va_luu_nien():
+    lc = P.van_of(2026)["linh_chinh"]
+    assert (lc["chinh"]["cung"], lc["linh"]["cung"]) == ("離", "坎") and not lc["gui"]
+    assert P.linh_chinh(1)["linh"]["so"] == 9 and P.linh_chinh(2)["linh"]["so"] == 8
+    # Vận 5: mười năm đầu gửi Khôn, linh thần Bát Bạch; mười năm sau gửi Cấn, linh thần Nhị Hắc.
+    assert P.van_of(1944)["linh_chinh"]["linh"]["so"] == 8 and P.van_of(1954)["linh_chinh"]["linh"]["so"] == 2
+    # Sách: nhà tọa 丙午丁, năm Nhất Bạch vào giữa là năm Ngũ Hoàng của nhà đó. 2026 Nhất Bạch vào giữa, năm Ngọ.
+    r = P.phi_tinh({"huong": TAM["子"], "nam": 2015, "nam_xem": 2026})
+    ln = r["luu_nien"]
+    assert ln["so"] == 1 and ln["ngu_hoang"]["cung"] == "離" and ln["ngu_hoang"]["toi_toa"]
+    assert ln["thai_tue"]["chi"] == "午" and ln["thai_tue"]["cung"] == "離" and ln["thai_tue"]["o_toa"]
+    assert any(c["id"] == "ngu_hoang_tu_tao" and c["loai"] == "ky" for c in r["cach"])
+    r2 = P.phi_tinh({"huong": TAM["午"], "nam": 2015, "nam_xem": 2026})
+    assert not r2["luu_nien"]["ngu_hoang"]["toi_toa"] and all(c["loai"] != "ky" for c in r2["cach"] if c["id"] == "ngu_hoang_tu_tao")
+    assert all(c["loai"] == "ghi" for c in r["cach"] if c["id"] == "thai_tue")
+    assert P.phi_tinh({"huong": 0, "van": 1})["luu_nien"] is None
+    with pytest.raises(P.PhongThuyError):
+        P.phi_tinh({"huong": 0, "van": 1, "nam_xem": "2026"})
