@@ -7,7 +7,8 @@
     {"action": "bo_tri", "cung": "坎"}        → lời sách dặn bố trí nhà cho người cung đó (cửa, gian ở, bếp, giếng…)
     {"action": "ngu_hanh", "cung": "坎"}      → tám phương: sao hành gì vào phương hành gì, sách nói sao
     {"action": "noi_hinh", "chon": [...]}      → bảng kiểm trong nhà theo sách, đếm câu khớp
-    {"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "bep": "艮", ...} → gộp các bước cho một căn, kèm cách sửa
+    {"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "bep": "艮", ...} → gộp các bước cho một căn, kèm cách sửa,
+                                              tục lệ (nhãn chưa có sách); chung cư thêm "ban_cong" (độ) và "lay": cua | ban_cong
 
 Chỉ là khung tra cứu, không chấm nhà. Dữ liệu và phép tính ở knowledge/tools/phong_thuy.py.
 """
@@ -27,7 +28,7 @@ PT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PT)
 
 FIELDS = {"toa_huong": {"huong"}, "van": {"nam"}, "son": set(), "the_dat": {"chon"}, "bo_tri": {"cung"}, "ngu_hanh": {"cung"}, "noi_hinh": {"chon"},
-          "xem_nha": {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh"}}
+          "xem_nha": {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh", "ban_cong", "lay"}}
 
 
 def build(payload: Any, run: Any = None) -> dict[str, Any]:

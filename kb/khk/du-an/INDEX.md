@@ -46,8 +46,8 @@
 | `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `1d8800fd771d` | current | tự động |
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `88e8ce74f1d5` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
-| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `6d2baacca4dd` | current | tự động |
-| `modules/web-api.md` | `web/` | `f540a822b237` | current | tự động |
+| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `5e8fd2a2783f` | current | tự động |
+| `modules/web-api.md` | `web/` | `1cb7439c6cde` | current | tự động |
 | `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `77322c3b1804` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
