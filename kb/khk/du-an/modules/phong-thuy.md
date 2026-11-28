@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 4 · Dấu nguồn: `e774fe140543` · State: current
+- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 4 · Dấu nguồn: `80078331e70b` · State: current
 
 ## Các mục
 
@@ -13,7 +13,7 @@
 | File | Dòng | Nội dung |
 |---|---|---|
 | `knowledge/phong_thuy/README.md` | 26 | Phong thủy |
-| `knowledge/phong_thuy/nguon.yaml` | 50 |  |
+| `knowledge/phong_thuy/nguon.yaml` | 60 |  |
 | `knowledge/phong_thuy/son24.yaml` | 32 |  |
 | `knowledge/tools/phong_thuy.py` | 176 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch) bay cửu cung. Chỉ là khung tra cứu, không chấm nhà. |
 
@@ -25,4 +25,4 @@
 | Dương Trạch Thập Thư | 陽宅十書 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Bát Trạch Minh Kính | 八宅明鏡 | SOURCE_NOT_LOCATED_PUBLIC |
 
-Sách nền trong `sources/thu_muc.yaml`: 14 bộ.
+Sách nền trong `sources/thu_muc.yaml`: 16 bộ.

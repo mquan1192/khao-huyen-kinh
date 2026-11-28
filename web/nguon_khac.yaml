@@ -31,6 +31,52 @@ nhom:
         phu: Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ
         ghi: Không có trong Hiệp Kỷ Biện Phương Thư. Hiện riêng, không cộng vào điểm chọn ngày.
         chung: [docs/KIEM_CHUNG.md, "Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian"]
+  - key: van_khan
+    ten: Văn khấn
+    glyph: 祝
+    ghi: Lối miền Nam làm gốc, ghi chỗ miền Bắc, miền Trung làm khác. Mỗi lễ so nhiều nguồn; lời khấn soạn lại, không chép nguyên bài.
+    muc:
+      - ten: Việt Nam phong tục
+        phu: Phan Kế Bính, 1915
+        ghi: Giỗ, tết, tang ma, cải táng. Tả tục miền Bắc đầu thế kỷ 20.
+        url: https://vi.wikisource.org/wiki/Việt_Nam_phong_tục
+        chung: [knowledge/van_khan/nguon.yaml, "Việt Nam phong tục"]
+      - ten: Văn khấn cổ truyền Việt Nam
+        phu: NXB Văn hóa Thông tin
+        ghi: Sách được báo trích lại nhiều nhất. KHK chưa có bản in, câu theo sách này là theo các trang trích lại.
+        chung: [knowledge/van_khan/nguon.yaml, "Văn khấn cổ truyền Việt Nam"]
+      - ten: Báo và đài
+        phu: VOH, Pháp Luật TP.HCM, Sài Gòn Giải Phóng, VnExpress, VTC, VOV…
+        ghi: 46 bài báo về sắm lễ, trình tự và bài khấn của 20 lễ.
+        chung: [knowledge/van_khan/nguon.yaml, "voh.com.vn"]
+      - ten: Bảng Hành khiển 12 năm
+        phu: Đình Dư Khánh (Ninh Thuận) và 4 bản khác
+        ghi: Tên quan Hành khiển, Hành binh, Phán quan đọc trong lễ giao thừa. Theo cách nhiều bản trùng nhất.
+        chung: [knowledge/van_khan/hanh_khien.yaml, "Đối chiếu 5 bản"]
+  - key: phong_thuy_thieu
+    ten: Phong thủy, sách đang tìm bản
+    glyph: 羅
+    ghi: Sách cần cho phi tinh Huyền Không (vận bàn, sơn tinh, hướng tinh). Chưa có bản chép công khai, nên KHK chưa đọc và chưa làm phần đó.
+    muc:
+      - ten: 沈氏玄空學 Thẩm Thị Huyền Không Học
+        phu: Thẩm Trúc Nhưng, in 1925
+        ghi: Sách quyết định cho vận 20 năm, sơn tinh, hướng tinh.
+        chung: [knowledge/phong_thuy/nguon.yaml, "沈氏玄空學"]
+      - ten: 地理辨正疏 Địa Lý Biện Chính Sớ
+        phu: Trương Tâm Ngôn, 1827
+        ghi: Có trên ctext, chưa lấy được.
+        chung: [knowledge/phong_thuy/nguon.yaml, "地理辨正疏"]
+      - ten: 羅經透解 La Kinh Thấu Giải
+        phu: Vương Đạo Hanh, đời Thanh
+        ghi: Sách về la bàn.
+        chung: [knowledge/phong_thuy/nguon.yaml, "羅經透解"]
+      - ten: 陽宅三要 Dương Trạch Tam Yếu
+        phu: Triệu Cửu Phong, đời Thanh
+        chung: [knowledge/phong_thuy/nguon.yaml, "陽宅三要"]
+      - ten: 宅運新案 Trạch Vận Tân Án
+        phu: Vưu Tích Âm, Thân Thính Thiền, thập niên 1930
+        ghi: Coi như còn bản quyền, chỉ ghi tên.
+        chung: [knowledge/phong_thuy/nguon.yaml, "宅運新案"]
   - key: thien_van
     ten: Thiên văn và lịch
     glyph: 曆

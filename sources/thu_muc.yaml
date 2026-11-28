@@ -31,6 +31,8 @@ works:
   - {han: "青囊序", vi: "Thanh Nang Tự", mon: phong_thuy, soan: "Đề Đường Tăng Văn Sán (曾文辿)", ws: "青囊序", wp: null}
   - {han: "天玉經", vi: "Thiên Ngọc Kinh", mon: phong_thuy, soan: "Đề Đường Dương Quân Tùng (楊筠松)", ws: "天玉經內傳", wp: null}
   - {han: "入地眼全書", vi: "Nhập Địa Nhãn Toàn Thư", mon: phong_thuy, soan: "Đề Tống Tĩnh Đạo hòa thượng (靜道和尚)", ws: "入地眼全書", wp: null}
+  - {han: "天元五歌", vi: "Thiên Nguyên Ngũ Ca", mon: phong_thuy, soan: "Thanh Tưởng Đại Hồng (蔣大鴻)", ws: "天元五歌", wp: null}
+  - {han: "玄機賦", vi: "Huyền Cơ Phú", mon: phong_thuy, soan: "Khuyết danh", ws: "玄機賦", wp: null}
   # ---------------- luc_hao ----------------
   - {han: "卜法詳考", vi: "Bốc Pháp Tường Khảo", mon: luc_hao, soan: "Thanh Hồ Hú (胡煦)", ws: "卜法詳考 (四庫全書本)", wp: null}
   # ---------------- ky_mon ----------------
