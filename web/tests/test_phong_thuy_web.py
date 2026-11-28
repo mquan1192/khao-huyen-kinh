@@ -170,6 +170,11 @@ def test_boi_mach_action_va_tam_doc():
     for s in ('action: "boi_mach"', "function ptBoiMach(c)", '"Bồi bổ và giữ mạch "', '"Trấn yểm, khai mở long mạch "', "không phải lời sách",
               "sách nói về mộ phần, chỉ lấy nguyên lý", '"Bồi bổ thế đất theo sách"', "PT_UI.boiPaint"):
         assert s in js, s
+    # Nhóm truyền thuyết quét chú giải riêng, để chữ "long mạch" trong tên mục chạm được
+    # (phần trên đã gạch chấm "đứt mạch", tên khác của Long mạch).
+    assert 'h("details", { class: "pt-more pt-tuc", "data-gloss-scan": "" },' in js
+    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    assert '["Phong thủy", "Long mạch",' in gl
 
 
 def test_the_nuoc_va_huyen_khong_bo_sung():

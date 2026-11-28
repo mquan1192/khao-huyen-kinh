@@ -455,7 +455,9 @@ function ptBoiMach(c) {
   const det = h("details", { class: "pt-more pt-boi", "data-gloss-scan": "" }, sum,
     h("p", { class: "hint" }, "Sách cổ nói gì về việc sửa thế đất: làm được gì, chỗ nào không sửa được, điều gì làm đứt mạch."),
     body,
-    h("details", { class: "pt-more pt-tuc" },
+    // Quét chú giải riêng: "đứt mạch", "mạch đất" ở trên là tên khác của Long mạch, đã gạch chấm lần đầu,
+    // nên nếu chung một vùng thì chữ "long mạch" ở nhóm truyền thuyết không còn chạm được.
+    h("details", { class: "pt-more pt-tuc", "data-gloss-scan": "" },
       h("summary", {}, "Trấn yểm, khai mở long mạch ", h("span", { class: "pt-tag tuc" }, t.nhan)),
       h("p", { class: "hint" }, "Những chuyện dưới đây hay được nhắc, nhưng sách KHK đã đọc không dạy cách làm. Ghi lại để biết, không phải lời sách."),
       h("ul", { class: "pt-fix pt-tuc-list" }, t.muc.map((x) => h("li", {},
