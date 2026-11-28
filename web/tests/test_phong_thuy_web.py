@@ -78,3 +78,13 @@ def test_bo_tri_action():
         with pytest.raises(A.ApiError) as e:
             PTA.build(payload)
         assert e.value.code == code
+
+
+def test_xem_nha_action():
+    r = PTA.build({"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "noi_hinh": ["xuyen_tam"]})
+    assert r["ok"] and r["dem"]["ky"] == 1 and r["cai_tao"] == []
+    assert PTA.build({"action": "ngu_hanh", "cung": "離"})["vi"] == "Ly"
+    assert PTA.build({"action": "noi_hinh"})["dem"] == {"cat": 0, "hung": 0, "ghi": 0}
+    with pytest.raises(A.ApiError) as e:
+        PTA.build({"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "diem": 1})
+    assert e.value.code == "FIELD_UNKNOWN"
