@@ -9,6 +9,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-28 · Thước cửa: đã đọc mục 用門尺法 (dttt quyển 676). Sách cho thứ tự 8 phần mặt trước (Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát), 8 phần mặt sau (Quý Nhân tới Tể Tướng) và cách dùng, nhưng không cho độ dài theo đơn vị ngày nay. Theo kế hoạch: không làm phép đo, chỉ ghi vào Từ điển (Thước Lỗ Ban, Môn Quang) và một dòng ở bước 3 trang Phong thủy.
 - 2026-11-28 · Rà lời giải cho người mới: 287 mục Từ điển đều có câu lời thường (đã viết lại từ 26/11, lint văn phong 0 gợi ý); mười thập thần thêm ví dụ với Nhật chủ Giáp; bốn trang công cụ (Lục Hào, Trạch Nhật, Tam Thức, Lịch tiết khí) có thẻ Cách dùng riêng; thẻ hướng nhà ở Xem lá số dẫn sang trang Phong thủy. Ca kiểm mới: mọi chữ gắn data-gloss trên trang đều tra được. Lục Hào không tự gán mặt đồng xu.
 - 2026-11-28 · Bước 4 Phong thủy có tấm "Giải thích vận" (vòng 180 năm, ba nguyên, chín vận, tên chín sao là số và màu; phần vận 20 năm ghi là suy luận) và tách phần sao năm riêng. Chú giải cho phép một tên thuộc hai nhóm và chọn theo nhóm của trang (data-gloss-group); hiện chỉ có Thượng, Trung, Hạ nguyên (Kỳ Môn 5 ngày, Phong thủy 60 năm).
 - 2026-11-28 · Tờ tổng hợp Phong thủy có nút Tải file .md và In hoặc lưu PDF; cả hai soạn trên máy người xem từ kết quả bước 5, không gửi gì lên máy chủ. Bảng so các căn tô màu theo lời sách cho từng chỗ (bếp ở sao tốt là kỵ), không theo sao tốt xấu.
