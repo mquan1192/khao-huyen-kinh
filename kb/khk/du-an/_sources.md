@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 183 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 184 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -13,12 +13,13 @@ Tổng 183 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/TRANG_THAI.md` | 33289 | `492e69991d94` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
-| `knowledge/phong_thuy/README.md` | 2570 | `385f60ae53b8` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/README.md` | 3122 | `57bda3b3f3dc` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/bo_tri.yaml` | 26895 | `4e4a118f2ee1` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/nguon.yaml` | 4224 | `2f203e6bdd6c` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/son24.yaml` | 2719 | `2473d8a82398` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/the_dat.yaml` | 9235 | `2cb9840f7d95` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/cards.py` | 4106 | `7ed3ca17aca5` | `modules/the-tri-thuc.md` | current |
-| `knowledge/tools/phong_thuy.py` | 12180 | `37792fbfcbee` | `modules/phong-thuy.md` | current |
+| `knowledge/tools/phong_thuy.py` | 16803 | `b35703cc5a56` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/van_khan.py` | 15977 | `fa6703240b5b` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/README.md` | 1980 | `9dc9fc2d1d66` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/bai/cai_tang.yaml` | 3330 | `120b76c13812` | `modules/van-khan.md` | current |
@@ -135,7 +136,7 @@ Tổng 183 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/khk_api.py` | 7770 | `bf375ce4cbf3` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8456 | `4c53052ab322` | `modules/so-nguon.md`, `modules/web-api.md` | current |
-| `web/phong_thuy_api.py` | 2013 | `0cebe5bf6e49` | `modules/web-api.md` | current |
+| `web/phong_thuy_api.py` | 2266 | `1e624ad8c4cd` | `modules/web-api.md` | current |
 | `web/server.py` | 25438 | `059d369e82da` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
 | `web/static/app.js` | 57380 | `ca4718498edf` | `modules/web-api.md` | current |
@@ -179,7 +180,7 @@ Tổng 183 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_hom_nay.py` | 4861 | `c42f35cfc994` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 3916 | `39bc70a04159` | `modules/web-api.md` | current |
-| `web/tests/test_phong_thuy_web.py` | 3365 | `e88310624ee9` | `modules/web-api.md` | current |
+| `web/tests/test_phong_thuy_web.py` | 3870 | `45264c08774c` | `modules/web-api.md` | current |
 | `web/tests/test_server.py` | 13870 | `1dcfe77af52e` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 3576 | `b1354f3478f0` | `modules/web-api.md` | current |
