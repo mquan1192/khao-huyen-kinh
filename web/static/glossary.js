@@ -308,6 +308,8 @@ const GLOSS_ROWS = [
   ["Phong thủy", "Kiêm hướng", "Hướng nằm sát ranh hai sơn. Thiên Ngọc Kinh nhắc tên mà không cho độ số, KHK chưa tính.", "Thiên Ngọc Kinh"],
   ["Phong thủy", "Thước Lỗ Ban", "Thước cửa (門尺, người sau gọi 魯班尺). Mặt trước 8 phần: Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát; mặt sau 8 phần từ Quý Nhân tới Tể Tướng, tốt xấu như mặt trước. Đo cửa, giường, đồ dùng cho rơi vào chữ tốt. Sách không cho độ dài theo đơn vị ngày nay.", DT, "Môn xích"],
   ["Phong thủy", "Môn Quang", "Sao xem ngày làm cửa (門光星). Sách dặn làm, sửa, đặt cửa nên dùng sao này; tháng đủ đếm từ dưới lên, tháng thiếu đếm từ trên xuống.", DT, "Môn quang tinh"],
+  ["Phong thủy", "Vật trấn", "Vật đặt để đè chỗ xấu của nhà khi chưa sửa được (鎮物). Thiên 10 Luận phù trấn của Dương Trạch Thập Thư dùng đá có chữ và bùa; gương bát quái, tỳ hưu không có trong sách này.", DT, "Phù trấn"],
+  ["Phong thủy", "Thạch Cảm Đương", "Đá khắc chữ 泰山石敢當 đặt nơi đường đâm thẳng vào nhà. Dương Trạch Thập Thư, thiên 10: 凡道路衝宅，用大石一塊，書泰山石敢當.", DT, "Thái Sơn Thạch Cảm Đương"],
 ];
 
 // Lời thường: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số. Hiện trước, phần chú giải
@@ -612,6 +614,8 @@ const GLOSS_PLAIN = {
   "Kiêm hướng": "Hướng nhà nằm sát ranh giữa hai phần của la bàn. Nên đo lại ở vài chỗ.",
   "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu; đo cửa cho rơi vào phần tốt. KHK chưa làm phép đo vì sách không cho độ dài ngày nay.",
   "Môn Quang": "Sao dùng để chọn ngày làm hoặc sửa cửa.",
+  "Vật trấn": "Vật đặt để đè chỗ xấu khi chưa sửa nhà được, ví dụ tảng đá có chữ.",
+  "Thạch Cảm Đương": "Tảng đá khắc chữ, đặt ở chỗ đường đâm thẳng vào nhà.",
 };
 
 // Một tên có thể thuộc hai nhóm (ví dụ "Thượng nguyên" ở Kỳ Môn là 5 ngày, ở Phong thủy là 60 năm).

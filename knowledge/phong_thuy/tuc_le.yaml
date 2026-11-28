@@ -1,0 +1,61 @@
+# Vật phẩm và cách làm theo tục lệ dân gian. CHƯA CÓ SÁCH: các sách KHK đã đọc (Dương Trạch Thập Thư thiên 1–10, quyển
+# 675–678) không dặn những vật này. Anh Quân duyệt đưa vào ngày 28/11/2026, trang luôn ghi nhãn "tục lệ, chưa có sách"
+# và để tách khỏi "Cách sửa có trong sách" (cai_tao.yaml). Không hứa tác dụng; chỉ kể người ta thường làm gì.
+# Kiểm: python knowledge/tools/phong_thuy.py --check
+#
+# - tuc: người ta thường làm thế nào. Lời kể tục lệ, không phải lời sách.
+# - sach: đã tìm trong sách thấy gì (để người đọc biết vì sao ghi "chưa có sách").
+# - luu_y: điều nên cân nhắc khi làm, nhất là ở phố và chung cư.
+# - khi: như cai_tao.yaml; bỏ trống thì chỉ hiện trong danh sách chung.
+# - mau_hanh (riêng mục mau_menh): màu của từng hành theo cách xếp năm màu ứng năm hành.
+version: 1
+nhan: Tục lệ, chưa có sách
+muc:
+  - id: guong_bat_quai
+    ten: Gương bát quái
+    han: 八卦鏡
+    tuc: "Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường)."
+    sach: "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa có trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa."
+    luu_y: "Tục dặn không treo trong nhà và không chĩa thẳng vào cửa nhà hàng xóm. Chung cư nên hỏi ban quản lý trước khi treo ra hành lang."
+    khi: {the_dat: [duong_dam, dau_duong, mai_dam, tuong_dam]}
+  - id: binh_phong
+    ten: Bình phong, kệ hoặc rèm chắn lối thẳng
+    han: 屏風
+    tuc: "Cửa chính nhìn thẳng ra cửa sau, cửa sổ hay ban công thì đặt bình phong, kệ, tủ hoặc treo rèm ở giữa để lối đi không chạy thẳng một đường."
+    sach: "Sách gọi thế cửa thẳng xuyên nhà là Xuyên tâm sát (thiên 8) và xếp vào kỵ, nhưng không nói cách sửa. Thiên 10 không có bình phong."
+    luu_y: "Không chắn lối thoát hiểm; chung cư cần chừa lối đi theo quy định phòng cháy."
+    khi: {noi_hinh: [xuyen_tam]}
+  - id: ty_huu
+    ten: Tượng tỳ hưu
+    han: 貔貅
+    tuc: "Đặt tượng tỳ hưu ở phòng khách hoặc bàn làm việc, đầu quay ra cửa, tin là giữ tiền của."
+    sach: "Sách phong thủy đã đọc không nhắc. Trong sách sử, 貔貅 là tên một loài thú dữ (Sử ký, Ngũ Đế bản kỷ: Hoàng Đế dạy 熊羆貔貅貙虎 để đánh trận), không phải vật đặt trong nhà."
+    luu_y: "Tục mỗi nơi nói một khác về hướng đặt và số lượng; KHK không chọn hộ."
+    khi: {}
+  - id: ho_lo
+    ten: Hồ lô
+    han: 葫蘆
+    tuc: "Treo hoặc đặt quả hồ lô (bằng gỗ, đồng hay quả bầu khô) ở đầu giường, chỗ người ốm, tin là giữ sức khỏe."
+    sach: "Sách phong thủy đã đọc không nhắc."
+    luu_y: "Không thay cho việc khám bệnh."
+    khi: {}
+  - id: chuong_gio
+    ten: Chuông gió
+    han: 風鈴
+    tuc: "Treo chuông gió ở cửa, cửa sổ hoặc ban công."
+    sach: "Sách phong thủy đã đọc không nhắc."
+    luu_y: "Tiếng chuông ban đêm có thể làm khó ngủ và phiền hàng xóm, nhất là ở chung cư."
+    khi: {}
+  - id: mau_menh
+    ten: Màu hợp mệnh
+    han: 五色
+    tuc: "Chọn màu sơn, rèm, đồ đạc theo hành của mệnh: dùng màu của hành mình và của hành sinh ra hành mình."
+    sach: "Năm màu ứng năm phương, năm hành là cách xếp có từ sách cổ (Chu lễ, Khảo công ký: đông xanh, nam đỏ, tây trắng, bắc đen, đất vàng). Dùng cách này để chọn màu nhà thì sách phong thủy đã đọc không nói."
+    luu_y: "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. KHK lấy theo cung mệnh cho khớp phần Bát Trạch."
+    khi: {}
+mau_hanh:
+  木: xanh lá
+  火: đỏ, hồng, tím
+  土: vàng, nâu
+  金: trắng, xám, bạc
+  水: đen, xanh dương

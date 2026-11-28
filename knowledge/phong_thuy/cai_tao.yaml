@@ -1,10 +1,11 @@
-# Cách sửa khi nhà có chỗ sách nói kỵ. Chỉ lấy những cách có câu sách; không có vật phẩm hóa giải (gương bát quái,
-# tỳ hưu, chuông gió, màu "hợp mệnh") vì sách đã đọc không nói tới (quyết định 28/11/2026).
-# Nguồn: dttt (Dương Trạch Thập Thư), Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–677. Bản Wikisource, đọc ngày
+# Cách sửa khi nhà có chỗ sách nói kỵ. Chỉ lấy những cách có câu sách. Vật phẩm dân gian (gương bát quái, tỳ hưu,
+# chuông gió, màu "hợp mệnh") sách đã đọc không nói tới: để riêng ở tuc_le.yaml, nhãn "tục lệ, chưa có sách".
+# Nguồn: dttt (Dương Trạch Thập Thư), Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–678. Bản Wikisource, đọc ngày
 # 28/11/2026. Câu Hán chép nguyên văn, chỉ bỏ dấu ngoặc. Kiểm: python knowledge/tools/phong_thuy.py --check
 #
 # - khi: lúc nào hiện cách này. the_dat / noi_hinh: mã mục người dùng bấm ở bảng kiểm; sao_xau: cửa, gian ở hoặc phần
 #   nhà cao nằm ở phương sao xấu của người chủ; bep_tot: bếp ở phương sao tốt; khac_nhom: người trong nhà khác nhóm.
+# - loai: tran = vật trấn theo thiên 10 論符鎮 (đá có chữ); bỏ trống = sửa nhà.
 # - nay: cách hiểu cho nhà ở ngày nay. Đây là suy luận của KHK, trang ghi rõ như vậy.
 version: 1
 nguon: dttt
@@ -103,3 +104,32 @@ muc:
     han_them: "寧與人家造十墳，不與人家修一門"
     khi: {sao_xau: [cua]}
     nay: "Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ)."
+  # Thiên 10 論符鎮 (quyển 678): sách nói dùng khi nhà đã xấu mà chưa sửa được (修宅造門，非甚有力之家，難以卒辦…惟符鎮一法).
+  # Chỉ lấy các câu đặt đá có chữ; phần bùa (hình không có trên Wikisource) và đồ chôn không đưa vào.
+  - id: da_thach_cam_duong
+    ten: Đặt đá Thạch Cảm Đương nơi đường đâm vào nhà
+    loai: tran
+    quyen: 678
+    muc_sach: 論符鎮第十
+    han: "凡道路衝宅，用大石一塊，書泰山石敢當，吉"
+    dich: "Đường đâm thẳng vào nhà thì dùng một tảng đá lớn, khắc chữ \"Thái Sơn Thạch Cảm Đương\" (泰山石敢當)."
+    khi: {the_dat: [duong_dam, dau_duong]}
+    nay: "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Suy luận từ dữ liệu hiện có.)"
+  - id: da_can_nguyen
+    ten: Đặt đá chữ Càn Nguyên khi nóc nhà bên cạnh chĩa vào
+    loai: tran
+    quyen: 678
+    muc_sach: 論符鎮第十
+    han: "凡鄰屋脊射宅者，用大石一塊，書乾元二字，吉"
+    dich: "Nóc, góc mái nhà hàng xóm chĩa vào nhà mình thì dùng một tảng đá lớn viết hai chữ \"Càn Nguyên\" (乾元)."
+    khi: {the_dat: [mai_dam]}
+    nay: "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Suy luận từ dữ liệu hiện có.)"
+  - id: da_ngoc_thanh
+    ten: Đặt đá chữ Ngọc Thanh khi đền chùa đâm vào
+    loai: tran
+    quyen: 678
+    muc_sach: 論符鎮第十
+    han: "凡人宅舍有神廟寺觀相衝射者，大凶。用大石一塊，硃書玉清二字對之，吉"
+    dich: "Nhà có đền, miếu, chùa, quán đâm thẳng vào thì sách xếp vào rất xấu; dùng một tảng đá lớn viết son hai chữ \"Ngọc Thanh\" (玉清), đặt đối diện."
+    khi: {the_dat: [chua_mieu]}
+    nay: "Bảng kiểm ghi \"sát chùa, miếu\"; câu sách này nói đền chùa đâm thẳng vào nhà, hẹp hơn. Chỉ dùng khi đúng là bị đâm thẳng."

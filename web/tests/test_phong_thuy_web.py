@@ -117,3 +117,16 @@ def test_van_la_gi():
     assert '"data-gloss-group": "Phong thủy"' in js
     gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
     assert "function glossPick(key, el)" in gl and "glossPick(m[1].toLowerCase(), host)" in gl
+
+
+def test_chung_cu_va_tuc_le():
+    r = PTA.build({"action": "xem_nha", "nguoi": ["坎"], "huong": 45, "ban_cong": 135, "lay": "ban_cong"})
+    assert r["ok"] and r["lay"] == "ban_cong" and r["doi_chieu"]["la"] == "cua"
+    assert r["tuc_le"]["nhan"] == "Tục lệ, chưa có sách"
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    # Mỗi lựa chọn một nút riêng: Nhà đất / Chung cư, Theo cửa căn hộ / Theo ban công.
+    for s in ('"Nhà đất"', '"Chung cư"', '"Theo cửa căn hộ"', '"Theo ban công"', "function ptTucLe(r)", "function ptDoiChieu(r)",
+              "ban_cong: c.ban_cong, lay: c.lay", "không phải lời sách"):
+        assert s in js, s
+    # Tục lệ để trong khối gập, tách khỏi "Cách sửa có trong sách"; file .md và bản in cũng ghi nhãn.
+    assert 'h("details", { class: "pt-more pt-tuc" }' in js and "Tục lệ dân gian (${r.tuc_le.nhan.toLowerCase()})" in js

@@ -184,3 +184,47 @@ def test_xem_nha_lists_without_score():
         with pytest.raises(P.PhongThuyError) as e:
             P.xem_nha(bad)
         assert e.value.code == code
+
+
+def test_da_tran_thien_10():
+    # Thiên 10 論符鎮 (quyển 678): đá có chữ khi đường, nóc nhà bên cạnh, đền chùa đâm vào nhà.
+    tran = {c["id"]: c for c in P.load_cai_tao()["muc"] if c.get("loai") == "tran"}
+    assert set(tran) == {"da_thach_cam_duong", "da_can_nguyen", "da_ngoc_thanh"}
+    assert all(c["quyen"] == 678 and c["muc_sach"] == "論符鎮第十" for c in tran.values())
+    assert "泰山石敢當" in tran["da_thach_cam_duong"]["han"] and "乾元" in tran["da_can_nguyen"]["han"]
+    r = P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_dat": ["mai_dam"]})
+    fix = {c["id"]: c for c in r["cai_tao"]}
+    assert fix["da_can_nguyen"]["loai"] == "tran" and "da_thach_cam_duong" not in fix
+
+
+def test_tuc_le_tach_khoi_sach():
+    tl = P.load_tuc_le()
+    assert "chưa có sách" in tl["nhan"]
+    assert {"guong_bat_quai", "ty_huu", "ho_lo", "chuong_gio", "mau_menh"} <= {x["id"] for x in tl["muc"]}
+    r = P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_dat": ["duong_dam"]})
+    tuc = r["tuc_le"]["muc"]
+    # Mục khớp điều kỵ đã chọn đứng đầu; tục lệ không tính vào số điều hợp, kỵ.
+    assert tuc[0]["id"] == "guong_bat_quai" and tuc[0]["vi_sao"] == ["the_dat"]
+    assert r["dem"] == P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_dat": ["duong_dam"]})["dem"]
+    mau = next(x for x in tuc if x["id"] == "mau_menh")
+    assert mau["goi_y"].startswith("Cung Khảm hành Thủy") and "đen" in mau["goi_y"] and "trắng" in mau["goi_y"]
+    assert not {x["id"] for x in tuc} & {c["id"] for c in r["cai_tao"]}
+
+
+def test_chung_cu_cua_hay_ban_cong():
+    # Mặc định tính theo cửa căn hộ, ban công ghi để đối chiếu.
+    r = P.xem_nha({"nguoi": ["坎"], "huong": 45, "ban_cong": 225})
+    assert r["lay"] == "cua" and r["toa_huong"]["goi"] == "Tọa Khôn hướng Cấn"
+    assert r["doi_chieu"]["la"] == "ban_cong" and r["doi_chieu"]["cung"] == "坤"
+    # Theo ban công: ban công thay cho cửa, cửa căn hộ ghi để đối chiếu; ghi chú nói rõ là suy luận.
+    r = P.xem_nha({"nguoi": ["坎"], "huong": 45, "ban_cong": 135, "lay": "ban_cong"})
+    assert r["lay"] == "ban_cong" and r["toa_huong"]["goi"] == "Tọa Càn hướng Tốn" and r["cua"] == "巽"
+    assert r["doi_chieu"]["la"] == "cua" and r["doi_chieu"]["goi"] == "Tọa Khôn hướng Cấn"
+    assert any("Đang tính theo ban công" in g and "Suy luận" in g for g in r["ghi_chu"])
+    assert P.xem_nha({"nguoi": ["坎"], "huong": 45})["doi_chieu"] is None
+    for bad, code in [({"lay": "x"}, "LAY_INVALID"), ({"lay": "ban_cong"}, "BAN_CONG_INVALID"),
+                      ({"lay": "ban_cong", "ban_cong": 135, "cua": "離"}, "FIELD_UNKNOWN"),
+                      ({"ban_cong": "abc"}, "DEGREE_INVALID")]:
+        with pytest.raises(P.PhongThuyError) as e:
+            P.xem_nha({"nguoi": ["坎"], "huong": 45, **bad})
+        assert e.value.code == code
