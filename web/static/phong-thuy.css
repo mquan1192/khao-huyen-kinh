@@ -225,6 +225,8 @@
   body.pt-printing > *:not(.pt-print) { display: none !important; }
   body.pt-printing { background: #fff; }
   body.pt-printing .pt-print { display: block; color: #000; font-family: Georgia, "Times New Roman", serif; font-size: 12pt; line-height: 1.5; }
+  /* Mọi chữ trong tờ in đều đen, kể cả th (style.css tô th bằng --muted, nền tối ra xám nhạt trên giấy trắng). */
+  body.pt-printing .pt-print * { color: #000; }
   .pt-print h1 { font-size: 19pt; margin: 0 0 6pt; }
   .pt-print h2 { font-size: 15pt; margin: 16pt 0 6pt; break-after: avoid; }
   .pt-print h3 { font-size: 12.5pt; margin: 10pt 0 4pt; break-after: avoid; }
