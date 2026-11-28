@@ -1,8 +1,8 @@
-"""Phong thủy P1: 24 sơn và Tam nguyên cửu vận. Chỉ là khung tra cứu, không chấm nhà, không phán tốt xấu.
+"""Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch) bay cửu cung. Chỉ là khung tra cứu, không chấm nhà.
 
     python knowledge/tools/phong_thuy.py --check
     python knowledge/tools/phong_thuy.py --huong 172.5        # độ la bàn của hướng nhà (mặt nhà nhìn ra)
-    python knowledge/tools/phong_thuy.py --nam 2026
+    python knowledge/tools/phong_thuy.py --nam 2026           # vận và sao năm
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -28,11 +28,21 @@ TNK_ORDER = "子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申" + "庚酉辛�
 YUAN_EPOCH = 1504
 YUAN = (("上元", "Thượng nguyên"), ("中元", "Trung nguyên"), ("下元", "Hạ nguyên"))
 VAN_YEARS = 20  # 60 năm một nguyên chia ba vận (xem ghi chú VAN_NOTE)
-VAN_NOTE = ("Mỗi nguyên 60 năm chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh. "
-            "(Suy luận từ dữ liệu hiện có: dttt cho mốc nguyên 60 năm, tnnc nói \"八卦三元並九曜\"; "
-            "cách chia 20 năm theo các sách Huyền Không đời sau, chờ đối chiếu ở bước đọc sách P0.)")
-YEAR_NOTE = ("Năm tính theo năm can chi. Năm đổi ở Tết hay ở Lập Xuân thì các sách lệch nhau; "
-             "chỉ quan trọng với vài tuần đầu năm của năm chuyển vận (2044, 2064…). (Giả định cần xác nhận)")
+YUAN_NOTE = ("Tam nguyên 180 năm, mỗi nguyên 60 năm; Giáp Tý 1684 là Thượng nguyên (xkbf quyển 8, dttt quyển 675), "
+             "nên 1864 và 2044 cũng là Thượng nguyên.")
+VAN_NOTE = ("Mỗi nguyên chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh. "
+            "(Suy luận từ dữ liệu hiện có: kho sách đã đọc chưa có câu nào nói vận 20 năm; "
+            "cách chia này theo các sách Huyền Không đời sau, chờ Thẩm Thị Huyền Không Học.)")
+YEAR_NOTE = ("Năm phong thủy đổi ở Lập Xuân, không ở Tết: xkbf và yhj gọi Lập Xuân là lúc \"新舊歲官交承\". "
+             "Sinh hay làm việc giữa Tết và Lập Xuân thì tính theo năm cũ. Sách nói gián tiếp, 2 sách đồng ý, 0 sách khác.")
+NIEN_NOTE = ("Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn "
+             "(xkbf quyển 8, yhj). Giáp Tý Thượng nguyên Nhất Bạch, Trung nguyên Tứ Lục, Hạ nguyên Thất Xích; "
+             "mỗi năm lùi một sao.")
+# Đường bay thuận của cửu tinh (xkbf quyển 8: 「甲子一白入中宫二黑在乾三碧在兌四緑在艮五黄在離六白在坎七赤在坤八白在震九紫在巽」).
+LUO_PATH = ("中", "乾", "兌", "艮", "離", "坎", "坤", "震", "巽")
+CUNG_VI = {"中": "Trung cung", "乾": "Càn", "兌": "Đoài", "艮": "Cấn", "離": "Ly", "坎": "Khảm", "坤": "Khôn", "震": "Chấn", "巽": "Tốn"}
+CUNG_PHUONG = {"中": "Giữa", "乾": "Tây Bắc", "兌": "Tây", "艮": "Đông Bắc", "離": "Nam", "坎": "Bắc", "坤": "Tây Nam", "震": "Đông", "巽": "Đông Nam"}
+NIEN_EPOCH = 1684  # 康熙二十三年甲子, Thượng nguyên, Nhất Bạch vào giữa (xkbf quyển 8)
 NINE_STAR = ("Nhất Bạch", "Nhị Hắc", "Tam Bích", "Tứ Lục", "Ngũ Hoàng", "Lục Bạch", "Thất Xích", "Bát Bạch", "Cửu Tử")
 MIN_YEAR, MAX_YEAR = 1504, 2400
 
@@ -81,8 +91,9 @@ def toa_huong(huong_deg: Any) -> dict[str, Any]:
     t = son_at(_norm(huong_deg) + 180.0)
     return {"ok": True, "schema": SCHEMA, "huong": h, "toa": t,
             "goi": f"Tọa {t['vi']} hướng {h['vi']}",
-            "ghi_chu": ["Chia 24 sơn mỗi sơn 15 độ, Tý ở chính Bắc. (Suy luận từ dữ liệu hiện có)",
-                        "Độ đo bằng la bàn theo Bắc từ; KHK không tự đổi sang Bắc thật.",
+            "ghi_chu": ["Mỗi quái quản 3 sơn, 24 sơn chia đều mỗi sơn 15 độ, Tý ở giữa chính Bắc (xkbf quyển 33, quyển 12).",
+                        "Độ đo bằng la bàn theo Bắc từ, đọc ở vòng Chính châm (正針) như xkbf dặn khi định hướng; "
+                        "KHK không tự đổi sang Bắc thật.",
                         "Khi độ nằm sát ranh hai sơn, đo lại ở vài chỗ trong nhà; KHK chưa tính kiêm hướng, để bước sau."]}
 
 
@@ -98,7 +109,16 @@ def van_of(year: Any) -> dict[str, Any]:
     return {"ok": True, "schema": SCHEMA, "nam": year,
             "nguyen": {"han": YUAN[y][0], "vi": YUAN[y][1], "tu": year - n, "den": year - n + 59},
             "van": {"so": van, "sao": NINE_STAR[van - 1], "tu": start, "den": start + VAN_YEARS - 1},
-            "ghi_chu": [VAN_NOTE, YEAR_NOTE]}
+            "nien": nien_tinh(year),
+            "ghi_chu": [YUAN_NOTE, VAN_NOTE, YEAR_NOTE, NIEN_NOTE]}
+
+
+def nien_tinh(year: int) -> dict[str, Any]:
+    """Sao năm (Tử Bạch) vào trung cung và cửu cung bay thuận. Năm tính từ Lập Xuân."""
+    s = (1 - (year - NIEN_EPOCH)) % 9 or 9
+    cung = [{"cung": c, "vi": CUNG_VI[c], "phuong": CUNG_PHUONG[c], "so": (s - 1 + i) % 9 + 1,
+             "sao": NINE_STAR[(s - 1 + i) % 9]} for i, c in enumerate(LUO_PATH)]
+    return {"so": s, "sao": NINE_STAR[s - 1], "cung": cung}
 
 
 def validate() -> list[str]:
@@ -120,7 +140,9 @@ def validate() -> list[str]:
     for i in range(0, 24, 3):
         if len({x["que"] for x in son[i:i + 3]}) != 1:
             errs.append(f"son24: ba sơn từ {son[i]['han']} khác quái")
-    for need in ("tnk", "dttt", "tnnc"):
+    if [c["so"] for c in nien_tinh(NIEN_EPOCH)["cung"]] != list(range(1, 10)):
+        errs.append("nien_tinh: Giáp Tý 1684 phải là Nhất Bạch vào giữa, Nhị Hắc ở Càn…")
+    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
     return errs

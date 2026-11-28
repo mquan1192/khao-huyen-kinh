@@ -1,9 +1,10 @@
 # Sổ nguồn mục Phong thủy (P1). Kiểm bằng: python knowledge/tools/phong_thuy.py --check
 # Quy tắc chung của repo: phần các sách trùng nhau thì giữ, lệch thì theo bản trùng nhiều nhất và ghi dị bản.
-# P1 chỉ có phần khung (thứ tự 24 sơn, quái, Tam nguyên). Phần theo trường phái (nguyên long, âm dương Huyền Không,
-# phi tinh) chờ P0 đọc thêm sách rồi mới đưa vào.
+# Phần khung (thứ tự 24 sơn, quái, Tam nguyên, sao năm) đã đối chiếu ở bước P0 (28/11/2026, 1.696 phiếu phong thủy).
+# Phần theo trường phái (vận 20 năm, nguyên long, âm dương Huyền Không, sơn tinh, hướng tinh, thế quái) kho chưa có sách
+# nói thẳng; chờ Thẩm Thị Huyền Không Học (沈氏玄空學) rồi mới đưa vào.
 version: 1
-ngay_xem: '2026-11-27'
+ngay_xem: '2026-11-28'
 nguon:
   - id: tnk
     han: 天玉經內傳
@@ -33,3 +34,17 @@ nguon:
     loai: co_thu
     url: https://zh.wikisource.org/wiki/天元五歌
     ghi: Mục "八卦三元氣運衰旺", câu "八卦三元並九曜" và "上下三元各有宜", khí vận chia theo tam nguyên, cửu tinh.
+  - id: xkbf
+    han: 欽定協紀辨方書
+    vi: Khâm định Hiệp Kỷ Biện Phương Thư
+    tac_gia: Thanh Càn Long khâm định, bản Tứ khố toàn thư; trùng sách xieji_bianfang ở sources/works.yaml
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)
+    ghi: Quyển 8 "三元九星" (Giáp Tý 1684 Thượng nguyên, sao năm vào giữa bay thuận); quyển 33 "三層二十四山一卦三山也", định hướng dùng 正針; quyển 12 độ mặt trời mọc lặn theo 24 sơn; quyển 34 Lập Xuân là lúc "新舊歲官交承".
+  - id: yhj
+    han: 玉匣記
+    vi: Ngọc Hạp Ký
+    tac_gia: Tương truyền Hứa Chân Nhân (許真人) đời Đông Tấn; sách thông thư dân gian
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/玉匣記
+    ghi: Mục "洛書九宮順行圖" (cửu tinh bay thuận) và "安葬從權法" (Lập Xuân là lúc đổi năm của các thần).

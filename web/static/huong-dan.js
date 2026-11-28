@@ -43,6 +43,12 @@ const HELP = {
     "Bấm Đọc khi khấn để hiện bài chữ thật to, màn hình không tự tắt.",
     "Cuối trang có nút tải file .md và nút in; ở hộp thoại in chọn Lưu thành PDF nếu cần file.",
   ]],
+  "phong-thuy": ["Cách dùng", [
+    "Tọa hướng: đứng trong nhà nhìn ra cửa chính, đo độ bằng la bàn rồi gõ vào ô, hoặc kéo thanh trượt.",
+    "Kim vàng chỉ hướng (mặt nhà), nửa kim đứt chỉ tọa (lưng nhà). Độ sát ranh hai sơn thì đo lại vài chỗ.",
+    "Vận năm: gõ năm để xem năm đó thuộc nguyên nào, vận mấy, và chín cung của sao năm.",
+    "Theo tuổi: gõ năm sinh âm lịch, chọn Nam hoặc Nữ để xem tám hướng theo Bát Trạch.",
+  ]],
   "tu-dien": ["Cách dùng", [
     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang.",
     "Mỗi mục có lời giải thích ngắn ở trên. Dòng nhỏ bên dưới là phần chi tiết và tên sách.",

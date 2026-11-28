@@ -9,6 +9,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-28 · Phong thủy P0 (đọc kho sách, 1.696 phiếu): chốt 24 sơn chia đều 15 độ, Tý ở giữa chính Bắc; Tam nguyên 180 năm; năm đổi ở Lập Xuân; sao năm bay thuận theo Lạc thư (Hiệp Kỷ Biện Phương Thư quyển 8, 12, 33). Vận 20 năm vẫn ghi suy luận. Anh Quân chốt: chờ tìm được Thẩm Thị Huyền Không Học rồi mới đọc và làm vận bàn, sơn tinh, hướng tinh.
 - 2026-11-28 · Cài bộ skill KB 2.0.5 và gói văn phong 1.2.0 vào repo. KB dự án nằm ở `kb/khk/du-an/`, sinh lại bằng `python sources/tools/kb_dong_bo.py --write`; pytest kiểm KB còn khớp repo. Gói quy trình nhóm 1.1.1 không cài (cần PowerShell 7 và nhiều phiên theo vai, dự án đang chạy theo PR).
 - 2026-11-27 · Văn khấn lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. Âm trạch chỉ làm văn khấn tạ mộ, cải táng và thẻ tri thức, không chấm huyệt. Làm Văn khấn trước, Phong thủy sau.
 - 2026-11-27 · Nút bấm: mỗi lựa chọn một nút riêng (Sáng, Tối, Tự động; cỡ chữ cũng vậy), không dùng nút xoay vòng.
@@ -26,4 +27,4 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 - **OPEN-001** · Trạng thái: mở · Ảnh hưởng: `skills/khk-tam-thuc/scripts/khk_qimen.py` · Nguồn: đối chiếu sách 2026-11-26. Kỳ Môn: 6 sách chép phép siêu thần tiếp khí, KHK đang theo phép sách bổ; chưa kiểm số ngày khác cục.
 - **OPEN-002** · Trạng thái: mở · Ảnh hưởng: `knowledge/cards.yaml` · Nguồn: `knowledge/README.md`. Bản dịch thẻ cổ thư chưa có người hiệu đính.
-- **OPEN-003** · Trạng thái: mở · Ảnh hưởng: `knowledge/phong_thuy/README.md` · Nguồn: kế hoạch Phong thủy 2026-11-27. Nguyên long, phi tinh chờ đọc đủ sách (bước P0).
+- **OPEN-003** · Trạng thái: mở · Ảnh hưởng: `knowledge/phong_thuy/README.md` · Nguồn: P0 ngày 2026-11-28. Vận 20 năm, vận bàn, sơn tinh, hướng tinh, kiêm hướng: kho chưa có sách nói thẳng, chờ Thẩm Thị Huyền Không Học. Nguyên long, âm dương 24 sơn, thế quái: các sách đã đọc lệch nhau, để Fable xét.

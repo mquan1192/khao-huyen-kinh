@@ -50,7 +50,7 @@ const HAN_GROUPS = [
     ["收", "Thu", "thu về, gặt"], ["開", "Khai", "mở"], ["閉", "Bế", "đóng"],
   ]],
   ["Tên mục, tên việc", [
-    ["考", "Khảo", "xét, tra cứu"], ["命", "Mệnh", "mệnh, số mệnh"], ["擇", "Trạch", "chọn"], ["典", "Điển", "sách mẫu mực, điển tịch"], ["祝", "Chúc", "khấn, lời khấn với thần linh; chúc"],
+    ["考", "Khảo", "xét, tra cứu"], ["命", "Mệnh", "mệnh, số mệnh"], ["擇", "Trạch", "chọn"], ["典", "Điển", "sách mẫu mực, điển tịch"], ["祝", "Chúc", "khấn, lời khấn với thần linh; chúc"], ["羅", "La", "lưới; la bàn (羅盤 La bàn) dùng xem hướng"],
     ["紫", "Tử", "màu tím"], ["微", "Vi", "nhỏ, tinh vi"], ["字", "Tự", "chữ"], ["梅", "Mai", "cây mai"], ["花", "Hoa", "hoa"],
     ["式", "Thức", "phép, khuôn mẫu"], ["書", "Thư", "sách"], ["易", "Dịch", "đổi, trao đổi; Kinh Dịch"],
     ["囍", "Song Hỷ", "hai chữ Hỷ ghép lại, dùng trong lễ cưới"], ["聘", "Sính", "lễ hỏi, sính lễ"], ["修", "Tu", "sửa"],
@@ -174,7 +174,7 @@ const HAN_TRUC = new Set("建除滿平定執破危成收開閉");
 const HAN_RE = /[㐀-鿿]+/g;
 const HAN_ANY = /[㐀-鿿]/;
 // Không gắn trong nút, liên kết, ô nhập (chạm vào là làm việc khác), trong nguyên văn trích và chỗ đã có chú giải riêng.
-const HAN_SKIP = "a, button, label, select, option, textarea, input, summary, pre, blockquote, script, style, .gl-t, .gl-pop, .hanzi, [aria-hidden='true']";
+const HAN_SKIP = "a, button, label, select, option, textarea, input, summary, pre, blockquote, script, style, svg, .gl-t, .gl-pop, .hanzi, [aria-hidden='true']";
 
 /* Tách một chuỗi chữ Hán liền nhau thành các đoạn: [{ text, tokens: [{ t, r, m }] }] là đoạn đọc được,
    { text, tokens: null } là phần để nguyên. Cả chuỗi có trong bảng thì thành một đoạn. Chuỗi lẫn chữ chưa có

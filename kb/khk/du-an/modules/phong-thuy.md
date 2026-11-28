@@ -2,20 +2,20 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 4 · Dấu nguồn: `ed151d9974b3` · State: current
+- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 4 · Dấu nguồn: `e774fe140543` · State: current
 
 ## Các mục
 
-- Quy ước (`knowledge/phong_thuy/README.md:16`)
+- Quy ước (`knowledge/phong_thuy/README.md:17`)
 
 ## File
 
 | File | Dòng | Nội dung |
 |---|---|---|
-| `knowledge/phong_thuy/README.md` | 25 | Phong thủy |
-| `knowledge/phong_thuy/nguon.yaml` | 35 |  |
+| `knowledge/phong_thuy/README.md` | 26 | Phong thủy |
+| `knowledge/phong_thuy/nguon.yaml` | 50 |  |
 | `knowledge/phong_thuy/son24.yaml` | 32 |  |
-| `knowledge/tools/phong_thuy.py` | 154 | Phong thủy P1: 24 sơn và Tam nguyên cửu vận. Chỉ là khung tra cứu, không chấm nhà, không phán tốt xấu. |
+| `knowledge/tools/phong_thuy.py` | 176 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch) bay cửu cung. Chỉ là khung tra cứu, không chấm nhà. |
 
 ## Sách trong sổ nguồn
 

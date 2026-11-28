@@ -1,7 +1,7 @@
 # 24 sơn trên la bàn. Sinh bằng tay theo quy tắc ghi dưới, kiểm bằng python knowledge/tools/phong_thuy.py --check.
 # - Thứ tự vòng theo tnk: "子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申" và "申庚酉辛戌乾亥壬".
-# - Mỗi sơn 15 độ, Tý ở chính Bắc (tâm 0 độ), tính theo chiều kim đồng hồ. (Suy luận từ dữ liệu hiện có: 360 chia 24;
-#   các sách cổ trong sổ nguồn không ghi độ số, la bàn hiện đại đều chia như vậy.)
+# - Mỗi sơn 15 độ, Tý ở giữa chính Bắc (tâm 0 độ), tính theo chiều kim đồng hồ. Đối chiếu P0 (28/11/2026): xkbf quyển 33
+#   "三層二十四山一卦三山也"; 24 số đo mặt trời mọc lặn ở xkbf quyển 12 đều rơi đúng sơn khi chia như vậy (gián tiếp).
 # - Mỗi quái hậu thiên quản 3 sơn liền nhau, quái nằm ở sơn giữa (Tý, Cấn, Mão, Tốn, Ngọ, Khôn, Dậu, Càn); phương của quái
 #   theo mô-đun Bát Trạch (dttt). "二十四龍管三卦" của tnk là cách chia khác (theo trường phái), để P2.
 version: 1
