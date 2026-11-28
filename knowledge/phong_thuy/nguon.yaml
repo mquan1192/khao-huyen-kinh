@@ -56,6 +56,64 @@ nguon:
     url: https://www.shicihui.com/book/shenshixuankongxue
     url_khac: https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/
     ghi: "Bản gõ chữ giản thể trên mạng, hai trang giống nhau ở đoạn đã so; chưa so với bản in. Quyển 1–2 自得齋地理叢說 (論起星, 論上山下水到山到向, 論令星入囚, 論反吟伏吟), quyển 3 章仲山宅斷詳注, quyển 4 九運挨星立成圖 và 玄空淺說 (江迂生), quyển 5 phần phụ của 申聽禪 (起星圖二百一十六局), quyển 6 玄空古義. Một phái, một nguồn."
+  - id: pvl
+    han: 發微論
+    vi: Phát Vi Luận
+    tac_gia: Tống Thái Nguyên Định (蔡元定), theo đề yếu Tứ khố toàn thư
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/發微論_(四庫全書本)
+    ghi: Thiên 裁成篇 (sức người cắt chỗ thừa bù chỗ thiếu) và 感應篇 (tích đức làm gốc). Bản Tứ khố, không có dấu câu. Dùng ở boi_mach.yaml.
+  - id: tas
+    han: 葬書
+    vi: Táng Thư
+    tac_gia: Đề Tấn Quách Phác (郭璞); bản có lời chú đời sau
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/葬書
+    url_khac: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第665卷
+    ghi: Sách âm trạch. KHK chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ.
+  - id: htk
+    han: 黃帝宅經
+    vi: Hoàng Đế Trạch Kinh
+    tac_gia: Khuyết danh, đề Hoàng Đế; chép trong Tứ khố toàn thư và Cổ kim đồ thư tập thành quyển 651
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第651卷
+    url_khac: https://zh.wikisource.org/wiki/宅經_(四庫全書本)
+    ghi: Sách dương trạch. Phần 總論 (nhà như thân người, năm hư năm thực) và 凡修宅次第法. Hai bản khớp, chỉ khác chữ dị thể.
+  - id: qtdl
+    han: 管氏地理指蒙
+    vi: Quản Thị Địa Lý Chỉ Mông
+    tac_gia: Đề Tam Quốc Quản Lộ (管輅); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 655–664 (100 thiên, có lời chú)
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第655卷
+    ghi: Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu KHK dùng là lời chú. Một bản.
+  - id: bst
+    han: 博山篇
+    vi: Bác Sơn Thiên
+    tac_gia: Đề Hoàng Diệu Ứng (黃妙應); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 666
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第666卷
+    ghi: Mục 論穴 và 論陽宅 (dựng nhà phải xét thế đất, không nâng cao, đào khoét bừa). Một bản.
+  - id: tbk
+    han: 神寶經
+    vi: Thần Bảo Kinh
+    tac_gia: Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 667, có lời chú
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第667卷
+    ghi: Sách âm trạch. KHK lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản.
+  - id: tkd
+    han: 葬經翼
+    vi: Táng Kinh Dực
+    tac_gia: Minh Mậu Hy Ung (繆希雍); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 670
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第670卷
+    ghi: Mục 難解二十四篇 câu hỏi 12 (chỉ sửa được sa, thủy, thủy khẩu; long huyệt là trời định) và 水口篇十. Một bản.
+  - id: tlk
+    han: 水龍經
+    vi: Thủy Long Kinh
+    tac_gia: Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 671–674
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷
+    ghi: Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, KHK chỉ dùng phần lời. Một bản.
 
 # Sách cần cho Huyền Không mà chưa có bản chép công khai máy lấy được (P0, 28/11/2026). Chưa đọc, chưa trích.
 # Sách còn bản quyền chỉ ghi tên, không tải.

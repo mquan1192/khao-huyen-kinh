@@ -319,6 +319,13 @@ const GLOSS_ROWS = [
   ["Phong thủy", "Thước Lỗ Ban", "Thước cửa (門尺, người sau gọi 魯班尺). Mặt trước 8 phần: Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát; mặt sau 8 phần từ Quý Nhân tới Tể Tướng, tốt xấu như mặt trước. Đo cửa, giường, đồ dùng cho rơi vào chữ tốt. Sách không cho độ dài theo đơn vị ngày nay.", DT, "Môn xích"],
   ["Phong thủy", "Môn Quang", "Sao xem ngày làm cửa (門光星). Sách dặn làm, sửa, đặt cửa nên dùng sao này; tháng đủ đếm từ dưới lên, tháng thiếu đếm từ trên xuống.", DT, "Môn quang tinh"],
   ["Phong thủy", "Vật trấn", "Vật đặt để đè chỗ xấu của nhà khi chưa sửa được (鎮物). Thiên 10 Luận phù trấn của Dương Trạch Thập Thư dùng đá có chữ và bùa; gương bát quái, tỳ hưu không có trong sách này.", DT, "Phù trấn"],
+  ["Phong thủy", "Long mạch", "Sách ví dải đất cao chạy liền nhau như con rồng (龍), khí đi theo dải đất đó gọi là mạch (脈). Sách nói long và chỗ khí tụ là trời sinh, người không dời, không làm giả được.", "Táng Kinh Dực, Quản Thị Địa Lý Chỉ Mông", "Mạch đất", "Đứt mạch"],
+  ["Phong thủy", "Tài thành", "Việc người sửa thế đất: cắt chỗ thừa, bù chỗ thiếu, hạ chỗ cao, bồi chỗ thấp (裁成). Phát Vi Luận có riêng một thiên; Táng Thư gọi là 增高益下.", "Phát Vi Luận", "Bồi bổ"],
+  ["Phong thủy", "Sa thủy", "Sa (砂) là gò, bờ đất bao quanh; thủy là nước. Táng Kinh Dực nói đắp vá, trồng cây chỉ làm được với sa, thủy và thủy khẩu.", "Táng Kinh Dực"],
+  ["Phong thủy", "Thủy khẩu", "Chỗ nước của cả khu chảy ra (水口). Sách quý thủy khẩu kín, có gò hay cây che; trống trải thì khí tản.", "Táng Kinh Dực, Thần Bảo Kinh", "Cửa nước"],
+  ["Phong thủy", "Hãn môn", "Hai gò đứng hai bên cửa nước như hai cánh cổng (捍門). Cùng nhóm có hoa biểu (trụ, gò cao) và la tinh (cồn đất, đá giữa dòng).", "Quản Thị Địa Lý Chỉ Mông", "La tinh", "Hoa biểu"],
+  ["Phong thủy", "Nội đường", "Khoảng trống sát ngay phía trước (內堂). Quản Thị Địa Lý Chỉ Mông răn không đào khoét chỗ này.", "Quản Thị Địa Lý Chỉ Mông"],
+  ["Phong thủy", "Trấn yểm", "Chuyện dân gian về chôn bùa, chôn vật hay đào đứt mạch để khóa khí một vùng. Sách phong thủy KHK đã đọc không dạy; KHK ghi là truyền thuyết, chưa có sách.", "Chưa có sách", "Khai mở long mạch"],
   ["Phong thủy", "Thạch Cảm Đương", "Đá khắc chữ 泰山石敢當 đặt nơi đường đâm thẳng vào nhà. Dương Trạch Thập Thư, thiên 10: 凡道路衝宅，用大石一塊，書泰山石敢當.", DT, "Thái Sơn Thạch Cảm Đương"],
 ];
 
@@ -634,6 +641,13 @@ const GLOSS_PLAIN = {
   "Thước Lỗ Ban": "Thước đo cửa chia 8 phần tốt xấu; đo cửa cho rơi vào phần tốt. KHK chưa làm phép đo vì sách không cho độ dài ngày nay.",
   "Môn Quang": "Sao dùng để chọn ngày làm hoặc sửa cửa.",
   "Vật trấn": "Vật đặt để đè chỗ xấu khi chưa sửa nhà được, ví dụ tảng đá có chữ.",
+  "Long mạch": "Dải đất cao chạy liền nhau, sách ví như con rồng; khí đi theo dải đất đó.",
+  "Tài thành": "Việc người sửa thế đất: cắt chỗ thừa, bù chỗ thiếu.",
+  "Sa thủy": "Sa là gò, bờ đất bao quanh nhà; thủy là nước.",
+  "Thủy khẩu": "Chỗ nước của cả khu chảy ra ngoài.",
+  "Hãn môn": "Hai gò đứng hai bên cửa nước như hai cánh cổng.",
+  "Nội đường": "Khoảng trống sát ngay phía trước nhà.",
+  "Trấn yểm": "Chuyện dân gian về chôn vật để khóa khí một vùng; chưa có sách.",
   "Thạch Cảm Đương": "Tảng đá khắc chữ, đặt ở chỗ đường đâm thẳng vào nhà.",
 };
 

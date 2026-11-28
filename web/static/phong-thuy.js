@@ -21,7 +21,7 @@ const PT_CHO = { cua: "Cửa chính", toa: "Lưng nhà", bep: "Bếp", phong: "P
 const PT_KET = { tot: "sách nói tốt", xau: "sách nói xấu", tron_khong: "sách nói tốt trước, xấu sau" };
 const PT_WHY = { sao_xau: "cửa hoặc chỗ ở rơi vào sao xấu", bep_tot: "bếp ở phương sao tốt", khac_nhom: "hai người khác nhóm",
   the_dat: "thế đất quanh nhà", noi_hinh: "hình thế trong nhà" };
-let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null;
+let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null, ptBoi = null;
 let PT = null;        // trạng thái luồng, xem ptLoad()
 const ptMenh = [];    // kết quả Bát Trạch của từng người (theo thứ tự trong PT.nguoi)
 let ptNH = null;      // ngũ hành tám phương của chủ nhà
@@ -90,6 +90,7 @@ async function ptHome() {
   if (!ptSon) need.push(api("api/phong-thuy", { action: "son" }).then((r) => { if (r.ok) ptSon = r.son; return r; }));
   if (!ptDat) need.push(api("api/phong-thuy", { action: "the_dat" }).then((r) => { if (r.ok) ptDat = r; return r; }));
   if (!ptNoi) need.push(api("api/phong-thuy", { action: "noi_hinh" }).then((r) => { if (r.ok) ptNoi = r; return r; }));
+  if (!ptBoi) need.push(api("api/phong-thuy", { action: "boi_mach" }).then((r) => { if (r.ok) ptBoi = r; return r; }));
   const bad = (await Promise.all(need)).find((r) => !r.ok);
   if (bad) return showError(box, bad);
   const steps = {
@@ -391,7 +392,7 @@ function ptStep3() {
     const n = h("span", { class: "pt-count" });
     const paint = () => {
       c[key] = [...set]; ptSave();
-      if (key === "the_dat") ptSet("dat", c[key].join(","));
+      if (key === "the_dat") { ptSet("dat", c[key].join(",")); if (PT_UI.boiPaint) PT_UI.boiPaint(); }
       n.textContent = set.size ? `đã chọn ${set.size}` : "";
       for (const b of box.querySelectorAll(".pt-dat-item")) b.setAttribute("aria-pressed", String(set.has(b.dataset.id)));
     };
@@ -417,8 +418,50 @@ function ptStep3() {
     h("p", { class: "hint", "data-gloss-scan": "" }, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của KHK. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư."),
     h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: sách có Thước Lỗ Ban, nhưng không cho độ dài theo đơn vị ngày nay, nên KHK chưa làm phép đo."),
     checks(ptDat, "the_dat", "Quanh nhà", "Bấm những điều đúng với quanh nhà. Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính."),
-    checks(ptNoi, "noi_hinh", "Trong nhà", "Bấm những điều đúng với bên trong căn nhà."));
+    checks(ptNoi, "noi_hinh", "Trong nhà", "Bấm những điều đúng với bên trong căn nhà."),
+    ptBoiMach(c));
   postHeight();
+}
+
+// Bồi bổ và giữ mạch: tấm đọc, không bấm chọn. Câu dính tới điều đã bấm ở "Quanh nhà" đứng đầu nhóm và có nhãn.
+function ptBoiSrc(m) {
+  return `${m.nguon.vi}${m.quyen ? `, quyển ${m.quyen}` : ""}, ${m.muc_sach}${m.ban === 2 ? " · đã so hai bản" : ""}`;
+}
+function ptBoiItem(m, hit) {
+  return h("li", { class: `pt-boi-item ${m.goc}${hit ? " hit" : ""}` },
+    h("b", {}, m.ten, hit ? h("span", { class: "pt-tag" }, "Liên quan nhà này") : null),
+    h("p", {}, m.dich),
+    m.nay ? h("p", { class: "pt-nay" }, h("em", {}, "Nhà ngày nay: "), m.nay) : null,
+    h("small", { lang: "zh-Hant", class: "pt-dat-han" }, m.han),
+    h("small", { class: "faint" }, ptBoiSrc(m), m.goc === "am" ? " · sách nói về mộ phần, chỉ lấy nguyên lý" : ""));
+}
+function ptBoiMach(c) {
+  const d = ptBoi, t = d.truyen_thuyet;
+  const sum = h("summary", {}), body = h("div", {});
+  PT_UI.boiPaint = () => {
+    const chon = new Set(c.the_dat);
+    const isHit = (m) => m.the_dat.some((x) => chon.has(x));
+    const n = d.muc.filter(isHit).length;
+    sum.replaceChildren("Bồi bổ và giữ mạch ", n ? h("span", { class: "pt-count" }, `${n} câu liên quan`) : "");
+    body.replaceChildren(...d.nhom.map((g) => h("section", { class: "pt-dat-g" },
+      h("h4", { class: "serif" }, g.ten), g.ghi ? h("p", { class: "hint" }, g.ghi) : null,
+      h("ul", { class: "pt-fix pt-boi-list" }, d.muc.filter((m) => m.nhom === g.key).sort((a, b) => isHit(b) - isHit(a)).map((m) => ptBoiItem(m, isHit(m)))))));
+    if (typeof glossScan === "function" && det.dataset.glossDone) glossScan(body, new Set());
+  };
+  const det = h("details", { class: "pt-more pt-boi", "data-gloss-scan": "" }, sum,
+    h("p", { class: "hint" }, "Sách cổ nói gì về việc sửa thế đất: làm được gì, chỗ nào không sửa được, điều gì làm đứt mạch."),
+    body,
+    h("details", { class: "pt-more pt-tuc" },
+      h("summary", {}, "Trấn yểm, khai mở long mạch ", h("span", { class: "pt-tag tuc" }, t.nhan)),
+      h("p", { class: "hint" }, "Những chuyện dưới đây hay được nhắc, nhưng sách KHK đã đọc không dạy cách làm. Ghi lại để biết, không phải lời sách."),
+      h("ul", { class: "pt-fix pt-tuc-list" }, t.muc.map((x) => h("li", {},
+        h("b", {}, x.ten, " ", h("span", { lang: "zh-Hant", class: "pt-dat-han" }, x.han)),
+        h("p", {}, x.ke),
+        h("small", {}, h("em", {}, "Sách: "), x.sach),
+        h("small", {}, h("em", {}, "Lưu ý: "), x.luu_y))))),
+    ptNotes(d.ghi_chu));
+  PT_UI.boiPaint();
+  return det;
 }
 
 // ---------- Bước 4: thời vận ----------
@@ -658,12 +701,15 @@ function ptSheet(r) {
       c.nay ? h("p", { class: "pt-nay" }, h("em", {}, "Nhà ngày nay: "), c.nay) : null,
       h("small", { lang: "zh-Hant", class: "pt-dat-han" }, c.han),
       h("small", { class: "faint" }, `Dương Trạch Thập Thư, quyển ${c.quyen}, ${c.muc_sach}`))))) : null;
+  const bm = r.boi_mach || [];
+  const boi = bm.length ? h("section", { class: "pt-sum-g sua" }, h("h3", { class: "serif" }, "Bồi bổ thế đất theo sách", h("small", {}, ` ${bm.length}`)),
+    h("ul", { class: "pt-fix pt-boi-list" }, bm.map((m) => ptBoiItem(m, false)))) : null;
   return h("div", { class: "pt-sum" },
     h("div", { class: "pt-sum-n" },
       h("span", { class: "pt-dat-n cat" }, h("b", {}, String(r.dem.hop)), "điều sách nói hợp"),
       h("span", { class: "pt-dat-n hung" }, h("b", {}, String(r.dem.ky)), "điều sách nói kỵ"),
       r.dem.ghi ? h("span", { class: "pt-dat-n ghi" }, h("b", {}, String(r.dem.ghi)), "điều ghi lại") : null),
-    block("ky", "Sách nói kỵ"), fix, block("hop", "Sách nói hợp"), block("ghi", "Ghi lại để biết"),
+    block("ky", "Sách nói kỵ"), fix, boi, block("hop", "Sách nói hợp"), block("ghi", "Ghi lại để biết"),
     ptDoiChieu(r), ptTucLe(r),
     r.dem.ky === 0 && r.dem.hop === 0 ? h("p", { class: "hint" }, "Chưa có gì để tổng hợp. Chọn cửa, bếp, phòng hoặc bấm vài điều ở bước 3.") : null);
 }
@@ -820,6 +866,10 @@ function ptBlocks() {
           add("li", `${c.loai === "tran" ? "Vật trấn: " : ""}${c.ten}. ${c.dich}${c.nay ? ` Nhà ngày nay: ${c.nay}` : ""} (Dương Trạch Thập Thư, quyển ${c.quyen}, ${c.muc_sach}; vì ${c.vi_sao.map((w) => PT_WHY[w] || w).join(", ")}.)`);
         }
       }
+    }
+    if ((r.boi_mach || []).length) {
+      add("h3", "Bồi bổ thế đất theo sách");
+      for (const m of r.boi_mach) add("li", `${m.ten}. ${m.dich}${m.nay ? ` Nhà ngày nay: ${m.nay}` : ""} (${ptBoiSrc(m)}.)`);
     }
     if (r.lay === "ban_cong") add("p", "Chung cư, đang tính theo ban công (cách hiểu cho nhà ngày nay, sách không nói về chung cư).");
     if (r.doi_chieu) {

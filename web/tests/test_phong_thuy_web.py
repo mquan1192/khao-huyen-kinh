@@ -159,3 +159,14 @@ def test_phi_tinh_panel():
         assert f'["Phong thủy", "{t}"' in gl and f'  "{t}": "' in gl, t
     css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
     assert ".pt-pt-n.vuong" in css
+
+
+def test_boi_mach_action_va_tam_doc():
+    r = PTA.build({"action": "boi_mach", "chon": ["duong_dam"]})
+    assert r["ok"] and r["dem_lien_quan"] == 1 and r["truyen_thuyet"]["nhan"] == "Truyền thuyết, chưa có sách"
+    with pytest.raises(A.ApiError):
+        PTA.build({"action": "boi_mach", "chon": ["la"]})
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    for s in ('action: "boi_mach"', "function ptBoiMach(c)", '"Bồi bổ và giữ mạch "', '"Trấn yểm, khai mở long mạch "', "không phải lời sách",
+              "sách nói về mộ phần, chỉ lấy nguyên lý", '"Bồi bổ thế đất theo sách"', "PT_UI.boiPaint"):
+        assert s in js, s

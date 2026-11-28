@@ -228,3 +228,24 @@ def test_chung_cu_cua_hay_ban_cong():
         with pytest.raises(P.PhongThuyError) as e:
             P.xem_nha({"nguoi": ["坎"], "huong": 45, **bad})
         assert e.value.code == code
+
+
+def test_boi_mach_co_sach():
+    """Bồi bổ và giữ mạch: mỗi câu có nguồn trong sổ, câu gốc âm trạch có dòng cách hiểu cho đất ở, truyền thuyết tách riêng."""
+    r = P.boi_mach(["ao_moi", "nuoc_dam"])
+    assert r["ok"] and len(r["muc"]) == 29 and {g["key"] for g in r["nhom"]} == {"nguyen_ly", "gioi_han", "dut_mach", "cach_boi", "khoi_nuoc"}
+    by = {m["id"]: m for m in r["muc"]}
+    assert by["dao_san"]["lien_quan"] == ["ao_moi"] and by["nuoc_san_ngang"]["lien_quan"] == ["nuoc_dam"] and r["dem_lien_quan"] == 4
+    assert by["chi_sua_sa_thuy"]["nguon"]["vi"] == "Táng Kinh Dực" and by["chi_sua_sa_thuy"]["quyen"] == 670
+    assert "障空補闕，祇可施之砂水及水口" in by["chi_sua_sa_thuy"]["han"] and "山骨培補終不應" in by["khoi_nuoc"]["han"]
+    assert by["tang_cao_dao_bua"]["goc"] == "duong" and by["noi_mach"]["goc"] == "am" and "Suy luận" in by["noi_mach"]["nay"]
+    assert {m["ban"] for m in r["muc"]} == {1, 2} and by["cong_luc"]["di_ban"]
+    tt = r["truyen_thuyet"]
+    assert tt["nhan"] == "Truyền thuyết, chưa có sách" and [x["id"] for x in tt["muc"]] == ["tran_yem", "xay_thap_tran", "khai_mo_long_mach"]
+    # Không có mục nào dạy trấn yểm: phần truyền thuyết chỉ kể và nói sách không dạy.
+    assert all("không" in x["sach"] or "chỉ nói" in x["sach"] for x in tt["muc"])
+    assert not P.boi_mach()["dem_lien_quan"]
+    with pytest.raises(P.PhongThuyError):
+        P.boi_mach(["khong_co"])
+    x = P.xem_nha({"nguoi": ["坎"], "huong": 180, "the_dat": ["ao_moi"]})
+    assert [m["id"] for m in x["boi_mach"]] == ["dao_san"] and not P.xem_nha({"nguoi": ["坎"], "huong": 180})["boi_mach"]
