@@ -52,8 +52,13 @@ def test_page_wiring():
     assert "innerHTML" not in js and "style=" not in js
     # Vòng la bàn tính sơn trên trình duyệt đúng như công cụ Python.
     assert "(d - 337.5) % 360) + 360) % 360 / 15" in js and "createElementNS" in js
-    # Hướng theo tuổi dùng lại API Bát Trạch đang chạy.
-    assert 'api("api/bat-trach", { year: y, gender: gioi })' in js and "renderBatTrach(r)" in js
+    # Bước 1 dùng lại API Bát Trạch đang chạy; phép tính lặp lại lấy từ bộ nhớ đệm (máy chủ giới hạn 30 phép tính mỗi phút).
+    assert 'ptApi("api/bat-trach", { year: y, gender: gioi })' in js and "renderBatTrach(ptMenh[0])" in js and "PT_CACHE" in js
+    # Luồng năm bước, hai lối vào riêng; không còn bốn thẻ rời.
+    assert all(f'ptStep({n}, ' in js for n in range(1, 6)) and '["chon", "Đang chọn nhà"' in js and '["o", "Nhà đang ở"' in js
+    assert "PT_TAB" not in js and "pt-tabs" not in (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
+    # Bước 5 gọi xem_nha cho từng căn và không cộng điểm.
+    assert 'action: "xem_nha"' in js and "diem" not in js and "PT_MAX_CAN = 3" in js
     assert '"phong-thuy": ["Cách dùng"' in (STATIC / "huong-dan.js").read_text(encoding="utf-8")
 
 
@@ -67,7 +72,7 @@ def test_the_dat_counts_only():
         assert e.value.code == code
     js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
     # Lựa chọn thế đất chỉ lưu trên máy, không gửi lên máy chủ.
-    assert 'api("api/phong-thuy", { action: "the_dat" })' in js and 'ptSet("dat"' in js
+    assert 'api("api/phong-thuy", { action: "the_dat" })' in js and 'ptSet("flow"' in js
 
 
 def test_bo_tri_action():
