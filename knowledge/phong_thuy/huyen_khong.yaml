@@ -138,6 +138,54 @@ quy_tac:
     muc: 章仲山宅断详注, 宁波府基
     han: 宁波府基　癸丁兼丑未　八运修造
     dich: Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). KHK lấy năm xây xong hoặc năm sửa lớn của căn nhà.
+  - id: thanh_mon
+    ten: Thành môn
+    quyen: 1
+    muc: 论城门
+    han: 城门维何？即向首一星之旁二卦也。如天元龙之山向，旁二卦天元爻中见有水光，即为城门。
+    dich: Thành môn là hai cung nằm hai bên cung trước mặt nhà. Nhà thuộc nguyên nào (thiên, địa, nhân) thì lấy sơn cùng nguyên ở hai cung đó; phương ấy có nước sáng (hoặc chỗ trống đón khí) mới gọi là thành môn.
+  - id: thanh_mon_quyet
+    ten: Thành môn dùng được hay không
+    quyen: 1
+    muc: 论城门
+    han: 二运挨星为七，七为酉阴，以七入中宫，逆飞二到子，为旺星到城门。……故城门遇阴入中，即可将旺星排到。
+    dich: Lấy số của vận bàn ở cung thành môn, xét sơn cùng nguyên của số đó. Sơn ấy âm thì đặt số vào giữa đi nghịch, sao vượng của vận tới đúng thành môn, dùng được. Sơn ấy dương thì không dùng.
+  - id: thanh_mon_chinh
+    ten: Thành môn chính
+    quyen: 1
+    muc: 论城门
+    han: 如酉山卯向，以艮为城门，即三八为朋也。子山午向，以巽为城门，即四九为友也。卯山酉向，以坤为城门，即二七同道也。午山子向，以乾为城门，即一六共宗也。此为正城门。
+    dich: Trong hai cung, cung nào hợp số Hà Đồ với cung trước mặt (1 với 6, 2 với 7, 3 với 8, 4 với 9) là thành môn chính. Sách nêu bốn ví dụ cho bốn hướng chính.
+  - id: thanh_mon_han
+    ten: Thành môn chỉ tốt trong vận của nó
+    quyen: 1
+    muc: 论城门
+    han: 龙真穴的，当旺即发，运过即败。
+    dich: Thành môn đương vượng thì phát, qua vận thì hết. Sách còn dặn bốn phía trống nhiều chỗ thì không dùng được phép này (四山缺口多者不能用).
+  - id: linh_chinh
+    ten: Chính thần và linh thần
+    quyen: 1
+    muc: 论阴阳零正
+    han: 盖当元之令神为正神，与正神对待者为零神。如一运以一白以正神，九紫即为零神。
+    dich: Sao của vận đang chạy là chính thần; sao đối diện với nó là linh thần. Lời án trong sách nói phương chính thần hợp đất cao, đất đặc; phương linh thần hợp chỗ thấp có nước (零神方位，独取河流低洼).
+  - id: linh_chinh_5
+    ten: Linh thần của vận 5
+    quyen: 1
+    muc: 论阴阳零正
+    han: 五黄中前十年寄坤，以八白为零神，后十年寄艮，以二黑为零神也。
+    dich: Vận 5 không có phương riêng. Mười năm đầu gửi ở Khôn (Tây Nam), linh thần là Bát Bạch (Đông Bắc); mười năm sau gửi ở Cấn (Đông Bắc), linh thần là Nhị Hắc (Tây Nam).
+  - id: ngu_hoang_tu_tao
+    ten: Năm Ngũ Hoàng tới phía sau nhà thì kỵ xây sửa
+    quyen: 2
+    muc: 论选择
+    han: 惟用玄空，于五黄入中之年忌修造，此五黄非板五黄也。如九紫丙午丁山，对宫为一白壬子癸向，以一白入中宫之年为五黄。
+    dich: Phái Huyền Không chỉ kỵ xây sửa vào năm Ngũ Hoàng. Ngũ Hoàng ở đây tính theo từng nhà. Ví dụ nhà tọa Bính, Ngọ, Đinh (phía Nam) thì năm Nhất Bạch vào giữa là năm Ngũ Hoàng của nhà đó, vì năm ấy sao Ngũ Hoàng bay tới phía Nam.
+  - id: thai_tue
+    ten: Phương Thái Tuế của năm
+    quyen: 2
+    muc: 论选择
+    han: 太岁子年在坎、丑寅年在艮、卯年在震、辰巳年在巽、午年在离、未申年在坤、酉年在兑、戌亥年在乾，此为地盘一定之太岁也。
+    dich: Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên KHK chỉ nêu phương.
 
 # Kết quả đối chiếu (28/11/2026). Dữ liệu bảng ở knowledge/tests/data/; test chạy lại các phép so này.
 doi_chieu:

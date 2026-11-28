@@ -159,3 +159,26 @@ def test_phi_tinh_panel():
         assert f'["Phong thủy", "{t}"' in gl and f'  "{t}": "' in gl, t
     css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
     assert ".pt-pt-n.vuong" in css
+
+
+def test_boi_mach_action_va_tam_doc():
+    r = PTA.build({"action": "boi_mach", "chon": ["duong_dam"]})
+    assert r["ok"] and r["dem_lien_quan"] == 1 and r["truyen_thuyet"]["nhan"] == "Truyền thuyết, chưa có sách"
+    with pytest.raises(A.ApiError):
+        PTA.build({"action": "boi_mach", "chon": ["la"]})
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    for s in ('action: "boi_mach"', "function ptBoiMach(c)", '"Bồi bổ và giữ mạch "', '"Trấn yểm, khai mở long mạch "', "không phải lời sách",
+              "sách nói về mộ phần, chỉ lấy nguyên lý", '"Bồi bổ thế đất theo sách"', "PT_UI.boiPaint"):
+        assert s in js, s
+
+
+def test_the_nuoc_va_huyen_khong_bo_sung():
+    r = PTA.build({"action": "the_nuoc", "chon": ["om_nha"]})
+    assert r["ok"] and r["dem"]["cat"] == 1
+    r = PTA.build({"action": "phi_tinh", "huong": 0, "nam": 2015, "nam_xem": 2026})
+    assert len(r["thanh_mon"]) == 2 and r["luu_nien"]["ngu_hoang"]["toi_toa"]
+    assert PTA.build({"action": "van", "nam": 2026})["linh_chinh"]["linh"]["phuong"] == "Bắc"
+    assert PTA.build({"action": "xem_nha", "nguoi": ["坎"], "huong": 180, "the_nuoc": ["dam_thang"]})["boi_mach"]
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    for s in ('action: "the_nuoc"', '"Sông, rạch, kênh quanh nhà"', "nam_xem: PT_UI.y", "function ptLinhChinh(x)", '"Phương hợp nước, phương hợp đất cao"'):
+        assert s in js, s

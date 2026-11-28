@@ -1,0 +1,388 @@
+# Bồi bổ và giữ mạch: sức người sửa thế đất tới đâu, điều gì làm đứt mạch, cách đắp, cách khơi nước.
+# Chỉ ghi điều có câu sách. Sách đọc ngày 28/11/2026 trên Wikisource; số quyển là quyển của Cổ kim đồ thư tập thành,
+# Nghệ thuật điển, Kham dư bộ (欽定古今圖書集成/博物彙編/藝術典). Mã nguồn xem nguon.yaml.
+# Kiểm: python knowledge/tools/phong_thuy.py --check
+#
+# - han: nguyên văn. Bản Tứ khố (pvl, htk) không có dấu câu, dấu câu ở đây do KHK thêm; các bản khác giữ dấu của
+#   Wikisource, chỉ bỏ dấu ngoặc. Khi so chữ, bỏ hết dấu câu.
+# - goc: sách nói cho việc gì. duong = nhà ở; am = mộ phần; chung = cả hai hoặc nói nguyên lý.
+#   Câu gốc âm trạch chỉ lấy phần nguyên lý dùng được cho đất ở. KHK không chấm huyệt, không hướng dẫn đặt mộ.
+# - ban: số bản đã so chữ. 2 = hai bản khớp (ghi chỗ khác chữ ở di_ban); 1 = mới có một bản.
+# - nay: cách hiểu cho nhà ngày nay. Đây là suy luận của KHK, trang ghi rõ như vậy.
+# - khi.the_dat, khi.the_nuoc: mã mục ở the_dat.yaml, the_nuoc.yaml; người dùng đã chọn mục đó thì câu này hiện lên trước.
+# - Phần truyen_thuyet: chuyện trấn yểm, khai mở long mạch. CHƯA CÓ SÁCH phong thủy nào đã đọc dạy cách làm; chỉ kể
+#   để người đọc biết vì sao KHK không hướng dẫn.
+version: 1
+nhom:
+  - key: nguyen_ly
+    ten: Sức người làm được gì
+    ghi: Sách cho phép sửa thế đất, và gọi việc đó là tài thành (裁成), tức cắt chỗ thừa, bù chỗ thiếu.
+  - key: gioi_han
+    ten: Chỗ không sửa được
+    ghi: Mạch đất và chỗ khí tụ là trời sinh. Sách chỉ cho sửa phần bao quanh và đường nước.
+  - key: dut_mach
+    ten: Điều làm đứt mạch
+    ghi: Những việc sách dặn tránh vì làm tổn mạch đất.
+  - key: cach_boi
+    ten: Cách đắp, cách chắn
+    ghi: Việc cụ thể sách cho làm khi thế đất thiếu.
+  - key: khoi_nuoc
+    ten: Khơi nước
+    ghi: Việc gần nhất với ý "khai mạch" mà sách có nói.
+muc:
+  # ---------------- nguyên lý ----------------
+  - id: tai_thanh
+    nhom: nguyen_ly
+    ten: Cắt chỗ dài, bù chỗ ngắn
+    nguon: pvl
+    muc_sach: 裁成篇
+    goc: chung
+    ban: 1
+    han: "山川之融結在天，而山水之裁成在人。或過焉，吾則裁其過；或不及焉，吾則益其不及，使適於中。截長補短，損髙益下，莫不有當然之理"
+    dich: "Núi sông kết tụ là việc của trời, còn sửa sang núi nước là việc của người. Chỗ thừa thì cắt bớt, chỗ thiếu thì thêm vào cho vừa. Cắt chỗ dài bù chỗ ngắn, hạ chỗ cao bồi chỗ thấp, việc nào cũng có lẽ của nó."
+    nay: "San nền, đắp sân, trồng cây chắn gió, nắn lối nước đều thuộc việc này."
+  - id: cong_luc
+    nhom: nguyen_ly
+    ten: Mắt xem cho khéo, tay làm cho đủ
+    nguon: tas
+    muc_sach: 內篇
+    goc: am
+    ban: 2
+    di_ban: "Bản quyển 665 chép 目工之巧 và 趨全避缺."
+    han: "目力之巧，工力之具，趨全避闕，增高益下"
+    dich: "Mắt xem cho khéo, sức làm cho đủ: tìm về chỗ vẹn, tránh chỗ khuyết, đắp cao chỗ thấp. Sách chú: việc sửa không có khuôn cố định, tùy chỗ mà liệu."
+  - id: than_the
+    nhom: nguyen_ly
+    ten: Ngôi nhà như một thân người
+    nguon: htk
+    muc_sach: 總論
+    goc: duong
+    ban: 2
+    di_ban: "Bản Tứ khố chép 毛髪."
+    han: "宅以形勢為身體，以泉水為血脈，以土地為皮肉，以草木為毛髮，以舍屋為衣服，以門戶為冠帶"
+    dich: "Nhà lấy thế đất làm thân, mạch nước làm máu, đất làm da thịt, cây cỏ làm tóc, nhà cửa làm áo quần, cửa ngõ làm mũ đai. Đủ cả như vậy thì sách gọi là rất tốt."
+    nay: "Xem nhà thì xem đủ cả sáu thứ: thế đất, nước, nền đất, cây, nhà, cửa."
+  - id: phai_sua
+    nhom: nguyen_ly
+    ten: Nhà tốt vẫn phải sửa sang
+    nguon: htk
+    muc_sach: 總論
+    goc: duong
+    ban: 2
+    han: "其田雖良，薅鋤乃芳；其宅雖善，修移乃昌"
+    dich: "Ruộng tốt cũng phải làm cỏ mới xanh; nhà tốt cũng phải sửa sang mới thịnh."
+  # ---------------- giới hạn ----------------
+  - id: chi_sua_sa_thuy
+    nhom: gioi_han
+    ten: Chỉ sửa được phần bao quanh và cửa nước
+    nguon: tkd
+    quyen: 670
+    muc_sach: 難解二十四篇 (câu hỏi 12)
+    goc: am
+    ban: 1
+    han: "障空補闕，祇可施之砂水及水口，或加培補，或植林木。若夫龍穴，則皆天然一定而不可移"
+    dich: "Chắn chỗ trống, bù chỗ khuyết chỉ làm được với sa (gò đất bao quanh), với nước và thủy khẩu (chỗ nước chảy ra): đắp thêm đất hoặc trồng cây. Còn long (mạch đất) và huyệt (chỗ khí tụ) là trời định sẵn, không dời được."
+    nay: "Với nhà ở: sửa được tường rào, hàng cây, sân, lối nước; không đổi được thế đất lớn của cả khu."
+  - id: thuong_long
+    nhom: gioi_han
+    ten: Mạch đã đứt thì không nối lại được
+    nguon: tkd
+    quyen: 670
+    muc_sach: 難解二十四篇 (câu hỏi 12)
+    goc: am
+    ban: 1
+    han: "昔人謂傷穴可葬，傷龍不可葬。既知其廢可補完者，則完之以復其舊。譬如肉傷，可以傅藥使合，骨斷，則不可復矣"
+    dich: "Người xưa nói: huyệt bị thương còn dùng được, long bị thương thì không. Chỗ hư mà vá được thì vá cho như cũ. Ví như thịt bị thương, bôi thuốc thì lành; xương đã gãy thì không trở lại như trước."
+    nay: "Đất bị xẻ ngang, đào sâu ở phía sau (phía mạch tới) nặng hơn nhiều so với sân trước bị lở, bị trũng."
+  - id: khong_dap_lai_son
+    nhom: gioi_han
+    ten: Không đắp đất lạ lên phía mạch tới
+    nguon: qtdl
+    quyen: 662
+    muc_sach: 夷天發越第七十 (lời chú, dẫn Lý Thuần Phong)
+    goc: am
+    ban: 1
+    han: "裁剪妝補，止於左右案應，明堂之內，施工可也。若四勢不順，難於妝補，或若培客土於來山，則未見其吉，必有不測之凶"
+    dich: "Cắt sửa, đắp vá chỉ nên làm ở hai bên, ở gò phía trước và trong minh đường (khoảng trống trước nhà). Nếu bốn phía vốn không thuận thì khó vá; còn chở đất nơi khác về đắp lên núi mạch tới thì chưa thấy tốt mà sẽ có họa khó lường."
+    nay: "Đắp, sửa ở sân trước và hai bên thì sách cho; phía sau nhà, nơi đất cao dẫn tới, thì để nguyên."
+  - id: khong_tao_duoc
+    nhom: gioi_han
+    ten: Thế đất không làm giả được
+    nguon: qtdl
+    quyen: 660
+    muc_sach: 迷徒寡學第五十一
+    goc: chung
+    ban: 1
+    han: "山川形勢，積於太始之初，窟不可造，的不可培"
+    dich: "Thế núi sông có từ thuở ban đầu. Chỗ trũng tụ khí không đào ra được, chỗ nhô kết khí không đắp nên được."
+  - id: nuong_tu_nhien
+    nhom: gioi_han
+    ten: Sửa lối nước cũng chỉ nương theo tự nhiên
+    nguon: qtdl
+    quyen: 658
+    muc_sach: 二道釋微第三十一 (lời chú)
+    goc: chung
+    ban: 1
+    han: "漏道出於天成，息道可以人為，然息道之為，亦不過因其自然，略為轉動而已"
+    dich: "Cửa nước ngoài (chỗ nước ra khỏi cả khu) là trời sinh. Lối nước trong (trong sân, sát nhà) thì người làm được, nhưng cũng chỉ là nương theo thế có sẵn mà xoay đi một chút."
+  - id: tam_dia
+    nhom: gioi_han
+    ten: Đất tốt không bằng lòng tốt
+    nguon: pvl
+    muc_sach: 感應篇
+    goc: chung
+    ban: 1
+    han: "諺云：隂地好不如心地好"
+    dich: "Tục ngữ nói: đất tốt không bằng lòng tốt. Sách kết: tìm đất phải lấy việc tích đức làm gốc."
+  # ---------------- điều làm đứt mạch ----------------
+  - id: tang_cao_dao_bua
+    nhom: dut_mach
+    ten: Xây cao bừa, đào khoét bừa
+    nguon: bst
+    quyen: 666
+    muc_sach: 論陽宅
+    goc: duong
+    ban: 1
+    han: "妄增高，恣穿鑿，傷龍神，消己福"
+    dich: "Tùy tiện nâng cao, mặc sức đào khoét thì làm tổn long thần, hao phúc của chính mình. Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋)."
+    nay: "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất."
+  - id: duong_cat
+    nhom: dut_mach
+    ten: Đường và mương cắt ngang mạch
+    nguon: qtdl
+    quyen: 658
+    muc_sach: 盛衰改度第四十 (lời chú)
+    goc: chung
+    ban: 1
+    han: "路久能斷龍，水急能衝岸，溝渠之於氣脈，若斧刃之於枝條"
+    dich: "Đường đi lâu ngày cắt đứt được long, nước xiết xói lở được bờ. Mương rãnh đối với khí mạch cũng như lưỡi rìu đối với cành cây."
+    nay: "Đường mới mở, mương mới đào cắt ngang phía sau nhà là điều sách xếp vào kỵ. Chủ nhà thường không tự quyết được; nên biết để cân nhắc khi mua."
+    khi: {the_dat: [song_nui, dong_chay]}
+  - id: dao_san
+    nhom: dut_mach
+    ten: Đào sâu khoảng sân sát nhà
+    nguon: qtdl
+    quyen: 662
+    muc_sach: 陰陽釋微第六十五 (lời chú)
+    goc: am
+    ban: 1
+    han: "凡濬穵內堂者，多暴亡之患，戒之戒之"
+    dich: "Hễ đào khoét nội đường (khoảng trống sát ngay phía trước) thì hay gặp họa bất ngờ, phải răn, phải răn. Sách giải: khí âm dương do trời tạo, thêm bớt một chút chẳng những vô ích mà còn làm hại."
+    nay: "Dương Trạch Thập Thư cũng dặn không đào ao mới trước cửa. Hai sách cùng một ý."
+    khi: {the_dat: [ao_moi, hai_ao]}
+  - id: khai_khan
+    nhom: dut_mach
+    ten: Khai ruộng, đào ao làm lở bờ
+    nguon: qtdl
+    quyen: 664
+    muc_sach: 闔闢循環第九十四
+    goc: chung
+    ban: 1
+    han: "田塘開墾，蟄蟻穿蝕，木根聚散，風雷震動，岸圯脈斷"
+    dich: "Khai ruộng đào ao, mối kiến đục khoét, rễ cây ăn lan, mưa gió sấm sét làm bờ sụp thì mạch đứt. Sách kể đây là những cách thế đất đổi theo năm tháng."
+    nay: "Bờ đất, bờ kè sau nhà bị sạt thì gia cố sớm."
+  # ---------------- cách đắp, cách chắn ----------------
+  - id: minh_duong_trung
+    nhom: cach_boi
+    ten: Sân trước trũng thì đắp
+    nguon: bst
+    quyen: 666
+    muc_sach: 論穴
+    goc: am
+    ban: 1
+    han: "穴有賊風，當避則避。明堂低下，當培則培。相其輕重，細加剪裁"
+    dich: "Chỗ ở có gió lùa thì nên tránh thì tránh. Minh đường (khoảng trống phía trước) trũng thấp thì nên đắp thì đắp. Xét nặng nhẹ rồi sửa cho kỹ."
+    nay: "Sân trước đọng nước, thấp hơn đường: nâng nền sân. Hướng gió lùa mạnh: xây tường, trồng hàng cây."
+  - id: san_bang_duong_vong
+    nhom: cach_boi
+    ten: Sân rộng và phẳng, lối đi vòng, nước ôm
+    nguon: bst
+    quyen: 666
+    muc_sach: 論陽宅
+    goc: duong
+    ban: 1
+    han: "明堂闊更坦平，路要環，水要纏，門中正，家道成"
+    dich: "Minh đường rộng và bằng phẳng, đường đi nên vòng, nước nên ôm quanh, cửa ngay ngắn thì nếp nhà thành."
+    nay: "Lối từ cổng vào cửa nên đi vòng nhẹ thay vì thẳng một đường; rãnh thoát nước nên ôm theo sân."
+    khi: {the_dat: [duong_dam, nuoc_dam, dau_duong], the_nuoc: [thang_tuot]}
+  - id: nuoc_san_ngang
+    nhom: cach_boi
+    ten: Nước trong sân dốc thì san, thẳng thì nắn
+    nguon: qtdl
+    quyen: 658
+    muc_sach: 二道釋微第三十一 (lời chú)
+    goc: chung
+    ban: 1
+    han: "內水貴平，有不平者，以人力平之，故曰「平不平。」內水貴橫，有不橫者，以人力橫之"
+    dich: "Nước trong sân quý ở chỗ bằng, chưa bằng thì dùng sức người làm cho bằng. Nước trong sân quý ở chỗ chảy ngang trước mặt, chưa ngang thì dùng sức người nắn cho ngang."
+    nay: "Rãnh nước trước nhà nên chạy ngang mặt tiền, độ dốc vừa phải."
+    khi: {the_dat: [nuoc_dam]}
+  - id: nuoc_san_khoa
+    nhom: cach_boi
+    ten: Chia lối nước thành từng đoạn
+    nguon: qtdl
+    quyen: 658
+    muc_sach: 二道釋微第三十一 (lời chú)
+    goc: chung
+    ban: 1
+    han: "內水傾，務令其不傾，內水直，務令其不直。其法在做兜堂，度其長短，鎖為幾節"
+    dich: "Nước trong sân chảy dốc thì phải làm cho hết dốc, chảy thẳng thì phải làm cho hết thẳng. Cách làm là đắp sân lòng chảo hứng nước (兜堂), đo dài ngắn rồi khóa thành mấy đoạn."
+    nay: "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Suy luận từ dữ liệu hiện có.)"
+    khi: {the_dat: [nuoc_dam], the_nuoc: [chay_xiet, thang_tuot]}
+  - id: got_mui
+    nhom: cach_boi
+    ten: Mũi đất chĩa thẳng thì gọt cho cong
+    nguon: tlk
+    quyen: 671
+    muc_sach: 界水外抱圖說
+    goc: am
+    ban: 1
+    han: "《賦》云：「內直外勾，儘可剪裁。」以工力掘去直指，使成彎勢"
+    dich: "Bài phú nói: trong thẳng ngoài cong thì cứ việc cắt sửa. Dùng công đào bỏ phần chĩa thẳng cho thành thế cong."
+    nay: "Bờ đất, góc tường, mép bồn cây chĩa thẳng vào cửa: bo tròn hoặc dời đi."
+    khi: {the_dat: [tuong_dam, mai_dam]}
+  - id: nan_tron
+    nhom: cach_boi
+    ten: Dòng nước hơi cong ngược thì nắn tròn lại
+    nguon: tlk
+    quyen: 671
+    muc_sach: 一水橫攔圖說
+    goc: am
+    ban: 1
+    han: "當面若有小反，亦不為害，可以人力改員，或內堂左右各開腮水，插進作內蕩，則不見其反矣"
+    dich: "Trước mặt nếu nước hơi cong ngược ra thì cũng chưa hại: có thể dùng sức người sửa cho tròn, hoặc ở hai bên sân mở hai nhánh nước dẫn vào thành vũng trong, thì không còn thấy chỗ cong ngược nữa."
+    nay: "Chỉ áp dụng cho mương, rạch trong đất nhà mình. Sông rạch công cộng thì không tự nắn được."
+    khi: {the_nuoc: [phan_cung]}
+  - id: noi_mach
+    nhom: cach_boi
+    ten: Đầu mạch hụt thì đắp đất nối
+    nguon: tbk
+    quyen: 667
+    muc_sach: lời chú câu 孤陽無分
+    goc: am
+    ban: 1
+    han: "孤陽之地，下有合水，上無分水，倘或中有正穴，不可棄也，於來脈處，培土接之，分界其水，使兩邊而流"
+    dich: "Đất phía dưới có nước hợp lại mà phía trên không có sống đất chia nước, nếu giữa có chỗ kết thật thì đừng bỏ: đắp đất nối ở chỗ mạch tới, để nước chia ra chảy về hai bên."
+    nay: "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Suy luận từ dữ liệu hiện có: sách nói về mộ.)"
+  - id: dao_ao_hoi_khi
+    nhom: cach_boi
+    ten: Cuối mạch không có nước tụ thì đào ao
+    nguon: tbk
+    quyen: 667
+    muc_sach: lời chú câu 寡陰無合
+    goc: am
+    ban: 1
+    han: "寡陰之地，上有分水，下無合水，倘龍氣果真，不可棄也。於脈止處鑿池，合其水而會其氣"
+    dich: "Đất phía trên có sống chia nước mà phía dưới không có chỗ nước hợp, nếu mạch thật thì đừng bỏ: đào ao ở chỗ mạch dừng để gom nước và hội khí. Sách dặn thêm: mạch không thật, chỗ không chính thì không gượng được."
+    nay: "Khác với ao mới đào ngay trước cửa mà Dương Trạch Thập Thư xếp vào kỵ: ở đây là chỗ nước hai bên vốn đã chảy về mà chưa có nơi tụ."
+  - id: tuong_khuyet
+    nhom: cach_boi
+    ten: Tường bao khuyết thì gió lạnh vào
+    nguon: tbk
+    quyen: 667
+    muc_sach: 神寶經
+    goc: am
+    ban: 1
+    han: "牆垣凹陷者，風寒"
+    dich: "Vòng tường bao bị lõm, bị khuyết thì gió lạnh lùa vào. Sách nói tiếp: bớt chỗ cao bù chỗ thấp, cắt chỗ dài bù chỗ ngắn (或損高而益低，或截長而補短)."
+    nay: "Trạch Kinh cũng xếp tường rào không trọn vào năm điều hư của nhà (xem mục Năm hư, năm thực)."
+  - id: thuy_khau_trong
+    nhom: cach_boi
+    ten: Cửa nước trống thì khí tản
+    nguon: tbk
+    quyen: 667
+    muc_sach: 神寶經 (lời chú)
+    goc: am
+    ban: 1
+    han: "關攔不合法，水口曠蕩，故真氣隨之而散"
+    dich: "Chỗ chắn giữ không đúng phép, thủy khẩu (nơi nước chảy ra) trống trải thì khí thật theo đó mà tản."
+    nay: "Chỗ nước ra khỏi đất nhà nên khuất, có bờ, có cây che; không để nhìn thẳng thấy nước chảy tuột đi."
+    khi: {the_nuoc: [ra_thang]}
+  - id: han_mon
+    nhom: cach_boi
+    ten: Vật đứng chắn ở cửa nước
+    nguon: qtdl
+    quyen: 658
+    muc_sach: 二道釋微第三十一 (lời chú, dẫn Xư Lý Tử)
+    goc: chung
+    ban: 1
+    han: "水去則風來，故外口謂之風門，貴有捍門，華表羅星禽獸等者，所以塞其風之入也"
+    dich: "Nước đi ra chỗ nào thì gió vào chỗ đó, nên cửa nước ngoài gọi là cửa gió. Quý ở chỗ có hãn môn (hai gò đứng hai bên như cánh cổng), hoa biểu (trụ, gò cao giữa dòng), la tinh (cồn đất, đá giữa dòng) để chặn gió vào."
+    nay: "Quyển 663 của cùng sách kể tháp và miếu dựng ở cửa nước cũng như khóa cổng (塔如華表，廟猶鎖鑰). Đây là việc của cả làng, cả vùng, không phải việc của một nhà."
+  - id: ngu_hu
+    nhom: cach_boi
+    ten: Năm hư, năm thực của nhà
+    nguon: htk
+    muc_sach: 總論
+    goc: duong
+    ban: 2
+    di_ban: "Bản Tứ khố chép 五虚, 井竈."
+    han: "宅有五虛，令人貧耗，五實令人富貴。宅大人少，一虛；宅門大內小，二虛；牆院不完，三虛；井灶不處，四虛；宅地多屋少庭院廣，五虛。宅小人多，一實；宅大門小，二實；牆院完全，三實；宅小六畜多，四實；宅水溝東南流，五實"
+    dich: "Nhà có năm điều hư làm hao nghèo, năm điều thực làm giàu sang. Hư: nhà lớn người ít; cửa lớn nhà trong nhỏ; tường rào không trọn; giếng và bếp không đúng chỗ; đất rộng mà nhà ít, sân quá lớn. Thực: nhà nhỏ người đông; nhà lớn cửa nhỏ; tường rào trọn vẹn; nhà nhỏ mà nuôi được nhiều gia súc; rãnh nước chảy về đông nam."
+    nay: "Việc làm được ngay: xây kín tường rào, thu cửa chính cho vừa với nhà."
+  - id: thu_tu_sua
+    nhom: cach_boi
+    ten: Sửa nhà thì sửa phương xấu trước
+    nguon: htk
+    muc_sach: 凡修宅次第法
+    goc: duong
+    ban: 2
+    di_ban: "Bản Tứ khố chép 福徳."
+    han: "先修刑禍，後修福德即吉。先修福德，後修刑禍即凶"
+    dich: "Sửa phương hình họa trước, phương phúc đức sau thì tốt. Sửa phương phúc đức trước, phương hình họa sau thì xấu. Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工)."
+    nay: "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. KHK chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
+  - id: ho_chan_nuoc_dam
+    nhom: cach_boi
+    ten: Nước đâm thẳng thì cho ao hứng hoặc gò chắn
+    nguon: tlk
+    quyen: 671
+    muc_sach: 來水撞城圖說
+    goc: chung
+    ban: 1
+    han: "凡穴前有此直水，或得池湖受之，或橫案遮之，差能免禍"
+    dich: "Trước mặt có dòng nước thẳng như vậy thì hoặc có ao hồ hứng lấy, hoặc có gò ngang che lại, mới tạm tránh được họa."
+    nay: "Kênh, rạch đâm thẳng vào nhà: để một ao, hồ nước ở giữa hứng dòng, hoặc đắp bờ, xây tường, trồng hàng cây chắn ngang."
+    khi: {the_dat: [nuoc_dam], the_nuoc: [dam_thang, ban_ben]}
+  # ---------------- khơi nước ----------------
+  - id: khoi_nuoc
+    nhom: khoi_nuoc
+    ten: Đắp núi không ứng, khơi nước mới ứng
+    nguon: tnnc
+    muc_sach: 水龍修補之妙
+    goc: chung
+    ban: 1
+    han: "從來水路後天成，不同山骨先天生；山骨培補終不應，水脈疏濬引真情；當年無着修龍法，修着之時旦夕靈"
+    dich: "Đường nước thành hình về sau, khác với xương núi có từ đầu. Đắp vá xương núi rốt cuộc không ứng; khơi thông mạch nước thì dẫn được khí thật. Xưa nay chưa nói rõ phép sửa long; sửa trúng thì sớm chiều thấy linh."
+    nay: "Ở đồng bằng sông rạch như miền Tây, việc sách cho làm là nạo vét, khơi thông mương rạch trong đất nhà mình cho nước chảy ôm, không tù đọng."
+    khi: {the_nuoc: [nuoc_duc, nam_xau]}
+  - id: nuoc_dong_nam
+    nhom: khoi_nuoc
+    ten: Rãnh nước chảy về đông nam
+    nguon: htk
+    muc_sach: 總論 (năm thực)
+    goc: duong
+    ban: 2
+    han: "宅水溝東南流，五實"
+    dich: "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm."
+    nay: "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; KHK ghi cả hai, không chọn."
+truyen_thuyet:
+  nhan: Truyền thuyết, chưa có sách
+  muc:
+    - id: tran_yem
+      ten: Trấn yểm long mạch
+      han: 鎮壓龍脈
+      ke: "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La."
+      sach: "Các sách phong thủy KHK đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, KHK chưa đọc bản gốc."
+      luu_y: "KHK không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
+    - id: xay_thap_tran
+      ten: Xây tháp để trấn
+      han: 作塔
+      ke: "Có nơi dựng tháp, dựng trụ trên gò hay ở cửa sông để giữ khí cho làng."
+      sach: "Quản Thị Địa Lý Chỉ Mông (quyển 663) chỉ nói tháp, miếu sẵn có ở cửa nước là điểm tốt. Phần Kỷ sự (quyển 680) dẫn Lão Học Am Bút Ký: mộ cha Thái Kinh ở núi hình lạc đà, thầy bảo xây tháp trên bướu để giữ, sau nhà vẫn bại; người chép kết rằng thầy tục không tin được (俗師之不可信如此)."
+      luu_y: "Sách kể như một lời răn, không phải lời dặn làm theo."
+    - id: khai_mo_long_mach
+      ten: Khai mở long mạch
+      han: 開龍脈
+      ke: "Lời truyền miệng nói có nghi thức hoặc cách xây để mở mạch đất bị bế, đón vượng khí về nhà."
+      sach: "Sách đã đọc không có nghi thức nào tên như vậy. Việc gần nhất sách nói tới là khơi thông đường nước (Thiên Nguyên Ngũ Ca) và đắp đất nối chỗ mạch hụt (Thần Bảo Kinh). Sách còn nói thẳng thế đất không làm giả được (窟不可造，的不可培)."
+      luu_y: "Gặp lời mời làm lễ khai mạch thu tiền thì nên dè dặt."

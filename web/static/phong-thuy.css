@@ -274,3 +274,19 @@
 .pt-pt-g li p { margin: 4px 0; }
 .pt-pt-g .pt-src { color: var(--faint); display: block; }
 @media print { .pt-pt-n.vuong { background: none; color: #000; box-shadow: none; text-decoration: underline; } }
+
+/* Bồi bổ và giữ mạch: tấm đọc ở bước 3 */
+.pt-boi-list li { border-left-color: var(--line); }
+.pt-boi-list li.hit { border-left-color: var(--gold); }
+.pt-boi-item.duong { border-left-style: solid; }
+.pt-boi-item.am { border-left-style: dotted; }
+.pt-boi-item .pt-tag { margin: 0 0 0 8px; }
+
+/* Chính thần, linh thần ở bước 4 */
+.pt-lc { margin: 22px 0; display: grid; gap: 10px; }
+.pt-lc h4 { margin: 0; }
+.pt-lc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.pt-lc-b { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-soft); }
+.pt-lc-b b { font-size: calc(20px * var(--fs)); }
+.pt-lc-b small { color: var(--muted); font-size: calc(13px * var(--fs)); }
+.pt-lc-b.linh { border-left: 3px solid var(--gold); }
