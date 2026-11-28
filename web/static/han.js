@@ -174,7 +174,7 @@ const HAN_TRUC = new Set("建除滿平定執破危成收開閉");
 const HAN_RE = /[㐀-鿿]+/g;
 const HAN_ANY = /[㐀-鿿]/;
 // Không gắn trong nút, liên kết, ô nhập (chạm vào là làm việc khác), trong nguyên văn trích và chỗ đã có chú giải riêng.
-const HAN_SKIP = "a, button, label, select, option, textarea, input, summary, pre, blockquote, script, style, svg, .gl-t, .gl-pop, .hanzi, [aria-hidden='true']";
+const HAN_SKIP = ".gloss-fab, a, button, label, select, option, textarea, input, summary, pre, blockquote, script, style, svg, .gl-t, .gl-pop, .hanzi, [aria-hidden='true']";
 
 /* Tách một chuỗi chữ Hán liền nhau thành các đoạn: [{ text, tokens: [{ t, r, m }] }] là đoạn đọc được,
    { text, tokens: null } là phần để nguyên. Cả chuỗi có trong bảng thì thành một đoạn. Chuỗi lẫn chữ chưa có

@@ -292,3 +292,26 @@ details.dict-group > summary:hover { color: var(--gold); }
 @media print { .fx-sky { display: none; } body { background: #fff; } }
 .hn-title .hint { text-wrap: balance; }
 .cn-day { margin-top: 24px; }
+
+/* Tra nghĩa: tấm kính trượt lên, nút 典 nổi có vầng sáng, gạch chấm sáng dần khi chạm. */
+.gl-sheet { -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); animation: gl-up .34s var(--ease) both; }
+@keyframes gl-up { from { transform: translateY(40px); opacity: 0; } }
+@media (min-width: 721px) { @keyframes gl-up { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); } } }
+.gloss-fab { background: var(--g-pop); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 var(--g-hi), 0 14px 30px -12px var(--g-shadow), 0 0 26px -8px var(--g-glow); transition: transform .25s var(--ease), box-shadow .25s ease; }
+.gloss-fab:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--g-hi), 0 18px 34px -12px var(--g-shadow), 0 0 34px -4px var(--g-glow); }
+.gloss-fab:active .serif { transform: scale(.9); }
+.gloss-fab .serif { text-shadow: 0 0 14px var(--g-glow); }
+.gl-t { transition: text-decoration-color .2s ease, text-shadow .2s ease; }
+.gl-short { animation: gl-fade .3s ease both; }
+@keyframes gl-fade { from { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .gl-sheet, .gl-short { animation: none; } }
+
+/* Nút trong tấm tra nghĩa không lấy nền vàng chung của button (button:hover ở trên đặt position: relative). */
+button.gloss-fab, button.gloss-fab:hover { position: fixed; border: 1px solid var(--g-line); background: var(--g-pop); }
+button.gl-x, button.gl-x:hover { position: absolute; border: 0; background: none; box-shadow: none; }
+button.gl-back, button.gl-back:hover, .gl-seg button, .gl-seg button:hover { border: 0; background: none; box-shadow: none; }
+.gl-seg button[aria-pressed="true"], .gl-seg button[aria-pressed="true"]:hover { background: var(--card-2); }
+.gl-rel button.chip, .gl-terms button.chip { background: var(--card); border-color: var(--line-soft); box-shadow: none; }
+.gl-rel button.chip:hover, .gl-terms button.chip:hover { background: var(--card-2); border-color: var(--gold); box-shadow: none; }
+.gl-rel button.chip, .gl-terms button.chip { min-height: 0; padding: 5px 14px; border-radius: 999px; justify-self: start; }
