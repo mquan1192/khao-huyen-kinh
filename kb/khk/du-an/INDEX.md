@@ -42,13 +42,13 @@
 | `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` | `61263230b5eb` | current | tự động |
 | `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `27cf8208f199` | current | tự động |
 | `modules/khk-van-menh.md` | `skills/khk-van-menh/` | `f092b16c0413` | current | tự động |
-| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `d6b9dfc5afb2` | current | tự động |
+| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `0dd9fda602a3` | current | tự động |
 | `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `1d8800fd771d` | current | tự động |
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `88e8ce74f1d5` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
-| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `5e8fd2a2783f` | current | tự động |
-| `modules/web-api.md` | `web/` | `b92aa5498433` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `c02090fff8df` | current | tự động |
+| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `69430d2dc2e6` | current | tự động |
+| `modules/web-api.md` | `web/` | `b8dd170b912f` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `1b0450002cfb` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

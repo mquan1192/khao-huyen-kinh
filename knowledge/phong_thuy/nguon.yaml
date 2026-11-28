@@ -1,8 +1,8 @@
 # Sổ nguồn mục Phong thủy (P1). Kiểm bằng: python knowledge/tools/phong_thuy.py --check
 # Quy tắc chung của repo: phần các sách trùng nhau thì giữ, lệch thì theo bản trùng nhiều nhất và ghi dị bản.
 # Phần khung (thứ tự 24 sơn, quái, Tam nguyên, sao năm) đã đối chiếu ở bước P0 (28/11/2026, 1.696 phiếu phong thủy).
-# Phần theo trường phái (vận 20 năm, nguyên long, âm dương Huyền Không, sơn tinh, hướng tinh, thế quái) kho chưa có sách
-# nói thẳng; chờ Thẩm Thị Huyền Không Học (沈氏玄空學) rồi mới đưa vào.
+# Phần theo trường phái (vận 20 năm, nguyên long, âm dương Huyền Không, sơn tinh, hướng tinh, thế quái) theo Thẩm Thị
+# Huyền Không Học (tttkh, tìm được 28/11/2026): một sách nói thẳng, ghi rõ là một nguồn (xem huyen_khong.yaml).
 version: 1
 ngay_xem: '2026-11-28'
 nguon:
@@ -48,12 +48,20 @@ nguon:
     loai: co_thu
     url: https://zh.wikisource.org/wiki/玉匣記
     ghi: Mục "洛書九宮順行圖" (cửu tinh bay thuận) và "安葬從權法" (Lập Xuân là lúc đổi năm của các thần).
+  - id: tttkh
+    han: 沈氏玄空學
+    vi: Thẩm Thị Huyền Không Học
+    tac_gia: Thẩm Trúc Nhưng (沈竹礽, mất 1906); con là Thẩm Tổ Miên (沈祖緜) và bạn soạn lại, in 1925; bản tăng bổ sáu quyển in 1933
+    loai: dan_quoc
+    url: https://www.shicihui.com/book/shenshixuankongxue
+    url_khac: https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/
+    ghi: "Bản gõ chữ giản thể trên mạng, hai trang giống nhau ở đoạn đã so; chưa so với bản in. Quyển 1–2 自得齋地理叢說 (論起星, 論上山下水到山到向, 論令星入囚, 論反吟伏吟), quyển 3 章仲山宅斷詳注, quyển 4 九運挨星立成圖 và 玄空淺說 (江迂生), quyển 5 phần phụ của 申聽禪 (起星圖二百一十六局), quyển 6 玄空古義. Một phái, một nguồn."
 
 # Sách cần cho Huyền Không mà chưa có bản chép công khai máy lấy được (P0, 28/11/2026). Chưa đọc, chưa trích.
 # Sách còn bản quyền chỉ ghi tên, không tải.
 sach_thieu:
-  - {han: 沈氏玄空學, vi: Thẩm Thị Huyền Không Học, tac_gia: Thẩm Trúc Nhưng (沈竹礽); in 1925, ghi: "Sách quyết định cho vận 20 năm, sơn tinh, hướng tinh. Wikisource thiếu trang, ctext không có."}
-  - {han: 地理辨正疏, vi: Địa Lý Biện Chính Sớ, tac_gia: Trương Tâm Ngôn (張心言) 1827, ghi: "Có trên ctext, chưa lấy được."}
+  - {han: 地理辨正疏, vi: Địa Lý Biện Chính Sớ, tac_gia: Trương Tâm Ngôn (張心言) 1827, ghi: "Có trên ctext, chưa lấy được (ctext chặn máy cloud). Theo lối 64 quẻ, khác phái Thẩm thị."}
+  - {han: 地理辨正直解, vi: Địa Lý Biện Chính Trực Giải, tac_gia: Chương Trọng Sơn (章仲山), bản Thiện Thành Đường 1823, ghi: "Ảnh bản khắc trên Internet Archive (20260509_20260509_0115); chữ nhận dạng hỏng vì sách khắc dọc, chưa đọc."}
   - {han: 羅經透解, vi: La Kinh Thấu Giải, tac_gia: Thanh Vương Đạo Hanh (王道亨), ghi: "Sách về la bàn; chưa tìm được bản công khai."}
   - {han: 陽宅三要, vi: Dương Trạch Tam Yếu, tac_gia: Thanh Triệu Cửu Phong (趙九峰), ghi: "Chưa tìm được bản công khai."}
   - {han: 宅運新案, vi: Trạch Vận Tân Án, tac_gia: Vưu Tích Âm (尤惜陰), Thân Thính Thiền (申聽禪), thập niên 1930, ghi: "Coi như còn bản quyền, chỉ ghi tên."}

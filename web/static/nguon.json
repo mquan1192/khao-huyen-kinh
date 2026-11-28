@@ -1872,17 +1872,25 @@
    ]
   },
   {
-   "key": "phong_thuy_thieu",
-   "ten": "Phong thủy, sách đang tìm bản",
-   "glyph": "羅",
-   "ghi": "Sách cần cho phi tinh Huyền Không (vận bàn, sơn tinh, hướng tinh). Chưa có bản chép công khai, nên KHK chưa đọc và chưa làm phần đó.",
+   "key": "phong_thuy_hk",
+   "ten": "Phong thủy Huyền Không",
+   "glyph": "玄",
+   "ghi": "Phi tinh ở bước 4 trang Phong thủy chỉ theo một sách này, ghi rõ là một nguồn, một phái.",
    "muc": [
     {
      "ten": "沈氏玄空學 Thẩm Thị Huyền Không Học",
      "phu": "Thẩm Trúc Nhưng, in 1925",
-     "ghi": "Sách quyết định cho vận 20 năm, sơn tinh, hướng tinh.",
-     "url": null
-    },
+     "ghi": "Vận 20 năm, vận bàn, sơn tinh, hướng tinh, sao thế. Bảng lập sẵn trong sách khớp 216 trên 216 dòng.",
+     "url": "https://www.shicihui.com/book/shenshixuankongxue"
+    }
+   ]
+  },
+  {
+   "key": "phong_thuy_thieu",
+   "ten": "Phong thủy, sách đang tìm bản",
+   "glyph": "羅",
+   "ghi": "Sách để so thêm với Thẩm Thị Huyền Không Học và để làm phần còn thiếu. Chưa có bản chép đọc được.",
+   "muc": [
     {
      "ten": "地理辨正疏 Địa Lý Biện Chính Sớ",
      "phu": "Trương Tâm Ngôn, 1827",

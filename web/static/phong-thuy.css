@@ -247,3 +247,30 @@
 .pt-vlg b { color: var(--gold); }
 .pt-nien-box { margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line-soft); }
 .pt-nien-box .pt-nien-t { margin-top: 0; }
+
+/* Phi tinh Huyền Không (bước 4): ô có sơn tinh bên trái, hướng tinh bên phải, vận bàn ở giữa. */
+.pt-pt-box { margin: 32px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line-soft); }
+.pt-pt-box .pt-goi { margin-top: 0; }
+.pt-pt .pt-cung { padding: 10px 6px 12px; gap: 4px; }
+.pt-pt-sh { display: flex; justify-content: space-between; width: 100%; padding: 0 6px; }
+.pt-pt-n { font-size: calc(17px * var(--fs)); font-weight: 600; min-width: 1.6em; line-height: 1.6; border-radius: 999px; }
+.pt-pt-n.s { color: var(--azure); }
+.pt-pt-n.h { color: var(--ochre); }
+.pt-pt-n.vuong { color: var(--gold-ink); background: var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 45%, transparent); }
+.pt-pt .pt-cung b { font-size: calc(22px * var(--fs)); color: var(--faint); }
+.pt-pt .pt-cung.mid b { color: var(--gold); }
+.pt-pt .pt-cung.la-son { border-color: var(--azure); }
+.pt-pt .pt-cung.la-huong { border-color: var(--ochre); background: color-mix(in srgb, var(--ochre) 8%, var(--card)); }
+.pt-pt-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; }
+.pt-pt-leg i { font-style: normal; font-weight: 600; padding: 0 6px; border-radius: 999px; }
+.pt-pt-leg i.s { color: var(--azure); } .pt-pt-leg i.h { color: var(--ochre); } .pt-pt-leg i.m { color: var(--faint); }
+.pt-pt-leg i.vuong { color: var(--gold-ink); background: var(--gold); }
+.pt-pt-g { margin: 20px 0 0; }
+.pt-pt-g h4 { margin: 0 0 8px; font-size: calc(15px * var(--fs)); }
+.pt-pt-g.tot h4 { color: var(--jade); } .pt-pt-g.ky h4 { color: var(--crimson); } .pt-pt-g.ghi h4 { color: var(--muted); }
+.pt-pt-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pt-pt-g li { padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-soft); border-left: 3px solid var(--line); }
+.pt-pt-g.tot li { border-left-color: var(--jade); } .pt-pt-g.ky li { border-left-color: var(--crimson); }
+.pt-pt-g li p { margin: 4px 0; }
+.pt-pt-g .pt-src { color: var(--faint); display: block; }
+@media print { .pt-pt-n.vuong { background: none; color: #000; box-shadow: none; text-decoration: underline; } }

@@ -51,9 +51,9 @@ def test_yuan_matches_bat_trach():
 
 
 def test_inference_is_labeled():
-    # Vận 20 năm còn là suy luận; 15 độ mỗi sơn và mốc Lập Xuân đã có sách (P0, 28/11/2026).
+    # Vận 20 năm theo Thẩm Thị Huyền Không Học (một sách nói thẳng, 28/11/2026); 15 độ mỗi sơn và mốc Lập Xuân có sách (P0).
     notes = P.van_of(2026)["ghi_chu"]
-    assert any("Suy luận" in x and "20 năm" in x for x in notes) and any("Lập Xuân" in x and "xkbf" in x for x in notes)
+    assert any("tttkh" in x and "20 năm" in x and "Một sách" in x for x in notes) and any("Lập Xuân" in x and "xkbf" in x for x in notes)
     assert not any("Suy luận" in x for x in P.toa_huong(10)["ghi_chu"])
     assert any("xkbf" in x and "15 độ" in x for x in P.toa_huong(10)["ghi_chu"])
 

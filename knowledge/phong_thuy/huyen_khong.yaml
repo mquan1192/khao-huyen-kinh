@@ -1,0 +1,149 @@
+# Huyền Không phi tinh (vận bàn, sơn tinh, hướng tinh) theo Thẩm Thị Huyền Không Học (沈氏玄空學, nguồn tttkh).
+# Kiểm bằng: python knowledge/tools/phong_thuy.py --check; bảng đối chiếu trong knowledge/tests/test_huyen_khong.py.
+#
+# Câu Hán chép nguyên văn bản gõ chữ giản thể trên mạng (hai bản, xem nguon.yaml), chưa so với bản in.
+# Bản sáu quyển là bản tăng bổ (in 1933), gồm cả lời án của 沈祖緜, 江志伊 (江迂生), 王則先 và phần phụ của 申聽禪
+# ở quyển 5; mỗi câu ghi rõ của ai. Chỉ trích câu ngắn.
+#
+# Một nguồn, một phái. Các sách trước (蔣大鴻, 章仲山) cố ý không nói cách lập bàn, nên không đếm được đa số sách.
+# Chỗ dựa thêm: 天玉經 khớp âm dương 10/24 sơn và phép dương thuận âm nghịch; bảng lập sẵn của chính sách khớp phép tính
+# (xem doi_chieu); 5 án của 章仲山 trong quyển 3 khớp.
+version: 1
+nguon: tttkh
+ten: Huyền Không phi tinh theo Thẩm thị
+
+# Quyển 4, 九運挨星立成圖 / 九宮挨星掌訣. Ba nguyên long và âm dương của 24 sơn.
+nguyen_long:
+  han: 以上二十四山分为天人地三元。天元之子午卯酉为阴，乾巽艮坤为阳。人元之乙辛丁癸为阴，寅申巳亥为阳。地元之辰戌丑未为阴，甲庚壬丙为阳。
+  quyen: 4
+  muc: 九宫挨星掌诀
+  thien: {vi: Thiên nguyên, am: 子午卯酉, duong: 乾巽艮坤}
+  nhan: {vi: Nhân nguyên, am: 乙辛丁癸, duong: 寅申巳亥}
+  dia: {vi: Địa nguyên, am: 辰戌丑未, duong: 甲庚壬丙}
+
+# Quyển 1, 論起星, 挨星口訣 (sách dẫn lại khẩu quyết họ Tưởng truyền cho họ Khương). Sao "thế" của từng sơn.
+the_quai_sao:
+  han: 子癸并甲申，贪狼一路行。壬卯乙未坤，五位为巨门。乾亥辰巽巳，连戌武曲名。酉辛丑艮丙，天星说破军。寅午庚丁上，右弼四星临。
+  quyen: 1
+  muc: 论起星
+  sao: {子: 1, 癸: 1, 甲: 1, 申: 1, 壬: 2, 卯: 2, 乙: 2, 未: 2, 坤: 2, 乾: 6, 亥: 6, 辰: 6, 巽: 6, 巳: 6, 戌: 6, 酉: 7, 辛: 7, 丑: 7, 艮: 7, 丙: 7, 寅: 9, 午: 9, 庚: 9, 丁: 9}
+
+# Ngưỡng độ lệch phải dùng thế quái. Thẩm thị nói theo "phân" (兼一二分 / 兼三四分); phần phụ của 申聽禪 ở quyển 5
+# đổi ra độ. KHK dùng 3 độ.
+nguong_the_do: 3
+
+# Quyển 2, 論反吟伏吟: vận 5 có bốn cặp sơn hướng chỉ phạm phản ngâm (không suy ra được từ phép ngũ vào giữa).
+phan_ngam_van5: [艮, 坤, 寅, 申]
+
+quy_tac:
+  - id: van_20
+    ten: Mỗi vận 20 năm
+    quyen: 4
+    muc: 玄空浅说 (江迂生)
+    han: 三元九运者，将六十甲子分为上中下三元，一元六十年。又分为三运，每运二十年，故三元九运共一百八十年，周而复始。如同治三年甲子交上元
+    dich: Ba nguyên chín vận là chia sáu mươi năm Giáp Tý thành Thượng, Trung, Hạ nguyên, mỗi nguyên 60 năm. Mỗi nguyên lại chia ba vận, mỗi vận 20 năm, chín vận cộng lại 180 năm rồi quay vòng. Năm Giáp Tý Đồng Trị thứ ba (1864) vào Thượng nguyên.
+  - id: van_ban
+    ten: Vận bàn
+    quyen: 4
+    muc: 九宫挨星掌诀
+    han: 挨星时，先将用事之元运入中宫顺行，名曰挨星。
+    dich: Lấy số của vận lúc xây nhà đặt vào ô giữa, rồi đi thuận ra tám ô. Bàn này gọi là vận bàn.
+  - id: phi_tinh
+    ten: Sơn tinh, hướng tinh
+    quyen: 4
+    muc: 九宫挨星掌诀
+    han: 再将山上向上挨得之星入中宫分阳顺阴逆飞去，名曰飞星。
+    dich: Số của vận bàn rơi vào ô sau lưng nhà (sơn) và ô trước mặt nhà (hướng) lại đem đặt vào ô giữa, mỗi số một bàn riêng. Sơn đó là dương thì đi thuận, âm thì đi nghịch. Hai bàn này gọi là sơn tinh và hướng tinh.
+  - id: thuan_nghich
+    ten: Đường bay thuận và nghịch
+    quyen: 4
+    muc: 九宫挨星掌诀
+    han: 顺飞者由中五至乾六、兑七、艮八、离九、坎一、坤二、震三、巽四，是。逆飞者由中五至巽四、震三、坤二、坎一、离九、艮八、兑七、乾六，是。
+    dich: Đi thuận là từ giữa sang Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn. Đi nghịch là ngược lại, từ giữa sang Tốn, Chấn, Khôn, Khảm, Ly, Cấn, Đoài, Càn.
+  - id: ngu_trung
+    ten: Số 5 vào sơn hay hướng
+    quyen: 4
+    muc: 九宫挨星掌诀
+    han: 若中宫五数戊阳己阴，此阴阳视山向为准。
+    dich: Số 5 không có phương riêng. Khi số 5 rơi vào sơn hay hướng, thuận hay nghịch xét theo chính sơn hay hướng của nhà.
+  - id: dao_son_dao_huong
+    ten: Đáo sơn đáo hướng, thượng sơn hạ thủy
+    quyen: 2
+    muc: 论上山下水到山到向
+    han: 经云：山上龙神不下水，水里龙神不上山。
+    dich: Sao vượng của sơn tinh phải ở sau lưng nhà, sao vượng của hướng tinh phải ở trước mặt nhà thì gọi là đáo sơn đáo hướng. Đổi chỗ cho nhau thì gọi là thượng sơn hạ thủy.
+  - id: ky_thuong_son
+    ten: Kỵ thượng sơn hạ thủy
+    quyen: 2
+    muc: 论上山下水到山到向
+    han: 立向最忌上山下水，乃往往犯此亦发者，其地必龙真穴的，又得向首与入中之卦合十，并有一二节连珠吉水，可通相照，故发耳。然福来不全，祸来甚速
+    dich: Đặt hướng kỵ nhất là thượng sơn hạ thủy. Có nơi phạm mà vẫn khá là nhờ thế đất thật tốt và có nước tốt soi vào. Nhưng phúc đến không trọn, họa đến rất nhanh.
+  - id: nhap_tu
+    ten: Nhập tù
+    quyen: 2
+    muc: 论令星入囚
+    han: 令星入中谓之囚，阴阳二宅，逢囚即败。然有囚得住、囚不住之别。……惟五黄入中则不囚
+    dich: Tới vận mà sao vượng của hướng tinh nằm ở ô giữa thì gọi là nhập tù; nhà và mộ gặp lúc này thì suy. Sách nói có lúc tù được, có lúc không (tùy cửa, nước ở phương đối diện). Số 5 vào giữa thì không tù.
+  - id: dia_van
+    ten: Thời hạn của căn nhà
+    quyen: 2
+    muc: 论令星入囚 (江志伊 án)
+    han: 地运之长短，即于向星之入囚定之。
+    dich: Thời hạn tốt của căn nhà dài hay ngắn xét theo lúc hướng tinh nhập tù.
+  - id: phuc_ngam
+    ten: Phục ngâm, phản ngâm
+    quyen: 2
+    muc: 论反吟伏吟
+    han: 凡山向之飞星，五入中顺行，则离又遇离、坎又遇坎，飞星之数与地盘相同。为之伏吟。……其祸害较上山下水为尤甚
+    dich: Sơn tinh hay hướng tinh có số 5 vào giữa mà đi thuận thì ô nào cũng gặp lại đúng số của mình, gọi là phục ngâm. Sách nói họa còn nặng hơn thượng sơn hạ thủy.
+  - id: phan_ngam_5
+    ten: Phản ngâm ở vận 5
+    quyen: 2
+    muc: 论反吟伏吟
+    han: 五运之艮坤坤申、寅申申寅，仅犯反吟，但兼犯上山下水。
+    dich: Vận 5, các nhà tọa Cấn hướng Khôn, tọa Khôn hướng Cấn, tọa Dần hướng Thân, tọa Thân hướng Dần chỉ phạm phản ngâm, nhưng kèm thượng sơn hạ thủy.
+  - id: the_quai
+    ten: Thế quái khi kiêm hướng
+    quyen: 1
+    muc: 论起星
+    han: 凡兼向必须用替星，非特出卦兼为然，即阴阳互兼，亦当用替，而用替又宜看兼之多寡。如兼一二分者，无须寻替。若兼三四分者，当用替星。
+    dich: Hướng lệch sang sơn bên cạnh (kiêm hướng) thì phải dùng sao thế. Lệch ít thì không cần, lệch nhiều thì dùng. Cách dùng là đổi số đặt vào ô giữa theo khẩu quyết, chiều đi giữ nguyên.
+  - id: the_quai_5
+    ten: Số 5 không có sao thế
+    quyen: 1
+    muc: 论起星
+    han: 至五黄加临之地，则皆属廉贞，戊则顺行，己则逆行，然飞星仍五黄入中，亦不能作用替论。
+    dich: Sơn hay hướng gặp số 5 thì vẫn đặt 5 vào giữa, không dùng sao thế.
+  - id: nguong_do
+    ten: Lệch từ 3 độ thì dùng thế quái
+    quyen: 5
+    muc: 附说 (申聽禪)
+    han: 凡兼向至三度以上者，即须起星，若仅兼一二度可免
+    dich: Hướng lệch khỏi giữa sơn từ 3 độ trở lên thì phải dùng sao thế; lệch một hai độ thì thôi.
+  - id: kiem_sai
+    ten: Kiêm được, sai âm dương, ra khỏi quái
+    quyen: 4
+    muc: 玄空浅说 (江迂生)
+    han: 如午向兼丁尚可，兼丙即犯差错。丙兼午亦然，兼巳则出卦矣。
+    dich: Hướng Ngọ lệch sang Đinh thì còn được; lệch sang Bính là sai âm dương. Bính lệch sang Tỵ là ra khỏi quái.
+  - id: son_dinh
+    ten: Sơn lo người, nước lo của
+    quyen: 3
+    muc: 章仲山宅断详注 (王則先 án)
+    han: 山管人丁水管财，源为《玄空秘断》唯一简诀。
+    dich: Sao bàn sơn xét về người trong nhà, sao bàn hướng (phía có nước, có cửa) xét về tiền của. Câu này sách dẫn từ Huyền Không Bí Đoán.
+  - id: tu_tao
+    ten: Vận lúc xây hay sửa
+    quyen: 3
+    muc: 章仲山宅断详注, 宁波府基
+    han: 宁波府基　癸丁兼丑未　八运修造
+    dich: Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). KHK lấy năm xây xong hoặc năm sửa lớn của căn nhà.
+
+# Kết quả đối chiếu (28/11/2026). Dữ liệu bảng ở knowledge/tests/data/; test chạy lại các phép so này.
+doi_chieu:
+  - {voi: "Bảng 下卦图 9 vận × 24 sơn (quyển 4)", ket: "216/216 dòng khớp số tới sơn, số tới hướng, lời phạm (上山, 下水, 当旺). Chữ thuận/nghịch khớp 213/216; 3 dòng chép ngược (卯山 vận 4, 酉山 vận 1, 巽山 vận 6) mà lời phạm của chính dòng đó khớp phép tính."}
+  - {voi: "Bảng 起星图 216 cục (quyển 5, 申聽禪 soạn)", ket: "428/432 nửa bàn khớp số vào giữa và chiều đi. 4 chỗ lệch (庚山 vận 5 hướng, 癸山 vận 8 hướng, 寅山 vận 1 sơn, 申山 vận 2 sơn) đều tự mâu thuẫn: tên sao thế chép trong câu khớp phép tính, số vào giữa chép sai."}
+  - {voi: "Thời hạn (地运) 24 sơn (quyển 4)", ket: "24/24 khớp cách tính theo lúc hướng tinh nhập tù."}
+  - {voi: "Phục ngâm (quyển 2)", ket: "Phép ngũ vào giữa đi thuận cho đúng danh sách của sách ở các vận 1–4, 6–9."}
+  - {voi: "5 án đầu của 章仲山 (quyển 3)", ket: "5/5 khớp, gồm lời chính 章仲山 ghi 雙二到山 cho mộ 乙山辛向 vận 2."}
+  - {voi: "天玉經 (tnk)", ket: "「幹維乾艮巽坤壬，陽順星辰輪。支神坎震離兌癸，陰卦逆行取」 khớp âm dương của 10/24 sơn và phép dương thuận âm nghịch."}
