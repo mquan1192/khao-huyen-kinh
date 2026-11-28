@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 27/11/2026, 16:30 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 28/11/2026, 09:20 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,25 +8,35 @@ Cập nhật: 27/11/2026, 16:30 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `931809967ac3cf9f4cd978dbb0f66a32e40a669c` (PR #73) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/931809967ac3…` |
-| Đưa lên lúc | 27/11/2026, 16:11:26; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `84a79065ceb7…` (PR #70, chạy từ 27/11 06:44 tới 16:11), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `db4057885f02d5f5a3a37d3689e42ba76733a684` (PR #79) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/db4057885f02…` |
+| Đưa lên lúc | 28/11/2026, 08:53:07; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `931809967ac3…` (PR #73, chạy từ 27/11 16:11 tới 28/11 08:53), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `9318099` gồm 2 PR sau `84a7906` (PR #71 chỉ sửa tài liệu). Không PR nào đổi phép tính:
+Bản `db40578` gồm 5 PR sau `9318099` (PR #74 chỉ sửa tài liệu). Có mục mới Văn khấn; phép tính của các môn cũ không đổi:
+
+- #75: dữ liệu `knowledge/van_khan/` (`nguon.yaml`, `hanh_khien.yaml`, `bai/*.yaml`) và công cụ `knowledge/tools/van_khan.py`.
+- #76: API `POST /api/van-khan` (`web/van_khan_api.py`, đăng ký trong `web/server.py`), trang `#van-khan` (`web/static/van-khan.js`, `van-khan.css`), ô thứ 5 ở trang chủ, chế độ Đọc khi khấn.
+- #77: thêm 10 lễ, Thanh minh theo tiết khí; Chọn ngày có nút mở bài khấn; nút tải file .md và nút In hoặc lưu PDF (làm trên trình duyệt).
+- #78: thêm 5 lễ giỗ và vòng đời, Đoan Ngọ; ô Tên bé. Tổng 20 lễ.
+- #79: Phong thủy P1, chỉ thêm `knowledge/phong_thuy/` và `knowledge/tools/phong_thuy.py`; web chưa dùng.
+
+Tên người khấn, nơi ở, tên bé chỉ lưu trong localStorage của máy người dùng (khóa `khk.vk.*`), không gửi lên máy chủ. File mã đổi: `web/server.py`, `web/van_khan_api.py` (mới), `knowledge/tools/van_khan.py` (mới); trong `web/static`: `app.js`, `chon-ngay.js`, `han.js`, `huong-dan.js`, `index.html`, `style.css`, `van-khan.js` (mới), `van-khan.css` (mới). `knowledge/tools/van_khan.py` cần PyYAML; trên máy chủ đã có sẵn (6.0.2, `/usr/bin/python3` 3.13.5), không cài thêm. Không đổi unit systemd, không đổi biến môi trường, `web/khk_api.py` không đổi.
+
+Quay lại bản trước:
+
+```bash
+ln -sfn /opt/khk/releases/931809967ac3cf9f4cd978dbb0f66a32e40a669c /opt/khk/current && systemctl restart khk-web
+```
+
+Các commit trên `main` sau `db40578` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
+
+Bản `9318099` (chạy từ 27/11 16:11 tới 28/11 08:53) gồm 2 PR sau `84a7906` (PR #71 chỉ sửa tài liệu). Không PR nào đổi phép tính:
 
 - #72: chặn trình duyệt tự ép nền tối. Thẻ meta `color-scheme` đổi theo giao diện đang hiện (`only light` hoặc `only dark`), thêm thẻ meta `darkreader-lock`, CSS `color-scheme: only light / only dark`.
 - #73: mỗi lựa chọn một nút riêng. Cụm ba nút Sáng, Tối, Tự động (`#theme-seg`) và cụm ba nút cỡ chữ Vừa, To, Rất to (`#text-seg`) thay hai nút bấm xoay vòng cũ. Màn hẹp dưới 720px, đầu trang chỉ giữ con dấu. Khóa localStorage không đổi (`khk.theme`, `khk.text`).
 
 File sửa trong `web/static`: `theme-boot.js`, `app.js`, `hom-nay.js`, `index.html`, `hom-nay.html`, `style.css`, `fx.css`, `hom-nay.css`; thêm `web/tests/test_theme.py`. Không thêm thư viện ngoài, không đổi unit systemd, không đổi biến môi trường; `web/server.py`, `web/khk_api.py`, `skills/` không đổi.
-
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/84a79065ceb7592174c4d2969b8e25bd342cc4af /opt/khk/current && systemctl restart khk-web
-```
-
-Các commit trên `main` sau `9318099` mà chỉ sửa tài liệu (như file này) thì không cần đưa lên.
 
 Bản `84a7906` (chạy từ 27/11 06:44 tới 16:11) gồm 3 PR sau `4476364` (PR #67 chỉ sửa tài liệu). Không PR nào đổi phép tính:
 
@@ -80,6 +90,29 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `db40578` (28/11/2026)
+
+- Trước khi merge (máy cloud, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1089 passed, 3 skipped; `artifact/` sạch.
+- Chạy lại ở máy nhà trên `db40578` ngay trước khi đưa lên: `verify_source.py` ok; `pytest skills sources knowledge web` 1089 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: `import yaml` chạy được bằng `/usr/bin/python3` của unit, dưới tài khoản `khk-web` (PyYAML 6.0.2). 9 tệp khớp mã băm với repo (`web/server.py`, `web/van_khan_api.py`, `knowledge/tools/van_khan.py`, `knowledge/van_khan/nguon.yaml`; `web/static/van-khan.js`, `van-khan.css`, `app.js`, `chon-ngay.js`, `index.html`). Số tệp bằng số tệp trong Git (6.074); không tệp nào cho nhóm hay người khác ghi. Nạp thử `van_khan_api` và `server` trong thư mục bản mới (`python3 -B`, tài khoản `khk-web`): được.
+- Sau khi đưa lên (08:53:07): `khk-web` active, không lỗi hay cảnh báo lúc khởi động, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` và `api/van-khan` trả 401.
+- Có mã (đọc trong `/etc/khk/khk.env` trên máy chủ, không in ra), gọi thẳng `http://127.0.0.1:8090`:
+  - `POST api/van-khan` `{"action":"list"}`: `ok: true`, 20 lễ trong 4 nhóm (Tết, vòng đời, thường kỳ, nhà đất).
+  - `POST api/van-khan` `{"bai":"giao_thua","ngay":"2027-02-05"}`: `ok: true`, bài có "Tần Vương", còn nguyên chỗ trống `{tin_chu}`.
+- Trang chủ có `href="#van-khan"`, có `van-khan.css`; `src="van-khan.js"` đứng trước `src="app.js"`.
+- Qua `https://qhome.cloud/khk/`: `van-khan.js`, `van-khan.css`, `app.js`, `chon-ngay.js`, `style.css` và `index.html` khớp repo ngay.
+- Trình duyệt (Chromium không giao diện, bề ngang 1440px và điện thoại 390px), 31/31 mục đạt:
+  - Các bước cần mật mã chạy trên chính mã `db40578` ở máy nhà (`web/server.py`, cổng 8095, mã thử riêng), vì em không nhập mật mã gia đình vào trình duyệt.
+  - Văn khấn: chọn Nhà đất rồi Nhập trạch, gõ tên người khấn, tên hiện trong bài khấn; tên chỉ nằm ở `localStorage` (`khk.vk.tin_chu`).
+  - "Tải file .md" tải được `van-khan-nhap_trach-<ngày>.md`, có tiêu đề, tên người khấn, mục Sắm lễ.
+  - "In hoặc lưu PDF" gọi hộp thoại in; khi in chỉ còn bài khấn, chữ đen trên nền trắng; in xong tờ in được gỡ.
+  - "Đọc khi khấn" phủ cả màn hình, chữ 28px ở màn rộng, 24px ở điện thoại (chữ thường 17px); Esc đóng lại.
+  - Chọn ngày: chọn Động thổ, mở một ngày, có nút "Bài khấn động thổ"; bấm vào mở bài Động thổ làm nhà đúng ngày đó.
+  - Không tràn ngang, không lỗi JS.
+  - Trang thật `https://qhome.cloud/khk/` (không mã): nạp được `van-khan.js`, `van-khan.css`, có ô Văn khấn, hiện ô nhập mật mã, không lỗi JS, ở cả hai bề ngang.
+  - Ô "Huyền Kinh" trên qhome.cloud hiện biểu tượng, trạng thái HTTP 200.
+- Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập mật mã gia đình; hộp thoại in thật của trình duyệt (trình duyệt không giao diện không mở hộp thoại, em kiểm lệnh gọi và bản in giả lập).
 
 ### Bản `9318099` (27/11/2026)
 
@@ -156,7 +189,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên: các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên: các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
