@@ -4,7 +4,7 @@
 
 const VK_WAY = [
   ["源", "Theo sách cổ", "Phép tính lấy từ nguyên văn, ghi rõ sách nào, quyển nào."],
-  ["讀", "Đọc hết sách", "Đọc từng quyển, chép câu nguyên văn, so lại từng chữ với bản gốc."],
+  ["讀", "Đọc bản gốc", "Chép câu nguyên văn, so lại từng chữ với bản gốc. Sách nào chưa đọc thì ghi rõ là chưa."],
   ["校", "Kiểm chéo", "So nhiều sách với nhau, theo cách đa số sách cùng chép."],
   ["異", "Ghi chỗ khác nhau", "Sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào."],
   ["慎", "Không phán", "Chỉ lập bảng và giải nghĩa từng chữ. Không đoán tương lai."],
@@ -13,8 +13,8 @@ const VK_BAN = { mot_phan: "Bản chép mới có một phần", chua_lay_duoc: 
 let vkData = null;
 
 const VK_LOP = { trich: "Đang trích", so: "Trong sổ nguồn" };
-const VK_NOI = { ws: "Wikisource", wp: "Wikipedia" };
-const VK_DOC = { toan_bo: "Đã đọc", doan: "Đọc đoạn liên quan" };
+const VK_NOI = { ws: "Wikisource", wp: "Wikipedia", khac: "Trang gốc" };
+const VK_DOC = { toan_bo: "Đã đọc", doan: "Đọc đoạn liên quan", tay: "Đọc phần dùng tới" };
 const vkNum = (n) => n.toLocaleString("vi-VN");
 
 // Một dòng sách: chữ Hán, tên Việt, người soạn. Có trang công khai thì cả dòng là đường dẫn.
@@ -26,7 +26,7 @@ function vkBook(s) {
   const body = [
     h("span", { class: "vk-name" }, h("b", { class: "vk-han", lang: "zh-Hant" }, s.han), h("span", {}, s.vi)),
     h("small", { class: "vk-by" }, s.soan, tag ? null : [" · ", src],
-      s.doc ? h("span", { class: `vk-read ${s.doc.cach}`, title: `${vkNum(s.doc.chu)} chữ, ${vkNum(s.doc.phieu)} câu trích` }, VK_DOC[s.doc.cach]) : null),
+      s.doc ? h("span", { class: `vk-read ${s.doc.cach}`, title: s.doc.phan || `${vkNum(s.doc.chu)} chữ, ${vkNum(s.doc.phieu)} câu trích` }, VK_DOC[s.doc.cach]) : null),
     tag ? h("span", { class: "vk-meta" }, h("span", { class: `vk-tag ${s.lop}` }, tag), src) : null,
   ];
   return h("li", { class: `vk-row lop-${s.lop}` }, s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, body) : h("div", {}, body));
@@ -52,7 +52,8 @@ function vkBooks(d) {
     h("p", { class: "hint vk-legend" },
       h("span", { class: "vk-tag trich" }, "Đang trích"), " phép tính lấy thẳng từ sách này. ",
       h("span", { class: "vk-tag so" }, "Trong sổ nguồn"), " đã ghi sổ. ",
-      h("span", { class: "vk-read toan_bo" }, "Đã đọc"), " đọc hết, chép câu nguyên văn để đối chiếu."),
+      h("span", { class: "vk-read toan_bo" }, "Đã đọc"), " đọc hết, chép câu nguyên văn để đối chiếu. ",
+      h("span", { class: "vk-read" }, "Viền đứt"), " mới đọc phần dùng tới. Không có nhãn là chưa đọc."),
     pills, list);
 }
 
@@ -70,14 +71,14 @@ function vkGroup(g) {
 
 function vkDraw(d) {
   const r = d.doc;
-  const stat = (n, label) => h("div", { class: "card vk-stat" }, h("b", { class: "serif" }, String(n)), h("span", {}, label));
+  const stat = (n, label, sub) => h("div", { class: "card vk-stat" }, h("b", { class: "serif" }, String(n)), h("span", {}, label), sub ? h("small", {}, sub) : null);
   $("result").replaceChildren(
-    h("div", { class: "vk-stats" }, stat(`${r.bo}/${d.sach.length}`, "bộ sách đã đọc"), stat(`${(r.chu / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu`, "chữ Hán đã đọc"),
+    h("div", { class: "vk-stats" }, stat(`${r.bo}/${d.sach.length}`, "bộ sách đã đọc", `${r.toan_bo} đọc hết · ${r.mot_phan} một phần · ${r.chua_doc} chưa đọc`), stat(`${(r.chu / 1e6).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu`, "chữ Hán đã đọc"),
       stat(vkNum(r.phieu), "câu trích nguyên văn"), stat(r.diem, "điểm đối chiếu nhiều sách")),
     h("section", { class: "card vk-way", "aria-label": "Cách làm" }, VK_WAY.map(([g, t, s]) =>
       h("div", { class: "vk-way-item" }, h("span", { class: "glyph", "aria-hidden": "true" }, g), h("div", {}, h("strong", { class: "serif" }, t), h("p", {}, s))))),
     vkBooks(d), ...d.nhom.map(vkGroup),
-    h("p", { class: "hint vk-end" }, `Đọc sách ngày ${r.ngay.split("-").reverse().join("/")}, ${(r.ty_le_khop * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })}% câu trích khớp từng chữ với bản gốc. Sổ nguồn kiểm ngày ${d.cap_nhat.split("-").reverse().join("/")}. Kết quả chỉ để tham khảo.`));
+    h("p", { class: "hint vk-end" }, `Sổ đọc sách tính đến ngày ${r.ngay.split("-").reverse().join("/")}, ${(r.ty_le_khop * 100).toLocaleString("vi-VN", { maximumFractionDigits: 2 })}% câu trích khớp từng chữ với bản gốc. Sổ nguồn kiểm ngày ${d.cap_nhat.split("-").reverse().join("/")}. Kết quả chỉ để tham khảo.`));
 }
 
 function showVeKhk() {

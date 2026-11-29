@@ -1,5 +1,6 @@
 """Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml,
-sổ sách đã đọc sources/doc_sach_tong_hop.json và số điểm trong sources/doi_chieu.yaml.
+sổ sách đã đọc sources/doc_sach_tong_hop.json, sổ phụ sách đọc tay sources/doc_sach_bo_sung.yaml
+và số điểm trong sources/doi_chieu.yaml.
 
     python web/tools/gen_nguon.py           # kiểm file đang có còn khớp (thoát 1 nếu lệch)
     python web/tools/gen_nguon.py --write   # ghi lại
@@ -19,6 +20,7 @@ WORKS = ROOT / "sources" / "works.yaml"
 THU_MUC = ROOT / "sources" / "thu_muc.yaml"
 KHAC = ROOT / "web" / "nguon_khac.yaml"
 DOC = ROOT / "sources" / "doc_sach_tong_hop.json"
+DOC_TAY = ROOT / "sources" / "doc_sach_bo_sung.yaml"
 DOI_CHIEU = ROOT / "sources" / "doi_chieu.yaml"
 CACH_DOC = {"toan_bo": "toan_bo", "doan_tim_trung": "doan"}  # chua_doc: không ghi
 OUT = ROOT / "web" / "static" / "nguon.json"
@@ -56,13 +58,14 @@ def build() -> dict:
                      "lop": "trich" if w["id"] in dung else "so", "ban": BAN[w["status"]],
                      "url": eds[0] if eds else None, "noi": "ws" if eds else None})
     seen = {s["han"] for s in sach}
-    for w in yaml.safe_load(THU_MUC.read_text(encoding="utf-8"))["works"]:
+    thu_muc = yaml.safe_load(THU_MUC.read_text(encoding="utf-8"))
+    for w in thu_muc["works"]:
         if w["han"] in seen:
             raise SystemExit(f"thu_muc.yaml trùng sách: {w['han']}")
         seen.add(w["han"])
-        noi = "ws" if w.get("ws") else "wp"
+        noi = "ws" if w.get("ws") else "wp" if w.get("wp") else "khac"
         sach.append({"han": w["han"], "vi": w["vi"], "mon": w["mon"], "soan": w["soan"], "lop": "thu_muc", "ban": None,
-                     "url": WIKI[noi] + w[noi].replace(" ", "_"), "noi": noi})
+                     "url": w["url"] if noi == "khac" else WIKI[noi] + w[noi].replace(" ", "_"), "noi": noi})
     so_doc = json.loads(DOC.read_text(encoding="utf-8"))
     read = {b["han"]: b for b in so_doc["bo"]}
     lost = sorted(read.keys() - seen)
@@ -71,15 +74,28 @@ def build() -> dict:
     for s in sach:
         b = read.get(s["han"])
         s["doc"] = {"cach": CACH_DOC[b["cach_doc"]], "chu": b["chu_da_doc"], "phieu": b["so_phieu"]} if b and b["cach_doc"] in CACH_DOC else None
+    # Sổ phụ: sách đọc tay phần dùng tới, không có phiếu. Không được trùng sách đã có trong sổ chính.
+    tay = yaml.safe_load(DOC_TAY.read_text(encoding="utf-8"))["bo"]
+    ngay = [so_doc["ngay_doc"]]
+    for b in tay:
+        s = next((s for s in sach if s["han"] == b["han"]), None)
+        if s is None:
+            raise SystemExit(f"doc_sach_bo_sung.yaml có sách không nằm trong thư tịch: {b['han']}")
+        if s["doc"]:
+            raise SystemExit(f"doc_sach_bo_sung.yaml trùng sổ chính: {b['han']}")
+        s["doc"] = {"cach": "tay", "chu": 0, "phieu": 0, "phan": b["phan"]}
+        ngay.append(str(b["ngay_doc"]))
     t = so_doc["tong"]
     diem = len(yaml.safe_load(DOI_CHIEU.read_text(encoding="utf-8"))["items"])
-    doc = {"ngay": so_doc["ngay_doc"], "bo": sum(1 for s in sach if s["doc"]), "toan_bo": sum(1 for s in sach if s["doc"] and s["doc"]["cach"] == "toan_bo"),
+    da_doc = sum(1 for s in sach if s["doc"])
+    toan_bo = sum(1 for s in sach if s["doc"] and s["doc"]["cach"] == "toan_bo")
+    doc = {"ngay": max(ngay), "bo": da_doc, "toan_bo": toan_bo, "mot_phan": da_doc - toan_bo, "chua_doc": len(sach) - da_doc,
            "chu": sum(s["doc"]["chu"] for s in sach if s["doc"]), "phieu": t["so_phieu"], "ty_le_khop": t["ty_le_khop"], "diem": diem}
     sach.sort(key=lambda s: (mon_keys.index(s["mon"]), LOP.index(s["lop"])))
     nhom = [{"key": g["key"], "ten": g["ten"], "glyph": g["glyph"], "ghi": g.get("ghi"),
              "muc": [{"ten": m["ten"], "phu": m.get("phu"), "ghi": m.get("ghi"), "url": m.get("url")} for m in g["muc"]]}
             for g in khac["nhom"]]
-    return {"cap_nhat": str(works["access_date"]), "mon": [{"key": k, "ten": t} for k, t in MON if any(s["mon"] == k for s in sach)],
+    return {"cap_nhat": max(str(works["access_date"]), str(thu_muc["access_date"])), "mon": [{"key": k, "ten": t} for k, t in MON if any(s["mon"] == k for s in sach)],
             "doc": doc, "sach": sach, "nhom": nhom}
 
 
@@ -93,7 +109,7 @@ def main() -> int:
         OUT.write_text(text, encoding="utf-8")
         return 0
     if not OUT.is_file() or OUT.read_text(encoding="utf-8") != text:
-        print("nguon.json lệch với works.yaml / nguon_khac.yaml; chạy lại với --write", file=sys.stderr)
+        print("nguon.json lệch với sổ nguồn hoặc sổ sách đã đọc; chạy lại với --write", file=sys.stderr)
         return 1
     return 0
 

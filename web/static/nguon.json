@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-11-22",
+ "cap_nhat": "2026-11-28",
  "mon": [
   {
    "key": "tu_vi",
@@ -47,9 +47,11 @@
   }
  ],
  "doc": {
-  "ngay": "2026-11-26",
-  "bo": 91,
+  "ngay": "2026-11-28",
+  "bo": 98,
   "toan_bo": 80,
+  "mot_phan": 18,
+  "chua_doc": 35,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
@@ -689,7 +691,12 @@
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/天元五歌",
    "noi": "ws",
-   "doc": null
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Câu về bồi núi và khơi nước"
+   }
   },
   {
    "han": "玄機賦",
@@ -701,6 +708,102 @@
    "url": "https://zh.wikisource.org/wiki/玄機賦",
    "noi": "ws",
    "doc": null
+  },
+  {
+   "han": "管氏地理指蒙",
+   "vi": "Quản Thị Địa Lý Chỉ Mông",
+   "mon": "phong_thuy",
+   "soan": "Đề Tam Quốc Quản Lộ (管輅); chép trong Cổ kim đồ thư tập thành, quyển 655–664",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第655卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Thiên 31, 40, 51, 65, 70, 94"
+   }
+  },
+  {
+   "han": "博山篇",
+   "vi": "Bác Sơn Thiên",
+   "mon": "phong_thuy",
+   "soan": "Đề Hoàng Diệu Ứng (黃妙應); chép trong Cổ kim đồ thư tập thành, quyển 666",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第666卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Mục 論穴, 論陽宅"
+   }
+  },
+  {
+   "han": "神寶經",
+   "vi": "Thần Bảo Kinh",
+   "mon": "phong_thuy",
+   "soan": "Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, quyển 667",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第667卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Các câu về đắp đất nối mạch, đào ao hội khí"
+   }
+  },
+  {
+   "han": "葬經翼",
+   "vi": "Táng Kinh Dực",
+   "mon": "phong_thuy",
+   "soan": "Minh Mậu Hy Ung (繆希雍); chép trong Cổ kim đồ thư tập thành, quyển 670",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第670卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "難解二十四篇 câu hỏi 12, 水口篇十"
+   }
+  },
+  {
+   "han": "水龍經",
+   "vi": "Thủy Long Kinh",
+   "mon": "phong_thuy",
+   "soan": "Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, quyển 671–674",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 671, phần lời của các hình thế nước"
+   }
+  },
+  {
+   "han": "沈氏玄空學",
+   "vi": "Thẩm Thị Huyền Không Học",
+   "mon": "phong_thuy",
+   "soan": "Thẩm Trúc Nhưng (沈竹礽), in 1925",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://www.shicihui.com/book/shenshixuankongxue",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 4, quyển 5 (lập vận bàn, sơn tinh, hướng tinh, sao thế) và các mục thành môn, chính thần, linh thần"
+   }
   },
   {
    "han": "梅花易數",
@@ -1868,20 +1971,6 @@
      "phu": "Đình Dư Khánh (Ninh Thuận) và 4 bản khác",
      "ghi": "Tên quan Hành khiển, Hành binh, Phán quan đọc trong lễ giao thừa. Theo cách nhiều bản trùng nhất.",
      "url": null
-    }
-   ]
-  },
-  {
-   "key": "phong_thuy_hk",
-   "ten": "Phong thủy Huyền Không",
-   "glyph": "玄",
-   "ghi": "Phi tinh ở bước 4 trang Phong thủy chỉ theo một sách này, ghi rõ là một nguồn, một phái.",
-   "muc": [
-    {
-     "ten": "沈氏玄空學 Thẩm Thị Huyền Không Học",
-     "phu": "Thẩm Trúc Nhưng, in 1925",
-     "ghi": "Vận 20 năm, vận bàn, sơn tinh, hướng tinh, sao thế. Bảng lập sẵn trong sách khớp 216 trên 216 dòng.",
-     "url": "https://www.shicihui.com/book/shenshixuankongxue"
     }
    ]
   },
