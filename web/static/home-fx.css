@@ -17,9 +17,12 @@ button.hk-ch:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
 
 /* ---------- Màn mở của huy hiệu: 1,6 giây, quầng sáng và lấp lánh, không còn tia tỏa ---------- */
 #home:not([hidden]) .home-hero .em-ring { animation: em-ring-intro 1.6s cubic-bezier(.12, .7, .2, 1) both; }
-#home:not([hidden]) .home-hero .em-core { animation: em-core-intro 1.6s cubic-bezier(.15, .6, .4, .98) both, spin 40s linear 1.6s infinite; }
+#home:not([hidden]) .home-hero .em-core { animation: em-core-intro 1.6s cubic-bezier(.15, .6, .4, .98) both, em-core-turn 40s linear 1.6s infinite; }
 @keyframes em-ring-intro { from { transform: rotate(300deg) scale(.86); opacity: 0; } }
 @keyframes em-core-intro { from { transform: rotate(0deg); } to { transform: rotate(540deg); } }
+/* Vòng quay chậm bắt đầu đúng góc màn mở dừng lại và quay đủ 360 độ, để màn mở và các lượt nối liền nhau.
+   Không dùng spin chung: spin không ghi góc đầu nên lấy 540 độ của màn mở, mỗi lượt chỉ quay nửa vòng rồi giật về. */
+@keyframes em-core-turn { from { transform: rotate(540deg); } to { transform: rotate(900deg); } }
 #home:not([hidden]) .em-sparks i { animation: em-twinkle 3.6s ease-in-out infinite; }
 #home .em-sparks i:nth-child(1) { animation-delay: 0s; } #home .em-sparks i:nth-child(2) { animation-delay: .7s; }
 #home .em-sparks i:nth-child(3) { animation-delay: 1.5s; } #home .em-sparks i:nth-child(4) { animation-delay: 2.2s; }
