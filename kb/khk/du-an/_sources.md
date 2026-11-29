@@ -10,7 +10,7 @@ Tổng 198 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `README.md` | 10155 | `43faa1691426` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 91709 | `732ebe37a8e3` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 28986 | `af98087f645b` | `modules/tai-lieu.md` | current |
-| `docs/TRANG_THAI.md` | 78983 | `57f532df1c70` | `modules/tai-lieu.md` | current |
+| `docs/TRANG_THAI.md` | 79111 | `da3a4301c810` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 7226 | `deed56f960a7` | `modules/phong-thuy.md` | current |

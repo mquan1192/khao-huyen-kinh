@@ -167,7 +167,7 @@ GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọ
   - Hình âm dương, theo dõi từng khung hình trong 90 giây, qua hai lần vòng quay lặp lại. Trước khi merge, mã chạy ở máy nhà: 5/5. Trên giao diện thật trong mạng nội bộ: 5/5 (1440px và 390px, nền sáng và tối, và chế độ giảm chuyển động). Qua Cloudflare: 2/2 (1440px nền sáng, 390px nền tối). Trừ chế độ giảm chuyển động (hình đứng yên), hình quay 9° mỗi giây, lệch tối đa 0,14° trong một khung hình, không quay ngược. Cùng phép đo trên `7615a7e` bắt được bước nhảy 179,9°.
   - Bộ 15 mục của `7615a7e`, chạy lại trong mạng nội bộ ở 1440px nền sáng và 390px nền tối: 13/15 mỗi tổ hợp. Hai mục chưa đạt đều do kịch bản. Một mục tìm tên vòng quay cũ (`spin`), còn số đo của mục này đạt. Mục kia là "diễn lại một lượt", kịch bản có cuộn trang giữa các thẻ (xem phần `7615a7e`); phần hình trên thẻ không đổi.
   - Ô "Huyền Kinh" trên qhome.cloud trả HTTP 200.
-- Chưa kiểm: điện thoại thật, Safari. Lỗi CSP qua Cloudflare chưa xử lý, chờ chủ nhà chọn (mục 4).
+- Chưa kiểm: điện thoại thật, Safari. Lỗi CSP qua Cloudflare: chủ nhà chọn để nguyên (29/11/2026).
 
 ### Bản `7615a7e` (29/11/2026)
 
@@ -188,7 +188,7 @@ GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọ
   - Trang chủ: huy hiệu bát quái ở đầu trang, không còn ô chữ 考; bốn tệp favicon đúng kích thước. Vòng ngoài của huy hiệu giữa trang xoay rồi dừng sau 1,6 giây, không có tia. Tên 考 玄 經 và dòng nghĩa đúng; chạm 玄 thì dòng đổi đúng, không có thẻ nào che.
   - Hình trên sáu thẻ không đè hay cắt chữ, cả lúc đứng yên lẫn lúc diễn. Thêm 9/9 trường hợp: 360px, 768px, 1024px, và cỡ chữ To, Rất to ở một số bề ngang.
   - Phong thủy, Xem lá số, Lịch, Từ điển mở được. `hom-nay.html` có huy hiệu, hiện ngày 29/11/2026. Không lỗi JS, không lỗi CSP trên đường nội bộ, không cuộn ngang. Ô "Huyền Kinh" trên qhome.cloud trả HTTP 200.
-- Chưa đạt hoặc khác với prompt (các chức năng vẫn dùng được, nên không quay về bản cũ; việc 1 đã sửa ở PR #110, lên trong bản `9baebdb` lúc 12:55; việc 2 ghi ở mục 4):
+- Chưa đạt hoặc khác với prompt (các chức năng vẫn dùng được, nên không quay về bản cũ; việc 1 đã sửa ở PR #110, lên trong bản `9baebdb` lúc 12:55; việc 2 chủ nhà chọn để nguyên):
   1. Hình âm dương ở giữa huy hiệu trang chủ giật 180° mỗi 40 giây. Màn mở dừng ở 540°, còn `spin` chỉ ghi điểm cuối 360°, nên mỗi lượt chỉ quay nửa vòng rồi nhảy về điểm đầu. Đo theo từng khung hình: bước lớn nhất 179,7° ở 40,07 giây, tốc độ 4,5° mỗi giây. Ở `7f4206e` (màn mở dừng ở 1080°) bước lớn nhất là 2,1°, tốc độ 18° mỗi giây.
   2. "Console không có lỗi CSP" chưa đạt trên đường Cloudflare. Trang chủ và `hom-nay.html` mỗi trang có hai lỗi: CSP `script-src 'self'` chặn đoạn script Cloudflare chèn và `beacon.min.js` của `static.cloudflareinsights.com`. Không lỗi nào do mã KHK. `web/server.py` không đổi so với `7f4206e`; chưa đo `7f4206e` qua Cloudflare.
   3. Trang qhome.cloud không nhúng `hom-nay.html` (đã liệt kê mọi khung nhúng), chỉ có ô "Huyền Kinh". Vì vậy chỉ kiểm được `hom-nay.html` mở trực tiếp, không kiểm được "thẻ Hôm nay trên qhome".
@@ -456,10 +456,11 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
-| Lỗi CSP do script của Cloudflare | Chỉ có trên đường Cloudflare. Chủ nhà chọn: để nguyên (script bị chặn), hoặc tắt hai tính năng đó cho trang này ở Cloudflare |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
+
+Lỗi đã biết, không cần sửa (chủ nhà chọn để nguyên ngày 29/11/2026): khi mở trang chủ hoặc `hom-nay.html` qua Cloudflare, console của mỗi trang có hai lỗi CSP, do CSP chặn đoạn script Cloudflare chèn và `beacon.min.js`. Lỗi CSP khác hai lỗi này thì vẫn phải xem.
 
 Không còn thay đổi nào của web chờ đưa lên. PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
