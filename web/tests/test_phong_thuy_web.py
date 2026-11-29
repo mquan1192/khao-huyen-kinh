@@ -207,3 +207,25 @@ def test_trang_gon():
     assert 'h("details", { class: "pt-more pt-vlg" }' in js
     for s in (".pt-kl {", ".pt-pick {", "details.pt-row", ".pt-stage-in[hidden] { display: none; }"):
         assert s in css, s
+
+
+def test_cuon_the_ket_luan_va_them_can():
+    """Sửa sau bản ec3858a: nhảy tới dòng, tới bước không bị đầu trang che; thẻ kết luận dính; căn mới có năm xây trống."""
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
+    # Dòng đã mở cao hơn màn hình: cuộn tới đầu dòng, không canh giữa.
+    goto = js.split("function ptGoto(i, k, j) {")[1].split("\n}\n")[0]
+    assert 'row.scrollIntoView({ block: "start"' in goto and 'block: "center"' not in goto
+    # Chừa chỗ theo chiều cao thật của đầu trang.
+    assert "ptHeadWatch();" in js and 'setProperty("--head-h", `${head.offsetHeight}px`)' in js
+    assert ".pt-stage, .pt-sum details.pt-row { scroll-margin-top: calc(var(--head-h, 116px) + 12px); }" in css
+    # Cùng độ ưu tiên thì quy tắc viết sau thắng: khối sticky phải đứng sau quy tắc .pt-kl chung.
+    sticky = ".pt-kl { order: 2; position: sticky; top: calc(var(--head-h, 116px) + 16px);"
+    assert css.count("position: sticky; top: calc(var(--head-h") == 1
+    assert css.index(sticky) > css.index(".pt-kl { position: relative;")
+    # Thiếu xay thì trang gọi phi_tinh không kèm năm, máy chủ trả VAN_INVALID.
+    push = js.split("PT.can.push({")[1].split("});")[0]
+    assert 'xay: ""' in push
+    with pytest.raises(A.ApiError) as e:
+        PTA.build({"action": "phi_tinh", "huong": 180, "nam_xem": 2026})
+    assert e.value.code == "VAN_INVALID"

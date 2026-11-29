@@ -295,8 +295,9 @@
 .pt { max-width: 1000px; }
 .pt-mode { margin-bottom: 24px; }
 .pt-cols { display: grid; gap: 24px; }
-@media (min-width: 960px) { .pt-cols { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
-  .pt-kl { order: 2; position: sticky; top: 16px; } }
+@media (min-width: 960px) { .pt-cols { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+/* Nhảy tới một bước hay một dòng: chừa chỗ cho đầu trang đang dính ở mép trên. */
+.pt-stage, .pt-sum details.pt-row { scroll-margin-top: calc(var(--head-h, 116px) + 12px); }
 
 /* Thẻ kết luận */
 .pt-kl { position: relative; overflow: hidden; display: grid; gap: 16px; margin: 0; padding: 22px 20px;
@@ -304,6 +305,9 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--gold) 14%, transparent), color-mix(in srgb, var(--card) 70%, transparent) 46%, color-mix(in srgb, var(--azure) 10%, transparent)); }
 .pt-kl::after { content: ""; position: absolute; right: -56px; top: -56px; width: 180px; height: 180px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, color-mix(in srgb, var(--gold) 38%, transparent), transparent 68%); animation: pt-kl-glow 7s ease-in-out infinite alternate; }
+/* Màn rộng: thẻ ở cột phải, dính ngay dưới đầu trang; cao hơn màn hình thì cuộn trong thẻ. Phải đứng sau quy tắc .pt-kl chung. */
+@media (min-width: 960px) { .pt-kl { order: 2; position: sticky; top: calc(var(--head-h, 116px) + 16px);
+  max-height: calc(100vh - var(--head-h, 116px) - 32px); overflow: hidden auto; } }
 @keyframes pt-kl-glow { from { transform: translate(0, 0) scale(1); opacity: .7; } to { transform: translate(-18px, 14px) scale(1.15); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pt-kl::after { animation: none; } }
 .pt-kl .lbl { font-size: calc(12px * var(--fs)); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
