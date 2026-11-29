@@ -28,8 +28,84 @@ const store = {
 };
 function token() { return qs.get("token") || store.get(TOKEN_KEY) || ""; }
 
+
+// ---------- Ô ngày dùng chung ----------
+// Mọi chỗ nhập ngày trên web dùng một kiểu: ba ô Ngày / Tháng / Năm theo thứ tự người Việt quen, gõ số là tự nhảy ô,
+// dán "15/5/1990" hay "1990-05-15" cũng nhận, kèm nút lịch mở bảng chọn ngày của máy. Giá trị (YYYY-MM-DD, hoặc
+// "YYYY-MM-DD HH:MM" khi có giờ) nằm ở ô ẩn mang tên trường; ô ẩn phát sự kiện input mỗi lần đổi.
+// o: { name, value, required, time, parts: [tên ô ngày, tháng, năm], minYear, maxYear, label, onchange }
+function dateBox(o) {
+  o = o || {};
+  const minY = o.minYear || 1900, maxY = o.maxYear || 2100, parts = o.parts || [];
+  const p2 = (x) => String(x).padStart(2, "0");
+  const hid = h("input", { type: "hidden", name: o.name });
+  const mk = (i, lbl, ph, len) => h("input", { type: "text", inputmode: "numeric", autocomplete: "off", maxlength: len, placeholder: ph, name: parts[i],
+    "aria-label": lbl, required: !!o.required, class: i === 2 ? "db-y" : "db-n" });
+  const d = mk(0, "Ngày", "Ngày", 2), m = mk(1, "Tháng", "Tháng", 2), y = mk(2, "Năm", "Năm", 4);
+  const t = o.time ? h("input", { type: "time", "aria-label": "Giờ", required: !!o.required, class: "db-t" }) : null;
+  const native = h("input", { type: "date", class: "db-native", tabindex: "-1", "aria-hidden": "true", min: `${minY}-01-01`, max: `${maxY}-12-31` });
+  let loose = false; // âm lịch: chỉ kiểm khoảng 1–30, 1–12, không kiểm ngày có thật
+  const read = () => {
+    const D = Number(d.value), M = Number(m.value), Y = Number(y.value);
+    const full = /^\d{1,2}$/.test(d.value) && /^\d{1,2}$/.test(m.value) && /^\d{4}$/.test(y.value);
+    const any = d.value || m.value || y.value;
+    let ok = full && M >= 1 && M <= 12 && Y >= minY && Y <= maxY && D >= 1;
+    if (ok) ok = loose ? D <= 30 : D <= new Date(Y, M, 0).getDate();
+    y.setCustomValidity(!any || ok ? "" : !full ? "Gõ đủ ngày, tháng và năm (năm 4 số)" : Y < minY || Y > maxY ? `Năm từ ${minY} đến ${maxY}` : "Ngày này không có trong lịch");
+    const iso = ok ? `${Y}-${p2(M)}-${p2(D)}` : "";
+    const v = !iso ? "" : t ? (t.value ? `${iso} ${t.value}` : "") : iso;
+    if (iso && !loose) native.value = iso;
+    if (v !== hid.value) {
+      hid.value = v;
+      hid.dispatchEvent(new Event("input", { bubbles: true }));
+      if (o.onchange) o.onchange(v);
+    }
+  };
+  const set = (v) => {
+    const k = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}:\d{2}))?/.exec(v || "") ;
+    const g = k ? null : /^\s*(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})/.exec(v || "");
+    if (k) { y.value = k[1]; m.value = String(Number(k[2])); d.value = String(Number(k[3])); if (t && k[4]) t.value = k[4].padStart(5, "0"); }
+    else if (g) { d.value = String(Number(g[1])); m.value = String(Number(g[2])); y.value = g[3]; }
+    else if (!v) { d.value = m.value = y.value = ""; if (t) t.value = ""; }
+    else return false;
+    read();
+    return true;
+  };
+  const order = [d, m, y, ...(t ? [t] : [])];
+  order.slice(0, 3).forEach((el, i) => {
+    el.addEventListener("input", (e) => {
+      e.stopPropagation(); // chỉ ô ẩn báo ra ngoài, và chỉ khi giá trị thật sự đổi
+      const raw = el.value;
+      if (/\d\D+\d/.test(raw) && set(raw)) return; // gõ hoặc dán cả ngày vào một ô
+      el.value = raw.replace(/\D/g, "").slice(0, i === 2 ? 4 : 2);
+      // Gõ dấu ngăn ("/", "-", ".", dấu cách) sau số thì sang ô kế.
+      if (/\d\D$/.test(raw) && order[i + 1]) { order[i + 1].focus(); read(); return; }
+      // Đủ số thì nhảy sang ô kế: ngày 4–9 hoặc hai chữ số, tháng 2–9 hoặc hai chữ số.
+      const done = i === 2 ? el.value.length === 4 : el.value.length === 2 || Number(el.value) > (i === 0 ? 3 : 1);
+      if (done && order[i + 1] && document.activeElement === el) order[i + 1].focus();
+      read();
+    });
+    el.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !el.value && i > 0) { order[i - 1].focus(); e.preventDefault(); } });
+    el.addEventListener("focus", () => el.select());
+  });
+  if (t) t.addEventListener("input", (e) => { e.stopPropagation(); read(); });
+  native.addEventListener("input", (e) => e.stopPropagation());
+  native.addEventListener("change", (e) => { e.stopPropagation(); if (native.value) set(native.value); });
+  const pick = h("button", { type: "button", class: "db-pick", "aria-label": "Mở lịch để chọn ngày", title: "Chọn trên lịch", onclick: () => {
+    try { native.showPicker(); } catch { native.focus(); }
+  } }, h("span", { "aria-hidden": "true" }, "▦"));
+  const el = h("div", { class: "datebox" + (t ? " has-time" : ""), role: "group", "aria-label": o.label || "Ngày, tháng, năm" },
+    d, h("i", { "aria-hidden": "true" }, "/"), m, h("i", { "aria-hidden": "true" }, "/"), y, pick, native, t, hid);
+  hid.khkSet = set;
+  hid.khkInvalid = (msg) => { y.setCustomValidity(msg); y.reportValidity(); const off = () => { y.setCustomValidity(""); read(); el.removeEventListener("input", off, true); }; el.addEventListener("input", off, true); };
+  el.setLoose = (b) => { loose = !!b; pick.hidden = loose; read(); };
+  el.input = hid;
+  if (o.value) set(o.value);
+  return el;
+}
+
 // ---------- khai báo form từng môn ----------
-const TIME_HINT = "YYYY-MM-DD HH:MM, giờ địa phương";
+const TIME_HINT = "giờ địa phương";
 const thisYear = new Date().getFullYear();
 const LATE_ZI = { name: "late_zi_rule", label: "Sinh 23:00–23:59 thì", type: "select", late: true, options: [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]] };
 const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5", adv: true };
@@ -37,7 +113,7 @@ const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", va
 const FORMS = {
   "tu-vi": [
     { name: "calendar_type", label: "Loại lịch", type: "select", options: [["solar", "Dương lịch"], ["lunar", "Âm lịch"]] },
-    { name: "birth_time", label: "Ngày giờ sinh", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "birth_time", label: "Ngày giờ sinh", type: "datetime", hint: TIME_HINT, required: true },
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
     { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
@@ -46,14 +122,14 @@ const FORMS = {
     LATE_ZI, UTC,
   ],
   "bat-tu": [
-    { name: "birth_time", label: "Ngày giờ sinh (dương lịch)", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "birth_time", label: "Ngày giờ sinh (dương lịch)", type: "datetime", hint: TIME_HINT, required: true },
     { name: "sex", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
     { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
     LATE_ZI, UTC,
   ],
   "lich": [
     { name: "action", label: "Tra", type: "select", options: [["pillars", "Tứ trụ của một thời điểm"], ["terms", "24 tiết khí của một năm"], ["dayun_jie", "Số ngày tới tiết (khởi đại vận)"]] },
-    { name: "birth_time", label: "Thời điểm", placeholder: "1990-05-15 14:30", hint: "cho tứ trụ, khởi đại vận" },
+    { name: "birth_time", label: "Thời điểm", type: "datetime", hint: "cho tứ trụ, khởi đại vận" },
     { name: "sex", label: "Giới tính", type: "select", options: [["", "(cho khởi đại vận)"], ["male", "Nam"], ["female", "Nữ"]] },
     { name: "year", label: "Năm", type: "number", hint: "cho 24 tiết khí" },
     LATE_ZI, UTC,
@@ -88,7 +164,7 @@ const FORMS = {
   "van-menh": [
     { name: "label", label: "Tên hồ sơ", placeholder: "ví dụ: Bố" },
     { name: "calendar_type", label: "Loại lịch", type: "select", options: [["solar", "Dương lịch"], ["lunar", "Âm lịch"]] },
-    { name: "birth_time", label: "Ngày giờ sinh", placeholder: "1990-05-15 14:30", hint: TIME_HINT, required: true },
+    { name: "birth_time", label: "Ngày giờ sinh", type: "datetime", hint: TIME_HINT, required: true },
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
     { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
@@ -355,6 +431,12 @@ function watchLateZi(form) {
 function field(f) {
   const id = `f-${f.name}`;
   let input;
+  if (f.type === "date" || f.type === "datetime") {
+    // Ô ngày dùng chung; nhãn không bọc ô (một nhãn chỉ gắn được một ô nhập).
+    return h("div", { class: "row" }, h("span", { class: "lbl" }, f.label),
+      dateBox({ name: f.name, time: f.type === "datetime", required: f.required, label: f.label, value: f.value }),
+      f.hint ? h("small", { class: "hint" }, f.hint) : null);
+  }
   if (f.type === "select") input = h("select", { id, name: f.name }, f.options.map(([v, t]) => h("option", { value: v }, t)));
   else if (f.type === "textarea") input = h("textarea", { id, name: f.name, rows: 4, placeholder: f.placeholder });
   else if (f.type === "checkbox") input = h("input", { id, name: f.name, type: "checkbox" });
@@ -378,11 +460,9 @@ function fillExample(mon) {
     const el = form.querySelector(`[name="${k}"]`);
     if (!el) continue;
     if (el.type === "checkbox") el.checked = !!v;
+    else if (el.khkSet) el.khkSet(v);
     else el.value = Array.isArray(v) ? v.join(",") : v;
   }
-  if (mon.key === "trach-nhat") { form.querySelector('[name="start_date"]').value = mon.vi_du.start_date; form.querySelector('[name="end_date"]').value = mon.vi_du.end_date; }
-  const bt = form.querySelector('[name="birth_time"]');
-  if (bt) bt.dispatchEvent(new Event("input"));
 }
 
 function collect(mon) {
@@ -811,8 +891,8 @@ function showLaSo() {
     h("input", { name, type: "number", inputmode: "numeric", min, max, required: true, value: val ?? "" }));
   form.replaceChildren(
     h("div", { class: "row wide" }, h("span", { class: "lbl" }, "Lịch"), seg("cal", [["solar", "Dương lịch"], ["lunar", "Âm lịch"]], last.cal || "solar")),
-    h("div", { class: "row wide dmy" },
-      num("d", "Ngày", 1, 31, last.d), num("m", "Tháng", 1, 12, last.m), num("y", "Năm", 1900, 2100, last.y, "y")),
+    h("div", { class: "row" }, h("span", { class: "lbl" }, "Ngày sinh"),
+      dateBox({ parts: ["d", "m", "y"], required: true, label: "Ngày sinh", value: last.y ? `${last.y}-${last.m}-${last.d}` : "" })),
     h("label", { class: "row check leap", hidden: (last.cal || "solar") !== "lunar" }, h("input", { name: "leap", type: "checkbox", checked: !!last.leap }), h("span", {}, "Tháng nhuận")),
     h("label", { class: "row" }, h("span", {}, "Giờ sinh"), h("input", { name: "t", type: "time", required: true, value: last.t || "" })),
     h("div", { class: "row" }, h("span", { class: "lbl" }, "Giới tính"), seg("g", [["nam", "Nam"], ["nữ", "Nữ"]], last.g || "nam")),
@@ -828,6 +908,8 @@ function showLaSo() {
     if (!form.querySelector('[name="cal"]')) return; // form đã đổi sang môn khác
     const lunar = form.querySelector('[name="cal"]:checked').value === "lunar";
     form.querySelector(".leap").hidden = !lunar;
+    const db = form.querySelector(".datebox");
+    if (db.dataset.loose !== String(lunar)) { db.dataset.loose = String(lunar); db.setLoose(lunar); }
     const on = /^23:/.test(form.querySelector('[name="t"]').value);
     late.closest("label").hidden = !on; late.required = on;
   };

@@ -13,6 +13,8 @@ Cập nhật: 28/11/2026, 19:20 (giờ Việt Nam). Đây là ảnh chụp tại
 | Đưa lên lúc | 28/11/2026, 19:04:02; chỉ khởi động lại `khk-web` |
 | Bản giữ để quay lại | `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
+Chờ đưa lên (29/11/2026): đợt "Gọn giao diện" đã vào `main` sau `6a241f3`, chưa lên máy chủ. Trang Phong thủy có thẻ Kết luận trên cùng, năm bước gập có dòng tóm tắt, cụm nút cho phần đọc thêm, điều kỵ đi liền cách sửa (API `xem_nha` trả thêm `khop` trong từng cách sửa). Mọi chỗ nhập ngày dùng chung một ô Ngày / Tháng / Năm (`dateBox` ở `web/static/app.js`). Sửa bóng thừa sau nút Dương lịch / Âm lịch, Nam / Nữ ở trang Xem lá số. Thẻ hướng dẫn chỉ mở sẵn lần đầu vào trang. File mã đổi so với `6a241f3`: `knowledge/tools/phong_thuy.py`; trong `web/static`: `app.js`, `chon-ngay.js`, `van-khan.js`, `huong-dan.js`, `phong-thuy.js`, `phong-thuy.css`, `style.css`. Không đổi `web/server.py`, unit systemd, biến môi trường; không cài thêm gói.
+
 Bản `6a241f3` là `9d9491d` cộng PR #102: chữ "long mạch" ở nhóm truyền thuyết của tấm "Bồi bổ và giữ mạch" chạm được (`web/static/phong-thuy.js`: mục gập "Trấn yểm, khai mở long mạch" thêm `data-gloss-scan`, quét chú giải riêng; `web/tests/test_phong_thuy_web.py` kiểm thuộc tính này). Không đổi gì khác.
 
 Quay lại bản trước:

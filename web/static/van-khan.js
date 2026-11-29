@@ -146,8 +146,9 @@ function vkhLine(text) {
 
 function vkhView(r) {
   const back = h("button", { type: "button", class: "ghost small vkh-back", onclick: () => { vkhBai = ""; vkhHome(); } }, "‹ Các lễ");
-  const date = h("input", { type: "date", value: r.ngay.duong, "aria-label": "Ngày cúng (dương lịch)",
-    onchange: (e) => { if (e.target.value) { vkhNgay = e.target.value; vkhOpen(r.id, true); } } });
+  // Ô ngày dùng chung của web (app.js). Đổi sang ngày khác, đủ và có thật, thì soạn lại bài theo ngày đó.
+  const date = dateBox({ value: r.ngay.duong, label: "Ngày cúng (dương lịch)",
+    onchange: (v) => { if (v && v !== r.ngay.duong) { vkhNgay = v; vkhOpen(r.id, true); } } });
   const phatSeg = h("div", { class: "vkh-seg", role: "group", "aria-label": "Câu Nam mô" },
     ...[["1", "Có câu Nam mô"], ["0", "Không"]].map(([v, t]) => h("button", { type: "button", "aria-pressed": String((vkhPhat() ? "1" : "0") === v),
       onclick: () => { store.set(VKH_KEY + "phat", v); vkhOpen(r.id, true); } }, t)));
@@ -166,7 +167,7 @@ function vkhView(r) {
     h("div", { class: "card vkh-top" },
       h("h2", { class: "serif" }, r.ten),
       h("p", { class: "vkh-khi" }, r.khi_cung),
-      h("div", { class: "vkh-when" }, h("label", { class: "row" }, h("span", {}, "Ngày cúng"), date), h("p", { class: "vkh-am" }, vkhAm(r))),
+      h("div", { class: "vkh-when" }, h("div", { class: "row" }, h("span", { class: "lbl" }, "Ngày cúng"), date), h("p", { class: "vkh-am" }, vkhAm(r))),
       r.truong.length ? fields : null,
       r.truong.length ? h("small", { class: "hint" }, "Tên và địa chỉ chỉ lưu trên máy này, không gửi đi.") : null,
       phatSeg),

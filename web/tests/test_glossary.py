@@ -153,3 +153,23 @@ def test_tool_pages_have_plain_help():
     assert "Người mới nên dùng Chọn ngày" in hd and "Người mới nên dùng mục Lịch" in hd
     # Lục Hào không tự gán mặt đồng xu (các phái ghi khác nhau): chỉ nói "theo quy ước của cách gieo mình dùng".
     assert "theo quy ước của cách gieo mình dùng" in hd
+
+
+def test_o_ngay_dung_chung():
+    """Ô ngày dùng chung (29/11/2026): mọi chỗ nhập ngày dùng dateBox, không còn ô date của trình duyệt đứng riêng."""
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "function dateBox(o)" in app and "hid.khkSet = set;" in app and "native.showPicker()" in app
+    # Lá số, form các môn (ngày, ngày giờ), Chọn ngày, Văn khấn đều gọi dateBox.
+    assert 'dateBox({ parts: ["d", "m", "y"], required: true' in app and 'f.type === "date" || f.type === "datetime"' in app
+    assert 'dateBox({ name: "pbirth"' in (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
+    assert "dateBox({ value: r.ngay.duong" in (STATIC / "van-khan.js").read_text(encoding="utf-8")
+    for f in ("app.js", "chon-ngay.js", "van-khan.js"):
+        js = (STATIC / f).read_text(encoding="utf-8")
+        assert js.count('type: "date"') == (3 if f == "app.js" else 0), f  # ô lịch ẩn trong dateBox và hai khai báo trường Trạch Nhật
+    assert "1990-05-15 14:30\", hint: TIME_HINT" not in app
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    # Thanh trượt của cụm nút đầu trang không còn lọt vào cụm Dương lịch / Âm lịch, Nam / Nữ (lỗi bóng thừa sau nút).
+    assert ".seg[data-i]::before" in css and "\n.seg::before" not in css and ".datebox {" in css
+    # Thẻ hướng dẫn chỉ mở sẵn lần đầu vào trang.
+    guide = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+    assert 'const first = store.get(key) === null;' in guide and "open: first" in guide

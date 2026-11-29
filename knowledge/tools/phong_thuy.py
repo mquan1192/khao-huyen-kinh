@@ -732,12 +732,17 @@ def xem_nha(p: Any) -> dict[str, Any]:
                 why.append(src)
         return why
 
+    def _khop(k: dict) -> dict[str, list[str]]:
+        # Điều nào của căn nhà làm cách sửa này hiện ra: web dùng để xếp cách sửa ngay dưới điều kỵ của nó.
+        out = {src: sorted(set(k.get(src) or []) & trig[src]) for src in ("sao_xau", "the_dat", "noi_hinh")}
+        return {src: v for src, v in out.items() if v}
+
     for c in load_cai_tao()["muc"]:
         why = _why(c.get("khi") or {})
         if why:
             sua.append({**{x: c[x] for x in ("id", "ten", "han", "dich", "quyen", "muc_sach")},
                         **({"nay": c["nay"]} if c.get("nay") else {}), **({"loai": c["loai"]} if c.get("loai") else {}),
-                        "vi_sao": why})
+                        "vi_sao": why, "khop": _khop(c.get("khi") or {})})
     dem = {k: sum(1 for m in muc if m["loai"] == k) for k in ("hop", "ky", "ghi")}
     # Tục lệ: không tính vào dem, luôn kèm nhãn "chưa có sách"; mục khớp điều kỵ đã chọn đứng trước.
     tl = load_tuc_le()
