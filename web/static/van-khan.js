@@ -146,8 +146,8 @@ function vkhLine(text) {
 
 function vkhView(r) {
   const back = h("button", { type: "button", class: "ghost small vkh-back", onclick: () => { vkhBai = ""; vkhHome(); } }, "‹ Các lễ");
-  // Ô ngày dùng chung của web (app.js). Đổi sang ngày khác, đủ và có thật, thì soạn lại bài theo ngày đó.
-  const date = dateBox({ value: r.ngay.duong, label: "Ngày cúng (dương lịch)",
+  // Ô ngày dùng chung của web (app.js). Gõ xong ngày khác (rời ô hoặc bấm Enter), đủ và có thật, thì soạn lại bài theo ngày đó.
+  const date = dateBox({ value: r.ngay.duong, label: "Ngày cúng (dương lịch)", lazy: true,
     onchange: (v) => { if (v && v !== r.ngay.duong) { vkhNgay = v; vkhOpen(r.id, true); } } });
   const phatSeg = h("div", { class: "vkh-seg", role: "group", "aria-label": "Câu Nam mô" },
     ...[["1", "Có câu Nam mô"], ["0", "Không"]].map(([v, t]) => h("button", { type: "button", "aria-pressed": String((vkhPhat() ? "1" : "0") === v),
