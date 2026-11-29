@@ -113,6 +113,7 @@ async function ptHome() {
   PT_UI.xem = null; PT_UI.th = null; PT_UI.phi = null;
   // Lần đầu (chưa có năm sinh) mở bước 1; đã điền rồi thì mở thẳng kết quả.
   PT_UI.open = new Set([PT.nguoi[0].nam ? 5 : 1]);
+  ptHeadWatch();
   ptPut(box, h("section", { class: "pt pt-flow", "data-gloss-group": "Phong thủy" }, mode,
     h("div", { class: "pt-cols" }, PT_UI.kl, h("ol", { class: "pt-steps" }, ...Object.values(steps).map((x) => x.el))),
     h("p", { class: "hint pt-foot", "data-gloss-scan": "" },
@@ -147,6 +148,16 @@ function ptToggle(n, only) {
   else if (PT_UI.open.has(n)) PT_UI.open.delete(n); else PT_UI.open.add(n);
   ptOpenPaint();
   if (only) PT_UI.steps[`s${n}`].el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+// Đầu trang dính ở mép trên, cao thấp tùy cỡ chữ và bề ngang. Ghi chiều cao vào --head-h (bảng giải thích lá số cũng dùng)
+// để chỗ cuộn tới và thẻ Kết luận không nằm dưới đầu trang.
+let ptHeadObs = null;
+function ptHeadWatch() {
+  const head = $("top");
+  if (!head) return;
+  const set = () => document.documentElement.style.setProperty("--head-h", `${head.offsetHeight}px`);
+  set();
+  if (!ptHeadObs && window.ResizeObserver) { ptHeadObs = new ResizeObserver(set); ptHeadObs.observe(head); }
 }
 function ptOpenPaint() {
   if (!PT_UI.steps) return;
@@ -238,7 +249,8 @@ function ptGoto(i, k, j) {
   if (!row) return;
   row.open = true;
   postHeight();
-  row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  // Cuộn tới đầu dòng: dòng đã mở thường cao hơn màn hình, canh giữa thì tên dòng trôi mất.
+  row.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function ptMode(k) {
@@ -347,7 +359,7 @@ function ptHouseBar() {
   if (PT.can.length < PT_MAX_CAN) {
     bar.append(h("button", { type: "button", class: "pt-house-add", onclick: () => {
       const cur = ptCan();
-      PT.can.push({ kieu: cur.kieu, lay: cur.lay, ban_cong: cur.ban_cong, huong: cur.huong, cua: "", bep: "", phong: "", the_dat: [], noi_hinh: [], the_nuoc: [] });
+      PT.can.push({ kieu: cur.kieu, lay: cur.lay, ban_cong: cur.ban_cong, huong: cur.huong, cua: "", bep: "", phong: "", xay: "", the_dat: [], noi_hinh: [], the_nuoc: [] });
       PT.i = PT.can.length - 1; ptSave(); ptHouse();
     } }, "+ Thêm căn"));
   }
