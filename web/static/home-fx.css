@@ -1,0 +1,102 @@
+/* Trang chủ: tên 考玄經 dưới huy hiệu và hiệu ứng riêng của từng thẻ (đi cùng home-fx.js).
+   Mỗi thẻ có một hình SVG nhỏ ở mép phải, vẽ đúng việc của thẻ. Hình đứng yên ở trạng thái đã vẽ xong;
+   khi thẻ nhận lớp .play (lúc hiện ra, lúc rê chuột hoặc chạm) thì diễn một lượt rồi trở về trạng thái đó.
+   Chỉ dùng transform, opacity và nét vẽ (stroke-dashoffset), không làm mờ, để điện thoại chạy nhẹ.
+   Máy bật "giảm chuyển động": quy tắc chung ở style.css tắt mọi animation, hình giữ trạng thái đã vẽ xong. */
+
+/* ---------- Tên 考玄經 ---------- */
+.hk-name { display: flex; justify-content: center; gap: clamp(16px, 6vw, 40px); margin-top: 28px; }
+button.hk-ch { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; padding: 4px 8px; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.hk-ch b { font-family: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; font-weight: 600; font-size: clamp(46px, 13vw, 72px); line-height: 1; color: var(--gold); text-shadow: 0 0 22px var(--g-glow); transition: text-shadow .3s; }
+button.hk-ch span { font-family: "KHK Serif", Georgia, serif; font-weight: 600; font-size: calc(15px * var(--fs)); letter-spacing: .08em; color: var(--ink); }
+button.hk-ch:hover b, button.hk-ch[aria-pressed="true"] b { text-shadow: 0 0 30px var(--gold), 0 0 10px var(--g-glow); }
+button.hk-ch[aria-pressed="true"] span { color: var(--gold); }
+button.hk-ch:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.home-hero .hk-mean { margin: 12px 0 0; min-height: 1.6em; color: var(--muted); font-size: calc(15px * var(--fs)); }
+.home-hero .hint { margin-top: 12px; }
+
+/* ---------- Màn mở của huy hiệu: 1,6 giây, quầng sáng và lấp lánh, không còn tia tỏa ---------- */
+#home:not([hidden]) .home-hero .em-ring { animation: em-ring-intro 1.6s cubic-bezier(.12, .7, .2, 1) both; }
+#home:not([hidden]) .home-hero .em-core { animation: em-core-intro 1.6s cubic-bezier(.15, .6, .4, .98) both, spin 40s linear 1.6s infinite; }
+@keyframes em-ring-intro { from { transform: rotate(300deg) scale(.86); opacity: 0; } }
+@keyframes em-core-intro { from { transform: rotate(0deg); } to { transform: rotate(540deg); } }
+#home:not([hidden]) .em-sparks i { animation: em-twinkle 3.6s ease-in-out infinite; }
+#home .em-sparks i:nth-child(1) { animation-delay: 0s; } #home .em-sparks i:nth-child(2) { animation-delay: .7s; }
+#home .em-sparks i:nth-child(3) { animation-delay: 1.5s; } #home .em-sparks i:nth-child(4) { animation-delay: 2.2s; }
+#home .em-sparks i:nth-child(5) { animation-delay: 2.8s; } #home .em-sparks i:nth-child(6) { animation-delay: 1.1s; }
+#home .em-sparks i:nth-child(7) { animation-delay: 3.1s; } #home .em-sparks i:nth-child(8) { animation-delay: 1.9s; }
+@keyframes em-twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(0) rotate(0deg); } 28% { opacity: 1; transform: scale(1) rotate(60deg); } }
+
+/* ---------- Khung chung của hình trên thẻ ---------- */
+#home .tile { position: relative; overflow: hidden; padding-right: 152px; min-height: 108px; }
+#home .tile::after, #home .tile .tile-han { display: none; }
+.tile-fx { position: absolute; right: 12px; top: 50%; width: 132px; height: 88px; margin-top: -44px; color: var(--gold); overflow: visible; pointer-events: none; }
+.tile-fx text { font: 600 10px "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; fill: currentColor; }
+.tile-fx .s { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; }
+.tile-fx .f { fill: currentColor; }
+.tile-fx .dim { opacity: .32; }
+.tile-fx .w2 { stroke-width: 1.6; } .tile-fx .w3 { stroke-width: 2.6; }
+.tile-fx .d1 { --d: 1; } .tile-fx .d2 { --d: 2; } .tile-fx .d3 { --d: 3; } .tile-fx .d4 { --d: 4; }
+.tile-fx .d5 { --d: 5; } .tile-fx .d6 { --d: 6; } .tile-fx .d7 { --d: 7; } .tile-fx .d8 { --d: 8; } .tile-fx .d9 { --d: 9; }
+/* Nét tự vẽ: pathLength="1" nên một nhịp dashoffset 1 về 0 là vẽ hết nét. */
+.tile-fx .ln { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .6; }
+.tile.play .ln { animation: fx-draw var(--t, 2.2s) ease-in-out both; animation-delay: calc(var(--b, 0s) + var(--d, 0) * var(--step, .3s)); }
+@keyframes fx-draw { from { stroke-dashoffset: 1; } }
+
+/* 命 Xem lá số: sao sáng dần, nối thành chòm Bắc Đẩu */
+.fx-sao .star { opacity: .9; transform-box: fill-box; transform-origin: center; }
+.tile.play .fx-sao .star { animation: fx-pop 1s ease both; animation-delay: calc(var(--d, 0) * .28s); }
+@keyframes fx-pop { from { opacity: .1; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.6); } }
+.fx-sao .ln { --b: .3s; }
+
+/* 擇 Chọn ngày: vòng chọn nhảy qua các ngày, dừng ở ngày tốt */
+.fx-ngay .pick { transform: translate(68px, 17px); }
+.tile.play .fx-ngay .pick { animation: fx-hop 3s cubic-bezier(.5, 0, .3, 1.2) both; }
+@keyframes fx-hop { from, 6% { transform: translate(0, 0); } 20%, 26% { transform: translate(17px, 0); } 40%, 46% { transform: translate(51px, 0); } 60%, 66% { transform: translate(34px, 17px); } 82% { transform: translate(68px, 17px); } }
+.tile.play .fx-ngay .good { animation: fx-good 3s ease both; }
+@keyframes fx-good { from, 80% { opacity: 0; } }
+
+/* 曆 Xem lịch: kính lúp soi tờ lịch, chữ Hán nhỏ bay ra */
+.tile.play .fx-lich .lens { animation: fx-lens 5.4s ease-in-out both; }
+@keyframes fx-lens { from, 10% { transform: translate(0, 0); } 30%, 42% { transform: translate(40px, 14px); } 62%, 74% { transform: translate(14px, 30px); } to { transform: translate(0, 0); } }
+.fx-lich .glass { fill: currentColor; opacity: .14; }
+.fx-lich .han { opacity: 0; transform-box: fill-box; transform-origin: center; --dx: -8px; }
+.fx-lich .han.r { --dx: 10px; }
+.tile.play .fx-lich .han { animation: fx-rise 1.7s ease-out both; animation-delay: var(--at, .3s); }
+.fx-lich .t2 { --at: .7s; } .fx-lich .t3 { --at: 1.9s; } .fx-lich .t4 { --at: 2.3s; } .fx-lich .t5 { --at: 3.6s; } .fx-lich .t6 { --at: 4s; }
+@keyframes fx-rise { from { opacity: 0; transform: translate(0, 0) scale(.6); } 15% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), -30px) scale(1.5); } }
+
+/* 卦 Hỏi một việc: ba đồng tiền lật, sáu hào lên từng vạch từ dưới */
+.fx-que .hao, .fx-que .coin { transform-box: fill-box; transform-origin: center; }
+.tile.play .fx-que .hao { animation: fx-hao .5s ease both; animation-delay: calc(.9s + var(--d, 0) * .4s); }
+@keyframes fx-hao { from { transform: scaleX(0); opacity: 0; } }
+.tile.play .fx-que .coin { animation: fx-coin 1.8s ease-in-out both; animation-delay: calc(var(--d, 0) * .15s); }
+@keyframes fx-coin { 25% { transform: translateY(-12px) scaleY(-1); } 50% { transform: translateY(0) scaleY(1); } 75% { transform: translateY(-8px) scaleY(-1); } }
+
+/* 祝 Văn khấn: khói hương bay lên, bài văn hiện từng dòng dọc từ phải sang */
+.fx-khan .smoke { --t: 3s; --step: .7s; }
+.fx-khan .ember { fill: #e8743b; }
+.tile.play .fx-khan .ember { animation: fx-ember 1.6s ease-in-out 3; animation-delay: calc(var(--d, 0) * .4s); }
+@keyframes fx-ember { 50% { opacity: .3; } }
+.fx-khan .col { --t: .7s; --step: .55s; --b: .6s; opacity: .75; }
+
+/* 羅 Phong thủy: trận bàn xoay, kim định hướng, tứ linh trấn bốn góc */
+.fx-tran .r1, .fx-tran .r2, .fx-tran .needle { transform-origin: 60px 40px; }
+.fx-tran .r1 { stroke-width: 5; stroke-dasharray: 1.2 6.13; opacity: .7; }
+.fx-tran .r2 { stroke-width: 4; stroke-dasharray: 6 8.92; opacity: .55; }
+.tile.play .fx-tran .r1 { animation: fx-turn-a 5s ease-in-out both; }
+.tile.play .fx-tran .r2 { animation: fx-turn-b 5s ease-in-out both; }
+@keyframes fx-turn-a { to { transform: rotate(90deg); } }
+@keyframes fx-turn-b { to { transform: rotate(-90deg); } }
+.tile.play .fx-tran .needle { animation: fx-needle 3.4s ease-in-out both; }
+@keyframes fx-needle { from { transform: rotate(-70deg); } 30% { transform: rotate(38deg); } 52% { transform: rotate(-14deg); } 72% { transform: rotate(8deg); } }
+.fx-tran .ward { opacity: .9; }
+.tile.play .fx-tran .ward { animation: fx-ward .8s ease both; animation-delay: calc(2.4s + var(--d, 0) * .25s); }
+@keyframes fx-ward { from { opacity: .15; } }
+.fx-tran .tie { --b: 2.2s; --t: 1.6s; }
+
+@media (max-width: 720px) {
+  #home .tile { padding-right: 112px; min-height: 96px; }
+  .tile-fx { right: 4px; width: 102px; height: 68px; margin-top: -34px; }
+}
+@media (forced-colors: active) { .tile-fx { display: none; } #home .tile { padding-right: 20px; } }
