@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 28/11/2026, 19:20 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 29/11/2026, 10:40 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,20 +8,37 @@ Cập nhật: 28/11/2026, 19:20 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `6a241f35d3f53d31d85569d6c3c405e3eb86400d` (PR #102) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/6a241f35d3f5…` |
-| Đưa lên lúc | 28/11/2026, 19:04:02; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `7f4206e7d2c830bf98941e7967bcd5c013fb1977` (PR #106) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/7f4206e7d2c8…` |
+| Đưa lên lúc | 29/11/2026, 10:25:06; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Chờ đưa lên (29/11/2026): đợt "Gọn giao diện" đã vào `main` sau `6a241f3`, chưa lên máy chủ. Trang Phong thủy có thẻ Kết luận trên cùng, năm bước gập có dòng tóm tắt, cụm nút cho phần đọc thêm, điều kỵ đi liền cách sửa (API `xem_nha` trả thêm `khop` trong từng cách sửa). Mọi chỗ nhập ngày dùng chung một ô Ngày / Tháng / Năm (`dateBox` ở `web/static/app.js`). Sửa bóng thừa sau nút Dương lịch / Âm lịch, Nam / Nữ ở trang Xem lá số. Thẻ hướng dẫn chỉ mở sẵn lần đầu vào trang. File mã đổi so với `6a241f3`: `knowledge/tools/phong_thuy.py`; trong `web/static`: `app.js`, `chon-ngay.js`, `van-khan.js`, `huong-dan.js`, `phong-thuy.js`, `phong-thuy.css`, `style.css`. Không đổi `web/server.py`, unit systemd, biến môi trường; không cài thêm gói.
+Bản `7f4206e` là `ec3858a` cộng PR #106, sửa bốn lỗi ở trang Phong thủy (ba lỗi tìm thấy khi kiểm `ec3858a`, một lỗi cùng nguyên nhân tìm thấy khi sửa):
 
-Bản `6a241f3` là `9d9491d` cộng PR #102: chữ "long mạch" ở nhóm truyền thuyết của tấm "Bồi bổ và giữ mạch" chạm được (`web/static/phong-thuy.js`: mục gập "Trấn yểm, khai mở long mạch" thêm `data-gloss-scan`, quét chú giải riêng; `web/tests/test_phong_thuy_web.py` kiểm thuộc tính này). Không đổi gì khác.
+- Chạm một dòng ở thẻ Kết luận: trang cuộn tới đầu dòng, không canh giữa nữa.
+- Nút "Tiếp: …" và "Xem đủ kết quả": tên bước không còn bị đầu trang che. Chỗ cuộn tới chừa chiều cao thật của đầu trang (`--head-h`, cập nhật khi đầu trang đổi chiều cao).
+- Từ 960px, thẻ Kết luận dính dưới đầu trang; thẻ cao hơn màn hình thì cuộn trong thẻ.
+- "Thêm căn": căn mới có `xay: ""`, không còn gọi `phi_tinh` thiếu năm.
+
+File đổi so với `ec3858a`: `web/static/phong-thuy.js`, `phong-thuy.css`, `web/tests/test_phong_thuy_web.py`. Không đổi API, máy chủ, dữ liệu, unit systemd, biến môi trường; không cài thêm gói.
 
 Quay lại bản trước:
 
 ```bash
-ln -sfn /opt/khk/releases/9d9491d0ef3d6a5e5a60b68bf9d9d9ef4674a712 /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/ec3858ac072dff24c1093d97dab71b20cf911cec /opt/khk/current && systemctl restart khk-web
 ```
+
+Bản `ec3858a` (chạy từ 29/11 09:25 tới 10:25) gồm 2 PR sau `6a241f3` (PR #101 chỉ sửa tài liệu):
+
+- #103, đợt "Gọn giao diện":
+  - Trang Phong thủy có thẻ Kết luận trên cùng, năm bước gập có dòng tóm tắt, cụm nút cho phần đọc thêm ở bước 3, 4, 5; điều kỵ đi liền cách sửa. API `xem_nha` trả thêm `khop` trong từng mục `cai_tao`, các trường cũ giữ nguyên.
+  - Mọi chỗ nhập ngày dùng chung một ô Ngày / Tháng / Năm (`dateBox` ở `web/static/app.js`): Xem lá số, form các môn, Chọn ngày, Văn khấn.
+  - Sửa bóng thừa sau nút Dương lịch / Âm lịch, Nam / Nữ ở trang Xem lá số. Thẻ hướng dẫn chỉ mở sẵn lần đầu vào trang.
+- #104: ô ngày cúng ở Văn khấn chỉ soạn lại bài khi gõ xong ngày (rời cụm ô, bấm Enter hoặc chọn trên lịch).
+
+File mã đổi so với `6a241f3`: `knowledge/tools/phong_thuy.py`; trong `web/static`: `app.js`, `chon-ngay.js`, `van-khan.js`, `huong-dan.js`, `phong-thuy.js`, `phong-thuy.css`, `style.css`. Không đổi `web/server.py`, `web/khk_api.py`, `web/phong_thuy_api.py`, unit systemd, biến môi trường; không cài thêm gói.
+
+Bản `6a241f3` (chạy từ 28/11 19:04 tới 29/11 09:25) là `9d9491d` cộng PR #102: chữ "long mạch" ở nhóm truyền thuyết của tấm "Bồi bổ và giữ mạch" chạm được (`web/static/phong-thuy.js`: mục gập "Trấn yểm, khai mở long mạch" thêm `data-gloss-scan`, quét chú giải riêng; `web/tests/test_phong_thuy_web.py` kiểm thuộc tính này). Không đổi gì khác.
 
 Bản `9d9491d` (chạy từ 28/11 18:27 tới 19:04) gồm 2 PR sau `cb14017` (PR #97 chỉ sửa tài liệu), đều ở trang Phong thủy:
 
@@ -129,6 +146,46 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `7f4206e` (29/11/2026)
+
+- Sau khi kiểm `ec3858a`, chủ nhà chọn sửa lỗi trước, rồi duyệt merge PR #106 và đưa lên. Mã của `7f4206e` giống hệt nhánh đã kiểm trong PR.
+- Chạy lại ở máy nhà trên `7f4206e`: `verify_source.py` ok; `pytest skills sources knowledge web` 1594 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng. Test mới `test_cuon_the_ket_luan_va_them_can` báo lỗi khi gỡ từng phần sửa (5 trường hợp) và khi đặt khối sticky trước quy tắc chung.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `ec3858a`, `khk-web` active. Số tệp bằng số tệp trong Git (6.237); không tệp nào cho nhóm hay người khác ghi. 5 tệp khớp mã băm với repo (`web/static/phong-thuy.js`, `phong-thuy.css`, `web/tests/test_phong_thuy_web.py`, `web/phong_thuy_api.py`, `knowledge/tools/phong_thuy.py`). Nạp thử `phong_thuy_api` và `server` (`python3 -B`, tài khoản `khk-web`): được, không sinh tệp mới; `phong_thuy.py --check` ok.
+- Sau khi đưa lên (10:25:06): `khk-web` active, không lỗi hay cảnh báo trong journal, NRestarts 0. `api/health` 200; không có mã thì `api/mon`, `api/phong-thuy` trả 401. Có mã (không in ra): `toa_huong`, `xem_nha` (có `khop`), `phi_tinh` và `api/van-khan` list trả kết quả như ở bản `ec3858a`.
+- Qua `https://qhome.cloud/khk/`: `phong-thuy.js`, `phong-thuy.css`, `app.js`, `style.css` khớp repo ngay.
+- Trình duyệt (Chromium không giao diện qua Playwright):
+  - Trước khi merge, chạy ở máy nhà: bộ kiểm riêng cho các lỗi trên đạt 4/52 trên mã cũ và 52/52 trên mã đã sửa; các trường hợp khó đạt 13/13; bộ 80 mục của `ec3858a` đạt 80/80. Bộ 80 mục lần này phải thấy tên dòng dưới đầu trang và không bỏ qua lỗi 422.
+  - Sau khi đưa lên, trên giao diện thật ở `https://qhome.cloud/khk/`: 52/52 và 13/13. Lệnh API được chặn trong trình duyệt và trả lời bằng `7f4206e` chạy ở máy nhà; câu trả lời `api/health` đổi thành không cần mật mã. Trình duyệt không giữ mã nào, máy chủ không ghi lần nhập sai nào. Cách này kiểm tệp giao diện thật; API thật được kiểm riêng ở trên.
+  - Hai bộ này gồm 1440px và 390px ở nền sáng và tối, cỡ chữ Rất to, chế độ Kèm nghĩa, màn 1280×620 và 1280×480. Tên dòng cách đầu trang 12–19px; dòng ở gần cuối trang thì nằm thấp hơn nhưng vẫn hiện đủ.
+  - Trang thật không mã và ô trên qhome.cloud: 5/5 (như ở bản `ec3858a`).
+- Chưa kiểm: điện thoại thật sau khi nhập mật mã gia đình; Safari; nút lịch (`showPicker`); hộp thoại in thật của trình duyệt.
+
+### Bản `ec3858a` (29/11/2026)
+
+- Trước khi merge (máy cloud, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1593 passed, 3 skipped; `artifact/` sạch.
+- Lúc đưa lên, `origin/main` đúng bằng `ec3858a`. Chạy lại ở máy nhà trên `ec3858a`: `verify_source.py` ok; `pytest skills sources knowledge web` 1593 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `6a241f3`, `khk-web` active. Số tệp bằng số tệp trong Git (6.237); không tệp nào cho nhóm hay người khác ghi. 8 tệp khớp mã băm với repo (`knowledge/tools/phong_thuy.py`; `web/static/app.js`, `chon-ngay.js`, `van-khan.js`, `huong-dan.js`, `phong-thuy.js`, `phong-thuy.css`, `style.css`). Nạp thử `phong_thuy_api` và `server` (`python3 -B`, tài khoản `khk-web`): được, không sinh tệp mới. `phong_thuy.py --check`: `{"ok": true, "errors": []}`.
+- Sau khi đưa lên (09:25:43): `khk-web` active, không lỗi hay cảnh báo trong journal, NRestarts 0. `api/health` 200. Không có mã thì `api/mon` và `api/phong-thuy` trả 401.
+- Có mã (đọc trong `/etc/khk/khk.env` trên máy chủ, không in ra), gọi thẳng `http://127.0.0.1:8090`, cách nhau 3 giây:
+  - `toa_huong` 172: "Tọa Nhâm hướng Bính".
+  - `xem_nha` 坎/45/bếp 離: "Tọa Khôn hướng Cấn", `dem` hợp 0, kỵ 2, ghi 1. Cả 5 mục `cai_tao` có `khop`; `doi_cua` là `{"sao_xau": ["cua"]}`.
+  - `phi_tinh` 180/2015/2026: "Tọa Tý hướng Ngọ", vận 8.
+  - `POST api/van-khan` `{"action":"list"}`: 20 lễ.
+- Qua `https://qhome.cloud/khk/`: `app.js`, `phong-thuy.js`, `phong-thuy.css`, `style.css`, `chon-ngay.js`, `van-khan.js`, `huong-dan.js` khớp repo ngay.
+- Trình duyệt (Chromium không giao diện qua Playwright): 1440px và 390px, mỗi bề ngang cả nền sáng và nền tối. Các bước cần mật mã chạy trên chính mã `ec3858a` ở máy nhà (cổng 8095, mã thử riêng, nới giới hạn phép tính và số yêu cầu cho lần chạy thử). Mỗi tổ hợp 20 mục: 76/80 đạt. 4 mục chưa đạt là cùng một mục ở cả bốn tổ hợp (lỗi 1 bên dưới).
+  - Phong thủy: thẻ Kết luận nằm trên các bước ở 390px, nằm ở cột phải ngang bước 1 ở 1440px. Năm bước gập mở được. Năm sinh 1992 (Nam): thẻ hiện "Tọa Tý hướng Ngọ", 1 điều kỵ, 4 cách sửa, 0 điều hợp.
+  - Bước 3 có bốn nút (Quanh nhà; Trong nhà; Sông, rạch; Bồi bổ, giữ mạch); bấm một điều thì hiện câu chữ Hán và lời dịch. Bước 4 có ba nút; "Năm xây xong" 2015 ra bàn chín ô. Bước 5 có Cần sửa, Hợp, Ghi lại, Tục lệ; chạm một dòng ở Cần sửa thì hiện lời sách và khối "Cách sửa trong sách".
+  - Tải file .md được; bản in chỉ có tờ tổng hợp, chữ đen. Thêm căn 2: bước 5 có bảng so hai căn. Chữ "long mạch" ở nhóm truyền thuyết vẫn được gạch chấm.
+  - Xem lá số: hai cụm nút không còn bóng thừa, cụm nút đầu trang vẫn có thanh trượt. Gõ 1551990 ra 15 / 5 / 1990, ngày gửi đi là `1990-05-15 14:30`, lá số hiện ra. Âm lịch nhận ngày 30 tháng 2.
+  - Chọn ngày: ô ngày sinh của từng người là ba ô; Xem lịch ra lịch. Văn khấn: gõ 1 / 1 / 2027, ba ô giữ nguyên và bài chưa soạn lại; bấm Enter thì ra "24 tháng Mười một, năm Bính Ngọ". Bát Tự (mở từ Công cụ khác): "Điền ví dụ" ra 15 / 5 / 1990 và 14:30, bấm Tính ra kết quả.
+  - Thẻ "Cách dùng" mở sẵn lần đầu, lần sau gập, chạm thì mở. Lịch, Từ điển, Về KHK mở được. Không cuộn ngang, không lỗi JS; riêng lỗi 422 ghi ở lỗi 3 bên dưới.
+  - Trang thật (không mã), 1440px nền sáng và 390px nền tối, cùng ô trên qhome.cloud: 5/5 đạt. Trang nạp mã mới, hiện ô nhập mật mã, không lỗi JS, không cuộn ngang; `hom-nay.html` hiện ngày 29/11/2026; ô "Huyền Kinh" trên qhome.cloud hiện biểu tượng, trạng thái HTTP 200.
+- Lỗi tìm thấy (các chức năng vẫn dùng được, nên không quay về bản cũ; cả ba đã sửa ở PR #106, lên trong bản `7f4206e` lúc 10:25):
+  1. Chạm một dòng trong thẻ Kết luận: bước 5 mở đúng dòng, nhưng tên dòng nằm ngoài màn hình. `ptGoto` cuộn với `block: "center"`, còn dòng đã mở cao hơn màn hình. Đo với năm sinh 1992: dòng cao 1.042px ở 1440px và 1.495px ở 390px; tên dòng cách mép trên màn hình 65px và 320px về phía trên. Yêu cầu "cuộn tới đúng dòng" chưa đạt. Phép kiểm đầu chỉ xét dòng có nằm một phần trong màn hình nên báo đạt; đo lại vị trí tên dòng mới thấy lỗi.
+  2. Từ 960px trở lên, thẻ Kết luận không dính khi cuộn và thấp hơn bước 1 16px. Trong `phong-thuy.css`, `.pt-kl { position: relative }` viết sau nên thắng `position: sticky; top: 16px` trong `@media`.
+  3. Lỗi có từ trước, `6a241f3` cũng bị (đã chạy cùng thao tác để so): bấm "Thêm căn" thì căn mới không có trường `xay`, trang gọi `phi_tinh` không kèm năm và nhận 422 `VAN_INVALID`. Khung Huyền Không của căn đó hiện "Chưa tính được" tới khi gõ năm xây hoặc tải lại trang. Bảng so hai căn không bị ảnh hưởng.
+- Chưa kiểm: điện thoại thật sau khi nhập mật mã gia đình; nút lịch (`showPicker`) trên mọi trình duyệt, kể cả Safari iOS; hộp thoại in thật của trình duyệt.
 
 ### Bản `6a241f3` (28/11/2026)
 
@@ -356,7 +413,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên. PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên. PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
