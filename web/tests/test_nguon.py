@@ -29,11 +29,11 @@ def test_every_work_listed_once():
         # Chỉ sách trong sổ nguồn mới được mang nhãn "đang trích" hoặc "trong sổ"; thư mục thì không.
         assert (s["lop"] in ("trich", "so")) == (s["han"] in ledger), s["han"]
         if s["lop"] == "thu_muc":
-            assert s["url"] and s["noi"] in ("ws", "wp"), s["han"]
+            assert s["url"] and s["noi"] in ("ws", "wp", "khac"), s["han"]
         else:
             # Có đường dẫn thì phải là bản đã định vị; chưa tìm được thì không có đường dẫn.
             assert bool(s["url"]) == (s["ban"] in ("co", "mot_phan")), s["han"]
-        assert not s["url"] or s["url"].startswith("https://zh.wiki")
+        assert not s["url"] or s["url"].startswith("https://zh.wiki" if s["noi"] != "khac" else "https://")
 
 
 def _has(path: str, text: str) -> bool:
@@ -71,13 +71,34 @@ def test_page_wired():
 
 
 def test_reading_ledger_reaches_page():
-    """Sổ sách đã đọc (sources/doc_sach_tong_hop.json) vào nguon.json và trang Về KHK: số tổng khớp sổ, mỗi sách đã đọc có dấu."""
+    """Sổ sách đã đọc (sổ chính có phiếu + sổ phụ đọc tay) vào nguon.json và trang Về KHK: số tổng khớp hai sổ, mỗi sách đã đọc có dấu."""
     so = json.loads(G.DOC.read_text(encoding="utf-8"))
+    tay = yaml.safe_load(G.DOC_TAY.read_text(encoding="utf-8"))["bo"]
     doc = json.loads((STATIC / "nguon.json").read_text(encoding="utf-8"))
     read = [s for s in doc["sach"] if s["doc"]]
-    assert doc["doc"]["bo"] == len(read) == so["tong"]["so_bo_da_doc"]
-    assert doc["doc"]["toan_bo"] == so["tong"]["so_bo_doc_toan_bo"] and doc["doc"]["phieu"] == so["tong"]["so_phieu"]
-    assert doc["doc"]["diem"] == len(yaml.safe_load(G.DOI_CHIEU.read_text(encoding="utf-8"))["items"])
-    assert {s["doc"]["cach"] for s in read} == {"toan_bo", "doan"}
+    r = doc["doc"]
+    assert r["bo"] == len(read) == so["tong"]["so_bo_da_doc"] + len(tay)
+    assert r["toan_bo"] == so["tong"]["so_bo_doc_toan_bo"] and r["phieu"] == so["tong"]["so_phieu"]
+    assert r["toan_bo"] + r["mot_phan"] == r["bo"] and r["bo"] + r["chua_doc"] == len(doc["sach"])
+    assert r["diem"] == len(yaml.safe_load(G.DOI_CHIEU.read_text(encoding="utf-8"))["items"])
+    assert {s["doc"]["cach"] for s in read} == {"toan_bo", "doan", "tay"}
+    # Sách đọc tay không có phiếu, không cộng vào số câu trích; mỗi sách phải đang được trích thật trong repo.
+    assert sorted(s["han"] for s in read if s["doc"]["cach"] == "tay") == sorted(b["han"] for b in tay)
+    assert r["phieu"] == sum(s["doc"]["phieu"] for s in read)
+    for b in tay:
+        assert _has(*b["chung"]), f"{b['han']}: {b['chung'][0]} không có «{b['chung'][1]}»"
     js = (STATIC / "ve-khk.js").read_text(encoding="utf-8")
     assert "d.doc" in js and '"Đã đọc"' in js and "điểm đối chiếu" in js
+    assert "r.mot_phan" in js and "r.chua_doc" in js and "Đọc hết sách" not in js
+
+
+def test_every_book_the_site_quotes_is_in_the_catalogue():
+    """Sách cổ mà knowledge/phong_thuy/nguon.yaml đang trích phải có trong thư tịch, để số trên trang Về KHK không ghi thiếu."""
+    nguon = yaml.safe_load((ROOT / "knowledge" / "phong_thuy" / "nguon.yaml").read_text(encoding="utf-8"))["nguon"]
+    doc = json.loads((STATIC / "nguon.json").read_text(encoding="utf-8"))
+    by_han = {s["han"]: s for s in doc["sach"]}
+    alias = {"天玉經內傳": "天玉經"}  # cùng một sách, thư tịch ghi tên gọn
+    for n in nguon:
+        han = alias.get(n["han"], n["han"])
+        assert han in by_han, f"{n['han']} đang được trích mà chưa có trong thư tịch"
+        assert by_han[han]["doc"], f"{n['han']} đang được trích mà thư tịch ghi chưa đọc"

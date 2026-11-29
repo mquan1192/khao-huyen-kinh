@@ -3,7 +3,8 @@
     python sources/tools/check_thu_muc.py           # kiểm cấu trúc, không cần mạng
     python sources/tools/check_thu_muc.py --online  # thêm: mở từng trang ws / wp xem còn tồn tại
 
-Quy ước: mỗi sách phải có ít nhất một trang công khai đã kiểm (ws = zh.wikisource, wp = zh.wikipedia).
+Quy ước: mỗi sách phải có ít nhất một trang công khai đã kiểm (ws = zh.wikisource, wp = zh.wikipedia;
+sách không có ở hai nơi đó thì `url` https của bản gõ lại đã đọc).
 Sách chưa kiểm được trang nào thì KHÔNG ghi vào, dù có tiếng. Thư mục không nói KHK đã dùng sách.
 """
 from __future__ import annotations
@@ -44,7 +45,10 @@ def validate(doc: dict) -> list[str]:
         if han in ledger:
             errs.append(f"{han}: đã có trong works.yaml")
         seen.add(han)
-        if not (w.get("ws") or w.get("wp")):
+        url = w.get("url")
+        if url is not None and not (isinstance(url, str) and url.startswith("https://")):
+            errs.append(f"{han}: url phải là đường dẫn https")
+        if not (w.get("ws") or w.get("wp") or url):
             errs.append(f"{han}: chưa có trang công khai nào đã kiểm")
         for k in ("ws", "wp"):
             v = w.get(k)

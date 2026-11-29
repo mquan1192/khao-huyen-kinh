@@ -1,0 +1,13 @@
+# Sổ phụ: sách KHK đã đọc trực tiếp từ bản chép công khai, chỉ phần dùng tới, KHÔNG qua đợt đọc máy.
+# Các sách này không có phiếu trong sources/doc_sach_tong_hop.json và không cộng vào số câu trích, số chữ đã đọc.
+# Mỗi mục phải có `chung`: [file trong repo, đoạn chữ có trong file đó] cho thấy sách đang được trích (test kiểm).
+# Trang "Về KHK" gộp sổ này với sổ chính: python web/tools/gen_nguon.py --write
+version: 1
+bo:
+  - {han: "沈氏玄空學", ngay_doc: 2026-11-28, phan: "Quyển 4, quyển 5 (lập vận bàn, sơn tinh, hướng tinh, sao thế) và các mục thành môn, chính thần, linh thần", chung: [knowledge/phong_thuy/huyen_khong.yaml, "沈氏玄空學"]}
+  - {han: "管氏地理指蒙", ngay_doc: 2026-11-28, phan: "Thiên 31, 40, 51, 65, 70, 94", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: qtdl"]}
+  - {han: "博山篇", ngay_doc: 2026-11-28, phan: "Mục 論穴, 論陽宅", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: bst"]}
+  - {han: "神寶經", ngay_doc: 2026-11-28, phan: "Các câu về đắp đất nối mạch, đào ao hội khí", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: tbk"]}
+  - {han: "葬經翼", ngay_doc: 2026-11-28, phan: "難解二十四篇 câu hỏi 12, 水口篇十", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: tkd"]}
+  - {han: "水龍經", ngay_doc: 2026-11-28, phan: "Quyển 671, phần lời của các hình thế nước", chung: [knowledge/phong_thuy/the_nuoc.yaml, "nguon: tlk"]}
+  - {han: "天元五歌", ngay_doc: 2026-11-28, phan: "Câu về bồi núi và khơi nước", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: tnnc"]}

@@ -53,16 +53,6 @@ nhom:
         phu: Đình Dư Khánh (Ninh Thuận) và 4 bản khác
         ghi: Tên quan Hành khiển, Hành binh, Phán quan đọc trong lễ giao thừa. Theo cách nhiều bản trùng nhất.
         chung: [knowledge/van_khan/hanh_khien.yaml, "Đối chiếu 5 bản"]
-  - key: phong_thuy_hk
-    ten: Phong thủy Huyền Không
-    glyph: 玄
-    ghi: Phi tinh ở bước 4 trang Phong thủy chỉ theo một sách này, ghi rõ là một nguồn, một phái.
-    muc:
-      - ten: 沈氏玄空學 Thẩm Thị Huyền Không Học
-        phu: Thẩm Trúc Nhưng, in 1925
-        ghi: Vận 20 năm, vận bàn, sơn tinh, hướng tinh, sao thế. Bảng lập sẵn trong sách khớp 216 trên 216 dòng.
-        url: https://www.shicihui.com/book/shenshixuankongxue
-        chung: [knowledge/phong_thuy/nguon.yaml, "沈氏玄空學"]
   - key: phong_thuy_thieu
     ten: Phong thủy, sách đang tìm bản
     glyph: 羅
