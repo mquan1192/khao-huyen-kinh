@@ -357,6 +357,7 @@ $("guide-show").addEventListener("click", () => { showGuide(true); $("guide").sc
 
 function route() {
   const key = location.hash.slice(1) || qs.get("mon") || (EMBED ? MON[0].key : "");
+  $("panel").dataset.view = key;
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
   palaceClose(); tourEnd();

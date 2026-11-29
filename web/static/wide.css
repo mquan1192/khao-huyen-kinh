@@ -1,0 +1,60 @@
+/* Khung tra cứu màn rộng. Widget nhúng dùng bố cục riêng sẵn có. */
+body:not(.embed) {
+  --wide-shell: min(90vw, 1920px);
+}
+
+body:not(.embed) :is(.bar, nav#nav, main, footer#foot) {
+  max-width: var(--wide-shell);
+}
+
+body:not(.embed) #panel {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+/* Chỉ mở rộng những trang có lưới hoặc dữ liệu cần đặt cạnh nhau. */
+body:not(.embed) #panel:is([data-view="la-so"], [data-view="tu-vi"], [data-view="bat-tu"],
+  [data-view="tam-thuc"], [data-view="chon-ngay"], [data-view="lich-van-nien"]) {
+  max-width: none;
+}
+body:not(.embed) #panel[data-view="phong-thuy"] { max-width: 1440px; }
+body:not(.embed) #panel[data-view="cong-cu"] { max-width: 1440px; }
+body:not(.embed) #panel[data-view="van-khan"]:has(.vkh-list) { max-width: 1160px; }
+
+body:not(.embed) #panel > :is(#form, #help),
+body:not(.embed) :is(.tuvi-wrap > .help, .pc-list) { max-width: 1040px; }
+body:not(.embed) #panel > #form:has(.lv-nav) { max-width: none; }
+body:not(.embed) .hero > div { max-width: 68ch; }
+body:not(.embed) #result .md :is(p, ul, ol, blockquote) { max-width: 70ch; }
+
+body:not(.embed) :is(#home .tiles, .tiles.tools) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body:not(.embed) #result:has(> .lv-grid) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+}
+body:not(.embed) .lv-grid .cz {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body:not(.embed) .pt { max-width: none; }
+body:not(.embed) .pt-cols { grid-template-columns: minmax(0, 1fr) minmax(340px, 33%); }
+body:not(.embed) .pt-lead { max-width: 70ch; }
+
+body:not(.embed) .vkh:has(.vkh-list) { max-width: none; }
+body:not(.embed) .vkh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Chừa chỗ cho ngăn giải nghĩa cố định bên phải, kể cả khi lề thu hẹp. */
+body.pc-open:not(.embed) main {
+  margin-left: max(0px, calc((100% - var(--wide-shell)) / 2));
+  margin-right: max(412px, calc((100% - var(--wide-shell)) / 2));
+}
+
+@media (min-width: 2200px) {
+  :root:not([data-text="rat-to"]) body:not(.embed) .cn-year {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

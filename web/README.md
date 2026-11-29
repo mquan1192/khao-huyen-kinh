@@ -210,6 +210,16 @@ Fail2ban (tùy chọn, chặn ở tường lửa IP bị khóa nhiều lần): f
 - Thẻ nhỏ để nhúng: `hom-nay.html` (ví dụ `<iframe src="https://<máy-chủ-KHK>/hom-nay.html?theme=dark">`). Thẻ tự tải lại khi sang canh giờ mới; `?gon=1` bỏ lưới cửu cung cho ô thấp. Nút "Gieo quẻ giờ này" hiện quẻ Mai Hoa theo giờ, nút "Mở Khảo Huyền Kinh" mở bản đầy đủ ở tab mới.
 - Tính sẵn mỗi canh giờ (đỡ tốn CPU khi nhiều người mở): `1 1-23/2 * * * python web/hom_nay.py --output /var/lib/khk/hom-nay.json` (phút 1 của mỗi giờ lẻ, tức đầu mỗi canh giờ) rồi đặt `KHK_HOM_NAY_FILE=/var/lib/khk/hom-nay.json`. Không có file thì máy chủ tự tính và nhớ trong canh giờ.
 
+### Bố cục desktop từ 1.500 CSS px
+
+`static/wide.css` áp dụng cho màn hình rộng từ 1.500 CSS px có con trỏ chính chính xác và hỗ trợ rê chuột. Khung tối đa 1.920 px. Ngưỡng này tính theo chiều rộng vùng hiển thị của trình duyệt, nên cửa sổ 1.536 px vẫn dùng bố cục rộng. Tablet, điện thoại và `?embed=1` dùng bố cục sẵn có.
+
+- Trang chủ và Công cụ khác xếp ba cột. Lịch vạn niên dành phần rộng hơn cho bảng tháng và đặt chi tiết ngày bên phải. Chọn ngày hiển thị sáu tháng một hàng từ 2.200 CSS px, riêng chế độ Chữ rất to dùng bốn tháng một hàng.
+- Xem lá số và các trang có bảng kết quả dùng thêm chiều rộng. Khi mở ngăn giải nghĩa, lá số co lại để vẫn thấy đủ 12 cung. Biểu mẫu và đoạn đọc dài có giới hạn chiều rộng riêng.
+- Phong thủy mở rộng cột các bước và thẻ Kết luận. Văn khấn xếp hai cột khi chọn bài, phần đọc bài vẫn rộng tối đa 760 px.
+
+Khi sửa bố cục, kiểm Trang chủ, Lịch vạn niên, Xem lá số, Chọn ngày, Phong thủy và Văn khấn trên cửa sổ 1.536 × 864, 1.920 × 1.080 và 2.560 × 1.440. Kiểm thêm cỡ Chữ rất to, giao diện sáng, thao tác bàn phím trong lá số và chiều rộng 390, 1.024, 1.280 CSS px. Chạy với `KHK_BASE_PATH=/khk` để thử cả `/khk/` và `/khk/?embed=1&mon=tu-vi`.
+
 ## Đưa cho cả nhà dùng
 
 Quy mô gia đình nên chọn cách không mở máy chủ ra Internet công khai:
