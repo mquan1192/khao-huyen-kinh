@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 64 · Dấu nguồn: `40d0931fd0fe` · State: current
+- Nguồn: `web/` · Số file: 71 · Dấu nguồn: `bb705eb4c6cc` · State: current
 
 ## Các mục của web/README.md
 
@@ -22,10 +22,10 @@
 - Mật mã gia đình 6 số (`web/README.md:184`)
 - Phòng vệ trước tấn công từ ngoài (`web/README.md:188`)
 - Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:204`)
-- Đưa cho cả nhà dùng (`web/README.md:212`)
-- Gắn vào dashboard qhome.cloud (`web/README.md:220`)
-- Kiểm tra (`web/README.md:224`)
-- Trang "Về KHK" (`#ve-khk`) (`web/README.md:232`)
+- Đưa cho cả nhà dùng (`web/README.md:213`)
+- Gắn vào dashboard qhome.cloud (`web/README.md:221`)
+- Kiểm tra (`web/README.md:225`)
+- Trang "Về KHK" (`#ve-khk`) (`web/README.md:233`)
 
 ## Đường dẫn API thấy trong `web/server.py` (5)
 
@@ -51,4 +51,4 @@
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
 | `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 35. Test: 127 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 41. Test: 130 hàm `test_` trong `web/tests/`.

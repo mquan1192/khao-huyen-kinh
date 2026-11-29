@@ -55,9 +55,6 @@ header#top { position: sticky; top: 0; z-index: 5; background: var(--bg); border
 .bar { max-width: 1040px; margin: 0 auto; padding: 14px 20px 0; display: flex; align-items: center; gap: 14px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-width: 0; }
 /* Con dấu: ô vuông son đỏ, chữ để trắng như triện khắc âm. */
-.seal { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 7px; background: var(--son); color: #fff8ec; }
-.seal .glyph { font-size: 22px; line-height: 1; }
-.seal svg { display: none; }
 .brand strong { display: block; font-family: "KHK Serif", Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .brand small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar .spacer { flex: 1; }
@@ -619,7 +616,7 @@ body.embed .hero { display: none; }
   .card { padding: 20px 18px; }
   .brand small { display: none; }
   .bar { gap: 10px; }
-  /* Màn hẹp: hai cụm nút cần chỗ, đầu trang chỉ giữ con dấu (tên trang đã có ở phần mở đầu). */
+  /* Màn hẹp: hai cụm nút cần chỗ, đầu trang chỉ giữ huy hiệu (tên trang đã có ở phần mở đầu). */
   .brand strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tuvi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pc-sheet { max-height: 72vh; }
@@ -659,7 +656,6 @@ body.embed .hero { display: none; }
   .dict-group dl { grid-template-columns: 1fr; gap: 4px; }
   .dict-group dd { margin-bottom: 16px; }
 }
-@media (forced-colors: active) { .seal { forced-color-adjust: none; } }
 
 /* ---------- Tra nghĩa: chạm thẳng vào chữ, tấm trượt từ đáy trên điện thoại, nút 典 liệt kê từ trên trang ---------- */
 .gl-short { display: block; margin: 2px 0 6px; color: var(--muted); font-size: calc(13.5px * var(--fs)); line-height: 1.45; font-weight: 400; }
