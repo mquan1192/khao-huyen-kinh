@@ -33,7 +33,9 @@ function token() { return qs.get("token") || store.get(TOKEN_KEY) || ""; }
 // Mọi chỗ nhập ngày trên web dùng một kiểu: ba ô Ngày / Tháng / Năm theo thứ tự người Việt quen, gõ số là tự nhảy ô,
 // dán "15/5/1990" hay "1990-05-15" cũng nhận, kèm nút lịch mở bảng chọn ngày của máy. Giá trị (YYYY-MM-DD, hoặc
 // "YYYY-MM-DD HH:MM" khi có giờ) nằm ở ô ẩn mang tên trường; ô ẩn phát sự kiện input mỗi lần đổi.
-// o: { name, value, required, time, parts: [tên ô ngày, tháng, năm], minYear, maxYear, label, onchange }
+// o: { name, value, required, time, parts: [tên ô ngày, tháng, năm], minYear, maxYear, label, onchange, lazy }
+// lazy: chỉ gọi onchange khi gõ xong (rời khỏi cụm ô, bấm Enter) hoặc chọn trên lịch. Dùng ở chỗ đổi ngày là vẽ lại
+// cả trang (Văn khấn): gõ "1" vào ô ngày đã là một ngày hợp lệ, vẽ lại ngay thì mất chỗ đang gõ.
 function dateBox(o) {
   o = o || {};
   const minY = o.minYear || 1900, maxY = o.maxYear || 2100, parts = o.parts || [];
@@ -58,9 +60,11 @@ function dateBox(o) {
     if (v !== hid.value) {
       hid.value = v;
       hid.dispatchEvent(new Event("input", { bubbles: true }));
-      if (o.onchange) o.onchange(v);
+      if (o.onchange && !o.lazy) o.onchange(v);
     }
   };
+  let told = o.value || "";
+  const tell = () => { if (o.lazy && o.onchange && hid.value && hid.value !== told) { told = hid.value; o.onchange(hid.value); } };
   const set = (v) => {
     const k = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}:\d{2}))?/.exec(v || "") ;
     const g = k ? null : /^\s*(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})/.exec(v || "");
@@ -90,12 +94,14 @@ function dateBox(o) {
   });
   if (t) t.addEventListener("input", (e) => { e.stopPropagation(); read(); });
   native.addEventListener("input", (e) => e.stopPropagation());
-  native.addEventListener("change", (e) => { e.stopPropagation(); if (native.value) set(native.value); });
+  native.addEventListener("change", (e) => { e.stopPropagation(); if (native.value) { set(native.value); tell(); } });
   const pick = h("button", { type: "button", class: "db-pick", "aria-label": "Mở lịch để chọn ngày", title: "Chọn trên lịch", onclick: () => {
     try { native.showPicker(); } catch { native.focus(); }
   } }, h("span", { "aria-hidden": "true" }, "▦"));
   const el = h("div", { class: "datebox" + (t ? " has-time" : ""), role: "group", "aria-label": o.label || "Ngày, tháng, năm" },
     d, h("i", { "aria-hidden": "true" }, "/"), m, h("i", { "aria-hidden": "true" }, "/"), y, pick, native, t, hid);
+  el.addEventListener("focusout", (e) => { if (!el.contains(e.relatedTarget)) tell(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter" && o.lazy) { e.preventDefault(); tell(); } });
   hid.khkSet = set;
   hid.khkInvalid = (msg) => { y.setCustomValidity(msg); y.reportValidity(); const off = () => { y.setCustomValidity(""); read(); el.removeEventListener("input", off, true); }; el.addEventListener("input", off, true); };
   el.setLoose = (b) => { loose = !!b; pick.hidden = loose; read(); };

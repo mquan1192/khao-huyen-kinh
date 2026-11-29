@@ -162,7 +162,9 @@ def test_o_ngay_dung_chung():
     # Lá số, form các môn (ngày, ngày giờ), Chọn ngày, Văn khấn đều gọi dateBox.
     assert 'dateBox({ parts: ["d", "m", "y"], required: true' in app and 'f.type === "date" || f.type === "datetime"' in app
     assert 'dateBox({ name: "pbirth"' in (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
-    assert "dateBox({ value: r.ngay.duong" in (STATIC / "van-khan.js").read_text(encoding="utf-8")
+    # Văn khấn vẽ lại cả trang khi đổi ngày, nên chỉ báo khi gõ xong (lazy), không báo giữa chừng.
+    assert 'dateBox({ value: r.ngay.duong, label: "Ngày cúng (dương lịch)", lazy: true,' in (STATIC / "van-khan.js").read_text(encoding="utf-8")
+    assert "if (o.onchange && !o.lazy) o.onchange(v);" in app and 'el.addEventListener("focusout"' in app
     for f in ("app.js", "chon-ngay.js", "van-khan.js"):
         js = (STATIC / f).read_text(encoding="utf-8")
         assert js.count('type: "date"') == (3 if f == "app.js" else 0), f  # ô lịch ẩn trong dateBox và hai khai báo trường Trạch Nhật

@@ -146,7 +146,7 @@ Tổng 191 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 25438 | `059d369e82da` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 63027 | `e2fb8dd4505b` | `modules/web-api.md` | current |
+| `web/static/app.js` | 63697 | `7c415e84ffa1` | `modules/web-api.md` | current |
 | `web/static/chon-ngay.js` | 23037 | `69053d949b34` | `modules/web-api.md` | current |
 | `web/static/embed.js` | 1366 | `8e77b0adea91` | `modules/web-api.md` | current |
 | `web/static/fonts.css` | 2285 | `3001a8cb84cd` | `modules/web-api.md` | current |
@@ -174,7 +174,7 @@ Tổng 191 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/style.css` | 56626 | `7baefcfbb2f8` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7205 | `ee12380ba706` | `modules/web-api.md` | current |
-| `web/static/van-khan.js` | 13230 | `71944a9113e3` | `modules/web-api.md` | current |
+| `web/static/van-khan.js` | 13269 | `1dc430df4a7b` | `modules/web-api.md` | current |
 | `web/static/ve-khk.css` | 5783 | `8def8f25b579` | `modules/web-api.md` | current |
 | `web/static/ve-khk.js` | 7058 | `b12145995cd7` | `modules/web-api.md` | current |
 | `web/static/xuat-md.css` | 683 | `2e636240457d` | `modules/web-api.md` | current |
@@ -182,7 +182,7 @@ Tổng 191 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/yinyang.svg` | 3740 | `2f55a44f631c` | `modules/web-api.md` | current |
 | `web/tests/test_auth.py` | 6883 | `88ed08fa048d` | `modules/web-api.md` | current |
 | `web/tests/test_bat_trach.py` | 7444 | `b54bf7e2b34d` | `modules/web-api.md` | current |
-| `web/tests/test_glossary.py` | 10905 | `c2f9089560b4` | `modules/web-api.md` | current |
+| `web/tests/test_glossary.py` | 11186 | `2aaaddeef8ac` | `modules/web-api.md` | current |
 | `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 4861 | `c42f35cfc994` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
