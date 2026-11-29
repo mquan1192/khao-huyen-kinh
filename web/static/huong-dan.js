@@ -45,9 +45,9 @@ const HELP = {
   ]],
   "phong-thuy": ["Cách dùng", [
     "Chọn lối vào: Đang chọn nhà để so 2 đến 3 căn, hoặc Nhà đang ở.",
-    "Làm lần lượt từ bước 1 xuống bước 5. Bước sau lấy kết quả của bước trước.",
+    "Chạm tên một bước để mở, điền từ bước 1 xuống bước 5. Dòng chữ nhỏ dưới tên bước cho biết đã điền gì.",
     "Bước 2: đứng trong nhà, nhìn thẳng ra cửa chính, đo độ bằng la bàn rồi gõ vào ô. Độ sát ranh hai sơn thì đo lại vài chỗ.",
-    "Bước 5 kể điều sách nói hợp, điều sách nói kỵ và cách sửa có trong sách. Trang không cộng điểm.",
+    "Thẻ Kết luận ở trên cùng tóm tắt căn nhà. Bước 5 kể đủ từng điều; chạm một dòng để xem lời sách và cách sửa. Trang không cộng điểm.",
     "Chạm chữ có gạch chấm để xem nghĩa. Lựa chọn chỉ lưu trên máy này.",
   ]],
   "luc-hao": ["Cách dùng", [
@@ -95,16 +95,17 @@ const HELP_TOOL = ["Dành cho người đã quen", [
   "Bấm Điền ví dụ để xem thử với số liệu mẫu.",
 ]];
 
-// Thẻ gấp được; lần đầu mở sẵn, người xem đóng lại thì lần sau giữ đóng.
+// Thẻ gấp được; chỉ mở sẵn ở lần đầu vào trang, các lần sau gập lại cho gọn (chạm để mở).
 function helpCard(id, [title, steps, faq], extra) {
   const key = `khk.help.${id}`;
-  const box = h("details", { class: "card help", open: store.get(key) !== "0" },
+  const first = store.get(key) === null;
+  if (first) store.set(key, "0");
+  const box = h("details", { class: "card help", open: first },
     h("summary", {}, h("span", { class: "help-q", "aria-hidden": "true" }, "?"), title),
     h("ol", {}, steps.map((s) => h("li", {}, s))),
     extra || null,
     faq ? h("details", { class: "faq" }, h("summary", {}, `Câu hỏi hay gặp (${faq.length})`),
       faq.map(([q, a]) => h("details", {}, h("summary", {}, q), h("p", {}, a)))) : null);
-  box.addEventListener("toggle", () => store.set(key, box.open ? "1" : "0"));
   return box;
 }
 

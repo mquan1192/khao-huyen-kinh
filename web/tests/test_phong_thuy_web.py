@@ -130,8 +130,8 @@ def test_chung_cu_va_tuc_le():
     for s in ('"Nhà đất"', '"Chung cư"', '"Theo cửa căn hộ"', '"Theo ban công"', "function ptTucLe(r)", "function ptDoiChieu(r)",
               "ban_cong: c.ban_cong, lay: c.lay", "không phải lời sách"):
         assert s in js, s
-    # Tục lệ để trong khối gập, tách khỏi "Cách sửa có trong sách"; file .md và bản in cũng ghi nhãn.
-    assert 'h("details", { class: "pt-more pt-tuc" }' in js and "Tục lệ dân gian (${r.tuc_le.nhan.toLowerCase()})" in js
+    # Tục lệ là một nút riêng ở bước 5, tách khỏi các cách sửa có sách; file .md và bản in cũng ghi nhãn.
+    assert '{ k: "tuc", t: "Tục lệ", el: tuc }' in js and "Tục lệ dân gian (${r.tuc_le.nhan.toLowerCase()})" in js
 
 
 def test_phi_tinh_action():
@@ -187,3 +187,23 @@ def test_the_nuoc_va_huyen_khong_bo_sung():
     js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
     for s in ('action: "the_nuoc"', '"Sông, rạch, kênh quanh nhà"', "nam_xem: PT_UI.y", "function ptLinhChinh(x)", '"Phương hợp nước, phương hợp đất cao"'):
         assert s in js, s
+
+
+def test_trang_gon():
+    """Trang gọn 29/11/2026: thẻ kết luận trên cùng, bước gập có dòng tóm tắt, cụm nút, điều kỵ đi liền cách sửa."""
+    r = PTA.build({"action": "xem_nha", "nguoi": ["艮"], "huong": 172, "the_dat": ["duong_dam"]})
+    by = {c["id"]: c["khop"] for c in r["cai_tao"]}
+    # Máy chủ nói rõ điều nào làm cách sửa hiện ra, để web xếp cách sửa ngay dưới điều đó.
+    assert by["doi_cua"] == {"sao_xau": ["cua"]} and any(k.get("the_dat") == ["duong_dam"] for k in by.values())
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
+    for s in ("function ptKetLuan()", "function ptSums()", "function ptToggle(n, only)", "function ptPanels(name, label, defs, first)",
+              "function ptFixFor(r, m)", '"aria-expanded"', 'class: "pt-kl card"', '"Xem đủ kết quả"',
+              '{ k: "hk", t: "Huyền Không của nhà", el: hk }', '{ k: "boi", t: "Bồi bổ, giữ mạch"'):
+        assert s in js, s
+    # Mỗi lựa chọn một nút riêng (aria-pressed), không dùng nút xoay vòng.
+    assert 'b.setAttribute("aria-pressed", String(b.dataset.k === cur))' in js
+    # Phần giải thích vận gập sẵn.
+    assert 'h("details", { class: "pt-more pt-vlg" }' in js
+    for s in (".pt-kl {", ".pt-pick {", "details.pt-row", ".pt-stage-in[hidden] { display: none; }"):
+        assert s in css, s

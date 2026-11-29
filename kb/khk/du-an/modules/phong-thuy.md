@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 13 · Dấu nguồn: `d008a1810879` · State: current
+- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 13 · Dấu nguồn: `14e561431561` · State: current
 
 ## Các mục
 
@@ -24,7 +24,7 @@
 | `knowledge/phong_thuy/the_dat.yaml` | 69 |  |
 | `knowledge/phong_thuy/the_nuoc.yaml` | 45 |  |
 | `knowledge/phong_thuy/tuc_le.yaml` | 61 |  |
-| `knowledge/tools/phong_thuy.py` | 1038 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà. |
+| `knowledge/tools/phong_thuy.py` | 1043 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà. |
 
 ## Sách trong sổ nguồn
 

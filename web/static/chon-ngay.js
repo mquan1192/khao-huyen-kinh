@@ -91,7 +91,7 @@ function showChonNgay() {
     const row = h("div", { class: "person" },
       sel,
       h("input", { name: "pname", "aria-label": "Tên (không bắt buộc)", placeholder: "Tên (tùy ý)", value: p.name || "", maxlength: 40 }),
-      h("input", { name: "pbirth", type: "date", "aria-label": "Ngày sinh dương lịch", title: "Ngày sinh dương lịch", min: "1900-01-01", value: p.birth_date || "" }),
+      dateBox({ name: "pbirth", label: "Ngày sinh dương lịch", value: p.birth_date || "" }),
       h("button", { type: "button", class: "ghost small del", "aria-label": "Bỏ người này", onclick: () => { row.remove(); syncAdd(); } }, "×"));
     // Ghi chú của vai (vd Kim Lâu tính theo tuổi cô dâu) chỉ để ở title, không chiếm thêm dòng.
     const syncRole = () => { const r = roleOf(sel.value); row.classList.toggle("main", !!r.main); sel.title = r.hint_vi || ""; };
@@ -185,7 +185,7 @@ async function submitChonNgay(action) {
     name: row.querySelector('[name="pname"]').value.trim(),
     birth_date: row.querySelector('[name="pbirth"]').value,
   })).filter((p) => p.birth_date);
-  if (!people.length) { const f = form.querySelector('[name="pbirth"]'); if (f) { f.setCustomValidity("Nhập ngày sinh ít nhất một người"); f.reportValidity(); f.oninput = () => f.setCustomValidity(""); } return; }
+  if (!people.length) { const f = form.querySelector('[name="pbirth"]'); if (f) f.khkInvalid("Nhập ngày sinh ít nhất một người"); return; }
   const year = Number(form.querySelector('[name="year"]').value);
   const siteVal = form.querySelector('[name="site"]').value;
   store.set(CN_KEY, JSON.stringify({ action, people, year, site: siteVal, by_action: form.cnMem ? form.cnMem() : {} }));
