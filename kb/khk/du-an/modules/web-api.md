@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 71 · Dấu nguồn: `bb705eb4c6cc` · State: current
+- Nguồn: `web/` · Số file: 71 · Dấu nguồn: `f2dbec9450d9` · State: current
 
 ## Các mục của web/README.md
 
@@ -51,4 +51,4 @@
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
 | `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 41. Test: 130 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 41. Test: 131 hàm `test_` trong `web/tests/`.

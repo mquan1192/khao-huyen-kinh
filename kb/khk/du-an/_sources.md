@@ -169,7 +169,7 @@ Tổng 198 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/hom-nay.css` | 6299 | `3ae2eaf00a4a` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |
 | `web/static/hom-nay.js` | 9857 | `0c85dfab68f1` | `modules/web-api.md` | current |
-| `web/static/home-fx.css` | 8701 | `727b1f6ed265` | `modules/web-api.md` | current |
+| `web/static/home-fx.css` | 9107 | `dfcde6fc7ab1` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2129 | `c37652303b9d` | `modules/web-api.md` | current |
 | `web/static/huong-dan.js` | 26777 | `396599a58b3a` | `modules/web-api.md` | current |
 | `web/static/index.html` | 13958 | `40e754e62702` | `modules/web-api.md` | current |
@@ -191,7 +191,7 @@ Tổng 198 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_glossary.py` | 11186 | `2aaaddeef8ac` | `modules/web-api.md` | current |
 | `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 4861 | `c42f35cfc994` | `modules/web-api.md` | current |
-| `web/tests/test_home_fx.py` | 2137 | `ce3373cf11c0` | `modules/web-api.md` | current |
+| `web/tests/test_home_fx.py` | 3157 | `cb78a73efe23` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
 | `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |

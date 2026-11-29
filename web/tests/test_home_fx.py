@@ -29,6 +29,24 @@ def test_ten_khao_huyen_kinh():
     assert "hk-mean" in js and "aria-pressed" in js
 
 
+
+def test_am_duong_quay_lien_mach():
+    """Sửa sau bản 7615a7e: hình âm dương trang chủ từng giật 180 độ mỗi 40 giây."""
+    css = read("home-fx.css")
+    rule = re.search(r"\.home-hero \.em-core \{ animation: ([^}]+)\}", css).group(1)
+    intro, turn = re.match(r"([\w-]+) 1\.6s .* both, ([\w-]+) 40s linear 1\.6s infinite;", rule).groups()
+
+    def goc(name):
+        body = re.search(r"@keyframes %s \{(.*?\})\s*\}" % re.escape(name), css).group(1)
+        return {k: int(v) for k, v in re.findall(r"(from|to) \{ transform: rotate\((-?\d+)deg\); \}", body)}
+
+    dung, quay = goc(intro)["to"], goc(turn)
+    # Phải ghi cả góc đầu: thiếu thì trình duyệt lấy góc màn mở dừng lại, lượt quay không còn đủ vòng.
+    assert set(quay) == {"from", "to"}
+    assert quay["from"] == dung, "vòng quay phải bắt đầu ở góc màn mở dừng lại"
+    assert quay["to"] - quay["from"] == 360, "mỗi lượt phải quay đúng một vòng, cùng chiều màn mở"
+
+
 def test_hieu_ung_sau_the():
     html, css, js = read("index.html"), read("home-fx.css"), read("home-fx.js")
     kinds = re.findall(r'<svg class="tile-fx (fx-[a-z]+)"', html)
