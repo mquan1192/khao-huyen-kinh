@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 29/11/2026, 10:40 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật: 29/11/2026, 13:05 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -8,12 +8,27 @@ Cập nhật: 29/11/2026, 10:40 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `7f4206e7d2c830bf98941e7967bcd5c013fb1977` (PR #106) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/7f4206e7d2c8…` |
-| Đưa lên lúc | 29/11/2026, 10:25:06; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/9baebdb5f022…` |
+| Đưa lên lúc | 29/11/2026, 12:55:46; chỉ khởi động lại `khk-web` |
+| Bản giữ để quay lại | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `7f4206e` là `ec3858a` cộng PR #106, sửa bốn lỗi ở trang Phong thủy (ba lỗi tìm thấy khi kiểm `ec3858a`, một lỗi cùng nguyên nhân tìm thấy khi sửa):
+Bản `9baebdb` là `7615a7e` cộng PR #110: hình âm dương ở trang chủ quay liền mạch, hết giật 180° mỗi 40 giây. Vòng quay chậm dùng keyframe riêng `em-core-turn` từ 540° tới 900°. File đổi: `web/static/home-fx.css`, `web/tests/test_home_fx.py`. Không đổi gì khác.
+
+Quay lại bản trước (bản trước còn lỗi âm dương giật):
+
+```bash
+ln -sfn /opt/khk/releases/7615a7eec4d7855ce4da5f32f3ff03f6786e6421 /opt/khk/current && systemctl restart khk-web
+```
+
+Bản `7615a7e` (chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04) gồm 2 PR sau `7f4206e` (PR #105 chỉ sửa tài liệu). Không phép tính nào đổi:
+
+- #107: trang Về KHK ghi số sách theo thực tế. Thư tịch 133 bộ (trước là 127); đã đọc 98 bộ (80 đọc hết, 18 một phần), chưa đọc 35 bộ. Sách đọc tay mang nhãn viền đứt "Đọc phần dùng tới". Bỏ nhóm riêng "Phong thủy Huyền Không".
+- #108: huy hiệu bát quái thay ô triện chữ 考 ở đầu trang và `hom-nay.html`; có favicon. Trang chủ có tên 考玄經 kèm nghĩa từng chữ, màn mở huy hiệu 1,6 giây và hình riêng cho sáu thẻ (`home-fx.css`, `home-fx.js`).
+
+File máy chủ phát đổi so với `7f4206e`, đều trong `web/static`: sửa `nguon.json`, `ve-khk.js`, `ve-khk.css`, `index.html`, `hom-nay.html`, `fx.css`, `style.css`, `han.js`; thêm `home-fx.css`, `home-fx.js`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`. Không đổi `web/server.py`, API, unit systemd, biến môi trường; không cài thêm gói.
+
+Bản `7f4206e` (chạy từ 29/11 10:25 tới 11:47) là `ec3858a` cộng PR #106, sửa bốn lỗi ở trang Phong thủy (ba lỗi tìm thấy khi kiểm `ec3858a`, một lỗi cùng nguyên nhân tìm thấy khi sửa):
 
 - Chạm một dòng ở thẻ Kết luận: trang cuộn tới đầu dòng, không canh giữa nữa.
 - Nút "Tiếp: …" và "Xem đủ kết quả": tên bước không còn bị đầu trang che. Chỗ cuộn tới chừa chiều cao thật của đầu trang (`--head-h`, cập nhật khi đầu trang đổi chiều cao).
@@ -21,12 +36,6 @@ Bản `7f4206e` là `ec3858a` cộng PR #106, sửa bốn lỗi ở trang Phong 
 - "Thêm căn": căn mới có `xay: ""`, không còn gọi `phi_tinh` thiếu năm.
 
 File đổi so với `ec3858a`: `web/static/phong-thuy.js`, `phong-thuy.css`, `web/tests/test_phong_thuy_web.py`. Không đổi API, máy chủ, dữ liệu, unit systemd, biến môi trường; không cài thêm gói.
-
-Quay lại bản trước:
-
-```bash
-ln -sfn /opt/khk/releases/ec3858ac072dff24c1093d97dab71b20cf911cec /opt/khk/current && systemctl restart khk-web
-```
 
 Bản `ec3858a` (chạy từ 29/11 09:25 tới 10:25) gồm 2 PR sau `6a241f3` (PR #101 chỉ sửa tài liệu):
 
@@ -146,6 +155,44 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `9baebdb` (29/11/2026)
+
+- Sau khi kiểm `7615a7e`, chủ nhà duyệt sửa lỗi âm dương, merge và đưa lên. Mã của `9baebdb` giống hệt nhánh đã kiểm trong PR #110.
+- Chạy lại ở máy nhà trên `9baebdb`: `verify_source.py` ok; `pytest skills sources knowledge web` 1599 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng. Test mới `test_am_duong_quay_lien_mach` báo lỗi với CSS cũ, khi bỏ góc đầu của vòng quay, và khi chỉ đổi góc cuối của màn mở.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `7615a7e`, `khk-web` active. Chép xong thì chạy `sync` (nhà vừa cúp điện). Cả 6.245 tệp khớp mã băm với Git; không tệp nào cho nhóm hay người khác ghi. Nạp thử `server` (`python3 -B`, tài khoản `khk-web`): được, không sinh tệp mới.
+- Sau khi đưa lên (12:55:46): `khk-web` active, không lỗi hay cảnh báo, NRestarts 0. `api/health` 200; không có mã thì `api/mon`, `api/phong-thuy` trả 401. Có mã (không in ra): `toa_huong`, `xem_nha`, `phi_tinh` và `api/van-khan` list trả đúng như trước. Tới 13:04 không có lần nhập sai mã, không có yêu cầu bị trả 429.
+- Tệp công khai, so 5 tệp (`home-fx.css`, `home-fx.js`, `style.css`, `favicon-32.png`, `index.html`): trong mạng nội bộ khớp cả 5. Qua Cloudflare khớp 4, `home-fx.css` đã là bản mới; `index.html` chỉ khác đoạn script Cloudflare chèn.
+- Trình duyệt (Chromium không giao diện qua Playwright; lệnh API trả lời từ máy nhà, không dùng mật mã):
+  - Hình âm dương, theo dõi từng khung hình trong 90 giây, qua hai lần vòng quay lặp lại. Trước khi merge, mã chạy ở máy nhà: 5/5. Trên giao diện thật trong mạng nội bộ: 5/5 (1440px và 390px, nền sáng và tối, và chế độ giảm chuyển động). Qua Cloudflare: 2/2 (1440px nền sáng, 390px nền tối). Trừ chế độ giảm chuyển động (hình đứng yên), hình quay 9° mỗi giây, lệch tối đa 0,14° trong một khung hình, không quay ngược. Cùng phép đo trên `7615a7e` bắt được bước nhảy 179,9°.
+  - Bộ 15 mục của `7615a7e`, chạy lại trong mạng nội bộ ở 1440px nền sáng và 390px nền tối: 13/15 mỗi tổ hợp. Hai mục chưa đạt đều do kịch bản. Một mục tìm tên vòng quay cũ (`spin`), còn số đo của mục này đạt. Mục kia là "diễn lại một lượt", kịch bản có cuộn trang giữa các thẻ (xem phần `7615a7e`); phần hình trên thẻ không đổi.
+  - Ô "Huyền Kinh" trên qhome.cloud trả HTTP 200.
+- Chưa kiểm: điện thoại thật, Safari. Lỗi CSP qua Cloudflare chưa xử lý, chờ chủ nhà chọn (mục 4).
+
+### Bản `7615a7e` (29/11/2026)
+
+- Trước khi merge (máy cloud, 4 bước của `README.md`): `verify_source.py` ok trước và sau; pytest 1598 passed, 3 skipped; `artifact/` sạch.
+- Lúc đưa lên, `origin/main` đúng bằng `7615a7e`. Chạy lại ở máy nhà trên `7615a7e`: `verify_source.py` ok; `pytest skills sources knowledge web` 1598 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `7f4206e`, `khk-web` active. Số tệp bằng số tệp trong Git (6.245); không tệp nào cho nhóm hay người khác ghi. 14 tệp `web/static` ở mục 1 khớp mã băm với repo. Nạp thử `server` (`python3 -B`, tài khoản `khk-web`): được, không sinh tệp mới.
+- Sau khi đưa lên (11:47:00): `khk-web` active, không lỗi lúc khởi động, NRestarts 0. `api/health` 200; không có mã thì `api/mon` trả 401. Có mã (không in ra): `toa_huong` 172 ra "Tọa Nhâm hướng Bính"; `api/van-khan` list 20 lễ. Gọi lại sau sự cố bên dưới, kết quả như cũ.
+- **Cúp điện lúc 11:59** (chủ nhà cho biết; nhật ký phù hợp): nhật ký của container dừng giữa chừng lúc 11:59:00, không có trình tự tắt máy; `last` ghi `crash`. Nhân hệ thống khởi động lúc 12:00:21. Container dùng chung nhân với máy Proxmox, nên đây là máy Proxmox khởi động lại. Container lên lúc 12:04:48. Trong lúc đó, máy nhà không phân giải được `qhome.cloud`, rồi nhận 502.
+  - Trong container không có dấu hiệu KHK gây ra: không có lỗi hết bộ nhớ, dòng cuối của nhật ký là các yêu cầu tệp tĩnh của lần kiểm. Mức bộ nhớ của `7615a7e` trước sự cố không được ghi lại.
+  - Sau sự cố: `khk-web`, `homepage`, `almanac-widget`, `homepage-ics` tự chạy lại, không unit nào lỗi. Cả 6.245 tệp của `7615a7e` khớp mã băm với Git; bản `7f4206e` đủ 6.237 tệp (chỉ đếm số tệp). Từ 11:47 tới 12:10 không có lần nhập sai mã, không có yêu cầu bị trả 429. Kiểm lại lúc 12:28: chưa khởi động lại lần nào từ 12:04, không unit nào lỗi, nhật ký trong container không có lỗi đọc ghi, ghi đĩa được; `qhome.cloud` và `/khk/` trả 200 trên cả hai đường.
+- Tệp công khai, kiểm theo hai đường:
+  - Từ máy nhà, `qhome.cloud` trỏ thẳng vào Nginx Proxy Manager (`172.16.1.201`, `server: openresty`), không qua Cloudflare: 14 tệp khớp từng byte; `favicon-32.png` 200, `image/png`.
+  - Qua Cloudflare (ép địa chỉ công khai, có `cf-ray`): 12 tệp khớp; `index.html` và `hom-nay.html` chỉ khác đoạn script Cloudflare chèn.
+  - Mục "Qua `https://qhome.cloud/khk/`" của các bản trước không ghi đường đi. Hai lần có xem tiêu đề (`aa66d89`, `9d9491d`) đều không thấy `cf-cache-status`, nên các lần đó chưa chứng minh được tệp đã khớp qua Cloudflare.
+- Trình duyệt (Chromium không giao diện qua Playwright), trên giao diện thật trong mạng nội bộ. Lệnh API được chặn trong trình duyệt và trả lời bằng `7615a7e` chạy ở máy nhà, không dùng mật mã. Phông chữ Hán mượn tạm từ Windows để đo chỗ đè chữ.
+  - 1440px và 390px, nền sáng và tối, mỗi tổ hợp 15 mục: 56/60 đạt ở lượt đầy đủ. 4 mục chưa đạt là mục "diễn lại một lượt", mỗi tổ hợp một mục. Cả 24 lần rê chuột hoặc chạm đều làm hình diễn lại, nhưng có 5 lần hình vẫn còn diễn khi đã hết lượt. Kịch bản có cuộn trang giữa các thẻ, mà thẻ hiện lại trên màn hình thì cũng diễn một lượt. Kiểm lại không cuộn trang: chạm ở 390px, cả 6 thẻ diễn đúng một lượt ở nền sáng và tối; rê chuột ở 1440px nền sáng, thẻ Hỏi một việc diễn đúng một lượt (6,5 giây). Không kiểm lại riêng các thẻ khác ở 1440px.
+  - Về KHK: "98/133", "80 đọc hết · 18 một phần · 35 chưa đọc", 6,2 triệu, 62.381, 42; "Đọc bản gốc"; "133 bộ". Lọc "Phong thủy" ra 25 sách, sáu sách mới ở cuối, nhãn "Đọc phần dùng tới" viền đứt. Liên kết Thẩm Thị Huyền Không Học tới `shicihui.com` trả 200. Lọc "Đã đọc" ra 98. Cuối trang ghi "Sổ đọc sách tính đến ngày 28/11/2026".
+  - Trang chủ: huy hiệu bát quái ở đầu trang, không còn ô chữ 考; bốn tệp favicon đúng kích thước. Vòng ngoài của huy hiệu giữa trang xoay rồi dừng sau 1,6 giây, không có tia. Tên 考 玄 經 và dòng nghĩa đúng; chạm 玄 thì dòng đổi đúng, không có thẻ nào che.
+  - Hình trên sáu thẻ không đè hay cắt chữ, cả lúc đứng yên lẫn lúc diễn. Thêm 9/9 trường hợp: 360px, 768px, 1024px, và cỡ chữ To, Rất to ở một số bề ngang.
+  - Phong thủy, Xem lá số, Lịch, Từ điển mở được. `hom-nay.html` có huy hiệu, hiện ngày 29/11/2026. Không lỗi JS, không lỗi CSP trên đường nội bộ, không cuộn ngang. Ô "Huyền Kinh" trên qhome.cloud trả HTTP 200.
+- Chưa đạt hoặc khác với prompt (các chức năng vẫn dùng được, nên không quay về bản cũ; việc 1 đã sửa ở PR #110, lên trong bản `9baebdb` lúc 12:55; việc 2 ghi ở mục 4):
+  1. Hình âm dương ở giữa huy hiệu trang chủ giật 180° mỗi 40 giây. Màn mở dừng ở 540°, còn `spin` chỉ ghi điểm cuối 360°, nên mỗi lượt chỉ quay nửa vòng rồi nhảy về điểm đầu. Đo theo từng khung hình: bước lớn nhất 179,7° ở 40,07 giây, tốc độ 4,5° mỗi giây. Ở `7f4206e` (màn mở dừng ở 1080°) bước lớn nhất là 2,1°, tốc độ 18° mỗi giây.
+  2. "Console không có lỗi CSP" chưa đạt trên đường Cloudflare. Trang chủ và `hom-nay.html` mỗi trang có hai lỗi: CSP `script-src 'self'` chặn đoạn script Cloudflare chèn và `beacon.min.js` của `static.cloudflareinsights.com`. Không lỗi nào do mã KHK. `web/server.py` không đổi so với `7f4206e`; chưa đo `7f4206e` qua Cloudflare.
+  3. Trang qhome.cloud không nhúng `hom-nay.html` (đã liệt kê mọi khung nhúng), chỉ có ô "Huyền Kinh". Vì vậy chỉ kiểm được `hom-nay.html` mở trực tiếp, không kiểm được "thẻ Hôm nay trên qhome".
+- Chưa kiểm: điện thoại thật, Safari, biểu tượng trên tab của trình duyệt thật. Trên đường Cloudflare chỉ mở trang chủ, Về KHK và `hom-nay.html`, ở 1440px nền sáng và 390px nền tối.
 
 ### Bản `7f4206e` (29/11/2026)
 
@@ -409,11 +456,12 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
+| Lỗi CSP do script của Cloudflare | Chỉ có trên đường Cloudflare. Chủ nhà chọn: để nguyên (script bị chặn), hoặc tắt hai tính năng đó cho trang này ở Cloudflare |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
-Không còn thay đổi nào của web chờ đưa lên. PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên. PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
