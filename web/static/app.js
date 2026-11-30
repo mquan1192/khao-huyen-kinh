@@ -282,7 +282,17 @@ async function boot() {
   // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
   nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#van-khan", "data-key": "van-khan" }, "Văn khấn"), h("a", { href: "#phong-thuy", "data-key": "phong-thuy" }, "Phong thủy"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
     h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"), h("a", { href: "#ve-khk", "data-key": "ve-khk" }, "Về KHK"));
-  window.addEventListener("hashchange", route);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let pageEntrance;
+  reducedMotion.addEventListener?.("change", () => { if (reducedMotion.matches) pageEntrance?.cancel(); });
+  window.addEventListener("hashchange", () => {
+    pageEntrance?.cancel();
+    route();
+    if (reducedMotion.matches) return;
+    const view = $("home").hidden ? $("panel") : $("home");
+    // Chỉ đổi độ mờ: nội dung nhận thao tác ngay, ngăn cố định không đổi hệ tọa độ.
+    pageEntrance = view.animate?.([{ opacity: 0.78 }, { opacity: 1 }], { duration: 200, easing: "ease-out", id: "khk-route-enter" });
+  });
   // Bấm lại mục đang mở (hash không đổi nên không có hashchange): về lại màn nhập của trang đó.
   nav.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === (location.hash || "#")) { e.preventDefault(); route(); window.scrollTo(0, 0); } });
   route();
