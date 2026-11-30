@@ -1,12 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 30/11/2026, 13:25 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
-
-## Bản giao diện chờ duyệt (30/11/2026)
-
-- Nhánh `fix/desktop-layout-and-page-motion` nối từ bản ghi triển khai `0a8d1f6`, trên nền bản đang chạy `327cdb8`. Nhánh đã sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang. Phản hồi đến muộn sau khi rời trang không thay nội dung trang mới.
-- Kiểm trình duyệt Local tại `/khk/` ở 17 màn hình, từ 390 tới 2.560 CSS px. Kiểm cỡ chữ, giao diện sáng/tối, chuyển tháng, thêm/bỏ người và tự chuyển ô ngày, chi tiết Văn khấn, 12 cung và ngăn giải nghĩa, cùng bản nhúng Tử Vi. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
-- Trạng thái triển khai: chờ duyệt SHA của nhánh này. Production vẫn ở `327cdb817f16d4d484ef756263c8a07bb4a81364`.
+Cập nhật 30/11/2026, sau lượt triển khai 22:20 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## 1. Bản đang chạy
 
@@ -14,13 +8,29 @@ Cập nhật 30/11/2026, 13:25 (giờ Việt Nam). Trước khi làm việc trê
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `feat/desktop-wide-layout` @ `327cdb817f16d4d484ef756263c8a07bb4a81364` |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/327cdb817f16d4d484ef756263c8a07bb4a81364` |
-| Đưa lên lúc | 30/11/2026, 13:24:53. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `fix/desktop-layout-and-page-motion` @ `d2cfc882590c7970e8095a4cf94745a7c354b5fa` |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/d2cfc882590c7970e8095a4cf94745a7c354b5fa` |
+| Đưa lên lúc | 30/11/2026, 22:20:43. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `327cdb817f16d4d484ef756263c8a07bb4a81364`. Bản trước đó `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) vẫn được giữ. |
 | Bản giữ để quay lại | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `327cdb8` mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ xếp ba cột, lịch đặt chi tiết ngày bên cạnh và lá số chừa chỗ cho ngăn giải nghĩa. Bố cục nhúng giữ khung gọn.
+Bản `d2cfc88` căn giữa biểu mẫu, sửa cụm ngày chồng ô hoặc nút và thêm hiệu ứng chuyển trang có hỗ trợ Giảm chuyển động. Phản hồi API về muộn không ghi đè trang đang xem.
+
+- Bốn bước kiểm README đạt trên đúng SHA với Python 3.12 và Node 22, gồm 1.599 bài đạt và 3 bài bỏ qua do thiếu thư viện đối chiếu tùy chọn. Kiểm trình duyệt Local tại `/khk/` trên 17 màn hình, từ 390 đến 2.560 CSS px. [Cách chạy kiểm bố cục](../web/README.md#bố-cục-desktop-từ-1500-css-px).
+- SHA-256 gói `git archive` là `350a9a39012147a05d58e795cbf71cdd6130a5a9cc415a30880aa2dfd119586c`. Máy chủ khớp checksum, đủ 6.247 tệp, đạt kiểm niêm phong và nạp máy chủ bằng tài khoản `khk-web`. Phân vùng LXC còn khoảng 5,18 GiB sau triển khai. Giữ các bản cũ.
+- Sau khi chuyển bản, API xác thực trả danh sách môn, lịch tháng mẫu đủ 30 ngày và lá số đủ 12 cung. Trang chính, bản nhúng và health trả `200` qua LAN/WAN. Bảy tệp JS/CSS đã đổi khớp byte với Git ở cả hai đường.
+
+Để quay lui sau khi chủ nhà duyệt, chuyển liên kết rồi khởi động lại đúng dịch vụ:
+
+```bash
+ln -s /opt/khk/releases/327cdb817f16d4d484ef756263c8a07bb4a81364 /opt/khk/current.rollback
+mv -T /opt/khk/current.rollback /opt/khk/current
+systemctl restart khk-web
+```
+
+### Bản `327cdb8`, triển khai lúc 13:24:53
+
+Bản này mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ xếp ba cột, lịch đặt chi tiết ngày bên cạnh và lá số chừa chỗ cho ngăn giải nghĩa. Bố cục nhúng giữ khung gọn.
 
 - Lượt buổi sáng dừng trước khi ghi vì ext4 của LXC 113 có `emergency_ro` và lỗi I/O. Lượt sau xác nhận mount `rw`, hết cờ `emergency_ro`, thin pool Proxmox dùng 35,62% dữ liệu và 1,63% metadata. LXC còn khoảng 5,28 GiB sau triển khai. Giữ các release trước.
 - Bốn bước kiểm README đạt trên đúng SHA với Python 3.12, 1.596 bài đạt và 6 bài bỏ qua. Bản thử đã kiểm desktop thật, các cỡ desktop 1.536, 1.920 và 2.560 CSS px, điện thoại mô phỏng 390 px và chế độ nhúng.

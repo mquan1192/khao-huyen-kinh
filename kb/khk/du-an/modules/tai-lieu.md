@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `e877c4092f29` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `81a0c50803da` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -51,12 +51,11 @@
 
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
-- Bản giao diện chờ duyệt (30/11/2026) (`docs/TRANG_THAI.md:5`)
-- 1. Bản đang chạy (`docs/TRANG_THAI.md:11`)
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:162`)
-- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:177`)
-- 4. Việc còn mở (`docs/TRANG_THAI.md:474`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:492`)
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:5`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:172`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:187`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:484`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:502`)
 
 ## Kiểm trước khi merge
 
