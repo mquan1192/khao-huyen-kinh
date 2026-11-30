@@ -42,8 +42,10 @@ async function vkhLoadList() {
 
 async function vkhHome() {
   const box = $("result");
-  box.replaceChildren(loading());
+  const pending = loading();
+  box.replaceChildren(pending);
   const r = await vkhLoadList();
+  if (!pending.isConnected) return;
   if (!r.ok) return showError(box, r);
   if (!r.nhom.some((g) => g.key === vkhNhom)) vkhNhom = r.nhom[0].key;
   const pills = h("div", { class: "vkh-pills", role: "group", "aria-label": "Nhóm lễ" });
@@ -64,10 +66,12 @@ async function vkhOpen(id, keepDate) {
   vkhBai = id;
   if (!keepDate) vkhNgay = "";
   const box = $("result");
-  box.replaceChildren(loading());
+  const pending = loading();
+  box.replaceChildren(pending);
   const body = { bai: id, phat: vkhPhat() };
   if (vkhNgay) body.ngay = vkhNgay;
   const r = await api("api/van-khan", body);
+  if (!pending.isConnected) return;
   if (!r.ok) { vkhBai = ""; return showError(box, r); }
   vkhLast = r;
   vkhNgay = r.ngay.duong;

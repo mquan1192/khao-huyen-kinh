@@ -86,7 +86,8 @@ function showPhongThuy() {
 
 async function ptHome() {
   const box = $("result");
-  ptPut(box, loading());
+  const pending = loading();
+  ptPut(box, pending);
   ptLoad();
   const need = [];
   if (!ptSon) need.push(api("api/phong-thuy", { action: "son" }).then((r) => { if (r.ok) ptSon = r.son; return r; }));
@@ -95,6 +96,7 @@ async function ptHome() {
   if (!ptNuoc) need.push(api("api/phong-thuy", { action: "the_nuoc" }).then((r) => { if (r.ok) ptNuoc = r; return r; }));
   if (!ptBoi) need.push(api("api/phong-thuy", { action: "boi_mach" }).then((r) => { if (r.ok) ptBoi = r; return r; }));
   const bad = (await Promise.all(need)).find((r) => !r.ok);
+  if (!pending.isConnected) return;
   if (bad) return showError(box, bad);
   const steps = {
     s1: ptStep(1, "Người ở", "Năm sinh âm lịch của người sẽ ở. Người thứ nhất là chủ nhà."),

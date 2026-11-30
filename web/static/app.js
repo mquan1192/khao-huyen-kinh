@@ -363,6 +363,8 @@ function route() {
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
   palaceClose(); tourEnd();
+  // Bỏ kết quả và trạng thái chờ của trang cũ, kể cả khi về trang chủ.
+  $("result").replaceChildren();
   const known = ["", "la-so", "chon-ngay", "lich-van-nien", "van-khan", "phong-thuy", "tu-dien", "cong-cu", "ve-khk"].includes(key);
   setHelp(known ? key : null, known ? null : (MON.find((m) => m.key === key) || MON[0] || {}).key);
   if (key === "") return showHome();
@@ -383,7 +385,6 @@ function route() {
   $("mon-desc").textContent = plain ? plain.plain : mon.mo_ta;
   $("mon-glyph").textContent = GLYPH[mon.key] || "";
   buildForm(mon);
-  $("result").replaceChildren();
 }
 
 // Công cụ khác: các môn chuyên sâu, mỗi môn một dòng giải thích bằng lời thường.
@@ -456,9 +457,9 @@ function field(f) {
 }
 
 async function loadActions(form) {
-  const r = await api("api/trach-nhat/actions");
-  if (!r.ok) return;
   const sel = form.querySelector('[name="action"]');
+  const r = await api("api/trach-nhat/actions");
+  if (!r.ok || !sel?.isConnected || $("panel").dataset.view !== "trach-nhat") return;
   sel.replaceChildren(...Object.entries(r.actions).map(([han, vi]) => h("option", { value: han }, `${vi} ${han}`)));
   sel.value = "嫁娶";
 }
@@ -504,23 +505,32 @@ async function submit(mon) {
   const box = $("result");
   let body;
   try { body = collect(mon); } catch (e) { return showError(box, { error: { code: "JSON_INVALID", message: "Ô nâng cao không phải JSON hợp lệ" } }); }
-  box.replaceChildren(loading());
+  const pending = loading();
+  box.replaceChildren(pending);
   const fmt = TEXT_FORMAT[mon.key];
   const r = await api(`api/${mon.key}`, body, fmt);
+  if (!pending.isConnected) return;
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
   collapseForm();
   setHelpResult(mon.key);
   if (WITH_TEXT[mon.key]) {
-    box.append(renderHexes(mon.key, r));
+    const hexes = renderHexes(mon.key, r);
+    box.append(hexes);
     const t = await api(`api/${mon.key}`, body, WITH_TEXT[mon.key]);
+    if (!hexes.isConnected) return;
     // Mai Hoa: phần tóm tắt ở trên đã đủ cho người mới, bản chữ đầy đủ gấp lại. Lục Hào: bảng 6 hào là kết quả chính.
     if (t.ok) box.append(mon.key === "mai-hoa" ? h("details", { class: "raw" }, h("summary", {}, "Bản chữ đầy đủ"), h("pre", { class: "text" }, t.text)) : h("pre", { class: "text" }, t.text));
     box.append(warnings(r), rawJson(r, false));
     if (mon.key === "mai-hoa") box.append(xuatMdBar("mai-hoa", body));
   } else if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
-    box.append(h("button", { class: "ghost", onclick: async (e) => { e.target.remove(); box.append(rawJson(await api(`api/${mon.key}`, body), true)); } }, "Xem JSON đầy đủ"));
+    const rawButton = h("button", { class: "ghost", onclick: async () => {
+      rawButton.disabled = true;
+      const raw = await api(`api/${mon.key}`, body);
+      if (rawButton.isConnected) rawButton.replaceWith(rawJson(raw, true));
+    } }, "Xem JSON đầy đủ");
+    box.append(rawButton);
   } else {
     const view = (RENDER[mon.key] || (() => null))(r, body);
     if (view) box.append(view);
@@ -937,13 +947,16 @@ async function submitLaSo() {
   if (v("late").value) base.late_zi_rule = v("late").value;
   const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true, vn_stars: true };
   const box = $("result");
-  box.replaceChildren(loading());
+  const pending = loading();
+  box.replaceChildren(pending);
   const tv = await api("api/tu-vi", tuviIn);
+  if (!pending.isConnected) return;
   if (!tv.ok) return showError(box, tv);
   // Bát Tự cần dương lịch: lấy ngày dương mà Tử Vi đã đổi (lịch Việt, UTC+7).
   const batIn = { sex: base.gender, query_year: base.query_year, utc_offset: base.utc_offset, birth_time: `${tv.calendar.solar_date_used} ${inp.t}` };
   if (base.late_zi_rule) batIn.late_zi_rule = base.late_zi_rule;
   const bt = await api("api/bat-tu", batIn);
+  if (!pending.isConnected) return;
   $("help").replaceChildren();
   collapseForm([`${p2(inp.d)}/${p2(inp.m)}/${inp.y}${inp.cal === "lunar" ? (inp.leap ? " âm, nhuận" : " âm") : ""}`, inp.t, inp.g === "nam" ? "Nam" : "Nữ"]);
   const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["nha", "Hướng nhà"], ["so", "Sổ vận mệnh"]];
