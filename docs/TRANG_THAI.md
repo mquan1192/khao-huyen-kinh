@@ -2,6 +2,12 @@
 
 Cập nhật 30/11/2026, 13:25 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Bản giao diện chờ duyệt (30/11/2026)
+
+- Nhánh `fix/desktop-layout-and-page-motion` nối từ bản ghi triển khai `0a8d1f6`, trên nền bản đang chạy `327cdb8`. Nhánh đã sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang. Phản hồi đến muộn sau khi rời trang không thay nội dung trang mới.
+- Kiểm trình duyệt Local tại `/khk/` ở 17 màn hình, từ 390 tới 2.560 CSS px. Kiểm cỡ chữ, giao diện sáng/tối, chuyển tháng, thêm/bỏ người và tự chuyển ô ngày, chi tiết Văn khấn, 12 cung và ngăn giải nghĩa, cùng bản nhúng Tử Vi. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
+- Trạng thái triển khai: chờ duyệt SHA của nhánh này. Production vẫn ở `327cdb817f16d4d484ef756263c8a07bb4a81364`.
+
 ## 1. Bản đang chạy
 
 | Mục | Giá trị |

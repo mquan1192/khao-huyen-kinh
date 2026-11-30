@@ -47,8 +47,8 @@
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `88e8ce74f1d5` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `14e561431561` | current | tự động |
-| `modules/web-api.md` | `web/` | `c73245f70007` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `e65bf6cea7f8` | current | tự động |
+| `modules/web-api.md` | `web/` | `fa4008e88879` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `e877c4092f29` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

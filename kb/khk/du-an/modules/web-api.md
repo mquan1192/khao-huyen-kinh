@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 72 · Dấu nguồn: `c73245f70007` · State: current
+- Nguồn: `web/` · Số file: 73 · Dấu nguồn: `fa4008e88879` · State: current
 
 ## Các mục của web/README.md
 
@@ -23,10 +23,10 @@
 - Phòng vệ trước tấn công từ ngoài (`web/README.md:188`)
 - Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:204`)
   - Bố cục desktop từ 1.500 CSS px (`web/README.md:213`)
-- Đưa cho cả nhà dùng (`web/README.md:223`)
-- Gắn vào dashboard qhome.cloud (`web/README.md:231`)
-- Kiểm tra (`web/README.md:235`)
-- Trang "Về KHK" (`#ve-khk`) (`web/README.md:243`)
+- Đưa cho cả nhà dùng (`web/README.md:229`)
+- Gắn vào dashboard qhome.cloud (`web/README.md:237`)
+- Kiểm tra (`web/README.md:241`)
+- Trang "Về KHK" (`#ve-khk`) (`web/README.md:249`)
 
 ## Đường dẫn API thấy trong `web/server.py` (5)
 

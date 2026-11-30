@@ -37,7 +37,7 @@ CHANGELOG = ROOT / "kb" / "CHANGELOG.md"
 QKB = ROOT / ".claude" / "skills" / "q-knowledgebase" / "scripts" / "qkb.py"
 TAG = "[khk/du-an]"
 AUTO = "<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->"
-TEXT_EXT = {".md", ".py", ".yaml", ".yml", ".json", ".js", ".css", ".html", ".txt", ".sh", ".service", ".conf", ""}
+TEXT_EXT = {".md", ".py", ".yaml", ".yml", ".json", ".js", ".cjs", ".css", ".html", ".txt", ".sh", ".service", ".conf", ""}
 SKIP_DIRS = {"__pycache__", ".pytest_cache", "node_modules"}
 
 MON_TEN = {
