@@ -22,6 +22,11 @@ body:not(.embed) #panel[data-view="cong-cu"] { max-width: 1440px; }
 body:not(.embed) #panel[data-view="van-khan"]:has(.vkh-list) { max-width: 1160px; }
 
 body:not(.embed) #panel > :is(#form, #help),
+body:not(.embed) #panel:is([data-view="la-so"], [data-view="tu-vi"], [data-view="bat-tu"], [data-view="tam-thuc"],
+  [data-view="chon-ngay"], [data-view="phong-thuy"], [data-view="van-khan"]) > .hero {
+  max-width: 1040px;
+  margin-inline: auto;
+}
 body:not(.embed) :is(.tuvi-wrap > .help, .pc-list) { max-width: 1040px; }
 body:not(.embed) #panel > #form:has(.lv-nav) { max-width: none; }
 body:not(.embed) .hero > div { max-width: 68ch; }

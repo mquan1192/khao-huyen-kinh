@@ -98,8 +98,10 @@ function dateBox(o) {
   const pick = h("button", { type: "button", class: "db-pick", "aria-label": "Mở lịch để chọn ngày", title: "Chọn trên lịch", onclick: () => {
     try { native.showPicker(); } catch { native.focus(); }
   } }, h("span", { "aria-hidden": "true" }, "▦"));
-  const el = h("div", { class: "datebox" + (t ? " has-time" : ""), role: "group", "aria-label": o.label || "Ngày, tháng, năm" },
-    d, h("i", { "aria-hidden": "true" }, "/"), m, h("i", { "aria-hidden": "true" }, "/"), y, pick, native, t, hid);
+  const date = h("div", { class: "db-date" },
+    d, h("i", { "aria-hidden": "true" }, "/"), m, h("i", { "aria-hidden": "true" }, "/"), y);
+  const el = h("div", { class: "datebox", role: "group", "aria-label": o.label || "Ngày, tháng, năm" },
+    date, pick, native, t, hid);
   el.addEventListener("focusout", (e) => { if (!el.contains(e.relatedTarget)) tell(); });
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && o.lazy) { e.preventDefault(); tell(); } });
   hid.khkSet = set;
