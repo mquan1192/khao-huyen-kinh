@@ -248,8 +248,26 @@ class Handler(BaseHTTPRequestHandler):
         if self.cfg.trust_proxy and (self.headers.get("X-Forwarded-Proto") or "").lower() == "https":
             self.send_header("Strict-Transport-Security", "max-age=31536000")
 
+    def _body_unread(self) -> bool:
+        """Thân yêu cầu còn nằm trên socket. Khi trả lời mà chưa đọc thân (401, 404, 413, 415, 429...), phải
+        đóng kết nối; nếu giữ keep-alive, thân sẽ bị đọc thành dòng yêu cầu kế tiếp (400/501 cho yêu cầu sau).
+        Đóng thay vì đọc bỏ để không phải nhận cả thân của yêu cầu đã bị từ chối."""
+        if getattr(self, "_body_read", False):
+            return False
+        if self.headers.get("Transfer-Encoding"):
+            return True
+        try:
+            return int(self.headers.get("Content-Length") or "0") != 0
+        except ValueError:
+            return True
+
+    def _close_if_body_unread(self) -> None:
+        if self._body_unread():
+            self.send_header("Connection", "close")  # BaseHTTPRequestHandler đặt close_connection = True
+
     def _send(self, status: int, body: bytes, ctype: str, extra: dict[str, str] | None = None) -> None:
         self.send_response(status)
+        self._close_if_body_unread()
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         for k, v in (extra or {}).items():
@@ -326,6 +344,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- định tuyến ----------
     def do_OPTIONS(self) -> None:  # CORS preflight
+        self._body_read = False
         started = time.monotonic()
         self.send_response(HTTPStatus.NO_CONTENT)
         if self._origin_allowed():
@@ -333,6 +352,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.send_header("Access-Control-Max-Age", "600")
         self.send_header("Content-Length", "0")
+        self._close_if_body_unread()
         self._common_headers()
         self.end_headers()
         self._log(204, started)
@@ -341,6 +361,7 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self) -> None:
+        self._body_read = False
         started = time.monotonic()
         url = urlsplit(self.path)
         query = parse_qs(url.query)
@@ -368,6 +389,7 @@ class Handler(BaseHTTPRequestHandler):
         self._log(status, started)
 
     def do_POST(self) -> None:
+        self._body_read = False
         started = time.monotonic()
         url = urlsplit(self.path)
         query = parse_qs(url.query)
@@ -427,6 +449,7 @@ class Handler(BaseHTTPRequestHandler):
         if length > A.MAX_INPUT_BYTES:
             raise A.ApiError(413, "INPUT_TOO_LARGE", f"dữ liệu vượt {A.MAX_INPUT_BYTES // 1024} KB")
         raw = self.rfile.read(length) if length else b""
+        self._body_read = True
         try:
             payload = json.loads(raw.decode("utf-8") or "null")
         except (UnicodeDecodeError, json.JSONDecodeError):
