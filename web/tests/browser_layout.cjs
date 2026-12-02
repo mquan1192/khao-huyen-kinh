@@ -75,20 +75,29 @@ async function checkLayout(browser) {
   }
 }
 
-async function checkMotion(browser) {
+async function checkMotion(browser, viewTransitions) {
   const page = await browser.newPage({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
   try {
-    await page.addInitScript(id => {
+    await page.addInitScript(([id, vt]) => {
       window.routeAnimations = [];
+      window.viewTransitions = 0;
       const animate = Element.prototype.animate;
       Element.prototype.animate = function (frames, options) {
         const animation = animate.call(this, frames, options);
         if (options?.id === id) window.routeAnimations.push({ animation, frames, options, target: this.id });
         return animation;
       };
-    }, routeAnimation);
+      if (!vt) delete Document.prototype.startViewTransition;
+      else if (Document.prototype.startViewTransition) {
+        const start = Document.prototype.startViewTransition;
+        Document.prototype.startViewTransition = function (...args) { window.viewTransitions++; return start.apply(this, args); };
+      }
+    }, [routeAnimation, viewTransitions]);
     await page.goto(url);
     await page.locator("#home .tile").first().waitFor();
+    const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
     const count = () => page.evaluate(() => window.routeAnimations.length);
     assert.equal(await count(), 0, "Mở thẳng trang chủ");
     for (const key of [...NAV, ...TOOLS, ""]) {
@@ -99,9 +108,14 @@ async function checkMotion(browser) {
         return { id: animation.id, duration: options.duration, target, frames };
       });
       assert.equal(await count(), before + 1, key);
-      assert.deepEqual(actual, { id: routeAnimation, duration: 200, target: key ? "panel" : "home",
-        frames: [{ opacity: 0.78 }, { opacity: 1 }] });
+      assert.deepEqual(actual, { id: routeAnimation, duration: 240, target: key ? "panel" : "home",
+        frames: [{ opacity: 0 }, { opacity: 1 }] });
     }
+    // Có View Transitions thì mỗi lần đổi trang đi qua một lượt chuyển cảnh; không có thì đổi thẳng.
+    assert.equal(await page.evaluate(() => window.viewTransitions), supported ? NAV.length + TOOLS.length + 1 : 0, "View Transitions");
+    // Dịch chuyển chỉ đặt trên khối con, không đặt transform lên #home hay #panel (giữ hệ tọa độ của ngăn cố định).
+    assert.equal(await page.evaluate(() => document.getAnimations().filter(a => ["home", "panel"].includes(a.effect?.target?.id)
+      && a.effect.getKeyframes().some(f => f.transform)).length), 0, "transform trên khung trang");
     await page.goBack();
     await page.locator('#panel[data-view="van-menh"]').waitFor();
     await page.goForward();
@@ -109,11 +123,19 @@ async function checkMotion(browser) {
     await navigate(page, "la-so");
     await navigate(page, "tu-dien");
     assert.equal(await page.evaluate(() => window.routeAnimations.at(-2).animation.playState), "idle", "Hủy hiệu ứng cũ khi đổi trang");
+    // Bấm thẻ ở trang chủ: thẻ bị ẩn theo trang cũ nên tiêu điểm chuyển tới tên trang mới.
+    await navigate(page, "");
+    await page.locator('#home .tile[href="#la-so"]').press("Enter");
+    await page.locator('#panel[data-view="la-so"]').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "mon-title", "Tiêu điểm sau khi mở trang");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForFunction(() => window.routeAnimations.at(-1).animation.playState === "idle");
     const before = await count();
-    await navigate(page, "la-so");
+    const vtBefore = await page.evaluate(() => window.viewTransitions);
+    await navigate(page, "tu-dien");
     assert.equal(await count(), before, "Giảm chuyển động");
+    assert.equal(await page.evaluate(() => window.viewTransitions), vtBefore, "Giảm chuyển động: không View Transitions");
+    assert.deepEqual(errors, [], "lỗi trang");
   } finally {
     await page.close();
   }
@@ -157,15 +179,57 @@ async function checkLateResponses(browser) {
   }
 }
 
+// Màn mở kho: chỉ chạy khi có máy chủ đặt mật mã (KHK_TEST_PIN_URL, KHK_TEST_PIN là mã thử, không phải mã thật).
+async function checkUnlock(browser, pinUrl, pin) {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    for (const skip of reducedMotion === "reduce" ? [false] : [false, true]) {
+      const page = await browser.newPage({ reducedMotion, viewport: { width: 390, height: 844 } });
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      try {
+        await page.goto(pinUrl);
+        await page.locator("#auth-token").waitFor({ state: "visible" });
+        let loads = 0;
+        page.on("load", () => loads++);
+        await page.locator("#auth-token").fill("000000");
+        await page.waitForFunction(() => document.getElementById("auth-msg").textContent === "Sai mật mã.");
+        assert.equal(await page.locator(".kho").count(), 0, "Sai mật mã: không mở kho");
+        await page.locator("#auth-token").fill(pin);
+        if (reducedMotion === "reduce") {
+          await page.locator("#home .tile").first().waitFor();
+          assert.equal(await page.locator(".kho").count(), 0, "Giảm chuyển động: mở ngay");
+        } else {
+          await page.locator(".kho").waitFor();
+          const started = Date.now();
+          if (skip) await page.keyboard.press("Escape");
+          await page.locator(".kho").waitFor({ state: "detached", timeout: 2500 });
+          if (skip) assert.ok(Date.now() - started < 600, "Esc bỏ qua màn mở kho");
+        }
+        assert.ok(await page.locator("#home").isVisible() && await page.locator("#nav").isVisible() && await page.locator("#auth").isHidden(), "Trang chủ sau khi mở");
+        assert.equal(await page.locator("#nav a").count(), 9, "Menu dựng một lần");
+        assert.equal(loads, 0, "Không tải lại trang");
+        assert.deepEqual(errors, [], "lỗi trang");
+      } finally {
+        await page.close();
+      }
+    }
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || undefined });
   try {
     await checkLayout(browser);
     console.log("PASS bố cục ở tám độ rộng, hai cỡ chữ và hai giao diện");
-    await checkMotion(browser);
-    console.log("PASS chuyển trang, Back/Forward, hủy hiệu ứng cũ và giảm chuyển động");
+    await checkMotion(browser, true);
+    await checkMotion(browser, false);
+    console.log("PASS chuyển trang (có và không có View Transitions), Back/Forward, hủy hiệu ứng cũ, tiêu điểm và giảm chuyển động");
     await checkLateResponses(browser);
     console.log("PASS phản hồi về muộn ở Trạch Nhật, Lịch, Văn khấn và Phong thủy");
+    if (process.env.KHK_TEST_PIN_URL && process.env.KHK_TEST_PIN) {
+      await checkUnlock(browser, process.env.KHK_TEST_PIN_URL, process.env.KHK_TEST_PIN);
+      console.log("PASS mở kho sau mật mã đúng, Esc bỏ qua, sai mật mã không mở, giảm chuyển động mở ngay");
+    }
   } finally {
     await browser.close();
   }
