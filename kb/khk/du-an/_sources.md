@@ -144,7 +144,7 @@ Tổng 200 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8175 | `bc7846ef7743` | `modules/so-nguon.md`, `modules/web-api.md` | current |
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
-| `web/server.py` | 25438 | `059d369e82da` | `modules/web-api.md` | current |
+| `web/server.py` | 26531 | `96f849a119db` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
 | `web/static/app.js` | 64859 | `0a34982d3251` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
@@ -197,7 +197,7 @@ Tổng 200 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
 | `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |
-| `web/tests/test_server.py` | 13870 | `1dcfe77af52e` | `modules/web-api.md` | current |
+| `web/tests/test_server.py` | 16705 | `42b2c367c381` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 3576 | `b1354f3478f0` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `faa091095304` | `modules/web-api.md` | current |

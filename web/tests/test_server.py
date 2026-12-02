@@ -267,3 +267,58 @@ def test_am_nhan_reference_reaches_api_and_page(base):
     assert "r.than_sat_tham_khao" in app and '"Tham khảo"' in app and "không tính điểm" in app
     gloss = (static / "glossary.js").read_text(encoding="utf-8")
     assert '"Nhận can âm"' in gloss
+
+
+def _pipelined(url: str, first: bytes) -> bytes:
+    """Gửi một POST bị từ chối rồi GET /api/health trên cùng một kết nối; trả về mọi byte nhận được."""
+    import socket
+    from urllib.parse import urlsplit
+    u = urlsplit(url)
+    second = b"GET /api/health HTTP/1.1\r\nHost: x\r\n\r\n"
+    with socket.create_connection((u.hostname, u.port), timeout=5) as s:
+        s.sendall(first + second)
+        out = b""
+        try:
+            while chunk := s.recv(65536):
+                out += chunk
+                if out.count(b"HTTP/1.1 ") >= 2 and out.rstrip().endswith(b"}"):
+                    break
+        except socket.timeout:
+            pass
+    return out
+
+
+def _post(path: str, body: bytes, token: str | None = None) -> bytes:
+    auth = f"Authorization: Bearer {token}\r\n".encode() if token else b""
+    return (f"POST {path} HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\n"
+            f"Content-Length: {len(body)}\r\n").encode() + auth + b"\r\n" + body
+
+
+@pytest.mark.parametrize("case", ["unauthorized", "rate_limited", "not_found", "content_type"])
+def test_rejected_post_body_does_not_poison_keep_alive(case):
+    """Từ chối POST trước khi đọc thân (401, 429, 404, 415) không được để thân JSON còn trên kết nối
+    keep-alive: trước đây thân bị đọc thành dòng yêu cầu kế tiếp và trả 400 'Bad request syntax' hoặc
+    501 'Unsupported method' (khi thân JSON viết liền không dấu cách)."""
+    srv, url = _start({"KHK_TOKEN": "bi-mat", "KHK_COMPUTE_PER_MIN": "1"})
+    try:
+        body = json.dumps(A.MON["tu-vi"].vi_du).encode()
+        if case == "unauthorized":
+            first = _post("/api/tu-vi", body)
+        elif case == "rate_limited":
+            assert jreq(f"{url}/api/tu-vi", A.MON["tu-vi"].vi_du,
+                        headers={"Authorization": "Bearer bi-mat"})[0] == 200
+            first = _post("/api/tu-vi", body, "bi-mat")
+        elif case == "not_found":
+            first = _post("/api/khong-co", body, "bi-mat")
+        else:
+            first = _post("/api/tu-vi", body, "bi-mat").replace(b"application/json", b"text/plain")
+        out = _pipelined(url, first)
+        expect = {"unauthorized": b"401", "rate_limited": b"429", "not_found": b"404", "content_type": b"415"}[case]
+        assert out.startswith(b"HTTP/1.1 " + expect), out[:200]
+        assert b"Bad request syntax" not in out and b"Unsupported method" not in out, out
+        # Hoặc máy chủ đóng kết nối sau câu từ chối, hoặc đọc bỏ thân rồi trả đúng /api/health.
+        assert out.count(b"HTTP/1.1 ") == 1 and b"Connection: close" in out \
+            or out.count(b"HTTP/1.1 200") == 1 and b'"api_version"' in out, out
+    finally:
+        srv.shutdown()
+        srv.server_close()
