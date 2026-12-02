@@ -104,7 +104,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 16px; }
 footer#foot { max-width: 1040px; margin: 24px auto 40px; padding: 0 20px; color: var(--faint); font-size: calc(14px * var(--fs)); text-align: center; }
 
 /* ---------- Form ---------- */
-form.card { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+form.card { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--form-column, 230px)), 1fr)); gap: 20px; }
+form.card:has(> .row > .datebox) { --form-column: calc(16px * var(--fs) * 13 + 56px); }
 form.card .row.wide, details.adv, .actions { grid-column: 1 / -1; }
 label.row { display: flex; flex-direction: column; gap: 8px; font-size: calc(14px * var(--fs)); color: var(--muted); }
 label.row > span, .row .lbl { color: var(--ink); font-weight: 600; font-size: calc(14px * var(--fs)); }
@@ -120,18 +121,18 @@ input::placeholder { color: var(--faint); }
 input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-color: var(--gold); }
 form.card .dmy { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; }
 /* Ô ngày dùng chung (dateBox ở app.js): Ngày / Tháng / Năm, nút lịch, tùy chỗ có thêm ô giờ. */
-.datebox { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; }
-.datebox > i { flex: none; font-style: normal; color: var(--faint); }
-.datebox .db-n { flex: 1 1 3.2em; min-width: 3.2em; max-width: 5.5em; text-align: center; padding-left: 4px; padding-right: 4px; }
-.datebox .db-y { flex: 1.5 1 4.6em; min-width: 4.6em; max-width: 7.5em; text-align: center; padding-left: 4px; padding-right: 4px; }
-.datebox .db-t { flex: 1 1 7em; min-width: 6.5em; max-width: 9em; margin-left: 6px; }
+.datebox { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; min-width: 0; }
+.db-date { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.45fr);
+  flex: 1 1 calc(10.7em + 42px); min-width: 0; max-width: calc(18.5em + 42px); align-items: center;
+  gap: 6px; font-size: calc(16px * var(--fs)); }
+.db-date > i { font-style: normal; color: var(--faint); }
+.db-date input { text-align: center; padding-inline: 4px; }
+.datebox .db-t { flex: 0 1 7em; min-width: min(100%, 6.5em); max-width: 100%; }
 .datebox .db-pick, .datebox .db-pick:hover { flex: none; width: 46px; min-height: 46px; padding: 0; border-radius: 10px; background: var(--field); border: 1px solid var(--line);
   color: var(--gold); font-size: calc(20px * var(--fs)); box-shadow: none; }
 .datebox .db-pick:hover { border-color: var(--gold); }
 .datebox .db-pick[hidden] { display: none; }
 .datebox .db-native { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.datebox.has-time { flex-wrap: wrap; row-gap: 8px; }
-.person .datebox { grid-column: span 1; }
 .adv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 16px 0 4px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 button { font: inherit; font-weight: 600; min-height: 46px; padding: 0 24px; border-radius: 10px; cursor: pointer;
@@ -374,11 +375,16 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .act input:checked + span { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); font-weight: 600; }
 .act input:checked + span .glyph { color: var(--gold); }
 .act input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
-.people { display: flex; flex-direction: column; }
-.person { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 10px 12px; align-items: center;
+.people { display: flex; flex-direction: column; container-type: inline-size; }
+.person { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(min(100%, calc(13em + 52px)), 1.1fr) auto; gap: 10px 12px; align-items: center;
   padding: 16px 0; border-top: 1px solid var(--line-soft); }
 .person:first-child { border-top: 0; padding-top: 4px; }
 .person .del { min-width: 46px; padding: 0; color: var(--muted); }
+@container (max-width: 42em) {
+  .person { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .person .del { grid-column: 3; grid-row: 1; }
+  .person .datebox { grid-column: 1 / -1; }
+}
 .people + button, .people ~ .ghost { margin-top: 4px; }
 
 .cn-head .cn-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }

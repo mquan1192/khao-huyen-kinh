@@ -192,8 +192,10 @@ async function submitChonNgay(action) {
   const body = { action, start_date: `${year}-01-01`, end_date: `${year}-12-31`, people };
   if (siteVal && CN_HOUSE.has(action)) body.site = { sitting_branch: siteVal };
   const box = $("result");
-  box.replaceChildren(loading());
+  const pending = loading();
+  box.replaceChildren(pending);
   const r = await api("api/xem-ngay", body);
+  if (!pending.isConnected) return;
   if (!r.ok) return showError(box, r);
   cnData = r;
   cnData.cnAction = action;
