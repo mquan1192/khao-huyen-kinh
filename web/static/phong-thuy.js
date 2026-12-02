@@ -182,7 +182,13 @@ function ptPanels(name, label, defs, first) {
     for (const b of bar.children) b.setAttribute("aria-pressed", String(b.dataset.k === cur));
     for (const d of defs) d.el.hidden = d.k !== cur;
   };
-  const set = (k) => { if (!has(k)) return; cur = k; PT_UI.pick[name] = k; paint(); postHeight(); };
+  const set = (k) => {
+    if (!has(k)) return;
+    const dir = defs.findIndex((d) => d.k === k) - defs.findIndex((d) => d.k === cur);
+    cur = k; PT_UI.pick[name] = k; paint(); postHeight();
+    // Tấm mới hiện dần, trượt theo hướng nút (chuyen-canh.js).
+    if (dir && window.khkChuyen) window.khkChuyen.the(defs.find((d) => d.k === k).el, dir);
+  };
   for (const d of defs) {
     const n = d.n instanceof Node ? d.n : d.n ? h("span", { class: "pt-count" }, String(d.n)) : null;
     bar.append(h("button", { type: "button", "data-k": d.k, onclick: () => set(d.k) }, d.t, n));
