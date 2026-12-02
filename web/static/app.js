@@ -277,21 +277,21 @@ async function boot() {
   if (health.auth_required && !token()) return showAuth();
   const list = await api("api/mon");
   if (!list.ok) { if (list.error && list.error.code === "UNAUTHORIZED") return showAuth(); return showError($("result"), list); }
-  MON = list.mon;
+  startApp(list.mon);
+}
+
+// Dựng menu và trang đầu. Gọi từ boot, hoặc ngay sau khi nhập đúng mật mã (màn mở kho, không tải lại trang).
+function startApp(mon) {
+  MON = mon;
   const nav = $("nav");
   // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
   nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#van-khan", "data-key": "van-khan" }, "Văn khấn"), h("a", { href: "#phong-thuy", "data-key": "phong-thuy" }, "Phong thủy"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
     h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"), h("a", { href: "#ve-khk", "data-key": "ve-khk" }, "Về KHK"));
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let pageEntrance;
-  reducedMotion.addEventListener?.("change", () => { if (reducedMotion.matches) pageEntrance?.cancel(); });
+  // Đổi trang êm (chuyen-canh.js): trang cũ mờ đi, trang mới hiện dần và trượt nhẹ vào; "giảm chuyển động" thì đổi ngay.
   window.addEventListener("hashchange", () => {
-    pageEntrance?.cancel();
-    route();
-    if (reducedMotion.matches) return;
-    const view = $("home").hidden ? $("panel") : $("home");
-    // Chỉ đổi độ mờ: nội dung nhận thao tác ngay, ngăn cố định không đổi hệ tọa độ.
-    pageEntrance = view.animate?.([{ opacity: 0.78 }, { opacity: 1 }], { duration: 200, easing: "ease-out", id: "khk-route-enter" });
+    const from = $("home").hidden ? $("panel").dataset.view : "";
+    const to = location.hash.slice(1);
+    if (window.khkChuyen) window.khkChuyen.trang(route, from, to); else route();
   });
   // Bấm lại mục đang mở (hash không đổi nên không có hashchange): về lại màn nhập của trang đó.
   nav.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === (location.hash || "#")) { e.preventDefault(); route(); window.scrollTo(0, 0); } });
@@ -321,6 +321,20 @@ function setupPin() {
     busy = false;
     if (res && res.ok) {
       store.set(TOKEN_KEY, pin);
+      busy = true; // đã mở: không thử lại trong lúc chạy màn mở kho
+      let list = null;
+      try { list = await res.json(); } catch { /* không đọc được thì tải lại trang như cũ */ }
+      // Lần mở đầu: mở kho rồi dựng trang chủ ngay tại chỗ. Trang đã chạy rồi mới hỏi lại mật mã (mã đổi giữa chừng),
+      // hoặc thiếu chuyen-canh.js: giữ cách cũ, vòng sáng mở khóa rồi tải lại trang.
+      if (!MON.length && list && list.ok && window.khkChuyen) {
+        input.blur();
+        window.khkChuyen.moKho(form.querySelector(".emblem"), () => {
+          $("auth").hidden = true; $("nav").hidden = false; msg.textContent = "";
+          todayLine();
+          startApp(list.mon);
+        });
+        return;
+      }
       form.classList.add("opened");
       if (window.khkFx) window.khkFx.burst(form.querySelector(".emblem"), 70);
       setTimeout(() => location.reload(), 650); // đủ lâu để thấy vòng sáng mở khóa
@@ -978,10 +992,15 @@ async function submitLaSo() {
   };
   if (!bt.ok) showError(panes.battu, bt);
   const bar = h("div", { class: "tabs", role: "tablist" });
+  let shown = null;
   const show = async (k) => {
     palaceClose(); tourEnd();
     for (const b of bar.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
     for (const [pk, el] of Object.entries(panes)) el.hidden = pk !== k;
+    // Tấm mới hiện dần, trượt theo hướng thẻ (lần đầu thì để hiệu ứng hiện kết quả sẵn có lo).
+    const order = tabs.map(([tk]) => tk);
+    if (shown && shown !== k && window.khkChuyen) window.khkChuyen.the(panes[k], order.indexOf(k) - order.indexOf(shown));
+    shown = k;
     if (k === "battu") dayunCenter(panes.battu.querySelector(".dayun"));
     if (k === "nha" && !panes.nha.dataset.loaded) {
       panes.nha.dataset.loaded = "1";

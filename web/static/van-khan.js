@@ -163,7 +163,11 @@ function vkhView(r) {
         oninput: (e) => { store.set(VKH_KEY + f.key, e.target.value); if (vkhTab === "bai") vkhDraw(body, r); } }))));
   const tabs = h("div", { class: "vkh-tabs", role: "tablist", "aria-label": "Phần của lễ" });
   for (const [k, t] of VKH_TAB) tabs.append(h("button", { type: "button", role: "tab", "data-key": k,
-    onclick: () => { vkhTab = k; vkhTabs(tabs); vkhDraw(body, r); } }, t));
+    onclick: () => {
+      const dir = VKH_TAB.findIndex(([x]) => x === k) - VKH_TAB.findIndex(([x]) => x === vkhTab);
+      vkhTab = k; vkhTabs(tabs); vkhDraw(body, r);
+      if (dir && window.khkChuyen) window.khkChuyen.the(body, dir); // phần mới hiện dần, trượt theo hướng thẻ
+    } }, t));
   vkhTabs(tabs);
   vkhDraw(body, r);
   return h("section", { class: "vkh vkh-one" },
