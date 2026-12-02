@@ -9,6 +9,8 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-11-30 · Chủ dự án duyệt sửa lệch trái, chồng cụm ngày và nút trên desktop, làm mượt chuyển trang toàn KHK, đồng bộ KB và đẩy nhánh cho các phiên khác kiểm. Phạm vi kiểm và lệnh tái hiện ghi trong `web/README.md`, kết quả bàn giao trong `docs/TRANG_THAI.md`.
+- 2026-11-29 · Bố cục KHK: chủ dự án yêu cầu tận dụng không gian trên màn hình 1.080p và 2K, giữ bố cục hiện có trên tablet và điện thoại. Điều kiện áp dụng và các ca kiểm ghi trong `web/README.md`, mục Bố cục desktop.
 - 2026-11-29 · Lỗi CSP qua Cloudflare (OPEN-008): anh Quân chọn để nguyên. CSP tiếp tục chặn script Cloudflare chèn và `beacon.min.js`; không đổi cấu hình Cloudflare. Hai lỗi này trong console là đã biết.
 - 2026-11-28 · Thước cửa: đã đọc mục 用門尺法 (dttt quyển 676). Sách cho thứ tự 8 phần mặt trước (Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát), 8 phần mặt sau (Quý Nhân tới Tể Tướng) và cách dùng, nhưng không cho độ dài theo đơn vị ngày nay. Theo kế hoạch: không làm phép đo, chỉ ghi vào Từ điển (Thước Lỗ Ban, Môn Quang) và một dòng ở bước 3 trang Phong thủy.
 - 2026-11-28 · Rà lời giải cho người mới: 287 mục Từ điển đều có câu lời thường (đã viết lại từ 26/11, lint văn phong 0 gợi ý); mười thập thần thêm ví dụ với Nhật chủ Giáp; bốn trang công cụ (Lục Hào, Trạch Nhật, Tam Thức, Lịch tiết khí) có thẻ Cách dùng riêng; thẻ hướng nhà ở Xem lá số dẫn sang trang Phong thủy. Ca kiểm mới: mọi chữ gắn data-gloss trên trang đều tra được. Lục Hào không tự gán mặt đồng xu.

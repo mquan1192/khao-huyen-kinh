@@ -1,6 +1,13 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật: 29/11/2026, 13:05 (giờ Việt Nam). Đây là ảnh chụp tại thời điểm ghi; trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 02/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Gộp nhánh giao diện desktop vào `main` (02/12/2026)
+
+- Ngày 30/11, hai bản từ nhánh chưa nhập `main` đã được đưa lên: `327cdb8` (`feat/desktop-wide-layout`) lúc 13:24:53, rồi `d2cfc88` (`fix/desktop-layout-and-page-motion`) lúc 22:20:43. Ghi chép của lượt 22:20 nằm trên nhánh `docs/2026-11-30-khk-layout-motion-live`, chưa vào `main`.
+- `d2cfc88` sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang. Phản hồi đến muộn sau khi rời trang không thay nội dung trang mới. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
+- PR này gộp `d2cfc88` với `main` (đã có PR #112: 100dvh, thẻ nổi chỉ trên máy có chuột, câu báo xuất md). Bản gộp chờ duyệt đưa lên; bản quay về khi đó là `d2cfc88`.
+- Ngày 02/12, `/opt/khk/releases` chỉ còn 4 bản: `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e`. Các bản cũ hơn ghi ở bảng dưới không còn trên máy chủ.
 
 ## 1. Bản đang chạy
 
@@ -8,14 +15,30 @@ Cập nhật: 29/11/2026, 13:05 (giờ Việt Nam). Đây là ảnh chụp tại
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/9baebdb5f022…` |
-| Đưa lên lúc | 29/11/2026, 12:55:46; chỉ khởi động lại `khk-web` |
-| Bản giữ để quay lại | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `fix/desktop-layout-and-page-motion` @ `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (chưa nhập `main`; PR này gộp vào) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/d2cfc882590c7970e8095a4cf94745a7c354b5fa` |
+| Đưa lên lúc | 30/11/2026, 22:20:43. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản giữ để quay lại (ghi trước 02/12, nhiều bản đã bị dọn) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+
+Bản `327cdb8` mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ xếp ba cột, lịch đặt chi tiết ngày bên cạnh và lá số chừa chỗ cho ngăn giải nghĩa. Bố cục nhúng giữ khung gọn.
+
+- Lượt buổi sáng dừng trước khi ghi vì ext4 của LXC 113 có `emergency_ro` và lỗi I/O. Lượt sau xác nhận mount `rw`, hết cờ `emergency_ro`, thin pool Proxmox dùng 35,62% dữ liệu và 1,63% metadata. LXC còn khoảng 5,28 GiB sau triển khai. Giữ các release trước.
+- Bốn bước kiểm README đạt trên đúng SHA với Python 3.12, 1.596 bài đạt và 6 bài bỏ qua. Bản thử đã kiểm desktop thật, các cỡ desktop 1.536, 1.920 và 2.560 CSS px, điện thoại mô phỏng 390 px và chế độ nhúng.
+- SHA-256 gói `git archive` là `c7041523035027e2d74fdd6b5a14efc8eea9d7ed7930a4f011cfae2b2f62027e`. Máy chủ khớp checksum, đủ 6.246 tệp, qua kiểm niêm phong và nạp `server` bằng tài khoản `khk-web`.
+- Sau khi chuyển symlink và khởi động lại riêng `khk-web`, API xác thực lấy được danh sách môn, lịch tháng mẫu đủ 30 ngày và lá số mẫu đủ 12 cung. Trang chủ, bản nhúng và health trả `200` qua LAN/WAN. `wide.css` và `app.js` khớp byte với Git ở cả hai đường.
+
+Quay về bản trước của lượt này, sau khi được duyệt:
+
+```bash
+ln -s /opt/khk/releases/9baebdb5f02282e7ac2a556d7374b2f57db7abc9 /opt/khk/current.rollback
+mv -T /opt/khk/current.rollback /opt/khk/current
+systemctl restart khk-web
+```
 
 Bản `9baebdb` là `7615a7e` cộng PR #110: hình âm dương ở trang chủ quay liền mạch, hết giật 180° mỗi 40 giây. Vòng quay chậm dùng keyframe riêng `em-core-turn` từ 540° tới 900°. File đổi: `web/static/home-fx.css`, `web/tests/test_home_fx.py`. Không đổi gì khác.
 
-Quay lại bản trước (bản trước còn lỗi âm dương giật):
+Mốc quay lui trước đó của `9baebdb` (bản `7615a7e` còn lỗi âm dương giật):
 
 ```bash
 ln -sfn /opt/khk/releases/7615a7eec4d7855ce4da5f32f3ff03f6786e6421 /opt/khk/current && systemctl restart khk-web

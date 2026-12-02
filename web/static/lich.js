@@ -51,9 +51,10 @@ async function lvLoad() {
   const key = `${lvY}-${lvM}`, box = $("result");
   let r = lvCache.get(key);
   if (!r) {
-    box.replaceChildren(loading());
+    const pending = loading();
+    box.replaceChildren(pending);
     r = await api("api/lich-thang", { year: lvY, month: lvM });
-    if (key !== `${lvY}-${lvM}`) return;         // người xem đã bấm sang tháng khác trong lúc chờ
+    if (!pending.isConnected) return;         // đã chuyển trang hoặc chọn tháng khác
     if (!r.ok) return showError(box, r);
     lvCache.set(key, r);
   }
