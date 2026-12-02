@@ -29,7 +29,7 @@ function xuatMdBar(kind, input) {
     const r = await fetchMd();
     if (!r) return;
     try { await navigator.clipboard.writeText(r.text); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
-    catch { say("Máy không cho chép. Hãy dùng nút Tải file."); }
+    catch { say("Máy không cho chép. Dùng nút Tải file."); }
   };
   return h("section", { class: "card xuat-md", "aria-label": "Lưu kết quả" },
     h("div", { class: "xuat-txt" }, h("strong", { class: "serif" }, "Lưu lại để đọc"),

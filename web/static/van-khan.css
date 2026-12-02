@@ -11,7 +11,7 @@
   background: var(--card); border: 1px solid var(--line-soft); color: var(--ink); font: inherit; transition: border-color .2s, transform .2s; }
 .vkh-le strong { font-size: calc(20px * var(--fs)); line-height: 1.3; }
 .vkh-le small { color: var(--muted); font-size: calc(15px * var(--fs)); }
-.vkh-le:hover { border-color: color-mix(in srgb, var(--gold) 60%, transparent); transform: translateY(-1px); }
+@media (hover: hover) { .vkh-le:hover { border-color: color-mix(in srgb, var(--gold) 60%, transparent); transform: translateY(-1px); } }
 .vkh-go { position: absolute; right: 20px; top: 50%; translate: 0 -50%; color: var(--gold); font-size: calc(26px * var(--fs)); }
 .vkh-foot { margin: 24px 0 0; text-align: center; }
 

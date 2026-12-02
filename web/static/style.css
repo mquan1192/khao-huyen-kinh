@@ -34,7 +34,7 @@
 [hidden] { display: none !important; }
 html { background: var(--bg); scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
 body {
-  margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); caret-color: var(--gold);
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); background: var(--bg); caret-color: var(--gold);
   font: calc(17px * var(--fs))/1.7 "KHK Sans", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
