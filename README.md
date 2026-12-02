@@ -60,13 +60,13 @@ Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của K
 
 ## KB dự án và bộ skill cho Claude Code
 
-`.claude/` chứa hai gói skill của repo `mquan1192/ai-skills`: bộ skill KB 2.0.5 (engine Q-KnowledgeBase 2.1.0-e3, tìm toàn văn bằng SQLite FTS5, không cần cài thêm) và gói văn phong 1.2.0 (`q-writing-style`). Gói quy trình nhóm 1.1.1 không cài.
+`.claude/` chứa ba gói skill của repo `mquan1192/ai-skills` bản 2.1.0, cài kiểu thư mục: `kb` (skill `kb-search`, `kb-update`, `kb-engine`; engine Q-KnowledgeBase 2.1.0-e3 ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `writing-style` (skill `writing-style`, `digest`; hook nhắc ở `.writing-style/engine/`) và `design` (skill `design-web`, `design-report`). Gói quy trình `flow` không cài.
 
 - `kb/khk/du-an/`: KB của toàn dự án. `INDEX.md`, `_sources.md`, `modules/*.md` sinh tự động từ repo; `notes.md` và `topics/*.md` viết tay.
 - Mỗi PR có sửa skill, sổ nguồn, thẻ, văn khấn, phong thủy, web hoặc tài liệu: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit `kb/`. Test `sources/tests/test_kb_dong_bo.py` (nằm trong bước 2 dưới đây) đỏ khi KB lệch với repo.
-- Tra: `/q-kb-search <câu hỏi>` trong Claude Code, hoặc `python -E -s -B .claude/skills/q-knowledgebase/scripts/qkb.py search "<từ khóa>" --top 5`.
+- Tra: `/kb-search <câu hỏi>` trong Claude Code, hoặc `python -E -s -B .qkb/engine/scripts/qkb.py search "<từ khóa>" --top 5`.
 - Chỉ mục tìm kiếm (`.qkb/cache/`) là của từng máy, không commit; hook mở phiên tự cập nhật. Chỉ mục không đọc `artifact/`.
-- Thư mục `00_UpdateDocs/` là chỗ của phiên quản lý KB (yêu cầu, bản nháp) theo thiết kế của gói. Cách làm: `kb/khk/du-an/topics/cap-nhat-kb.md`.
+- Cấu hình gói KB: `kb.config.json` (chế độ solo, phạm vi `khk/du-an`). Hook của gói chạy qua `bash`; trên Windows cần Git Bash. Cách làm: `kb/khk/du-an/topics/cap-nhat-kb.md`.
 
 Bản đang chạy, các đợt thay đổi gần đây, việc còn mở và cách đưa bản mới lên: `docs/TRANG_THAI.md`.
 

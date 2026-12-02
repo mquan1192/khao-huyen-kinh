@@ -2,6 +2,7 @@ cache/
 exports/
 proposals/
 backups/
+backup/
+pending/
 local/
 models/
-install/

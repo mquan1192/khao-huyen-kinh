@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "package": "design",
+  "version": "2.1.0",
+  "installed_at": "2026-12-02T15:26:49",
+  "files": [
+    {
+      "dest": ".claude/skills/design-report/README.en.md",
+      "sha256": "94dc6f2ffe4dadaa830c4dc15125536854494b81f0e64914e1a12f053d7a0226"
+    },
+    {
+      "dest": ".claude/skills/design-report/README.md",
+      "sha256": "ca859eb16a8ae575d5bf95a5e6cdb28ef7850bbec737036000d4b6db63c0d915"
+    },
+    {
+      "dest": ".claude/skills/design-report/SKILL.md",
+      "sha256": "baaead644d3fb5aaf0d580ec49b30e863c9ecc257ab2eb83564d47ae48d94960"
+    },
+    {
+      "dest": ".claude/skills/design-report/references/charts.md",
+      "sha256": "65ca93315a68fb26d709ff406b793d9763a2175d99d2c266449c7bcca1cfcc75"
+    },
+    {
+      "dest": ".claude/skills/design-report/references/print-layout.md",
+      "sha256": "483710c7f6ad507e98deba28ef14d5d544cb8564f329d3c4d4ec6aa56397f41f"
+    },
+    {
+      "dest": ".claude/skills/design-report/references/quality-gates.md",
+      "sha256": "2e00507b1c022424539009c07cecb38889714be1669d1d5af27f4ad29f15fd0a"
+    },
+    {
+      "dest": ".claude/skills/design-report/references/report-structure.md",
+      "sha256": "f60cde89b8441b0bded3d52df64e5c170a4e1f61f67a0d8272540addb85c7303"
+    },
+    {
+      "dest": ".claude/skills/design-report/references/tables-numbers.md",
+      "sha256": "292962f8ea28523bae4db69423c0daa2f04ffbb197611f79ac739d6913c7fb14"
+    },
+    {
+      "dest": ".claude/skills/design-report/scripts/html_to_pdf.py",
+      "sha256": "911a7b310d8e0e58bcbee745924fd2b07bcbd865da68adfebbc35089f758f50f"
+    },
+    {
+      "dest": ".claude/skills/design-report/scripts/report_check.py",
+      "sha256": "3e642a8e44f8e9779058c15e57f29387d10bb85e4142b04441ae4b29fe26c064"
+    },
+    {
+      "dest": ".claude/skills/design-report/scripts/svg_chart.py",
+      "sha256": "a989e70c5cb2d7a63682c7884d92ed67a1d5389339ae42eb6a9e98c776703156"
+    },
+    {
+      "dest": ".claude/skills/design-report/templates/one-page.html",
+      "sha256": "f83c689016389ed0ff7e6c76af8f41db537fa2477ffe5bb76165c1b39b43c7c6"
+    },
+    {
+      "dest": ".claude/skills/design-report/templates/report.html",
+      "sha256": "809e53f629ebc745be2c787562d96c984b0bbf05374e59396ae9c68206d78ede"
+    },
+    {
+      "dest": ".claude/skills/design-report/tokens/report-tokens.json",
+      "sha256": "5fabcb6f1fd29c937cf44b8ef9cdbf391d0c01f5c143023bfa01978896993efa"
+    },
+    {
+      "dest": ".claude/skills/design-web/README.en.md",
+      "sha256": "408d5868d4254f3335941b016aaf6a570e7a6f42054ad85cbeb78323a34e2e88"
+    },
+    {
+      "dest": ".claude/skills/design-web/README.md",
+      "sha256": "fbbd34a6c4a694f4c4e8f74e89f268995f8b71e473d28a5d771acdb142437808"
+    },
+    {
+      "dest": ".claude/skills/design-web/SKILL.md",
+      "sha256": "856fb952999c6a81f59f4152dfc7cc8bdc7f1bff6f5487d8526de410a080a7f5"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/DESIGN-CONTRACT.template.md",
+      "sha256": "0faea142ebdb7016a47df5364f37cf66fac865a3aa578b18ea1d1087e3118c0c"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/Sidebar.tsx",
+      "sha256": "38e51303982eb6ba4633ad1dc71c00ff34337cdbca7f44106cee4731279e79a0"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/dashboard.html",
+      "sha256": "71b06743c7ecea3882525f25392cb094db34bb5ec8936a94fb0ca4659ecad939"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/dashboard.js",
+      "sha256": "c7291c05f46db08bce1af1ba8829d9958f3ab23618114375e2b7384a07ed9e20"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/effects-demo.html",
+      "sha256": "58747bb7d541ee62bcbbff8934e44c983ffc7f42dfddc268a200aba45913633d"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/effects.css",
+      "sha256": "4d1d5012d366c071ed597c3ad798fbf0f29b917d241b47175ca8bfe277974f3e"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/glass-contrast-dark.json",
+      "sha256": "0eada46e963a6f4a4ae0867d717e6dad33d61820a3a8615210d36ab209855d3f"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/glass-contrast-light.json",
+      "sha256": "77786d2ecc2e02fc602422235a4ea2788326168948c4e794645f2f7fc9283916"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/integration.md",
+      "sha256": "24871a5a478b33a46d111228a4ef003cca40b99ce8ffb2a81308527b055bf686"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/landing-contrast-dark.json",
+      "sha256": "c93657f63e071514e05ae204647c167b9ae19db17525b82dd5f6ce41589af90f"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/landing-contrast-light.json",
+      "sha256": "5a5c68c3d39b2dc006024c1938eb0aa5693260f40d1b2aa168c5941309d2addf"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/landing.css",
+      "sha256": "6b7bcecb48481cbeeaa33f2a061f780a5c2278166defd67be4001044e1dd716a"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/landing.html",
+      "sha256": "9f54028424c2e9c22212fcb564f100e92f701f85cb5c96cf580b24c563400adb"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/patterns.css",
+      "sha256": "f194bf3f5bc2e43e0bc76c5284b7adfc75d4fb74f81ceaf33db031ea19fb0cb2"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/sample-app-snapshot.json",
+      "sha256": "d703c35442b7357f4a9fbec7581f1a3cd0148c78a56c0e54e26d1520b9edabfa"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/theme-reveal.css",
+      "sha256": "6f844231230aae626a3f0155f635e94ca6fc0f2a25af4016a1b827da80a5bd7b"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/theme-reveal.js",
+      "sha256": "5e1f29c9f5cf8899230dadc456fbb1fbdbf36fe0721fb3d07e6fbab2e2a97d2c"
+    },
+    {
+      "dest": ".claude/skills/design-web/examples/theme.js",
+      "sha256": "5e5f3267aa78719fa597c0921d11a64b253cc626883ad1343623bffab79d4134"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/cards.md",
+      "sha256": "317832bf8c7ec92b7af6d212ee1db16e763f21d82010ed9a4100316b0ac31841"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/charts.md",
+      "sha256": "a3156838d3895dead7fb4e391413aa0d22e194e5bdec4605698304d8ceca5e9e"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/dashboard.md",
+      "sha256": "33c69ca8243338752d56a51df6536a4b0475bf99789d9a540f79a20ecb391b65"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/forms.md",
+      "sha256": "c4853f2e90dca875e2b41e637799051701350d0a12d8e78fc3eb3a811e76f489"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/hero.md",
+      "sha256": "19676840c61f9bbe76470e4cc9abe690925b3bdac5ea0c19c1103f824cc18b33"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/interactions.md",
+      "sha256": "594fe0f31b775a36111f59fe536c249d18c397a2aa5202e089868ccf59f84801"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/marketing-sections.md",
+      "sha256": "8449aafd44eb7845dc884c109d9395e0f4f7621e0c7e2875b0738b73f7126d19"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/modals.md",
+      "sha256": "5eb2aa930c34e0edda16f342041bb39845c7d3b2278194c5a3b82515d0277552"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/pricing.md",
+      "sha256": "32152cda8c17290d668ad73d9b9119a400040c20a9d412efcaf33863265d5f8c"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/sidebar.md",
+      "sha256": "2bc8c0dc7e6ee2bcb1925095ffca67c9f2a94d7a2c2fbf732de919435d376056"
+    },
+    {
+      "dest": ".claude/skills/design-web/patterns/tables.md",
+      "sha256": "0c383930d997115c7ad09d38ec16a3fde70b81c90e085513b9be5b6b0915511a"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/accessibility.md",
+      "sha256": "ac219ee6301040292860d544a0852bea7d5392c28f8d9fbdb3b43b4455f8bb97"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/anti-patterns.md",
+      "sha256": "5cf1fc38a245060993c11f9dbb0e18f56727fb4a05ac7fa82c2847cf77384e05"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/components.md",
+      "sha256": "4fb6b9d174a1033e65fad4bfc8c1f6b3392c146609906eb0c03b90876bec4343"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/contrast-gate.md",
+      "sha256": "2a4ea17a7144ad8593625726f3158c2f322e7362d694970aec87176d4e5e2d7d"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/design-philosophy.md",
+      "sha256": "c2a5c04f5606cae89900ebef55fd5d21eddbde7ad4d06d1cf040116d961715dc"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/design-rules.md",
+      "sha256": "f1ce7a0368e172647f7489ce34a420a17c0b219ab5fa5235db942fc8dd30bec9"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/effects-catalog.md",
+      "sha256": "0f9b44152be9239c687b0902b006348e78cd0222117f578279c5802611e7dc06"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/effects-components.md",
+      "sha256": "bab1f4cf68839c2b24c73d7ef8d768f076832181c29042913b1040e735d23e28"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/effects-landing.md",
+      "sha256": "8b0a6f15951d0acd8c084c6e147a6ca17bed5f30019acec27925055df563e416"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/glass.md",
+      "sha256": "f813625309fa072b0beda794f04532e0d216d72925728755fc38e47c57726426"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/implementation-workflow.md",
+      "sha256": "3517fe9ca0b5cb2cbbbeacd692b8a22620e374ad4304656d587ae994e3d2bb0a"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/landing.md",
+      "sha256": "1d1cf9b19a24722de8c4af8266866deffd4a04b48d9ed46d0a31260f283c0364"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/layout-responsive.md",
+      "sha256": "cfa0c47e35ebfdffeae5a4cd0fd82297f2656638ed0ccafa4c63f7b3cc0bbb25"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/light-dark-themes.md",
+      "sha256": "3957f3ca0945561a2ce2867f4342fe8dae2c7a6baf7d23cb34e4fb1c33461f78"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/motion-system.md",
+      "sha256": "5b6c9d1582a5e18ddb7ea0367cb52239d31b21ad10e6896717deb719e1e70404"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/performance.md",
+      "sha256": "aaa76f059b37875550684b4f1e17a9da2518354a06ba36760839f55b51343ef1"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/project-design-contract.md",
+      "sha256": "c73a9954e036b2cc6d31566b76598dfc9076ff449f827117e11498ede879e1a6"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/quality-gates.md",
+      "sha256": "2346775e719e415ad4e8dc4586b88b62a1fbd017c673a2566d9fc5a3cff823c3"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/risk-actions.md",
+      "sha256": "58acb542aebf3e6098c8b2a5d83d52109127b6b1844d73ea646cb190eb43e26e"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/screens-devices.md",
+      "sha256": "d04ad1edfe51190845727fe148fa824299b44c6fcc61c570dc3775df69401c69"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/screens-landing.md",
+      "sha256": "d3b444aaed67b8279c9ea37de8b15acdce895ecb2618c52f03731ef54f72e8c9"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/source-findings.md",
+      "sha256": "3c77d18cebae38f22b9b27b1f3d99f33686f2717401ae2fafa8c66e8382500e7"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/style-directions.md",
+      "sha256": "4d7d978e3bc05b0b40362516a5bc3d8a1fce167183fe912822064f37da333870"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/typography.md",
+      "sha256": "ad6dec68c2bc72f10ce83bde5055dd223d30331ca119859bbba10a382ae36c82"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/ui-audit-workflow.md",
+      "sha256": "f6bb85cdcc13f7eabdb2504ae0a1c79700235cf43a804a96a178b72c365ee183"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/ux-writing.md",
+      "sha256": "db1ec0d1e5dc56850a0f3e60422e348425cb2060edeed63c4eeb12f3f61fd71e"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/visual-language.md",
+      "sha256": "a56ca2c8060b8a539bdd4a8877e8a6485f4908e8075a2ab008674e625e5bb230"
+    },
+    {
+      "dest": ".claude/skills/design-web/references/worked-sample-app.md",
+      "sha256": "b011a60147e3f5c256d7c0678088d94dd479793392a7ba5ecea3234ceb1f224d"
+    },
+    {
+      "dest": ".claude/skills/design-web/scripts/contrast_gate.py",
+      "sha256": "c1fef4e0be5ac4a572f2f3b6aa01c0ad11d873c7ad1f94f38eabd9d9177cecca"
+    },
+    {
+      "dest": ".claude/skills/design-web/scripts/ui_lint.py",
+      "sha256": "acf55332e1faff8443e7949ff1c25c8a0ac552bc71e43f29911646a0ddcf28f8"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/dark.json",
+      "sha256": "d31c0e14b862bcfa0479bbb63e09abdc051e1b87aa59829ec47f10f34992375d"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/design-tokens.css",
+      "sha256": "ee0b8de775571eae28c3c7805563fa20fa41aa8e9055289c80cd2c0df744575a"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/effects.css",
+      "sha256": "04ee17844703ae9dfeb1b6bcec38cafd6cab6a95b904a780fdfae00c856b3c93"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/effects.json",
+      "sha256": "e6fa3e88bd27d927d43b6c26181d8520b4aefc58b7226b539d4bafbe83022fd4"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/landing.css",
+      "sha256": "125ea0509929e7e9f486590d0ad03eeef9db225ad7ccf58d053c06884fb3a338"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/light.json",
+      "sha256": "0937b13f443b54ce7bb1f99fbccb896da001b51bf67fee8db1d188b3c1240639"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/motion.json",
+      "sha256": "8e653d1f6c16830234843298f413512f992dcdf16cc3052d63da0c681b7d27c4"
+    },
+    {
+      "dest": ".claude/skills/design-web/tokens/semantic.json",
+      "sha256": "c8cd470ea2163266e8812b8625998214f6f4892f8e29f9237639eb4d98b0eb5c"
+    }
+  ],
+  "settings": null,
+  "blocks": [],
+  "history": [
+    "20261202-152649"
+  ]
+}
