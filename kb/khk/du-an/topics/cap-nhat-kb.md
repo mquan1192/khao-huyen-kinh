@@ -7,7 +7,7 @@ Trang viết tay. Áp dụng cho mọi PR của repo.
 | Lớp | Nằm ở | Ai cập nhật | Lúc nào |
 |---|---|---|---|
 | Trang KB | `kb/khk/du-an/` (commit vào git) | `python sources/tools/kb_dong_bo.py --write` | Trong mỗi PR có sửa skill, sổ nguồn, thẻ, văn khấn, phong thủy, web, docs |
-| Chỉ mục tìm kiếm | `.qkb/cache/` (không commit) | hook mở phiên, hoặc `qkb.py update` | Mỗi lần mở phiên Claude Code |
+| Chỉ mục tìm kiếm | `.qkb/cache/` (không commit) | hook mở phiên, hoặc `python -E -s -B .qkb/engine/scripts/qkb.py update` | Mỗi lần mở phiên Claude Code |
 
 ## Việc phải làm trong mỗi PR
 
@@ -22,4 +22,4 @@ Trang viết tay. Áp dụng cho mọi PR của repo.
 
 ## KB cổ thư trên máy riêng
 
-Kho sách đã đọc và các phiếu trích nằm ngoài repo (phần `khk/co-thu`). Muốn tra từ repo: xuất gói dữ liệu bằng `.claude/tools/kbpack.py export` ở máy giữ kho, rồi `import` vào bản clone (bản nhập là chỉ đọc).
+Kho sách đã đọc và các phiếu trích nằm ngoài repo (phần `khk/co-thu`). Gói kb 2.1 chưa có công cụ xuất / nhập gói dữ liệu (`kbpack.py` của bản 1 đã bỏ); engine vẫn đọc gói đã nhập trước đó. Muốn tra từ repo thì tra trên máy giữ kho.
