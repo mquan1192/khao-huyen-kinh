@@ -1,6 +1,13 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 02/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 03/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm)
+
+- Yêu cầu của anh Quân: sau mật mã có hiệu ứng mở kho tàng; đổi trang, đổi thẻ mượt hơn. Anh cho đưa lên khi qua hết kiểm tra.
+- PR #116 (`chuyen-canh.css/js`, sửa `index.html`, `app.js`, `van-khan.js`, `phong-thuy.js`): 4 bước kiểm qua (pytest 1607 passed, 3 skipped), `browser_layout.cjs` qua 4 phần.
+- `main` @ `44a4959` lên máy chủ lúc 00:36 ngày 03/12/2026, chỉ khởi động lại `khk-web`. Mã băm `chuyen-canh.js`, `chuyen-canh.css`, `app.js`, `index.html`, `server.py` khớp repo; `/api/health` ok; tệp tĩnh qua `https://qhome.cloud/khk/` khớp repo; trang mật mã ở 390px và 1440px không lỗi console. Màn mở kho với mật mã thật chưa thử trên máy chủ (đã thử với mật mã tạm ở máy nhà).
+- Bản quay về: `c6ea1ff`. `/opt/khk/releases` nay có 6 bản, không xóa bản nào.
 
 ## Đợt 02/12/2026: `c6ea1ff` lên máy chủ
 
@@ -15,16 +22,16 @@ Cập nhật 02/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112, #113, #114) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` |
-| Đưa lên lúc | 02/12/2026, 23:22:09. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, trên nền `c6ea1ff`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` |
+| Đưa lên lúc | 03/12/2026, 00:36. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `c6ea1ff` có bố cục desktop của `d2cfc88` cộng PR #112 và sửa keep-alive của PR #114. Quay về bản trước, sau khi được duyệt:
+Bản `44a4959` là `c6ea1ff` cộng PR #116 (mở kho tàng, chuyển trang êm). Quay về bản trước, sau khi được duyệt:
 
 ```bash
-ln -sfn /opt/khk/releases/d2cfc882590c7970e8095a4cf94745a7c354b5fa /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded /opt/khk/current && systemctl restart khk-web
 ```
 
 `d2cfc88` sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang; phản hồi đến muộn sau khi rời trang không thay nội dung trang mới. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).

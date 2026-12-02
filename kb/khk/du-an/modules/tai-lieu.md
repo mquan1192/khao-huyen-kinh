@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `afd476a62665` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `d2443eac79ff` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -51,12 +51,13 @@
 
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
-- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:5`)
-- 1. Bản đang chạy (`docs/TRANG_THAI.md:12`)
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:171`)
-- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:186`)
-- 4. Việc còn mở (`docs/TRANG_THAI.md:492`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:511`)
+- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:5`)
+- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:12`)
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:19`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:178`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:193`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:499`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:518`)
 
 ## Kiểm trước khi merge
 
