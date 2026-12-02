@@ -2,12 +2,12 @@
 
 Cập nhật 02/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
-## Gộp nhánh giao diện desktop vào `main` (02/12/2026)
+## Đợt 02/12/2026: `c6ea1ff` lên máy chủ
 
 - Ngày 30/11, hai bản từ nhánh chưa nhập `main` đã được đưa lên: `327cdb8` (`feat/desktop-wide-layout`) lúc 13:24:53, rồi `d2cfc88` (`fix/desktop-layout-and-page-motion`) lúc 22:20:43. Ghi chép của lượt 22:20 nằm trên nhánh `docs/2026-11-30-khk-layout-motion-live`, chưa vào `main`.
-- `d2cfc88` sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang. Phản hồi đến muộn sau khi rời trang không thay nội dung trang mới. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
-- PR này gộp `d2cfc88` với `main` (đã có PR #112: 100dvh, thẻ nổi chỉ trên máy có chuột, câu báo xuất md). Bản gộp chờ duyệt đưa lên; bản quay về khi đó là `d2cfc88`.
-- Ngày 02/12, `/opt/khk/releases` chỉ còn 4 bản: `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e`. Các bản cũ hơn ghi ở bảng dưới không còn trên máy chủ.
+- PR #113 gộp `d2cfc88` với `main` (đã có PR #112: 100dvh, thẻ nổi chỉ trên máy có chuột, câu báo xuất md), để bản đưa lên không làm mất bố cục màn rộng. PR #114 sửa lỗi máy chủ: POST bị từ chối trước khi đọc thân (401, 404, 413, 415, 429) để thân lại trên kết nối keep-alive, làm yêu cầu kế tiếp hỏng (400 hoặc 501); nay máy chủ đóng kết nối trong trường hợp đó.
+- `main` @ `c6ea1ff` (#112 + #113 + #114) lên máy chủ lúc 23:22:09 ngày 02/12/2026. Bản quay về: `d2cfc88`.
+- Trước lượt này `/opt/khk/releases` chỉ còn 4 bản: `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e`. Các bản cũ hơn ghi ở bảng dưới không còn trên máy chủ. Nay thêm `c6ea1ff`, không xóa bản nào.
 
 ## 1. Bản đang chạy
 
@@ -15,11 +15,19 @@ Cập nhật 02/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `fix/desktop-layout-and-page-motion` @ `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (chưa nhập `main`; PR này gộp vào) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/d2cfc882590c7970e8095a4cf94745a7c354b5fa` |
-| Đưa lên lúc | 30/11/2026, 22:20:43. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
-| Bản giữ để quay lại (ghi trước 02/12, nhiều bản đã bị dọn) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+| Bản | `main` @ `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112, #113, #114) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` |
+| Đưa lên lúc | 02/12/2026, 23:22:09. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
+
+Bản `c6ea1ff` có bố cục desktop của `d2cfc88` cộng PR #112 và sửa keep-alive của PR #114. Quay về bản trước, sau khi được duyệt:
+
+```bash
+ln -sfn /opt/khk/releases/d2cfc882590c7970e8095a4cf94745a7c354b5fa /opt/khk/current && systemctl restart khk-web
+```
+
+`d2cfc88` sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang; phản hồi đến muộn sau khi rời trang không thay nội dung trang mới. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
 
 Bản `327cdb8` mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ xếp ba cột, lịch đặt chi tiết ngày bên cạnh và lá số chừa chỗ cho ngăn giải nghĩa. Bố cục nhúng giữ khung gọn.
 
@@ -28,7 +36,7 @@ Bản `327cdb8` mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ x�
 - SHA-256 gói `git archive` là `c7041523035027e2d74fdd6b5a14efc8eea9d7ed7930a4f011cfae2b2f62027e`. Máy chủ khớp checksum, đủ 6.246 tệp, qua kiểm niêm phong và nạp `server` bằng tài khoản `khk-web`.
 - Sau khi chuyển symlink và khởi động lại riêng `khk-web`, API xác thực lấy được danh sách môn, lịch tháng mẫu đủ 30 ngày và lá số mẫu đủ 12 cung. Trang chủ, bản nhúng và health trả `200` qua LAN/WAN. `wide.css` và `app.js` khớp byte với Git ở cả hai đường.
 
-Quay về bản trước của lượt này, sau khi được duyệt:
+Quay về bản trước của lượt `327cdb8`, sau khi được duyệt:
 
 ```bash
 ln -s /opt/khk/releases/9baebdb5f02282e7ac2a556d7374b2f57db7abc9 /opt/khk/current.rollback
@@ -178,6 +186,15 @@ Ranh giới không đổi: không phán, không đoán; không ghép lời sách
 ## 3. Kiểm tra đã chạy
 
 GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọi bước chạy tại máy, theo mục "Kiểm tra trước khi merge" của `README.md`.
+
+### Bản `c6ea1ff` (02/12/2026)
+
+- Trước khi gộp, trên máy nhà: 4 bước kiểm README đạt cho bản gộp #113 (1599 passed, 3 skipped) và cho #114 sau khi dựng lại trên `main` mới (1603 passed, 3 skipped; verify_source ok trước và sau; `artifact/` không đổi). Test mới `test_rejected_post_body_does_not_poison_keep_alive` (401, 429, 404, 415) trượt cả 4 trên mã cũ. Cây tệp của `c6ea1ff` trùng bản đã kiểm.
+- Trình duyệt trên máy nhà, mã `c6ea1ff`: 390, 1440, 1600 px, sáng và tối; trang chủ, Phong thủy (mở la bàn, 172° ra "Tọa Nhâm hướng Bính"), Văn khấn, Xem lá số, Lịch, Từ điển, Chọn ngày. Không cuộn ngang, không lỗi console; `wide.css` chỉ bật ở 1600.
+- Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `d2cfc88`, `khk-web` active. Đủ 6.339 tệp như Git, không tệp nào cho nhóm hay người khác ghi. Mã băm khớp Git: `fx.css`, `phong-thuy.css`, `style.css`, `van-khan.css`, `xuat-md.js`, `wide.css`, `index.html`, `app.js`, `server.py`. Nạp thử `server` bằng tài khoản `khk-web`: được.
+- Sau khi đưa lên (23:22:09): `khk-web` active, NRestarts 0, journal không có lỗi hay cảnh báo. `api/health` 200; không mã thì `api/mon`, `api/phong-thuy` trả 401. Có mã (không in ra): `toa_huong` 172 ra "Tọa Nhâm hướng Bính", `api/van-khan` list ra 20 lễ. Gửi liền POST sai mã và `GET /api/health` trên một kết nối: chỉ một câu 401 kèm `Connection: close`, không còn 400/501.
+- Qua `https://qhome.cloud/khk/`: `fx.css`, `phong-thuy.css`, `style.css`, `van-khan.css`, `xuat-md.js`, `wide.css` khớp Git. Trình duyệt 390 và 1600 px, sáng và tối: trang chủ hiện màn nhập mã, không cuộn ngang, không lỗi console; `wide.css` bật ở 1600. Thẻ Hôm nay (`hom-nay.html`) 200, hiện ngày và tứ trụ.
+- Chưa kiểm: điện thoại thật, Safari; các trang sau màn nhập mã qua Cloudflare (đã kiểm trên máy nhà với cùng mã).
 
 ### Bản `9baebdb` (29/11/2026)
 
@@ -480,12 +497,13 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
+| Nhánh tài liệu | `docs/2026-11-30-khk-layout-motion-live` (ghi chép lượt `d2cfc88` ngày 30/11) chưa vào `main`; phần chính đã chép vào tệp này |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
 Lỗi đã biết, không cần sửa (chủ nhà chọn để nguyên ngày 29/11/2026): khi mở trang chủ hoặc `hom-nay.html` qua Cloudflare, console của mỗi trang có hai lỗi CSP, do CSP chặn đoạn script Cloudflare chèn và `beacon.min.js`. Lỗi CSP khác hai lỗi này thì vẫn phải xem.
 
-Không còn thay đổi nào của web chờ đưa lên. PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+Không còn thay đổi nào của web chờ đưa lên. PR #112–#114 đã lên trong bản `c6ea1ff` (02/12/2026, 23:22), cùng bố cục desktop của `d2cfc88` (đã chạy từ 30/11/2026, 22:20). PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
