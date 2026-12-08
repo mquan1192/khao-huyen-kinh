@@ -86,7 +86,7 @@ const HELP = {
     "Hình bên trái là quẻ chủ (lúc đầu). Hình bên phải là quẻ biến (về sau).",
     "Vạch màu đỏ là vạch động: vạch này đổi nên quẻ chủ thành quẻ biến.",
     "Thể là người hỏi, Dụng là việc hỏi. Sách xét Thể và Dụng sinh hay khắc nhau.",
-    "Chạm chữ có gạch chân để xem nghĩa.",
+    "Chạm chữ có gạch chấm để xem nghĩa.",
   ]],
 };
 // Các môn còn lại là công cụ cho người đã quen.
@@ -131,7 +131,7 @@ const HELP_TAB = {
     "Chữ đậm là sao chính. Chữ nhỏ cạnh sao cho biết sao sáng hay tối ở ô đó: Miếu sáng nhất, Hãm tối nhất.",
     "Nhãn màu Lộc, Quyền, Khoa, Kỵ tính theo năm sinh. Nhãn viền đứt tính theo năm đang xem.",
     "Số cuối ô (như 5–14) là vận 10 năm theo tuổi. Nhãn ĐH là vận đang đi, TH là năm đang xem.",
-    "Chạm một ô để đọc giải thích của ô đó. Chạm chữ có gạch chân để xem nghĩa của chữ.",
+    "Chạm một ô để đọc giải thích của ô đó. Chạm chữ có gạch chấm để xem nghĩa của chữ.",
   ]],
   battu: ["Cách đọc Bát Tự", [
     "Bốn cột là năm, tháng, ngày, giờ sinh. Mỗi cột có 2 chữ Hán: chữ trên là can, chữ dưới là chi.",
@@ -302,7 +302,7 @@ document.addEventListener("keydown", (e) => {
   if (pcSheet && !document.querySelector(".gl-pop")) palaceClose();
 });
 
-// Gắn vào lưới lá số: chạm ô (không phải chạm chữ có gạch chân) thì mở hoặc đóng bảng của ô đó.
+// Gắn vào lưới lá số: chạm ô (không phải chạm chữ có gạch chấm) thì mở hoặc đóng bảng của ô đó.
 function palaceWire(grid, ctx) {
   grid.addEventListener("click", (e) => {
     const cell = e.target.closest(".cung[data-chi]");
@@ -348,7 +348,7 @@ function tuviTour(root, back) {
     [menh && menh.querySelector(".aux"), "Chữ thường bên dưới là sao phụ, đi kèm sao chính."],
     [menh && menh.querySelector(".cung-foot"), "Số như 5–14 là vận 10 năm theo tuổi. Ô có nhãn ĐH là vận đang đi, TH là năm đang xem."],
     [grid.querySelector(".center"), "Ô giữa ghi ngày sinh âm lịch và năm đang xem."],
-    [menh, "Chạm một ô bất kỳ để đọc giải thích của ô đó. Chạm chữ có gạch chân để xem nghĩa của chữ."],
+    [menh, "Chạm một ô bất kỳ để đọc giải thích của ô đó. Chạm chữ có gạch chấm để xem nghĩa của chữ."],
   ].filter(([el]) => el && el.textContent.trim());
   const text = h("p", { class: "tour-text", "aria-live": "polite" });
   const count = h("small", { class: "tour-count" });

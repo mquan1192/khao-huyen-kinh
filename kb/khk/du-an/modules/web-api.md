@@ -2,31 +2,31 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 76 · Dấu nguồn: `c5024bf96bfb` · State: current
+- Nguồn: `web/` · Số file: 76 · Dấu nguồn: `bad95425dcf2` · State: current
 
 ## Các mục của web/README.md
 
 - Chạy trên máy (`web/README.md:9`)
 - Cấu hình (biến môi trường) (`web/README.md:17`)
-- API (`web/README.md:35`)
-- Nhúng vào trang khác (`web/README.md:61`)
-- Chọn ngày dạng lịch (`web/README.md:73`)
-- Hướng nhà (Bát Trạch) (`web/README.md:100`)
-- Xuất file Markdown (`xuat_md.py`, `static/xuat-md.js`) (`web/README.md:104`)
-- Lịch vạn niên (`web/README.md:114`)
-- Chú giải ⓘ và Từ điển (`web/README.md:131`)
-- Hướng dẫn cho người mới (`static/huong-dan.js`) (`web/README.md:139`)
-- Chữ Hán: chạm để xem âm và nghĩa (`web/README.md:164`)
-- Lá số: chế độ Gọn và Đủ sao (`web/README.md:176`)
-- Lá số: Khôi, Việt, Hỏa, Linh có dấu ° (`web/README.md:180`)
-- Mật mã gia đình 6 số (`web/README.md:184`)
-- Phòng vệ trước tấn công từ ngoài (`web/README.md:188`)
-- Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:204`)
-  - Bố cục desktop từ 1.500 CSS px (`web/README.md:214`)
-- Đưa cho cả nhà dùng (`web/README.md:230`)
-- Gắn vào dashboard qhome.cloud (`web/README.md:238`)
-- Kiểm tra (`web/README.md:242`)
-- Trang "Về KHK" (`#ve-khk`) (`web/README.md:250`)
+- API (`web/README.md:41`)
+- Nhúng vào trang khác (`web/README.md:67`)
+- Chọn ngày dạng lịch (`web/README.md:79`)
+- Hướng nhà (Bát Trạch) (`web/README.md:106`)
+- Xuất file Markdown (`xuat_md.py`, `static/xuat-md.js`) (`web/README.md:110`)
+- Lịch vạn niên (`web/README.md:120`)
+- Chú giải ⓘ và Từ điển (`web/README.md:137`)
+- Hướng dẫn cho người mới (`static/huong-dan.js`) (`web/README.md:145`)
+- Chữ Hán: chạm để xem âm và nghĩa (`web/README.md:170`)
+- Lá số: chế độ Gọn và Đủ sao (`web/README.md:182`)
+- Lá số: Khôi, Việt, Hỏa, Linh có dấu ° (`web/README.md:186`)
+- Mật mã gia đình 6 số (`web/README.md:190`)
+- Phòng vệ trước tấn công từ ngoài (`web/README.md:194`)
+- Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:210`)
+  - Bố cục desktop từ 1.500 CSS px (`web/README.md:220`)
+- Đưa cho cả nhà dùng (`web/README.md:236`)
+- Gắn vào dashboard qhome.cloud (`web/README.md:244`)
+- Kiểm tra (`web/README.md:248`)
+- Trang "Về KHK" (`#ve-khk`) (`web/README.md:256`)
 
 ## Đường dẫn API thấy trong `web/server.py` (5)
 
