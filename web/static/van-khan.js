@@ -170,6 +170,7 @@ function vkhView(r) {
       if (dir && window.khkChuyen) window.khkChuyen.the(body, dir); // phần mới hiện dần, trượt theo hướng thẻ
     } }, t));
   vkhTabs(tabs);
+  tabKeys(tabs);
   vkhDraw(body, r);
   return h("section", { class: "vkh vkh-one" },
     h("div", { class: "vkh-head" }, back),
@@ -192,6 +193,7 @@ const vkhHint = (k) => ({ tin_chu: "Nguyễn Văn A", dia_chi: "Phường, quậ
 
 function vkhTabs(tabs) {
   for (const b of tabs.children) b.setAttribute("aria-selected", String(b.dataset.key === vkhTab));
+  tabSync(tabs);
 }
 
 function vkhDraw(body, r) {
