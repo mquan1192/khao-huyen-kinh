@@ -54,7 +54,7 @@ async function vkhHome() {
     for (const b of pills.children) b.setAttribute("aria-pressed", String(b.dataset.key === vkhNhom));
     list.replaceChildren(...r.le.filter((x) => x.nhom === vkhNhom).map((x) =>
       h("button", { type: "button", class: "vkh-le", onclick: () => vkhOpen(x.id) },
-        h("strong", { class: "serif" }, x.ten), h("small", {}, x.khi), h("span", { class: "vkh-go", "aria-hidden": "true" }, "›"))));
+        h("strong", { class: "serif" }, x.ten), h("small", {}, vkhNoCite(x.khi)), h("span", { class: "vkh-go", "aria-hidden": "true" }, "›"))));
   };
   for (const g of r.nhom) pills.append(h("button", { type: "button", class: "vkh-pill", "data-key": g.key, onclick: () => { vkhNhom = g.key; draw(); } }, g.ten));
   draw();
@@ -88,11 +88,12 @@ function vkhPlain(text) {
   return text.replace(/\{([a-z_]+)\}/g, (_, k) => vkhGet(k).trim() || "……");
 }
 
-// Bỏ mã nguồn kiểu "(vne_tao)" ở file tải về và bản in: đã có danh sách nguồn riêng.
-const vkhNoCite = (t) => t.replace(/\s*\((?:[a-z]+_[a-z_]+(?:,\s*)?)+\)/g, "");
+// Bỏ mã nguồn kiểu "(vne_tao)", "(vnn_r7, plo_m1)" ở mọi chỗ người đọc thấy: đã có danh sách nguồn riêng.
+// Một món có thể là {"tên mâm": "các món"} (mùng Một Tết): ghi thành "tên mâm: các món".
+const vkhNoCite = (t) => (t && typeof t === "object" ? Object.entries(t).map(([k, v]) => `${k}: ${v}`).join("; ") : String(t ?? "")).replace(/\s*\((?:[a-z0-9]+_[a-z0-9_]+(?:,\s*)?)+\)/g, "");
 
 function vkhMd(r) {
-  const L = [`# ${r.ten}`, "", `Ngày cúng: ${r.ngay.duong.split("-").reverse().join("/")} dương lịch. ${vkhAm(r)}.`, "", r.khi_cung, ""];
+  const L = [`# ${r.ten}`, "", `Ngày cúng: ${r.ngay.duong.split("-").reverse().join("/")} dương lịch. ${vkhAm(r)}.`, "", vkhNoCite(r.khi_cung), ""];
   for (const s of r.bai_khan) {
     L.push(`## ${s.ten}`, "");
     if (s.noi_khan) L.push(`*${s.noi_khan}*`, "");
@@ -174,7 +175,7 @@ function vkhView(r) {
     h("div", { class: "vkh-head" }, back),
     h("div", { class: "card vkh-top" },
       h("h2", { class: "serif" }, r.ten),
-      h("p", { class: "vkh-khi" }, r.khi_cung),
+      h("p", { class: "vkh-khi" }, vkhNoCite(r.khi_cung)),
       h("div", { class: "vkh-when" }, h("div", { class: "row" }, h("span", { class: "lbl" }, "Ngày cúng"), date), h("p", { class: "vkh-am" }, vkhAm(r))),
       r.truong.length ? fields : null,
       r.truong.length ? h("small", { class: "hint" }, "Tên và địa chỉ chỉ lưu trên máy này, không gửi đi.") : null,
@@ -197,13 +198,13 @@ function vkhDraw(body, r) {
   if (vkhTab === "sam") {
     const s = r.sam_le;
     body.replaceChildren(h("div", { class: "card vkh-sam" },
-      h("ul", { class: "vkh-ul" }, (s.chung || []).map((x) => h("li", {}, x))),
-      s.nam ? h("div", { class: "vkh-mien nam" }, h("h3", {}, VKH_MIEN.nam), h("ul", { class: "vkh-ul" }, s.nam.map((x) => h("li", {}, x)))) : null,
-      ...["bac", "trung"].filter((k) => s[k]).map((k) => h("details", { class: "vkh-mien" }, h("summary", {}, VKH_MIEN[k]), h("ul", { class: "vkh-ul" }, s[k].map((x) => h("li", {}, x)))))));
+      h("ul", { class: "vkh-ul" }, (s.chung || []).map((x) => h("li", {}, vkhNoCite(x)))),
+      s.nam ? h("div", { class: "vkh-mien nam" }, h("h3", {}, VKH_MIEN.nam), h("ul", { class: "vkh-ul" }, s.nam.map((x) => h("li", {}, vkhNoCite(x))))) : null,
+      ...["bac", "trung"].filter((k) => s[k]).map((k) => h("details", { class: "vkh-mien" }, h("summary", {}, VKH_MIEN[k]), h("ul", { class: "vkh-ul" }, s[k].map((x) => h("li", {}, vkhNoCite(x))))))));
     return;
   }
   if (vkhTab === "trinh") {
-    body.replaceChildren(h("div", { class: "card" }, h("ol", { class: "vkh-ol" }, r.trinh_tu.map((x) => h("li", {}, x)))));
+    body.replaceChildren(h("div", { class: "card" }, h("ol", { class: "vkh-ol" }, r.trinh_tu.map((x) => h("li", {}, vkhNoCite(x))))));
     return;
   }
   body.replaceChildren(...r.bai_khan.map((s) => h("article", { class: "card vkh-bai" },
@@ -218,8 +219,8 @@ function vkhMore(r) {
   const di = r.di_ban || [];
   return h("div", { class: "vkh-more" },
     (r.ghi_chu || []).length || di.length ? h("details", { class: "card vkh-det" }, h("summary", {}, "Ghi chú và chỗ các bản khác nhau"),
-      (r.ghi_chu || []).length ? h("ul", { class: "vkh-ul" }, r.ghi_chu.map((x) => h("li", {}, x))) : null,
-      di.length ? h("dl", { class: "vkh-di" }, di.map((x) => [h("dt", {}, x.muc), h("dd", {}, x.ghi)])) : null) : null,
+      (r.ghi_chu || []).length ? h("ul", { class: "vkh-ul" }, r.ghi_chu.map((x) => h("li", {}, vkhNoCite(x)))) : null,
+      di.length ? h("dl", { class: "vkh-di" }, di.map((x) => [h("dt", {}, x.muc), h("dd", {}, vkhNoCite(x.ghi))])) : null) : null,
     h("details", { class: "card vkh-det" }, h("summary", {}, `Nguồn (${r.nguon.length})`),
       h("ul", { class: "vkh-ul vkh-src" }, r.nguon.map((n) => h("li", {}, n.url ? h("a", { href: n.url, target: "_blank", rel: "noopener noreferrer" }, n.ten, " ↗") : n.ten)))));
 }

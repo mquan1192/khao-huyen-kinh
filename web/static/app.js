@@ -114,7 +114,8 @@ function dateBox(o) {
 
 // ---------- khai báo form từng môn ----------
 const TIME_HINT = "giờ địa phương";
-const thisYear = new Date().getFullYear();
+// K-01: functions, so a page left open overnight still shows the current time and year.
+const thisYear = () => new Date().getFullYear();
 const LATE_ZI = { name: "late_zi_rule", label: "Sinh 23:00–23:59 thì", type: "select", late: true, options: [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]] };
 const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5", adv: true };
 
@@ -144,7 +145,7 @@ const FORMS = {
   ],
   "luc-hao": [
     { name: "question", label: "Việc muốn xem", required: true },
-    { name: "cast_time", label: "Lúc gieo quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr() },
+    { name: "cast_time", label: "Lúc gieo quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr },
     { name: "lines", label: "Sáu hào, từ hào sơ (dưới) lên", placeholder: "7,8,9,7,6,8", hint: "6 lão âm động, 7 thiếu dương, 8 thiếu âm, 9 lão dương động", required: true },
     { name: "useful", label: "Dụng thần", type: "select", options: [["", "(chưa chọn)"], ["父母", "Phụ Mẫu 父母"], ["兄弟", "Huynh Đệ 兄弟"], ["官鬼", "Quan Quỷ 官鬼"], ["妻財", "Thê Tài 妻財"], ["子孫", "Tử Tôn 子孫"]] },
     UTC,
@@ -152,7 +153,7 @@ const FORMS = {
   "mai-hoa": [
     { name: "question", label: "Việc muốn xem", required: true },
     { name: "method", label: "Cách khởi quẻ", type: "select", options: [["time", "Theo năm tháng ngày giờ"], ["numbers", "Theo số đếm"]] },
-    { name: "cast_time", label: "Lúc khởi quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr() },
+    { name: "cast_time", label: "Lúc khởi quẻ", placeholder: "2026-11-22 09:30", hint: TIME_HINT, value: nowStr },
     { name: "numbers", label: "Số đếm (nếu khởi theo số)", placeholder: "5 hoặc 5,8", hint: "một số thì ghép với giờ" },
     UTC,
   ],
@@ -165,7 +166,7 @@ const FORMS = {
   ],
   "tam-thuc": [
     { name: "system", label: "Thức", type: "select", options: [["qimen", "Kỳ Môn Độn Giáp"], ["taiyi", "Thái Ất (tuế kế)"], ["qizheng", "Thất Chính Tứ Dư"]] },
-    { name: "time", label: "Thời điểm (Kỳ Môn, Thất Chính)", placeholder: "2026-11-22 09:30", value: nowStr() },
+    { name: "time", label: "Thời điểm (Kỳ Môn, Thất Chính)", placeholder: "2026-11-22 09:30", value: nowStr },
     { name: "year", label: "Năm (Thái Ất)", type: "number", value: thisYear },
     UTC,
   ],
@@ -255,7 +256,10 @@ async function api(path, body, format) {
   if (t) headers["Authorization"] = `Bearer ${t}`;
   const opt = { headers, method: body === undefined ? "GET" : "POST" };
   if (body !== undefined) { headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
-  const res = await fetch(url, opt);
+  let res;
+  try { res = await fetch(url, opt); } catch {
+    return { ok: false, error: { code: "NETWORK", message: "không kết nối được máy chủ. Kiểm tra mạng rồi thử lại" } };
+  }
   let data;
   try { data = await res.json(); } catch { data = { ok: false, error: { code: `HTTP_${res.status}`, message: res.statusText } }; }
   if (res.status === 401) showAuth();
@@ -340,9 +344,15 @@ function setupPin() {
       setTimeout(() => location.reload(), 650); // đủ lâu để thấy vòng sáng mở khóa
       return;
     }
+    if (!res || res.status >= 500) {
+      // Mật mã chưa được kiểm tra: giữ nguyên các số đã gõ để thử lại.
+      msg.textContent = res ? "Máy chủ đang lỗi. Thử lại sau ít phút." : "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.";
+      input.focus();
+      return;
+    }
     let code = "";
     try { code = ((await res.json()).error || {}).message || ""; } catch { /* bỏ qua */ }
-    msg.textContent = res && res.status === 429 && code ? `${cap(code)}.` : "Sai mật mã.";
+    msg.textContent = res.status === 429 && code ? `${cap(code)}.` : "Sai mật mã.";
     input.value = ""; paint();
     form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     input.focus();
@@ -464,18 +474,19 @@ function watchLateZi(form) {
 
 function field(f) {
   const id = `f-${f.name}`;
+  const value = typeof f.value === "function" ? f.value() : f.value;
   let input;
   if (f.type === "date" || f.type === "datetime") {
     // Ô ngày dùng chung; nhãn không bọc ô (một nhãn chỉ gắn được một ô nhập).
     return h("div", { class: "row" }, h("span", { class: "lbl" }, f.label),
-      dateBox({ name: f.name, time: f.type === "datetime", required: f.required, label: f.label, value: f.value }),
+      dateBox({ name: f.name, time: f.type === "datetime", required: f.required, label: f.label, value }),
       f.hint ? h("small", { class: "hint" }, f.hint) : null);
   }
   if (f.type === "select") input = h("select", { id, name: f.name }, f.options.map(([v, t]) => h("option", { value: v }, t)));
   else if (f.type === "textarea") input = h("textarea", { id, name: f.name, rows: 4, placeholder: f.placeholder });
   else if (f.type === "checkbox") input = h("input", { id, name: f.name, type: "checkbox" });
   else input = h("input", { id, name: f.name, type: f.type || "text", placeholder: f.placeholder, step: f.step, required: f.required });
-  if (f.value !== undefined && f.type !== "checkbox") input.value = f.value;
+  if (value !== undefined && f.type !== "checkbox") input.value = value;
   return h("label", { class: f.type === "checkbox" ? "row check" : "row", for: id },
     h("span", {}, f.label), input, f.hint ? h("small", { class: "hint" }, f.hint) : null);
 }
@@ -943,7 +954,7 @@ function showLaSo() {
       h("select", { name: "late" }, [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]].map(([v, t]) => h("option", { value: v }, t)))),
     h("details", { class: "adv" }, h("summary", {}, "⚙ Tùy chọn"),
       h("div", { class: "adv-grid" },
-        h("label", { class: "row" }, h("span", {}, "Năm xem"), h("input", { name: "qy", type: "number", value: thisYear })),
+        h("label", { class: "row" }, h("span", {}, "Năm xem"), h("input", { name: "qy", type: "number", value: thisYear() })),
         h("label", { class: "row" }, h("span", {}, "Múi giờ (UTC+)"), h("input", { name: "utc", type: "number", step: "0.5", value: 7 })))),
     h("div", { class: "actions" }, h("button", { type: "submit" }, "Xem lá số")));
   const late = form.querySelector('[name="late"]');
@@ -967,7 +978,7 @@ async function submitLaSo() {
   const inp = { cal: f.querySelector('[name="cal"]:checked').value, d: Number(v("d").value), m: Number(v("m").value), y: Number(v("y").value),
     leap: v("leap").checked, t: v("t").value, g: f.querySelector('[name="g"]:checked').value };
   store.set(LASO_KEY, JSON.stringify(inp));
-  const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear, utc_offset: Number(v("utc").value) || 7 };
+  const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear(), utc_offset: Number(v("utc").value) || 7 };
   if (v("late").value) base.late_zi_rule = v("late").value;
   const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true, vn_stars: true };
   const box = $("result");

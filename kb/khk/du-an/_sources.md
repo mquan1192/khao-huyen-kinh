@@ -140,13 +140,13 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/deploy/khk-web.service` | 1492 | `8d9b6c575ec6` | `modules/web-api.md` | current |
 | `web/han_viet.py` | 4352 | `9d8d0719f12f` | `modules/web-api.md` | current |
 | `web/hom_nay.py` | 8067 | `4953ec5b49f4` | `modules/web-api.md` | current |
-| `web/khk_api.py` | 7770 | `bf375ce4cbf3` | `modules/web-api.md` | current |
+| `web/khk_api.py` | 8057 | `c6c6b88a259f` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8175 | `bc7846ef7743` | `modules/so-nguon.md`, `modules/web-api.md` | current |
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 26531 | `96f849a119db` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 65934 | `8970ff8567e6` | `modules/web-api.md` | current |
+| `web/static/app.js` | 66584 | `39bf7dd062c9` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
 | `web/static/chon-ngay.js` | 23100 | `279087eb9d02` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.css` | 8441 | `8efe38f37569` | `modules/web-api.md` | current |
@@ -182,7 +182,7 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/style.css` | 56685 | `bb85545720fc` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7231 | `fee2b7b48e31` | `modules/web-api.md` | current |
-| `web/static/van-khan.js` | 13630 | `d40da87d3f6c` | `modules/web-api.md` | current |
+| `web/static/van-khan.js` | 13978 | `b30c453f980c` | `modules/web-api.md` | current |
 | `web/static/ve-khk.css` | 5892 | `ddc2dc49b809` | `modules/web-api.md` | current |
 | `web/static/ve-khk.js` | 7427 | `8644725144b4` | `modules/web-api.md` | current |
 | `web/static/wide.css` | 2417 | `3a8ed37d6730` | `modules/web-api.md` | current |
@@ -200,9 +200,9 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
 | `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |
-| `web/tests/test_server.py` | 16705 | `42b2c367c381` | `modules/web-api.md` | current |
+| `web/tests/test_server.py` | 17578 | `aadad9f33113` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
-| `web/tests/test_van_khan_web.py` | 3576 | `b1354f3478f0` | `modules/web-api.md` | current |
+| `web/tests/test_van_khan_web.py` | 5361 | `9cfd43fe93be` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `faa091095304` | `modules/web-api.md` | current |
 | `web/tests/test_xuat_md.py` | 7240 | `acf10a1f9902` | `modules/web-api.md` | current |
 | `web/tools/gen_nguon.py` | 6136 | `f56a03553574` | `modules/web-api.md` | current |

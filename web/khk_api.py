@@ -134,7 +134,7 @@ def run_mon(key: str, payload: Any, fmt: str = "json", timeout: float = DEFAULT_
     try:
         result = json.loads(out)
     except json.JSONDecodeError:
-        raise ApiError(500, "CLI_FAILED", _tail(proc.stderr) or "CLI không trả JSON")
+        raise ApiError(500, "CLI_FAILED", _tail(proc.stderr))
     if not isinstance(result, dict):
         raise ApiError(500, "CLI_FAILED", "CLI trả JSON không phải object")
     result.setdefault("ok", proc.returncode == 0)
@@ -156,7 +156,15 @@ def release() -> str:
         return "unknown"
 
 
+CLI_FAILED_MESSAGE = "phần tính toán gặp lỗi; thử lại sau, nếu vẫn lỗi thì báo người quản trị"
+
+
 def _tail(text: str, n: int = 600) -> str:
-    """Chỉ trả đoạn cuối stderr (traceback), không kèm dữ liệu đầu vào."""
+    """Ghi đoạn cuối stderr vào log máy chủ (journal); trình duyệt chỉ nhận câu cố định (K-05).
+
+    Traceback lộ đường dẫn và mã nguồn trên host, nên không gửi ra ngoài.
+    """
     text = (text or "").strip()
-    return text[-n:] if text else "CLI lỗi không rõ"
+    if text:
+        print(f"khk_api: CLI lỗi: {text[-n:]}", file=sys.stderr, flush=True)
+    return CLI_FAILED_MESSAGE
