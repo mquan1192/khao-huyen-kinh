@@ -1,6 +1,23 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 03/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 08/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review)
+
+- Review 08/12 bằng ai-skills 2.2.0 (báo cáo và kế hoạch ở repo qhome-homepage: `docs/audits/2026-12-08-review-homepage-khk-chung-khoan.md`, `docs/plans/2026-12-08-sua-sau-review.md`). Anh duyệt "Deploy all 7 PRs".
+- PR #118 (R1-KHK):
+  - giờ và năm mặc định lấy lúc mở form;
+  - mất mạng thì báo lỗi `NETWORK`, không quay mãi;
+  - màn mật mã tách lỗi mạng, máy chủ lỗi và sai mã;
+  - Văn khấn bỏ mã nguồn có chữ số ở mọi chỗ; món "Mâm cỗ…" của mùng 1 Tết hiện thành chữ (trước là "[object Object]", làm hỏng .md và bản in);
+  - CLI lỗi chỉ trả câu cố định, traceback vào log.
+- PR #119 (R4-DOC): README đủ 6 biến cấu hình, menu 9 mục; thống nhất cách gọi "gạch chấm". `kb/` sinh lại sau khi gộp hai PR.
+- Kiểm: 4 bước README trên `main` sau khi gộp (1610 passed, 3 skipped, `verify_source` ok trước và sau, `artifact/` sạch). Playwright với server trên máy (giờ +3 giờ 10 phút đúng, chặn mạng có câu báo, Văn khấn không còn mã nguồn, tải .md mùng 1 Tết được). Sau deploy: màn mật mã live, chặn mạng ngay trong trình duyệt nên không có lần nhập sai nào tới máy chủ; báo đúng hai loại lỗi và giữ số đã gõ.
+- `main` @ `372ed6b` lên máy chủ lúc 23:25:52 ngày 08/12/2026:
+  - `git archive` (sha256 `6395a56b…`), 6342 tệp, `verify_source` ok, nạp `server` bằng `khk-web`;
+  - chuyển `/opt/khk/current`, chỉ khởi động lại `khk-web`;
+  - `/api/health` ok; `app.js`, `van-khan.js`, `index.html` qua `https://qhome.cloud/khk/` khớp repo.
+- Bản quay về: `44a4959`. `/opt/khk/releases` nay có 7 bản, không xóa bản nào. Đĩa LXC: `rw`, dùng 17%.
 
 ## Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm)
 
@@ -22,17 +39,19 @@ Cập nhật 03/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, trên nền `c6ea1ff`) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` |
-| Đưa lên lúc | 03/12/2026, 00:36. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, trên nền `44a4959`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` |
+| Đưa lên lúc | 08/12/2026, 23:25. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `44a4959` là `c6ea1ff` cộng PR #116 (mở kho tàng, chuyển trang êm). Quay về bản trước, sau khi được duyệt:
+Bản `372ed6b` là `44a4959` cộng PR #118 và #119 (sửa lỗi sau review). Quay về bản trước, sau khi được duyệt:
 
 ```bash
-ln -sfn /opt/khk/releases/c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e /opt/khk/current && systemctl restart khk-web
 ```
+
+Bản `44a4959` là `c6ea1ff` cộng PR #116 (mở kho tàng, chuyển trang êm); quay về `c6ea1ff` thì thay SHA trong lệnh trên.
 
 `d2cfc88` sửa biểu mẫu lệch trái, cụm ngày chồng lên ô hoặc nút bên cạnh, và hiệu ứng chuyển trang; phản hồi đến muộn sau khi rời trang không thay nội dung trang mới. Lệnh kiểm lại nằm trong [Bố cục desktop](../web/README.md#bố-cục-desktop-từ-1500-css-px).
 
