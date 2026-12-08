@@ -701,7 +701,7 @@ function glossText(el) {
   return "";
 }
 // Mọi chỗ thuật ngữ đều chạm thẳng vào chữ (gạch chấm mảnh bên dưới), không còn nút "i" riêng.
-// Đoạn văn có data-gloss-scan: tự tìm thuật ngữ trong câu và gạch chân lần xuất hiện đầu của mỗi thuật ngữ.
+// Đoạn văn có data-gloss-scan: tự tìm thuật ngữ trong câu và gạch chấm lần xuất hiện đầu của mỗi thuật ngữ.
 const GLOSS_DENSE = ".tuvi, .pillars, .qimen, .cn-grid, .lv-grid, .hex, .pt-ring, .pt-nien";
 let GLOSS_RE = null;
 function glossRe() {
