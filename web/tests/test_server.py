@@ -322,3 +322,20 @@ def test_rejected_post_body_does_not_poison_keep_alive(case):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_cli_failure_hides_traceback(capsys):
+    """K-05: trình duyệt chỉ nhận câu cố định; traceback chỉ vào log máy chủ."""
+    import khk_api
+    msg = khk_api._tail('Traceback (most recent call last):\n  File "/opt/khk/x.py", line 3\nValueError: boom')
+    assert msg == khk_api.CLI_FAILED_MESSAGE
+    assert "Traceback" not in msg and "/opt/khk" not in msg
+    assert "ValueError: boom" in capsys.readouterr().err
+
+
+def test_form_time_defaults_read_when_form_opens():
+    """K-01: giờ và năm mặc định là hàm, field() gọi lúc dựng form."""
+    src = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf-8")
+    assert "value: nowStr()" not in src and src.count("value: nowStr }") == 3
+    assert "const thisYear = () =>" in src
+    assert 'typeof f.value === "function" ? f.value() : f.value' in src
