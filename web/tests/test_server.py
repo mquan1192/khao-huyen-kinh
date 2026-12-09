@@ -339,3 +339,50 @@ def test_form_time_defaults_read_when_form_opens():
     assert "value: nowStr()" not in src and src.count("value: nowStr }") == 3
     assert "const thisYear = () =>" in src
     assert 'typeof f.value === "function" ? f.value() : f.value' in src
+
+
+@pytest.mark.parametrize("key", ["tu-vi", "bat-tu", "van-menh"])
+@pytest.mark.parametrize("year", [99999, 1899, 2101, -5, 2100.5])
+def test_query_year_range(key, year):
+    """K-06: Năm xem ngoài 1900–2100 bị chặn trước khi gọi CLI (CLI báo nửa tiếng Anh), câu báo tiếng Việt."""
+    with pytest.raises(A.ApiError) as e:
+        A.run_mon(key, {**A.MON[key].vi_du, "query_year": year})
+    assert (e.value.status, e.value.code, e.value.message) == (422, "QUERY_YEAR_OUT_OF_RANGE", "năm xem phải từ 1900 đến 2100")
+
+
+def test_query_year_range_over_http(base):
+    """Qua HTTP: ngoài khoảng ra 422 kèm câu tiếng Việt; hai đầu khoảng vẫn tính được (Bát Tự không vướng năm sinh)."""
+    s, _, d = jreq(f"{base}/api/tu-vi", {**A.MON["tu-vi"].vi_du, "query_year": 99999})
+    assert s == 422 and d == {"ok": False, "error": {"code": "QUERY_YEAR_OUT_OF_RANGE", "message": "năm xem phải từ 1900 đến 2100"}, "ask_user": []}
+    for year in (1900, 2100):
+        s, _, d = jreq(f"{base}/api/bat-tu", {**A.MON["bat-tu"].vi_du, "query_year": year})
+        assert s == 200 and d["ok"], d
+
+
+def test_query_year_range_in_form():
+    """K-06: ô Năm xem (ba form môn và trang Xem lá số) có min/max và câu báo tiếng Việt."""
+    src = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf-8")
+    assert "const YEAR_MIN = 1900, YEAR_MAX = 2100;" in src
+    assert (A.QUERY_YEAR_MIN, A.QUERY_YEAR_MAX) == (1900, 2100)
+    assert src.count('label: "Năm xem", type: "number", value: thisYear, year: true }') == 3
+    assert 'limitYear(h("input", { name: "qy"' in src
+    assert "`Năm xem phải từ ${YEAR_MIN} đến ${YEAR_MAX}.`" in src
+
+
+def test_beginner_wording():
+    """K-07..K-10: chân trang ẩn ở màn mật mã; hướng dẫn tả đúng nút cỡ chữ; nút Chọn ngày khác ô "Xem lịch";
+    trang Mai Hoa không hiện chữ kỹ thuật; mã lỗi không in ra."""
+    static = Path(__file__).resolve().parents[1] / "static"
+    app = (static / "app.js").read_text(encoding="utf-8")
+    html = (static / "index.html").read_text(encoding="utf-8")
+    cn = (static / "chon-ngay.js").read_text(encoding="utf-8")
+    guide = (static / "huong-dan.js").read_text(encoding="utf-8")
+    assert '$("foot").hidden = true;' in app and '$("foot").hidden = false;' in app
+    assert "<b>Aa</b>" not in html and "bấm chữ <b>A</b> lớn hơn ở góc trên" in html
+    assert 'aria-label="Chữ to"' in html
+    assert '"Tìm ngày hợp")' in cn and '"Xem lịch")' not in cn
+    assert "bấm Tìm ngày hợp" in guide and "bấm Xem lịch" not in guide
+    assert 'const BEGINNER = new Set(["mai-hoa"]);' in app
+    assert 'BEGINNER.has(mon.key) ? null : h("label", { class: "row" }, h("span", {}, "Thêm trường JSON")' in app
+    assert 'BEGINNER.has(mon.key) ? "" : rawJson(r, false)' in app
+    assert "h(\"small\", {}, e.code" not in app

@@ -133,6 +133,17 @@ function dateBox(o) {
 const TIME_HINT = "giờ địa phương";
 // K-01: functions, so a page left open overnight still shows the current time and year.
 const thisYear = () => new Date().getFullYear();
+// K-06: Năm xem trong 1900–2100 (máy chủ cũng chặn, web/khk_api.py). Báo bằng câu tiếng Việt;
+// ô nằm trong phần "⚙ Tùy chọn" đang gập thì mở ra để trình duyệt trỏ được tới ô.
+const YEAR_MIN = 1900, YEAR_MAX = 2100;
+function limitYear(input) {
+  input.min = YEAR_MIN; input.max = YEAR_MAX; input.inputMode = "numeric";
+  const check = () => { const v = input.validity; input.setCustomValidity(v.rangeOverflow || v.rangeUnderflow || v.stepMismatch || v.badInput ? `Năm xem phải từ ${YEAR_MIN} đến ${YEAR_MAX}.` : ""); };
+  input.addEventListener("input", check);
+  input.addEventListener("invalid", () => { const d = input.closest("details"); if (d) d.open = true; });
+  check();
+  return input;
+}
 const LATE_ZI = { name: "late_zi_rule", label: "Sinh 23:00–23:59 thì", type: "select", late: true, options: [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]] };
 const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5", adv: true };
 
@@ -142,7 +153,7 @@ const FORMS = {
     { name: "birth_time", label: "Ngày giờ sinh", type: "datetime", hint: TIME_HINT, required: true },
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
-    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear, year: true },
     { name: "secondary_aux_profiles", label: "An Khôi, Việt, Hỏa, Linh (dị bản °)", type: "checkbox" },
     { name: "vn_stars", label: "Thêm sao theo sách Việt (ᵛ)", type: "checkbox" },
     LATE_ZI, UTC,
@@ -150,7 +161,7 @@ const FORMS = {
   "bat-tu": [
     { name: "birth_time", label: "Ngày giờ sinh (dương lịch)", type: "datetime", hint: TIME_HINT, required: true },
     { name: "sex", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
-    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear, year: true },
     LATE_ZI, UTC,
   ],
   "lich": [
@@ -193,7 +204,7 @@ const FORMS = {
     { name: "birth_time", label: "Ngày giờ sinh", type: "datetime", hint: TIME_HINT, required: true },
     { name: "is_leap_month", label: "Tháng nhuận (âm lịch)", type: "checkbox" },
     { name: "gender", label: "Giới tính", type: "select", options: [["nam", "Nam"], ["nữ", "Nữ"]] },
-    { name: "query_year", label: "Năm xem", type: "number", value: thisYear },
+    { name: "query_year", label: "Năm xem", type: "number", value: thisYear, year: true },
     { name: "journal", label: "Nhật ký sự kiện", type: "textarea", placeholder: "2015-09-01 | Đổi việc\n2019-03-20 | Chuyển nhà", hint: "mỗi dòng: ngày | việc. Chỉ gửi kèm lần tính này, máy chủ không lưu." },
     LATE_ZI, UTC,
   ],
@@ -202,6 +213,8 @@ const FORMS = {
 const TEXT_FORMAT = { "van-menh": "md" };
 // Lục Hào, Mai Hoa: vẽ quẻ từ JSON, kèm bản văn bản CLI dựng sẵn bên dưới
 const WITH_TEXT = { "luc-hao": "text", "mai-hoa": "text" };
+// K-10: trang mở từ trang chủ cho người mới (ô "Hỏi một việc"): không hiện ô "Thêm trường JSON" và phần "Dữ liệu JSON".
+const BEGINNER = new Set(["mai-hoa"]);
 const GLYPH = { "tu-vi": "紫微", "bat-tu": "八字", "lich": "節氣", "luc-hao": "六爻", "mai-hoa": "梅花", "trach-nhat": "擇日", "tam-thuc": "三式", "van-menh": "命書" };
 
 // ---------- giao diện: ba nút riêng Sáng / Tối / Tự động, chạm nút nào là chọn nút đó ----------
@@ -304,6 +317,7 @@ async function boot() {
 // Dựng menu và trang đầu. Gọi từ boot, hoặc ngay sau khi nhập đúng mật mã (màn mở kho, không tải lại trang).
 function startApp(mon) {
   MON = mon;
+  $("foot").hidden = false;
   const nav = $("nav");
   // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
   nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#van-khan", "data-key": "van-khan" }, "Văn khấn"), h("a", { href: "#phong-thuy", "data-key": "phong-thuy" }, "Phong thủy"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
@@ -322,6 +336,7 @@ function startApp(mon) {
 
 function showAuth(msg) {
   $("auth").hidden = false; $("panel").hidden = true; $("home").hidden = true; $("nav").hidden = true;
+  $("foot").hidden = true; // K-07: chân trang có link "Về KHK", chưa mở khóa thì bấm không đi đâu
   if (msg) $("auth-msg").textContent = msg;
   setTimeout(() => $("auth-token").focus(), 50);
 }
@@ -463,7 +478,7 @@ function buildForm(mon) {
   form.append(
     h("details", { class: "adv" }, h("summary", {}, "⚙ Tùy chọn"),
       h("div", { class: "adv-grid" }, fields.filter((x) => x.adv).map(field)),
-      h("label", { class: "row" }, h("span", {}, "Thêm trường JSON"),
+      BEGINNER.has(mon.key) ? null : h("label", { class: "row" }, h("span", {}, "Thêm trường JSON"),
         h("textarea", { name: "__extra", rows: 3, placeholder: '{"birth_time_uncertainty_minutes": 30}' }),
         h("small", { class: "hint" }, "Ghi đè lên form. Tên trường xem trong SKILL.md của từng môn."))),
     h("div", { class: "actions" },
@@ -504,6 +519,7 @@ function field(f) {
   else if (f.type === "checkbox") input = h("input", { id, name: f.name, type: "checkbox" });
   else input = h("input", { id, name: f.name, type: f.type || "text", placeholder: f.placeholder, step: f.step, required: f.required });
   if (value !== undefined && f.type !== "checkbox") input.value = value;
+  if (f.year) limitYear(input);
   return h("label", { class: f.type === "checkbox" ? "row check" : "row", for: id },
     h("span", {}, f.label), input, f.hint ? h("small", { class: "hint" }, f.hint) : null);
 }
@@ -523,7 +539,7 @@ function fillExample(mon) {
     if (!el) continue;
     if (el.type === "checkbox") el.checked = !!v;
     else if (el.khkSet) el.khkSet(v);
-    else el.value = Array.isArray(v) ? v.join(",") : v;
+    else { el.value = Array.isArray(v) ? v.join(",") : v; el.dispatchEvent(new Event("input")); } // ô Năm xem kiểm lại giới hạn
   }
 }
 
@@ -548,7 +564,7 @@ function collect(mon) {
     });
   }
   if (mon.key === "tam-thuc") { if (out.system === "taiyi") delete out.time; else delete out.year; }
-  const extra = form.querySelector('[name="__extra"]').value.trim();
+  const extra = (form.querySelector('[name="__extra"]')?.value || "").trim();
   if (extra) Object.assign(out, JSON.parse(extra));
   return out;
 }
@@ -573,7 +589,7 @@ async function submit(mon) {
     if (!hexes.isConnected) return;
     // Mai Hoa: phần tóm tắt ở trên đã đủ cho người mới, bản chữ đầy đủ gấp lại. Lục Hào: bảng 6 hào là kết quả chính.
     if (t.ok) box.append(mon.key === "mai-hoa" ? h("details", { class: "raw" }, h("summary", {}, "Bản chữ đầy đủ"), h("pre", { class: "text" }, t.text)) : h("pre", { class: "text" }, t.text));
-    box.append(warnings(r), rawJson(r, false));
+    box.append(warnings(r), BEGINNER.has(mon.key) ? "" : rawJson(r, false));
     if (mon.key === "mai-hoa") box.append(xuatMdBar("mai-hoa", body));
   } else if (fmt) {
     box.append(fmt === "md" ? renderMd(r.text) : h("pre", { class: "text" }, r.text));
@@ -614,8 +630,9 @@ function collapseForm(custom) {
 
 function showError(box, r) {
   const e = r.error || {};
-  box.replaceChildren(h("div", { class: "card err" },
-    h("strong", {}, "Chưa tính được"), h("p", {}, cap(e.message || "Lỗi không rõ")), h("small", {}, e.code || ""),
+  // K-10: mã lỗi máy (INVALID_INPUT…) không in ra cho người đọc; vẫn để ở title của thẻ và trong JSON.
+  box.replaceChildren(h("div", { class: "card err", title: e.code || null },
+    h("strong", {}, "Chưa tính được"), h("p", {}, cap(e.message || "Lỗi không rõ")),
     (r.ask_user || []).length ? h("ul", {}, r.ask_user.map((q) => h("li", {}, q))) : null));
 }
 
@@ -971,7 +988,7 @@ function showLaSo() {
       h("select", { name: "late" }, [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]].map(([v, t]) => h("option", { value: v }, t)))),
     h("details", { class: "adv" }, h("summary", {}, "⚙ Tùy chọn"),
       h("div", { class: "adv-grid" },
-        h("label", { class: "row" }, h("span", {}, "Năm xem"), h("input", { name: "qy", type: "number", value: thisYear() })),
+        h("label", { class: "row" }, h("span", {}, "Năm xem"), limitYear(h("input", { name: "qy", type: "number", value: thisYear() }))),
         h("label", { class: "row" }, h("span", {}, "Múi giờ (UTC+)"), h("input", { name: "utc", type: "number", step: "0.5", value: 7 })))),
     h("div", { class: "actions" }, h("button", { type: "submit" }, "Xem lá số")));
   const late = form.querySelector('[name="late"]');
