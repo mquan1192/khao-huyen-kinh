@@ -166,7 +166,7 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 25873 | `bc9218a949e4` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10194 | `713892c67bd6` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 102469 | `9dda940ee89b` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 102919 | `84deda86cd46` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 6299 | `3ae2eaf00a4a` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |
@@ -179,7 +179,7 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/nguon.json` | 51370 | `7f9ab4008659` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 33935 | `f6d3f4105507` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 75015 | `693171e4e184` | `modules/web-api.md` | current |
-| `web/static/style.css` | 57221 | `c84a2e207920` | `modules/web-api.md` | current |
+| `web/static/style.css` | 57439 | `c8213ccae663` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7231 | `fee2b7b48e31` | `modules/web-api.md` | current |
 | `web/static/van-khan.js` | 14012 | `69ad5c49cf06` | `modules/web-api.md` | current |

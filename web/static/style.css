@@ -693,6 +693,10 @@ body.embed .hero { display: none; }
   background: var(--gold); color: var(--gold-ink); font: 600 12px/20px system-ui, sans-serif; text-align: center; }
 .gloss-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .gloss-fab[hidden] { display: none; }
+@media (max-width: 720px) {
+  .gloss-fab { transition: transform .2s ease, opacity .2s ease; }
+  .gloss-fab.is-away:not(:focus-visible) { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+}
 @media print { .gloss-fab, .gl-pop { display: none !important; } }
 /* K-12, K-13: tiêu đề chỉ cho trình đọc màn hình; link "Bỏ qua tới nội dung" hiện khi Tab tới. */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -880,6 +880,15 @@ function glossFab() {
     fab.append(g, glossEl("b", "gloss-n"));
     fab.onclick = (ev) => { ev.stopPropagation(); glossList(); };
     document.body.append(fab);
+    // K-14: trên điện thoại nút che chữ khi đọc. Cuộn xuống thì nút lui khỏi màn hình (CSS chỉ áp ở màn hẹp),
+    // cuộn lên một chút là hiện lại.
+    let lastY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY, d = y - lastY;
+      if (Math.abs(d) < 8) return;
+      fab.classList.toggle("is-away", d > 0 && y > 80);
+      lastY = y;
+    }, { passive: true });
   }
   // Chỉ ghi khi đổi, để không tự gây thêm thay đổi DOM (MutationObserver sẽ gọi lại vòng lặp).
   if (fab.hidden !== terms.length < 2) fab.hidden = terms.length < 2;
