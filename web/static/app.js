@@ -22,6 +22,23 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 const $ = (id) => document.getElementById(id);
+// K-11: thanh thẻ: mũi tên trái/phải, Home/End chuyển thẻ; chỉ thẻ đang chọn nhận Tab.
+function tabKeys(bar) {
+  bar.addEventListener("keydown", (e) => {
+    const tabs = [...bar.querySelectorAll('[role="tab"]')];
+    const i = tabs.indexOf(document.activeElement);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (i < 0 || j === undefined) return;
+    e.preventDefault();
+    const t = tabs[(j + tabs.length) % tabs.length];
+    t.focus(); t.click();
+  });
+}
+// K-13: trang đổi màn bằng hash, nên link bỏ qua chỉ chuyển tiêu điểm, không đổi hash.
+document.querySelector(".skip-link")?.addEventListener("click", (e) => { e.preventDefault(); $("main").focus(); });
+function tabSync(bar) {
+  for (const b of bar.querySelectorAll('[role="tab"]')) b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+}
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* chế độ riêng tư */ } },
@@ -1007,6 +1024,7 @@ async function submitLaSo() {
   const show = async (k) => {
     palaceClose(); tourEnd();
     for (const b of bar.children) b.setAttribute("aria-selected", String(b.dataset.k === k));
+    tabSync(bar);
     for (const [pk, el] of Object.entries(panes)) el.hidden = pk !== k;
     // Tấm mới hiện dần, trượt theo hướng thẻ (lần đầu thì để hiệu ứng hiện kết quả sẵn có lo).
     const order = tabs.map(([tk]) => tk);
@@ -1030,7 +1048,12 @@ async function submitLaSo() {
     }
     postHeight();
   };
-  for (const [k, t] of tabs) bar.append(h("button", { type: "button", role: "tab", class: "tab", "data-k": k, onclick: () => show(k) }, t));
+  for (const [k, t] of tabs) {
+    bar.append(h("button", { type: "button", role: "tab", class: "tab", "data-k": k, id: `tab-${k}`, "aria-controls": `pane-${k}`, onclick: () => show(k) }, t));
+    Object.assign(panes[k], { id: `pane-${k}` });
+    panes[k].setAttribute("role", "tabpanel"); panes[k].setAttribute("aria-labelledby", `tab-${k}`);
+  }
+  tabKeys(bar);
   box.replaceChildren(bar, panes.tuvi, panes.battu, panes.nha, panes.so, xuatMdBar("la-so", tuviIn));
   show("tuvi");
 }

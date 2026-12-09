@@ -7,7 +7,7 @@
   --bg: #0e1117; --card: #151a23; --card-2: #1c222d; --card-solid: #151a23; --field: #10141b;
   --ink: #f0eadd; --muted: #c4beb0; --faint: #a19b8e;
   --gold: #c9a961; --gold-2: #a88a48; --gold-ink: #17130a;
-  --son: #d0584a; --crimson: #dc7466; --jade: #7fba9c; --azure: #8faed0; --violet: #a3a9cc; --ochre: #cf9c55; --silver: #d2cdc0;
+  --son: #dc6b5f; --crimson: #dc7466; --jade: #7fba9c; --azure: #8faed0; --violet: #a3a9cc; --ochre: #cf9c55; --silver: #d2cdc0;
   --line: rgba(235, 229, 215, 0.20); --line-soft: rgba(235, 229, 215, 0.10);
   --lv-rat-hop: #d8b45c; --lv-hop: #7fba9c; --lv-kha: #8faed0; --lv-can-nhac: #a19b8e; --lv-tranh: #dc7466;
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
@@ -694,5 +694,10 @@ body.embed .hero { display: none; }
 .gloss-fab:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .gloss-fab[hidden] { display: none; }
 @media print { .gloss-fab, .gl-pop { display: none !important; } }
+/* K-12, K-13: tiêu đề chỉ cho trình đọc màn hình; link "Bỏ qua tới nội dung" hiện khi Tab tới. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 10px; background: var(--card-solid); color: var(--ink, inherit); border: 1px solid var(--gold); }
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
 /* Chừa chỗ cho nút 典 để không che dòng cuối trang. */
 body:has(#gloss-fab:not([hidden])) main { padding-bottom: 88px; }

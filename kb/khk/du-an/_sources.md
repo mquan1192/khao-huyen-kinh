@@ -146,7 +146,7 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 26531 | `96f849a119db` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 66584 | `39bf7dd062c9` | `modules/web-api.md` | current |
+| `web/static/app.js` | 67731 | `46752427866c` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
 | `web/static/chon-ngay.js` | 23100 | `279087eb9d02` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.css` | 8441 | `8efe38f37569` | `modules/web-api.md` | current |
@@ -174,15 +174,15 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/home-fx.css` | 9107 | `dfcde6fc7ab1` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2129 | `c37652303b9d` | `modules/web-api.md` | current |
 | `web/static/huong-dan.js` | 26781 | `35335344d4c2` | `modules/web-api.md` | current |
-| `web/static/index.html` | 14169 | `a41799cac968` | `modules/web-api.md` | current |
+| `web/static/index.html` | 14301 | `0a332170ffbf` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9122 | `d5cd6cfc4498` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 51370 | `7f9ab4008659` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 33935 | `f6d3f4105507` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 75015 | `693171e4e184` | `modules/web-api.md` | current |
-| `web/static/style.css` | 56685 | `bb85545720fc` | `modules/web-api.md` | current |
+| `web/static/style.css` | 57221 | `c84a2e207920` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7231 | `fee2b7b48e31` | `modules/web-api.md` | current |
-| `web/static/van-khan.js` | 13978 | `b30c453f980c` | `modules/web-api.md` | current |
+| `web/static/van-khan.js` | 14012 | `69ad5c49cf06` | `modules/web-api.md` | current |
 | `web/static/ve-khk.css` | 5892 | `ddc2dc49b809` | `modules/web-api.md` | current |
 | `web/static/ve-khk.js` | 7427 | `8644725144b4` | `modules/web-api.md` | current |
 | `web/static/wide.css` | 2417 | `3a8ed37d6730` | `modules/web-api.md` | current |
