@@ -136,7 +136,7 @@ function showChonNgay() {
     h("div", { class: "row wide" }, h("span", { class: "lbl" }, "Người · ngày sinh dương lịch"), plist, addBtn),
     site,
     h("label", { class: "row" }, h("span", {}, "Xem trong"), yearSel),
-    h("div", { class: "actions" }, h("button", { type: "submit" }, "Xem lịch")));
+    h("div", { class: "actions" }, h("button", { type: "submit" }, "Tìm ngày hợp")));
   const curAction = () => other.value || (form.querySelector('[name="act"]:checked') || {}).value;
   let rolesAll = null;  // bảng vai từ máy chủ; chưa có thì chưa vẽ dòng người
   const sync = () => {

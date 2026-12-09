@@ -20,6 +20,8 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[1]
 SKILLS = REPO / "skills"
 MAX_INPUT_BYTES = 64 * 1024
+# K-06: "Năm xem" (query_year) của Tử Vi, Bát Tự, Sổ vận mệnh; ngoài khoảng này CLI báo lỗi khó hiểu.
+QUERY_YEAR_MIN, QUERY_YEAR_MAX = 1900, 2100
 DEFAULT_TIMEOUT_S = float(os.environ.get("KHK_TIMEOUT_S", "30"))
 
 
@@ -110,6 +112,9 @@ def run_mon(key: str, payload: Any, fmt: str = "json", timeout: float = DEFAULT_
         raise ApiError(400, "FORMAT_INVALID", f"môn {key} chỉ hỗ trợ format: {', '.join(mon.formats)}")
     if not isinstance(payload, dict):
         raise ApiError(400, "INPUT_NOT_OBJECT", "thân yêu cầu phải là một JSON object")
+    qy = payload.get("query_year")
+    if isinstance(qy, (int, float)) and not isinstance(qy, bool) and not QUERY_YEAR_MIN <= qy <= QUERY_YEAR_MAX:
+        raise ApiError(422, "QUERY_YEAR_OUT_OF_RANGE", f"năm xem phải từ {QUERY_YEAR_MIN} đến {QUERY_YEAR_MAX}")
     stdin = json.dumps(payload, ensure_ascii=False)
     if len(stdin.encode("utf-8")) > MAX_INPUT_BYTES:
         raise ApiError(413, "INPUT_TOO_LARGE", f"dữ liệu vượt {MAX_INPUT_BYTES // 1024} KB")

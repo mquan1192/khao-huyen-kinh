@@ -140,15 +140,15 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/deploy/khk-web.service` | 1492 | `8d9b6c575ec6` | `modules/web-api.md` | current |
 | `web/han_viet.py` | 4352 | `9d8d0719f12f` | `modules/web-api.md` | current |
 | `web/hom_nay.py` | 8067 | `4953ec5b49f4` | `modules/web-api.md` | current |
-| `web/khk_api.py` | 8057 | `c6c6b88a259f` | `modules/web-api.md` | current |
+| `web/khk_api.py` | 8496 | `4165ffc0eb23` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8175 | `bc7846ef7743` | `modules/so-nguon.md`, `modules/web-api.md` | current |
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 26531 | `96f849a119db` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 67731 | `46752427866c` | `modules/web-api.md` | current |
+| `web/static/app.js` | 69174 | `a56aa8fe8b14` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
-| `web/static/chon-ngay.js` | 23100 | `279087eb9d02` | `modules/web-api.md` | current |
+| `web/static/chon-ngay.js` | 23106 | `9f3bcadd9194` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.css` | 8441 | `8efe38f37569` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.js` | 8203 | `c37e2276428f` | `modules/web-api.md` | current |
 | `web/static/embed.js` | 1366 | `8e77b0adea91` | `modules/web-api.md` | current |
@@ -166,15 +166,15 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 25873 | `bc9218a949e4` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10194 | `713892c67bd6` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 102919 | `84deda86cd46` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 102938 | `53132f06c99f` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 6299 | `3ae2eaf00a4a` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |
 | `web/static/hom-nay.js` | 9857 | `0c85dfab68f1` | `modules/web-api.md` | current |
 | `web/static/home-fx.css` | 9107 | `dfcde6fc7ab1` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2129 | `c37652303b9d` | `modules/web-api.md` | current |
-| `web/static/huong-dan.js` | 26781 | `35335344d4c2` | `modules/web-api.md` | current |
-| `web/static/index.html` | 14301 | `0a332170ffbf` | `modules/web-api.md` | current |
+| `web/static/huong-dan.js` | 26787 | `e1fc21fe4f83` | `modules/web-api.md` | current |
+| `web/static/index.html` | 14345 | `5ebd9eabf679` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9122 | `d5cd6cfc4498` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 51370 | `7f9ab4008659` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 33935 | `f6d3f4105507` | `modules/web-api.md` | current |
@@ -200,7 +200,7 @@ Tổng 203 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
 | `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |
-| `web/tests/test_server.py` | 17578 | `aadad9f33113` | `modules/web-api.md` | current |
+| `web/tests/test_server.py` | 20543 | `27ddbdcb9dbe` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 5361 | `9cfd43fe93be` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `faa091095304` | `modules/web-api.md` | current |

@@ -1,6 +1,6 @@
 /* Chú giải: một câu ngắn cho mỗi thuật ngữ. Thuật ngữ có gạch chấm dưới chữ, chạm vào chữ để xem nghĩa.
    Chỉ giải nghĩa thuật ngữ (là gì, tính thế nào), không phán cát hung. Nguồn: tên sách trong sổ nguồn KHK.
-   Tự gắn ⓘ vào các chỗ có thuật ngữ sau mỗi lần vẽ kết quả; trang #tu-dien liệt kê toàn bộ. */
+   Tự gạch chấm các chỗ có thuật ngữ sau mỗi lần vẽ kết quả; trang #tu-dien liệt kê toàn bộ. */
 "use strict";
 
 const SV = "Tử Vi Đẩu Số Tân Biên (sách Việt)";
@@ -693,7 +693,7 @@ const GLOSS_SPOTS = [
   ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]", ".pt [data-gloss]",
 ];
 function glossText(el) {
-  // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm và các nút ⓘ đã gắn.
+  // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm (và nút ⓘ kiểu cũ, lớp .gl, nếu còn).
   for (const n of el.childNodes) {
     if (n.nodeType === 3 && n.textContent.trim()) return n.textContent;
     if (n.nodeType === 1 && !n.classList.contains("gl") && !n.classList.contains("han") && n.textContent.trim()) return n.textContent;

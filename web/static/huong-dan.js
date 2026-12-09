@@ -21,7 +21,7 @@ const HELP = {
   "chon-ngay": ["Cách dùng", [
     "Chọn việc cần làm, ví dụ Cưới gả.",
     "Gõ ngày sinh dương lịch của những người chính, như cô dâu, chú rể.",
-    "Chọn năm, rồi bấm Xem lịch.",
+    "Chọn năm, rồi bấm Tìm ngày hợp.",
   ]],
   "chon-ngay-kq": ["Cách đọc lịch chọn ngày", [
     "Màu của ngày cho biết mức hợp: nền vàng là Rất hợp, nền xanh là Hợp, số đỏ là Tránh.",
