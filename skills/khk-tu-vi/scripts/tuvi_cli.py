@@ -219,6 +219,24 @@ def _parse_datetime(raw: str) -> tuple[int, int, int, int, int]:
     return y, mo, d, h, mi
 
 
+# KA-01: cùng khoảng múi giờ Bát Tự nhận (khk_lich.to_utc: -12…14); ngoài khoảng này engine ném ValueError (500).
+UTC_OFFSET_MIN, UTC_OFFSET_MAX = -12.0, 14.0
+
+
+def _utc_offset(raw: Any) -> float:
+    try:
+        off = float(7 if raw is None else raw)
+    except (TypeError, ValueError):
+        off = float("nan")
+    if isinstance(raw, bool) or not UTC_OFFSET_MIN <= off <= UTC_OFFSET_MAX:  # nan cũng rơi vào đây
+        raise InputError(
+            "UTC_OFFSET_INVALID",
+            f"múi giờ (utc_offset) phải là số từ {UTC_OFFSET_MIN:g} đến +{UTC_OFFSET_MAX:g}, ví dụ 7 cho giờ Việt Nam",
+            ["Lúc sinh, nơi sinh dùng múi giờ UTC+ mấy? (Việt Nam hiện nay là 7)"],
+        )
+    return off
+
+
 def normalize(raw: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise InputError("INVALID_INPUT", "đầu vào phải là một đối tượng JSON")
@@ -239,6 +257,17 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
     is_leap = bool(raw.get("is_leap_month", False))
     if cal == "solar" and is_leap:
         raise InputError("INVALID_INPUT", "is_leap_month (tháng nhuận) chỉ dùng khi nhập ngày âm lịch")
+    if cal == "solar":
+        # KA-01: ngày dương phải có thật (30/02 trước đây lọt vào engine và trả 500).
+        try:
+            datetime(y, mo, d)
+        except ValueError:
+            raise InputError(
+                "INVALID_BIRTH_TIME",
+                f"ngày dương lịch {d:02d}/{mo:02d}/{y:04d} không có trong lịch",
+                ["Anh/chị kiểm lại ngày sinh dương lịch giúp em (tháng 2 chỉ có 28 hoặc 29 ngày; "
+                 "tháng 4, 6, 9, 11 có 30 ngày)."],
+            )
 
     late_zi = raw.get("late_zi_rule")
     if h == 23 and late_zi not in {"next_day", "same_day"}:
@@ -248,7 +277,7 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
             ["Sinh sau 23 giờ: anh/chị muốn tính sang ngày hôm sau (phổ biến) hay vẫn giữ ngày cũ? "
              "Nếu đã quen dùng một phần mềm/thầy nào thì theo cách đó."],
         )
-    utc_offset = float(raw.get("utc_offset", 7))
+    utc_offset = _utc_offset(raw.get("utc_offset"))
     query_year = raw.get("query_year")
     if query_year is not None:
         try:

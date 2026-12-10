@@ -120,7 +120,10 @@ function lvDetail(r, x, scroll) {
         h("div", { class: "hint" }, `${l.day} tháng ${l.month}${l.is_leap ? " nhuận" : ""} năm ${l.year_vi}`)),
       h("div", { class: "badge", "data-gloss": "Ngày hoàng đạo" }, h("b", { class: "serif" }, x.than.vi), h("small", {}, x.than.hoang_dao ? "hoàng đạo" : "hắc đạo"))),
     h("dl", {},
-      row("Can chi", `Ngày ${x.ganzhi.day.vi} · tháng ${x.ganzhi.month.vi} · năm ${x.ganzhi.year.vi}`),
+      // KA-02: tháng, năm can chi đổi theo tiết khí (năm đổi ở Lập Xuân), không theo ngày âm lịch ở dòng trên.
+      row("Can chi", [`Ngày ${x.ganzhi.day.vi} · tháng ${x.ganzhi.month.vi} · năm ${x.ganzhi.year.vi} `,
+        h("span", { class: "lv-tiet", "data-gloss": "Lập Xuân" }, "(theo tiết khí)"),
+        x.ganzhi.year.vi !== l.year_vi ? h("small", { class: "lv-nam" }, `Năm âm lịch (${l.year_vi}) đổi ở mùng 1 Tết; năm can chi (${x.ganzhi.year.vi}) đổi ở Lập Xuân, khoảng 4/2.`) : null]),
       row("Nạp âm", x.nap_am.vi),
       row("Tiết khí", `${tiet} · ${x.tiet.next.vi} ${lvDM(x.tiet.next.at)}`),
       row("Trực", x.truc ? x.truc.vi : ""),

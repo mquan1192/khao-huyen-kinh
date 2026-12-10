@@ -24,7 +24,7 @@
   color-scheme: light; color-scheme: only light;
 }
 
-/* Cỡ chữ: nút "Aa" ở đầu trang chọn Vừa, To, Rất to (theme-boot.js đặt data-text trước khi vẽ).
+/* Cỡ chữ: ba nút chữ A ở đầu trang chọn Vừa, To, Rất to (theme-boot.js đặt data-text trước khi vẽ).
    Cỡ chữ tính bằng px nhân --fs, nên chỉ chữ to lên, khung tự giãn theo. Đầu trang (tên, hai nút) giữ cỡ cố định. */
 :root { --fs: 1; }
 :root[data-text="to"] { --fs: 1.15; }
@@ -427,11 +427,16 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .cn-grid.big .sd { font-size: calc(17px * var(--fs)); font-weight: 600; }
 .cn-grid.big .ld { font-size: calc(13px * var(--fs)); color: var(--muted); }
 .cn-grid.big .sc { position: absolute; right: 8px; bottom: 7px; font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--lv, var(--muted)); }
+/* KA-04: ô có nền pha màu cấp (Rất hợp, Hợp, Khá) thì số điểm dùng màu chữ chính; màu cấp ở nền ô.
+   Số điểm màu cấp trên nền pha cùng màu chỉ đạt 1,9–4,3:1 ở theme sáng; màu chữ chính đạt ≥ 4,7:1 ở cả hai theme. */
+.cn-grid.big .d.lv-rat-hop .sc, .cn-grid.big .d.lv-hop .sc, .cn-grid.big .d.lv-kha .sc { color: var(--ink); }
 .cn-month-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
 .cn-month-nav strong { font-size: calc(22px * var(--fs)); }
 
 .cn-day-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .cn-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+/* KA-06: chữ to, rất to trên màn hẹp: thẻ thần xuống dòng khi không đủ chỗ (320px rất to từng tràn 4px). */
+:root[data-text] .cn-day-head { flex-wrap: wrap; }
 .cn-day-head strong { font-size: calc(24px * var(--fs)); line-height: 1.2; }
 .cn-day .badge { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--lv); }
 .cn-day .badge b { font-size: calc(28px * var(--fs)); line-height: 1.1; color: var(--lv); }
@@ -469,6 +474,9 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .lv-day .badge b { font-size: calc(20px * var(--fs)); line-height: 1.25; white-space: nowrap; }
 .lv-day .lv-alt { margin: 24px 0 0; }
 .lv-day .lv-sub { margin-left: 8px; color: var(--muted); font-size: calc(14px * var(--fs)); }
+/* KA-02: tháng, năm can chi theo tiết khí; khi năm can chi khác tên năm âm lịch thì thêm một dòng giải thích. */
+.lv-day .lv-tiet { color: var(--muted); font-size: calc(14px * var(--fs)); white-space: nowrap; }
+.lv-day .lv-nam { display: block; margin-top: 4px; color: var(--muted); font-size: calc(14px * var(--fs)); line-height: 1.5; }
 .lv-day .lv-more { margin: 24px 0 0; font-size: calc(15px * var(--fs)); }
 
 /* ---------- Chú giải (nút i) và Từ điển ---------- */
@@ -624,6 +632,8 @@ body.embed .hero { display: none; }
   .bar { gap: 10px; }
   /* Màn hẹp: hai cụm nút cần chỗ, đầu trang chỉ giữ huy hiệu (tên trang đã có ở phần mở đầu). */
   .brand strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* KA-06: huy hiệu là link về trang chủ, không được co lại dưới cụm nút cỡ chữ. */
+  a.brand { flex: none; }
   .tuvi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pc-sheet { max-height: 72vh; }
   .pc-body { padding: 16px 18px 24px; }
@@ -661,6 +671,12 @@ body.embed .hero { display: none; }
   .cn-day dt:first-child { margin-top: 0; }
   .dict-group dl { grid-template-columns: 1fr; gap: 4px; }
   .dict-group dd { margin-bottom: 16px; }
+}
+
+/* KA-06: 320–340px không đủ chỗ cho huy hiệu 40px và hai cụm nút 38px; thu nút còn 35px (vẫn cao 34px) và lề 12px. */
+@media (max-width: 340px) {
+  .bar { padding-left: 12px; padding-right: 12px; gap: 6px; }
+  .bar .seg { --sw: 35px; }
 }
 
 /* ---------- Tra nghĩa: chạm thẳng vào chữ, tấm trượt từ đáy trên điện thoại, nút 典 liệt kê từ trên trang ---------- */
@@ -705,3 +721,42 @@ body.embed .hero { display: none; }
 main:focus { outline: none; }
 /* Chừa chỗ cho nút 典 để không che dòng cuối trang. */
 body:has(#gloss-fab:not([hidden])) main { padding-bottom: 88px; }
+
+/* ---------- KA-05: bản in (lá số, Lịch và các trang khác) ----------
+   Chữ đen trên giấy trắng, không nền, không bóng; ẩn đầu trang, menu, nút 典, hướng dẫn, nút Sửa và các nút điều khiển.
+   Lề trang 10 mm × 8 mm: khổ A4 còn rộng hơn 720px nên lá số giữ lưới 4 × 4 như màn rộng.
+   Văn khấn và Phong thủy có tờ in riêng (body.vkh-printing, body.pt-printing), không bị ảnh hưởng. */
+@page { size: A4; margin: 10mm 8mm; }
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --bg: #fff; --card: #fff; --card-2: #fff; --card-solid: #fff; --field: #fff;
+    --ink: #000; --muted: #000; --faint: #222; --gold: #000; --gold-2: #000; --gold-ink: #fff;
+    --son: #000; --crimson: #000; --jade: #000; --azure: #000; --violet: #000; --ochre: #000; --silver: #000;
+    --line: #777; --line-soft: #999; --lv-rat-hop: #000; --lv-hop: #000; --lv-kha: #000; --lv-can-nhac: #000; --lv-tranh: #000;
+    --shadow: none; color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  body *, body *::before, body *::after {
+    color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; filter: none !important; animation: none !important; transition: none !important;
+  }
+  header#top, nav#nav, .skip-link, footer#foot, .gloss-fab, .gl-pop, .fx-sky, .kho, #help, details.help, .tour, .tuvi-mode,
+  #mon-glyph, .recap button, details.adv, .actions, .lv-nav button, .lv-more, .xuat-md, .gl-short { display: none !important; }
+  main { padding-top: 0 !important; }
+  .card, .tuvi .cung, .qimen .cung, .pillars, .pillar { border-color: #999 !important; }
+  .tuvi .menh { border: 1.5pt solid #000 !important; }
+  .gl-t { text-decoration: none !important; }
+  /* Thẻ lá số: chỉ in thẻ đang xem, tên thẻ thành chữ thường. */
+  .tabs { border: 0 !important; }
+  .tabs .tab:not([aria-selected="true"]) { display: none !important; }
+  .tabs .tab[aria-selected="true"] { border: 0 !important; padding: 0 !important; font-size: 14pt; font-weight: 700; }
+  /* Lịch: tháng, năm đang xem vẫn in (ô chọn thành chữ); dấu hoàng đạo, giao tiết, ngày kỵ in màu đen. */
+  .lv-nav { justify-content: flex-start !important; gap: 8px !important; }
+  .lv-nav select, .lv-nav input { flex: none !important; width: auto !important; min-width: 0 !important; border: 0 !important; appearance: none; -webkit-appearance: none; padding: 0 !important; font-weight: 700; }
+  /* Viền thay cho nền: Chrome mặc định không in nền, nhưng luôn in viền. */
+  .m-hd, .m-tk { border: 3px solid #000 !important; box-sizing: border-box; }
+  .cn-grid .d.folk::before { border: 2px solid #000 !important; box-sizing: border-box; }
+  .m-fk { border: 1.5px solid #000 !important; box-sizing: border-box; }
+  .cn-grid .d.today, .lv-grid .d.sel { box-shadow: none !important; outline: 1.5px solid #000 !important; outline-offset: -1.5px; }
+  .cn-grid .d, .card, .tuvi .cung, .cn-day { break-inside: avoid; }
+}

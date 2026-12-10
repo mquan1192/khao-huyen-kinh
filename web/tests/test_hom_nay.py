@@ -43,6 +43,7 @@ def test_build_shape(sample):
     assert d["slot"] == {"date": "2026-11-23", "index": 7, "branch": "未", "branch_vi": "Mùi",
                          "start": "2026-11-23 13:00", "end": "2026-11-23 15:00"}
     assert d["ganzhi"]["year"]["vi"] == "Bính Ngọ"
+    assert d["lunar"] == {"day": 15, "month": 10, "is_leap": False, "year": 2026, "year_ganzhi": "丙午", "year_vi": "Bính Ngọ"}
     assert d["solar_term"]["current"]["vi"] == "Tiểu Tuyết" and d["solar_term"]["next"]["vi"] == "Đại Tuyết"
     assert 0 <= d["solar_term"]["progress"] <= 1
     assert len(d["qimen"]["palaces"]) == 9
@@ -52,6 +53,20 @@ def test_build_shape(sample):
     diff = [i + 1 for i, (a, b) in enumerate(zip(mh["main"]["bits"], mh["changed"]["bits"])) if a != b]
     assert diff == [mh["moving_line"]]
     assert d["boundaries"]["personal_data"] is False and d["boundaries"]["predictive_claim"] is False
+
+
+@pytest.mark.parametrize("iso, year_vi", [
+    ("2028-01-26", "Mậu Thân"),   # mùng 1 Tết Mậu Thân, trước Lập Xuân: can chi năm vẫn Đinh Mùi
+    ("2027-02-05", "Bính Ngọ"),   # sau Lập Xuân 2027, chưa tới Tết: can chi năm đã là Đinh Mùi
+    ("2027-02-06", "Đinh Mùi"),   # mùng 1 Tết Đinh Mùi
+])
+def test_lunar_year_changes_at_tet(iso, year_vi):
+    """KA-02: đầu trang dùng tên năm âm lịch (đổi ở Tết), không dùng can chi năm theo Lập Xuân."""
+    assert H.lunar_of(iso)["year_vi"] == year_vi
+
+
+def test_lunar_out_of_range_is_none():
+    assert H.lunar_of("1900-01-01") is None
 
 
 def test_cache_per_slot(monkeypatch, sample):

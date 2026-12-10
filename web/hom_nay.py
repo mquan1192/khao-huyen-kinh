@@ -31,12 +31,15 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import han_viet as V  # noqa: E402
 import khk_api as A  # noqa: E402
+import xem_ngay as X  # noqa: E402  (âm lịch Việt, dùng chung với Lịch và Trạch Nhật)
 
 SCHEMA = "KHK_HOM_NAY_V1"
 UTC_OFFSET = 7.0
 LATE_ZI = "next_day"
 CHI = "子丑寅卯辰巳午未申酉戌亥"
+STEMS = "甲乙丙丁戊己庚辛壬癸"
 CHI_VI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
 
@@ -78,6 +81,21 @@ def _terms_around(t: datetime) -> tuple[dict, dict]:
     return prev, nxt
 
 
+def lunar_of(iso: str) -> dict[str, Any] | None:
+    """Ngày âm lịch Việt (UTC+7) của ngày dương `iso`, kèm tên năm âm lịch (đổi ở Tết).
+
+    KA-02: can chi năm trong "ganzhi" đổi ở Lập Xuân; đầu trang dùng tên năm âm lịch ở đây để khớp với lịch in.
+    """
+    y, m, d = map(int, iso.split("-"))
+    try:
+        ld = X.vn_lunar.solar_to_lunar(d, m, y)
+    except X.vn_lunar.CalendarRangeError:
+        return None
+    gz = STEMS[(ld.year - 4) % 10] + X.year_branch(ld.year)
+    return {"day": ld.day, "month": ld.month, "is_leap": ld.is_leap, "year": ld.year,
+            "year_ganzhi": gz, "year_vi": V.read(gz)}
+
+
 def build(t: datetime | None = None) -> dict[str, Any]:
     t = t or now_local()
     stamp = t.strftime("%Y-%m-%d %H:%M")
@@ -99,6 +117,7 @@ def build(t: datetime | None = None) -> dict[str, Any]:
                  "start": start.strftime("%Y-%m-%d %H:%M"), "end": end.strftime("%Y-%m-%d %H:%M")},
         "computed_at": stamp, "utc_offset": UTC_OFFSET, "late_zi_rule": LATE_ZI,
         "ganzhi": {k: {"han": v["han"], "vi": v["vi"]} for k, v in pillars.items()},
+        "lunar": lunar_of(day),
         "solar_term": {
             "current": {"han": prev["han"], "vi": prev["vi"], "since": prev["local"][:16]},
             "next": {"han": nxt["han"], "vi": nxt["vi"], "at": nxt["local"][:16],

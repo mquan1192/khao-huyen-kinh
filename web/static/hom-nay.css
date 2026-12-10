@@ -31,6 +31,7 @@
 .hn-term-now strong { font-size: 21px; font-weight: 600; }
 .hn-term-next { text-align: right; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 .hn-term-next strong { color: var(--ink); font-weight: 600; }
+.hn-term-next small { font-size: inherit; } /* KA-07: thẻ small mặc định thu còn 11,25px; giữ 13,5px như dòng trên */
 .hn-term-next > span[aria-hidden] { display: none; }
 .hn-orbit { position: relative; height: 3px; margin: 18px 5px 0; border-radius: 2px; background: var(--line); }
 .hn-orbit-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--gold); transition: width .6s ease; }

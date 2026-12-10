@@ -53,9 +53,11 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | POST | `/api/lich-thang` | Lịch vạn niên một tháng: `{year, month}` (1901–2100). Mỗi ngày có âm lịch, can chi ngày/tháng/năm, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, ngày kỵ dân gian, thần sát trong ngày; kèm bảng giờ hoàng đạo theo chi ngày. Không có dữ liệu cá nhân, không chọn ngày cho việc nào. |
 | POST | `/api/bat-trach` | Bát Trạch: `{year, gender, year_ganzhi_lichun?}` (năm sinh âm lịch 1864–2100). Trả cung mệnh (phúc nguyên), Đông tứ hay Tây tứ mệnh, sao du niên của tám phương theo 陽宅十書. Không chấm nhà. |
 | POST | `/api/xuat-md` | Xuất Markdown: `{kind: "la-so" \| "mai-hoa", input: {…}, mermaid?: true}`; `input` giống dữ liệu gửi cho môn tương ứng. Trả `{filename, text}`. Không tính lại gì, máy chủ không lưu. |
-| GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ, tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
+| GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ (năm đổi ở Lập Xuân), ngày âm lịch kèm tên năm âm lịch (`lunar`, năm đổi ở Tết), tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
+
+Tệp tĩnh (trang, JS, CSS, font) trả `Cache-Control: no-cache` kèm `ETag` theo mã băm nội dung; trình duyệt hỏi lại bằng `If-None-Match` thì nhận `304` không kèm thân.
 
 Mã trạng thái: `200` tính xong; `422` thiếu hoặc mâu thuẫn dữ kiện, thân trả `error` và `ask_user` (câu cần hỏi lại người dùng, giữ nguyên từ CLI, ví dụ sinh 23 giờ phải chọn tính sang ngày sau hay giữ ngày cũ); `400` JSON sai; `401` thiếu mã; `404` không có môn; `413` quá 64 KB; `415` sai Content-Type; `503` bận; `504` quá thời gian.
 

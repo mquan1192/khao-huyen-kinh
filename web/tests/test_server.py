@@ -147,6 +147,25 @@ def test_domain_error_keeps_ask_user(base):
     assert s == 422 and d["error"]["code"] == "LINES_REQUIRED"
 
 
+def test_tu_vi_bad_date_or_utc_is_422_not_500():
+    """KA-01: Tử Vi chặn ngày dương không có thật và múi giờ ngoài -12…14 như Bát Tự (422, câu tiếng Việt).
+
+    Máy chủ riêng: các test khác dùng chung giới hạn 30 phép tính mỗi phút của fixture `base`."""
+    srv, url = _start({"KHK_COMPUTE_PER_MIN": "1000"})
+    try:
+        for extra in ({"birth_time": "1990-02-30 14:30"}, {"utc_offset": 30}, {"utc_offset": 24}):
+            body = {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam"} | extra
+            s, _, d = jreq(f"{url}/api/tu-vi", body)
+            assert s == 422 and d["ok"] is False and d["ask_user"], d
+            assert d["error"]["code"] in {"INVALID_BIRTH_TIME", "UTC_OFFSET_INVALID"}
+            assert "quản trị" not in d["error"]["message"]
+            s, _, d = jreq(f"{url}/api/xuat-md", {"kind": "la-so", "input": body})
+            assert s == 422 and d["ok"] is False, d
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 def test_bad_requests(base):
     assert jreq(f"{base}/api/khong-co", {})[0] == 404
     assert jreq(f"{base}/api/tu-vi", raw=b"{not json")[0] == 400
@@ -181,6 +200,29 @@ def test_static_and_security_headers(base):
         assert req(f"{base}/{f}")[0] == 200
     assert req(f"{base}/../server.py")[0] == 404
     assert req(f"{base}/%2e%2e/server.py")[0] == 404
+
+
+def test_static_etag_304(base):
+    """KA-08: tệp tĩnh có ETag theo nội dung; hỏi lại bằng If-None-Match thì nhận 304 không thân."""
+    import hashlib
+    s, h, body = req(f"{base}/app.js")
+    etag = h["ETag"]
+    assert s == 200 and h["Cache-Control"] == "no-cache"
+    assert etag == '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+    for inm in (etag, f"W/{etag}", f'"khac", {etag}', "*"):
+        s2, h2, b2 = req(f"{base}/app.js", headers={"If-None-Match": inm})
+        assert s2 == 304 and b2 == b"" and h2["ETag"] == etag, inm
+        assert h2["X-Content-Type-Options"] == "nosniff" and "Content-Security-Policy" in h2
+    s3, _, b3 = req(f"{base}/app.js", headers={"If-None-Match": '"khac"'})
+    assert s3 == 200 and b3 == body
+    # Tệp khác có ETag khác; trang chủ cũng có ETag.
+    assert req(f"{base}/style.css")[1]["ETag"] != etag and "ETag" in req(f"{base}/")[1]
+
+
+@pytest.mark.parametrize("header, ok", [(None, False), ("", False), ('"a"', True), ('W/"a"', True), ('"b", "a"', True),
+                                        ("*", True), ('"b"', False), ('"a', False)])
+def test_etag_matches(header, ok):
+    assert S.etag_matches(header, '"a"') is ok
 
 
 def test_cors(base):

@@ -158,6 +158,33 @@ def test_errors_ask_user(raw, code):
         assert out["ask_user"], "every blocking error must tell the model what to ask"
 
 
+# KA-01: ngày dương không có thật và múi giờ ngoài -12…14 phải là lỗi nhập (422), không để engine ném lỗi (500).
+@pytest.mark.parametrize("birth_time", ["1990-02-30 14:30", "1991-02-29 08:00", "1990-04-31 10:00", "1990-13-01 10:00"])
+def test_nonexistent_solar_date_is_input_error(birth_time):
+    out = chart(birth_time=birth_time)
+    assert out["ok"] is False and out["error"]["code"] == "INVALID_BIRTH_TIME"
+    assert "không có trong lịch" in out["error"]["message"] and out["ask_user"]
+
+
+@pytest.mark.parametrize("utc", [30, 24, 14.5, -12.5, "abc", "7h", float("nan"), True])
+def test_utc_offset_out_of_range_is_input_error(utc):
+    out = chart(birth_time="1990-05-15 14:30", utc_offset=utc)
+    assert out["ok"] is False and out["error"]["code"] == "UTC_OFFSET_INVALID"
+    assert "-12" in out["error"]["message"] and "+14" in out["error"]["message"] and out["ask_user"]
+
+
+@pytest.mark.parametrize("utc", [-12, 0, 5.5, 7, 14])
+def test_utc_offset_in_range_is_kept(utc):
+    out = chart(birth_time="1990-05-15 14:30", utc_offset=utc)
+    assert out["ok"] is True, out.get("error")
+    assert out["normalized_input"]["utc_offset"] == utc
+
+
+def test_utc_offset_defaults_to_7():
+    assert chart(birth_time="1990-05-15 14:30")["normalized_input"]["utc_offset"] == 7
+    assert chart(birth_time="1990-05-15 14:30", utc_offset=None)["normalized_input"]["utc_offset"] == 7
+
+
 def test_late_zi_next_day_vs_same_day():
     nxt = chart(birth_time="1990-05-15 23:30", late_zi_rule="next_day")
     same = chart(birth_time="1990-05-15 23:30", late_zi_rule="same_day")
