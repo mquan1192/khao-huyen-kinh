@@ -40,6 +40,7 @@ import sys
 
 sys.dont_write_bytecode = True
 
+import hashlib
 import hmac
 import ipaddress
 import json
@@ -477,8 +478,27 @@ class Handler(BaseHTTPRequestHandler):
         ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
         if ctype.startswith("text/") or ctype in ("application/javascript", "text/javascript"):
             ctype += "; charset=utf-8"
-        self._send(200, target.read_bytes(), ctype, {"Cache-Control": "no-cache"})
+        body = target.read_bytes()
+        # KA-08: ETag theo mã băm nội dung; trình duyệt hỏi lại bằng If-None-Match thì trả 304 không kèm thân.
+        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        if etag_matches(self.headers.get("If-None-Match"), etag):
+            self.send_response(304)
+            self._close_if_body_unread()
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "no-cache")
+            self._common_headers()
+            self.end_headers()
+            return 304
+        self._send(200, body, ctype, {"Cache-Control": "no-cache", "ETag": etag})
         return 200
+
+
+def etag_matches(header: str | None, etag: str) -> bool:
+    """If-None-Match khớp ETag (so sánh yếu theo RFC 9110: bỏ tiền tố W/; "*" khớp mọi bản)."""
+    if not header:
+        return False
+    tags = [t.strip() for t in header.split(",")]
+    return "*" in tags or etag in (t[2:] if t.startswith("W/") else t for t in tags)
 
 
 class Server(ThreadingHTTPServer):

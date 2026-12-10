@@ -144,8 +144,18 @@ function limitYear(input) {
   check();
   return input;
 }
+// KA-01: múi giờ trong -12…+14, cùng khoảng máy chủ nhận (Tử Vi và Bát Tự trả 422 khi ngoài khoảng).
+const UTC_MIN = -12, UTC_MAX = 14;
+function limitUtc(input) {
+  input.min = UTC_MIN; input.max = UTC_MAX; input.step = "0.5"; input.inputMode = "decimal";
+  const check = () => { const v = input.validity; input.setCustomValidity(v.rangeOverflow || v.rangeUnderflow || v.stepMismatch || v.badInput ? `Múi giờ phải từ ${UTC_MIN} đến +${UTC_MAX} (Việt Nam là 7).` : ""); };
+  input.addEventListener("input", check);
+  input.addEventListener("invalid", () => { const d = input.closest("details"); if (d) d.open = true; });
+  check();
+  return input;
+}
 const LATE_ZI = { name: "late_zi_rule", label: "Sinh 23:00–23:59 thì", type: "select", late: true, options: [["", "(chọn)"], ["next_day", "tính sang ngày hôm sau"], ["same_day", "giữ ngày cũ"]] };
-const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5", adv: true };
+const UTC = { name: "utc_offset", label: "Múi giờ (UTC+)", type: "number", value: 7, step: "0.5", adv: true, utc: true };
 
 const FORMS = {
   "tu-vi": [
@@ -258,11 +268,22 @@ function setupText() {
   paint();
 }
 
+// KA-02: đầu trang ghi tên năm âm lịch (đổi ở Tết), khớp dòng ngày âm của Lịch và lịch in. Can chi năm của
+// tứ trụ đổi ở Lập Xuân nên có vài tuần quanh Tết hai tên khác nhau; khi đó title nói rõ cả hai.
+function yearName(r) { return r.lunar ? r.lunar.year_vi : `${r.ganzhi.year.vi} (theo tiết khí)`; }
+function yearTitle(r) {
+  if (!r.lunar) return "";
+  const gz = r.ganzhi.year.vi;
+  return `Năm âm lịch ${r.lunar.year_vi}` + (gz !== r.lunar.year_vi ? `; can chi năm theo tiết khí (đổi ở Lập Xuân): ${gz}` : "");
+}
+
 async function todayLine() {
   try {
     const r = await api("api/hom-nay");
     if (!r.ok) return;
-    $("today-line").textContent = `${r.ganzhi.year.vi} · ${r.solar_term.current.vi}`;
+    const el = $("today-line");
+    el.textContent = `${yearName(r)} · ${r.solar_term.current.vi}`;
+    el.title = yearTitle(r);
   } catch { /* không có thì thôi */ }
 }
 
@@ -410,7 +431,10 @@ function showHome() {
   setNav("");
   showGuide(!store.get(GUIDE_KEY));
   api("api/hom-nay").then((r) => {
-    if (r.ok) $("home-today").textContent = `${r.slot.date.split("-").reverse().slice(0, 2).join("/")} · ${r.ganzhi.year.vi} · ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
+    if (!r.ok) return;
+    const el = $("home-today");
+    el.textContent = `${r.slot.date.split("-").reverse().slice(0, 2).join("/")} · ${yearName(r)} · ${r.solar_term.current.vi} · giờ ${r.slot.branch_vi}`;
+    el.title = yearTitle(r);
   }).catch(() => {});
 }
 
@@ -520,6 +544,7 @@ function field(f) {
   else input = h("input", { id, name: f.name, type: f.type || "text", placeholder: f.placeholder, step: f.step, required: f.required });
   if (value !== undefined && f.type !== "checkbox") input.value = value;
   if (f.year) limitYear(input);
+  if (f.utc) limitUtc(input);
   return h("label", { class: f.type === "checkbox" ? "row check" : "row", for: id },
     h("span", {}, f.label), input, f.hint ? h("small", { class: "hint" }, f.hint) : null);
 }
@@ -989,7 +1014,7 @@ function showLaSo() {
     h("details", { class: "adv" }, h("summary", {}, "⚙ Tùy chọn"),
       h("div", { class: "adv-grid" },
         h("label", { class: "row" }, h("span", {}, "Năm xem"), limitYear(h("input", { name: "qy", type: "number", value: thisYear() }))),
-        h("label", { class: "row" }, h("span", {}, "Múi giờ (UTC+)"), h("input", { name: "utc", type: "number", step: "0.5", value: 7 })))),
+        h("label", { class: "row" }, h("span", {}, "Múi giờ (UTC+)"), limitUtc(h("input", { name: "utc", type: "number", value: 7 }))))),
     h("div", { class: "actions" }, h("button", { type: "submit" }, "Xem lá số")));
   const late = form.querySelector('[name="late"]');
   const sync = () => {
@@ -1012,7 +1037,7 @@ async function submitLaSo() {
   const inp = { cal: f.querySelector('[name="cal"]:checked').value, d: Number(v("d").value), m: Number(v("m").value), y: Number(v("y").value),
     leap: v("leap").checked, t: v("t").value, g: f.querySelector('[name="g"]:checked').value };
   store.set(LASO_KEY, JSON.stringify(inp));
-  const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear(), utc_offset: Number(v("utc").value) || 7 };
+  const base = { gender: inp.g, query_year: Number(v("qy").value) || thisYear(), utc_offset: v("utc").value.trim() === "" ? 7 : Number(v("utc").value) }; // KA-03: múi giờ 0 giữ là 0
   if (v("late").value) base.late_zi_rule = v("late").value;
   const tuviIn = { ...base, calendar_type: inp.cal, birth_time: `${inp.y}-${p2(inp.m)}-${p2(inp.d)} ${inp.t}`, is_leap_month: inp.cal === "lunar" && inp.leap, secondary_aux_profiles: true, vn_stars: true };
   const box = $("result");

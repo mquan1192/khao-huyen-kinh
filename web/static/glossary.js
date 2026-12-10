@@ -690,7 +690,7 @@ const GLOSS_SPOTS = [
   ".hex small", ".cn-day dt", ".cn-day .chip", ".legend span", "#mon-title",
   ".hn-label", ".chip small", ".hn-mai-chips .chip", ".tuvi .center strong", ".dayun .step small",
   ".tuvi .minor span", ".tuvi .rings span", ".cung-head .tk", ".legend .vn-note", ".bt [data-gloss]", ".lv-day .badge",
-  ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]", ".pt [data-gloss]",
+  ".tuvi .aux > span", ".pc [data-gloss]", ".mh [data-gloss]", ".pt [data-gloss]", ".lv-day .lv-tiet",
 ];
 function glossText(el) {
   // Lấy chữ đầu tiên của phần tử, bỏ phần chữ Hán đi kèm (và nút ⓘ kiểu cũ, lớp .gl, nếu còn).

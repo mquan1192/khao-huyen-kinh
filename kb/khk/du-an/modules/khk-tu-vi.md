@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-tu-vi/` · Số file: 11 · Dấu nguồn: `27cf8208f199` · State: current
+- Nguồn: `skills/khk-tu-vi/` · Số file: 11 · Dấu nguồn: `e557a8c00dac` · State: current
 
 ## Dùng khi nào
 
@@ -31,10 +31,10 @@ Lập và luận giải lá số Tử Vi Đẩu Số theo Khảo Huyền Kinh. D
 | `skills/khk-tu-vi/references/reading-order.md` | 54 | Thứ tự luận giải |
 | `skills/khk-tu-vi/scripts/quanshu_brightness.py` | 68 | Độ sáng sao (廟旺) theo bảng trong Tử Vi Đẩu Số Toàn Thư, quyển 2 (bản chép Wikisource). |
 | `skills/khk-tu-vi/scripts/sao_phu.py` | 264 | Tạp diệu và các vòng sao của Tử Vi, an ngoài engine niêm phong (không sửa gì trong artifact/). |
-| `skills/khk-tu-vi/scripts/tuvi_cli.py` | 632 | KHK Tử Vi CLI — deterministic natal chart via the sealed Khảo Huyền Kinh engine. |
+| `skills/khk-tu-vi/scripts/tuvi_cli.py` | 661 | KHK Tử Vi CLI — deterministic natal chart via the sealed Khảo Huyền Kinh engine. |
 | `skills/khk-tu-vi/scripts/vn_lunar.py` | 235 | Vietnamese lunisolar calendar (âm lịch Việt Nam), UTC+7 profile. |
 
-Test: 39 hàm `test_` trong `skills/khk-tu-vi/`.
+Test: 43 hàm `test_` trong `skills/khk-tu-vi/`.
 
 ## Sách trong sổ nguồn
 
