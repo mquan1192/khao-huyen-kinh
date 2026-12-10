@@ -2,6 +2,17 @@
 
 Cập nhật 09/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12)
+
+- Audit 10/12 bằng bộ plugin ai-skills 2.3.1: 0 lỗi nặng, 2 trung bình, 5 nhẹ, 2 gợi ý. Anh duyệt "ok sửa theo đề xuất" (KA-02 cách A) rồi "Deploy luôn nếu test ok". PR #127:
+  - KA-01: Tử Vi trả 422 khi ngày dương không có thật (30/02) hoặc múi giờ ngoài −12…+14; ô "Múi giờ" có min/max;
+  - KA-02: dòng Can chi ghi "(theo tiết khí)", thêm dòng giải thích khi tên năm âm lịch khác năm can chi; đầu trang ghi tên năm âm lịch;
+  - KA-03: múi giờ 0 giữ nguyên; KA-04: số điểm Chọn ngày đủ tương phản; KA-05: bản in A4 cho lá số và Lịch; KA-06: đầu trang 320px; KA-07: trang Hôm nay không còn chữ dưới 12px; KA-08: tệp tĩnh có ETag, trả 304; KA-09: chú thích.
+  - Nút "i": KHK không có nút này nên không đổi.
+- Kiểm: 4 bước README (1668 passed, 3 skipped, `verify_source` ok, `artifact/` sạch); Playwright 78 tổ hợp với server trên máy; bản in A4.
+- `main` @ `9a23d04` lên máy chủ lúc 01:02 ngày 11/12/2026: 6343 tệp, khớp số tệp Git; `verify_source` ok, nạp `server` bằng `khk-web`; chỉ khởi động lại `khk-web`; `/api/health` ok; `app.js`, `style.css` qua `https://qhome.cloud/khk/` khớp repo; ETag trả 304 qua proxy. `/opt/khk/releases` có 12 bản.
+- Bản quay về: `9c054e7`.
+
 ## Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ)
 
 - Anh duyệt "Deploy #65 and #125". PR #125:
@@ -72,17 +83,19 @@ Cập nhật 09/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, trên nền `bd0a728`) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/9c054e7010f547a915e557e38704abca3603ce70` |
-| Đưa lên lúc | 09/12/2026, 23:04. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127: sửa lỗi audit 10/12 KA-01…KA-09, trên nền `9c054e7`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/9a23d04ea6e25ce1c80005d8125cee8e62569c63` |
+| Đưa lên lúc | 11/12/2026, 01:02. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `9c054e7` là `bd0a728` cộng PR #125 (R2). Quay về bản trước, sau khi được duyệt:
+Bản `9a23d04` là `9c054e7` cộng PR #127 (sửa lỗi audit 10/12). Quay về bản trước, sau khi được duyệt:
 
 ```bash
-ln -sfn /opt/khk/releases/bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06 /opt/khk/current && systemctl restart khk-web
+ln -sfn /opt/khk/releases/9c054e7010f547a915e557e38704abca3603ce70 /opt/khk/current && systemctl restart khk-web
 ```
+
+Bản `9c054e7` là `bd0a728` cộng PR #125 (R2); quay về `bd0a728` thì thay SHA trong lệnh trên.
 
 Bản `bd0a728` là `5d65d66` cộng PR #123 (K-14); quay về `5d65d66` thì thay SHA trong lệnh trên.
 
