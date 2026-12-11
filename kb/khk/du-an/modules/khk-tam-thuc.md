@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-tam-thuc/` · Số file: 25 · Dấu nguồn: `36f9969dacfc` · State: current
+- Nguồn: `skills/khk-tam-thuc/` · Số file: 25 · Dấu nguồn: `b4679f113bc7` · State: current
 
 ## Dùng khi nào
 
@@ -33,11 +33,11 @@
 | `skills/khk-tam-thuc/scripts/khk_qimen_ju.py` | 67 | KHK Kỳ Môn: định tiết cho từng khối 15 ngày theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏). |
 | `skills/khk-tam-thuc/scripts/khk_qizheng.py` | 219 | KHK Thất Chính Tứ Dư: vị trí 七政 và 羅 計 孛 trên hoàng đạo, 二十八宿 và 十二次. |
 | `skills/khk-tam-thuc/scripts/khk_taiyi.py` | 249 | KHK Thái Ất 歲計 theo 太乙金鏡式經 (王希明, bản 四庫全書 trên Wikisource). |
-| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 361 | KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được. |
+| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 367 | KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được. |
 | `skills/khk-tam-thuc/tools/gen_cung_do.py` | 53 | Sinh cột kinh độ của CUNG_SACH trong scripts/khk_qizheng.py và in bảng kiểm (chỉ chạy khi cần tạo lại). |
 | `skills/khk-tam-thuc/tools/gen_qizheng_tables.py` | 71 | Sinh hai bảng cho Thất Chính (chỉ chạy khi cần tạo lại; skill và test KHÔNG cần công cụ này). |
 
-Test: 46 hàm `test_` trong `skills/khk-tam-thuc/`.
+Test: 48 hàm `test_` trong `skills/khk-tam-thuc/`.
 
 ## Sách trong sổ nguồn
 

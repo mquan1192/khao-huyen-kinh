@@ -145,6 +145,12 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         by_profile["CHAOJIE"] = _route(block["term"])
         if by_profile["CHAOJIE"]["yuan"] != block["yuan"]:
             raise TamThucError("QIMEN_YUAN_MISMATCH", "nguyên theo khối 15 ngày không khớp chi của phù đầu")
+    # Ngưỡng đặt nhuận 8, 9, 10 ngày chỉ đáng nhắc khi chúng cho tiết khác nhau ở đúng ngày này.
+    threshold_matters = False
+    if block and profile == "CHAOJIE":
+        for md in (8, 9, 10):
+            if md != min_days and J.block_for(day_civil, L.all_terms(), offset, md)["term"].name_han != block["term"].name_han:
+                threshold_matters = True
     r = by_profile[profile]
     if profile == "CHAOJIE":
         term, relation = block["term"], block["kind"]
@@ -176,7 +182,7 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         "futou": {"ganzhi": futou["han"], "date": futou_date.isoformat(), "relation": relation},
         "ju_block": ({"start": block["block_start"].isoformat(), "kind": block["kind"], "kind_vi": J.KIND_VI[block["kind"]],
                       "lead_days": block["lead_days"], "zhirun_min_days": min_days} if profile == "CHAOJIE" else None),
-        "other_arrangement": other,
+        "other_arrangement": other, "zhirun_threshold_matters": threshold_matters,
         "dun": r["dun"], "dun_vi": DUN_VI[r["dun"]], "yuan": r["yuan"], "yuan_vi": YUAN_VI[r["yuan"]], "ju": r["ju"],
         "summary_vi": f"{DUN_VI[r['dun']]} {r['ju']} cục, {YUAN_VI[r['yuan']]} ({basis})",
         "earth_plate": [{"palace": p, "palace_han": PALACE_HAN[p], "palace_vi": PALACE_VI[p], "stem": plate[p]}
@@ -202,7 +208,7 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         + ([f"ARRANGEMENT_VARIANT: phép {'sách bổ (拆補)' if other_key == 'CHAIBU' else 'siêu thần tiếp khí (超神接氣置閏)'} "
             f"cho thời điểm này ra {other['summary_vi']}, khác cục đang dùng"] if other and not other["same_ju"] else [])
         + (["ZHIRUN_THRESHOLD: đặt nhuận khi 芒種 hoặc 大雪 rơi từ ngày thứ chín kể từ phù đầu (cách 8 ngày), đếm theo ví dụ 丙戌年 của 遁甲演義; "
-            "cách đếm cách 9 hoặc 10 ngày là dị bản (zhirun_min_days)"] if profile == "CHAOJIE" else []),
+            "ngưỡng 8, 9, 10 ngày (zhirun_min_days) cho tiết khác nhau ở ngày này"] if threshold_matters else []),
     }
 
 

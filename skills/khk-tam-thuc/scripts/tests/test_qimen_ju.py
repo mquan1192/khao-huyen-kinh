@@ -117,6 +117,40 @@ def test_cli_dat_nhuan_dai_tuyet_2027():
     assert after["solar_term"]["han"] == "冬至" and after["ju_block"]["kind"] == "接" and after["dun"] == "YANG"
 
 
+def test_so_ngay_hai_phep_khac_cuc_1968_2060():
+    # Số ghi trong docs/KIEM_CHUNG.md và sources/doi_chieu.yaml: 10.716 trên 33.969 ngày (giờ Việt Nam).
+    # Một ngày tính là khác khi cục sách bổ lúc 00:00 hoặc 23:00 khác cục siêu tiếp của ngày đó.
+    from bisect import bisect_right
+    terms = C.L.all_terms()
+    utcs = [t.utc for t in terms]
+    table = C.load_engine()["qimen_router"].JU_TABLE
+    col = {"UPPER": 1, "MIDDLE": 2, "LOWER": 3}
+    tz = timezone(timedelta(hours=7))
+    d, total, diff = date(1968, 1, 1), 0, 0
+    while d <= date(2060, 12, 31):
+        b = J.block_for(d, terms, 7)
+        new = (table[b["term"].name_han][0], table[b["term"].name_han][col[b["yuan"]]])
+        yuan = ("UPPER", "MIDDLE", "LOWER")[J._idx60(d) % 15 // 5]
+        assert yuan == b["yuan"]
+        for hour in (0, 23):
+            t = terms[bisect_right(utcs, datetime(d.year, d.month, d.day, hour, tzinfo=tz)) - 1]
+            if (table[t.name_han][0], table[t.name_han][col[yuan]]) != new:
+                diff += 1
+                break
+        total += 1
+        d += timedelta(days=1)
+    assert (total, diff) == (33969, 10716)
+
+
+def test_ghi_chu_nguong_chi_hien_khi_nguong_doi_ket_qua():
+    quiet = C.run({"system": "qimen", "time": "2026-12-11 14:00"})
+    assert not quiet["zhirun_threshold_matters"] and not any(w.startswith("ZHIRUN_THRESHOLD:") for w in quiet["warnings"])
+    # 12/06/2033 tới 23/12/2033: ngưỡng 8 đặt nhuận ở 芒種 2033, ngưỡng 9 và 10 thì chưa.
+    loud = C.run({"system": "qimen", "time": "2033-07-01 10:00"})
+    assert loud["zhirun_threshold_matters"] and any(w.startswith("ZHIRUN_THRESHOLD:") for w in loud["warnings"])
+    assert C.run({"system": "qimen", "time": "2033-07-01 10:00", "zhirun_min_days": 9})["solar_term"]["han"] != loud["solar_term"]["han"]
+
+
 def test_cli_hai_phep_trung_nhau_thi_khong_ghi_di_ban():
     r = C.run({"system": "qimen", "time": "2026-12-11 14:00"})
     assert r["other_arrangement"]["same_ju"] and not any(w.startswith("ARRANGEMENT_VARIANT:") for w in r["warnings"])
