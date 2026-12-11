@@ -11,27 +11,27 @@ A skill of the `kb` plugin, version 2.1.0. Paths in this README are relative to 
 The first time it is used in a project, it also sets up the index engine there (installer dry run, your agreement, then the write).
 
 Use it when: there are new or changed source documents; a project fact or decision must be remembered; staged work must be published; you need an index of the classes and functions of a source tree.
-Do not use it to look something up (`kb-search`), only to update the index or check links (`kb-engine`), or in team mode on a machine that is not the KB manager's (`kb-request`).
+Do not use it to look something up (`kb-search`), only to update the index or check links (`kb-index`), or in team mode on a machine that is not the KB manager's (`kb-request`).
 
-The skill **runs only when you type it** (`disable-model-invocation: true`), because it writes and publishes the KB. Claude does not call it on its own, even when a request sounds like an update (`evals/kb-update.triggers.json`: every case is "no trigger").
+The skill **runs only when you type it** (`disable-model-invocation: true`), because it writes and publishes the KB. Claude does not call it on its own, even when a request sounds like an update (`evals/update.triggers.json`: every case is "no trigger").
 
 | You type (plugin) | The skill does |
 |---|---|
-| `/kb:kb-update demo/main` | First time: sets up the engine; creates an empty KB for part `demo/main` |
-| `/kb:kb-update ingest demo/main projects/demo/main/docs/spec.md` | Reads the document, writes KB pages, publishes |
-| `/kb:kb-update add demo/main The default port is 8080 (agreed 30/11)` | Writes it to that part's `notes.md`, with the source |
-| `/kb:kb-update publish [request IDs]` | Publishes what is staged and reviewed |
-| `/kb:kb-update codemap demo/main` | Generates code index pages (classes, functions, `path:line`) |
-| `/kb:kb-update` (no argument) | Open requests, then new / changed sources of each part, then one publish |
+| `/kb:update demo/main` | First time: sets up the engine; creates an empty KB for part `demo/main` |
+| `/kb:update ingest demo/main projects/demo/main/docs/spec.md` | Reads the document, writes KB pages, publishes |
+| `/kb:update add demo/main The default port is 8080 (agreed 30/11)` | Writes it to that part's `notes.md`, with the source |
+| `/kb:update publish [request IDs]` | Publishes what is staged and reviewed |
+| `/kb:update codemap demo/main` | Generates code index pages (classes, functions, `path:line`) |
+| `/kb:update` (no argument) | Open requests, then new / changed sources of each part, then one publish |
 
-Folder install: type `/kb-update …` (skill in `.claude/skills/kb-update/`). The plugin README uses the short form `/kb-update`.
+Folder install: type `/kb-update …` (skill in `.claude/skills/kb-update/`).
 
 ## 2. How it works
 
-### Before anything (`skills/kb-update/SKILL.md` § 0)
+### Before anything (`skills/update/SKILL.md` § 0)
 1. Reads `kb.config.json`. Version 1 keys still count: `languages.reply` = `language`, `manager.solo` = `mode`.
 2. No `kb.config.json` or no `.qkb/engine/` → dry-runs `python <skill folder>/../../setup/install.py --target . --init-data` (macOS / Linux: `python3`) and shows the plan; only after you agree does it run again with `--apply`.
-3. `team` mode: writes only when `.qkb/local/kb-manager.json` exists (the KB manager's machine marker); otherwise it stops and points to `/kb-request`.
+3. `team` mode: writes only when `.qkb/local/kb-manager.json` exists (the KB manager's machine marker); otherwise it stops and points to `/kb:request` (folder install: `/kb-request`).
 4. A project that came from a data pack (`.qkb/packs/<project>/PACK.json`) is read-only.
 5. A new `<project>/<part>` → creates the empty KB with `kb_scaffold.py` (dry run, then `--apply`).
 
@@ -95,15 +95,15 @@ Final report (in the `language` setting): new KB version · sources ingested / f
 Needs: Claude Code; Python 3.10+ with SQLite FTS5; `bash` for the hooks (Windows: Git Bash).
 
 **The `kb` plugin alone**:
-1. `/plugin marketplace add <bundle folder>` (the unzipped `ai-skills-v2.1.0.zip`; from GitHub: `<owner>/ai-skills`)
+1. `/plugin marketplace add <bundle folder>` (the unzipped `ai-skills-v2.1.0.zip`; from GitHub: `mquan1192/ai-skills`)
 2. `/plugin install kb@ai-skills`
-3. Open a new session in the project folder and type `/kb:kb-update <project>/<part>`. The skill shows the install plan (`--init-data`: engine and config only); it writes only after you agree.
+3. Open a new session in the project folder and type `/kb:update <project>/<part>`. The skill shows the install plan (`--init-data`: engine and config only); it writes only after you agree.
 
 What the installer writes in the project: `.qkb/engine/` (engine, scripts, hook copies, page templates, string tables), `.qkb/config.json`, `.qkb/.gitignore`, `kb.config.json`, the install record `.qkb/install-record.json` and backups in `.qkb/backup/`. It never writes into `kb/`.
 
 **Folder install**: `python setup/install.py --target <project>` (dry run), add `--apply`. This adds `.claude/skills/kb-*/` and hook entries in `.claude/settings.json`.
 
-**Team mode**: `python setup/install.py --target <project> --mode team --apply`; on the KB manager's machine add `--manager`. Everyone else uses `/kb-request`.
+**Team mode**: `python setup/install.py --target <project> --mode team --apply`; on the KB manager's machine add `--manager`. Everyone else uses `/kb:request`.
 
 **With the other plugins**: no other plugin is needed; installing others does not change how this skill writes.
 
@@ -141,7 +141,7 @@ What the installer writes in the project: `.qkb/engine/` (engine, scripts, hook 
 
 | Symptom | What to do |
 |---|---|
-| The skill stops and points to `/kb-request` | `mode: team` and this machine has no `.qkb/local/kb-manager.json`. The KB manager installs with `--mode team --manager --apply` |
+| The skill stops and points to `/kb:request` | `mode: team` and this machine has no `.qkb/local/kb-manager.json`. The KB manager installs with `--mode team --manager --apply` |
 | A publish was rolled back | The report lists the new broken links (file, line, written path). Fix them in staging and run `publish` again |
 | A lock older than one working day | Reported to you, not removed silently (`references/team.md`) |
 | The installer did not overwrite a file you edited | The new copy is in `.qkb/pending/` for a manual merge |
@@ -152,4 +152,4 @@ From `plugins/kb/`:
 - `python -I -B tests/run_tests.py` (skills, hooks, installer, engine); `--quick` leaves out the engine tests.
 - `python -I -B tests/test_codemap.py`: tests of `codemap.py` on `tests/fixtures/codemap/`, with red-proof cases (old anchor form, HTML anchor, missing page, golden mismatch, leaked string literal).
 - `python -I -B tests/red_proof.py`: the tests must FAIL on deliberately broken copies and PASS on the real plugin.
-- Live Claude Code checks: `tests/smoke/smoke.json` (case `KB-3`: `/kb:kb-update demo/main` → `kb/VERSION` goes up, a `[demo/main]` line at the top of `kb/CHANGELOG.md`, 0 broken links).
+- Live Claude Code checks: `tests/smoke/smoke.json` (case `KB-3`: `/kb:update demo/main` → `kb/VERSION` goes up, a `[demo/main]` line at the top of `kb/CHANGELOG.md`, 0 broken links).
