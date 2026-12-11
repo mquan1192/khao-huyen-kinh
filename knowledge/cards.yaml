@@ -5,6 +5,7 @@ translation:
   reviewed: false
   note: Bản dịch chưa được người hiệu đính; khi trích cho người dùng phải giữ nguyên văn Hán bên cạnh.
   revised: 'Claude (KHK) rà lượt hai ngày 2026-11-25 đối chiếu từng câu với nguyên văn: sửa 12 thẻ, ghi rõ chỗ bản chép khó đọc hoặc có lẽ chép sai; chưa đổi nguyên văn'
+  revised_3: 'Claude (KHK) rà lượt ba ngày 2026-12-11: kiểm lại 165/165 nguyên văn với Wikisource, đọc lại từng bản dịch; sửa 3 thẻ (tv_that_sat, tv_ta_phu, 辛日寅月). Vẫn là máy dịch, chưa có người hiệu đính'
 cards:
 - id: tv_tu_vi
   mon: tu_vi
@@ -135,7 +136,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 問七殺星所主若何？
   quote: 七殺南斗第六星也，屬火、金。乃斗中之上將，實成敗之孤辰。
-  vi: Thất Sát là sao thứ sáu của Nam Đẩu, thuộc Hỏa, Kim. Là thượng tướng trong Đẩu, thật là sao cô thần của thành bại.
+  vi: Thất Sát là sao thứ sáu của Nam Đẩu, thuộc Hỏa, Kim. Là thượng tướng trong Đẩu, thật là ngôi sao cô độc nắm việc thành bại (孤辰, chữ dùng cho sao Cô Thần).
 - id: tv_pha_quan
   mon: tu_vi
   keys:
@@ -175,7 +176,7 @@ cards:
   page: 紫微斗數全書/卷一
   locator: 諸星問答論 › 问左辅所主若何？
   quote: 左辅帝极主宰之星，守身命诸宫降福。主人形貌敦厚慷慨风流。
-  vi: Tả Phù là sao chủ tể của đế cực, thủ thân mệnh thì các cung đều được giáng phúc. Chủ người hình dáng đôn hậu, khảng khái phong lưu.
+  vi: Tả Phù là sao chủ tể của đế cực, giữ thân mệnh hay ở các cung đều giáng phúc. Chủ người hình dáng đôn hậu, khảng khái phong lưu.
 - id: tv_huu_bat
   mon: tu_vi
   keys:
@@ -1322,7 +1323,7 @@ cards:
   page: 穷通宝鉴
   locator: 三春辛金 › tháng 正
   quote: 正月辛金，阳气舒而寒气未除，不知正月建寅，中有长生之丙，解去寒气，忌甲木司权，辛金失令，取己土为生身之本，欲得辛金发现，全赖壬水之功，己壬两透，支见庚制甲，科甲定然。
-  vi: Tân Kim tháng giêng, khí dương đã thư mà rét chưa hết; nên biết tháng giêng kiến Dần, trong có Bính trường sinh, giải được khí lạnh; kỵ Giáp Mộc nắm quyền, Tân Kim mất lệnh; lấy Kỷ Thổ làm gốc sinh thân, muốn Tân Kim lộ sáng thì hoàn toàn nhờ công Nhâm Thủy; Kỷ Nhâm cùng lộ, chi có Canh chế Giáp, thì ắt đỗ đạt.
+  vi: Tân Kim tháng giêng, khí dương đã thư mà rét chưa hết; nào hay tháng giêng kiến Dần, trong có Bính trường sinh, giải được khí lạnh; kỵ Giáp Mộc nắm quyền, Tân Kim mất lệnh; lấy Kỷ Thổ làm gốc sinh thân, muốn Tân Kim lộ sáng thì hoàn toàn nhờ công Nhâm Thủy; Kỷ Nhâm cùng lộ, chi có Canh chế Giáp, thì ắt đỗ đạt.
 - id: bt_dieu_hau_tan_mao
   mon: bat_tu
   keys:

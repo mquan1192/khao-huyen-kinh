@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -193,6 +194,9 @@ def test_doc_theo_thu_tu():
         assert q in hd, q
     cards = (STATIC.parents[1] / "knowledge" / "cards.yaml").read_text(encoding="utf-8")
     assert "月为提纲" in cards and "大运看支，岁君看干" in cards
+    # Bước Nhật chủ: câu mở đầu bài Thiên can (滴天髓) theo can ngày, chép từ thẻ bt_nhat_chu_*.
+    nhat = re.findall(r'^    (.): \["([^"]+)"', hd, re.M)
+    assert len(nhat) == 10 and all(q in cards for _, q in nhat), nhat
     assert not any(b in hd.lower() for b in BANNED)
     # Nhân ra các mục khác: Bát Tự chỉ từng cột, Mai Hoa chỉ từng bước, Chọn ngày và Lục Hào có thẻ thứ tự đọc.
     assert "function battuDoc(root, back)" in hd and "function maihoaDoc(root, back)" in hd and "function docCard(key)" in hd

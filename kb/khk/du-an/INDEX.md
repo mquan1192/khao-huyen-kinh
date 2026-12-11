@@ -40,14 +40,14 @@
 | `modules/khk-mai-hoa.md` | `skills/khk-mai-hoa/` | `eeef484a9650` | current | tự động |
 | `modules/khk-tam-thuc.md` | `skills/khk-tam-thuc/` | `dd5f5d3e7eda` | current | tự động |
 | `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` | `61263230b5eb` | current | tự động |
-| `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `e557a8c00dac` | current | tự động |
+| `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `18b781979a8c` | current | tự động |
 | `modules/khk-van-menh.md` | `skills/khk-van-menh/` | `f092b16c0413` | current | tự động |
 | `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `ebdb5f02aea8` | current | tự động |
 | `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `395b3abf2d8d` | current | tự động |
-| `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `88e8ce74f1d5` | current | tự động |
+| `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `2aa90c7282fe` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `14e561431561` | current | tự động |
-| `modules/web-api.md` | `web/` | `45637bb8e164` | current | tự động |
+| `modules/web-api.md` | `web/` | `7d6f5406da25` | current | tự động |
 | `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `dfa17472a621` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

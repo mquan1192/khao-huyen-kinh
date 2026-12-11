@@ -11,8 +11,8 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/DOI_CHIEU_SACH.md` | 92388 | `e05b8da79334` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 99396 | `f5666c38767e` | `modules/tai-lieu.md` | current |
-| `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
-| `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
+| `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
+| `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 7226 | `deed56f960a7` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/bo_tri.yaml` | 26895 | `4e4a118f2ee1` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/boi_mach.yaml` | 24929 | `763381481920` | `modules/phong-thuy.md` | current |
@@ -117,7 +117,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-tu-vi/data/quanshu_brightness_table.txt` | 4128 | `aec26a894adf` | `modules/khk-tu-vi.md` | current |
 | `skills/khk-tu-vi/references/boundaries.md` | 12668 | `0ad5978f56b6` | `modules/khk-tu-vi.md` | current |
 | `skills/khk-tu-vi/references/intake.md` | 2656 | `2dda3f4f80c2` | `modules/khk-tu-vi.md` | current |
-| `skills/khk-tu-vi/references/reading-order.md` | 4664 | `b49520692d7d` | `modules/khk-tu-vi.md` | current |
+| `skills/khk-tu-vi/references/reading-order.md` | 4790 | `b2e304e1c17a` | `modules/khk-tu-vi.md` | current |
 | `skills/khk-tu-vi/scripts/quanshu_brightness.py` | 3613 | `040f7a446e98` | `modules/khk-tu-vi.md` | current |
 | `skills/khk-tu-vi/scripts/sao_phu.py` | 18815 | `524977fe6407` | `modules/khk-tu-vi.md` | current |
 | `skills/khk-tu-vi/scripts/tests/test_sao_phu.py` | 12148 | `35fc014d5340` | `modules/khk-tu-vi.md` | current |
@@ -191,7 +191,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/hom-nay.js` | 9857 | `0c85dfab68f1` | `modules/web-api.md` | current |
 | `web/static/home-fx.css` | 9107 | `dfcde6fc7ab1` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2129 | `c37652303b9d` | `modules/web-api.md` | current |
-| `web/static/huong-dan.js` | 41337 | `d2544fb65c71` | `modules/web-api.md` | current |
+| `web/static/huong-dan.js` | 42743 | `bd2c469a4920` | `modules/web-api.md` | current |
 | `web/static/index.html` | 14345 | `5ebd9eabf679` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 51370 | `7f9ab4008659` | `modules/web-api.md` | current |
@@ -211,7 +211,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_auth.py` | 6883 | `88ed08fa048d` | `modules/web-api.md` | current |
 | `web/tests/test_bat_trach.py` | 7444 | `b54bf7e2b34d` | `modules/web-api.md` | current |
 | `web/tests/test_chuyen_canh.py` | 2795 | `2f708aae8914` | `modules/web-api.md` | current |
-| `web/tests/test_glossary.py` | 13890 | `722ae9006a03` | `modules/web-api.md` | current |
+| `web/tests/test_glossary.py` | 14149 | `2d0b419723e4` | `modules/web-api.md` | current |
 | `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 5641 | `f489ca3e86bf` | `modules/web-api.md` | current |
 | `web/tests/test_home_fx.py` | 3157 | `cb78a73efe23` | `modules/web-api.md` | current |

@@ -376,6 +376,19 @@ const DOC_Q = {
     ["月为提纲", "Tháng là đề cương", "Uyên Hải Tử Bình, bài 论月令"],
     ["大运看支，岁君看干", "Đại vận xem chi, năm xem can", "Uyên Hải Tử Bình, bài 论大运"],
   ],
+  // Câu mở đầu bài Thiên can của Trích Thiên Tủy cho từng can ngày (thẻ bt_nhat_chu_* trong knowledge/cards.yaml).
+  nhatChu: {
+    甲: ["甲木參天，脱胎要火", "Giáp Mộc cao ngất trời, muốn thoát thai thì cần Hỏa"],
+    乙: ["乙木雖柔，刲羊解牛", "Ất Mộc tuy mềm, vẫn xẻ được dê, mổ được trâu (chế được Mùi, Sửu)"],
+    丙: ["丙火猛烈，欺霜侮雪", "Bính Hỏa mãnh liệt, lấn sương khinh tuyết"],
+    丁: ["丁火柔中，內性昭融", "Đinh Hỏa mềm mà trung chính, tính bên trong sáng ấm"],
+    戊: ["戊土固重，既中且正", "Mậu Thổ vững nặng, vừa trung vừa chính"],
+    己: ["己土卑濕，中正蓄藏", "Kỷ Thổ thấp ẩm, trung chính mà chứa giữ"],
+    庚: ["庚金帶煞，剛強為最", "Canh Kim mang sát khí, cứng mạnh bậc nhất"],
+    辛: ["辛金軟弱，溫潤而清", "Tân Kim mềm yếu, ấm nhuận mà trong"],
+    壬: ["壬水汪洋，能洩金氣", "Nhâm Thủy mênh mông, tiết được khí Kim"],
+    癸: ["癸水至弱，達於天津", "Quý Thủy rất yếu mà thông tới bến trời"],
+  },
 };
 function docQuotes(rows) {
   return h("details", { class: "faq doc-sai" }, h("summary", {}, `Lời sách (${rows.length})`),
@@ -478,8 +491,8 @@ function runTour(root, back, label, raw) {
 const Q3 = "Toàn Thư, quyển 3";
 const DOC_SAI = ["Dễ hiểu lầm", [
   ["Thấy một sao xấu là lo", "Sách dặn không xét riêng một sao. Phải xem sao ấy sáng hay tối, đi cùng sao nào, ba ô chiếu về có gì.", "祸福不可一途而惟，吉凶不可一例而断", "Họa phúc không xét theo một đường, tốt xấu không đoán theo một lệ", "Toàn Thư, quyển 1"],
-  ["Mệnh đẹp là cả đời đẹp", "Lá số gốc mới là một nửa. Nửa còn lại là vận 10 năm và từng năm.", "身命得星為要，限度遇吉為榮", "Mệnh, Thân được sao là điều cốt yếu; vận gặp sao tốt thì hanh thông", "Toàn Thư, quyển 1"],
-  ["Chỉ đọc ô Mệnh", "Ô nào cũng xem cùng ô đối diện và hai ô tam hợp. Chạm một ô thì bốn ô ấy sáng lên.", "四正吉星定為貴，三方殺拱少為奇", "Bốn ô chính có sao tốt thì quý; ba phương bị sao dữ chầu về thì kém", "Toàn Thư, quyển 1"],
+  ["Mệnh đẹp là cả đời đẹp", "Lá số gốc mới là một nửa. Nửa còn lại là vận 10 năm và từng năm.", "身命得星為要，限度遇吉為榮", "Mệnh, Thân được sao tốt là điều cốt yếu; vận gặp sao tốt thì vẻ vang", "Toàn Thư, quyển 1"],
+  ["Chỉ đọc ô Mệnh", "Ô nào cũng xem cùng ô đối diện và hai ô tam hợp. Chạm một ô thì bốn ô ấy sáng lên.", "四正吉星定為貴，三方殺拱少為奇", "Bốn ô chính có sao tốt thì định là quý; ba phương ít sao dữ chầu về mới là đẹp", "Toàn Thư, quyển 1"],
   ["Đọc xong là kết luận ngay", "Sách dặn xét kỹ nhiều ô rồi mới nói. Lá số để tham khảo, hiểu mình và liệu việc.", "须要仔细参详，方可断人祸福荣辱", "Phải xét thật kỹ rồi mới luận được họa phúc, vinh nhục của người", Q3],
 ]];
 
@@ -508,11 +521,11 @@ function tuviDoc(root, back, ctx) {
     [...B1, ["女命先看身命吉凶", "Với nữ, trước hết xem Mệnh và Thân", Q3]],
     [cell("Phúc Đức"), `${PHUC}`, ["次看福德宫吉凶", "Kế đó xem ô Phúc Đức", Q3]],
     [cell("Phu Thê"), `Xem ô Phu Thê, chuyện vợ chồng. Ô ${ke("Phu Thê")}.`, ["三看夫君", "Thứ ba xem ô chồng", Q3]],
-    [[cell("Tử Tức"), cell("Tài Bạch"), cell("Điền Trạch")], "Xem ba ô Tử Tức (con cái), Tài Bạch (tiền bạc), Điền Trạch (nhà đất).", ["四看子媳财帛田宅", "Thứ tư xem con cái, tiền bạc, nhà đất", Q3]],
+    [[cell("Tử Tức"), cell("Tài Bạch"), cell("Điền Trạch")], "Xem ba ô Tử Tức (con cái), Tài Bạch (tiền bạc), Điền Trạch (nhà đất).", ["四看子媳财帛田宅", "Thứ tư xem con cái, dâu rể, tiền bạc, nhà đất", Q3]],
   ] : [
     [...B1, ["男命先看身命", "Với nam, trước hết xem Mệnh và Thân", Q3]],
     [[cell("Tài Bạch"), cell("Quan Lộc"), cell("Thiên Di")], `Xem ba ô chiếu về Mệnh: Tài Bạch (tiền bạc), Quan Lộc (công việc), Thiên Di (ra ngoài). Sao sáng là tốt. Sao tối lại thêm sao dữ là xấu.`,
-      ["次看财帛宫禄迁移，俱要庙旺为吉，落陷聚凶为凶", "Kế đó xem Tài Bạch, Quan Lộc, Thiên Di: đều cần sáng mới tốt", Q3]],
+      ["次看财帛宫禄迁移，俱要庙旺为吉，落陷聚凶为凶", "Kế đó xem Tài Bạch, Quan Lộc, Thiên Di: đều cần sao sáng mới tốt; sao tối lại tụ sao dữ thì xấu", Q3]],
     [cell("Phúc Đức"), `${PHUC}`, ["三看福德", "Thứ ba xem ô Phúc Đức", Q3]],
     [[cell("Điền Trạch"), cell("Nô Bộc"), cell("Tật Ách")], "Xem tiếp Điền Trạch (nhà đất), Nô Bộc (bạn bè, người giúp việc), Tật Ách (sức khỏe).", ["又看田宅奴仆疾厄宫吉凶", "Lại xem Điền Trạch, Nô Bộc, Tật Ách", Q3]],
   ];
@@ -536,7 +549,8 @@ function battuDoc(root, back) {
   const now = bt.querySelector(".dayun .step.now") || bt.querySelector(".dayun");
   const hop = [...bt.querySelectorAll(".divider")].find((x) => x.textContent === "Hợp xung");
   runTour(root, back, "Đọc Bát Tự theo thứ tự", [
-    [day, `Tìm Nhật chủ trước: chữ trên của cột Trụ ngày${big ? `, ở đây là ${big.textContent}${el ? ` (hành ${el.textContent})` : ""}` : ""}. Chữ ấy là mình.`],
+    [day, `Tìm Nhật chủ trước: chữ trên của cột Trụ ngày${big ? `, ở đây là ${big.textContent}${el ? ` (hành ${el.textContent})` : ""}` : ""}. Chữ ấy là mình.`,
+      big && DOC_Q.nhatChu[big.textContent] ? [...DOC_Q.nhatChu[big.textContent], "Trích Thiên Tủy, bài Thiên can"] : undefined],
     [cols[1], "Rồi xem cột Trụ tháng. Sách gọi tháng là đề cương, cái khung của cả bảng.", DOC_Q.battu[0]],
     [cols.filter((c) => c !== day).map((c) => c.querySelector(".god")), "Đọc tên nhỏ trên ba cột còn lại. Tên ấy cho biết chữ đó là gì với mình. Chạm tên để xem nghĩa."],
     [hop && hop.nextElementSibling, "Xem mục Hợp xung: chữ nào hợp nhau, chữ nào xung nhau. Hợp chưa chắc đã hóa."],
