@@ -11,27 +11,27 @@ Skill của gói `kb`, phiên bản 2.1.0. Đường dẫn trong README này tí
 Lần đầu dùng trong một dự án, skill còn đặt engine chỉ mục vào dự án (chạy thử bộ cài, hỏi bạn rồi mới ghi).
 
 Dùng khi: có tài liệu nguồn mới hoặc đã đổi; cần ghi nhớ một sự thật, quyết định của dự án; cần phát hành phần đã soạn; cần mục lục lớp và hàm của một cây mã nguồn.
-Không dùng khi: chỉ cần tra cứu (`kb-search`); chỉ cần cập nhật chỉ mục hay kiểm liên kết (`kb-engine`); ở chế độ nhóm mà máy này không phải của người quản lý KB (`kb-request`).
+Không dùng khi: chỉ cần tra cứu (`kb-search`); chỉ cần cập nhật chỉ mục hay kiểm liên kết (`kb-index`); ở chế độ nhóm mà máy này không phải của người quản lý KB (`kb-request`).
 
-Skill **chỉ chạy khi bạn gõ lệnh** (`disable-model-invocation: true`), vì nó ghi và phát hành KB. Claude không tự gọi nó, kể cả khi câu nói giống yêu cầu cập nhật (`evals/kb-update.triggers.json`: mọi ca đều "không kích hoạt").
+Skill **chỉ chạy khi bạn gõ lệnh** (`disable-model-invocation: true`), vì nó ghi và phát hành KB. Claude không tự gọi nó, kể cả khi câu nói giống yêu cầu cập nhật (`evals/update.triggers.json`: mọi ca đều "không kích hoạt").
 
 | Bạn gõ (plugin) | Skill làm |
 |---|---|
-| `/kb:kb-update demo/main` | Lần đầu: đặt engine; tạo KB rỗng cho phần `demo/main` |
-| `/kb:kb-update ingest demo/main projects/demo/main/docs/spec.md` | Đọc tài liệu, viết trang KB, phát hành |
-| `/kb:kb-update add demo/main Cổng mặc định là 8080 (chốt 30/11)` | Ghi vào `notes.md` của phần đó, kèm nguồn |
-| `/kb:kb-update publish [mã yêu cầu]` | Phát hành phần đã soạn và đã soát |
-| `/kb:kb-update codemap demo/main` | Sinh trang mục lục code (lớp, hàm, `đường-dẫn:dòng`) |
-| `/kb:kb-update` (không tham số) | Xử lý yêu cầu đang mở, rồi nguồn mới / đã đổi của từng phần, rồi phát hành một lần |
+| `/kb:update demo/main` | Lần đầu: đặt engine; tạo KB rỗng cho phần `demo/main` |
+| `/kb:update ingest demo/main projects/demo/main/docs/spec.md` | Đọc tài liệu, viết trang KB, phát hành |
+| `/kb:update add demo/main Cổng mặc định là 8080 (chốt 30/11)` | Ghi vào `notes.md` của phần đó, kèm nguồn |
+| `/kb:update publish [mã yêu cầu]` | Phát hành phần đã soạn và đã soát |
+| `/kb:update codemap demo/main` | Sinh trang mục lục code (lớp, hàm, `đường-dẫn:dòng`) |
+| `/kb:update` (không tham số) | Xử lý yêu cầu đang mở, rồi nguồn mới / đã đổi của từng phần, rồi phát hành một lần |
 
-Cài kiểu thư mục: gõ `/kb-update …` (skill ở `.claude/skills/kb-update/`). README của gói viết dạng ngắn `/kb-update`.
+Cài kiểu thư mục: gõ `/kb-update …` (skill ở `.claude/skills/kb-update/`).
 
 ## 2. Cách hoạt động
 
-### Trước mọi việc (`skills/kb-update/SKILL.md` § 0)
+### Trước mọi việc (`skills/update/SKILL.md` § 0)
 1. Đọc `kb.config.json`. Khóa cũ của bản 1 vẫn được hiểu: `languages.reply` = `language`, `manager.solo` = `mode`.
 2. Chưa có `kb.config.json` hoặc `.qkb/engine/` → chạy thử `python <thư mục skill>/../../setup/install.py --target . --init-data` (macOS / Linux: `python3`), cho bạn xem kế hoạch; bạn đồng ý mới chạy lại với `--apply`.
-3. Chế độ `team`: chỉ ghi khi có `.qkb/local/kb-manager.json` (dấu máy của người quản lý KB); nếu không, dừng và chỉ sang `/kb-request`.
+3. Chế độ `team`: chỉ ghi khi có `.qkb/local/kb-manager.json` (dấu máy của người quản lý KB); nếu không, dừng và chỉ sang `/kb:request` (cài kiểu thư mục: `/kb-request`).
 4. Dự án đến từ gói dữ liệu (`.qkb/packs/<dự án>/PACK.json`) là chỉ đọc.
 5. Phần `<dự án>/<phần>` mới → tạo KB rỗng bằng `kb_scaffold.py` (chạy thử, rồi `--apply`).
 
@@ -95,15 +95,15 @@ Báo cáo cuối (ngôn ngữ của `language`): phiên bản mới · nguồn �
 Cần: Claude Code; Python 3.10+ có SQLite FTS5; `bash` cho hook (Windows: Git Bash).
 
 **Cài riêng gói `kb`**:
-1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.1.0.zip`; từ GitHub: `<owner>/ai-skills`)
+1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.1.0.zip`; từ GitHub: `mquan1192/ai-skills`)
 2. `/plugin install kb@ai-skills`
-3. Mở phiên mới trong thư mục dự án, gõ `/kb:kb-update <dự án>/<phần>`. Skill cho xem kế hoạch cài (`--init-data`: chỉ đặt engine và cấu hình); bạn đồng ý thì mới ghi.
+3. Mở phiên mới trong thư mục dự án, gõ `/kb:update <dự án>/<phần>`. Skill cho xem kế hoạch cài (`--init-data`: chỉ đặt engine và cấu hình); bạn đồng ý thì mới ghi.
 
 Bộ cài ghi trong dự án: `.qkb/engine/` (engine, script, bản chép hook, mẫu trang, bảng câu), `.qkb/config.json`, `.qkb/.gitignore`, `kb.config.json`, bản ghi cài `.qkb/install-record.json` và bản sao lưu `.qkb/backup/`. Bộ cài không bao giờ ghi vào `kb/`.
 
 **Cài kiểu thư mục**: `python setup/install.py --target <dự án>` (chạy thử), thêm `--apply`. Có thêm `.claude/skills/kb-*/` và mục hook trong `.claude/settings.json`.
 
-**Chế độ nhóm**: `python setup/install.py --target <dự án> --mode team --apply`; trên máy người quản lý KB thêm `--manager`. Người khác dùng `/kb-request`.
+**Chế độ nhóm**: `python setup/install.py --target <dự án> --mode team --apply`; trên máy người quản lý KB thêm `--manager`. Người khác dùng `/kb:request`.
 
 **Cùng các gói khác**: không cần gói khác. Cài thêm gói khác không đổi cách skill ghi.
 
@@ -141,7 +141,7 @@ Bộ cài ghi trong dự án: `.qkb/engine/` (engine, script, bản chép hook, 
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Skill dừng, chỉ sang `/kb-request` | `mode: team` và máy này không có `.qkb/local/kb-manager.json`. Người quản lý KB cài với `--mode team --manager --apply` |
+| Skill dừng, chỉ sang `/kb:request` | `mode: team` và máy này không có `.qkb/local/kb-manager.json`. Người quản lý KB cài với `--mode team --manager --apply` |
 | Phát hành bị trả lại | Báo cáo liệt kê liên kết hỏng mới (file, dòng, đường dẫn đã viết). Sửa trong staging rồi chạy `publish` lại |
 | Khóa cũ hơn một ngày làm việc | Skill báo cho bạn, không tự xóa (`references/team.md`) |
 | File bạn đã sửa không bị bộ cài đè | Bản mới nằm ở `.qkb/pending/` để gộp tay |
@@ -152,4 +152,4 @@ Từ `plugins/kb/`:
 - `python -I -B tests/run_tests.py` (skill, hook, bộ cài, engine); `--quick` bỏ test engine.
 - `python -I -B tests/test_codemap.py`: test `codemap.py` trên `tests/fixtures/codemap/`, gồm các ca "red proof" (neo cũ, neo HTML, trang thiếu, golden lệch, chuỗi ký tự lọt ra).
 - `python -I -B tests/red_proof.py`: test phải FAIL trên bản lỗi cố ý, PASS trên bản thật.
-- Ca kiểm qua Claude Code thật: `tests/smoke/smoke.json` (ca `KB-3`: `/kb:kb-update demo/main` → `kb/VERSION` tăng, dòng `[demo/main]` ở đầu `kb/CHANGELOG.md`, liên kết hỏng 0).
+- Ca kiểm qua Claude Code thật: `tests/smoke/smoke.json` (ca `KB-3`: `/kb:update demo/main` → `kb/VERSION` tăng, dòng `[demo/main]` ở đầu `kb/CHANGELOG.md`, liên kết hỏng 0).

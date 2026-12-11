@@ -694,10 +694,10 @@ items:
     mon: ky_mon
     ten: Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)
     hoi: "Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)?"
-    khk_ref: "skills/khk-tam-thuc/scripts/tam_thuc_cli.py (qimen(): _current_term + phù đầu của ngày; profile khác CHAIBU thì PROFILE_BLOCKED; cảnh báo CHAIBU_ARRANGEMENT)"
+    khk_ref: "skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, ZHIRUN_MIN_DAYS); tam_thuc_cli.py qimen(): profile mặc định CHAOJIE, CHAIBU là dị bản (other_arrangement, ghi chú ARRANGEMENT_VARIANT)"
     readings:
       - key: A
-        value: "超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11; 協紀 theo định khí thì "
+        value: "超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11 ngày)"
         votes:
           - {source_id: dunjia_yanyi, page: "遁甲演義 (四庫全書本)/卷1", quote: "節未至而日辰符頭先到則以符頭為主而超用未來之節氣此之謂超", note: "Siêu: phù đầu tới trước tiết thì dùng luôn tiết sắp tới"}
           - {source_id: qimen_tongzong, page: "奇門遁甲統宗", quote: "自己卯至庚寅已超十二日，是过旬也", note: "Cùng ví dụ 庚寅大雪 với 遁甲演義"}
@@ -705,9 +705,9 @@ items:
           - {source_id: yanbo_diaosou_ge, page: "煙波釣叟歌", quote: "五日都來接一元，接氣超神為準則", note: "Chỉ nêu tên phép, không nêu ngưỡng"}
           - {source_id: yilin_buyi, page: "易林補遺/5", quote: "奇门者，所用接气超神为主", note: "Chỉ nêu tên phép"}
     chon: A
-    khk: none
-    change: open
-    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: C (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. KHK chưa theo cách này (chưa tính hoặc đang dùng phép khác); chỉ ghi nhận, chưa đổi phép tính. Độ tin: cao."
+    khk: A
+    change: changed
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn, trong đó 5 sách có câu trích ở bảng phiếu trên. Ngày 11/12/2026 chủ dự án chọn dựng theo đa số sách: KHK đổi mặc định từ sách bổ (拆補) sang siêu thần, tiếp khí, đặt nhuận, dựng theo 超神接氣置閏訣 và 超接引例 của 遁甲演義 卷一; sách bổ còn là dị bản, in kèm khi ra cục khác. Trong 1968–2060 (giờ Việt Nam) hai phép khác cục ở 10.716 trên 33.969 ngày (31,5%). Ngưỡng đặt nhuận là lựa chọn của KHK: sách viết 超過九日 và đếm cả ngày phù đầu (ví dụ 丙戌年: phù đầu mồng 1, 芒種 mồng 9), nên KHK đặt nhuận khi cách từ 8 ngày lịch; cách đếm 9 hoặc 10 ngày là dị bản (zhirun_min_days), khác bảng ở 2.700 và 5.130 ngày của 1968–2060, trùng hẳn từ 26/06/2019 tới 11/06/2033. Tiết khí của KHK là định khí (JPL), sách thời Minh dùng bình khí. Độ tin: cao về phép, trung bình về ngưỡng."
   - id: ta_tich_nien
     mon: thai_at
     ten: Tích niên Thái Ất (太乙積年)

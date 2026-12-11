@@ -590,6 +590,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
+| Kỳ Môn siêu tiếp | Nhánh `feat/ky-mon-sieu-than-tiep-khi` (11/12/2026) đổi phép định cục Kỳ Môn sang siêu thần, tiếp khí, đặt nhuận; chưa lên máy chủ. Khi lên, thẻ Kỳ Môn ở trang Hôm nay và môn Tam Thức đổi cục ở khoảng 31,5% số ngày. `/api/lich-ngay` và `/khk/assets/` không đổi |
 | Nhánh tài liệu | `docs/2026-11-30-khk-layout-motion-live` (ghi chép lượt `d2cfc88` ngày 30/11) chưa vào `main`; phần chính đã chép vào tệp này |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.

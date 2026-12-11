@@ -9,6 +9,8 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-12-11 · Chủ dự án dặn cài bộ skill mới từ repo ai-skills rồi audit lại. Chốt: lên ai-skills 2.3.1 kiểu cài thư mục cho `kb`, `writing-style`, `design`; tên skill đổi: `kb-engine` thành `kb-index`, `writing-style` thành `writing-style-check`; thêm `design-diagram`, `design-chart`. `flow` không cài; `review`, `code` chỉ có dạng plugin.
+- 2026-12-11 · Kỳ Môn: chủ dự án chọn dựng phép siêu thần, tiếp khí, đặt nhuận theo đa số sách (OPEN-001). Mặc định đổi từ sách bổ sang siêu tiếp; sách bổ là dị bản, in kèm khi khác cục. Ngưỡng đặt nhuận cách 8 ngày lịch là lựa chọn của KHK theo ví dụ 丙戌年 của 遁甲演義, ngưỡng 9 và 10 là dị bản. Chi tiết: `docs/KIEM_CHUNG.md`, `docs/DOI_CHIEU_SACH.md` mục km_sieu_than.
 - 2026-11-30 · Chủ dự án duyệt sửa lệch trái, chồng cụm ngày và nút trên desktop, làm mượt chuyển trang toàn KHK, đồng bộ KB và đẩy nhánh cho các phiên khác kiểm. Phạm vi kiểm và lệnh tái hiện ghi trong `web/README.md`, kết quả bàn giao trong `docs/TRANG_THAI.md`.
 - 2026-11-29 · Bố cục KHK: chủ dự án yêu cầu tận dụng không gian trên màn hình 1.080p và 2K, giữ bố cục hiện có trên tablet và điện thoại. Điều kiện áp dụng và các ca kiểm ghi trong `web/README.md`, mục Bố cục desktop.
 - 2026-11-29 · Lỗi CSP qua Cloudflare (OPEN-008): anh Quân chọn để nguyên. CSP tiếp tục chặn script Cloudflare chèn và `beacon.min.js`; không đổi cấu hình Cloudflare. Hai lỗi này trong console là đã biết.
@@ -38,7 +40,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Điểm còn mở
 
-- **OPEN-001** · Trạng thái: mở · Ảnh hưởng: `skills/khk-tam-thuc/scripts/khk_qimen.py` · Nguồn: đối chiếu sách 2026-11-26. Kỳ Môn: 6 sách chép phép siêu thần tiếp khí, KHK đang theo phép sách bổ; chưa kiểm số ngày khác cục.
+- **OPEN-001** · Trạng thái: đóng 2026-12-11 · Ảnh hưởng: `skills/khk-tam-thuc/scripts/khk_qimen_ju.py`, `tam_thuc_cli.py` · Nguồn: đối chiếu sách 2026-11-26, 遁甲演義 卷一. Kỳ Môn: 6 sách chép phép siêu thần tiếp khí (5 sách có câu trích trong sổ đối chiếu); KHK đã dựng và dùng làm mặc định, sách bổ là dị bản. Hai phép khác cục ở 10.716 trên 33.969 ngày của 1968–2060 (31,5%).
 - **OPEN-002** · Trạng thái: mở · Ảnh hưởng: `knowledge/cards.yaml` · Nguồn: `knowledge/README.md`. Bản dịch thẻ cổ thư chưa có người hiệu đính.
 - **OPEN-003** · Trạng thái: đóng 2026-11-28 · Ảnh hưởng: `knowledge/phong_thuy/huyen_khong.yaml` · Nguồn: Thẩm Thị Huyền Không Học (bản shicihui, bản diancangwang). Vận 20 năm, vận bàn, sơn tinh, hướng tinh, nguyên long, sao thế đã chốt theo một sách này, ghi rõ là một nguồn, một phái. Thành môn, chính thần và linh thần, Ngũ Hoàng và Thái Tuế của năm đã thêm 2026-11-28. Còn mở: sao tháng, thất tinh đả kiếp, tam ban quái; ví dụ "Thái Tuế tịnh lâm" trong sách chưa đọc rõ nên chỉ ghi phương Thái Tuế.
 - **OPEN-004** · Trạng thái: đóng 2026-11-29 · Ảnh hưởng: `web/static/phong-thuy.js` (`ptGoto`) · Nguồn: kiểm bản `ec3858a` ngày 29/11/2026, `docs/TRANG_THAI.md` mục 3. Chạm một dòng ở thẻ Kết luận thì mở đúng dòng nhưng tên dòng nằm ngoài màn hình. Đã sửa ở PR #106, lên trong bản `7f4206e`.

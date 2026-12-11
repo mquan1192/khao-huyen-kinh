@@ -928,12 +928,16 @@ function renderQimen(r) {
       n === 5 ? h("small", { class: "hint" }, "Trung cung ký Khôn 2 (theo quy ước KHK)") : null);
     return h("div", { class: "cung" }, h("span", { class: "num", "aria-hidden": "true" }, n),
       h("div", { class: "cung-head" }, h("b", {}, p.palace_vi), h("span", {}, p.spirit_vi || "")),
-      h("div", {}, `Thiên: ${(p.heaven_stems || []).join(" ")} · Địa: ${(p.earth_stems || []).join(" ")}`),
+      h("div", { class: "td" }, h("span", {}, `Thiên: ${(p.heaven_stems || []).join(" ")}`), h("span", { class: "sep", "aria-hidden": "true" }, " · "),
+        h("span", {}, `Địa: ${(p.earth_stems || []).join(" ")}`)),
       h("div", {}, (p.stars_vi || []).join(", ")),
       h("div", { class: "door" }, p.door_vi ? `${p.door_vi} môn` : ""),
-      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.name || JSON.stringify(x))).join(", ")) : null);
+      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.vi || x.name || x.key || "")).filter(Boolean).join(", ")) : null);
   }));
-  return h("div", {}, summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`), grid);
+  // Câu tóm tắt tự gạch chấm thuật ngữ (siêu thần, tiếp khí, đặt nhuận, trực phù…) để chạm xem nghĩa.
+  const sum = summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`);
+  if (sum) sum.setAttribute("data-gloss-scan", "");
+  return h("div", {}, sum, grid);
 }
 
 function renderTrachNhat(r) {

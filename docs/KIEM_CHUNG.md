@@ -229,14 +229,17 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Ví dụ 卷二 "小滿 陽五局 壬申時 天柱…下臨九宮" không khớp. Cùng cục đó, ví dụ 庚午時 kế bên lại khớp, nên em cho là sách nhầm và không đổi quy tắc.
 
 **KHK chọn**
-- Lập cục bằng phép 拆補. 遁甲演義 dùng 超接置閏, hai phép có thể ra cục khác nhau ở ngày giáp ranh. Em chọn 拆補 vì:
-  - cách lập xác định được, không phụ thuộc người tính chọn lúc nào đặt nhuận
-  - đây là phép phổ biến nhất hiện nay
-  - engine có sẵn bảng cục cho phép này
+- Lập cục bằng phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) từ ngày 11/12/2026, theo 超神接氣置閏訣 và 超接引例 của 遁甲演義 卷一. Trước đó KHK dùng phép sách bổ (拆補). Lý do đổi: 5 sách có câu trích trong sổ đối chiếu chép phép này (`docs/DOI_CHIEU_SACH.md`, mục km_sieu_than; lượt tra kho sách ngày 26/11/2026 đếm 6 sách) và chủ dự án chọn theo đa số sách.
+  - Mỗi khối 15 ngày mở bằng 甲子, 己卯, 甲午 hoặc 己酉 dùng trọn một tiết; chỉ đặt nhuận ở 芒種 và 大雪; đổi nguyên vào giờ Tý.
+  - Sách bổ còn là dị bản (`profile: CHAIBU`). Kết quả luôn kèm cục của phép kia (`other_arrangement`), và có dòng ghi chú khi hai phép khác cục. Dòng ghi chú về ngưỡng đặt nhuận chỉ hiện ở những ngày ngưỡng 8, 9, 10 cho tiết khác nhau.
+  - Đếm trên 1968–2060, giờ Việt Nam: hai phép khác cục ở 10.716 trên 33.969 ngày (31,5%); test `test_so_ngay_hai_phep_khac_cuc_1968_2060` đếm lại số này.
+  - Ngưỡng đặt nhuận là lựa chọn của KHK: cách từ 8 ngày lịch, vì sách đếm cả ngày phù đầu (ví dụ 丙戌年: phù đầu mồng 1, 芒種 mồng 9, 「竒超九日則當置閏」). Ngưỡng 9 và 10 ngày là dị bản (`zhirun_min_days`); so với ngưỡng 8, bảng khối khác ở 2.700 và 5.130 ngày của 1968–2060, và trùng hẳn từ 26/06/2019 tới 11/06/2033.
+  - Test dựng lại ví dụ 丙戌年 của sách: 芒種 siêu, 芒種 nhuận, rồi 夏至 tiếp sau 7 ngày, đúng ngày 己酉 sách ghi.
+  - Giới hạn: tiết khí của KHK là định khí (JPL); sách thời Minh dùng bình khí, nên năm đặt nhuận có thể khác lịch cổ. Mục 又引證 của cùng sách lại tính theo sách bổ (殘局, 補局); KHK chưa dựng lối pha hai phép đó.
 - Cung 5 gửi Khôn 2: mọi ví dụ trong sách đều theo cách này.
 - Tên 螣蛇 白虎 玄武 lấy theo 欽定協紀辨方書 卷35 và 遁甲演義 卷3 (đối chiếu ngày 2026-11-26); dị danh 勾陳 朱雀 cho vị thứ năm, thứ sáu có ở 奇門遁甲統宗 và là 一説 trong 協紀.
 
-**Chưa làm**: phép 置閏, phái 飛盤 và 陰盤, phán cát hung của cách cục.
+**Chưa làm**: phái 飛盤 và 陰盤, phán cát hung của cách cục.
 
 ## Thái Ất (`skills/khk-tam-thuc`)
 

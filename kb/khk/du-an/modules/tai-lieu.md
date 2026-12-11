@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `48e4b48efdb1` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `11ffd405c330` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -44,10 +44,10 @@
 - Trạch Nhật (`skills/khk-trach-nhat`) (`docs/KIEM_CHUNG.md:171`)
 - Thẻ cổ thư (`knowledge`) (`docs/KIEM_CHUNG.md:213`)
 - Kỳ Môn Độn Giáp (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:219`)
-- Thái Ất (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:241`)
-- Thất Chính Tứ Dư (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:259`)
-- Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25) (`docs/KIEM_CHUNG.md:286`)
-- Cách chạy lại các đối chiếu (`docs/KIEM_CHUNG.md:294`)
+- Thái Ất (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:244`)
+- Thất Chính Tứ Dư (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:262`)
+- Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25) (`docs/KIEM_CHUNG.md:289`)
+- Cách chạy lại các đối chiếu (`docs/KIEM_CHUNG.md:297`)
 
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
@@ -63,7 +63,7 @@
 - 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:264`)
 - 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:279`)
 - 4. Việc còn mở (`docs/TRANG_THAI.md:585`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:604`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:605`)
 
 ## Kiểm trước khi merge
 

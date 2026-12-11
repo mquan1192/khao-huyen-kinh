@@ -2,15 +2,15 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
-| `CLAUDE.md` | 3285 | `e988e51509fa` | `modules/tai-lieu.md` | current |
-| `README.md` | 10311 | `39d95c2ab86b` | `modules/tai-lieu.md` | current |
-| `docs/DOI_CHIEU_SACH.md` | 91709 | `732ebe37a8e3` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
-| `docs/KIEM_CHUNG.md` | 31213 | `9060b6bae7fb` | `modules/tai-lieu.md` | current |
-| `docs/TRANG_THAI.md` | 96562 | `0cbb67b74b19` | `modules/tai-lieu.md` | current |
+| `CLAUDE.md` | 3303 | `d9250f129ae2` | `modules/tai-lieu.md` | current |
+| `README.md` | 10501 | `616ccfe34b98` | `modules/tai-lieu.md` | current |
+| `docs/DOI_CHIEU_SACH.md` | 92388 | `e05b8da79334` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
+| `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
+| `docs/TRANG_THAI.md` | 96911 | `10c92eadac2d` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 7226 | `deed56f960a7` | `modules/phong-thuy.md` | current |
@@ -83,8 +83,8 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-mai-hoa/references/reading-order.md` | 1453 | `ccc11da07143` | `modules/khk-mai-hoa.md` | current |
 | `skills/khk-mai-hoa/scripts/mai_hoa_cli.py` | 16419 | `513f5df84234` | `modules/khk-mai-hoa.md` | current |
 | `skills/khk-mai-hoa/scripts/tests/test_mai_hoa.py` | 4859 | `9cfd89b7ca10` | `modules/khk-mai-hoa.md` | current |
-| `skills/khk-tam-thuc/SKILL.md` | 4166 | `81d1b6400dc9` | `modules/khk-tam-thuc.md` | current |
-| `skills/khk-tam-thuc/data/PROVENANCE.md` | 9698 | `12e764e3829c` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/SKILL.md` | 4470 | `7bdb2e9dcc38` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/data/PROVENANCE.md` | 9933 | `31dfd209d0e3` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan1.wikisource.txt` | 24794 | `cb6060b194de` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan2.wikisource.txt` | 35414 | `b9519b8ce355` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan3.wikisource.txt` | 40788 | `aae24cff703a` | `modules/khk-tam-thuc.md` | current |
@@ -94,16 +94,18 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-tam-thuc/data/taiyi_jinjing_juan02.wikisource.txt` | 10368 | `3c55547ebce9` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/data/taiyi_jinjing_juan03.wikisource.txt` | 18460 | `3d5747eebfb7` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/data/yanbo_diaosou_ge.wikisource.txt` | 5935 | `702f6311b7b5` | `modules/khk-tam-thuc.md` | current |
-| `skills/khk-tam-thuc/references/boundaries.md` | 3838 | `8f7d0d8f66cb` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/references/boundaries.md` | 4329 | `8007432d6a57` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/khk_qimen.py` | 9069 | `605635121f9a` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/scripts/khk_qimen_ju.py` | 4421 | `a4e0083dd70d` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/khk_qizheng.py` | 12115 | `5c9ea8bb8f4d` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/khk_taiyi.py` | 12456 | `d13d76a00c3c` | `modules/khk-tam-thuc.md` | current |
-| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 19639 | `8b996ef4d2fc` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 23422 | `2de7e4639e23` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/data/swisseph_reference.json` | 129700 | `257065e0aacb` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/scripts/tests/test_qimen_ju.py` | 8722 | `711835e0e70b` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/test_qimen_plates.py` | 9827 | `054220a68c32` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/test_qizheng.py` | 6623 | `9a8b2a2deb87` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/test_taiyi.py` | 5340 | `d5e04392569b` | `modules/khk-tam-thuc.md` | current |
-| `skills/khk-tam-thuc/scripts/tests/test_tam_thuc.py` | 4255 | `a392c95126d7` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/scripts/tests/test_tam_thuc.py` | 4494 | `69db915780ce` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/tools/gen_cung_do.py` | 3163 | `928450142d63` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/tools/gen_qizheng_tables.py` | 3563 | `de6859c73998` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-trach-nhat/SKILL.md` | 4027 | `2e35bf326f24` | `modules/khk-trach-nhat.md` | current |
@@ -128,7 +130,7 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-van-menh/scripts/tests/test_so_van_menh.py` | 7306 | `985535eeda85` | `modules/khk-van-menh.md` | current |
 | `sources/README.md` | 4638 | `ef117411291d` | `modules/so-nguon.md` | current |
 | `sources/doc_sach_tong_hop.json` | 46668 | `d78c4f79e274` | `modules/so-nguon.md` | current |
-| `sources/doi_chieu.yaml` | 87793 | `4f1374613ad8` | `modules/doi-chieu-sach.md` | current |
+| `sources/doi_chieu.yaml` | 88506 | `8601e7e241e3` | `modules/doi-chieu-sach.md` | current |
 | `sources/engine_index.json` | 21353 | `d5c8b04c44a7` | `modules/so-nguon.md` | current |
 | `sources/thu_muc.yaml` | 17075 | `441a179ce95f` | `modules/so-nguon.md` | current |
 | `sources/tools/doi_chieu.py` | 11825 | `aa5c9c80e503` | `modules/doi-chieu-sach.md` | current |
@@ -147,7 +149,7 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 29401 | `0df2d8560ad9` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 70660 | `1634f26f56e0` | `modules/web-api.md` | current |
+| `web/static/app.js` | 70999 | `559f9b1800a5` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
 | `web/static/assets/brand/favicon-180.png` | 35288 | `ed9d5b719764` | `modules/web-api.md` | current |
 | `web/static/assets/brand/pwa-192.png` | 44971 | `94f4e09c14c6` | `modules/web-api.md` | current |
@@ -182,7 +184,7 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 25873 | `bc9218a949e4` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10194 | `713892c67bd6` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 102958 | `7084d427c8bf` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 104218 | `685f3152e524` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 6430 | `989da3bb841e` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |
@@ -195,7 +197,7 @@ Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/nguon.json` | 51370 | `7f9ab4008659` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 33935 | `f6d3f4105507` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 75015 | `693171e4e184` | `modules/web-api.md` | current |
-| `web/static/style.css` | 61981 | `a92042602c56` | `modules/web-api.md` | current |
+| `web/static/style.css` | 62060 | `a91ea67b3cf7` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7231 | `fee2b7b48e31` | `modules/web-api.md` | current |
 | `web/static/van-khan.js` | 14012 | `69ad5c49cf06` | `modules/web-api.md` | current |

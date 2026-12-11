@@ -60,7 +60,7 @@ Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của K
 
 ## KB dự án và bộ skill cho Claude Code
 
-`.claude/` chứa ba gói skill của repo `mquan1192/ai-skills` bản 2.1.0, cài kiểu thư mục: `kb` (skill `kb-search`, `kb-update`, `kb-engine`; engine Q-KnowledgeBase 2.1.0-e3 ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `writing-style` (skill `writing-style`, `digest`; hook nhắc ở `.writing-style/engine/`) và `design` (skill `design-web`, `design-report`). Gói quy trình `flow` không cài.
+`.claude/` chứa ba gói skill của repo `mquan1192/ai-skills` bản 2.3.1, cài kiểu thư mục: `kb` (skill `kb-search`, `kb-update`, `kb-index`; engine ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `writing-style` (skill `writing-style-check`, `digest`; hook nhắc ở `.writing-style/engine/`) và `design` (skill `design-web`, `design-report`, `design-diagram`, `design-chart`). Hai gói `review` và `code` chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install review@ai-skills`, `/plugin install code@ai-skills`. Gói quy trình `flow` không cài.
 
 - `kb/khk/du-an/`: KB của toàn dự án. `INDEX.md`, `_sources.md`, `modules/*.md` sinh tự động từ repo; `notes.md` và `topics/*.md` viết tay.
 - Mỗi PR có sửa skill, sổ nguồn, thẻ, văn khấn, phong thủy, web hoặc tài liệu: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit `kb/`. Test `sources/tests/test_kb_dong_bo.py` (nằm trong bước 2 dưới đây) đỏ khi KB lệch với repo.
