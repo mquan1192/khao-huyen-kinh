@@ -2,15 +2,15 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 204 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 221 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3285 | `e988e51509fa` | `modules/tai-lieu.md` | current |
 | `README.md` | 10311 | `39d95c2ab86b` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 91709 | `732ebe37a8e3` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
-| `docs/KIEM_CHUNG.md` | 28986 | `af98087f645b` | `modules/tai-lieu.md` | current |
-| `docs/TRANG_THAI.md` | 94270 | `ac02dc020428` | `modules/tai-lieu.md` | current |
+| `docs/KIEM_CHUNG.md` | 31213 | `9060b6bae7fb` | `modules/tai-lieu.md` | current |
+| `docs/TRANG_THAI.md` | 95461 | `af1e3a7a2e8b` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1945 | `3d9b3bc4ff3f` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77426 | `f95caa564509` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 7226 | `deed56f960a7` | `modules/phong-thuy.md` | current |
@@ -134,20 +134,36 @@ Tổng 204 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `sources/tools/doi_chieu.py` | 11825 | `aa5c9c80e503` | `modules/doi-chieu-sach.md` | current |
 | `sources/works.yaml` | 21039 | `c46863057df9` | `modules/so-nguon.md` | current |
 | `web/Dockerfile` | 1159 | `ef9b66935817` | `modules/web-api.md` | current |
-| `web/README.md` | 41872 | `2c592705f885` | `modules/web-api.md` | current |
+| `web/README.md` | 44929 | `aaafd23129d3` | `modules/web-api.md` | current |
 | `web/bat_trach.py` | 8467 | `97ed169fe9e3` | `modules/web-api.md` | current |
 | `web/deploy/khk-web.env.example` | 838 | `0bb6b276e366` | `modules/web-api.md` | current |
 | `web/deploy/khk-web.service` | 1492 | `8d9b6c575ec6` | `modules/web-api.md` | current |
 | `web/han_viet.py` | 4352 | `9d8d0719f12f` | `modules/web-api.md` | current |
 | `web/hom_nay.py` | 8949 | `5d08dba0dca4` | `modules/web-api.md` | current |
 | `web/khk_api.py` | 8496 | `4165ffc0eb23` | `modules/web-api.md` | current |
+| `web/lich_ngay.py` | 13566 | `d3b90e63959f` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8175 | `bc7846ef7743` | `modules/so-nguon.md`, `modules/web-api.md` | current |
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
-| `web/server.py` | 27455 | `e5316e330936` | `modules/web-api.md` | current |
+| `web/server.py` | 29401 | `0df2d8560ad9` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
 | `web/static/app.js` | 70660 | `1634f26f56e0` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
+| `web/static/assets/brand/favicon-180.png` | 35288 | `ed9d5b719764` | `modules/web-api.md` | current |
+| `web/static/assets/brand/pwa-192.png` | 44971 | `94f4e09c14c6` | `modules/web-api.md` | current |
+| `web/static/assets/brand/pwa-512.png` | 247340 | `10592fed2aab` | `modules/web-api.md` | current |
+| `web/static/assets/brand/pwa-maskable-512.png` | 208645 | `4f28197f5179` | `modules/web-api.md` | current |
+| `web/static/assets/brand/qn-dock-96.png` | 7115 | `5f42b221aecd` | `modules/web-api.md` | current |
+| `web/static/assets/brand/qn-dock-on-light-96.png` | 7001 | `8b77db222eae` | `modules/web-api.md` | current |
+| `web/static/assets/brand/qn-home-on-light.svg` | 54894 | `1a7ab9952aba` | `modules/web-api.md` | current |
+| `web/static/assets/brand/qn-home.svg` | 54894 | `08addecd4920` | `modules/web-api.md` | current |
+| `web/static/assets/fonts/InterVariable.woff2` | 352240 | `693b77d4f32e` | `modules/web-api.md` | current |
+| `web/static/assets/fonts/OFL-Inter.txt` | 4380 | `262481e84452` | `modules/web-api.md` | current |
+| `web/static/assets/fonts/inter-core.woff2` | 121628 | `50da1c6d5c59` | `modules/web-api.md` | current |
+| `web/static/assets/fonts/inter-rest.woff2` | 306380 | `2a221b796f5c` | `modules/web-api.md` | current |
+| `web/static/assets/icons/bitwarden.svg` | 397 | `6fd26b78565e` | `modules/web-api.md` | current |
+| `web/static/assets/icons/chung-khoan.svg` | 2253 | `911bb036bac3` | `modules/web-api.md` | current |
+| `web/static/assets/icons/immich.svg` | 1172 | `a5d4a43899e6` | `modules/web-api.md` | current |
 | `web/static/chon-ngay.js` | 23106 | `9f3bcadd9194` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.css` | 8441 | `8efe38f37569` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.js` | 8203 | `c37e2276428f` | `modules/web-api.md` | current |
@@ -197,6 +213,7 @@ Tổng 204 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 5641 | `f489ca3e86bf` | `modules/web-api.md` | current |
 | `web/tests/test_home_fx.py` | 3157 | `cb78a73efe23` | `modules/web-api.md` | current |
+| `web/tests/test_lich_ngay.py` | 10321 | `bd60301de247` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
 | `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |

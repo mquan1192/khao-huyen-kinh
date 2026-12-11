@@ -194,6 +194,16 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - **Tuổi xung đủ can chi** (thêm ngày 2026-11-25): mỗi ngày ghi 5 năm can chi có chi bị chi ngày xung, kèm loại theo 卷三十三: 「本命地支切忌四柱地支衝之若又天干尅命干者名天尅地衝」, 「並忌天比地衝 … 如甲子忌甲午」, 「又忌日納音尅化命納音而地支相衝者 … 具表扵後」. Loại thiên khắc, thiên tỷ khớp hàm `relation()` của engine (quyển 33) ở đủ 60 × 5 cặp; loại nạp âm khắc khớp đủ 60 dòng bảng của sách (甲子忌戊午, 乙丑忌己未 …), bảng chép nguyên trong test. Năm sinh liệt kê theo năm can chi (đổi ở Tết hoặc Lập Xuân), người sinh quanh Tết nên xem lại can chi năm sinh.
 - Để ngỏ: lịch chưa có sao tốt xấu theo Ngọc Hạp; âm lịch trước 1968 chưa đối chiếu với lịch in.
 
+**Lịch một ngày cho dashboard** (web, thêm ngày 2026-12-11, `web/lich_ngay.py`, `GET /api/lich-ngay`)
+- Thay dịch vụ `almanac-widget` (lunar-vn 1.4.0 và lunar-python 1.4.8) của repo `qhome-homepage`. So hai bên từng ngày từ 01/01/2026 đến 31/12/2027 (730 ngày):
+  - âm lịch, can chi ngày, tên năm âm lịch, ngũ hành nạp âm, hướng Hỷ thần, hướng Tài thần: 730/730;
+  - trực và thần ngày: 717/730; 13 ngày lệch đều là ngày giao tiết sau 12:00 (mục "Dị bản ngày giao tiết" ở trên), `alt` của KHK trùng almanac ở cả 13 ngày; hoàng đạo hay hắc đạo lệch 9 trong 13 ngày đó, dòng "Ngày mai" lệch 9 ngày đứng trước;
+  - tên thần: almanac ghi 天德 (Thiên Đức), KHK ghi 寶光 (Bảo Quang) như Hiệp Kỷ quyển 7 (60 ngày, chỉ khác tên);
+  - hướng Phúc thần: 73/730. Almanac dùng bảng thứ hai của lunar-python (坎坤乾巽艮…); KHK theo 福神方位歌 của Ngọc Hạp Ký 「甲乙東南是福神，丙丁正東是堪宜，戊北己南庚辛坤，壬在乾方癸在西」, trùng bảng thứ nhất của lunar-python. Chỉ ngày can 庚 hai bảng trùng;
+  - việc nên làm, kiêng (26 việc × 730 ngày): 9.393/18.980 ô trùng (49,5 %). Almanac lấy bảng nghi kỵ có sẵn của lunar-python, KHK lấy kết quả từng việc của engine Trạch Nhật (quyển 11); việc vừa nghi vừa kỵ KHK không xếp bên nào. Ba mục đầu hiện trên thẻ khác nhau gần như mọi ngày vì khác nguồn và khác thứ tự.
+- Hỷ thần: 卷七 「甲巳日艮方寅時乙庚日乾方戌時丙辛日坤方申時丁壬日離方午時戊癸日巽方辰時」, Ngọc Hạp Ký 喜神方位歌 chép như nhau. Tài thần: Ngọc Hạp Ký 財神方位歌 「甲乙東北是財神，丙丁向在西南尋，戊己正北坐方位，庚辛正東去安身，壬癸原來正南坐」. Tài thần, Phúc thần chỉ có ở sách lịch tục nên nhãn `FOLK_CUSTOM`. Test: `web/tests/test_lich_ngay.py` (bảng mười can chép tay từ câu trích).
+- Lệnh so: `qhome-homepage` có `almanac-widget/`; xem mô tả PR của KHK cho hai script dump và so.
+
 **Lớp tục lệ Việt** (web): Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian, không có trong 協紀辨方書. Giao diện tách riêng, không cộng vào điểm.
 
 **Tháng đại lợi cưới** (web, thêm ngày 2026-11-25): 協紀辨方書 卷三十六 辨譌 chép nguyên phép 「其法以女命為主子寅辰午申戌六陽年自本命前一月向前順數丑夘己未酉亥六隂年自本命後一月向後逆數第一月為大利 … 至第七月又復一轉」 và bác nó (「惑世誣民則未有如合婚大利月之尤甚者 … 今已奏准刪除」); engine cũng loại (`J2_PERSON_SITE_SOURCE_PROFILE.yaml`). KHK chỉ báo trong lớp tục lệ, không tính điểm. Test lấy chính câu tự kiểm của sách: tháng thứ 12 là chi tuổi, tháng thứ 6 là chi xung. Ra cặp tháng Tý Ngọ 6 và 12, Sửu Mùi 5 và 11, Dần Thân 2 và 8, Mão Dậu 1 và 7, Thìn Tuất 4 và 10, Tỵ Hợi 3 và 9. Chưa đối chiếu với lịch in Việt Nam; tháng theo số tháng âm lịch, tháng nhuận theo số tháng (Giả định cần xác nhận).

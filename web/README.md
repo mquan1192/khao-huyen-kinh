@@ -54,10 +54,11 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | POST | `/api/bat-trach` | Bát Trạch: `{year, gender, year_ganzhi_lichun?}` (năm sinh âm lịch 1864–2100). Trả cung mệnh (phúc nguyên), Đông tứ hay Tây tứ mệnh, sao du niên của tám phương theo 陽宅十書. Không chấm nhà. |
 | POST | `/api/xuat-md` | Xuất Markdown: `{kind: "la-so" \| "mai-hoa", input: {…}, mermaid?: true}`; `input` giống dữ liệu gửi cho môn tương ứng. Trả `{filename, text}`. Không tính lại gì, máy chủ không lưu. |
 | GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ (năm đổi ở Lập Xuân), ngày âm lịch kèm tên năm âm lịch (`lunar`, năm đổi ở Tết), tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
+| GET | `/api/lich-ngay` | Lịch của hôm nay (giờ Việt Nam) cho thẻ Lịch của dashboard: âm lịch, can chi, nạp âm, trực, thần hoàng đạo hay hắc đạo, việc nên làm và kiêng, hướng Hỷ thần, Tài thần, Phúc thần, ngày mai hoàng đạo hay hắc đạo. **Công khai, không cần mã.** `Cache-Control: public` tối đa 5 phút (không quá nửa đêm), có `ETag`. Xem mục "Thẻ Lịch của dashboard". |
 
 Môn: `tu-vi`, `bat-tu`, `lich`, `luc-hao`, `mai-hoa`, `trach-nhat`, `tam-thuc`, `van-menh`.
 
-Tệp tĩnh (trang, JS, CSS, font) trả `Cache-Control: no-cache` kèm `ETag` theo mã băm nội dung; trình duyệt hỏi lại bằng `If-None-Match` thì nhận `304` không kèm thân.
+Tệp tĩnh (trang, JS, CSS, font) trả `Cache-Control: no-cache` kèm `ETag` theo mã băm nội dung; trình duyệt hỏi lại bằng `If-None-Match` thì nhận `304` không kèm thân. Riêng `static/assets/` (tệp dùng chung với dashboard) trả `Cache-Control: public, max-age=31536000, immutable` và `Access-Control-Allow-Origin: *`.
 
 Mã trạng thái: `200` tính xong; `422` thiếu hoặc mâu thuẫn dữ kiện, thân trả `error` và `ask_user` (câu cần hỏi lại người dùng, giữ nguyên từ CLI, ví dụ sinh 23 giờ phải chọn tính sang ngày sau hay giữ ngày cũ); `400` JSON sai; `401` thiếu mã; `404` không có môn; `413` quá 64 KB; `415` sai Content-Type; `503` bận; `504` quá thời gian.
 
@@ -242,6 +243,28 @@ Quy mô gia đình nên chọn cách không mở máy chủ ra Internet công kh
 1. **Mặc định (đề xuất): Tailscale.** Chạy `KHK_HOST=0.0.0.0 KHK_TOKEN=<mã> python web/server.py` trên một máy luôn bật (PC, mini PC, NAS). Cài Tailscale trên máy đó và điện thoại người nhà, truy cập `http://<tên-máy>:8787`. Miễn phí cho cá nhân, không mở cổng router.
 2. **Cần nhúng vào trang web công khai:** Cloudflare Tunnel (`cloudflared`) trỏ về `127.0.0.1:8787`, bật Cloudflare Access (đăng nhập email) hoặc `KHK_TOKEN`, rồi đặt `KHK_FRAME_ANCESTORS` theo trang nhúng.
 3. **Docker** (VPS, NAS): `docker build -f web/Dockerfile -t khk-web .` rồi `docker run -p 8787:8787 -e KHK_TOKEN=<mã> khk-web`.
+
+## Thẻ Lịch của dashboard (`lich_ngay.py`) và tệp dùng chung `static/assets/`
+
+Từ 11/12/2026 (anh Quân duyệt phương án A), KHK làm thay dịch vụ `almanac-widget` của repo `qhome-homepage`, để chỉ còn một nơi tính lịch Việt.
+
+`GET /api/lich-ngay` trả lịch của ngày hôm nay theo giờ Việt Nam; mô-đun không đặt quy tắc chọn ngày mới:
+
+- Âm lịch, can chi, nạp âm, trực, thần hoàng đạo hay hắc đạo, ngày kỵ dân gian, `alt` của ngày giao tiết: lấy nguyên một dòng của Lịch vạn niên (`lich_thang.py`).
+- `hop`, `ky`: engine Trạch Nhật chạy cho 26 việc thường ngày (`VIEC`, theo thứ tự hiện trên thẻ). Hợp là việc chỉ có nghi khớp (`YI`), Kỵ là việc chỉ có kỵ khớp (`JI`); việc vừa nghi vừa kỵ (`BOTH`) không xếp vào bên nào. Engine chạy một lần mỗi tháng cho mỗi việc (4 luồng, khoảng 2–3 giây), máy chủ nhớ theo tháng và theo ngày. Engine lỗi thì `hop`, `ky` là `null`, có cảnh báo `YIJI_UNAVAILABLE`, phần lịch vẫn trả.
+- `huong`: Hỷ thần theo Hiệp Kỷ quyển 7 (喜神) và Ngọc Hạp Ký (喜神方位歌), hai sách chép như nhau; Tài thần, Phúc thần theo Ngọc Hạp Ký (財神方位歌, 福神方位歌), Hiệp Kỷ không chép nên ghi `FOLK_CUSTOM`.
+- `truc.nghia`, `truc.tot`: lời 考原 ở Hiệp Kỷ quyển 4; `y_nghia`: lời 神樞經 ở Hiệp Kỷ quyển 7.
+- Nguyên văn các câu trích ở `ruleset` của kết quả.
+
+`static/assets/` chứa tệp chuyển từ `almanac-widget` sang, URL công khai dưới `/khk/assets/`:
+
+| Thư mục | Tệp | Nguồn |
+|---|---|---|
+| `fonts/` | `inter-core.woff2`, `inter-rest.woff2`, `InterVariable.woff2`, `OFL-Inter.txt` | Inter 4.1 (SIL OFL 1.1), hai tệp tách từ `qhome-homepage/images/fonts` |
+| `brand/` | `favicon-180.png`, `pwa-192.png`, `pwa-512.png`, `pwa-maskable-512.png`, `qn-dock-96.png`, `qn-dock-on-light-96.png`, `qn-home.svg`, `qn-home-on-light.svg` | logo QN, `qhome-homepage/images/brand` |
+| `icons/` | `bitwarden.svg`, `chung-khoan.svg`, `immich.svg` | icon thẻ dashboard, `qhome-homepage/images/icons` |
+
+Sửa tệp ở repo `qhome-homepage` thì chép lại vào đây và đổi tham số `?v=` ở phía dashboard. Test `web/tests/test_lich_ngay.py` giữ danh sách tệp, kiểu nội dung, header cache và CORS.
 
 ## Gắn vào dashboard qhome.cloud
 

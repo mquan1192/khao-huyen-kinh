@@ -57,6 +57,7 @@ from urllib.parse import parse_qs, urlsplit
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hom_nay as H
+import lich_ngay as LN  # noqa: E402
 import xem_ngay as X  # noqa: E402
 import lich_thang as L  # noqa: E402
 import bat_trach as B  # noqa: E402
@@ -66,8 +67,15 @@ import phong_thuy_api as PTA  # noqa: E402
 import khk_api as A  # noqa: E402
 
 mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 STATIC = HERE / "static"
+# Tệp dùng chung với dashboard QHome (font Inter, logo QN, icon thẻ), chuyển từ dịch vụ almanac-widget sang.
+# URL có tham số phiên bản (?v=…) nên trình duyệt được giữ một năm; trang khác origin (dashboard mở qua IP LAN)
+# cũng nạp được font nên có CORS "*". Chỉ là tệp tĩnh công khai, không có dữ liệu riêng.
+ASSETS_PREFIX = "/assets/"
+ASSET_CACHE = "public, max-age=31536000, immutable"
 API_VERSION = "1"
 # API ghép nhiều môn (không phải một CLI): tên → hàm build(payload, run).
 COMPOSITE = {"xem-ngay": X.build, "lich-thang": L.build, "bat-trach": B.build, "xuat-md": M.build, "van-khan": VKA.build, "phong-thuy": PTA.build}
@@ -219,6 +227,7 @@ class Handler(BaseHTTPRequestHandler):
     cfg: Config
     gate: threading.BoundedSemaphore
     hom_nay: "H.Cache"
+    lich_ngay: "LN.Cache"
     throttle: Throttle
     global_throttle: GlobalThrottle
     rate: RateLimit
@@ -231,8 +240,8 @@ class Handler(BaseHTTPRequestHandler):
             return origin
         return None
 
-    def _common_headers(self) -> None:
-        origin = self._origin_allowed()
+    def _common_headers(self, cors: bool = True) -> None:
+        origin = self._origin_allowed() if cors else None
         if origin:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
@@ -273,7 +282,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         for k, v in (extra or {}).items():
             self.send_header(k, v)
-        self._common_headers()
+        self._common_headers(cors="Access-Control-Allow-Origin" not in (extra or {}))
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
@@ -414,6 +423,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/hom-nay":  # thông tin chung của canh giờ, không có dữ liệu cá nhân: không cần mã
             self._json(200, self.hom_nay.get())
             return 200
+        if path == "/api/lich-ngay":  # lịch của hôm nay cho thẻ Lịch của dashboard, không có dữ liệu cá nhân
+            return self._lich_ngay()
         if not self._authorized(query):
             raise A.ApiError(401, "UNAUTHORIZED", "thiếu hoặc sai mã truy cập (KHK_TOKEN)")
         if path == "/api/mon":
@@ -469,6 +480,25 @@ class Handler(BaseHTTPRequestHandler):
         self._json(status, result)
         return status
 
+    def _lich_ngay(self) -> int:
+        """Lịch hôm nay (giờ Việt Nam). Cho trình duyệt giữ tối đa 5 phút nhưng không quá nửa đêm; có ETag."""
+        body = json.dumps(self.lich_ngay.get(), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        extra = {"Cache-Control": f"public, max-age={min(300, LN.seconds_to_midnight())}", "ETag": etag}
+        if etag_matches(self.headers.get("If-None-Match"), etag):
+            self._not_modified(extra)
+            return 304
+        self._send(200, body, "application/json; charset=utf-8", extra)
+        return 200
+
+    def _not_modified(self, extra: dict[str, str]) -> None:
+        self.send_response(304)
+        self._close_if_body_unread()
+        for k, v in extra.items():
+            self.send_header(k, v)
+        self._common_headers(cors="Access-Control-Allow-Origin" not in extra)
+        self.end_headers()
+
     def _static(self, path: str) -> int:
         if path in ("", "/"):
             path = "/index.html"
@@ -481,15 +511,14 @@ class Handler(BaseHTTPRequestHandler):
         body = target.read_bytes()
         # KA-08: ETag theo mã băm nội dung; trình duyệt hỏi lại bằng If-None-Match thì trả 304 không kèm thân.
         etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        extra = {"ETag": etag, "Cache-Control": "no-cache"}
+        if path.startswith(ASSETS_PREFIX):
+            extra.update({"Cache-Control": ASSET_CACHE, "Access-Control-Allow-Origin": "*",
+                          "Cross-Origin-Resource-Policy": "cross-origin"})
         if etag_matches(self.headers.get("If-None-Match"), etag):
-            self.send_response(304)
-            self._close_if_body_unread()
-            self.send_header("ETag", etag)
-            self.send_header("Cache-Control", "no-cache")
-            self._common_headers()
-            self.end_headers()
+            self._not_modified(extra)
             return 304
-        self._send(200, body, ctype, {"Cache-Control": "no-cache", "ETag": etag})
+        self._send(200, body, ctype, extra)
         return 200
 
 
@@ -532,6 +561,7 @@ def make_server(cfg: Config) -> ThreadingHTTPServer:
     cfg.check()
     handler = type("KHKHandler", (Handler,), {"cfg": cfg, "gate": threading.BoundedSemaphore(cfg.max_concurrency),
                                               "hom_nay": H.Cache(cfg.hom_nay_file),
+                                              "lich_ngay": LN.Cache(),
                                               "throttle": Throttle(cfg.auth_max_fails, cfg.auth_lock_s),
                                               "global_throttle": GlobalThrottle(cfg.auth_global_max_fails,
                                                                                 cfg.auth_lock_s),

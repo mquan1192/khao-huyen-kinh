@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `2dd86d74b024` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `88f9f3f28b85` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -42,27 +42,28 @@
 - Lục Hào (`skills/khk-luc-hao`) (`docs/KIEM_CHUNG.md:150`)
 - Mai Hoa Dịch Số (`skills/khk-mai-hoa`) (`docs/KIEM_CHUNG.md:163`)
 - Trạch Nhật (`skills/khk-trach-nhat`) (`docs/KIEM_CHUNG.md:171`)
-- Thẻ cổ thư (`knowledge`) (`docs/KIEM_CHUNG.md:203`)
-- Kỳ Môn Độn Giáp (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:209`)
-- Thái Ất (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:231`)
-- Thất Chính Tứ Dư (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:249`)
-- Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25) (`docs/KIEM_CHUNG.md:276`)
-- Cách chạy lại các đối chiếu (`docs/KIEM_CHUNG.md:284`)
+- Thẻ cổ thư (`knowledge`) (`docs/KIEM_CHUNG.md:213`)
+- Kỳ Môn Độn Giáp (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:219`)
+- Thái Ất (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:241`)
+- Thất Chính Tứ Dư (`skills/khk-tam-thuc`) (`docs/KIEM_CHUNG.md:259`)
+- Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25) (`docs/KIEM_CHUNG.md:286`)
+- Cách chạy lại các đối chiếu (`docs/KIEM_CHUNG.md:294`)
 
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
-- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:5`)
-- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:16`)
-- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:29`)
-- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:37`)
-- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:49`)
-- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:66`)
-- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:73`)
-- 1. Bản đang chạy (`docs/TRANG_THAI.md:80`)
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:249`)
-- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:264`)
-- 4. Việc còn mở (`docs/TRANG_THAI.md:570`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:589`)
+- Chờ duyệt: nhánh `feat/almanac-into-khk` (KHK làm thay `almanac-widget`) (`docs/TRANG_THAI.md:5`)
+- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:12`)
+- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:23`)
+- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:36`)
+- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:44`)
+- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:56`)
+- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:73`)
+- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:80`)
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:87`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:256`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:271`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:577`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:596`)
 
 ## Kiểm trước khi merge
 

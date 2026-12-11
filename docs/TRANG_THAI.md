@@ -2,6 +2,13 @@
 
 Cập nhật 09/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Chờ duyệt: nhánh `feat/almanac-into-khk` (KHK làm thay `almanac-widget`)
+
+- Anh duyệt phương án A ngày 11/12/2026: dịch vụ `almanac-widget` của dashboard chuyển hết vào KHK. Nhánh này thêm `GET /api/lich-ngay` (công khai) cho thẻ Lịch và tệp dùng chung ở `/khk/assets/` (font Inter, logo QN, icon thẻ). Chi tiết: `web/README.md` mục "Thẻ Lịch của dashboard"; so với almanac 730 ngày: `docs/KIEM_CHUNG.md` mục Trạch Nhật.
+- Chưa đưa lên. Thứ tự khi được duyệt: (1) KHK: bản mới vào `/opt/khk/releases/<sha>`, chuyển `/opt/khk/current`, chỉ khởi động lại `khk-web`, kiểm `https://qhome.cloud/khk/api/lich-ngay` và một tệp `/khk/assets/…`; (2) sau đó mới cập nhật cấu hình dashboard (PR `feat/almanac-into-khk` của repo `qhome-homepage`).
+- `almanac-widget` vẫn chạy để URL cũ còn dùng được; tắt dịch vụ và xóa thư mục là bước sau, cần anh duyệt riêng.
+- Quay về: trỏ `/opt/khk/current` về bản đang chạy trước đó rồi khởi động lại `khk-web`. Nếu dashboard đã dùng URL mới thì phải quay dashboard về trước.
+
 ## Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12)
 
 - Audit 10/12 bằng bộ plugin ai-skills 2.3.1: 0 lỗi nặng, 2 trung bình, 5 nhẹ, 2 gợi ý. Anh duyệt "ok sửa theo đề xuất" (KA-02 cách A) rồi "Deploy luôn nếu test ok". PR #127:
