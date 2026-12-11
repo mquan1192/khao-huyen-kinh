@@ -175,3 +175,33 @@ def test_o_ngay_dung_chung():
     # Thẻ hướng dẫn chỉ mở sẵn lần đầu vào trang.
     guide = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
     assert 'const first = store.get(key) === null;' in guide and "open: first" in guide
+
+
+def test_doc_theo_thu_tu():
+    """Đọc theo thứ tự (11/12/2026): ngoài thẻ "Cách đọc" (trên màn hình có gì), Tử Vi và Bát Tự có thẻ chỉ xem ô nào trước,
+    ô nào sau theo lời sách. Câu chữ Hán chép đúng nguyên văn; phần chỉ trên lá số không đoán tốt xấu thay người xem."""
+    hd = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert "function runTour(root, back, label, raw)" in hd and "function tuviDoc(root, back, ctx)" in hd
+    assert '"data-cung": p.name_vi' in app and "tuviDoc(wrap, docBtn, ctx)" in app and "HELP_DOC.battu" in app
+    # Nguyên văn Tử Vi Đẩu Số Toàn Thư (quyển 1, quyển 3) và Uyên Hải Tử Bình.
+    for q in ("男命先看身命", "次看财帛宫禄迁移，俱要庙旺为吉，落陷聚凶为凶", "三看福德", "又看田宅奴仆疾厄宫吉凶",
+              "女命先看身命吉凶", "次看福德宫吉凶", "三看夫君", "四看子媳财帛田宅",
+              "如宫分星缠全吉庙旺得地，无擎羊陀罗火铃空劫者，主十年安静", "加凑大小岁月日时五者参详吉凶推断",
+              "祸福不可一途而惟，吉凶不可一例而断", "身命得星為要，限度遇吉為榮", "四正吉星定為貴，三方殺拱少為奇",
+              "须要仔细参详，方可断人祸福荣辱", "月为提纲", "大运看支，岁君看干"):
+        assert q in hd, q
+    cards = (STATIC.parents[1] / "knowledge" / "cards.yaml").read_text(encoding="utf-8")
+    assert "月为提纲" in cards and "大运看支，岁君看干" in cards
+    assert not any(b in hd.lower() for b in BANNED)
+    # Nhân ra các mục khác: Bát Tự chỉ từng cột, Mai Hoa chỉ từng bước, Chọn ngày và Lục Hào có thẻ thứ tự đọc.
+    assert "function battuDoc(root, back)" in hd and "function maihoaDoc(root, back)" in hd and "function docCard(key)" in hd
+    assert "battuDoc(btn.closest" in app
+    for key in ('"chon-ngay-kq": ["Đọc theo thứ tự nào"', '"mai-hoa-kq": ["Đọc theo thứ tự nào"', '"luc-hao-kq": ["Đọc theo thứ tự nào"'):
+        assert key in hd, key
+    # Nguyên văn Mai Hoa Dịch Số (trang chính và quyển 2).
+    for q in ("體卦為主，用卦為事，互卦為事之中應，變卦為事之末應",
+              "用克體不宜，體克用則吉。用生體有進益之喜，體生用有耗失之患。體用比和，謀為吉利"):
+        assert q in hd, q
+    css = (STATIC / "style.css").read_text(encoding="utf-8")
+    assert ".tour-jump" in css and ".tour-src" in css and ".touring .tuvi > *" in css

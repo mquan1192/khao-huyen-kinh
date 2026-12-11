@@ -558,6 +558,22 @@ details.help > ol li::marker { color: var(--gold); font-weight: 700; }
 .tour.card { background: var(--card-solid); }
 .tour-count { color: var(--faint); font-size: calc(14px * var(--fs)); }
 .tour-text { margin: 6px 0 14px; font-size: calc(17px * var(--fs)); line-height: 1.55; }
+.tour-quote { margin: 0 0 14px; padding: 2px 0 2px 14px; border-left: 2px solid var(--gold); display: grid; gap: 4px; }
+.tour-quote span { font-size: calc(15px * var(--fs)); line-height: 1.5; color: var(--ink); }
+.tour-quote small { color: var(--muted); font-size: calc(14.5px * var(--fs)); line-height: 1.5; }
+.tour-quote[hidden] { display: none; }
+.tour { max-height: 64vh; overflow-y: auto; }
+.tour-src { margin: 0 0 12px; }
+.tour-src[hidden] { display: none; }
+.tour-src > summary { min-height: 44px; display: flex; align-items: center; color: var(--gold); font-weight: 600; font-size: calc(15px * var(--fs)); cursor: pointer; }
+.tour-src .tour-quote { margin: 4px 0 4px; }
+.tour-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tour-jump[hidden] { display: none; }
+.tour-jump button { min-height: 44px; }
+.touring .tuvi > * { scroll-margin-top: var(--tour-top, 150px); }
+.tour .tour-text { margin-bottom: 10px; }
+.help-pair { display: grid; gap: 16px; }
+.doc-sai .tour-quote { margin-bottom: 16px; }
 .tour-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .tour-actions button { min-height: 46px; }
 .tour-on { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
