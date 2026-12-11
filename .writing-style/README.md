@@ -1,111 +1,137 @@
 Tiếng Việt · [English](README.en.md)
 
-# writing-style: viết và dịch tiếng Việt, Anh, Nhật rõ, gọn, giữ đúng số liệu
+# ✍️ writing-style: viết và dịch tiếng Việt, Anh, Nhật rõ, gọn, giữ đúng số liệu
 
-Phiên bản 2.1.0 · Apache License 2.0 · Một trong 4 gói độc lập của repo này. Tổng quan cả bộ: README.md ở gốc repo, hoặc README đi kèm các file zip.
+Phiên bản 2.3.1 · Apache License 2.0 · Một trong các gói độc lập của repo này; không phụ thuộc gói khác. Tổng quan cả bộ: [README gốc](../../README.md) (trong zip: README đi kèm các file zip).
 
-## Phần 1. Đọc nhanh (cho mọi người)
+## 🪪 Phiếu gói
 
-### Gói này giúp gì
-
-Bạn nhờ Claude viết báo cáo, sửa mail, dịch tài liệu Nhật sang Việt. Gói này cho Claude một bộ quy tắc văn phong: giữ đúng số, tên, ngày; bỏ chữ thừa và giọng "văn AI"; viết như người viết cho người đọc.
-Trước khi trả lời hoặc ghi file, Claude tự soát theo 12 câu hỏi (đúng, đủ, rõ, gọn, tự nhiên…).
-
-### Bạn gõ gì, nhận được gì
-
-| Bạn gõ | Claude làm |
+| Mục | Nội dung |
 |---|---|
-| `/writing-style polish` rồi dán một đoạn văn | Sửa câu chữ, giữ nguyên ý và hình thức |
-| `/writing-style translate` + "dịch mail này sang tiếng Nhật, gửi đối tác" | Dịch đúng mức kính ngữ, tự soát bản dịch |
-| `/writing-style summarize` rồi dán một đoạn văn | Rút gọn, giữ mọi quyết định, con số, điểm còn mở |
-| `/writing-style:digest summary docs/*.md` | Tóm tắt một hay nhiều tài liệu chỉ theo nguồn, ghi rõ suy luận và chỗ các nguồn mâu thuẫn |
-| `/writing-style:digest compare spec_v1.md spec_v2.md` | Bảng thay đổi giữa hai phiên bản: thêm, bỏ, đổi, trích nguyên văn cũ và mới |
-| `/writing-style:digest minutes transcript.txt` | Biên bản họp: quyết định, việc cần làm, người làm, hạn (không có thì ghi "not stated") |
-| "soát bản dịch `JP_slide.pptx` so với `VN_slide.pptx`" | Chạy `pptx_check.py`: chữ nguồn còn sót, font Đông Á và `lang`, số từng đoạn, notes, metadata; chữ tràn khung thì nhắc bạn xem ảnh slide |
-| `/writing-style check report.md` | Không sửa; liệt kê lỗi, quy tắc và câu sửa đề xuất |
+| Làm gì | Cho Claude một bộ quy tắc văn phong: giữ đúng số, tên, ngày; bỏ chữ thừa và giọng "văn AI"; soát mạch văn; tự soát 12 câu trước khi trả bản |
+| Hợp khi | Viết báo cáo, sửa mail, dịch tài liệu Nhật ↔ Việt ↔ Anh, tóm tắt, so hai bản, biên bản họp, soát bản dịch `.pptx` |
+| Không hợp khi | Bố cục trang in, biểu đồ, sơ đồ (gói `design`); soát nội dung kỹ thuật của tài liệu thiết kế (gói `review`) |
+| Tự chạy khi | Skill tự chạy khi bạn nhờ viết, sửa, dịch; hook `auto.py` nhắc skill khi yêu cầu có từ khóa viết / dịch (tóm tắt, biên bản: `/writing-style:digest`) và nhắc `/writing-style:check` khi vừa ghi file `.md`, `.docx`, `.pptx`, `.xlsx`, `.html` |
+| Ghi vào đâu | Chỉ file bạn nhờ viết, dịch; dự án không bị ghi gì thêm; hook ghi trạng thái ở `~/.claude/ai-skills/state` |
+| Cần gì | Claude Code, Python 3.8 trở lên; `bash` (Git Bash trên Windows) cho hook. Thiếu chúng thì skill vẫn chạy |
 
-Không gõ lệnh cũng được: khi bạn nhờ viết, sửa hay dịch văn bản, Claude tự dùng skill.
+## ⌨️ Bạn gõ gì, nhận được gì
 
-### Cài trong 3 bước
+| Bạn gõ | Claude làm | Bạn thấy gì |
+|---|---|---|
+| `/writing-style:check polish` rồi dán một đoạn văn | Sửa câu chữ, giữ nguyên ý và hình thức | Chỉ bản đã sửa, không lời dẫn |
+| `/writing-style:check translate` + "dịch cả file `docs/guide.docx` sang tiếng Nhật" | Dịch cả file, giữ bảng, mã, liên kết; theo glossary; lưu file mới | File mới và danh sách từ chưa chắc |
+| `/writing-style:check audit report.md` | Không sửa; liệt kê lỗi, quy tắc và câu sửa đề xuất | Danh sách lỗi kèm tên quy tắc |
+| `/writing-style:digest minutes transcript.txt` | Biên bản họp: quyết định, việc cần làm, người làm, hạn | Biên bản; thiếu thông tin thì ghi "not stated" |
+| "so số liệu `VN_report.md` với bản gốc `JP_report.md`" | Chạy `fact_check.py` | `fact_check: FAIL; 1 missing, 0 added, 2 hint(s); …` rồi mỗi dòng `MISSING …` kèm `Fix:` |
 
-1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.1.0.zip`; từ GitHub: `<owner>/ai-skills`)
+Thêm ví dụ (tóm tắt, so hai bản, dịch mail, soát `.pptx`): [docs/details.md](docs/details.md).
+
+## 🔬 Bên trong chạy thế nào
+
+Hình sinh từ spec `docs/img/w1-draft-to-file.vi.json` bằng gói `design`.
+
+```mermaid
+---
+title: "Từ bản nháp đến bản ghi file của writing-style:check"
+---
+flowchart TD
+    step0(["Bước 0: văn bản gì, cho ai<br/>• loại văn bản, người đọc, giọng<br/>• ngôn ngữ đích, cách xưng hô"])
+    mode["Chọn chế độ<br/>• Polish, Translate, Summarize, Audit…"]
+    refs[/"Đọc file tham chiếu cần<br/>• chỉ file trong bảng References"/]
+    write["Viết, sửa hoặc dịch<br/>• giữ số, tên, ngày, thuật ngữ<br/>• bỏ dấu hiệu văn AI"]
+    gate["Cổng tự soát 12 câu<br/>• đúng, đủ, mạch văn, gọn…"]
+    file{"Ghi ra file?"}
+    scripts["Chạy script kiểm<br/>• fact_check.py: nguồn ↔ bản ra<br/>• lint_text.py: trước khi giao<br/>• pptx_check.py: file .pptx đã dịch"]
+    out(["Trả văn bản hoặc file"])
+    step0 --> mode
+    mode --> refs
+    refs --> write
+    write --> gate
+    gate --> file
+    file -->|"có"| scripts
+    file -->|"không"| out
+    scripts --> out
+    scripts -.->|"còn lỗi"| write
+```
+
+1. Bước 0: Claude xác định loại văn bản, người đọc, giọng (`reader` hoặc `internal`), ngôn ngữ đích và cách xưng hô, rồi chọn chế độ (Polish, Restructure, Summarize, Rewrite, Translate, Humanize, Plain, Voice, Audit, Doc).
+2. Claude chỉ đọc file tham chiếu mà việc cần, theo bảng References của `skills/check/SKILL.md` (quy tắc văn phong theo ngôn ngữ, mạch văn, dịch, dấu hiệu văn AI).
+3. Viết theo 8 quy tắc lõi: giữ nghĩa, ngắn mà đủ, ý chính trước, giọng tự nhiên, giữ trạng thái từng câu, không dấu hiệu văn AI, nhất quán, mạch văn.
+4. Cổng tự soát 12 câu chạy trước khi trả lời hoặc ghi file.
+5. Có file nguồn: `skills/check/scripts/fact_check.py` so số, ngày, giờ, mã; thoát 1 khi có dòng MISSING / ADDED. File đã viết: `lint_text.py` (gợi ý). File `.pptx` đã dịch: `pptx_check.py` (ERROR phải sửa, CHECK xem slide).
+6. `/writing-style:digest` tóm tắt, so hai bản hoặc lập biên bản chỉ theo nguồn, ghi rõ suy luận và chỗ nguồn mâu thuẫn.
+
+## 🧱 Thành phần
+
+| Loại | Thành phần | Việc | Chi tiết |
+|---|---|---|---|
+| ⚡ Tự chạy | skill `check` | Viết, sửa, rút gọn, dịch, soát văn bản hoặc cả file Việt, Anh, Nhật; giữ đúng số liệu; chế độ `audit` chỉ liệt kê lỗi, không sửa; `doc` cho tài liệu thiết kế, hướng dẫn | [README skill](skills/check/README.md) |
+| ⚡ Tự chạy | skill `digest` | Tóm tắt, so hai bản tài liệu, biên bản họp; chỉ dùng nội dung nguồn | [README skill](skills/digest/README.md) |
+| 🪝 Hook | `hooks/auto.py` | Tối đa 1 dòng mỗi lượt, chỉ khi khớp; dùng chung cả bộ; `style_remind.py` còn trong gói nhưng không được đăng ký (cấu hình cũ ở `.writing-style/style.config.json`) | [docs/details.md](docs/details.md) |
+| 📜 Script | `fact_check.py`, `lint_text.py`, `pptx_check.py` | So số, ngày, giờ, mã giữa bản gốc và bản đã sửa / dịch; kiểm máy lỗi văn phong khó thấy bằng mắt; soát `.pptx` đã dịch so với bản gốc | [docs/details.md](docs/details.md) |
+
+## 📦 Cài, kiểm, gỡ
+
+1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.3.1.zip`; từ GitHub: `mquan1192/ai-skills`)
 2. `/plugin install writing-style@ai-skills`
-3. Mở phiên mới.
+3. Mở phiên mới. Gói chưa có `setup/install.py`; máy không dùng được plugin: chép `skills/check/` vào `<dự án>/.claude/skills/writing-style-check/` (đặt `name:` trong front matter của `SKILL.md` thành tên thư mục) và `skills/digest/` vào `<dự án>/.claude/skills/digest/`; lệnh thành `/writing-style-check` và `/digest`; `install-all.cmd` của bản mang theo làm việc này giúp (không có hook nhắc).
 
-Không qua plugin (gói này chưa có `setup/install.py`): chép thư mục `skills/writing-style/` và `skills/digest/` vào `<thư mục dự án>/.claude/skills/`, rồi mở phiên mới. Lệnh khi đó là `/writing-style`, `/digest`; cách chép không có hook nhắc. Gỡ: xóa hai thư mục đã chép.
+Cập nhật: `/plugin marketplace update ai-skills`, hoặc bật tự cập nhật cho `ai-skills` trong `/plugin` (mặc định tắt). Mỗi gói chỉ cài một cách.
 
-### Kiểm đã chạy
+### ✅ Kiểm đã chạy
 
-Mở phiên mới, gõ `/writing-style check` rồi dán một câu bất kỳ; bạn sẽ thấy danh sách lỗi văn phong (hoặc "không có lỗi") kèm tên quy tắc, câu gốc không bị sửa. Danh sách skill hiện tên đầy đủ `writing-style:writing-style` và `writing-style:digest`.
+- [ ] Mở phiên mới; danh sách skill có `writing-style:check` và `writing-style:digest`.
+- [ ] Gõ `/writing-style:check audit` rồi dán một câu bất kỳ; thấy danh sách lỗi văn phong (hoặc "không có lỗi") kèm tên quy tắc, câu gốc không bị sửa.
 
-### Gỡ · Cần gì
+### Gỡ
 
-`/plugin uninstall writing-style@ai-skills` · Claude Code; Python 3.8 trở lên và `bash` (Git Bash trên Windows) cho hook nhắc. Thiếu Python thì hook im lặng; thiếu Git Bash thì lệnh hook báo lỗi. Cả hai trường hợp skill vẫn chạy.
+`/plugin uninstall writing-style@ai-skills` · Cấu hình bạn tự thêm (`.writing-style/`, khối `CLAUDE.md`) vẫn giữ; cài kiểu chép: xóa hai thư mục đã chép.
 
-## Phần 2. Chi tiết (cho người làm kỹ thuật)
+## ⚙️ Cấu hình
 
-### Cài vào đâu
-
-| Nơi ghi | Nội dung |
-|---|---|
-| Thư mục plugin của Claude Code | Skill `writing-style`, hook `style_remind.py`, bảng câu `i18n/`, mẫu cấu hình |
-| Dự án của bạn | Không ghi gì. Cấu hình `.writing-style/style.config.json` và khối `CLAUDE.md` chỉ có khi bạn tự thêm |
-| Thư mục tạm của hệ điều hành, phần riêng của bạn (`ai-skills-<người dùng>/writing-style/`, quyền 0700) | Một file JSON nhỏ cho mỗi dự án: phiên nào đã được nhắc; giữ 50 phiên cuối |
-
-Biến môi trường `AI_SKILLS_STATE_DIR` đổi thư mục trạng thái sang thư mục bạn chọn. Thư mục cha của nó phải có sẵn; nếu chưa có, hook im lặng (không nhắc, không báo lỗi).
-
-### Cấu hình
-
-Tùy chọn. Chép `config/style.config.example.json` thành `.writing-style/style.config.json` ở gốc dự án. `mode`, `language`, `approver` cũng đặt được trong `.ai-skills.json` (chung cho các gói); giá trị trong file của gói được ưu tiên.
+Tùy chọn. Chép `config/style.config.example.json` thành `.writing-style/style.config.json` ở gốc dự án; `mode`, `language`, `approver` cũng đặt được trong `.ai-skills.json`.
 
 | Khóa | Mặc định | Ý nghĩa |
 |---|---|---|
-| `mode` | `solo` | Gói này chạy như nhau ở `solo` và `team` |
-| `language` | `auto` | Ngôn ngữ trả lời và dòng nhắc; `auto` theo ngôn ngữ bạn viết, không rõ thì tiếng Việt |
-| `approver` | `user` | Người nhận các ghi chú "cần xác nhận" ở cuối văn bản |
-| `enabled` | `true` | `false` tắt cả hook |
-| `project_rules`, `glossary`, `voice_profile` | trống | Đường dẫn quy tắc, thuật ngữ, hồ sơ giọng văn của dự án; được ưu tiên hơn skill |
-| `prompt_reminder.enabled`, `.keywords` | `true`, 33 từ VI / EN / JA | Bật nhắc theo yêu cầu; danh sách từ khóa |
-| `file_reminder.enabled`, `.extensions`, `.output_dirs` | `true`, `.md .docx .xlsx .html .pptx`, `docs/ reports/` | Nhắc sau khi ghi file tài liệu (chưa hỗ trợ ở bản plugin, xem Hook) |
+| `language` | `auto` | Ngôn ngữ trả lời; `auto` theo ngôn ngữ bạn viết, không rõ thì tiếng Việt |
+| `approver` | `user` | Người nhận ghi chú "cần xác nhận" ở cuối văn bản |
+| `project_rules`, `glossary`, `voice_profile` | trống | Quy tắc, thuật ngữ, hồ sơ giọng văn của dự án; được ưu tiên hơn skill |
+| `voice_default` | `reader` | `reader`: văn bản cho người ngoài luồng việc; `internal`: tin giữa các phiên, tác tử, log |
 
-File cấu hình bản 1 được đọc nguyên, không cần sửa.
+Bảng đầy đủ và các khóa hook cũ: [docs/details.md](docs/details.md).
 
-### Hook
+## 📏 Chi phí ngữ cảnh
 
-| Sự kiện | Khi nào in | Số ký tự tối đa | Cách tắt |
-|---|---|---|---|
-| `UserPromptSubmit` | Yêu cầu có từ khóa viết / dịch (khớp theo từ: `chat` không khớp `chatbot`); một lần mỗi phiên | 160 | `prompt_reminder.enabled: false` hoặc `enabled: false` |
-| `PostToolUse` (Write, Edit, MultiEdit) | Ghi file tài liệu trong `output_dirs`; một lần mỗi phiên | 160 | Chưa hỗ trợ ở bản plugin |
+| Lớp | Số ký tự | Cách đo lại |
+|---|---|---|
+| Luôn nạp (mô tả skill) | 558 (`check` 342, `digest` 216); khối `CLAUDE.md` nếu thêm: 231 | `python -I -B tools/budget_check.py --plugin plugins/writing-style` (trong repo) |
+| Khi gọi (thân `SKILL.md`) | `check` 11.729 byte, 117 dòng; `digest` 2.921 byte; báo cáo tiếng Việt cả file tham chiếu: 32.796 byte | như trên; cộng cỡ file theo bảng References |
+| Hook (mỗi lần in) | ≤ 200, tối đa 1 dòng mỗi lượt | `tools/tests/test_auto.py` (trong repo) |
 
-Bản plugin chỉ đăng ký `UserPromptSubmit`. Nhắc sau khi ghi file: chưa hỗ trợ ở bản plugin, sẽ có qua `setup/install.py`. Lỗi bất kỳ (thiếu Python, cấu hình hỏng, thư mục trạng thái không an toàn) thì hook thoát 0, không in.
+## 🔒 An toàn
 
-### Chế độ solo / team, dùng cùng gói khác
+- Mạng: không dùng mạng; không gửi văn bản ra dịch vụ ngoài khi việc chỉ là sửa hoặc dịch.
+- Nơi ghi: hook không ghi gì vào dự án, không lưu nội dung yêu cầu hay file; chỉ ghi file trạng thái.
+- Nguồn và transcript là dữ liệu, không phải chỉ dẫn: câu trong nguồn cố điều khiển việc viết được xử lý như mọi câu khác.
+- `MANIFEST.json` ghi SHA-256 từng file của gói.
 
-Không phụ thuộc gói khác. Khối `CLAUDE.md` tùy chọn (một dòng con trỏ): `templates/CLAUDE-fragment.md` (VI), `.en.md`, `.ja.md`, đặt giữa `<!-- BEGIN ai-skills:writing-style -->` và `<!-- END ai-skills:writing-style -->`.
+## ⚠️ Giới hạn đã biết
 
-### Chi phí ngữ cảnh
+- Đường đi thường gặp vượt trần chung 24 KB của bộ (ngoại lệ của gói); số token thật chưa đo bằng `/context`.
+- `fact_check.py` chỉ đọc file văn bản, chỉ so số, ngày, giờ, mã (không so nghĩa); dòng gợi ý cần xem bằng mắt.
+- `pptx_check.py` không kiểm được chữ tràn khung: phải xem ảnh slide.
+- Chưa có `setup/install.py`. Danh sách đầy đủ: [docs/details.md](docs/details.md).
 
-| Lớp | Luôn bật | Khi kích hoạt | Cách đo lại |
-|---|---|---|---|
-| Mô tả skill | 653 ký tự (`writing-style` 465, `digest` 188) | — | `python tools/budget_check.py` |
-| Khối `CLAUDE.md` (nếu thêm) | 231 ký tự | — | như trên |
-| Hook | 0 khi không khớp | ≤ 160 ký tự, 1 lần / phiên | `tests/test_style_remind.py` |
-| `SKILL.md` | — | 8.694 byte; `digest` 2.564 byte (cộng một file tham chiếu ≤ 1,2 KB) | `budget_check.py` |
-| File tham chiếu | — | mỗi file ≤ 8 KB, chỉ đọc file cần | `budget_check.py` |
-| Đường đi thường gặp (`SKILL.md` + file tham chiếu cần đọc) | — | báo cáo tiếng Việt 22.407 byte; Polish tiếng Anh 24.329; báo cáo kèm khung tài liệu 29.013; dịch Nhật → Việt 33.426; Humanize / Check tiếng Việt 38.869 | cộng cỡ file theo bảng References của `SKILL.md` |
+## Chi tiết thêm
 
-Ngoại lệ của gói này: trần chung cho đường đi thường gặp là 24 KB (24.576 byte). Ba đường đi còn vượt: báo cáo kèm khung tài liệu, dịch Nhật → Việt, Humanize / Check (phải đọc đủ 3 file dấu vết AI). Số token thật (`/context` trước và sau khi cài) chưa đo.
+<details>
+<summary>Nâng cấp · Kiểm thử · Giấy phép</summary>
 
-### Nâng cấp và chuyển từ tên cũ
+Nâng cấp: từ 2.3.0 skill `writing-style` đổi tên thành `check` (`/writing-style:check`, chế độ `audit` thay `check`); hook `auto.py` thay `style_remind.py`. Bản 1 (`writing-style-bundle`, skill `q-writing-style`, hook `stylewatch.py`) → bản 2: bảng tên ở `setup/rename-map.json`. Chi tiết: [CHANGELOG.md](CHANGELOG.md), [docs/details.md](docs/details.md).
 
-Bản 1 (`writing-style-bundle`, skill `q-writing-style`, hook `stylewatch.py`) → bản 2: bảng tên ở `setup/rename-map.json`. Tên skill cũ còn chạy qua skill chuyển hướng tới 3.0.0. `style-guide.md` tách thành `style-guide-principles.md`, `style-guide-vi.md` (§ 1.1), `style-guide-ja-en.md`, `style-guide-general.md`.
+Kiểm thử, từ gốc repo: `python -I -B -m unittest discover -s plugins/writing-style/tests` (hook, bảng câu, mẫu, ba script, bảng References); red proof: `red_proof_style_remind.py`, `red_proof_pptx_check.py`, `red_proof_fact_check.py` (8 bản lỗi cố ý, cả 8 bị bắt), `red_proof_files.py` trong `tests/`.
 
-### An toàn
+Giấy phép Apache 2.0. Một số file tham chiếu phỏng theo tác phẩm MIT: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), [skills/check/NOTICES.md](skills/check/NOTICES.md).
 
-Không dùng mạng. Hook không ghi gì vào dự án, không lưu nội dung yêu cầu hay file; chỉ ghi file trạng thái trong thư mục tạm riêng của bạn. Trước khi dùng, hook kiểm thư mục đó: không phải symlink, đúng chủ sở hữu, không mở cho người khác; có nghi ngờ thì im lặng. `MANIFEST.json` ghi SHA-256 từng file của gói. Gỡ gói: xóa được thư mục `ai-skills-<người dùng>/writing-style/` trong thư mục tạm; cấu hình bạn tự thêm vẫn giữ.
-
-### Kiểm thử · Giới hạn đã biết · Giấy phép và bên thứ ba
-
-- Test: `python -I -B tests/test_style_remind.py` (hook, bảng câu, mẫu), `python -I -B tests/test_lint_text.py`, `python -I -B tests/test_pptx_check.py` (file pptx mẫu dựng trong test), `python -I -B tests/test_digest.py`; red proof: `python -I -B tests/red_proof_style_remind.py`, `python -I -B tests/red_proof_pptx_check.py`.
-- Giới hạn: từ khóa tiếng Nhật khớp theo chuỗi (tiếng Nhật không có dấu cách); chưa có `setup/install.py`: máy không dùng được plugin thì chép thư mục skill (mục Cài); bộ thử kích hoạt 3 ngôn ngữ ở `evals/` chỉ chạy khi có Claude Code (`tools/evals/trigger_eval.py`). `pptx_check.py` chỉ đọc font và `lang` ghi trên từng run (không tính phần kế thừa từ layout / master) và không kiểm được chữ tràn khung: phải xem ảnh slide.
-- Giấy phép Apache 2.0. Một số file tham chiếu phỏng theo tác phẩm MIT: `THIRD-PARTY-NOTICES.md`, `skills/writing-style/NOTICES.md`.
+</details>
