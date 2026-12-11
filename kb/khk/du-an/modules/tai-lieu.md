@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `11ffd405c330` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 6 · Dấu nguồn: `dfa17472a621` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -51,19 +51,20 @@
 
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
-- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`) (`docs/TRANG_THAI.md:5`)
-- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:14`)
-- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:25`)
-- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:38`)
-- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:46`)
-- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:58`)
-- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:75`)
-- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:82`)
-- 1. Bản đang chạy (`docs/TRANG_THAI.md:89`)
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:264`)
-- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:279`)
-- 4. Việc còn mở (`docs/TRANG_THAI.md:585`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:605`)
+- Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự) (`docs/TRANG_THAI.md:5`)
+- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`) (`docs/TRANG_THAI.md:16`)
+- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:25`)
+- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:36`)
+- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:49`)
+- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:57`)
+- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:69`)
+- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:86`)
+- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:93`)
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:100`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:281`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:296`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:602`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:621`)
 
 ## Kiểm trước khi merge
 
