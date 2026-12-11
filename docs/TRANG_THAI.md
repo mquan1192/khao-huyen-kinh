@@ -2,6 +2,17 @@
 
 Cập nhật 11/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự)
+
+- Anh duyệt 11/12/2026 15:25 ("ok luôn deploy 1 lượt"): đưa một lần cả PR #131 và #132 (PR #130 chỉ sửa tài liệu).
+  - #131: Kỳ Môn định cục theo siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) thay sách bổ (拆補); sách bổ còn là dị bản ở "Ghi chú nguồn"; hai phép khác cục ở 31,5% số ngày. Ô cung in tên cách bằng chữ; Từ điển thêm 5 mục. Bộ skill repo lên ai-skills 2.3.1 (máy chủ không phát).
+  - #132: nút "Đọc theo thứ tự sách dặn" (Tử Vi), "Chỉ từng cột theo thứ tự" (Bát Tự), "Chỉ từng bước trên quẻ" (Mai Hoa).
+- Kiểm ở máy nhà trên `79aad5a`: `verify_source` ok trước và sau; pytest 1725 passed, 3 skipped; `artifact/` sạch.
+- Lên máy chủ lúc 16:05: trước đó `/opt/khk/current` là `8ccfe93`, `khk-web` active; bản mới 6389 tệp, khớp số tệp Git, không tệp nào cho nhóm hay người khác ghi; 6 tệp khớp mã băm với repo (`web/static/app.js`, `glossary.js`, `huong-dan.js`, `style.css`; `skills/khk-tam-thuc/scripts/khk_qimen_ju.py`, `tam_thuc_cli.py`); `verify_source` và nạp `server` bằng `khk-web` được; chỉ khởi động lại `khk-web`, journal không có lỗi.
+- Kiểm sau khi chuyển: `/api/health` 200, `/api/mon` không mã 401; `POST /api/tam-thuc` `{"system":"qimen","time":"2026-11-22 09:30"}` ra "Âm độn 8 cục, Trung nguyên (tiết Tiểu Tuyết, siêu thần)", `other_arrangement.ju` 9; với `"profile":"CHAIBU"` ra cục 9. Qua `https://qhome.cloud/khk/`: `/api/lich-ngay` 200 không cần mã, `/assets/brand/qn-home.svg` 200, 4 tệp `web/static` khớp repo.
+- Trình duyệt (bản `79aad5a` chạy trên máy nhà với mã thử, 390 cảm ứng, sáng và tối): Tam Thức Kỳ Môn 9 ô cung không còn chuỗi JSON, có "Ghi chú nguồn"; lá số có "Đọc theo thứ tự sách dặn" và "Chỉ từng cột theo thứ tự" (trong thẻ hướng dẫn gập); Mai Hoa có "Chỉ từng bước trên quẻ"; không tràn ngang, console không lỗi. Thẻ Lịch trên qhome.cloud vẫn đúng (Playwright live 1440 và 390). Chưa thử: giao diện sau mật mã trên trang thật, điện thoại thật.
+- `/opt/khk/releases` có 14 bản. Bản quay về: `8ccfe93`.
+
 ## Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`)
 
 - Anh duyệt phương án A ngày 11/12/2026: dịch vụ `almanac-widget` của dashboard chuyển hết vào KHK. Nhánh này thêm `GET /api/lich-ngay` (công khai) cho thẻ Lịch và tệp dùng chung ở `/khk/assets/` (font Inter, logo QN, icon thẻ). Chi tiết: `web/README.md` mục "Thẻ Lịch của dashboard"; so với almanac 730 ngày: `docs/KIEM_CHUNG.md` mục Trạch Nhật.
@@ -92,13 +103,19 @@ Cập nhật 11/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129: KHK làm thay `almanac-widget`, trên nền `9a23d04`) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/8ccfe93dc16006407f843dcfaa3fbf44c8361540` |
-| Đưa lên lúc | 11/12/2026, 13:55. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `79aad5ac4c02eace2f227ed54977107fd1fc1e4c` (PR #131 Kỳ Môn siêu tiếp + PR #132 đọc theo thứ tự, trên nền `8ccfe93`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/79aad5ac4c02eace2f227ed54977107fd1fc1e4c` |
+| Đưa lên lúc | 11/12/2026, 16:05. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129, chạy từ 11/12 13:55 tới 16:05), rồi `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `8ccfe93` là `9a23d04` cộng PR #129. Quay về bản trước, sau khi được duyệt và sau khi đã quay dashboard về `b886d32` (dashboard mới lấy font, logo, icon từ `/khk/assets/`):
+Bản `79aad5a` là `8ccfe93` cộng PR #131 và #132. Quay về bản trước, sau khi được duyệt (dashboard không cần đổi):
+
+```bash
+ln -sfn /opt/khk/releases/8ccfe93dc16006407f843dcfaa3fbf44c8361540 /opt/khk/current && systemctl restart khk-web
+```
+
+Bản `8ccfe93` là `9a23d04` cộng PR #129. Quay về `9a23d04`, sau khi được duyệt và sau khi đã quay dashboard về `b886d32` (dashboard mới lấy font, logo, icon từ `/khk/assets/`):
 
 ```bash
 ln -sfn /opt/khk/releases/9a23d04ea6e25ce1c80005d8125cee8e62569c63 /opt/khk/current && systemctl restart khk-web
@@ -590,7 +607,6 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
-| Kỳ Môn siêu tiếp | Nhánh `feat/ky-mon-sieu-than-tiep-khi` (11/12/2026) đổi phép định cục Kỳ Môn sang siêu thần, tiếp khí, đặt nhuận; chưa lên máy chủ. Khi lên, thẻ Kỳ Môn ở trang Hôm nay và môn Tam Thức đổi cục ở khoảng 31,5% số ngày. `/api/lich-ngay` và `/khk/assets/` không đổi |
 | Nhánh tài liệu | `docs/2026-11-30-khk-layout-motion-live` (ghi chép lượt `d2cfc88` ngày 30/11) chưa vào `main`; phần chính đã chép vào tệp này |
 
 Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
