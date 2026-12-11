@@ -194,5 +194,14 @@ def test_doc_theo_thu_tu():
     cards = (STATIC.parents[1] / "knowledge" / "cards.yaml").read_text(encoding="utf-8")
     assert "月为提纲" in cards and "大运看支，岁君看干" in cards
     assert not any(b in hd.lower() for b in BANNED)
+    # Nhân ra các mục khác: Bát Tự chỉ từng cột, Mai Hoa chỉ từng bước, Chọn ngày và Lục Hào có thẻ thứ tự đọc.
+    assert "function battuDoc(root, back)" in hd and "function maihoaDoc(root, back)" in hd and "function docCard(key)" in hd
+    assert "battuDoc(btn.closest" in app
+    for key in ('"chon-ngay-kq": ["Đọc theo thứ tự nào"', '"mai-hoa-kq": ["Đọc theo thứ tự nào"', '"luc-hao-kq": ["Đọc theo thứ tự nào"'):
+        assert key in hd, key
+    # Nguyên văn Mai Hoa Dịch Số (trang chính và quyển 2).
+    for q in ("體卦為主，用卦為事，互卦為事之中應，變卦為事之末應",
+              "用克體不宜，體克用則吉。用生體有進益之喜，體生用有耗失之患。體用比和，謀為吉利"):
+        assert q in hd, q
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     assert ".tour-jump" in css and ".tour-src" in css and ".touring .tuvi > *" in css

@@ -842,6 +842,13 @@ function dayunCenter(row) {
   if (now && row.clientWidth) row.scrollLeft = Math.max(0, now.offsetLeft - row.offsetLeft - (row.clientWidth - now.offsetWidth) / 2);
 }
 
+// Hai thẻ hướng dẫn của Bát Tự: Cách đọc (trên bảng có gì) và Đọc theo thứ tự (chỉ từng cột, huong-dan.js).
+function batTuHelp() {
+  const btn = h("button", { type: "button", class: "small", onclick: () => battuDoc(btn.closest(".help-pair").parentElement, btn) }, "Chỉ từng cột theo thứ tự");
+  return h("div", { class: "help-pair" }, helpCard("battu", HELP_TAB.battu),
+    helpCard("battu-doc", HELP_DOC.battu, h("div", {}, h("div", { class: "help-actions" }, btn), docQuotes(DOC_Q.battu))));
+}
+
 function renderBatTu(r) {
   const cols = [["year", "Trụ năm"], ["month", "Trụ tháng"], ["day", "Trụ ngày"], ["hour", "Trụ giờ"]];
   const P = r.pillars;
@@ -1064,7 +1071,7 @@ async function submitLaSo() {
   const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["nha", "Hướng nhà"], ["so", "Sổ vận mệnh"]];
   const panes = {
     tuvi: h("div", {}, renderTuVi(tv), warnings(tv)),
-    battu: h("div", {}, bt.ok ? h("div", { class: "help-pair" }, helpCard("battu", HELP_TAB.battu), helpCard("battu-doc", HELP_DOC.battu, docQuotes(DOC_Q.battu))) : null, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
+    battu: h("div", {}, bt.ok ? batTuHelp() : null, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
     nha: h("div", {}),
     so: h("div", {}),
   };

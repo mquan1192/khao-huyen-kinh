@@ -96,11 +96,11 @@ const HELP_TOOL = ["Dành cho người đã quen", [
 ]];
 
 // Thẻ gấp được; chỉ mở sẵn ở lần đầu vào trang, các lần sau gập lại cho gọn (chạm để mở).
-function helpCard(id, [title, steps, faq], extra) {
+function helpCard(id, [title, steps, faq], extra, shut) {
   const key = `khk.help.${id}`;
   const first = store.get(key) === null;
   if (first) store.set(key, "0");
-  const box = h("details", { class: "card help", open: first },
+  const box = h("details", { class: "card help", open: first && !shut },
     h("summary", {}, h("span", { class: "help-q", "aria-hidden": "true" }, "?"), title),
     h("ol", {}, steps.map((s) => h("li", {}, s))),
     extra || null,
@@ -121,7 +121,16 @@ function setHelpResult(key) {
   const slot = $("help");
   if (!slot) return;
   const def = HELP[`${key}-kq`];
-  slot.replaceChildren(...(def ? [helpCard(`${key}-kq`, def)] : []));
+  slot.replaceChildren(...(def ? [helpCard(`${key}-kq`, def)] : []), ...docCard(key));
+}
+// Thẻ "Đọc theo thứ tự nào" của trang kết quả: gập sẵn cho kết quả không bị đẩy xuống; có nút chỉ từng bước nếu trang có.
+function docCard(key) {
+  const def = HELP_DOC[`${key}-kq`];
+  if (!def) return [];
+  const run = DOC_TOUR[key];
+  const btn = run ? h("button", { type: "button", class: "small", onclick: () => run($("result"), btn) }, "Chỉ từng bước trên quẻ") : null;
+  const q = DOC_Q[key];
+  return [helpCard(`${key}-doc`, def, h("div", {}, btn ? h("div", { class: "help-actions" }, btn) : null, q ? docQuotes(q) : null), true)];
 }
 
 // ---------- Thẻ "Cách đọc" trong các thẻ kết quả của Xem lá số ----------
@@ -336,9 +345,33 @@ const HELP_DOC = {
     "Đọc tên nhỏ trên từng cột (như Chính Tài) để biết chữ ấy là gì với mình.",
     "Sau cùng xem hàng Đại vận và năm đang xem. Đại vận xem chữ dưới, năm xem chữ trên.",
   ]],
+  "chon-ngay-kq": ["Đọc theo thứ tự nào", [
+    "Nhìn màu trước. Tìm ngày nền vàng (Rất hợp), rồi tới ngày nền xanh (Hợp).",
+    "Bỏ các ngày số đỏ (Tránh).",
+    "Chạm ngày định chọn và đọc lý do trang ghi.",
+    "Sau cùng chọn giờ. Ưu tiên giờ có viền vàng, bỏ giờ bị gạch ngang.",
+  ]],
+  "mai-hoa-kq": ["Đọc theo thứ tự nào", [
+    "Xem Thể và Dụng trước. Thể là mình, Dụng là việc.",
+    "Rồi xem dòng Thể và Dụng: hai bên sinh nhau, khắc nhau hay hòa nhau.",
+    "Kế đó xem Quẻ hỗ, phần giữa chừng của việc.",
+    "Sau cùng xem Quẻ biến, phần kết của việc.",
+  ]],
+  "luc-hao-kq": ["Đọc theo thứ tự nào", [
+    "Đọc tên quẻ chủ và quẻ biến ở trên cùng.",
+    "Tìm dòng có chữ Thế và dòng có chữ Ứng. Thế là mình, Ứng là người hoặc việc bên kia.",
+    "Tìm Dụng thần, dòng ứng với điều mình hỏi. Ví dụ hỏi tiền thì tìm dòng 妻財 (Thê Tài).",
+    "Đọc ghi chú trong ngoặc vuông cuối dòng ấy. Ghi chú cho biết tháng và ngày gieo giúp hay cản dòng đó.",
+    "Dòng có dấu ○ hoặc ㄨ là vạch động. Phần sau mũi tên cho biết vạch ấy đổi thành gì.",
+    "Tên sáu thần ở đầu dòng (như Thanh Long) chỉ thêm sắc thái. Sách không dùng để quyết.",
+  ]],
 };
 // Câu sách đi kèm thẻ "Đọc theo thứ tự" (thẻ tri thức bt_nguyet_lenh, bt_dai_van trong knowledge/cards.yaml).
 const DOC_Q = {
+  "mai-hoa": [
+    ["體卦為主，用卦為事，互卦為事之中應，變卦為事之末應", "Quẻ Thể là chủ, quẻ Dụng là việc; quẻ hỗ ứng vào khoảng giữa của việc, quẻ biến ứng vào lúc cuối", "Mai Hoa Dịch Số"],
+    ["用克體不宜，體克用則吉。用生體有進益之喜，體生用有耗失之患。體用比和，謀為吉利", "Dụng khắc Thể thì không nên, Thể khắc Dụng thì tốt. Dụng sinh Thể thì mừng vì được thêm, Thể sinh Dụng thì lo hao mất. Thể Dụng hòa nhau thì mưu việc tốt lành", "Mai Hoa Dịch Số, quyển 2"],
+  ],
   battu: [
     ["月为提纲", "Tháng là đề cương", "Uyên Hải Tử Bình, bài 论月令"],
     ["大运看支，岁君看干", "Đại vận xem chi, năm xem can", "Uyên Hải Tử Bình, bài 论大运"],
@@ -392,7 +425,14 @@ function runTour(root, back, label, raw) {
   const qbox = h("blockquote", { class: "tour-quote" });
   const quote = h("details", { class: "tour-src" }, h("summary", {}, "Lời sách"), qbox); // gập sẵn cho thanh chỉ dẫn gọn trên điện thoại
   const jump = h("div", { class: "tour-jump", role: "group", "aria-label": "Tới ô" }); // bước chỉ nhiều ô: mỗi ô một nút để cuộn tới
-  const go = (x, block) => x.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block });
+  // Cuộn cho phần đang chỉ nằm giữa thanh đầu trang và thanh chỉ dẫn (scrollIntoView không biết hai thanh này che mất bao nhiêu).
+  const go = (x, block) => {
+    const r = x.getBoundingClientRect();
+    const head = document.getElementById("top");
+    const t0 = (head ? head.getBoundingClientRect().bottom : 0) + 12, t1 = bar.getBoundingClientRect().top - 12;
+    const want = block === "start" || r.height > t1 - t0 ? t0 : t0 + (t1 - t0 - r.height) / 2;
+    window.scrollBy({ top: r.top - want, behavior: motionOk() ? "smooth" : "auto" });
+  };
   const bar = h("section", { class: "tour card", role: "dialog", "aria-label": label },
     count, text, jump, quote, h("div", { class: "tour-actions" }, prev, stop, next));
   document.body.append(bar);
@@ -410,7 +450,7 @@ function runTour(root, back, label, raw) {
       const c = x.closest(".tuvi > *");
       if (c) { c.classList.add("tour-cell"); cell = cell || c; }
     }
-    grid.classList.toggle("tour-focus", !!cell); // chỉ làm mờ các ô khác khi bước đang chỉ vào một ô
+    if (grid) grid.classList.toggle("tour-focus", !!cell); // chỉ làm mờ các ô khác khi bước đang chỉ vào một ô
     text.textContent = t;
     const cells = els.filter((x) => x.dataset && x.dataset.cung);
     jump.hidden = cells.length < 2;
@@ -485,3 +525,38 @@ function tuviDoc(root, back, ctx) {
     [grid, "Đọc đủ các bước rồi mới gộp lại. Chạm một ô bất kỳ để đọc nghĩa từng sao trong ô đó."],
   ]);
 }
+
+// ---------- Bát Tự: chỉ từng cột theo thứ tự ----------
+function battuDoc(root, back) {
+  const bt = root.querySelector(".bt");
+  if (!bt) return;
+  const cols = [...bt.querySelectorAll(".pillars .pillar")];
+  const day = bt.querySelector(".pillar.day");
+  const big = day ? day.querySelector(".big") : null, el = day ? day.querySelector(".el") : null;
+  const now = bt.querySelector(".dayun .step.now") || bt.querySelector(".dayun");
+  const hop = [...bt.querySelectorAll(".divider")].find((x) => x.textContent === "Hợp xung");
+  runTour(root, back, "Đọc Bát Tự theo thứ tự", [
+    [day, `Tìm Nhật chủ trước: chữ trên của cột Trụ ngày${big ? `, ở đây là ${big.textContent}${el ? ` (hành ${el.textContent})` : ""}` : ""}. Chữ ấy là mình.`],
+    [cols[1], "Rồi xem cột Trụ tháng. Sách gọi tháng là đề cương, cái khung của cả bảng.", DOC_Q.battu[0]],
+    [cols.filter((c) => c !== day).map((c) => c.querySelector(".god")), "Đọc tên nhỏ trên ba cột còn lại. Tên ấy cho biết chữ đó là gì với mình. Chạm tên để xem nghĩa."],
+    [hop && hop.nextElementSibling, "Xem mục Hợp xung: chữ nào hợp nhau, chữ nào xung nhau. Hợp chưa chắc đã hóa."],
+    [now, "Xem hàng Đại vận. Ô viền vàng là vận 10 năm đang đi. Sách dặn đại vận xem chữ dưới.", DOC_Q.battu[1]],
+    [bt.querySelector(".card.ln"), "Sau cùng xem thẻ năm đang xem. Với năm thì xem chữ trên."],
+  ]);
+}
+
+// ---------- Mai Hoa: chỉ từng bước trên quẻ ----------
+function maihoaDoc(root, back) {
+  const mh = root.querySelector(".mh");
+  if (!mh) return;
+  const row = (t) => { const dt = [...mh.querySelectorAll("dt")].find((x) => x.textContent.startsWith(t)); return dt ? [dt.nextElementSibling] : []; };
+  const val = (t) => { const r = row(t); return r[0] ? r[0].textContent : ""; };
+  const Q = DOC_Q["mai-hoa"];
+  runTour(root, back, "Đọc quẻ Mai Hoa theo thứ tự", [
+    [[...row("Thể (" ), ...row("Dụng (")], `Xem Thể và Dụng trước. Thể là mình: ${val("Thể (")}. Dụng là việc: ${val("Dụng (")}.`, Q[0]],
+    [row("Thể và Dụng"), `Rồi xem hai bên đối với nhau: ${val("Thể và Dụng")}. Mở Lời sách để xem sách xét từng trường hợp ra sao.`, Q[1]],
+    [row("Quẻ hỗ"), "Kế đó xem Quẻ hỗ, phần giữa chừng của việc.", Q[0]],
+    [row("Quẻ biến"), `Sau cùng xem Quẻ biến, phần kết của việc: ${val("Quẻ biến")}.`, Q[0]],
+  ]);
+}
+const DOC_TOUR = { "mai-hoa": maihoaDoc };
