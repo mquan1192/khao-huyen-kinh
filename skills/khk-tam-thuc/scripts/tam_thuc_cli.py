@@ -201,14 +201,14 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                      "SPIRITS_CONVENTION: ba tên 螣蛇 白虎 玄武 (Đằng Xà, Bạch Hổ, Huyền Vũ) lấy theo 欽定協紀辨方書 卷35 và 遁甲演義 卷3; "
                      "sách khác gọi vị thứ năm, thứ sáu là 勾陳 朱雀 (奇門遁甲統宗; 協紀 ghi là 一説)",
                      "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không nói tốt xấu",
-                     ("CHAOJIE_ARRANGEMENT: định cục theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) của 遁甲演義 卷一: mỗi khối 15 ngày "
-                      "mở bằng ngày 甲子, 己卯, 甲午 hoặc 己酉 dùng trọn một tiết; chỉ đặt nhuận ở 芒種 và 大雪"
+                     ("CHAOJIE_ARRANGEMENT: cục tính theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) trong 遁甲演義 卷一: cứ 15 ngày dùng trọn "
+                      "một tiết khí, tính từ ngày Giáp Tý, Kỷ Mão, Giáp Ngọ hoặc Kỷ Dậu; chỉ lặp lại tiết ở Mang Chủng và Đại Tuyết"
                       if profile == "CHAOJIE" else
-                      "CHAIBU_ARRANGEMENT: định cục theo phép sách bổ (拆補): lấy tiết đang hành và nguyên theo phù đầu của ngày")]
-        + ([f"ARRANGEMENT_VARIANT: phép {'sách bổ (拆補)' if other_key == 'CHAIBU' else 'siêu thần tiếp khí (超神接氣置閏)'} "
-            f"cho thời điểm này ra {other['summary_vi']}, khác cục đang dùng"] if other and not other["same_ju"] else [])
-        + (["ZHIRUN_THRESHOLD: đặt nhuận khi 芒種 hoặc 大雪 rơi từ ngày thứ chín kể từ phù đầu (cách 8 ngày), đếm theo ví dụ 丙戌年 của 遁甲演義; "
-            "ngưỡng 8, 9, 10 ngày (zhirun_min_days) cho tiết khác nhau ở ngày này"] if threshold_matters else []),
+                      "CHAIBU_ARRANGEMENT: cục tính theo phép sách bổ (拆補): lấy tiết khí đang hành, còn nguyên thì theo ngày Giáp hoặc Kỷ gần nhất")]
+        + ([f"ARRANGEMENT_VARIANT: tính theo phép {'sách bổ (拆補)' if other_key == 'CHAIBU' else 'siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)'} "
+            f"thì giờ này là {other['summary_vi']}, khác với cục ở trên"] if other and not other["same_ju"] else [])
+        + (["ZHIRUN_THRESHOLD: ngày này nằm trong đoạn mà cách đếm ngày đặt nhuận làm đổi kết quả. KHK đặt nhuận khi Mang Chủng hoặc Đại Tuyết "
+            "tới sau ngày mở khối từ 8 ngày, theo ví dụ năm 丙戌 trong 遁甲演義; đếm 9 hoặc 10 ngày thì ra tiết khác"] if threshold_matters else []),
     }
 
 

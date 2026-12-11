@@ -99,7 +99,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-tam-thuc/scripts/khk_qimen_ju.py` | 4421 | `a4e0083dd70d` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/khk_qizheng.py` | 12115 | `5c9ea8bb8f4d` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/khk_taiyi.py` | 12456 | `d13d76a00c3c` | `modules/khk-tam-thuc.md` | current |
-| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 23298 | `88d9d8683e41` | `modules/khk-tam-thuc.md` | current |
+| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 23422 | `2de7e4639e23` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/data/swisseph_reference.json` | 129700 | `257065e0aacb` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/test_qimen_ju.py` | 8722 | `711835e0e70b` | `modules/khk-tam-thuc.md` | current |
 | `skills/khk-tam-thuc/scripts/tests/test_qimen_plates.py` | 9827 | `054220a68c32` | `modules/khk-tam-thuc.md` | current |
@@ -149,7 +149,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/phong_thuy_api.py` | 4558 | `54710f66602e` | `modules/web-api.md` | current |
 | `web/server.py` | 29401 | `0df2d8560ad9` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 70660 | `1634f26f56e0` | `modules/web-api.md` | current |
+| `web/static/app.js` | 70678 | `377a9f4f6d65` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
 | `web/static/assets/brand/favicon-180.png` | 35288 | `ed9d5b719764` | `modules/web-api.md` | current |
 | `web/static/assets/brand/pwa-192.png` | 44971 | `94f4e09c14c6` | `modules/web-api.md` | current |
@@ -184,7 +184,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 25873 | `bc9218a949e4` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10194 | `713892c67bd6` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 102958 | `7084d427c8bf` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 104218 | `685f3152e524` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 6430 | `989da3bb841e` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |

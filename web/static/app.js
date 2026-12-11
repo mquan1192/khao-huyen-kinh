@@ -931,7 +931,7 @@ function renderQimen(r) {
       h("div", {}, `Thiên: ${(p.heaven_stems || []).join(" ")} · Địa: ${(p.earth_stems || []).join(" ")}`),
       h("div", {}, (p.stars_vi || []).join(", ")),
       h("div", { class: "door" }, p.door_vi ? `${p.door_vi} môn` : ""),
-      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.name || JSON.stringify(x))).join(", ")) : null);
+      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.vi || x.name || x.key || "")).filter(Boolean).join(", ")) : null);
   }));
   return h("div", {}, summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`), grid);
 }
