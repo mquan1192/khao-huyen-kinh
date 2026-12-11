@@ -19,7 +19,7 @@ import tam_thuc_cli as C  # noqa: E402
 
 def test_qimen_example_li_dong_middle_yuan():
     # 2026-11-22 09:30: tiết Lập Đông (小雪 vào chiều hôm đó), ngày 庚子 → phù đầu 己亥 (trung nguyên) → âm độn 9 cục
-    r = C.run({"system": "qimen", "time": "2026-11-22 09:30"})
+    r = C.run({"system": "qimen", "time": "2026-11-22 09:30", "profile": "CHAIBU"})
     assert r["ok"] and r["solar_term"]["han"] == "立冬" and r["futou"]["ganzhi"] == "己亥"
     assert (r["dun"], r["yuan"], r["ju"]) == ("YIN", "MIDDLE", 9)
     plate = {x["palace"]: x["stem"] for x in r["earth_plate"]}
@@ -30,7 +30,8 @@ def test_qimen_term_switch_changes_ju():
     # Cùng ngày 庚子, sau giờ giao 小雪 (15:xx) → 小雪 trung nguyên = âm 8 cục
     t = next(x for x in C.L.terms_in_year(2026) if x.longitude == 240).local(7)
     after = C.run({"system": "qimen", "time": (t.replace(tzinfo=None).replace(second=0, microsecond=0)
-                                               .__add__(__import__("datetime").timedelta(minutes=2))).strftime("%Y-%m-%d %H:%M")})
+                                               .__add__(__import__("datetime").timedelta(minutes=2))).strftime("%Y-%m-%d %H:%M"),
+                       "profile": "CHAIBU"})
     assert after["solar_term"]["han"] == "小雪" and after["ju"] == 8 and after["dun"] == "YIN"
 
 
@@ -48,7 +49,9 @@ def test_qimen_structure(time):
 def test_qimen_fail_closed():
     assert C.run({"system": "qimen"})["error"]["code"] == "TIME_REQUIRED"
     assert C.run({"system": "qimen", "time": "2026-11-22 23:10"})["error"]["code"] == "LATE_ZI_RULE_REQUIRED"
-    assert C.run({"system": "qimen", "time": "2026-11-22 09:30", "profile": "CHAOJIE"})["error"]["code"] == "PROFILE_BLOCKED"
+    assert C.run({"system": "qimen", "time": "2026-11-22 09:30", "profile": "YINPAN"})["error"]["code"] == "PROFILE_BLOCKED"
+    for bad in (7, 11, "9", True):
+        assert C.run({"system": "qimen", "time": "2026-11-22 09:30", "zhirun_min_days": bad})["error"]["code"] == "ZHIRUN_MIN_DAYS_INVALID"
     assert C.run({"system": "x"})["error"]["code"] == "SYSTEM_REQUIRED"
 
 
@@ -73,4 +76,4 @@ def test_qizheng_fail_closed_and_cli():
     assert r["error"]["code"] == "UTC_OFFSET_REQUIRED"
     p = subprocess.run([sys.executable, "-B", str(SCRIPTS / "tam_thuc_cli.py"), "--input", "-"], text=True,
                        capture_output=True, input=json.dumps({"system": "qimen", "time": "2026-11-22 09:30"}))
-    assert p.returncode == 0 and json.loads(p.stdout)["ju"] == 9
+    assert p.returncode == 0 and json.loads(p.stdout)["ju"] == 8

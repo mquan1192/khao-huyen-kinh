@@ -2,14 +2,15 @@
 
 ## Kỳ Môn Độn Giáp
 - Độn, cục, nguyên, địa bàn: operator engine (`CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py` với bảng cục 24 tiết × 3 nguyên theo 奇門法竅, `qimen_boundary_gate_c22.py`, `CURRENT_RUN9604/QIMEN/qimen_core.py`).
-- Phép lập cục: 拆補, tức tiết đang hành tại thời điểm hỏi cộng nguyên theo chi của phù đầu (子午卯酉 thượng, 寅申巳亥 trung, 辰戌丑未 hạ). Output ghi quan hệ 超/接/正授 giữa phù đầu và giờ giao tiết.
+- Phép lập cục mặc định: siêu thần, tiếp khí, đặt nhuận (超神接氣置閏, `profile: CHAOJIE`, `scripts/khk_qimen_ju.py`) theo 遁甲演義 卷一. Mỗi khối 15 ngày mở bằng 甲子, 己卯, 甲午, 己酉 dùng trọn một tiết; chỉ đặt nhuận ở 芒種, 大雪; ngưỡng đặt nhuận cách 8 ngày lịch là lựa chọn của KHK (`zhirun_min_days` 9 hoặc 10 là dị bản). Output ghi `ju_block` (超, 正授, 接, 閏) và `other_arrangement`.
+- Dị bản: sách bổ (拆補, `profile: CHAIBU`), tức tiết đang hành tại thời điểm hỏi cộng nguyên theo chi của phù đầu (子午卯酉 thượng, 寅申巳亥 trung, 辰戌丑未 hạ). Hai phép khác cục ở 31,5% số ngày của 1968–2060.
 - Phần mở rộng `scripts/khk_qimen.py` dùng phép 轉盤 theo 煙波釣叟歌 và ví dụ của 遁甲演義. Gồm:
   - tuần thủ, trực phù, trực sử
   - thiên bàn tam kỳ lục nghi, cửu tinh, bát môn, bát thần
   - tên cách can trên can theo 歌, 三遁, tinh phục ngâm/phản ngâm
 - Đối chiếu: tái tạo đúng các ví dụ 假如 của 遁甲演義 卷一, 卷二 (chi tiết và 1 ví dụ chưa khớp ở `data/PROVENANCE.md`).
 - Quy ước: cung 5 gửi Khôn 2. Tên 螣蛇 白虎 玄武 là tên thông dụng, không có trong sách đã nạp.
-- Chưa có: phép 置閏, phái 飛盤/陰盤, phán cách cục cát hung, 年月日奇.
+- Chưa có: phái 飛盤/陰盤, phán cách cục cát hung, 年月日奇.
 - Chưa đối chiếu với phần mềm Kỳ Môn độc lập.
 
 ## Thái Ất

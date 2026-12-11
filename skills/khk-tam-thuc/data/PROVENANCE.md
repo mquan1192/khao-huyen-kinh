@@ -40,6 +40,7 @@ Lấy từ Wikisource bằng `index.php?action=raw` ngày 2026-11-22.
 | dunjia_yanyi_juan3.wikisource.txt | 遁甲演義_(四庫全書本)/卷3 | aae24cff703a2993af010798cc96a9e8f112424fe299167d460f93614ef5c4ef |
 
 ### Quy tắc dùng
+- 演義 卷一, 超神接氣置閏訣 và 超接引例: phép định tiết cho khối 15 ngày (siêu, chính thụ, tiếp, đặt nhuận ở 芒種 và 大雪), dựng ở `scripts/khk_qimen_ju.py`; ví dụ 丙戌年 làm test.
 - 歌: 九宮逢甲為直符; 符上之門為直使; 十時一易; 值符常遣加時干; 值使順逆遁宮去.
 - 歌: 值符前三六合位, 太陰之神在前二, 後一宮中為九天, 後二之神為九地.
 - 歌: tên các cách can trên can (龍返首, 鳥跌穴, 龍逃走, 虎猖狂, 蛇夭矯, 雀投江, 白入熒, 熒入白, 大格, 刑格, 上格) và 三遁.

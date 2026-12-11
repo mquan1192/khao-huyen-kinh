@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-tam-thuc/` · Số file: 23 · Dấu nguồn: `66403d1dcd3a` · State: current
+- Nguồn: `skills/khk-tam-thuc/` · Số file: 25 · Dấu nguồn: `36f9969dacfc` · State: current
 
 ## Dùng khi nào
 
@@ -18,7 +18,7 @@
 | File | Dòng | Nội dung |
 |---|---|---|
 | `skills/khk-tam-thuc/SKILL.md` | 36 | KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính) |
-| `skills/khk-tam-thuc/data/PROVENANCE.md` | 97 | Nguồn dữ liệu Tam Thức |
+| `skills/khk-tam-thuc/data/PROVENANCE.md` | 98 | Nguồn dữ liệu Tam Thức |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan1.wikisource.txt` | 68 |  |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan2.wikisource.txt` | 135 |  |
 | `skills/khk-tam-thuc/data/dunjia_yanyi_juan3.wikisource.txt` | 276 |  |
@@ -28,15 +28,16 @@
 | `skills/khk-tam-thuc/data/taiyi_jinjing_juan02.wikisource.txt` | 90 |  |
 | `skills/khk-tam-thuc/data/taiyi_jinjing_juan03.wikisource.txt` | 101 |  |
 | `skills/khk-tam-thuc/data/yanbo_diaosou_ge.wikisource.txt` | 136 |  |
-| `skills/khk-tam-thuc/references/boundaries.md` | 34 | Tam Thức — Ranh giới KHK |
+| `skills/khk-tam-thuc/references/boundaries.md` | 35 | Tam Thức — Ranh giới KHK |
 | `skills/khk-tam-thuc/scripts/khk_qimen.py` | 137 | KHK Kỳ Môn: thiên bàn, cửu tinh, bát môn, bát thần (phép 轉盤) dựng trên địa bàn của engine. |
+| `skills/khk-tam-thuc/scripts/khk_qimen_ju.py` | 67 | KHK Kỳ Môn: định tiết cho từng khối 15 ngày theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏). |
 | `skills/khk-tam-thuc/scripts/khk_qizheng.py` | 219 | KHK Thất Chính Tứ Dư: vị trí 七政 và 羅 計 孛 trên hoàng đạo, 二十八宿 và 十二次. |
 | `skills/khk-tam-thuc/scripts/khk_taiyi.py` | 249 | KHK Thái Ất 歲計 theo 太乙金鏡式經 (王希明, bản 四庫全書 trên Wikisource). |
-| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 313 | KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được. |
+| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 361 | KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được. |
 | `skills/khk-tam-thuc/tools/gen_cung_do.py` | 53 | Sinh cột kinh độ của CUNG_SACH trong scripts/khk_qizheng.py và in bảng kiểm (chỉ chạy khi cần tạo lại). |
 | `skills/khk-tam-thuc/tools/gen_qizheng_tables.py` | 71 | Sinh hai bảng cho Thất Chính (chỉ chạy khi cần tạo lại; skill và test KHÔNG cần công cụ này). |
 
-Test: 35 hàm `test_` trong `skills/khk-tam-thuc/`.
+Test: 46 hàm `test_` trong `skills/khk-tam-thuc/`.
 
 ## Sách trong sổ nguồn
 
@@ -66,7 +67,7 @@ Chi tiết: `sources/works.yaml`.
 | `km_bat_than` | Tên tám thần (八神) | A | có |
 | `km_trung_ngu` | Cung giữa gửi ở đâu (中五寄宮) | A |  |
 | `km_cuu_tinh_bat_mon` | Cung gốc của chín sao, tám cửa (九星, 八門) | A |  |
-| `km_sieu_than` | Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) | none |  |
+| `km_sieu_than` | Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) | A |  |
 | `ta_tich_nien` | Tích niên Thái Ất (太乙積年) | A |  |
 | `ta_thien_muc` | Thiên Mục, chủ toán, khách toán (天目, 主算, 客算) | A |  |
 | `tc_phan_da` | Phân dã (分野) | none |  |

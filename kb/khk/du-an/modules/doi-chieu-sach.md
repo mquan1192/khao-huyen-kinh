@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `1d8800fd771d` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `57da5331d6e9` · State: current
 
 ## Quy tắc chọn
 
@@ -44,7 +44,7 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `tn_nguyet_yem` | Trạch Nhật | Nguyệt Yếm (月厭) | Nguyệt Yếm của mười hai tháng ở chi nào? | A |  | artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml (trường 月厭 theo từng tháng; MONTH_KEYS trong factor_engine.py dòng 9) |
 | `tn_nguyet_an` | Trạch Nhật | Nguyệt Ân, Tứ Tướng, Thời Đức (月恩, 四相, 時德) | Nguyệt Ân theo tháng, Tứ Tướng và Thời Đức theo mùa ở can chi nào? | A |  | artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (factor 月恩 MONTH_STEM_LOOKUP; 四相 SEASON_STEM_SET; 時徳 SEASON_BRANCH_SET) |
 | `km_cuu_tinh_bat_mon` | Kỳ Môn | Cung gốc của chín sao, tám cửa (九星, 八門) | Chín sao và tám cửa vốn ở cung nào? | A |  | artifact/ENGINE/CURRENT_RUN9604/QIMEN/qimen_core.py (STARS, DOORS); khk_qimen.py nhận STARS/DOORS qua tham số plates() |
-| `km_sieu_than` | Kỳ Môn | Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) | Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)? | none |  | skills/khk-tam-thuc/scripts/tam_thuc_cli.py (qimen(): _current_term + phù đầu của ngày; profile khác CHAIBU thì PROFILE_BLOCKED; cảnh báo CHAIBU_ARRANGEMENT) |
+| `km_sieu_than` | Kỳ Môn | Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) | Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)? | A |  | skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, ZHIRUN_MIN_DAYS); tam_thuc_cli.py qimen(): profile mặc định CHAOJIE, CHAIBU là dị bản (other_arrangement, ghi chú ARRANGEMENT_VARIANT) |
 | `ta_tich_nien` | Thái Ất | Tích niên Thái Ất (太乙積年) | Số tích niên tính từ mốc nào và chia thế nào để ra cục? | A |  | skills/khk-tam-thuc/scripts/khk_taiyi.py (EPOCH_YEAR=724, EPOCH_ACCUMULATED=1_937_281, year_chart; hàm chia _one_based(acc,360) rồi 72 ở dòng 99-100) |
 | `ta_thien_muc` | Thái Ất | Thiên Mục, chủ toán, khách toán (天目, 主算, 客算) | Thiên Mục đi mười sáu thần thế nào ở dương độn và âm độn? | A |  | skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, TIANMU_YIN, RING16, count_suan, ju_chart) |
 | `pt_menh_quai` | Phong thủy | Mệnh quái Bát Trạch (命卦) | Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5 gửi cung nào? | A |  | web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan) |

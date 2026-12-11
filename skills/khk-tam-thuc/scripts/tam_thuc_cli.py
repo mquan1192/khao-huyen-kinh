@@ -35,6 +35,7 @@ sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import khk_lich as L  # noqa: E402
 import khk_taiyi as T  # noqa: E402
 import khk_qimen as Q  # noqa: E402
+import khk_qimen_ju as J  # noqa: E402
 import khk_qizheng as Z  # noqa: E402
 
 SCHEMA = "KHK_TAM_THUC_CLI_V1"
@@ -52,6 +53,7 @@ PALACE_VI = {1: "Khảm 1", 2: "Khôn 2", 3: "Chấn 3", 4: "Tốn 4", 5: "Trung
 PALACE_HAN = {1: "坎", 2: "坤", 3: "震", 4: "巽", 5: "中", 6: "乾", 7: "兌", 8: "艮", 9: "離"}
 YUAN_VI = {"UPPER": "Thượng nguyên", "MIDDLE": "Trung nguyên", "LOWER": "Hạ nguyên"}
 DUN_VI = {"YANG": "Dương độn", "YIN": "Âm độn"}
+ARRANGEMENTS = {"CHAOJIE": "CHAOJIE (超神接氣置閏)", "CHAIBU": "CHAIBU (拆補)"}
 
 
 class TamThucError(Exception):
@@ -107,8 +109,12 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
         raise TamThucError(exc.code, str(exc), ask)
     except ValueError:
         raise TamThucError("TIME_INVALID", "time phải dạng YYYY-MM-DD HH:MM")
-    if raw.get("profile", "CHAIBU") != "CHAIBU":
-        raise TamThucError("PROFILE_BLOCKED", "chỉ hỗ trợ phép sách bổ (拆補); phép siêu tiếp đặt nhuận (超接置閏) KHK chưa làm")
+    profile = raw.get("profile", "CHAOJIE")
+    if profile not in ARRANGEMENTS:
+        raise TamThucError("PROFILE_BLOCKED", "profile chỉ nhận CHAOJIE (siêu thần tiếp khí đặt nhuận, 超神接氣置閏) hoặc CHAIBU (sách bổ, 拆補)")
+    min_days = raw.get("zhirun_min_days", J.ZHIRUN_MIN_DAYS)
+    if isinstance(min_days, bool) or not isinstance(min_days, int) or not (8 <= min_days <= 10):
+        raise TamThucError("ZHIRUN_MIN_DAYS_INVALID", "zhirun_min_days phải là số nguyên 8, 9 hoặc 10")
     utc, offset = L.to_utc(local, fp["input"]["utc_offset"])
     term = _current_term(utc)
     # Phù đầu: ngày Giáp hoặc Kỷ gần nhất (kể cả hôm nay) theo trụ ngày đã dùng.
@@ -119,10 +125,41 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
     day_civil = (local + timedelta(days=1)).date() if (local.hour == 23 and raw.get("late_zi_rule") == "next_day") else local.date()
     futou_date = day_civil - timedelta(days=back)
     futou_time = datetime(futou_date.year, futou_date.month, futou_date.day, tzinfo=timezone(timedelta(hours=offset)))
-    r = eng["qimen_router"].route(solar_term_name=term.name_han, solar_term_time=term.utc,
-                                   futou_time=futou_time.astimezone(timezone.utc), futou_branch=futou["branch"])
-    if not eng["qimen_gate"].validate_output(r):
-        raise TamThucError("QIMEN_GATE_BLOCKED", f"engine chặn: {r.get('status')}")
+    try:
+        block = J.block_for(day_civil, L.all_terms(), offset, min_days)
+    except ValueError:
+        if profile == "CHAOJIE":
+            raise TamThucError("YEAR_OUT_OF_RANGE", "ngoài bảng khối siêu tiếp")
+        block = None
+
+    def _route(tm):
+        x = eng["qimen_router"].route(solar_term_name=tm.name_han, solar_term_time=tm.utc,
+                                      futou_time=futou_time.astimezone(timezone.utc), futou_branch=futou["branch"])
+        if not eng["qimen_gate"].validate_output(x):
+            raise TamThucError("QIMEN_GATE_BLOCKED", f"engine chặn: {x.get('status')}")
+        return x
+
+    current_term = term
+    by_profile = {"CHAIBU": _route(current_term)}
+    if block:
+        by_profile["CHAOJIE"] = _route(block["term"])
+        if by_profile["CHAOJIE"]["yuan"] != block["yuan"]:
+            raise TamThucError("QIMEN_YUAN_MISMATCH", "nguyên theo khối 15 ngày không khớp chi của phù đầu")
+    r = by_profile[profile]
+    if profile == "CHAOJIE":
+        term, relation = block["term"], block["kind"]
+        basis = f"tiết {term.name_vi}, {J.KIND_SHORT_VI[relation]}"
+    else:
+        relation, basis = r["relation"], f"tiết {term.name_vi}"
+    other_key = "CHAIBU" if profile == "CHAOJIE" else "CHAOJIE"
+    other = None
+    if other_key in by_profile:
+        o = by_profile[other_key]
+        o_term = current_term if other_key == "CHAIBU" else block["term"]
+        other = {"profile": other_key, "arrangement": ARRANGEMENTS[other_key], "dun": o["dun"], "yuan": o["yuan"], "ju": o["ju"],
+                 "solar_term": {"han": o_term.name_han, "vi": o_term.name_vi},
+                 "summary_vi": f"{DUN_VI[o['dun']]} {o['ju']} cục, {YUAN_VI[o['yuan']]} (tiết {o_term.name_vi})",
+                 "same_ju": (o["dun"], o["ju"]) == (r["dun"], r["ju"])}
     core = eng["qimen_core"]
     plate = core.earth_plate(r["dun"], r["ju"])
     try:
@@ -130,14 +167,18 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
     except Q.QimenError as exc:
         raise TamThucError(exc.code, exc.message)
     return {
-        "system": "qimen", "profile": r["profile"], "arrangement": "CHAIBU (拆補)",
+        "system": "qimen", "profile": r["profile"], "arrangement_profile": profile, "arrangement": ARRANGEMENTS[profile],
         "time": {"local": fp["input"]["local"], "utc_offset": offset, "hour_ganzhi": fp["pillars"]["hour"]["han"],
                  "day_ganzhi": fp["pillars"]["day"]["han"], "month_ganzhi": fp["pillars"]["month"]["han"],
                  "year_ganzhi": fp["pillars"]["year"]["han"]},
         "solar_term": {"han": term.name_han, "vi": term.name_vi, "local": term.to_dict(offset)["local"]},
-        "futou": {"ganzhi": futou["han"], "date": futou_date.isoformat(), "relation": r["relation"]},
+        "solar_term_current": {"han": current_term.name_han, "vi": current_term.name_vi, "local": current_term.to_dict(offset)["local"]},
+        "futou": {"ganzhi": futou["han"], "date": futou_date.isoformat(), "relation": relation},
+        "ju_block": ({"start": block["block_start"].isoformat(), "kind": block["kind"], "kind_vi": J.KIND_VI[block["kind"]],
+                      "lead_days": block["lead_days"], "zhirun_min_days": min_days} if profile == "CHAOJIE" else None),
+        "other_arrangement": other,
         "dun": r["dun"], "dun_vi": DUN_VI[r["dun"]], "yuan": r["yuan"], "yuan_vi": YUAN_VI[r["yuan"]], "ju": r["ju"],
-        "summary_vi": f"{DUN_VI[r['dun']]} {r['ju']} cục, {YUAN_VI[r['yuan']]} (tiết {term.name_vi})",
+        "summary_vi": f"{DUN_VI[r['dun']]} {r['ju']} cục, {YUAN_VI[r['yuan']]} ({basis})",
         "earth_plate": [{"palace": p, "palace_han": PALACE_HAN[p], "palace_vi": PALACE_VI[p], "stem": plate[p]}
                         for p in sorted(plate)],
         "xun": pl["xun"], "xun_yi": pl["xun_yi"],
@@ -147,14 +188,21 @@ def qimen(raw: dict[str, Any], eng: dict[str, Any]) -> dict[str, Any]:
                          "spirit_vi": Q.SPIRIT_VI[x["spirit"]]} if x["palace"] != 5 else {})}
                     for x in pl["palaces"]],
         "three_dun": pl["three_dun"], "star_fuyin": pl["star_fuyin"], "star_fanyin": pl["star_fanyin"],
-        "not_computed": {"geju_verdicts": "NOT_IMPLEMENTED", "zhirun_arrangement": "NOT_IN_ENGINE",
+        "not_computed": {"geju_verdicts": "NOT_IMPLEMENTED",
                          "yinpan_feigong_variants": "NOT_IMPLEMENTED"},
         "warnings": ["QIMEN_ZHUANPAN: thiên bàn, sao, cửa, thần xếp theo phép chuyển bàn (轉盤) của 煙波釣叟歌 và ví dụ trong 遁甲演義; "
                      "cung 5 gửi Khôn 2. Phái 飛盤 hay 陰盤 sẽ ra bàn khác",
                      "SPIRITS_CONVENTION: ba tên 螣蛇 白虎 玄武 (Đằng Xà, Bạch Hổ, Huyền Vũ) lấy theo 欽定協紀辨方書 卷35 và 遁甲演義 卷3; "
                      "sách khác gọi vị thứ năm, thứ sáu là 勾陳 朱雀 (奇門遁甲統宗; 協紀 ghi là 一説)",
                      "PATTERNS_NAMED_ONLY: chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không nói tốt xấu",
-                     "CHAIBU_ARRANGEMENT: dùng phép sách bổ (拆補: lấy tiết đang hành và phù đầu của ngày); phép siêu thần tiếp khí, đặt nhuận (超神接氣置閏) có thể ra cục khác ở những ngày giáp ranh"],
+                     ("CHAOJIE_ARRANGEMENT: định cục theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏) của 遁甲演義 卷一: mỗi khối 15 ngày "
+                      "mở bằng ngày 甲子, 己卯, 甲午 hoặc 己酉 dùng trọn một tiết; chỉ đặt nhuận ở 芒種 và 大雪"
+                      if profile == "CHAOJIE" else
+                      "CHAIBU_ARRANGEMENT: định cục theo phép sách bổ (拆補): lấy tiết đang hành và nguyên theo phù đầu của ngày")]
+        + ([f"ARRANGEMENT_VARIANT: phép {'sách bổ (拆補)' if other_key == 'CHAIBU' else 'siêu thần tiếp khí (超神接氣置閏)'} "
+            f"cho thời điểm này ra {other['summary_vi']}, khác cục đang dùng"] if other and not other["same_ju"] else [])
+        + (["ZHIRUN_THRESHOLD: đặt nhuận khi 芒種 hoặc 大雪 rơi từ ngày thứ chín kể từ phù đầu (cách 8 ngày), đếm theo ví dụ 丙戌年 của 遁甲演義; "
+            "cách đếm cách 9 hoặc 10 ngày là dị bản (zhirun_min_days)"] if profile == "CHAOJIE" else []),
     }
 
 

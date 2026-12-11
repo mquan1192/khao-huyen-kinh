@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 42 điểm trên 30 bộ sách. 8 điểm có sách chép khác nhau; 4 điểm số sách không phân định được, phải quyết bằng suy luận; 5 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 42 điểm trên 30 bộ sách. 8 điểm có sách chép khác nhau; 4 điểm số sách không phân định được, phải quyết bằng suy luận; 6 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -45,7 +45,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Kỳ Môn | [Tên tám thần (八神)](#km_bat_than) | A: 3, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
 | Kỳ Môn | [Cung giữa gửi ở đâu (中五寄宮)](#km_trung_ngu) | A: 4 | A | Giữ nguyên |
 | Kỳ Môn | [Cung gốc của chín sao, tám cửa (九星, 八門)](#km_cuu_tinh_bat_mon) | A: 7 | A | Giữ nguyên |
-| Kỳ Môn | [Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)](#km_sieu_than) | A: 5 | chưa có | Chưa làm, chờ thêm nguồn |
+| Kỳ Môn | [Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)](#km_sieu_than) | A: 5 | A | Đổi phép tính |
 | Thái Ất | [Thái Ất đi cung (太乙行宮)](#ta_hanh_cung) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Tích niên Thái Ất (太乙積年)](#ta_tich_nien) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)](#ta_thien_muc) | A: 2 | A | Giữ nguyên |
@@ -686,9 +686,9 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN9604/QIMEN/qimen_core.py (STA
 
 Câu hỏi: Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/tam_thuc_cli.py (qimen(): _current_term + phù đầu của ngày; profile khác CHAIBU thì PROFILE_BLOCKED; cảnh báo CHAIBU_ARRANGEMENT)`
+Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, ZHIRUN_MIN_DAYS); tam_thuc_cli.py qimen(): profile mặc định CHAOJIE, CHAIBU là dị bản (other_arrangement, ghi chú ARRANGEMENT_VARIANT)`
 
-**Cách A (KHK chọn): 超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11; 協紀 theo định khí thì .** 5 sách.
+**Cách A (KHK chọn): 超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11 ngày).** 5 sách.
 
 - Độn Giáp Diễn Nghĩa (遁甲演義), trang `遁甲演義 (四庫全書本)/卷1`: 「節未至而日辰符頭先到則以符頭為主而超用未來之節氣此之謂超」 Siêu: phù đầu tới trước tiết thì dùng luôn tiết sắp tới
 - Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗), trang `奇門遁甲統宗`: 「自己卯至庚寅已超十二日，是过旬也」 Cùng ví dụ 庚寅大雪 với 遁甲演義
@@ -696,7 +696,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/tam_thuc_cli.py (qimen(): _c
 - Yên Ba Điếu Tẩu Ca (煙波釣叟歌), trang `煙波釣叟歌`: 「五日都來接一元，接氣超神為準則」 Chỉ nêu tên phép, không nêu ngưỡng
 - Dịch Lâm Bổ Di (易林補遺), trang `易林補遺/5`: 「奇门者，所用接气超神为主」 Chỉ nêu tên phép
 
-**Kết luận (chưa làm, chờ thêm nguồn).** Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: C (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. KHK chưa theo cách này (chưa tính hoặc đang dùng phép khác); chỉ ghi nhận, chưa đổi phép tính. Độ tin: cao.
+**Kết luận (đổi phép tính).** Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn. Ngày 11/12/2026 chủ dự án chọn dựng theo đa số sách: KHK đổi mặc định từ sách bổ (拆補) sang siêu thần, tiếp khí, đặt nhuận, dựng theo 超神接氣置閏訣 và 超接引例 của 遁甲演義 卷一; sách bổ còn là dị bản, in kèm khi ra cục khác. Trong 1968–2060 (giờ Việt Nam) hai phép khác cục ở 10.716 trên 33.969 ngày (31,5%). Ngưỡng đặt nhuận là lựa chọn của KHK: sách viết 超過九日 và đếm cả ngày phù đầu (ví dụ 丙戌年: phù đầu mồng 1, 芒種 mồng 9), nên KHK đặt nhuận khi cách từ 8 ngày lịch; cách đếm 9 hoặc 10 ngày là dị bản (zhirun_min_days), khác bảng ở 2.700 và 5.130 ngày của 1968–2060, trùng hẳn từ 26/06/2019 tới 11/06/2033. Tiết khí của KHK là định khí (JPL), sách thời Minh dùng bình khí. Độ tin: cao về phép, trung bình về ngưỡng.
 
 ## Thái Ất
 
