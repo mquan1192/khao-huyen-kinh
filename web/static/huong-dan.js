@@ -174,7 +174,7 @@ function palaceCtx(r) {
   const c = r.chart, hz = r.horoscope || {};
   const hoaOf = (list) => Object.fromEntries((list || []).map((s) => [s.star_han, s.type.replace("Hóa ", "")]));
   return {
-    c, hz,
+    c, hz, r,
     sihua: hoaOf(c.year_sihua),
     luu: hoaOf(hz.luu_nien_sihua && hz.luu_nien_sihua.items),
     byName: Object.fromEntries(c.palaces.map((p) => [p.name_vi, p])),
@@ -322,6 +322,33 @@ function palaceWire(grid, ctx) {
   });
 }
 
+// Thẻ "Đọc theo thứ tự": xem ô nào trước, ô nào sau cho đúng lời sách. Nút bấm và phần "Dễ hiểu lầm" gắn thêm ở app.js.
+const HELP_DOC = {
+  tuvi: ["Đọc theo thứ tự nào", [
+    "Mệnh và Thân trước.",
+    "Rồi tới các ô chiếu về Mệnh và ô Phúc Đức.",
+    "Kế đó là vận 10 năm đang đi.",
+    "Sau cùng mới tới năm đang xem.",
+  ]],
+  battu: ["Đọc theo thứ tự nào", [
+    "Tìm Nhật chủ trước: chữ trên của cột Trụ ngày. Chữ ấy là mình.",
+    "Rồi xem cột Trụ tháng. Sách gọi tháng là đề cương, cái khung của cả bảng.",
+    "Đọc tên nhỏ trên từng cột (như Chính Tài) để biết chữ ấy là gì với mình.",
+    "Sau cùng xem hàng Đại vận và năm đang xem. Đại vận xem chữ dưới, năm xem chữ trên.",
+  ]],
+};
+// Câu sách đi kèm thẻ "Đọc theo thứ tự" (thẻ tri thức bt_nguyet_lenh, bt_dai_van trong knowledge/cards.yaml).
+const DOC_Q = {
+  battu: [
+    ["月为提纲", "Tháng là đề cương", "Uyên Hải Tử Bình, bài 论月令"],
+    ["大运看支，岁君看干", "Đại vận xem chi, năm xem can", "Uyên Hải Tử Bình, bài 论大运"],
+  ],
+};
+function docQuotes(rows) {
+  return h("details", { class: "faq doc-sai" }, h("summary", {}, `Lời sách (${rows.length})`),
+    rows.map(([han, vi, src]) => h("blockquote", { class: "tour-quote" }, h("span", { lang: "zh-Hans" }, han), h("small", {}, `${vi} (${src})`))));
+}
+
 // ---------- Tử Vi: chỉ từng bước trên lá số ----------
 let tour = null;
 function tourEnd() {
@@ -336,11 +363,9 @@ function tourEnd() {
 function tuviTour(root, back) {
   const grid = root.querySelector(".tuvi");
   if (!grid) return;
-  palaceClose();
-  if (tour) tourEnd();
   const menh = grid.querySelector(".cung.menh");
   const hoa = grid.querySelector(".hoa:not(.luu)");
-  const steps = [
+  runTour(root, back, "Cách đọc lá số, từng bước", [
     [grid, "Lá số có 12 ô. Mỗi ô nói về một mảng đời: bản thân, anh em, vợ chồng, con cái, tiền bạc…"],
     [menh, "Bắt đầu từ ô Mệnh, ô có viền đậm. Ô này nói về chính người xem."],
     [menh && menh.querySelector("ul.main"), "Chữ đậm là sao chính. Chữ nhỏ bên cạnh cho biết sao sáng hay tối ở ô này: Miếu sáng nhất, Hãm tối nhất."],
@@ -349,14 +374,27 @@ function tuviTour(root, back) {
     [menh && menh.querySelector(".cung-foot"), "Số như 5–14 là vận 10 năm theo tuổi. Ô có nhãn ĐH là vận đang đi, TH là năm đang xem."],
     [grid.querySelector(".center"), "Ô giữa ghi ngày sinh âm lịch và năm đang xem."],
     [menh, "Chạm một ô bất kỳ để đọc giải thích của ô đó. Chạm chữ có gạch chấm để xem nghĩa của chữ."],
-  ].filter(([el]) => el && el.textContent.trim());
+  ]);
+}
+
+// Khung chung cho các phần chỉ từng bước. Mỗi bước: [phần tử hoặc mảng phần tử, lời chỉ, câu sách [chữ Hán, nghĩa, chỗ trích]].
+function runTour(root, back, label, raw) {
+  const grid = root.querySelector(".tuvi");
+  palaceClose();
+  if (tour) tourEnd();
+  const steps = raw.map(([el, t, q]) => [[].concat(el || []).filter((x) => x && x.textContent.trim()), t, q]).filter(([els]) => els.length);
+  if (!steps.length) return;
   const text = h("p", { class: "tour-text", "aria-live": "polite" });
   const count = h("small", { class: "tour-count" });
   const prev = h("button", { type: "button", class: "ghost small" }, "‹ Quay lại");
   const next = h("button", { type: "button" }, "Tiếp ›");
   const stop = h("button", { type: "button", class: "ghost small" }, "Thôi");
-  const bar = h("section", { class: "tour card", role: "dialog", "aria-label": "Cách đọc lá số, từng bước" },
-    count, text, h("div", { class: "tour-actions" }, prev, stop, next));
+  const qbox = h("blockquote", { class: "tour-quote" });
+  const quote = h("details", { class: "tour-src" }, h("summary", {}, "Lời sách"), qbox); // gập sẵn cho thanh chỉ dẫn gọn trên điện thoại
+  const jump = h("div", { class: "tour-jump", role: "group", "aria-label": "Tới ô" }); // bước chỉ nhiều ô: mỗi ô một nút để cuộn tới
+  const go = (x, block) => x.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block });
+  const bar = h("section", { class: "tour card", role: "dialog", "aria-label": label },
+    count, text, jump, quote, h("div", { class: "tour-actions" }, prev, stop, next));
   document.body.append(bar);
   document.body.classList.add("pc-open");
   root.classList.add("touring");
@@ -364,21 +402,86 @@ function tuviTour(root, back) {
   const show = (i) => {
     tour.i = i;
     root.querySelectorAll(".tour-on, .tour-cell").forEach((x) => x.classList.remove("tour-on", "tour-cell"));
-    const [el, t] = steps[i];
-    el.classList.add("tour-on");
-    const cell = el.closest(".tuvi > *");
-    if (cell) cell.classList.add("tour-cell");
+    const [els, t, q] = steps[i];
+    const el = els[0];
+    let cell = null;
+    for (const x of els) {
+      x.classList.add("tour-on");
+      const c = x.closest(".tuvi > *");
+      if (c) { c.classList.add("tour-cell"); cell = cell || c; }
+    }
     grid.classList.toggle("tour-focus", !!cell); // chỉ làm mờ các ô khác khi bước đang chỉ vào một ô
     text.textContent = t;
+    const cells = els.filter((x) => x.dataset && x.dataset.cung);
+    jump.hidden = cells.length < 2;
+    jump.replaceChildren(...(cells.length < 2 ? [] : cells.map((x) => h("button", { type: "button", class: "ghost small", onclick: () => go(x, "start") }, x.dataset.cung))));
+    quote.hidden = !q;
+    quote.open = false;
+    if (q) qbox.replaceChildren(h("span", { lang: "zh" }, q[0]), h("small", {}, `${q[1]} (${q[2]})`));
     count.textContent = `Bước ${i + 1} / ${steps.length}`;
     prev.disabled = i === 0;
     next.textContent = i === steps.length - 1 ? "Xong" : "Tiếp ›";
-    const tall = el.getBoundingClientRect().height > window.innerHeight * 0.55;
-    el.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: tall ? "start" : "center" });
+    const tall = els.length > 1 || el.getBoundingClientRect().height > window.innerHeight * 0.55;
+    const top = els.reduce((a, x) => (x.getBoundingClientRect().top < a.getBoundingClientRect().top ? x : a), el); // nhiều ô: cuộn tới ô nằm trên cùng
+    go(top, tall ? "start" : "center");
   };
   prev.addEventListener("click", () => show(Math.max(0, tour.i - 1)));
   next.addEventListener("click", () => (tour.i >= steps.length - 1 ? tourEnd() : show(tour.i + 1)));
   stop.addEventListener("click", tourEnd);
   show(0);
   next.focus({ preventScroll: true });
+}
+
+// ---------- Tử Vi: đọc theo thứ tự sách dặn ----------
+// Thứ tự lấy từ Tử Vi Đẩu Số Toàn Thư, quyển 3, bài 論男女命同異; hai câu về vận lấy từ quyển 1 và quyển 3.
+// Mỗi bước chỉ vào đúng ô trên lá số đang xem và kể tên sao trong ô. Trang chỉ đường xem, không đoán tốt xấu thay người xem.
+const Q3 = "Toàn Thư, quyển 3";
+const DOC_SAI = ["Dễ hiểu lầm", [
+  ["Thấy một sao xấu là lo", "Sách dặn không xét riêng một sao. Phải xem sao ấy sáng hay tối, đi cùng sao nào, ba ô chiếu về có gì.", "祸福不可一途而惟，吉凶不可一例而断", "Họa phúc không xét theo một đường, tốt xấu không đoán theo một lệ", "Toàn Thư, quyển 1"],
+  ["Mệnh đẹp là cả đời đẹp", "Lá số gốc mới là một nửa. Nửa còn lại là vận 10 năm và từng năm.", "身命得星為要，限度遇吉為榮", "Mệnh, Thân được sao là điều cốt yếu; vận gặp sao tốt thì hanh thông", "Toàn Thư, quyển 1"],
+  ["Chỉ đọc ô Mệnh", "Ô nào cũng xem cùng ô đối diện và hai ô tam hợp. Chạm một ô thì bốn ô ấy sáng lên.", "四正吉星定為貴，三方殺拱少為奇", "Bốn ô chính có sao tốt thì quý; ba phương bị sao dữ chầu về thì kém", "Toàn Thư, quyển 1"],
+  ["Đọc xong là kết luận ngay", "Sách dặn xét kỹ nhiều ô rồi mới nói. Lá số để tham khảo, hiểu mình và liệu việc.", "须要仔细参详，方可断人祸福荣辱", "Phải xét thật kỹ rồi mới luận được họa phúc, vinh nhục của người", Q3],
+]];
+
+function docSaiCard() {
+  const [title, rows] = DOC_SAI;
+  return h("details", { class: "faq doc-sai" }, h("summary", {}, `${title} (${rows.length})`),
+    rows.map(([q, a, han, vi, src]) => h("details", {}, h("summary", {}, q), h("p", {}, a),
+      h("blockquote", { class: "tour-quote" }, h("span", { lang: "zh" }, han), h("small", {}, `${vi} (${src})`)))));
+}
+
+function tuviDoc(root, back, ctx) {
+  const grid = root.querySelector(".tuvi");
+  if (!grid) return;
+  const cell = (n) => grid.querySelector(`.cung[data-cung="${n}"]`);
+  const stars = (n) => { const p = ctx.byName[n]; return p ? p.main_stars.map((s) => s.vi + (s.brightness ? ` (${s.brightness.vi})` : "")) : []; };
+  const ke = (n) => { const l = stars(n); return l.length ? `${n} có ${l.join(", ")}` : `${n} không có sao chính`; };
+  const than = ctx.c.palaces.find((p) => p.is_than);
+  const nu = /^(f|female|女|nữ)$/i.test(String((ctx.r.normalized_input || {}).sex || ""));
+  const mk = (t) => { const b = [...grid.querySelectorAll(".cung .mk")].find((x) => x.textContent.split(" ").includes(t)); return b ? b.closest(".cung") : null; };
+  const dh = mk("ĐH"), th = mk("TH"), tt = mk("TT");
+  const ten = (el) => (el ? el.dataset.cung : "");
+  const B1 = [[cell("Mệnh"), than && cell(than.name_vi)],
+    `Xem Mệnh và Thân trước. Ô ${ke("Mệnh")}.${than ? ` Thân nằm ở ô ${than.name_vi}.` : ""} Miếu, Vượng là sao sáng; Hãm là sao tối.`];
+  const PHUC = `Xem ô Phúc Đức, nói về phúc phần và đời sống tinh thần. Ô ${ke("Phúc Đức")}.`;
+  const order = nu ? [
+    [...B1, ["女命先看身命吉凶", "Với nữ, trước hết xem Mệnh và Thân", Q3]],
+    [cell("Phúc Đức"), `${PHUC}`, ["次看福德宫吉凶", "Kế đó xem ô Phúc Đức", Q3]],
+    [cell("Phu Thê"), `Xem ô Phu Thê, chuyện vợ chồng. Ô ${ke("Phu Thê")}.`, ["三看夫君", "Thứ ba xem ô chồng", Q3]],
+    [[cell("Tử Tức"), cell("Tài Bạch"), cell("Điền Trạch")], "Xem ba ô Tử Tức (con cái), Tài Bạch (tiền bạc), Điền Trạch (nhà đất).", ["四看子媳财帛田宅", "Thứ tư xem con cái, tiền bạc, nhà đất", Q3]],
+  ] : [
+    [...B1, ["男命先看身命", "Với nam, trước hết xem Mệnh và Thân", Q3]],
+    [[cell("Tài Bạch"), cell("Quan Lộc"), cell("Thiên Di")], `Xem ba ô chiếu về Mệnh: Tài Bạch (tiền bạc), Quan Lộc (công việc), Thiên Di (ra ngoài). Sao sáng là tốt. Sao tối lại thêm sao dữ là xấu.`,
+      ["次看财帛宫禄迁移，俱要庙旺为吉，落陷聚凶为凶", "Kế đó xem Tài Bạch, Quan Lộc, Thiên Di: đều cần sáng mới tốt", Q3]],
+    [cell("Phúc Đức"), `${PHUC}`, ["三看福德", "Thứ ba xem ô Phúc Đức", Q3]],
+    [[cell("Điền Trạch"), cell("Nô Bộc"), cell("Tật Ách")], "Xem tiếp Điền Trạch (nhà đất), Nô Bộc (bạn bè, người giúp việc), Tật Ách (sức khỏe).", ["又看田宅奴仆疾厄宫吉凶", "Lại xem Điền Trạch, Nô Bộc, Tật Ách", Q3]],
+  ];
+  runTour(root, back, "Đọc lá số theo thứ tự sách dặn", [
+    ...order,
+    [dh, `Xem vận 10 năm đang đi: ô ${ten(dh)}, có nhãn ĐH. Đọc ô này như đã đọc ô Mệnh.`,
+      ["如宫分星缠全吉庙旺得地，无擎羊陀罗火铃空劫者，主十年安静", "Ô của vận toàn sao tốt, sáng, không có sáu sao dữ thì mười năm yên ổn", Q3]],
+    [[th, tt], `Sau cùng xem năm đang xem: ô có nhãn TH (${ten(th)}) và ô có nhãn TT (${ten(tt)}). Nhãn viền đứt là tứ hóa của riêng năm ấy.`,
+      ["加凑大小岁月日时五者参详吉凶推断", "Gộp vận 10 năm, vận năm, Thái Tuế, tháng, ngày, giờ mà xét rồi mới luận", Q3]],
+    [grid, "Đọc đủ các bước rồi mới gộp lại. Chạm một ô bất kỳ để đọc nghĩa từng sao trong ô đó."],
+  ]);
 }

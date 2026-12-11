@@ -757,7 +757,7 @@ function renderTuVi(r) {
     if (hz.dai_han && hz.dai_han.palace === b) marks.push("ĐH");
     if (hz.tieu_han && hz.tieu_han.branch === b) marks.push("TH");
     if (hz.luu_nien && hz.luu_nien.thai_tue === b) marks.push("TT");
-    grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : ""), "data-chi": String("子丑寅卯辰巳午未申酉戌亥".indexOf(b)) },
+    grid.append(h("div", { class: "cung" + (p.name_vi === "Mệnh" ? " menh" : ""), "data-cung": p.name_vi, "data-chi": String("子丑寅卯辰巳午未申酉戌亥".indexOf(b)) },
       h("div", { class: "cung-head" }, h("b", {}, p.name_vi, p.is_than ? " · Thân" : ""),
         h("span", {}, p.can_chi_vi, p.tuan ? h("em", { class: "tk" }, "Tuần") : null, p.triet ? h("em", { class: "tk" }, "Triệt") : null)),
       h("ul", { class: "main" }, p.main_stars.map((s) => h("li", {}, s.vi, s.brightness ? h("small", {}, ` ${s.brightness.vi}`) : null, hoa(s.han)))),
@@ -790,8 +790,16 @@ function renderTuVi(r) {
     mode.querySelector('input[value="0"]').click(); // phần chỉ từng bước cần lưới lá số
     requestAnimationFrame(() => tuviTour(wrap, tourBtn));
   } }, "Chỉ từng bước trên lá số");
-  const help = helpCard("tuvi", HELP_TAB.tuvi, h("div", { class: "help-actions" }, tourBtn,
-    h("small", { class: "hint" }, "Muốn đọc lần lượt từng ô bằng chữ, chọn Đọc từng ô ở dưới.")));
+  // Đọc theo thứ tự sách dặn: Mệnh Thân, các ô chiếu, Phúc Đức, vận 10 năm, năm đang xem (huong-dan.js).
+  const docBtn = h("button", { type: "button", class: "small", onclick: () => {
+    if (!grid.hidden) return tuviDoc(wrap, docBtn, ctx);
+    mode.querySelector('input[value="0"]').click();
+    requestAnimationFrame(() => tuviDoc(wrap, docBtn, ctx));
+  } }, "Đọc theo thứ tự sách dặn");
+  const help = h("div", { class: "help-pair" },
+    helpCard("tuvi", HELP_TAB.tuvi, h("div", { class: "help-actions" }, tourBtn,
+      h("small", { class: "hint" }, "Muốn đọc lần lượt từng ô bằng chữ, chọn Đọc từng ô ở dưới."))),
+    helpCard("tuvi-doc", HELP_DOC.tuvi, h("div", {}, h("div", { class: "help-actions" }, docBtn), docSaiCard())));
   const legend = h("p", { class: "legend" },
     h("span", {}, "ĐH đại hạn · TH tiểu hạn · TT Thái Tuế"),
     luuItems.length ? h("span", { "data-gloss": "Tứ hóa lưu niên" }, "Viền đứt: tứ hóa lưu niên") : null,
@@ -1056,7 +1064,7 @@ async function submitLaSo() {
   const tabs = [["tuvi", "Tử Vi"], ["battu", "Bát Tự"], ["nha", "Hướng nhà"], ["so", "Sổ vận mệnh"]];
   const panes = {
     tuvi: h("div", {}, renderTuVi(tv), warnings(tv)),
-    battu: h("div", {}, bt.ok ? helpCard("battu", HELP_TAB.battu) : null, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
+    battu: h("div", {}, bt.ok ? h("div", { class: "help-pair" }, helpCard("battu", HELP_TAB.battu), helpCard("battu-doc", HELP_DOC.battu, docQuotes(DOC_Q.battu))) : null, bt.ok ? renderBatTu(bt) : null, bt.ok ? warnings(bt) : null),
     nha: h("div", {}),
     so: h("div", {}),
   };
