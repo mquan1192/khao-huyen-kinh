@@ -743,7 +743,8 @@ async function ptPhiTinh() {
   if (PT_UI.ptYear && document.activeElement !== PT_UI.ptYear) PT_UI.ptYear.value = c.xay === "" ? "" : String(c.xay);
   PT_UI.phi = null;
   if (c.xay === "") { ptSums(); return ptPut(out, h("p", { class: "hint" }, "Điền năm xây xong để lập bàn.")); }
-  const r = await ptApi("api/phong-thuy", { action: "phi_tinh", huong: Number(c[ptMainKey(c)]) || 0, nam: c.xay, ...(Number.isInteger(PT_UI.y) ? { nam_xem: PT_UI.y } : {}) });
+  const xem = Number.isInteger(PT_UI.y) ? { nam_xem: PT_UI.y, ...(PT_UI.thang ? { thang_xem: PT_UI.thang } : {}) } : {};
+  const r = await ptApi("api/phong-thuy", { action: "phi_tinh", huong: Number(c[ptMainKey(c)]) || 0, nam: c.xay, ...xem });
   if (!r.ok) return showError(out, r);
   PT_UI.phi = r;
   const by = Object.fromEntries(r.cung.map((x) => [x.cung, x]));
@@ -752,9 +753,11 @@ async function ptPhiTinh() {
     const x = by[g];
     const lbl = x.la === "son" ? "Sau lưng" : x.la === "huong" ? "Trước mặt" : g === "中" ? "Giữa" : x.phuong;
     const n = (k, cls, gl) => h("span", { class: `pt-pt-n ${cls}` + (x[k] === v ? " vuong" : ""), "data-gloss": gl }, String(x[k]));
+    const tp = r.thuy_phap, nuoc = g !== "中" && tp.nuoc.cung === g, cao = g !== "中" && tp.cao.cung === g;
     return h("div", { class: `pt-cung pt-pt-c` + (g === "中" ? " mid" : "") + (x.la ? ` la-${x.la}` : ""), role: "listitem",
-      "aria-label": `${lbl}: sơn ${x.son}, hướng ${x.huong}, vận ${x.van}` },
+      "aria-label": `${lbl}: sơn ${x.son}, hướng ${x.huong}, vận ${x.van}` + (nuoc ? ", hợp nước" : "") + (cao ? ", hợp đất cao" : "") },
       h("span", { class: "pt-cung-p" }, lbl),
+      nuoc || cao ? h("span", { class: "pt-tp-mk " + (nuoc ? "nuoc" : "cao"), "aria-hidden": "true", title: nuoc ? "Hợp nước" : "Hợp đất cao" }, nuoc ? "≈" : "▲") : null,
       h("span", { class: "pt-pt-sh" }, n("son", "s", "Sơn tinh"), n("huong", "h", "Hướng tinh")),
       h("b", { class: "serif" }, String(x.van)));
   };
@@ -763,7 +766,7 @@ async function ptPhiTinh() {
     const xs = r.cach.filter((x) => x.loai === k);
     return xs.length ? h("div", { class: `pt-pt-g ${k}` }, h("h4", {}, t), h("ul", {}, xs.map((x) => h("li", {}, h("details", { class: "pt-row" },
       h("summary", {}, h("b", { "data-gloss-scan": "" }, x.ten)), h("p", { "data-gloss-scan": "" }, x.giai),
-      h("small", { class: "pt-src" }, h("span", { lang: "zh-Hans" }, x.han), ` (Thẩm Thị Huyền Không Học, quyển ${x.quyen}, ${x.muc})`)))))) : null;
+      h("small", { class: "pt-src" }, h("span", { lang: x.nguon === "xkbf" ? "zh-Hant" : "zh-Hans" }, x.han), ` (${x.nguon_vi || "Thẩm Thị Huyền Không Học"}, quyển ${x.quyen}, ${x.muc})`)))))) : null;
   });
   ptPut(out,
     h("p", { class: "pt-sub" }, `${r.toa_huong.goi} · xây năm ${r.van.nam}, `, h("span", { "data-gloss": "Vận" }, `vận ${v}`),
@@ -771,6 +774,8 @@ async function ptPhiTinh() {
     h("div", { class: "pt-nien pt-pt", role: "list", "aria-label": "Phi tinh chín cung" }, PT_NIEN_LAYOUT.map(cell)),
     h("p", { class: "legend pt-pt-leg" }, h("span", {}, h("i", { class: "s" }, "trái"), " sơn tinh"), h("span", {}, h("i", { class: "h" }, "phải"), " hướng tinh"),
       h("span", {}, h("i", { class: "m" }, "giữa"), " vận bàn"), h("span", {}, h("i", { class: "vuong" }, String(v)), ` sao vượng vận ${v}`)),
+    ptThuyPhap(r.thuy_phap),
+    ptThangBar(r),
     ...groups,
     h("details", { class: "pt-more" }, h("summary", {}, "Cách đọc bàn"),
       h("p", { "data-gloss-scan": "" }, h("b", {}, "Số to giữa ô."), " Vận bàn: số của vận lúc xây đặt vào ô giữa rồi đi ra tám phương."),
@@ -779,6 +784,37 @@ async function ptPhiTinh() {
     ptNotes(r.ghi_chu));
   ptSums();
   postHeight();
+}
+
+// Nước và đất cao theo vận đang xem (Thẩm thị quyển 1, 论阴阳零正): sao vượng bàn hướng hợp nước, bàn sơn hợp đất cao.
+function ptThuyPhap(tp) {
+  if (!tp) return null;
+  const o = (x) => (x.giua ? "giữa nhà" : x.phuong);
+  return h("section", { class: "pt-lc pt-tp" },
+    h("h4", { class: "serif" }, `Vận ${tp.van}: nước ở đâu, đất cao ở đâu`),
+    h("p", { class: "pt-lc-row" },
+      h("span", { class: "pt-lc-b linh" + (tp.nuoc_tuong_dac ? " hop" : "") }, h("small", {}, "≈ Hợp nước, chỗ thấp"), h("b", {}, o(tp.nuoc)),
+        h("small", {}, tp.nuoc_tuong_dac ? "trùng linh thần" : `linh thần ở ${tp.linh.phuong}`)),
+      h("span", { class: "pt-lc-b chinh" + (tp.cao_tuong_dac ? " hop" : "") }, h("small", {}, "▲ Hợp đất cao, nhà đặc"), h("b", {}, o(tp.cao)),
+        h("small", {}, tp.cao_tuong_dac ? "trùng chính thần" : `chính thần ở ${tp.chinh.phuong}`))),
+    h("p", { class: "hint" }, tp.theo === "nam_xem" ? `Tính theo vận của năm ${PT_UI.y}. Có nước hay nhà cao thật ở phía đó mới tính.`
+      : "Tính theo vận lúc xây. Có nước hay nhà cao thật ở phía đó mới tính."));
+}
+
+// Cụm nút tháng: mỗi tháng một nút; "Cả năm" bỏ chọn. Tháng tính theo tiết, tháng 1 từ Lập Xuân.
+function ptThangBar(r) {
+  if (!Number.isInteger(PT_UI.y)) return null;
+  const st = r.luu_nien && r.luu_nien.thang;
+  const bar = h("div", { class: "pt-pick pt-thang", role: "group", "aria-label": "Tháng cần xem" },
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => h("button", { type: "button", "aria-pressed": String((PT_UI.thang || 0) === m),
+      onclick: () => { PT_UI.thang = m || null; ptPhiTinhSoon(); } }, m ? String(m) : "Cả năm")));
+  const d = (x) => (x ? `${x.slice(8, 10)}/${x.slice(5, 7)}` : "");
+  return h("section", { class: "pt-thang-box" },
+    h("h4", { class: "serif" }, h("span", { "data-gloss": "Sao tháng" }, "Sao tháng"), ` năm ${PT_UI.y}`),
+    bar,
+    st ? h("p", { class: "pt-sub" }, `Tháng ${st.thang}` + (st.tiet.tu ? ` (${d(st.tiet.tu)} đến ${d(st.tiet.den)})` : "") + ": "
+      + (st.ngu_hoang === "中" ? "Ngũ Hoàng vào giữa, cả tháng không nên động thổ." : `sao ${st.sao} vào giữa, Ngũ Hoàng ở phía ${st.cung.find((c) => c.cung === st.ngu_hoang).phuong}.`))
+      : h("p", { class: "hint" }, "Chọn tháng để xem phía nào nên tránh động thổ. Tháng 1 bắt đầu từ Lập Xuân (khoảng 4/2)."));
 }
 
 // ---------- Bước 5: tổng hợp ----------

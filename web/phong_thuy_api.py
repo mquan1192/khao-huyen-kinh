@@ -14,7 +14,9 @@
                                               tục lệ (nhãn chưa có sách); chung cư thêm "ban_cong" (độ) và "lay": cua | ban_cong
     {"action": "phi_tinh", "huong": 180, "nam": 2015} → Huyền Không theo Thẩm Thị Huyền Không Học: vận bàn, sơn tinh,
                                               hướng tinh, cách phạm; "van": 1–9 thay cho "nam"; "the": tu_dong | co | khong;
-                                              "nam_xem": năm muốn xem (Ngũ Hoàng, Thái Tuế của năm đó với căn nhà)
+                                              "nam_xem": năm muốn xem (Ngũ Hoàng, Thái Tuế của năm đó với căn nhà,
+                                              nước và đất cao theo vận của năm đó); "thang_xem": 1–12, tháng tiết
+                                              (tháng 1 từ Lập Xuân), cần nam_xem: sao tháng và Ngũ Hoàng tháng
 
 Chỉ là khung tra cứu, không chấm nhà. Dữ liệu và phép tính ở knowledge/tools/phong_thuy.py.
 """
@@ -34,7 +36,7 @@ PT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PT)
 
 FIELDS = {"toa_huong": {"huong"}, "van": {"nam"}, "son": set(), "the_dat": {"chon"}, "bo_tri": {"cung"}, "ngu_hanh": {"cung"}, "noi_hinh": {"chon"}, "boi_mach": {"chon", "nuoc"}, "the_nuoc": {"chon"},
-          "phi_tinh": {"huong", "nam", "van", "the", "nam_xem"},
+          "phi_tinh": {"huong", "nam", "van", "the", "nam_xem", "thang_xem"},
           "xem_nha": {"nguoi", "huong", "cua", "bep", "phong", "the_dat", "noi_hinh", "the_nuoc", "ban_cong", "lay"}}
 
 
