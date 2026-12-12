@@ -16,7 +16,7 @@ Tổng 227 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
-| `knowledge/phong_thuy/README.md` | 9770 | `ed1a21537d58` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/README.md` | 10067 | `f0c72f023cb9` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/bo_tri.yaml` | 26895 | `4e4a118f2ee1` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/boi_mach.yaml` | 24929 | `763381481920` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/cai_tao.yaml` | 9274 | `e5b707ef059f` | `modules/phong-thuy.md` | current |
@@ -27,10 +27,10 @@ Tổng 227 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `knowledge/phong_thuy/son24.yaml` | 2719 | `2473d8a82398` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/the_dat.yaml` | 9235 | `2cb9840f7d95` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/the_nuoc.yaml` | 8970 | `06c8096d7137` | `modules/phong-thuy.md` | current |
-| `knowledge/phong_thuy/thuoc_lo_ban.yaml` | 16765 | `622e11187c70` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/thuoc_lo_ban.yaml` | 17177 | `a3c5ca84c5d3` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/tuc_le.yaml` | 4460 | `b09f4296048a` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/cards.py` | 4106 | `7ed3ca17aca5` | `modules/the-tri-thuc.md` | current |
-| `knowledge/tools/phong_thuy.py` | 80872 | `cf50967650cb` | `modules/phong-thuy.md` | current |
+| `knowledge/tools/phong_thuy.py` | 82181 | `d259dc78a8d5` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/van_khan.py` | 15977 | `fa6703240b5b` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/README.md` | 1980 | `9dc9fc2d1d66` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/bai/cai_tang.yaml` | 3330 | `120b76c13812` | `modules/van-khan.md` | current |
@@ -150,7 +150,7 @@ Tổng 227 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/lich_ngay.py` | 13566 | `d3b90e63959f` | `modules/web-api.md` | current |
 | `web/lich_thang.py` | 16127 | `517af049ccec` | `modules/web-api.md` | current |
 | `web/nguon_khac.yaml` | 8175 | `bc7846ef7743` | `modules/so-nguon.md`, `modules/web-api.md` | current |
-| `web/phong_thuy_api.py` | 4828 | `12328684b9d2` | `modules/web-api.md` | current |
+| `web/phong_thuy_api.py` | 5488 | `a2fbb7a1a675` | `modules/web-api.md` | current |
 | `web/server.py` | 29401 | `0df2d8560ad9` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
 | `web/static/app.js` | 72126 | `6802e65a5654` | `modules/web-api.md` | current |
@@ -199,8 +199,8 @@ Tổng 227 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/index.html` | 14345 | `5ebd9eabf679` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 52133 | `b42f99817ce6` | `modules/web-api.md` | current |
-| `web/static/phong-thuy.css` | 34595 | `b4ae082afcc7` | `modules/web-api.md` | current |
-| `web/static/phong-thuy.js` | 78250 | `edef0f11db67` | `modules/web-api.md` | current |
+| `web/static/phong-thuy.css` | 35272 | `d80f1921813c` | `modules/web-api.md` | current |
+| `web/static/phong-thuy.js` | 84259 | `a6ee0193f93b` | `modules/web-api.md` | current |
 | `web/static/style.css` | 63086 | `a21e17fa88db` | `modules/web-api.md` | current |
 | `web/static/theme-boot.js` | 4662 | `0fd876e3badd` | `modules/web-api.md` | current |
 | `web/static/van-khan.css` | 7231 | `fee2b7b48e31` | `modules/web-api.md` | current |
@@ -222,7 +222,7 @@ Tổng 227 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_lich_ngay.py` | 10321 | `bd60301de247` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
-| `web/tests/test_phong_thuy_web.py` | 14460 | `7653fabfa0e7` | `modules/web-api.md` | current |
+| `web/tests/test_phong_thuy_web.py` | 15586 | `5a7b73d8a9d4` | `modules/web-api.md` | current |
 | `web/tests/test_ra_soat_1012.py` | 3162 | `d2556af31804` | `modules/web-api.md` | current |
 | `web/tests/test_server.py` | 22786 | `e1cc22342f96` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |

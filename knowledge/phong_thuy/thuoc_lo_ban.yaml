@@ -145,21 +145,21 @@ vi_du:
 
 # Đối chiếu các chỗ sách lệch nhau và lựa chọn của KHK.
 doi_chieu:
-  - diem: Tên cung thứ 4
+  - chu_de: Tên cung thứ 4
     chon: 義 (Nghĩa)
-    ly_do: "slqj, dttt và thơ, ví dụ của lbk (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của lbk khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
-  - diem: Tên cung thứ 8
+    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
+  - chu_de: Tên cung thứ 8
     chon: 吉 (Cát), ghi tên khác 本 (Bản)
-    ly_do: "slqj, dttt và bài thơ 吉字 của lbk là 吉. Câu đầu mục của lbk và bài 本門詩 dùng 本; slqj nói thước 1 thước 1 tấc 'chỉ đổi chữ Cát thành chữ Bản'. Hai tên cùng chỉ một cung tốt. Thước bán ở Việt Nam hay ghi Bản."
-  - diem: Độ dài cả thước
-    chon: "Theo lbk: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân"
-    ly_do: "lbk cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. slqj ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của slqj cũng khớp phép chia 1 tấc 8 phân thước thợ. dttt không ghi độ dài."
-  - diem: Đổi ra cm
+    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và bài thơ 吉字 của Lỗ Ban Kinh là 吉. Câu đầu mục của Lỗ Ban Kinh và bài 本門詩 dùng 本; Sự Lâm Quảng Ký nói thước 1 thước 1 tấc 'chỉ đổi chữ Cát thành chữ Bản'. Hai tên cùng chỉ một cung tốt. Thước bán ở Việt Nam hay ghi Bản."
+  - chu_de: Độ dài cả thước
+    chon: "Theo Lỗ Ban Kinh: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân"
+    ly_do: "Lỗ Ban Kinh cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. Sự Lâm Quảng Ký ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của Sự Lâm Quảng Ký cũng khớp phép chia 1 tấc 8 phân thước thợ. Dương Trạch Thập Thư không ghi độ dài."
+  - chu_de: Đổi ra cm
     chon: "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng"
     ly_do: "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Suy luận từ dữ liệu hiện có): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
-  - diem: Hai mặt thước
-    chon: "Mặt sau dttt cùng độ dài, cùng tốt xấu với mặt trước"
-    ly_do: "Chỉ dttt nói mặt sau; slqj và lbk chỉ có một mặt 8 chữ."
+  - chu_de: Hai mặt thước
+    chon: "Mặt sau Dương Trạch Thập Thư cùng độ dài, cùng tốt xấu với mặt trước"
+    ly_do: "Chỉ Dương Trạch Thập Thư nói mặt sau; Sự Lâm Quảng Ký và Lỗ Ban Kinh chỉ có một mặt 8 chữ."
 
 # Thước khác trong sách, chỉ để tra, KHK không tính.
 thuoc_khac:
@@ -177,14 +177,14 @@ thuoc_nay:
     cm: 52.2
     dung: Đo khoảng thông thủy (lòng cửa, cửa sổ, giếng trời)
     cung: [Quý Nhân, Hiểm Họa, Thiên Tai, Thiên Tài, Nhân Lộc, Cô Độc, Thiên Tặc, Tể Tướng]
-    so_sach: "Tên cung gần với mặt sau của dttt (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), lệch ở cung 2–3 và cung 5 (Nhân Lộc thay Quan Lộc). Theo dttt, mặt sau cùng độ dài với mặt trước; sách không có thước riêng dài hơn cho thông thủy."
+    so_sach: "Tên cung gần với mặt sau của Dương Trạch Thập Thư (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), lệch ở cung 2–3 và cung 5 (Nhân Lộc thay Quan Lộc). Theo Dương Trạch Thập Thư, mặt sau cùng độ dài với mặt trước; sách không có thước riêng dài hơn cho thông thủy."
   - id: duong_trach
     cm: 42.9
     dung: Đo đồ đạc, bếp, khối xây
     cung: [Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Bản]
-    so_sach: "Tên cung trùng 8 chữ của lbk (câu đầu mục, có chữ 本). Độ dài không có trong sách; gần với mức tính thử ở doi_chieu nếu thước thợ khoảng 29,8 cm."
+    so_sach: "Tên cung trùng 8 chữ của Lỗ Ban Kinh (câu đầu mục, có chữ 本). Độ dài không có trong sách; gần với mức tính thử ở mục Đổi ra cm nếu thước thợ khoảng 29,8 cm."
   - id: am_phan
     cm: 38.8
     dung: Đo mộ phần, bàn thờ
     cung: [Đinh, Hại, Vượng, Khổ, Nghĩa, Quan, Tử, Hưng, Thất, Tài]
-    so_sach: "Mười chữ này (丁蘭尺, thước Đinh Lan) không có trong slqj, lbk, dttt. Chưa tìm được sách cổ nói tới."
+    so_sach: "Mười chữ này (丁蘭尺, thước Đinh Lan) không có trong Sự Lâm Quảng Ký, Lỗ Ban Kinh, Dương Trạch Thập Thư. Chưa tìm được sách cổ nói tới."

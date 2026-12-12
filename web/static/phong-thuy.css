@@ -417,3 +417,13 @@ details.pt-row > small, details.pt-row > p { display: block; }
 .pt-thang-box h4 { margin: 0; }
 .pt .pt-thang button { min-width: 44px; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .pt-tp .pt-lc-b.hop { box-shadow: 0 0 0 1px var(--gold); } }
+
+/* Thước cửa (Thước Lỗ Ban) */
+.pt-tlb { display: grid; gap: 14px; }
+.pt-tlb .pt-places input { width: 100%; min-height: 46px; padding: 0 12px; font-size: calc(16px * var(--fs)); }
+.pt-tlb-kq { display: grid; gap: 6px; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line-soft); }
+.pt-tlb-kq.tot { border-color: color-mix(in srgb, var(--jade) 55%, transparent); }
+.pt-tlb-kq.xau { border-color: color-mix(in srgb, var(--crimson) 45%, transparent); }
+.pt-tlb-kq .lbl { font-size: calc(13px * var(--fs)); color: var(--muted); letter-spacing: .04em; }
+.pt-tlb-kq b { font-size: calc(20px * var(--fs)); }
+.pt-tlb-kq p { margin: 0; }

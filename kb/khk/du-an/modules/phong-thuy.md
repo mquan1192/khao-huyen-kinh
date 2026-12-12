@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 14 · Dấu nguồn: `42d3f50b7502` · State: current
+- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 14 · Dấu nguồn: `31c535d6ff5b` · State: current
 
 ## Các mục
 
@@ -12,7 +12,7 @@
 
 | File | Dòng | Nội dung |
 |---|---|---|
-| `knowledge/phong_thuy/README.md` | 58 | Phong thủy |
+| `knowledge/phong_thuy/README.md` | 59 | Phong thủy |
 | `knowledge/phong_thuy/bo_tri.yaml` | 166 |  |
 | `knowledge/phong_thuy/boi_mach.yaml` | 388 |  |
 | `knowledge/phong_thuy/cai_tao.yaml` | 135 |  |
@@ -25,7 +25,7 @@
 | `knowledge/phong_thuy/the_nuoc.yaml` | 45 |  |
 | `knowledge/phong_thuy/thuoc_lo_ban.yaml` | 190 |  |
 | `knowledge/phong_thuy/tuc_le.yaml` | 61 |  |
-| `knowledge/tools/phong_thuy.py` | 1331 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà. |
+| `knowledge/tools/phong_thuy.py` | 1350 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà. |
 
 ## Sách trong sổ nguồn
 

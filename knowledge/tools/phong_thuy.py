@@ -595,8 +595,8 @@ def phi_tinh(p: Any) -> dict[str, Any]:
 LOAI_THE_DAT = {"cat": "Sách nói tốt", "hung": "Sách nói kỵ", "ghi": "Sách nói tùy lúc"}
 
 
-TLB_NOTE = ("Phép chia theo Lỗ Ban Kinh (lbk) quyển 1: thước dài 1 thước 4 tấc 4 phân thước thợ, 8 cung, mỗi cung 1 tấc 8 phân; "
-            "bảy ví dụ của sách khớp cả bảy. Tên cung theo đa số sách (slqj, dttt, lbk).")
+TLB_NOTE = ("Phép chia theo Lỗ Ban Kinh quyển 1: thước dài 1 thước 4 tấc 4 phân thước thợ, 8 cung, mỗi cung 1 tấc 8 phân; "
+            "bảy ví dụ của sách khớp cả bảy. Tên cung theo đa số sách (Sự Lâm Quảng Ký, Dương Trạch Thập Thư, Lỗ Ban Kinh).")
 TLB_CM_NOTE = ("Đổi cm ra tấc theo độ dài thước thợ người dùng nhập. Sách không ghi thước thợ dài bao nhiêu cm. "
                "(Suy luận từ dữ liệu hiện có.)")
 
@@ -618,6 +618,23 @@ def _tlb_khoang(x: int, idx: int, ten: list[str], tot: list[bool], step: int) ->
     return {"hien_tai": {"tu": lo / 100, "den": (lo + step) / 100, "cung": ten[idx]},
             "tot_duoi": tim(lo - step, -1) if not tot[idx] else None,
             "tot_tren": tim(lo + step, 1) if not tot[idx] else None}
+
+
+def thuoc_lo_ban_bang() -> dict[str, Any]:
+    """Bảng tra Thước Lỗ Ban (không cần số đo): tám cung, mặt sau, chỗ sách lệch, các thước đang bán (nhãn tục lệ)."""
+    d = load_thuoc_lo_ban()
+    nguon = load_nguon()
+    ten = lambda k: nguon[k]["vi"] if k in nguon else k  # noqa: E731
+    return {"ok": True, "schema": SCHEMA,
+            "do_dai": {"tong_tac": d["do_dai"][0]["tong_tac"], "cung_tac": d["do_dai"][0]["cung_tac"],
+                       "han": d["do_dai"][0]["han"], "dich": d["do_dai"][0]["dich"], "nguon": ten("lbk")},
+            "cung": [{k: c[k] for k in ("so", "han", "vi", "tot", "nghia", "lbk", "slqj")} for c in d["cung"]],
+            "mat_sau": [{k: c[k] for k in ("so", "han", "vi")} for c in d["mat_sau"]["cung"]],
+            "doi_chieu": d["doi_chieu"],
+            "thuoc_nay": {"nhan": d["nhan_tuc_le"], "muc": d["thuoc_nay"]},
+            "sach": [ten(k) for k in ("slqj", "lbk", "dttt")],
+            "ghi_chu": [TLB_NOTE, "Ba sách không ghi một thước thợ dài bao nhiêu cm; muốn nhập cm thì cần độ dài thước thợ "
+                        "đang dùng. (Suy luận từ dữ liệu hiện có.)"]}
 
 
 def thuoc_lo_ban(p: Any) -> dict[str, Any]:
@@ -643,6 +660,8 @@ def thuoc_lo_ban(p: Any) -> dict[str, Any]:
             tac = cm / tho * 10
         else:
             tac = float(p.get("tac"))
+    except PhongThuyError:
+        raise
     except (TypeError, ValueError):
         raise PhongThuyError("TLB_INPUT", "Số đo không hợp lệ.") from None
     if not 0 < tac <= 1000 or (cm is not None and not 0 < cm <= 5000):
@@ -670,8 +689,8 @@ def thuoc_lo_ban(p: Any) -> dict[str, Any]:
         "ap_bach": {"tac_thu": n_tac, "sao": sao, "bach": "Bạch" in sao},
         "khoang": kh,
         "ghi_chu": [TLB_NOTE,
-                    "Mặt sau theo Dương Trạch Thập Thư (dttt) quyển 676: cùng độ dài, tốt xấu như mặt trước.",
-                    "Áp bạch: tấc thứ 1, 6, 8 (tính trong mỗi thước) là sao Bạch, tốt (slqj 飛白尺法, lbk 曲尺詩)."],
+                    "Mặt sau theo Dương Trạch Thập Thư quyển 676: cùng độ dài, tốt xấu như mặt trước.",
+                    "Áp bạch: tấc thứ 1, 6, 8 (tính trong mỗi thước) là sao Bạch, tốt (Sự Lâm Quảng Ký mục 飛白尺法, Lỗ Ban Kinh bài 曲尺詩)."],
     }
     if cm is not None:
         out["cm"] = cm

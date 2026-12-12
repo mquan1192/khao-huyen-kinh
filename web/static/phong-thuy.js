@@ -22,7 +22,7 @@ const PT_CHO = { cua: "Cửa chính", toa: "Lưng nhà", bep: "Bếp", phong: "P
 const PT_KET = { tot: "sách nói tốt", xau: "sách nói xấu", tron_khong: "sách nói tốt trước, xấu sau" };
 const PT_WHY = { sao_xau: "cửa hoặc chỗ ở rơi vào sao xấu", bep_tot: "bếp ở phương sao tốt", khac_nhom: "hai người khác nhóm",
   the_dat: "thế đất quanh nhà", noi_hinh: "hình thế trong nhà", the_nuoc: "thế nước quanh nhà" };
-let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null, ptBoi = null, ptNuoc = null;
+let ptSon = null, ptTimer = 0, ptDat = null, ptNoi = null, ptBoi = null, ptNuoc = null, ptTlb = null;
 let PT = null;        // trạng thái luồng, xem ptLoad()
 const ptMenh = [];    // kết quả Bát Trạch của từng người (theo thứ tự trong PT.nguoi)
 let ptNH = null;      // ngũ hành tám phương của chủ nhà
@@ -70,6 +70,7 @@ const ptCans = () => (PT.mode === "chon" ? PT.can : PT.can.slice(0, 1));
 const ptMainKey = (c) => (c.kieu === "cc" && c.lay === "ban_cong" ? "ban_cong" : "huong");
 const ptSaoGloss = (vi) => (vi === "Thiên Ất" ? "Thiên Ất (Bát Trạch)" : vi);
 const ptDeg = (d) => String(d).replace(".", ",") + "°";
+const ptNum = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 
 function showPhongThuy() {
   current = null;
@@ -95,6 +96,7 @@ async function ptHome() {
   if (!ptNoi) need.push(api("api/phong-thuy", { action: "noi_hinh" }).then((r) => { if (r.ok) ptNoi = r; return r; }));
   if (!ptNuoc) need.push(api("api/phong-thuy", { action: "the_nuoc" }).then((r) => { if (r.ok) ptNuoc = r; return r; }));
   if (!ptBoi) need.push(api("api/phong-thuy", { action: "boi_mach" }).then((r) => { if (r.ok) ptBoi = r; return r; }));
+  if (!ptTlb) need.push(api("api/phong-thuy", { action: "thuoc_lo_ban" }).then((r) => { if (r.ok) ptTlb = r; return r; }));
   const bad = (await Promise.all(need)).find((r) => !r.ok);
   if (!pending.isConnected) return;
   if (bad) return showError(box, bad);
@@ -557,6 +559,7 @@ function ptStep3() {
   const noi = checks(ptNoi, "noi_hinh", "Trong nhà", "Bấm những điều đúng với bên trong căn nhà.");
   const nuoc = checks(ptNuoc, "the_nuoc", "Sông, rạch, kênh quanh nhà", "Dành cho nhà ở đồng bằng, gần sông rạch. Bấm những điều đúng với dòng nước quanh nhà. Theo Thủy Long Kinh.");
   const boi = ptBoiMach(c);
+  const thuoc = ptThuoc();
   ptPut(body,
     PT.mode === "chon" ? h("p", { class: "pt-for" }, `Đang điền cho căn ${PT.i + 1}`) : "",
     h("div", { class: "pt-places" },
@@ -565,10 +568,11 @@ function ptStep3() {
       sel("phong", "Phòng ngủ ở phương", "Chưa biết")),
     h("details", { class: "pt-notes" }, h("summary", {}, "Cách tính phương, thước cửa"),
       h("p", { class: "hint", "data-gloss-scan": "" }, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của KHK. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư."),
-      h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: Thước Lỗ Ban theo Lỗ Ban Kinh dài 1 thước 4 tấc 4 phân thước thợ, chia 8 cung. Sách không ghi thước thợ dài bao nhiêu cm, nên trang chưa đo bằng cm. Các thước 52,2 cm, 42,9 cm, 38,8 cm đang bán là tục lệ, chưa có sách.")),
+      h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: đo ở nút Thước cửa. Sách tính theo thước thợ, không ghi ra cm.")),
     ptPanels("b3", "Phần cần xem", [
       { k: "the_dat", t: "Quanh nhà", n: dat.n, el: dat.el }, { k: "noi_hinh", t: "Trong nhà", n: noi.n, el: noi.el },
-      { k: "the_nuoc", t: "Sông, rạch", n: nuoc.n, el: nuoc.el }, { k: "boi", t: "Bồi bổ, giữ mạch", n: boi.n, el: boi.el }], "the_dat").el);
+      { k: "the_nuoc", t: "Sông, rạch", n: nuoc.n, el: nuoc.el }, { k: "boi", t: "Bồi bổ, giữ mạch", n: boi.n, el: boi.el },
+      thuoc ? { k: "thuoc", t: "Thước cửa", el: thuoc } : null], "the_dat").el);
   postHeight();
 }
 
@@ -620,6 +624,86 @@ function ptBoiMach(c) {
     ptNotes(d.ghi_chu));
   PT_UI.boiPaint();
   return { el: det, n: cnt };
+}
+
+// ---------- Thước cửa (Thước Lỗ Ban) ----------
+// Theo Lỗ Ban Kinh: thước dài 1 thước 4 tấc 4 phân thước thợ, 8 cung, mỗi cung 1 tấc 8 phân. Sách không ghi thước thợ
+// dài bao nhiêu cm: nhập cm thì người dùng tự cho độ dài thước thợ; trang không chọn sẵn. Thước đang bán: nhãn tục lệ.
+function ptThuoc() {
+  const d = ptTlb;
+  if (!d) return null;
+  let don = ptGet("tlb_don", "cm") === "tac" ? "tac" : "cm";
+  const so = h("input", { type: "number", inputmode: "decimal", min: "0.1", step: "0.1", value: ptGet("tlb_so", ""), "aria-label": "Số đo" });
+  const tho = h("input", { type: "number", inputmode: "decimal", min: "20", max: "40", step: "0.1", value: ptGet("tlb_tho", ""),
+    placeholder: "ví dụ 28,5", "aria-label": "Một thước thợ dài (cm)" });
+  const soLbl = h("span", {}), thoRow = h("label", { class: "row" }, h("span", {}, "Một thước thợ dài (cm)"), tho);
+  const out = h("div", { class: "pt-out", "aria-live": "polite" });
+  const bar = h("div", { class: "pt-pick", role: "group", "aria-label": "Đơn vị" });
+  const paint = () => {
+    for (const b of bar.children) b.setAttribute("aria-pressed", String(b.dataset.k === don));
+    soLbl.textContent = don === "cm" ? "Số đo (cm)" : "Số đo (tấc thước thợ)";
+    thoRow.hidden = don !== "cm";
+  };
+  for (const [k, t] of [["cm", "cm"], ["tac", "Tấc thước thợ"]]) {
+    bar.append(h("button", { type: "button", "data-k": k, onclick: () => { don = k; ptSet("tlb_don", k); paint(); go(); } }, t));
+  }
+  const khoang = (x, cm) => (x ? `${x.cung}: ${cm && x.tu_cm !== undefined ? `${ptNum(x.tu_cm)}–${ptNum(x.den_cm)} cm` : `${ptNum(x.tu)}–${ptNum(x.den)} tấc`}` : null);
+  const go = async () => {
+    ptSet("tlb_so", so.value); ptSet("tlb_tho", tho.value);
+    const v = Number(so.value), t = Number(tho.value);
+    if (!(v > 0)) { out.replaceChildren(h("p", { class: "hint" }, "Nhập số đo để xem rơi vào cung nào.")); postHeight(); return; }
+    if (don === "cm" && !(t >= 20 && t <= 40)) {
+      out.replaceChildren(h("p", { class: "hint" }, "Nhập độ dài một thước thợ (20–40 cm). Sách không ghi số này, nên trang không chọn hộ."));
+      postHeight(); return;
+    }
+    const r = await ptApi("api/phong-thuy", don === "cm" ? { action: "thuoc_lo_ban", cm: v, thuoc_tho_cm: t } : { action: "thuoc_lo_ban", tac: v });
+    if (!r.ok) return showError(out, r);
+    const cm = don === "cm", k = r.khoang;
+    ptPut(out,
+      h("div", { class: `pt-tlb-kq ${r.cung.tot ? "tot" : "xau"}` },
+        h("span", { class: "lbl" }, "Rơi vào cung"),
+        h("b", { class: "serif" }, h("span", { lang: "zh-Hant", class: "hanzi-big" }, r.cung.han), ` ${r.cung.vi}`),
+        h("span", { class: `pt-star ${r.cung.tot ? "tot" : "xau"}` }, r.cung.tot ? "cung tốt" : "cung xấu"),
+        h("p", {}, r.cung.nghia)),
+      h("ul", { class: "pt-fix" },
+        h("li", {}, h("span", {}, `Mặt sau: ${r.mat_sau.vi} `, h("span", { lang: "zh-Hant" }, r.mat_sau.han))),
+        h("li", {}, `Áp bạch: rơi vào tấc thứ ${r.ap_bach.tac_thu % 10 || 10} của thước thợ, sao ${r.ap_bach.sao}${r.ap_bach.bach ? " (tốt)" : " (không phải sao Bạch)"}`),
+        h("li", {}, `Cung này: ${khoang(k.hien_tai, cm)}`),
+        k.tot_duoi ? h("li", {}, `Cung tốt gần nhất phía dưới: ${khoang(k.tot_duoi, cm)}`) : null,
+        k.tot_tren ? h("li", {}, `Cung tốt gần nhất phía trên: ${khoang(k.tot_tren, cm)}`) : null),
+      r.thuoc_nay ? h("details", { class: "pt-more pt-tuc" },
+        h("summary", {}, "Trên các thước đang bán ", h("span", { class: "pt-tag tuc" }, r.thuoc_nay.nhan)),
+        h("ul", { class: "pt-fix" }, r.thuoc_nay.muc.map((m) => h("li", {}, `Thước ${ptNum(m.cm)} cm, ${m.dung.toLowerCase()}: ${m.cung}`)))) : null,
+      ptNotes(r.ghi_chu));
+    postHeight();
+  };
+  let tm = 0;
+  for (const i of [so, tho]) i.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(go, 400); });
+  paint();
+  const bang = h("details", { class: "pt-more", "data-gloss-scan": "" },
+    h("summary", {}, "Tám cung và lời sách"),
+    h("p", { class: "hint" }, `${d.do_dai.dich} (${d.do_dai.nguon})`),
+    h("ul", { class: "pt-fix pt-boi-list" }, d.cung.map((c, i) => h("li", { class: `pt-boi-item ${c.tot ? "tot" : "xau"}` },
+      h("details", { class: "pt-row" },
+        h("summary", {}, h("b", {}, `${c.so}. ${c.vi} `, h("span", { lang: "zh-Hant", class: "pt-dat-han" }, c.han)),
+          h("span", { class: "pt-tag" }, c.tot ? "tốt" : "xấu")),
+        h("p", {}, c.nghia),
+        h("small", { class: "faint" }, `Mặt sau: ${d.mat_sau[i].vi} `, h("span", { lang: "zh-Hant" }, d.mat_sau[i].han)),
+        h("small", { lang: "zh-Hant", class: "pt-dat-han" }, c.lbk),
+        h("small", { lang: "zh-Hant", class: "pt-dat-han" }, c.slqj))))),
+    h("details", { class: "pt-more" }, h("summary", {}, "Chỗ các sách lệch nhau"),
+      h("ul", { class: "pt-fix" }, d.doi_chieu.map((x) => h("li", {}, h("b", {}, `${x.chu_de}: `), x.chon, h("p", { class: "hint" }, x.ly_do))))),
+    h("details", { class: "pt-more pt-tuc" },
+      h("summary", {}, "Thước 52,2 / 42,9 / 38,8 cm ", h("span", { class: "pt-tag tuc" }, d.thuoc_nay.nhan)),
+      h("ul", { class: "pt-fix" }, d.thuoc_nay.muc.map((m) => h("li", {}, h("b", {}, `${ptNum(m.cm)} cm: `), m.cung.join(", "),
+        h("p", { class: "hint" }, m.so_sach))))));
+  const box = h("div", { class: "pt-tlb", role: "group", "aria-label": "Thước cửa" },
+    h("p", { class: "hint" }, `Đo lòng cửa, cửa sổ hay đồ dùng rồi xem số đo rơi vào cung nào trên Thước Lỗ Ban. Theo ${d.sach.join(", ")}.`),
+    bar,
+    h("div", { class: "pt-places" }, h("label", { class: "row" }, soLbl, so), thoRow),
+    out, bang);
+  go();
+  return box;
 }
 
 // ---------- Bước 4: thời vận ----------

@@ -229,3 +229,21 @@ def test_cuon_the_ket_luan_va_them_can():
     with pytest.raises(A.ApiError) as e:
         PTA.build({"action": "phi_tinh", "huong": 180, "nam_xem": 2026})
     assert e.value.code == "VAN_INVALID"
+
+
+def test_thuoc_lo_ban_action_va_o_do():
+    b = PTA.build({"action": "thuoc_lo_ban"})
+    assert b["ok"] and [c["vi"] for c in b["cung"]] == ["Tài", "Bệnh", "Ly", "Nghĩa", "Quan", "Kiếp", "Hại", "Cát"]
+    assert b["thuoc_nay"]["nhan"] == "Tục lệ, chưa có sách" and len(b["mat_sau"]) == 8
+    r = PTA.build({"action": "thuoc_lo_ban", "tac": 28})
+    assert r["cung"]["vi"] == "Cát" and r["ap_bach"]["sao"] == "Bát Bạch"
+    with pytest.raises(A.ApiError) as e:
+        PTA.build({"action": "thuoc_lo_ban", "cm": 80})
+    assert e.value.code == "TLB_THUOC_THO"
+    with pytest.raises(A.ApiError):
+        PTA.build({"action": "thuoc_lo_ban", "huong": 1})
+    js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
+    # Nút riêng "Thước cửa" ở bước 3; đơn vị là cụm nút cm / Tấc thước thợ; trang không chọn sẵn độ dài thước thợ.
+    for s in ('{ k: "thuoc", t: "Thước cửa", el: thuoc }', '["cm", "cm"], ["tac", "Tấc thước thợ"]', "function ptThuoc()",
+              "trang không chọn hộ", 'action: "thuoc_lo_ban"'):
+        assert s in js, s

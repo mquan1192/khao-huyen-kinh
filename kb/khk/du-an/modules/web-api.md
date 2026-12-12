@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 94 · Dấu nguồn: `4d662c022441` · State: current
+- Nguồn: `web/` · Số file: 94 · Dấu nguồn: `50fcfec1ef3b` · State: current
 
 ## Các mục của web/README.md
 
@@ -48,11 +48,11 @@
 | `web/khk_api.py` | 175 | Lớp API mỏng của KHK: gọi đúng các CLI đã có trong skills/, không tính lại gì. |
 | `web/lich_ngay.py` | 241 | Lịch một ngày cho thẻ "Lịch" của dashboard (QHome): âm lịch, can chi, hoàng đạo hay hắc đạo, trực, việc nên làm |
 | `web/lich_thang.py` | 268 | Lịch vạn niên dạng lịch tháng: mỗi ngày có dương lịch, âm lịch, can chi, nạp âm, tiết khí, trực, thần hoàng đạo |
-| `web/phong_thuy_api.py` | 76 | API Phong thủy: POST /api/phong-thuy. |
+| `web/phong_thuy_api.py` | 83 | API Phong thủy: POST /api/phong-thuy. |
 | `web/server.py` | 592 | Máy chủ web + API nhúng của KHK. Chỉ dùng thư viện chuẩn Python (3.10+), không cần cài thêm gì. |
 | `web/tools/gen_nguon.py` | 118 | Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml, |
 | `web/van_khan_api.py` | 57 | API Văn khấn: POST /api/van-khan. |
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
 | `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 59. Test: 172 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 59. Test: 173 hàm `test_` trong `web/tests/`.
