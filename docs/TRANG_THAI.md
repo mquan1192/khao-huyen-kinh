@@ -1,6 +1,6 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 11/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 12/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
 ## Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự)
 
@@ -603,6 +603,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 | Việc | Ghi chú |
 |---|---|
+| Chờ đưa lên | `main` @ `a208f40` (PR #134 hiệu đính thẻ cổ thư, #135 Huyền Không thủy pháp và sao tháng, #136 tài liệu), anh duyệt 12/12/2026; prompt `prompt-deploy-sau-pr134.md` |
 | KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
@@ -613,7 +614,7 @@ Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
 Lỗi đã biết, không cần sửa (chủ nhà chọn để nguyên ngày 29/11/2026): khi mở trang chủ hoặc `hom-nay.html` qua Cloudflare, console của mỗi trang có hai lỗi CSP, do CSP chặn đoạn script Cloudflare chèn và `beacon.min.js`. Lỗi CSP khác hai lỗi này thì vẫn phải xem.
 
-Không còn thay đổi nào của web chờ đưa lên. PR #112–#114 đã lên trong bản `c6ea1ff` (02/12/2026, 23:22), cùng bố cục desktop của `d2cfc88` (đã chạy từ 30/11/2026, 22:20). PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+PR #134–#136 chờ đưa lên (xem bảng trên). PR #112–#114 đã lên trong bản `c6ea1ff` (02/12/2026, 23:22), cùng bố cục desktop của `d2cfc88` (đã chạy từ 30/11/2026, 22:20). PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
