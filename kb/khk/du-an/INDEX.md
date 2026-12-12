@@ -48,7 +48,7 @@
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `2dd20c744b39` | current | tự động |
 | `modules/web-api.md` | `web/` | `bba1735f2d4e` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `cecd5f004390` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `faa881098343` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

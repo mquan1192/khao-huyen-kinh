@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `cecd5f004390` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `faa881098343` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -64,7 +64,7 @@
 - 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:281`)
 - 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:296`)
 - 4. Việc còn mở (`docs/TRANG_THAI.md:602`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:621`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:622`)
 
 ## Gói hỏi Fable: thành môn, linh thần (Huyền Không) (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md`)
 
