@@ -163,7 +163,8 @@ def linh_chinh(van: int, nam_thu: int = 0) -> dict[str, Any]:
     return {"van": van, "chinh": o(chinh), "linh": o(linh), "gui": van == 5,
             "giai": (f"Vận {van}: phương {CUNG_PHUONG[NUM_LUO[chinh]]} là phương chính thần, sách nói hợp đất cao, đất đặc; "
                      f"phương {CUNG_PHUONG[NUM_LUO[linh]]} là phương linh thần, sách nói hợp chỗ thấp, có nước."
-                     + (" Vận 5 không có phương riêng nên gửi ở Khôn mười năm đầu, ở Cấn mười năm sau." if van == 5 else "")),
+                     + (" Vận 5 không có phương riêng nên gửi ở Khôn mười năm đầu, ở Cấn mười năm sau. Quyển 5 nói chi tiết hơn: "
+                        "linh thần là sơn Tuất, Sửu rồi Thìn, Mùi; KHK tính theo quyển 1." if van == 5 else "")),
             "ghi": "Theo Thẩm Thị Huyền Không Học quyển 1, một sách. Câu về đất cao và nước là lời án của người soạn lại sách."}
 
 
@@ -255,7 +256,9 @@ THAI_TUE_CUNG = dict(zip(CHI12, "坎艮艮震巽巽離坤坤兌乾乾"))
 
 def _thanh_mon(b: dict[str, Any]) -> list[dict[str, Any]]:
     """Hai thành môn của nhà (tttkh quyển 1, 论城门): hai cung kề cung trước mặt, lấy sơn cùng nguyên với hướng.
-    Dùng được khi sơn cùng nguyên của số vận bàn ở cung đó là âm (đặt vào giữa đi nghịch thì sao vượng tới thành môn)."""
+    Dùng được khi sơn cùng nguyên của số vận bàn ở cung đó là âm (đặt vào giữa đi nghịch thì sao vượng tới thành môn).
+    Số 5 ở cung thành môn: lấy sơn của chính cung đó. Sách (quyển 4, lời án) lấy sơn cùng nguyên của sao vận ("变相");
+    hai cách cho cùng âm dương ở cả 48/48 ô, vì số 5 luôn ở cung đối với sao vận."""
     pal, loc, duong, _ = _hk_tables()
     hn = b["cung_huong"]
     k = loc[b["huong"]][1]
@@ -578,6 +581,9 @@ def phi_tinh(p: Any) -> dict[str, Any]:
                 "hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ. (Suy luận từ dữ liệu hiện có.)",
                 "Thành môn, linh thần chỉ có nghĩa khi phương đó thật sự có nước hoặc chỗ trống; KHK không nhìn được quanh nhà, "
                 "người xem tự đối chiếu.",
+                "Đáo sơn đáo hướng chỉ đúng khi sau lưng thật có chỗ cao, trước mặt thật có nước hoặc chỗ trống. Nước ở phía "
+                "khác thì xem số bàn hướng của phía đó trong bảng: sách nói sao vượng bàn hướng phải tới chỗ có nước "
+                "(quyển 3, 水里排龙要当元得令之星，排到三叉水口).",
                 "KHK chỉ kể điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu."]}
 
 
@@ -1081,7 +1087,7 @@ def _validate_huyen_khong(nguon: dict[str, dict]) -> list[str]:
     ids = {r["id"] for r in hk["quy_tac"]}
     for need in ("van_20", "van_ban", "phi_tinh", "dao_son_dao_huong", "ky_thuong_son", "nhap_tu", "phuc_ngam",
                  "phan_ngam_5", "the_quai", "kiem_sai", "nguong_do", "thanh_mon", "thanh_mon_quyet", "thanh_mon_chinh",
-                 "thanh_mon_han", "linh_chinh", "linh_chinh_5", "ngu_hoang_tu_tao", "thai_tue",
+                 "thanh_mon_han", "linh_chinh", "linh_chinh_5", "linh_chinh_5_q5", "ngu_hoang_tu_tao", "thai_tue",
                  "thuy_phap", "thuy_phap_dong_nguyen", "thuy_phap_tuong_dac", "thuy_phap_sai", "da_kiep", "da_kiep_dung",
                  "da_kiep_suc", "da_kiep_tru", "hop_thap", "tam_ban", "sao_thang", "sao_thang_5"):
         if need not in ids:

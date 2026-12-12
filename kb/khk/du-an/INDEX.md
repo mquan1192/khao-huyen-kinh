@@ -46,7 +46,7 @@
 | `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `395b3abf2d8d` | current | tự động |
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `88e8ce74f1d5` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
-| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `ddd632418d0d` | current | tự động |
+| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `2dd20c744b39` | current | tự động |
 | `modules/web-api.md` | `web/` | `64ab4fa0d81b` | current | tự động |
 | `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `dfa17472a621` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

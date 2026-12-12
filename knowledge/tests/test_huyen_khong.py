@@ -174,6 +174,9 @@ def test_linh_chinh_va_luu_nien():
     assert P.linh_chinh(1)["linh"]["so"] == 9 and P.linh_chinh(2)["linh"]["so"] == 8
     # Vận 5: mười năm đầu gửi Khôn, linh thần Bát Bạch; mười năm sau gửi Cấn, linh thần Nhị Hắc.
     assert P.van_of(1944)["linh_chinh"]["linh"]["so"] == 8 and P.van_of(1954)["linh_chinh"]["linh"]["so"] == 2
+    # Mốc mười năm trùng hai tuần Giáp Thân (1944) và Giáp Ngọ (1954) của quyển 5.
+    assert P.van_of(1953)["linh_chinh"]["linh"]["so"] == 8 and P.van_of(1963)["linh_chinh"]["linh"]["so"] == 2
+    assert any(r["id"] == "linh_chinh_5_q5" for r in P.load_huyen_khong()["quy_tac"])
     # Sách: nhà tọa 丙午丁, năm Nhất Bạch vào giữa là năm Ngũ Hoàng của nhà đó. 2026 Nhất Bạch vào giữa, năm Ngọ.
     r = P.phi_tinh({"huong": TAM["子"], "nam": 2015, "nam_xem": 2026})
     ln = r["luu_nien"]
@@ -292,3 +295,20 @@ def test_sao_thang():
         P.phi_tinh({"huong": 180, "nam": 2015, "thang_xem": 4})
     with pytest.raises(P.PhongThuyError):
         P.sao_thang(2026, 13)
+
+
+def test_so_5_o_thanh_mon_hai_cach_nhu_nhau():
+    """Lời án quyển 4: số 5 ở thành môn xét theo sơn cùng nguyên của sao vận; KHK lấy sơn của chính cung. 48/48 như nhau."""
+    pal, loc, duong, _ = P._hk_tables()
+    n = 0
+    for v in range(1, 10):
+        for son in S24:
+            b = P._ban(v, son, False)
+            k = loc[b["huong"]][1]
+            for x in P._thanh_mon(b):
+                if x["van_sao"] != 5:
+                    continue
+                n += 1
+                assert P.LUO_NUM[x["cung"]] == 10 - v
+                assert (pal[v][k] not in duong) == x["dung_duoc"]
+    assert n == 48

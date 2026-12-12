@@ -17,7 +17,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `knowledge/phong_thuy/bo_tri.yaml` | 26895 | `4e4a118f2ee1` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/boi_mach.yaml` | 24929 | `763381481920` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/cai_tao.yaml` | 9274 | `e5b707ef059f` | `modules/phong-thuy.md` | current |
-| `knowledge/phong_thuy/huyen_khong.yaml` | 22374 | `b11037299530` | `modules/phong-thuy.md` | current |
+| `knowledge/phong_thuy/huyen_khong.yaml` | 23879 | `fd63e72c6a89` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/ngu_hanh.yaml` | 10643 | `84c2c1997783` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/nguon.yaml` | 9088 | `43a941dc2885` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/noi_hinh.yaml` | 7047 | `f6e13a32f0a1` | `modules/phong-thuy.md` | current |
@@ -26,7 +26,7 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `knowledge/phong_thuy/the_nuoc.yaml` | 8970 | `06c8096d7137` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/tuc_le.yaml` | 4460 | `b09f4296048a` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/cards.py` | 4106 | `7ed3ca17aca5` | `modules/the-tri-thuc.md` | current |
-| `knowledge/tools/phong_thuy.py` | 73165 | `1838dc98b253` | `modules/phong-thuy.md` | current |
+| `knowledge/tools/phong_thuy.py` | 73987 | `c7d4994e4a7a` | `modules/phong-thuy.md` | current |
 | `knowledge/tools/van_khan.py` | 15977 | `fa6703240b5b` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/README.md` | 1980 | `9dc9fc2d1d66` | `modules/van-khan.md` | current |
 | `knowledge/van_khan/bai/cai_tang.yaml` | 3330 | `120b76c13812` | `modules/van-khan.md` | current |
