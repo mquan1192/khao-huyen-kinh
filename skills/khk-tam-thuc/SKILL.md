@@ -34,3 +34,4 @@ echo '{"system":"qizheng","time":"2026-11-22 09:30","luoji_profile":"TANG_SONG_M
 - `ok: false` có `ask_user`: hỏi đúng câu đó.
 
 Ranh giới chi tiết: `references/boundaries.md`.
+Thứ tự đọc một bàn Kỳ Môn (theo 統宗, 寶鑑, 元靈經, 煙波): `references/reading-order.md`.

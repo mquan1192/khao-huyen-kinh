@@ -858,6 +858,56 @@ items:
     khk: A
     change: none
     ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 8 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (4 sách), C (2 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua."
+  - id: km_thu_tu_doc
+    mon: ky_mon
+    ten: Thứ tự đọc một bàn Kỳ Môn
+    hoi: "Đọc bàn Kỳ Môn bắt đầu từ ô nào, các ô khác xem lúc nào?"
+    khk_ref: "skills/khk-tam-thuc/references/reading-order.md; web/static/huong-dan.js (HELP_DOC ky-mon-kq, kymonDoc)"
+    readings:
+      - key: A
+        value: "Ô Trực phù, Trực sử (hoặc ô đang dùng) trước, rồi mới rà các ô khác"
+        votes:
+          - {source_id: qimen_tongzong, page: "奇門遁甲統宗", quote: "先观符使两宫是何格局，有无生克，是否刑墓，然后搜寻其吉凶而详断之", note: "Lời chú bài phú cuối sách; bản giản thể."}
+          - {source_id: yanbo_diaosou_ge, page: "煙波釣叟歌", quote: "更合從旁加檢點，餘宮不可有微疵", note: "Ô đang dùng có cửa tốt gặp kỳ rồi mới soát các ô bên cạnh."}
+    chon: A
+    khk: A
+    change: added
+    ly_do: "Tìm trên zh.wikisource ngày 12/12/2026. Chỉ Thống Tông nói thứ tự thành lời; Yên Ba nói cùng chiều (ô chính trước, ô khác sau). Bảo Giám, Nguyên Linh Kinh nói nội dung từng bước và không trái thứ tự này. Không sách nào nói ngược. KHK thêm thẻ Đọc theo thứ tự nào và phần chỉ từng ô cho bàn Kỳ Môn."
+  - id: km_minh_la_can_nao
+    mon: ky_mon
+    ten: Người hỏi ứng với can nào
+    hoi: "Khi xem việc theo giờ lập bàn, người hỏi (mình) là can giờ hay can ngày?"
+    khk_ref: "skills/khk-tam-thuc/references/reading-order.md (bước 1); web/static/huong-dan.js (kymonDoc)"
+    readings:
+      - key: A
+        value: "Can giờ trên thiên bàn, tức ô Trực phù"
+        votes:
+          - {source_id: qimen_tongzong, page: "奇門遁甲統宗", quote: "以正时推占，则以局内天上时干为主", note: "Cùng sách: 「正时推占重时位，符为我兮使为配」."}
+          - {source_id: qimen_yuanling, page: "奇門遁甲元靈經", quote: "以时干为本身", note: "Bài tránh binh, giặc, kiện; các bài khác cũng ghi 时干为自己, 以时干为主."}
+      - key: B
+        value: "Can ngày"
+        votes:
+          - {source_id: qimen_yuanling, page: "奇門遁甲元靈經", quote: "以日干为主，日干长生为处家", note: "Một số bài của cùng sách (xem chỗ ở, thi cử)."}
+    chon: A
+    khk: A
+    change: added
+    suy_luan: true
+    ly_do: "Nguyên Linh Kinh chép cả hai cách tùy bài, nên phiếu không phân định rõ. Trong sách ấy, số bài lấy can giờ nhiều hơn số bài lấy can ngày; Thống Tông chỉ lấy can giờ; Yên Ba dặn Trực phù luôn đi tới can giờ (值符常遣加時干), nên ô Trực phù và ô can giờ là một. KHK theo can giờ."
+  - id: km_ky_mon_hoi_hop
+    mon: ky_mon
+    ten: Cửa và ba kỳ cùng ô
+    hoi: "Trong ô của việc, cửa và kỳ cái nào nặng hơn?"
+    khk_ref: "web/static/huong-dan.js (kymonDoc, bước cửa và bước kỳ)"
+    readings:
+      - key: A
+        value: "Cửa tốt gặp kỳ là tốt nhất; có cửa không kỳ vẫn dùng; có kỳ không cửa thì chọn giờ khác"
+        votes:
+          - {source_id: qimen_baojian, page: "奇门宝鉴御定", quote: "选择以奇门会合为上吉。若有门无奇犹为可用，有奇无门则当另择矣", note: "Phần 凡例; bản giản thể."}
+          - {source_id: yanbo_diaosou_ge, page: "煙波釣叟歌", quote: "吉門偶合爾三奇，萬事開三萬事宜", note: "Chỉ nói vế cửa tốt gặp kỳ là tốt nhất."}
+    chon: A
+    khk: A
+    change: added
+    ly_do: "Tìm trên zh.wikisource ngày 12/12/2026. Hai sách cùng chiều, Bảo Giám nói rõ cửa nặng hơn kỳ. Yên Ba thêm: sao dữ dù gặp kỳ và cửa vẫn không dùng (假令凶宿得奇門，萬事皆凶不堪使). KHK chưa chấm điểm, chỉ đưa vào hướng dẫn đọc."
 # Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
 not_used:
   - source_id: qiongtong_baojian

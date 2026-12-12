@@ -102,7 +102,7 @@ def test_beginner_guide_wired():
                 "tuvi:", "battu:", "nha:", "so:"):
         assert key in guide, key
     # Có kết quả thì đổi thẻ "Cách dùng" thành thẻ "Cách đọc"; Sổ vận mệnh gấp theo mục; bấm lại menu thì về màn nhập.
-    assert "function setHelpResult(" in guide and 'setHelpResult(mon.key)' in app
+    assert "function setHelpResult(" in guide and 'setHelpResult(mon.key === "tam-thuc"' in app
     assert 'setHelpResult("chon-ngay")' in (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
     assert "renderMd(md.text, true)" in app and "ganzhiVi(" in app and 'nav.addEventListener("click"' in app
     assert "không phải lời đoán" in guide and not any(b in guide.lower() for b in BANNED)
@@ -209,3 +209,23 @@ def test_doc_theo_thu_tu():
         assert q in hd, q
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     assert ".tour-jump" in css and ".tour-src" in css and ".touring .tuvi > *" in css
+
+
+def test_ky_mon_doc_theo_thu_tu():
+    """Kỳ Môn (12/12/2026): thứ tự theo 奇門遁甲統宗 (符使 trước), từng bước theo 寶鑑, 元靈經, 煙波釣叟歌.
+    Thẻ chỉ hiện với bàn Kỳ Môn, không hiện với Thái Ất, Thất Chính."""
+    hd = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
+    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    ref = (STATIC.parents[1] / "skills" / "khk-tam-thuc" / "references" / "reading-order.md").read_text(encoding="utf-8")
+    ge = (STATIC.parents[1] / "skills" / "khk-tam-thuc" / "data" / "yanbo_diaosou_ge.wikisource.txt").read_text(encoding="utf-8").replace("\n", "")
+    assert '"ky-mon-kq": ["Đọc theo thứ tự nào", [' in hd and '"ky-mon-kq": ["Cách đọc bàn Kỳ Môn", [' in hd
+    assert '"ky-mon": kymonDoc' in hd and 'mon.key === "tam-thuc" && body.system === "qimen" ? "ky-mon" : mon.key' in app
+    assert '"data-cung": p.palace_vi' in app and '" zhifu"' in app and '"qm-sao"' in app and '"qm-cach"' in app
+    for q in ("先观符使两宫是何格局，有无生克，是否刑墓，然后搜寻其吉凶而详断之", "正时推占重时位，符为我兮使为配",
+              "凡占升迁，以开门决之", "选择以奇门会合为上吉。若有门无奇犹为可用，有奇无门则当另择矣"):
+        assert q in hd and q in ref, q
+    for q in ("假令凶宿得奇門，萬事皆凶不堪使", "吉門偶合爾三奇，萬事開三萬事宜。更合從旁加檢點，餘宮不可有微疵"):
+        assert q in hd and q in ge, q
+    # 統宗 chú 「急從神」 là thuật 神機, không phải tám thần: không đưa vào hướng dẫn.
+    assert "急從神" not in hd
+    assert not any(b in hd.lower() for b in BANNED)

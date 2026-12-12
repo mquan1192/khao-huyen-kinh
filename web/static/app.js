@@ -606,7 +606,7 @@ async function submit(mon) {
   box.replaceChildren();
   if (!r.ok) return showError(box, r);
   collapseForm();
-  setHelpResult(mon.key);
+  setHelpResult(mon.key === "tam-thuc" && body.system === "qimen" ? "ky-mon" : mon.key); // Thái Ất, Thất Chính chưa có hướng dẫn đọc
   if (WITH_TEXT[mon.key]) {
     const hexes = renderHexes(mon.key, r);
     box.append(hexes);
@@ -941,13 +941,17 @@ function renderQimen(r) {
       h("div", { class: "cung-head" }, h("b", {}, earth[n] ? earth[n].palace_vi : n)),
       h("div", {}, earth[n] ? `Địa: ${earth[n].stem}` : ""),
       n === 5 ? h("small", { class: "hint" }, "Trung cung ký Khôn 2 (theo quy ước KHK)") : null);
-    return h("div", { class: "cung" }, h("span", { class: "num", "aria-hidden": "true" }, n),
+    // data-cung, data-door, nhãn Trực phù / Trực sử: cho thẻ "Đọc theo thứ tự" chỉ đúng ô (huong-dan.js, kymonDoc).
+    const phu = r.zhifu && r.zhifu.to_palace === n, su = r.zhishi && r.zhishi.to_palace === n;
+    return h("div", { class: "cung" + (phu ? " zhifu" : "") + (su ? " zhishi" : ""), "data-cung": p.palace_vi, "data-door": p.door_vi || "" },
+      h("span", { class: "num", "aria-hidden": "true" }, n),
       h("div", { class: "cung-head" }, h("b", {}, p.palace_vi), h("span", {}, p.spirit_vi || "")),
+      phu || su ? h("div", { class: "qm-mk" }, phu ? h("span", {}, "Trực phù") : null, su ? h("span", {}, "Trực sử") : null) : null,
       h("div", { class: "td" }, h("span", {}, `Thiên: ${(p.heaven_stems || []).join(" ")}`), h("span", { class: "sep", "aria-hidden": "true" }, " · "),
         h("span", {}, `Địa: ${(p.earth_stems || []).join(" ")}`)),
-      h("div", {}, (p.stars_vi || []).join(", ")),
+      h("div", { class: "qm-sao" }, (p.stars_vi || []).join(", ")),
       h("div", { class: "door" }, p.door_vi ? `${p.door_vi} môn` : ""),
-      (p.patterns || []).length ? h("small", {}, p.patterns.map((x) => (typeof x === "string" ? x : x.vi || x.name || x.key || "")).filter(Boolean).join(", ")) : null);
+      (p.patterns || []).length ? h("small", { class: "qm-cach" }, p.patterns.map((x) => (typeof x === "string" ? x : x.vi || x.name || x.key || "")).filter(Boolean).join(", ")) : null);
   }));
   // Câu tóm tắt tự gạch chấm thuật ngữ (siêu thần, tiếp khí, đặt nhuận, trực phù…) để chạm xem nghĩa.
   const sum = summary(`${r.summary_vi}. Trực phù ${r.zhifu.vi}, trực sử ${r.zhishi.vi} môn. Giờ ${r.time.hour_ganzhi}, ngày ${r.time.day_ganzhi}.`);

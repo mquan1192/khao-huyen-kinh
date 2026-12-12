@@ -38,17 +38,17 @@
 | `modules/khk-lich.md` | `skills/khk-lich/` | `4c7ce831a7c7` | current | tự động |
 | `modules/khk-luc-hao.md` | `skills/khk-luc-hao/` | `677f153aca17` | current | tự động |
 | `modules/khk-mai-hoa.md` | `skills/khk-mai-hoa/` | `eeef484a9650` | current | tự động |
-| `modules/khk-tam-thuc.md` | `skills/khk-tam-thuc/` | `dd5f5d3e7eda` | current | tự động |
+| `modules/khk-tam-thuc.md` | `skills/khk-tam-thuc/` | `6325014355d8` | current | tự động |
 | `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` | `61263230b5eb` | current | tự động |
 | `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `18b781979a8c` | current | tự động |
 | `modules/khk-van-menh.md` | `skills/khk-van-menh/` | `f092b16c0413` | current | tự động |
-| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `24b1201c6a54` | current | tự động |
-| `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `395b3abf2d8d` | current | tự động |
+| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `c250fb72dd25` | current | tự động |
+| `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `872b83cf3055` | current | tự động |
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `2aa90c7282fe` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `31c535d6ff5b` | current | tự động |
-| `modules/web-api.md` | `web/` | `50fcfec1ef3b` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `3c6c958657ce` | current | tự động |
+| `modules/web-api.md` | `web/` | `fb973f518aa0` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `faa881098343` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

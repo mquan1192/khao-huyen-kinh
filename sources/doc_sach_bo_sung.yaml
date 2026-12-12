@@ -11,5 +11,7 @@ bo:
   - {han: "葬經翼", ngay_doc: 2026-11-28, phan: "難解二十四篇 câu hỏi 12, 水口篇十", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: tkd"]}
   - {han: "水龍經", ngay_doc: 2026-11-28, phan: "Quyển 671, phần lời của các hình thế nước", chung: [knowledge/phong_thuy/the_nuoc.yaml, "nguon: tlk"]}
   - {han: "天元五歌", ngay_doc: 2026-11-28, phan: "Câu về bồi núi và khơi nước", chung: [knowledge/phong_thuy/boi_mach.yaml, "nguon: tnnc"]}
+  - {han: "奇門寶鑑", ngay_doc: 2026-12-12, phan: "Phần 凡例 (cách cục, vượng suy, kỳ môn hội hợp)", chung: [skills/khk-tam-thuc/references/reading-order.md, "奇門寶鑑"]}
+  - {han: "奇門遁甲元靈經", ngay_doc: 2026-12-12, phan: "Các bài 凡占 về cầu tài, thăng chức, người xem lấy can giờ hay can ngày", chung: [skills/khk-tam-thuc/references/reading-order.md, "奇門遁甲元靈經"]}
   - {han: "事林廣記", ngay_doc: 2026-12-12, phan: "Biệt tập quyển 5: 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法", chung: [knowledge/phong_thuy/thuoc_lo_ban.yaml, "nguon: slqj"]}
   - {han: "魯班經", ngay_doc: 2026-12-12, phan: "Quyển 1: 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 論曲尺根由 (chép tay từ ảnh bản khắc 1750 và 1870 trên Internet Archive)", chung: [knowledge/phong_thuy/thuoc_lo_ban.yaml, "nguon: lbk"]}

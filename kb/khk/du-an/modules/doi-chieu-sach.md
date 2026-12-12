@@ -2,13 +2,13 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `395b3abf2d8d` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `872b83cf3055` · State: current
 
 ## Quy tắc chọn
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 42 điểm đối chiếu
+## 45 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -54,5 +54,8 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `bt_tieu_van` | Bát Tự | Tiểu vận (小運) | Tiểu vận khởi từ đâu cho nam và nữ? | none |  | KHK chưa có (không thấy 小運/tieu_van trong repo) |
 | `tc_phan_da` | Thất Chính | Phân dã (分野) | Mười hai thứ và hai mươi tám tú ứng với nước nào? | none |  | KHK chưa có (khk_qizheng.py chỉ có bảng 十二次-chi-cung, dòng 49, không có nước/châu) |
 | `bt_ranh_nam` | Bát Tự | Ranh năm và ranh tháng (立春, 節) | Lập mệnh Bát Tự thì tháng tính theo tiết hay theo sóc, năm đổi ở Lập Xuân hay mồng một? | A |  | skills/khk-lich/scripts/khk_lich.py (four_pillars: lichun = tiết 315 gần nhất đã qua, year_num = lichun.utc.year; month_branch theo prev_jie) |
+| `km_thu_tu_doc` | Kỳ Môn | Thứ tự đọc một bàn Kỳ Môn | Đọc bàn Kỳ Môn bắt đầu từ ô nào, các ô khác xem lúc nào? | A |  | skills/khk-tam-thuc/references/reading-order.md; web/static/huong-dan.js (HELP_DOC ky-mon-kq, kymonDoc) |
+| `km_minh_la_can_nao` | Kỳ Môn | Người hỏi ứng với can nào | Khi xem việc theo giờ lập bàn, người hỏi (mình) là can giờ hay can ngày? | A | có | skills/khk-tam-thuc/references/reading-order.md (bước 1); web/static/huong-dan.js (kymonDoc) |
+| `km_ky_mon_hoi_hop` | Kỳ Môn | Cửa và ba kỳ cùng ô | Trong ô của việc, cửa và kỳ cái nào nặng hơn? | A |  | web/static/huong-dan.js (kymonDoc, bước cửa và bước kỳ) |
 
 Câu trích và lý do từng điểm: `docs/DOI_CHIEU_SACH.md`. Sinh lại: `python sources/tools/doi_chieu.py --write`.
