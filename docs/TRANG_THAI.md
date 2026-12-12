@@ -603,7 +603,7 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 | Việc | Ghi chú |
 |---|---|
-| Chờ đưa lên | `main` @ `a208f40` (PR #134 hiệu đính thẻ cổ thư, #135 Huyền Không thủy pháp và sao tháng, #136 tài liệu), anh duyệt 12/12/2026; prompt `prompt-deploy-sau-pr134.md` |
+| Chờ đưa lên | `main` @ `bde3c15` (PR #134 hiệu đính thẻ cổ thư, #135 Huyền Không thủy pháp và sao tháng, #136 và #137 tài liệu, #138 hướng dẫn đọc Kỳ Môn, #139 Thước Lỗ Ban có nguồn và nút "Thước cửa"), anh duyệt 12/12/2026; prompt `prompt-deploy-sau-pr139.md` (thay bản `pr134`) |
 | KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
