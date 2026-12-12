@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 226 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -11,6 +11,9 @@ Tổng 223 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/DOI_CHIEU_SACH.md` | 92388 | `e05b8da79334` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 99396 | `f5666c38767e` | `modules/tai-lieu.md` | current |
+| `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
+| `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
+| `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 7226 | `deed56f960a7` | `modules/phong-thuy.md` | current |
