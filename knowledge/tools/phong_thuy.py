@@ -7,6 +7,7 @@
     python knowledge/tools/phong_thuy.py --bo-tri 坎           # sách dặn bố trí nhà thế nào cho người cung Khảm
     python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'   # gộp các bước cho một căn
     python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 180, "nam": 2015}'   # Huyền Không: vận bàn, sơn tinh, hướng tinh
+    python knowledge/tools/phong_thuy.py --thuoc-lo-ban 28    # Thước Lỗ Ban: 2 thước 8 tấc thước thợ rơi vào cung nào
 
 Nguồn ở knowledge/phong_thuy/nguon.yaml. Chỗ nào là suy luận của KHK thì kết quả ghi rõ trong "ghi_chu".
 """
@@ -95,6 +96,10 @@ def load_the_nuoc() -> dict:
 
 def load_boi_mach() -> dict:
     return _yaml("boi_mach.yaml")
+
+
+def load_thuoc_lo_ban() -> dict:
+    return _yaml("thuoc_lo_ban.yaml")
 
 
 def load_nguon() -> dict[str, dict]:
@@ -588,6 +593,97 @@ def phi_tinh(p: Any) -> dict[str, Any]:
 
 
 LOAI_THE_DAT = {"cat": "Sách nói tốt", "hung": "Sách nói kỵ", "ghi": "Sách nói tùy lúc"}
+
+
+TLB_NOTE = ("Phép chia theo Lỗ Ban Kinh (lbk) quyển 1: thước dài 1 thước 4 tấc 4 phân thước thợ, 8 cung, mỗi cung 1 tấc 8 phân; "
+            "bảy ví dụ của sách khớp cả bảy. Tên cung theo đa số sách (slqj, dttt, lbk).")
+TLB_CM_NOTE = ("Đổi cm ra tấc theo độ dài thước thợ người dùng nhập. Sách không ghi thước thợ dài bao nhiêu cm. "
+               "(Suy luận từ dữ liệu hiện có.)")
+
+
+def _tlb_khoang(x: int, idx: int, ten: list[str], tot: list[bool], step: int) -> dict[str, Any]:
+    """Khoảng (đơn vị 1/100 tấc) của cung chứa x, và khoảng cung tốt gần nhất phía dưới, phía trên."""
+    lo = (x // step) * step
+
+    def tim(start: int, d: int) -> dict[str, Any] | None:
+        k = start
+        for _ in range(9):
+            if k < 0:
+                return None
+            if tot[(k // step) % 8]:
+                return {"tu": k / 100, "den": (k + step) / 100, "cung": ten[(k // step) % 8]}
+            k += d * step
+        return None
+
+    return {"hien_tai": {"tu": lo / 100, "den": (lo + step) / 100, "cung": ten[idx]},
+            "tot_duoi": tim(lo - step, -1) if not tot[idx] else None,
+            "tot_tren": tim(lo + step, 1) if not tot[idx] else None}
+
+
+def thuoc_lo_ban(p: Any) -> dict[str, Any]:
+    """Thước Lỗ Ban theo sách. `p` là số tấc thước thợ, hoặc {"tac": 28} hoặc {"cm": 87.5, "thuoc_tho_cm": 31.2}.
+
+    Trả cung mặt trước, mặt sau (dttt), sao của tấc (áp bạch), khoảng cung tốt gần nhất; nếu nhập cm thì kèm cung trên
+    các thước đang bán (nhãn tục lệ, chưa có sách)."""
+    d = load_thuoc_lo_ban()
+    if isinstance(p, (int, float)) and not isinstance(p, bool):
+        p = {"tac": p}
+    if not isinstance(p, dict):
+        raise PhongThuyError("TLB_INPUT", "Cần số tấc thước thợ, hoặc {\"cm\": …, \"thuoc_tho_cm\": …}.")
+    cm = p.get("cm")
+    tho = p.get("thuoc_tho_cm")
+    try:
+        if cm is not None:
+            cm = float(cm)
+            if tho is None:
+                raise PhongThuyError("TLB_THUOC_THO", "Nhập cm thì cần độ dài một thước thợ (thuoc_tho_cm), vì sách không ghi.")
+            tho = float(tho)
+            if not 20 <= tho <= 40:
+                raise PhongThuyError("TLB_THUOC_THO", "Độ dài thước thợ phải trong khoảng 20–40 cm.")
+            tac = cm / tho * 10
+        else:
+            tac = float(p.get("tac"))
+    except (TypeError, ValueError):
+        raise PhongThuyError("TLB_INPUT", "Số đo không hợp lệ.") from None
+    if not 0 < tac <= 1000 or (cm is not None and not 0 < cm <= 5000):
+        raise PhongThuyError("TLB_RANGE", "Số đo phải lớn hơn 0 và không quá 100 thước thợ (5.000 cm).")
+    step = 180  # 1 tấc 8 phân, đơn vị 1/100 tấc để tránh sai số số thực
+    x = round(tac * 100)
+    idx = (x // step) % 8
+    cung = d["cung"][idx]
+    sau = d["mat_sau"]["cung"][idx]
+    n_tac = -(-x // 100)  # tấc thứ mấy (làm tròn lên): 21 tấc là tấc thứ 21
+    sao = d["ap_bach"]["sao_tac"][(n_tac - 1) % 10]
+    ten = [c["vi"] for c in d["cung"]]
+    tot = [c["tot"] for c in d["cung"]]
+    kh = _tlb_khoang(x, idx, ten, tot, step)
+    if cm is not None:
+        for k in ("hien_tai", "tot_duoi", "tot_tren"):
+            if kh[k]:
+                kh[k]["tu_cm"] = round(kh[k]["tu"] * tho / 10, 1)
+                kh[k]["den_cm"] = round(kh[k]["den"] * tho / 10, 1)
+    out: dict[str, Any] = {
+        "ok": True, "schema": SCHEMA, "tac": round(tac, 2),
+        "cung": {"so": cung["so"], "han": cung["han"], "vi": cung["vi"], "tot": cung["tot"], "nghia": cung["nghia"],
+                 "vi_tri_phan": round((x % step) / 10, 1)},
+        "mat_sau": {"han": sau["han"], "vi": sau["vi"], "nguon": "dttt"},
+        "ap_bach": {"tac_thu": n_tac, "sao": sao, "bach": "Bạch" in sao},
+        "khoang": kh,
+        "ghi_chu": [TLB_NOTE,
+                    "Mặt sau theo Dương Trạch Thập Thư (dttt) quyển 676: cùng độ dài, tốt xấu như mặt trước.",
+                    "Áp bạch: tấc thứ 1, 6, 8 (tính trong mỗi thước) là sao Bạch, tốt (slqj 飛白尺法, lbk 曲尺詩)."],
+    }
+    if cm is not None:
+        out["cm"] = cm
+        out["thuoc_tho_cm"] = tho
+        out["ghi_chu"].append(TLB_CM_NOTE)
+        nay = []
+        for t in d["thuoc_nay"]:
+            n = len(t["cung"])
+            r = cm % t["cm"]
+            nay.append({"id": t["id"], "cm": t["cm"], "dung": t["dung"], "cung": t["cung"][min(int(r / (t["cm"] / n)), n - 1)]})
+        out["thuoc_nay"] = {"nhan": d["nhan_tuc_le"], "muc": nay}
+    return out
 
 
 def the_dat(chon: Any = None) -> dict[str, Any]:
@@ -1103,6 +1199,32 @@ def _validate_huyen_khong(nguon: dict[str, dict]) -> list[str]:
     return errs
 
 
+def _validate_thuoc_lo_ban(nguon: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    d = load_thuoc_lo_ban()
+    if [c["so"] for c in d["cung"]] != list(range(1, 9)) or len(d["mat_sau"]["cung"]) != 8:
+        errs.append("thuoc_lo_ban: phải có 8 cung mặt trước, 8 cung mặt sau")
+    if [c["han"] for c in d["cung"]] != list("財病離義官劫害吉"):
+        errs.append("thuoc_lo_ban: thứ tự cung khác 財病離義官劫害吉")
+    if sum(1 for c in d["cung"] if c["tot"]) != 4:
+        errs.append("thuoc_lo_ban: phải có 4 cung tốt")
+    for c in d["cung"]:
+        if not all(c.get(k) for k in ("vi", "lbk", "slqj", "nghia", "sao")):
+            errs.append(f"thuoc_lo_ban: cung {c.get('han')} thiếu trường")
+    for x in d["do_dai"] + d["cach_dung"] + d["ap_bach"]["cau"] + d["thuoc_khac"] + d["doi_chieu"]:
+        if x.get("nguon", "slqj") not in nguon:
+            errs.append(f"thuoc_lo_ban: nguồn {x.get('nguon')} không có trong nguon.yaml")
+    if "chưa có sách" not in d["nhan_tuc_le"]:
+        errs.append("thuoc_lo_ban: nhãn thước ngày nay phải ghi chưa có sách")
+    for t in d["thuoc_nay"]:
+        if not all(t.get(k) for k in ("id", "cm", "dung", "cung", "so_sach")):
+            errs.append(f"thuoc_lo_ban: thước {t.get('id')} thiếu trường")
+    for ex in d["vi_du"]["lbk"]["muc"]:
+        if thuoc_lo_ban(ex["tac"])["cung"]["so"] != ex["cung"]:
+            errs.append(f"thuoc_lo_ban: ví dụ lbk {ex['tac']} tấc không ra cung {ex['cung']}")
+    return errs
+
+
 def validate() -> list[str]:
     errs: list[str] = []
     nguon = load_nguon()
@@ -1139,7 +1261,8 @@ def validate() -> list[str]:
     errs += _validate_ngu_hanh_cai_tao(nguon)
     errs += _validate_huyen_khong(nguon)
     errs += _validate_boi_mach(nguon)
-    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj", "tttkh", "pvl", "tas", "htk", "qtdl", "bst", "tbk", "tkd", "tlk"):
+    errs += _validate_thuoc_lo_ban(nguon)
+    for need in ("tnk", "dttt", "tnnc", "xkbf", "yhj", "tttkh", "pvl", "tas", "htk", "qtdl", "bst", "tbk", "tkd", "tlk", "slqj", "lbk"):
         if need not in nguon:
             errs.append(f"nguon: thiếu {need}")
     return errs
@@ -1156,6 +1279,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--the-nuoc", nargs="?", const="", help="bảng kiểm thế nước đồng bằng; kèm các mã mục, cách nhau bằng dấu phẩy")
     p.add_argument("--boi-mach", nargs="?", const="", help="bồi bổ, giữ mạch; kèm các mã mục thế đất đã chọn, cách nhau bằng dấu phẩy")
     p.add_argument("--xem-nha", help="JSON: nguoi, huong, cua, bep, phong, the_dat, noi_hinh, the_nuoc, ban_cong")
+    p.add_argument("--thuoc-lo-ban", help='số tấc thước thợ (28) hoặc JSON {"cm": 87.5, "thuoc_tho_cm": 31.2}')
     p.add_argument("--phi-tinh", help='JSON: {"huong": 172, "nam": 2015} hoặc {"huong": 172, "van": 8}; "the": tu_dong|co|khong; "nam_xem": năm muốn xem sao năm')
     a = p.parse_args(argv)
     try:
@@ -1182,6 +1306,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.xem_nha is not None:
             print(json.dumps(xem_nha(json.loads(a.xem_nha)), ensure_ascii=False, indent=1))
+            return 0
+        if a.thuoc_lo_ban is not None:
+            v = a.thuoc_lo_ban.strip()
+            print(json.dumps(thuoc_lo_ban(json.loads(v) if v.startswith("{") else float(v)), ensure_ascii=False, indent=1))
             return 0
         if a.phi_tinh is not None:
             print(json.dumps(phi_tinh(json.loads(a.phi_tinh)), ensure_ascii=False, indent=1))

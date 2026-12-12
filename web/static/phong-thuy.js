@@ -565,7 +565,7 @@ function ptStep3() {
       sel("phong", "Phòng ngủ ở phương", "Chưa biết")),
     h("details", { class: "pt-notes" }, h("summary", {}, "Cách tính phương, thước cửa"),
       h("p", { class: "hint", "data-gloss-scan": "" }, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của KHK. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư."),
-      h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: sách có Thước Lỗ Ban, nhưng không cho độ dài theo đơn vị ngày nay, nên KHK chưa làm phép đo.")),
+      h("p", { class: "hint", "data-gloss-scan": "" }, "Kích thước cửa: Thước Lỗ Ban theo Lỗ Ban Kinh dài 1 thước 4 tấc 4 phân thước thợ, chia 8 cung. Sách không ghi thước thợ dài bao nhiêu cm, nên trang chưa đo bằng cm. Các thước 52,2 cm, 42,9 cm, 38,8 cm đang bán là tục lệ, chưa có sách.")),
     ptPanels("b3", "Phần cần xem", [
       { k: "the_dat", t: "Quanh nhà", n: dat.n, el: dat.el }, { k: "noi_hinh", t: "Trong nhà", n: noi.n, el: noi.el },
       { k: "the_nuoc", t: "Sông, rạch", n: nuoc.n, el: nuoc.el }, { k: "boi", t: "Bồi bổ, giữ mạch", n: boi.n, el: boi.el }], "the_dat").el);

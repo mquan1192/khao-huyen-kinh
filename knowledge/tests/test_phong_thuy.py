@@ -265,3 +265,47 @@ def test_the_nuoc_thuy_long_kinh():
     assert sum(1 for m in x["muc"] if m["nhom"] == "the_nuoc") == 2
     b = P.boi_mach(None, ["phan_cung"])
     assert [m["id"] for m in b["muc"] if m["lien_quan"]] == ["nan_tron"]
+
+
+# ----- Thước Lỗ Ban (slqj, lbk, dttt; 12/12/2026) -----
+def test_thuoc_lo_ban_vi_du_lbk():
+    d = P.load_thuoc_lo_ban()
+    for ex in d["vi_du"]["lbk"]["muc"]:
+        assert P.thuoc_lo_ban(ex["tac"])["cung"]["so"] == ex["cung"], ex
+
+
+def test_thuoc_lo_ban_vi_du_slqj_chi_lech_hai_cho_da_ghi():
+    d = P.load_thuoc_lo_ban()
+    for ex in d["vi_du"]["slqj"]["muc"]:
+        r = P.thuoc_lo_ban(ex["tac"])
+        assert r["ap_bach"]["bach"], ex  # mọi số trong 用尺定法 đều "合白"
+        if "lech" not in ex:
+            assert r["cung"]["so"] == ex["cung"], ex
+    assert sum(1 for ex in d["vi_du"]["slqj"]["muc"] if "lech" in ex) == 2
+
+
+@pytest.mark.parametrize("tac,sao", [(21, "Nhất Bạch"), (28, "Bát Bạch"), (42, "Nhị Hắc"), (43.1, "Tứ Lục"), (10, "Nhất Bạch")])
+def test_thuoc_lo_ban_ap_bach(tac, sao):
+    assert P.thuoc_lo_ban(tac)["ap_bach"]["sao"] == sao
+
+
+def test_thuoc_lo_ban_ranh_gioi_va_mat_sau():
+    assert P.thuoc_lo_ban(1.79)["cung"]["vi"] == "Tài"
+    assert P.thuoc_lo_ban(1.8)["cung"]["vi"] == "Bệnh"
+    assert P.thuoc_lo_ban(14.4)["cung"]["vi"] == "Tài"  # hết một vòng 1 thước 4 tấc 4 phân
+    r = P.thuoc_lo_ban(5)  # 5 tấc: cung 3 Ly, xấu
+    assert r["cung"]["vi"] == "Ly" and r["mat_sau"]["vi"] == "Thiên Họa"
+    assert r["khoang"]["tot_duoi"]["cung"] == "Tài" and r["khoang"]["tot_tren"]["cung"] == "Nghĩa"
+
+
+def test_thuoc_lo_ban_cm_can_thuoc_tho_va_nhan_tuc_le():
+    with pytest.raises(P.PhongThuyError):
+        P.thuoc_lo_ban({"cm": 80})
+    with pytest.raises(P.PhongThuyError):
+        P.thuoc_lo_ban({"cm": 80, "thuoc_tho_cm": 50})
+    with pytest.raises(P.PhongThuyError):
+        P.thuoc_lo_ban(0)
+    r = P.thuoc_lo_ban({"cm": 87, "thuoc_tho_cm": 29.8})
+    assert r["thuoc_nay"]["nhan"] == "Tục lệ, chưa có sách"
+    assert {m["id"]: m["cung"] for m in r["thuoc_nay"]["muc"]}["duong_trach"] == "Tài"
+    assert r["khoang"]["hien_tai"]["tu_cm"] <= 87 <= r["khoang"]["hien_tai"]["den_cm"]
