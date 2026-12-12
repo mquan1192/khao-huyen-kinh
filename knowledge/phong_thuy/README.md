@@ -15,6 +15,7 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - `the_nuoc.yaml`: bảng kiểm thế nước đồng bằng (sông, rạch, kênh quanh nhà), 22 câu của Thủy Long Kinh quyển 671, Quản Thị quyển 663, Táng Kinh Dực quyển 670. Chỉ đếm câu khớp.
 - Huyền Không bổ sung (trong `huyen_khong.yaml`, Thẩm thị quyển 1 và 2): thành môn (hai cung kề cung trước mặt, sơn cùng nguyên với hướng, dùng được khi sơn ứng với số vận bàn là âm), chính thần và linh thần của vận, năm Ngũ Hoàng bay tới phía sau nhà thì kỵ xây sửa, phương Thái Tuế của năm.
 - Thủy pháp, cách cục, sao tháng (thêm 11/12/2026): nước và đất cao theo vận đang xem (sao vượng bàn hướng hợp chỗ thấp có nước, bàn sơn hợp đất cao; so với linh thần, chính thần; Thẩm thị quyển 1 論陰陽零正), toàn cục hợp thập, toàn cục hợp tam ban, thất tinh đả kiếp thật/giả (quyển 1 論七星打劫), sao tháng (Hiệp Kỷ Biện Phương Thư quyển 8 và Thẩm thị quyển 6 cùng phép). Hợp thập, tam ban, đả kiếp khớp 24/24 dòng tóm tắt đầu mỗi sơn ở quyển 4; thành môn khớp 21/24, ba dòng lệch ghi ở `doi_chieu` (`knowledge/tests/data/huyen_khong_tom_tat.json`). Chưa làm: bảng nhập tù của đả kiếp (sách in thành hình, bản gõ mất), thu sơn xuất sát.
+- `thuoc_lo_ban.yaml`: Thước Lỗ Ban theo ba sách (xem mục Quy ước): tám cung, câu thơ từng cung, mặt sau, áp bạch, ví dụ của sách dùng để kiểm, các chỗ sách lệch nhau.
 - `xem_nha` (trong công cụ): gộp người ở, hướng nhà, chỗ cửa, bếp, phòng ngủ, thế đất, trong nhà thành một danh sách điều sách nói tốt, kỵ, tùy lúc, kèm cách sửa. Không cộng điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
@@ -31,6 +32,8 @@ python knowledge/tools/phong_thuy.py --boi-mach ao_moi   # câu sách về bồi
 python knowledge/tools/phong_thuy.py --the-nuoc om_nha,dam_thang   # thế nước đồng bằng theo Thủy Long Kinh
 python knowledge/tools/phong_thuy.py --phi-tinh '{"huong": 0, "nam": 2015, "nam_xem": 2026}'   # thêm thành môn, Ngũ Hoàng và Thái Tuế năm 2026
 python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180, "bep": "艮"}'
+python knowledge/tools/phong_thuy.py --thuoc-lo-ban 28                                   # 2 thước 8 tấc thước thợ: cung Cát, tấc Bát Bạch
+python knowledge/tools/phong_thuy.py --thuoc-lo-ban '{"cm": 87, "thuoc_tho_cm": 29.8}'   # nhập cm thì phải cho độ dài thước thợ
 ```
 
 ## Quy ước
@@ -42,7 +45,13 @@ python knowledge/tools/phong_thuy.py --xem-nha '{"nguoi": ["坎"], "huong": 180,
   - Năm đổi ở Lập Xuân (xkbf, *Ngọc Hạp Ký*; sách nói gián tiếp).
   - Sao năm bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn (xkbf quyển 8, *Ngọc Hạp Ký*).
 - **Vận 20 năm**: theo *Thẩm Thị Huyền Không Học* quyển 4 (玄空浅说) và quyển 5. Chỉ một sách nói thẳng, kết quả ghi rõ là một nguồn.
-- **Thước Lỗ Ban**: chưa làm. Lỗ Ban Kinh (魯班經) chưa có bản chép công khai; các số đo thước ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) và tên cung chưa tìm được sách gốc, các trang mạng ghi khác nhau.
+- **Thước Lỗ Ban** (`thuoc_lo_ban.yaml`, tìm nguồn ngày 12/12/2026): ba sách nói tới thước này là *Sự Lâm Quảng Ký* (slqj, Nam Tống, bản khắc đời Nguyên), *Lỗ Ban Kinh* (lbk, ảnh bản khắc 1750 và 1870 trên Internet Archive, chép tay từ ảnh) và *Dương Trạch Thập Thư* (dttt quyển 676).
+  - Tám cung theo cả ba sách: Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Cát. Câu đầu mục của lbk khắc 凶 thay 義 (KHK coi là lỗi khắc, vì thơ và ví dụ cùng sách đều là 義) và 本 thay 吉 (slqj nói đây là một loại thước khác tên, cùng cung).
+  - Độ dài theo lbk: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân; bảy ví dụ của sách khớp cả bảy. slqj ghi 1 thước 2 tấc thước quan, đơn vị khác. Mặt sau (Quý Nhân tới Tể Tướng) chỉ dttt có, cùng độ dài với mặt trước.
+  - Áp bạch: tấc thứ 1, 6, 8 trong mỗi thước thợ là sao Bạch, tốt (slqj, lbk).
+  - Ba sách không ghi thước thợ dài bao nhiêu cm. Công cụ nhận số tấc thước thợ, hoặc cm kèm độ dài thước thợ người dùng nhập; không tự chọn số cm.
+  - Trên web: nút "Thước cửa" ở bước 3 trang Phong thủy (API `action: thuoc_lo_ban`; không kèm số đo thì trả bảng tám cung). Hai đơn vị là cụm nút cm / Tấc thước thợ; chọn cm thì phải nhập độ dài một thước thợ, trang không điền sẵn.
+  - Các thước đang bán ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) không có trong ba sách: ghi nhãn "Tục lệ, chưa có sách". Thước 38,8 cm (mười chữ Đinh, Hại, Vượng…) chưa tìm được sách cổ nào.
 - **Phi tinh là một phái**: nguyên long, âm dương, sao thế theo riêng *Thẩm Thị Huyền Không Học*. Âm dương 24 sơn khớp *Thiên Ngọc Kinh* ở 10/24 sơn; các phái khác chia khác, KHK không trộn. Ngưỡng 3° dùng sao thế lấy từ lời Thân Thính Thiền chép ở quyển 5.
 - **Thành môn chính ở bốn hướng góc**: sách chỉ nêu ví dụ cho bốn hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ và ghi là suy luận.
 - **Thái Tuế cùng tới (年盘太岁并临)**: ví dụ trong sách chưa đủ rõ để lập phép tính, KHK chỉ nêu phương Thái Tuế.

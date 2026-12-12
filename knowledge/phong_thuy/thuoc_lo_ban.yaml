@@ -1,0 +1,190 @@
+# Thước Lỗ Ban (thước cửa, 門尺 / 魯般尺). Tìm nguồn và đối chiếu ngày 12/12/2026.
+# Kiểm: python knowledge/tools/phong_thuy.py --check ; tính thử: python knowledge/tools/phong_thuy.py --thuoc-lo-ban 28
+#
+# Ba sách có nói về thước này (mã ở nguon.yaml):
+# - slqj: Sự Lâm Quảng Ký (事林廣記), Nam Tống Trần Nguyên Lượng (陳元靚), bản khắc đời Nguyên, Biệt tập quyển 5, mục
+#   魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Bản Wikisource, đọc ngày 12/12/2026.
+# - lbk: Lỗ Ban Kinh (魯班經, tên đủ 工師雕斲正式魯班木經匠家鏡), Minh Ngọ Vinh (午榮) biên, quyển 1, mục 魯般真尺,
+#   魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由. Đọc từ ảnh bản khắc trên Internet Archive (uploader Viên Thông):
+#   bản Càn Long 1750 (1_20260605_20260605_0652, trang PDF 27–30) và bản Đồng Trị 1870 (20260605_20260605_0605, trang
+#   PDF 27–30). Hai bản cùng chữ ở các đoạn trên. Chữ nhận dạng (OCR) của cả hai bản hỏng vì sách khắc dọc, nên câu Hán
+#   dưới đây chép tay từ ảnh.
+# - dttt: Dương Trạch Thập Thư (陽宅十書), Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 676, mục 用門尺法.
+#
+# Quy tắc chọn khi sách lệch: lấy điều nhiều sách cùng ghi; lệch nhiều thì ghi lý do (xem doi_chieu).
+# Số đo bằng cm (52,2 / 42,9 / 38,8) không có trong ba sách: để ở muc thuoc_nay, nhãn "Tục lệ, chưa có sách".
+version: 1
+ngay_xem: '2026-12-12'
+nhan_tuc_le: Tục lệ, chưa có sách
+
+# Độ dài theo sách. Đơn vị của lbk là thước thợ (曲尺, khúc xích): 1 thước = 10 tấc, 1 tấc = 10 phân.
+do_dai:
+  - nguon: lbk
+    han: "按魯般尺乃有曲尺一尺四寸四分，其尺間有八寸，一寸堆曲尺一寸八分"
+    dich: "Thước Lỗ Ban dài bằng 1 thước 4 tấc 4 phân thước thợ, chia 8 tấc (8 cung); mỗi cung bằng 1 tấc 8 phân thước thợ."
+    tong_tac: 14.4
+    cung_tac: 1.8
+  - nguon: slqj
+    han: "其尺也以官尺一尺二寸為準，均分為八寸"
+    dich: "Thước lấy 1 thước 2 tấc thước quan làm chuẩn, chia đều 8 tấc."
+    tong_tac_quan: 12
+  - nguon: slqj
+    han: "又有以官尺一尺一寸而分作長短寸者，但改吉字作本字，其餘並同"
+    dich: "Lại có thước lấy 1 thước 1 tấc thước quan, chia tấc dài ngắn không đều, chỉ đổi chữ Cát thành chữ Bản, còn lại như nhau. Sách nói người nay phần nhiều dùng thước 1 thước 2 tấc."
+    tong_tac_quan: 11
+  - nguon: dttt
+    han: "其尺前面八寸…後面八寸…其實二面互為表裡，吉凶相同"
+    dich: "Mặt trước 8 tấc, mặt sau 8 tấc; hai mặt là trong và ngoài của nhau, tốt xấu như nhau. Sách không ghi thước dài bao nhiêu."
+
+# Cách dùng (cả ba sách cùng ý: đo cửa và đồ dùng cho rơi vào chữ tốt).
+cach_dung:
+  - nguon: slqj
+    han: "用尺之法從財字量起，雖一丈十丈皆不論，但於丈尺之內量取吉寸用之，遇吉星則吉，遇凶星則凶…作門尤宜子細"
+    dich: "Đo từ chữ Tài; dài một trượng hay mười trượng cũng vậy, chỉ lấy phần lẻ rơi vào tấc tốt mà dùng. Làm cửa càng phải kỹ."
+  - nguon: lbk
+    han: "凡人造門用依尺法也"
+    dich: "Người làm cửa thì theo phép thước này."
+  - nguon: dttt
+    han: "非止量門可用，一切床房器物，俱當用此…用法但順字朝上，正算一切門窗通氣之處，縱量橫量，皆合吉星為妙"
+    dich: "Không chỉ đo cửa: giường, phòng, đồ dùng đều nên dùng. Đặt thước chữ quay lên, đo mọi cửa, cửa sổ, chỗ thông khí, đo dọc đo ngang đều nên rơi vào sao tốt."
+  - nguon: dttt
+    han: "權祿吉慶，官祿天祿之類，可用於大門廳舍。子孫橫財俊雅安穩之類，可用於內院住房。智慧聰明之類，可用於書屋。清貴美味，可用於廚竈"
+    dich: "Các phần nhỏ: Quyền lộc, Cát khánh, Quan lộc, Thiên lộc hợp cửa lớn, nhà khách; Tử tôn, Hoạnh tài, Tuấn nhã, An ổn hợp phòng ở phía trong; Trí tuệ, Thông minh hợp phòng sách; Thanh quý, Mỹ vị hợp bếp. Sách không ghi phần nhỏ nào nằm ở đâu trên thước (hình vẽ thước không có trong bản Wikisource)."
+
+# Tám cung mặt trước, theo thứ tự từ đầu thước. tot: true là cung tốt.
+# han_tho: câu thơ của cung đó (lbk: 魯般尺八首; slqj: 魯般尺詩). sao: sao chủ của cung theo slqj (造尺樣範).
+cung:
+  - {so: 1, han: 財, vi: Tài, tot: true, ten_khac: "天門 (slqj)", sao: 貪狼,
+     lbk: "財字臨門仔細詳，外門招得外才良，若在中門常自有，積財須用大門當",
+     slqj: "財門開者便多財，自見金銀日日來，萬事皆和增六畜，家中福祿甚榮哉",
+     nghia: "Có của, tiền vào đều; hợp cửa lớn."}
+  - {so: 2, han: 病, vi: Bệnh, tot: false, ten_khac: "冤門 (slqj)", sao: 破軍,
+     lbk: "病字臨門招疫疾，外門神鬼入中庭，若在中門逢此字，災須輕可免危聲",
+     slqj: "病門開者能招病，婢走奴亡家巳尽，急改向東及向西，庶幾可保妻兒命",
+     nghia: "Sinh bệnh tật. lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."}
+  - {so: 3, han: 離, vi: Ly, tot: false, ten_khac: "凶門 (slqj)", sao: 武曲,
+     lbk: "離字臨門事不祥，仔細排來在甚方，若在外門并中戶，子南父北自分張",
+     slqj: "離門開者主分離，男女潛遊不見歸，夫婦終湏相別去，更兼公事悶依依",
+     nghia: "Chia lìa, người nhà mỗi người một nơi, vợ chồng xa cách."}
+  - {so: 4, han: 義, vi: Nghĩa, tot: true, ten_khac: "宜門 (slqj)", sao: 巨門,
+     lbk: "義字臨門孝順生，一字中字最為真，若在都門招三婦，廊門淫婦戀花聲",
+     slqj: "義門開者出孝義，又主門闌多喜氣，湏信狀元從此來，作事和諧五福備",
+     nghia: "Con cháu hiếu thuận, nhiều việc vui. lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."}
+  - {so: 5, han: 官, vi: Quan, tot: true, ten_khac: "榮門 (slqj)", sao: 文曲,
+     lbk: "官字臨門自要詳，莫教安在大門場，須妨公事親州府，富貴中庭房自昌",
+     slqj: "官門開者喜加官，仕宦逢之乃喜歡，庶人莫用僧尼忌，犯著時時訟事関",
+     nghia: "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong."}
+  - {so: 6, han: 劫, vi: Kiếp, tot: false, ten_khac: "殃門 (slqj)", sao: 廉貞, han_khac: "刼",
+     lbk: "刼字臨門不足誇，家中日日事如麻，更有害門相照看，凶來疊疊禍無差",
+     slqj: "刼門開者恐遭刼，歐打死傷去田業，宅舍多灾妻產亡，更兼公事不寧帖",
+     nghia: "Mất của, bị cướp, tai họa nối nhau."}
+  - {so: 7, han: 害, vi: Hại, tot: false, ten_khac: "衰門 (slqj)", sao: 祿存,
+     lbk: "害字安門用細尋，外人多被外人臨，若在內門多興禍，家財必被賊來侵",
+     slqj: "害門開著招灾害，相閗相歐家道敗，公方重惹為君愁，万万田莊皆典賣",
+     nghia: "Tai họa, trộm cắp, nhà sa sút."}
+  - {so: 8, han: 吉, vi: Cát, tot: true, ten_khac: "安門 (slqj); lbk ghi chữ 本 (Bản) ở câu đầu mục", sao: 輔星,
+     lbk: "吉字臨門最是良，中宮內外一齊強，子孫夫婦皆榮貴，年年月月在蠶桑",
+     slqj: "吉門開者永凶，珍宝錢財是事豊，子息昌榮皆習讀，謀為万事尽亨通",
+     nghia: "Mọi việc tốt, con cháu vinh hiển, tiền của đầy đủ."}
+
+# Mặt sau theo dttt (cùng độ dài, tốt xấu như mặt trước, nên mỗi cung mặt sau nằm đúng chỗ cung mặt trước cùng số).
+mat_sau:
+  nguon: dttt
+  han: "後面八寸，以貴人、天災、天禍、天財、官祿、孤獨、天賊、宰相為序"
+  cung:
+    - {so: 1, han: 貴人, vi: Quý Nhân}
+    - {so: 2, han: 天災, vi: Thiên Tai}
+    - {so: 3, han: 天禍, vi: Thiên Họa}
+    - {so: 4, han: 天財, vi: Thiên Tài}
+    - {so: 5, han: 官祿, vi: Quan Lộc}
+    - {so: 6, han: 孤獨, vi: Cô Độc}
+    - {so: 7, han: 天賊, vi: Thiên Tặc}
+    - {so: 8, han: 宰相, vi: Tể Tướng}
+
+# Áp bạch (壓白): tấc của thước thợ cũng có sao; tấc rơi vào sao Bạch thì tốt, nên số đo vừa hợp chữ tốt trên thước
+# Lỗ Ban vừa hợp tấc Bạch là tốt nhất.
+ap_bach:
+  sao_tac: [Nhất Bạch, Nhị Hắc, Tam Bích, Tứ Lục, Ngũ Hoàng, Lục Bạch, Thất Xích, Bát Bạch, Cửu Tử, Nhất Bạch]
+  cau:
+    - nguon: slqj
+      han: "一白二黑三綠四碧五黃六白七赤八白九紫，皆星之名也。惟有白星最吉。用之法不論丈尺，但以寸為準，遇一寸六寸八寸乃吉。縱合魯般尺，更湏巧筭，參之以白，乃為大吉"
+      dich: "Chín sao theo tấc; chỉ sao Bạch tốt. Không kể trượng, thước, chỉ xem tấc: tấc 1, 6, 8 là tốt. Đã hợp thước Lỗ Ban thì còn nên hợp sao Bạch mới là rất tốt."
+    - nguon: lbk
+      han: "一白惟如六白良，若然八白亦為昌，但將般尺來相湊，吉少凶多必主殃"
+      dich: "Nhất Bạch như Lục Bạch là tốt, Bát Bạch cũng thịnh; nếu chỉ lấy thước Lỗ Ban mà gặp ít tốt nhiều xấu thì có họa. Hình 曲尺之圖 xếp mười tấc: Nhất Bạch… Cửu Tử, tấc thứ mười lại Nhất Bạch."
+    - nguon: lbk
+      han: "曲尺者有十寸，一寸乃十分。凡遇起造經營、開門高低、長短度量，皆在此上，須當湊對魯般尺八寸吉凶相度，則吉多凶少為佳"
+      dich: "Thước thợ có 10 tấc, mỗi tấc 10 phân. Làm nhà, mở cửa, cao thấp dài ngắn đều đo bằng thước này, rồi so với 8 tấc tốt xấu của thước Lỗ Ban, được nhiều tốt ít xấu là hay."
+
+# Ví dụ trong sách, dùng để kiểm phép tính (đơn vị: tấc thước thợ). cung: số cung mặt trước; bach: tấc có sao Bạch.
+vi_du:
+  lbk:
+    han: "假如單扇門小者開二尺一寸，一白，般尺在義上。單扇門開二尺八寸，在八白，般尺合吉上。雙扇門者用四尺三寸一分，合四綠一白，則為本門在吉上。如財門者用四尺三寸八分，合財門吉。大雙扇門用廣五尺六寸六分，合兩白，又在吉上。今時匠人則開門闊四尺二寸，乃為二黑，般尺又在吉上。及五尺六寸者，則吉上二分，加六分正在吉中，為佳也"
+    muc:
+      - {tac: 21, cung: 4, viec: "cửa một cánh nhỏ"}
+      - {tac: 28, cung: 8, viec: "cửa một cánh"}
+      - {tac: 43.1, cung: 8, viec: "cửa hai cánh"}
+      - {tac: 43.8, cung: 1, viec: "cửa Tài"}
+      - {tac: 56.6, cung: 8, viec: "cửa hai cánh lớn (giữa cung Cát)"}
+      - {tac: 42, cung: 8, viec: "thợ đời nay hay mở 4 thước 2"}
+      - {tac: 56, cung: 8, viec: "vừa vào cung Cát 2 phân"}
+  slqj:
+    han: "一寸合白星與財，六寸合白又合義，一尺六寸合白財，二尺一寸合白義，二尺八寸合白吉，三尺六寸合白義，五尺六寸合白吉，七尺一寸合白吉，七尺八寸合白義，八尺八寸合白吉，一丈一寸合白財"
+    muc:
+      - {tac: 1, cung: 1}
+      - {tac: 6, cung: 4}
+      - {tac: 16, cung: 1}
+      - {tac: 21, cung: 4}
+      - {tac: 28, cung: 8}
+      - {tac: 36, cung: 4, lech: "Tính theo cung 1,8 tấc thì 36 tấc rơi đúng ranh giới cuối Nghĩa, đầu Quan."}
+      - {tac: 56, cung: 8}
+      - {tac: 71, cung: 8}
+      - {tac: 78, cung: 4}
+      - {tac: 88, cung: 8, lech: "Tính theo cung 1,8 tấc thì 88 tấc rơi vào Tài (48,9 cung). Có thể sách chép sai hoặc đơn vị tấc khác; chưa rõ."}
+      - {tac: 101, cung: 1}
+
+# Đối chiếu các chỗ sách lệch nhau và lựa chọn của KHK.
+doi_chieu:
+  - chu_de: Tên cung thứ 4
+    chon: 義 (Nghĩa)
+    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
+  - chu_de: Tên cung thứ 8
+    chon: 吉 (Cát), ghi tên khác 本 (Bản)
+    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và bài thơ 吉字 của Lỗ Ban Kinh là 吉. Câu đầu mục của Lỗ Ban Kinh và bài 本門詩 dùng 本; Sự Lâm Quảng Ký nói thước 1 thước 1 tấc 'chỉ đổi chữ Cát thành chữ Bản'. Hai tên cùng chỉ một cung tốt. Thước bán ở Việt Nam hay ghi Bản."
+  - chu_de: Độ dài cả thước
+    chon: "Theo Lỗ Ban Kinh: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân"
+    ly_do: "Lỗ Ban Kinh cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. Sự Lâm Quảng Ký ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của Sự Lâm Quảng Ký cũng khớp phép chia 1 tấc 8 phân thước thợ. Dương Trạch Thập Thư không ghi độ dài."
+  - chu_de: Đổi ra cm
+    chon: "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng"
+    ly_do: "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Suy luận từ dữ liệu hiện có): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
+  - chu_de: Hai mặt thước
+    chon: "Mặt sau Dương Trạch Thập Thư cùng độ dài, cùng tốt xấu với mặt trước"
+    ly_do: "Chỉ Dương Trạch Thập Thư nói mặt sau; Sự Lâm Quảng Ký và Lỗ Ban Kinh chỉ có một mặt 8 chữ."
+
+# Thước khác trong sách, chỉ để tra, KHK không tính.
+thuoc_khac:
+  - id: huyen_nu
+    ten: Thước Huyền Nữ
+    han_ten: 玄女尺
+    nguon: slqj
+    han: "以官尺一尺一寸為準，分作十五寸，亦各有字…其間只有田宅、長命、進益、六合、旺相、玄女六星吉，餘並凶"
+    dich: "Dài 1 thước 1 tấc thước quan, chia 15 phần có chữ; chỉ Điền trạch, Trường mệnh, Tiến ích, Lục hợp, Vượng tướng, Huyền Nữ là tốt. Sách nói người vùng Hồ Nam, Hồ Bắc hay dùng."
+
+# Các thước đang bán ở Việt Nam. Không có trong ba sách trên: nhãn "Tục lệ, chưa có sách". Số đo và tên cung theo cách
+# ghi phổ biến trên mạng Việt Nam ngày 12/12/2026; các trang ghi lệch nhau (ví dụ 52 cm hay 52,2 cm).
+thuoc_nay:
+  - id: thong_thuy
+    cm: 52.2
+    dung: Đo khoảng thông thủy (lòng cửa, cửa sổ, giếng trời)
+    cung: [Quý Nhân, Hiểm Họa, Thiên Tai, Thiên Tài, Nhân Lộc, Cô Độc, Thiên Tặc, Tể Tướng]
+    so_sach: "Tên cung gần với mặt sau của Dương Trạch Thập Thư (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), lệch ở cung 2–3 và cung 5 (Nhân Lộc thay Quan Lộc). Theo Dương Trạch Thập Thư, mặt sau cùng độ dài với mặt trước; sách không có thước riêng dài hơn cho thông thủy."
+  - id: duong_trach
+    cm: 42.9
+    dung: Đo đồ đạc, bếp, khối xây
+    cung: [Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Bản]
+    so_sach: "Tên cung trùng 8 chữ của Lỗ Ban Kinh (câu đầu mục, có chữ 本). Độ dài không có trong sách; gần với mức tính thử ở mục Đổi ra cm nếu thước thợ khoảng 29,8 cm."
+  - id: am_phan
+    cm: 38.8
+    dung: Đo mộ phần, bàn thờ
+    cung: [Đinh, Hại, Vượng, Khổ, Nghĩa, Quan, Tử, Hưng, Thất, Tài]
+    so_sach: "Mười chữ này (丁蘭尺, thước Đinh Lan) không có trong Sự Lâm Quảng Ký, Lỗ Ban Kinh, Dương Trạch Thập Thư. Chưa tìm được sách cổ nói tới."

@@ -115,6 +115,22 @@ nguon:
     url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷
     ghi: Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, KHK chỉ dùng phần lời. Một bản.
 
+  - id: slqj
+    han: 事林廣記
+    vi: Sự Lâm Quảng Ký
+    tac_gia: Nam Tống Trần Nguyên Lượng (陳元靚); bản Wikisource là bản khắc đời Nguyên (新編纂圖增類羣書類要事林廣記)
+    loai: co_thu
+    url: https://zh.wikisource.org/wiki/事林廣記/別集/卷05
+    ghi: Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất KHK tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản.
+  - id: lbk
+    han: 魯班經
+    vi: Lỗ Ban Kinh
+    tac_gia: Minh Ngọ Vinh (午榮) biên, Chương Nghiêm (章嚴) tập, Chu Ngôn (周言) hiệu chính; tên đủ 工師雕斲正式魯班木經匠家鏡
+    loai: co_thu
+    url: https://archive.org/details/1_20260605_20260605_0652
+    url_khac: https://archive.org/details/20260605_20260605_0605
+    ghi: "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); KHK chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
+
 # Sách cần cho Huyền Không mà chưa có bản chép công khai máy lấy được (P0, 28/11/2026). Chưa đọc, chưa trích.
 # Sách còn bản quyền chỉ ghi tên, không tải.
 sach_thieu:

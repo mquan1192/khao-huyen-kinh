@@ -2,12 +2,12 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `b58033ed748e` · State: current
+- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `c250fb72dd25` · State: current
 
 ## Tổng số
 
 - `sources/works.yaml`: 40 bộ KHK đã dùng hoặc đã tìm bản chép.
-- `sources/thu_muc.yaml`: 95 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
+- `sources/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
 ## Số bộ theo môn
@@ -20,7 +20,7 @@
 | Lục Hào (`luc_hao`) | 5 | 1 |
 | Mai Hoa (`mai_hoa`) | 1 | 0 |
 | Sách nền (`nen_tang`) | 0 | 20 |
-| Phong thủy (`phong_thuy`) | 3 | 22 |
+| Phong thủy (`phong_thuy`) | 3 | 23 |
 | Thái Ất (`thai_at`) | 2 | 0 |
 | Thất Chính (`that_chinh`) | 4 | 9 |
 | Trạch Nhật (`trach_nhat`) | 3 | 5 |

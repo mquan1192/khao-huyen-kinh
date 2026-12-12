@@ -48,10 +48,10 @@
  ],
  "doc": {
   "ngay": "2026-12-12",
-  "bo": 100,
+  "bo": 102,
   "toan_bo": 80,
-  "mot_phan": 20,
-  "chua_doc": 35,
+  "mot_phan": 22,
+  "chua_doc": 34,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
@@ -624,7 +624,12 @@
    "ban": null,
    "url": "https://zh.wikipedia.org/wiki/鲁班经",
    "noi": "wp",
-   "doc": null
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 1: 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 論曲尺根由 (chép tay từ ảnh bản khắc 1750 và 1870 trên Internet Archive)"
+   }
   },
   {
    "han": "地理五訣",
@@ -787,6 +792,22 @@
     "chu": 0,
     "phieu": 0,
     "phan": "Quyển 671, phần lời của các hình thế nước"
+   }
+  },
+  {
+   "han": "事林廣記",
+   "vi": "Sự Lâm Quảng Ký",
+   "mon": "phong_thuy",
+   "soan": "Nam Tống Trần Nguyên Lượng (陳元靚); bản khắc đời Nguyên. Loại thư tổng hợp, KHK chỉ dùng mục thước cửa",
+   "lop": "thu_muc",
+   "ban": null,
+   "url": "https://zh.wikisource.org/wiki/事林廣記",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Biệt tập quyển 5: 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法"
    }
   },
   {
