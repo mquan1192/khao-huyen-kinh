@@ -77,7 +77,7 @@ Câu trích lấy nguyên văn từ trường `trich` của phiếu, tra lại �
 
 ### 2.1 Định nghĩa: chính thần là sao đương vận, linh thần là sao đối đãi, đổi theo vận
 
-Đồng ý: **2 sách** (沈氏玄空學, 心眼指要) · Nói khác: **1 sách** (天玉經內傳). 天玉經內傳 định nghĩa cố định theo 24 sơn: địa chi là chính, thiên can và tứ duy là linh, không đổi theo vận.
+Đồng ý: **2 sách** (沈氏玄空學, 心眼指要) · Khác phái, không tính phiếu: **1 sách** (天玉經內傳, tự ghi giải theo song sơn tam hợp; Fable xác nhận 12/12/2026). 天玉經內傳 định nghĩa cố định theo 24 sơn: địa chi là chính, thiên can và tứ duy là linh, không đổi theo vận.
 
 | Câu trích nguyên văn | Sách | Quyển · mục | Đứng về phía | Mã phiếu |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Câu trích lấy nguyên văn từ trường `trich` của phiếu, tra lại �
 
 ### 2.2 Phép dùng: chính thần ở núi, linh thần ở nước ("sơn thượng long thần bất hạ thủy")
 
-Đồng ý: **3 sách** (青囊序, 沈氏玄空學, 天玉經內傳) · Nói khác: **0 sách khác**. Riêng 天玉經內傳 có một câu tự trái với chính nó (xem mục 5).
+Đồng ý: **3 sách** (青囊序, 沈氏玄空學, 天玉經內傳; riêng 天玉經內傳 dùng chữ chính thần, linh thần theo nghĩa can chi, nên phiếu chỉ tính ở phần nhắc lại câu kinh 山上龍神不下水，水裏龍神不上山) · Nói khác: **0 sách khác**. Riêng 天玉經內傳 có một câu tự trái với chính nó (xem mục 5).
 
 | Câu trích nguyên văn | Sách | Quyển · mục | Đứng về phía | Mã phiếu |
 |---|---|---|---|---|

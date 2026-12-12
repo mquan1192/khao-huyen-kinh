@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 8 · Dấu nguồn: `372d845e9de3` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `c53c0ef648c4` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -72,6 +72,15 @@
 - Câu 2 (xác nhận). Hai câu "sao nào đến thủy khẩu" trong 沈氏 (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md:27`)
 - Câu 3 (xác nhận). Số 5 ở cung thành môn, và các lỗi trong bảng 卷四 (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md:41`)
 - Câu 4 (xác nhận). 天玉經內傳 thuộc phái nào (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md:62`)
+
+## Kết quả Fable: thành môn, linh thần (12/12/2026) (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md`)
+
+- Câu 1. Linh thần của vận 5 (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:14`)
+- Câu 2. Hai câu "sao nào đến thủy khẩu" (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:54`)
+- Câu 3. Số 5 ở cung thành môn, và các lỗi trong bảng 卷四 (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:67`)
+- Câu 4. 天玉經內傳 thuộc phái nào (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:98`)
+- Điều kiện và giới hạn (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:111`)
+- Kết luận (`docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md:116`)
 
 ## Huyền Không: thành môn và thủy pháp, đối chiếu phiếu nhiều sách (`docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md`)
 
