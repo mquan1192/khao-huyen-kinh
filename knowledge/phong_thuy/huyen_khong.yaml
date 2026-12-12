@@ -32,6 +32,21 @@ the_quai_sao:
 # đổi ra độ. KHK dùng 3 độ.
 nguong_the_do: 3
 
+# Quyển 1, 論七星打劫: ba cục đả kiếp sách dặn phải để trống một phương (vận, sơn tọa, cung để trống).
+da_kiep_nen_trong:
+  - {van: 3, son: 子, cung: 乾}
+  - {van: 6, son: 子, cung: 震}
+  - {van: 9, son: 酉, cung: 乾}
+
+# Quyển 1, 論七星打劫: các cục đả kiếp sách loại vì phạm phản ngâm, phục ngâm (vận, sơn tọa).
+da_kiep_khong_dung:
+  - {van: 6, son: 巽}
+  - {van: 6, son: 巳}
+  - {van: 9, son: 壬}
+  - {van: 1, son: 丙}
+  - {van: 4, son: 乾}
+  - {van: 4, son: 亥}
+
 # Quyển 2, 論反吟伏吟: vận 5 có bốn cặp sơn hướng chỉ phạm phản ngâm (không suy ra được từ phép ngũ vào giữa).
 phan_ngam_van5: [艮, 坤, 寅, 申]
 
@@ -174,6 +189,12 @@ quy_tac:
     muc: 论阴阳零正
     han: 五黄中前十年寄坤，以八白为零神，后十年寄艮，以二黑为零神也。
     dich: Vận 5 không có phương riêng. Mười năm đầu gửi ở Khôn (Tây Nam), linh thần là Bát Bạch (Đông Bắc); mười năm sau gửi ở Cấn (Đông Bắc), linh thần là Nhị Hắc (Tây Nam).
+  - id: linh_chinh_5_q5
+    ten: Linh thần vận 5, lời quyển 5
+    quyen: 5
+    muc: 零神照神
+    han: 惟五黄主运，须分甲申甲午二旬。上十年以戌丑为正吉零神，午丁为催吉照神；下十年以辰未为正吉零神，子癸为催吉照神。
+    dich: Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. KHK vẫn tính theo quyển 1, phần này chỉ ghi để biết.
   - id: ngu_hoang_tu_tao
     ten: Năm Ngũ Hoàng tới phía sau nhà thì kỵ xây sửa
     quyen: 2
@@ -186,6 +207,79 @@ quy_tac:
     muc: 论选择
     han: 太岁子年在坎、丑寅年在艮、卯年在震、辰巳年在巽、午年在离、未申年在坤、酉年在兑、戌亥年在乾，此为地盘一定之太岁也。
     dich: Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên KHK chỉ nêu phương.
+  - id: thuy_phap
+    ten: Nước ở đâu, đất cao ở đâu
+    quyen: 1
+    muc: 论阴阳零正
+    han: 山上排龙，由山排到本元之旺星为正神，是方要实地高山，水里排龙，由向排到本元之旺星为零神，是方要低洼有水，而零正无差矣。
+    dich: Phương có sao vượng của bàn sơn nên là đất cao, đất đặc. Phương có sao vượng của bàn hướng nên là chỗ thấp, có nước. Sao vượng là sao của vận đang chạy.
+  - id: thuy_phap_dong_nguyen
+    ten: Sao cùng nguyên có nước cũng được
+    quyen: 1
+    muc: 论阴阳零正
+    han: 子山必午向，得五属阴，逆排到向上是一，有水即吉。……余方得二三，谓之同元一气。
+    dich: Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. KHK hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp.
+  - id: thuy_phap_tuong_dac
+    ten: Bàn sao hợp với linh thần, chính thần
+    quyen: 1
+    muc: 论阴阳零正 (王則先 án)
+    han: 是故飞星与零正相得，其力愈雄厚，反之而与零正相背，纵得旺山旺向，而无形中究不免减色耳。
+    dich: Sao vượng của bàn hướng rơi đúng phương linh thần, sao vượng của bàn sơn rơi đúng phương chính thần thì sức càng mạnh. Ngược lại thì dù sơn hướng đều vượng cũng kém đi.
+  - id: thuy_phap_sai
+    ten: Sao vượng của bàn hướng gặp đất cao
+    quyen: 1
+    muc: 论阴阳零正
+    han: 若向中所排一二三之旺星到实地高山，即谓之水里龙神上山，不吉。
+    dich: Sao vượng của bàn hướng mà rơi vào phương có đất cao, nhà cao chắn thì gọi là rồng dưới nước lên núi, không tốt.
+  - id: da_kiep
+    ten: Thất tinh đả kiếp
+    quyen: 1
+    muc: 论七星打劫
+    han: 凡旺星到向者，乾上飞星，与离宫相合，为真打劫。若旺星到向，巽上飞星，与坎宫相合，为假打劫。相合者，即一四七、二五八、三六九之三般卦也。
+    dich: Cả hai sao vượng cùng tới trước mặt nhà. Nếu cung trước mặt thuộc nhóm Ly, Càn, Chấn thì ba cung này hợp thành bộ 1-4-7, 2-5-8, 3-6-9, gọi là đả kiếp thật. Nếu thuộc nhóm Khảm, Tốn, Đoài thì gọi là đả kiếp giả. Đả kiếp là mượn trước khí của vận sau.
+  - id: da_kiep_dung
+    ten: Đả kiếp thật, giả dùng thế nào
+    quyen: 1
+    muc: 论七星打劫
+    han: 凡遇真打劫，葬之自能发福，总须视乾上形势若何而定。假打劫，有时亦可用，惟须视巽上形势若何耳。
+    dich: Gặp đả kiếp thật thì tốt, nhưng còn tùy thế đất phía Tây Bắc (Càn). Đả kiếp giả có lúc dùng được, tùy thế đất phía Đông Nam (Tốn).
+  - id: da_kiep_suc
+    ten: Đả kiếp kém đáo sơn đáo hướng
+    quyen: 1
+    muc: 论七星打劫
+    han: 至打劫法，不过难于卜地时用之，较到山到向已觉不及
+    dich: Đả kiếp chỉ là cách dùng khi khó tìm đất; sức của nó kém cách đáo sơn đáo hướng.
+  - id: da_kiep_tru
+    ten: Cục đả kiếp sách loại ra
+    quyen: 1
+    muc: 论七星打劫
+    han: 内除六运之巽乾、巳亥，九运之壬丙三局犯反吟伏吟不用，三运之午向乾宫宜空，六运之午向震宫宜空，九运之卯向乾宫宜空。……内除一运之丙壬，四运之乾巽、亥巳三局，犯反吟伏吟不用。
+    dich: Cục nào cũng phạm phản ngâm, phục ngâm thì sách không dùng đả kiếp. Ba cục cần một phương để trống mới dùng được.
+  - id: hop_thap
+    ten: Toàn cục hợp thập
+    quyen: 1
+    muc: 论夫妇合十
+    han: 用合十者，皆借戊己之力。气运得此，则触类旁通，运运贞吉矣。
+    dich: Ở cả tám phương, số vận bàn cộng số bàn sơn (hoặc cộng số bàn hướng) đều bằng 10. Sách nói cách này thông được khí các vận, vận nào cũng tốt.
+  - id: tam_ban
+    ten: Toàn cục hợp tam ban
+    quyen: 1
+    muc: 论七星打劫 (江志伊 án)
+    han: 若一局而得一四七、二五八、三六九之三般卦，使三元九运之气皆通，其贞吉当与全局合十等。
+    dich: Ở cả chín ô, ba số (vận bàn, bàn sơn, bàn hướng) hợp thành bộ 1-4-7, 2-5-8 hoặc 3-6-9. Sách nói khí ba nguyên chín vận đều thông, tốt ngang toàn cục hợp thập. Sách ghi thêm rằng các cục tọa Cấn, Khôn, Dần, Thân ở vận 2, 5, 8 cũng phạm phản ngâm, phục ngâm.
+  - id: sao_thang
+    ten: Sao tháng
+    quyen: 8
+    muc: 三元月九星入中宫
+    nguon: xkbf
+    han: 子午卯酉年正月八白，辰戌丑未年正月五黄，寅申巳亥年正月二黑……逐月逆轉亦以其月所值星入中宫順布九宫與年九星同
+    dich: Năm Tý, Ngọ, Mão, Dậu tháng Giêng sao Bát Bạch vào giữa; năm Thìn, Tuất, Sửu, Mùi sao Ngũ Hoàng; năm Dần, Thân, Tỵ, Hợi sao Nhị Hắc. Mỗi tháng sau lùi một sao, rồi bay ra tám phương như sao năm. Tháng tính theo tiết, tháng Giêng bắt đầu từ Lập Xuân.
+  - id: sao_thang_5
+    ten: Tháng Ngũ Hoàng vào giữa
+    quyen: 6
+    muc: 九星吊替 (月替月)
+    han: 盖五黄入中，四面八方此月俱不宜动作也。此名暗建杀，为伏吟，即大月建，犯必损人。
+    dich: Tháng nào Ngũ Hoàng vào giữa thì cả tháng đó tám phương đều không nên động thổ, xây sửa. Thẩm thị chép cùng phép tính sao tháng (四仲之年正月八，四孟二黑却相逢，若问四季如何取，正月黄星逆数通).
 
 # Kết quả đối chiếu (28/11/2026). Dữ liệu bảng ở knowledge/tests/data/; test chạy lại các phép so này.
 doi_chieu:
@@ -194,4 +288,6 @@ doi_chieu:
   - {voi: "Thời hạn (地运) 24 sơn (quyển 4)", ket: "24/24 khớp cách tính theo lúc hướng tinh nhập tù."}
   - {voi: "Phục ngâm (quyển 2)", ket: "Phép ngũ vào giữa đi thuận cho đúng danh sách của sách ở các vận 1–4, 6–9."}
   - {voi: "5 án đầu của 章仲山 (quyển 3)", ket: "5/5 khớp, gồm lời chính 章仲山 ghi 雙二到山 cho mộ 乙山辛向 vận 2."}
+  - {voi: "Lời tóm tắt đầu mỗi sơn của 九運挨星立成圖 (quyển 4, 江志伊 soạn), 24 dòng", ket: "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, KHK tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như KHK (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), KHK tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; KHK tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."}
+  - {voi: "Lời án quyển 4 về số 5 ở cung thành môn (向旁天盘遇五黄…)", ket: "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); KHK lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."}
   - {voi: "天玉經 (tnk)", ket: "「幹維乾艮巽坤壬，陽順星辰輪。支神坎震離兌癸，陰卦逆行取」 khớp âm dương của 10/24 sơn và phép dương thuận âm nghịch."}

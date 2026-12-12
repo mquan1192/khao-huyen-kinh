@@ -407,3 +407,13 @@ details.pt-row > small, details.pt-row > p { display: block; }
 .pt-pt-g li > details > p { margin: 4px 0; }
 .pt-notes p.hint { margin: 10px 0 0; }
 @media print { .pt-kl, .pt-pick, .pt-next { display: none; } .pt-stage-in[hidden], .pt-panel[hidden] { display: grid !important; } }
+
+/* Thủy pháp và sao tháng (bước 4, Huyền Không) */
+.pt-tp .pt-lc-b.hop { box-shadow: 0 0 0 1px var(--gold), 0 0 18px color-mix(in srgb, var(--gold) 28%, transparent); }
+.pt-pt-c { position: relative; }
+.pt-tp-mk { position: absolute; top: 6px; right: 8px; font-size: calc(13px * var(--fs)); font-weight: 700; line-height: 1; color: var(--gold); }
+.pt-tp-mk.cao { color: var(--muted); }
+.pt-thang-box { margin: 22px 0; display: grid; gap: 10px; }
+.pt-thang-box h4 { margin: 0; }
+.pt .pt-thang button { min-width: 44px; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .pt-tp .pt-lc-b.hop { box-shadow: 0 0 0 1px var(--gold); } }
