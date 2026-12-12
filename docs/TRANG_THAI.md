@@ -2,6 +2,23 @@
 
 Cập nhật 12/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn)
+
+- Anh duyệt 12/12/2026 ("Ok duyệt", "ok gộp luôn nha"): đưa một lần PR #134 đến #140 (#136, #137, #140 chỉ sửa tài liệu).
+  - #134: hiệu đính thẻ cổ thư lượt ba, sửa câu dịch 三方殺拱少為奇 (trước dịch ngược nghĩa) và 3 câu Lời sách ở hướng dẫn đọc Tử Vi; bước Nhật chủ của Bát Tự có thêm câu sách.
+  - #135: Huyền Không có nước và đất cao theo vận (dấu ≈ và ▲), hợp thập, tam ban, thất tinh đả kiếp, sao tháng với 13 nút "Cả năm", 1–12; Từ điển thêm 4 mục.
+  - #138: thẻ "Đọc bàn Kỳ Môn theo thứ tự" và nút "Chỉ từng ô theo thứ tự".
+  - #139: Thước Lỗ Ban có nguồn, API `phong-thuy` thêm action `thuoc_lo_ban`, Phong thủy bước 3 có nút "Thước cửa".
+- Kiểm ở máy nhà trên `88aa6dc`: `verify_source` ok trước và sau; pytest 1788 passed, 3 skipped; `artifact/` sạch.
+- Lên máy chủ lúc 11:29: trước đó `/opt/khk/current` là `79aad5a`, `khk-web` active; bản mới 6395 tệp, khớp số tệp Git, không tệp nào cho nhóm hay người khác ghi; cả 18 tệp máy chủ dùng có đổi đều khớp mã băm với repo; `verify_source` ok và nạp `server`, `phong_thuy_api` được; chỉ khởi động lại `khk-web`, journal không có lỗi.
+- Kiểm API sau khi chuyển: `/api/health` 200, `/api/mon` không mã 401. `POST /api/phong-thuy`:
+  - `phi_tinh` hướng 180, năm 2015, xem tháng 3 năm 2026: tiết Thanh Minh, sao Lục Bạch, thủy pháp vận 9, đả kiếp loại `that`.
+  - `thuoc_lo_ban` 28 tấc: cung Cát, mặt sau Tể Tướng, áp bạch Bát Bạch. 87 cm với thước thợ 28,5: cung Tài, mặt sau Quý Nhân, áp bạch Nhất Bạch.
+  - `thuoc_lo_ban` 87 cm thiếu `thuoc_tho_cm`: 422 `TLB_THUOC_THO`. Prompt deploy ghi phải là 400, nhưng 422 mới đúng quy ước ở `web/README.md` (thiếu dữ kiện là 422, 400 là JSON sai), nên giữ bản mới, không quay về.
+- Qua `https://qhome.cloud/khk/`, cả đường trong nhà lẫn đường Cloudflare: `/api/lich-ngay` 200 không cần mã, `/assets/brand/qn-home.svg` 200, 7 tệp `web/static` khớp repo.
+- Trình duyệt (giao diện thật ở `https://qhome.cloud/khk/`, 390 cảm ứng, sáng và tối, cả hai đường; lệnh API do bản `88aa6dc` ở máy nhà trả lời, không dùng mật mã): Thước cửa, nút tháng, dấu ≈ ▲, hợp thập, tam ban, đả kiếp, hướng dẫn đọc Kỳ Môn, Tử Vi, Bát Tự đều đúng; không tràn ngang; console chỉ có hai lỗi CSP đã biết. Câu dịch mới "ba phương ít sao dữ chầu về mới là đẹp" nằm ở thẻ "Dễ hiểu lầm", mục "Chỉ đọc ô Mệnh". Thẻ Hôm nay và thẻ Lịch trên qhome vẫn đúng. Chưa thử: giao diện sau mật mã nối thẳng API thật, điện thoại thật.
+- `/opt/khk/releases` có 15 bản. Bản quay về: `79aad5a`.
+
 ## Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự)
 
 - Anh duyệt 11/12/2026 15:25 ("ok luôn deploy 1 lượt"): đưa một lần cả PR #131 và #132 (PR #130 chỉ sửa tài liệu).
@@ -103,13 +120,19 @@ Cập nhật 12/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
-| Bản | `main` @ `79aad5ac4c02eace2f227ed54977107fd1fc1e4c` (PR #131 Kỳ Môn siêu tiếp + PR #132 đọc theo thứ tự, trên nền `8ccfe93`) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/79aad5ac4c02eace2f227ed54977107fd1fc1e4c` |
-| Đưa lên lúc | 11/12/2026, 16:05. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129, chạy từ 11/12 13:55 tới 16:05), rồi `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` (PR #134 đến #140, trên nền `79aad5a`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` |
+| Đưa lên lúc | 12/12/2026, 11:29. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `79aad5ac4c02eace2f227ed54977107fd1fc1e4c` (PR #131 + #132, chạy từ 11/12 16:05 tới 12/12 11:29), rồi `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129, chạy từ 11/12 13:55 tới 16:05), rồi `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
-Bản `79aad5a` là `8ccfe93` cộng PR #131 và #132. Quay về bản trước, sau khi được duyệt (dashboard không cần đổi):
+Bản `88aa6dc` là `79aad5a` cộng PR #134 đến #140. Quay về bản trước, sau khi được duyệt (dashboard không cần đổi):
+
+```bash
+ln -sfn /opt/khk/releases/79aad5ac4c02eace2f227ed54977107fd1fc1e4c /opt/khk/current && systemctl restart khk-web
+```
+
+Bản `79aad5a` là `8ccfe93` cộng PR #131 và #132. Quay về `8ccfe93` (dashboard không cần đổi):
 
 ```bash
 ln -sfn /opt/khk/releases/8ccfe93dc16006407f843dcfaa3fbf44c8361540 /opt/khk/current && systemctl restart khk-web
@@ -603,7 +626,6 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 | Việc | Ghi chú |
 |---|---|
-| Chờ đưa lên | `main` @ `bde3c15` (PR #134 hiệu đính thẻ cổ thư, #135 Huyền Không thủy pháp và sao tháng, #136 và #137 tài liệu, #138 hướng dẫn đọc Kỳ Môn, #139 Thước Lỗ Ban có nguồn và nút "Thước cửa"), anh duyệt 12/12/2026; prompt `prompt-deploy-sau-pr139.md` (thay bản `pr134`) |
 | KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
 | KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
 | KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
@@ -614,7 +636,7 @@ Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
 Lỗi đã biết, không cần sửa (chủ nhà chọn để nguyên ngày 29/11/2026): khi mở trang chủ hoặc `hom-nay.html` qua Cloudflare, console của mỗi trang có hai lỗi CSP, do CSP chặn đoạn script Cloudflare chèn và `beacon.min.js`. Lỗi CSP khác hai lỗi này thì vẫn phải xem.
 
-PR #134–#136 chờ đưa lên (xem bảng trên). PR #112–#114 đã lên trong bản `c6ea1ff` (02/12/2026, 23:22), cùng bố cục desktop của `d2cfc88` (đã chạy từ 30/11/2026, 22:20). PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
+PR #134–#140 đã lên trong bản `88aa6dc` (12/12/2026, 11:29). PR #112–#114 đã lên trong bản `c6ea1ff` (02/12/2026, 23:22), cùng bố cục desktop của `d2cfc88` (đã chạy từ 30/11/2026, 22:20). PR #110 đã lên trong bản `9baebdb` (29/11/2026, 12:55); PR #107–#108 đã lên trong bản `7615a7e` (29/11/2026, 11:47); PR #106 đã lên trong bản `7f4206e` (29/11/2026, 10:25); PR #103–#104 đã lên trong bản `ec3858a` (29/11/2026, 09:25); PR #102 đã lên trong bản `6a241f3` (28/11/2026, 19:04); PR #99–#100 đã lên trong bản `9d9491d` (28/11/2026, 18:27); PR #98 đã lên trong bản `cb14017` (28/11/2026, 16:32); các PR #86–#95 đã lên trong bản `aa66d89` (28/11/2026, 16:13); các PR #83–#84 đã lên trong bản `7a4c318` (28/11/2026, 11:07); các PR #81–#82 trong bản `8d17bbb` (28/11/2026, 10:34; #81 chỉ có `.claude/` và `kb/`, web không đọc); các PR #75–#79 đã lên trong bản `db40578` (28/11/2026, 08:53; Phong thủy P1 ở #79 mới có dữ liệu và công cụ, web chưa dùng); các PR #72–#73 đã lên trong bản `9318099` (27/11/2026, 16:11); các PR #68–#70 đã lên trong bản `84a7906` (27/11/2026, 06:44); các PR #62–#66 đã lên trong bản `4476364` (27/11/2026, 00:00). Hai thay đổi dưới đây đã lên từ bản `65bd082` (26/11/2026, 12:44):
 
 - Ô "Việc khác…" ở Chọn ngày hiện 23 việc đời thường xếp 6 nhóm; mục cuối "Xem đủ 93 việc theo sách…" mở danh sách đầy đủ kèm chữ Hán (`web/static/chon-ngay.js`, `CN_COMMON`). API không đổi.
 - Phần gấp "Ghi chú nguồn" chỉ in câu giải thích; mã máy nằm ở `title` của dòng và trong JSON (`web/static/app.js`, `warnText`).
