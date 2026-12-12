@@ -88,6 +88,13 @@ const HELP = {
     "Thể là người hỏi, Dụng là việc hỏi. Sách xét Thể và Dụng sinh hay khắc nhau.",
     "Chạm chữ có gạch chấm để xem nghĩa.",
   ]],
+  "ky-mon-kq": ["Cách đọc bàn Kỳ Môn", [
+    "Chín ô là chín cung, xếp theo hướng: Nam ở trên, Bắc ở dưới. Số ở góc ô là số cung.",
+    "Dòng Thiên là can của thiên bàn (bàn xoay theo giờ). Dòng Địa là can của địa bàn (bàn đứng yên).",
+    "Dòng kế là sao, chữ vàng là cửa (môn), tên cạnh tên cung là thần.",
+    "Nhãn Trực phù, Trực sử đánh dấu hai ô sách dặn xem trước.",
+    "Dòng chữ nhỏ cuối ô là tên cách (can trên gặp can dưới). Trang chỉ gọi tên, không nói tốt xấu.",
+  ]],
 };
 // Các môn còn lại là công cụ cho người đã quen.
 const HELP_TOOL = ["Dành cho người đã quen", [
@@ -128,7 +135,7 @@ function docCard(key) {
   const def = HELP_DOC[`${key}-kq`];
   if (!def) return [];
   const run = DOC_TOUR[key];
-  const btn = run ? h("button", { type: "button", class: "small", onclick: () => run($("result"), btn) }, "Chỉ từng bước trên quẻ") : null;
+  const btn = run ? h("button", { type: "button", class: "small", onclick: () => run($("result"), btn) }, DOC_BTN[key]) : null;
   const q = DOC_Q[key];
   return [helpCard(`${key}-doc`, def, h("div", {}, btn ? h("div", { class: "help-actions" }, btn) : null, q ? docQuotes(q) : null), true)];
 }
@@ -357,6 +364,13 @@ const HELP_DOC = {
     "Kế đó xem Quẻ hỗ, phần giữa chừng của việc.",
     "Sau cùng xem Quẻ biến, phần kết của việc.",
   ]],
+  "ky-mon-kq": ["Đọc theo thứ tự nào", [
+    "Xem ô Trực phù và ô Trực sử trước. Ô Trực phù là mình, vì Trực phù luôn đi tới can giờ.",
+    "Xem hai ô ấy có tên cách không (dòng chữ nhỏ cuối ô).",
+    "Rồi tìm ô của việc đang hỏi: hỏi tiền bạc xem ô có Sinh môn, hỏi chức việc xem ô có Khai môn.",
+    "Trong ô ấy xem cửa trước, rồi ba kỳ Ất, Bính, Đinh ở dòng Thiên, rồi tới sao.",
+    "Sau cùng rà các ô còn lại.",
+  ]],
   "luc-hao-kq": ["Đọc theo thứ tự nào", [
     "Đọc tên quẻ chủ và quẻ biến ở trên cùng.",
     "Tìm dòng có chữ Thế và dòng có chữ Ứng. Thế là mình, Ứng là người hoặc việc bên kia.",
@@ -368,6 +382,16 @@ const HELP_DOC = {
 };
 // Câu sách đi kèm thẻ "Đọc theo thứ tự" (thẻ tri thức bt_nguyet_lenh, bt_dai_van trong knowledge/cards.yaml).
 const DOC_Q = {
+  // Kỳ Môn: skills/khk-tam-thuc/references/reading-order.md. 統宗, 寶鑑, 元靈經 là bản chép giản thể trên Wikisource.
+  "ky-mon": [
+    ["先观符使两宫是何格局，有无生克，是否刑墓，然后搜寻其吉凶而详断之", "Trước xem hai cung Trực phù, Trực sử có cách gì, sinh khắc ra sao, có hình, mộ không; sau đó mới tìm điều tốt xấu khác mà đoán kỹ", "Kỳ Môn Độn Giáp Thống Tông, lời chú bài phú cuối sách"],
+    ["正时推占重时位，符为我兮使为配", "Xem theo giờ lập bàn thì trọng ô của giờ: Trực phù là mình, Trực sử là người đi cùng", "Kỳ Môn Độn Giáp Thống Tông"],
+    ["凡占求财，其说不一。分体用以生门主之", "Xem việc cầu tài, các thuyết khác nhau; chia thể dụng thì lấy Sinh môn làm chủ", "Kỳ Môn Độn Giáp Nguyên Linh Kinh"],
+    ["凡占升迁，以开门决之", "Xem việc thăng chức thì lấy Khai môn mà quyết", "Kỳ Môn Độn Giáp Nguyên Linh Kinh"],
+    ["选择以奇门会合为上吉。若有门无奇犹为可用，有奇无门则当另择矣", "Chọn giờ thì kỳ và cửa gặp nhau là tốt nhất. Có cửa không có kỳ vẫn dùng được; có kỳ không có cửa thì nên chọn giờ khác", "Kỳ Môn Bảo Giám, phàm lệ"],
+    ["假令凶宿得奇門，萬事皆凶不堪使", "Giả như sao dữ gặp kỳ và cửa, mọi việc vẫn xấu, không dùng được", "Yên Ba Điếu Tẩu Ca"],
+    ["吉門偶合爾三奇，萬事開三萬事宜。更合從旁加檢點，餘宮不可有微疵", "Cửa tốt gặp ba kỳ thì mọi việc đều nên; lại phải soát các ô bên cạnh, các ô khác không được có vết xấu", "Yên Ba Điếu Tẩu Ca"],
+  ],
   "mai-hoa": [
     ["體卦為主，用卦為事，互卦為事之中應，變卦為事之末應", "Quẻ Thể là chủ, quẻ Dụng là việc; quẻ hỗ ứng vào khoảng giữa của việc, quẻ biến ứng vào lúc cuối", "Mai Hoa Dịch Số"],
     ["用克體不宜，體克用則吉。用生體有進益之喜，體生用有耗失之患。體用比和，謀為吉利", "Dụng khắc Thể thì không nên, Thể khắc Dụng thì tốt. Dụng sinh Thể thì mừng vì được thêm, Thể sinh Dụng thì lo hao mất. Thể Dụng hòa nhau thì mưu việc tốt lành", "Mai Hoa Dịch Số, quyển 2"],
@@ -573,4 +597,28 @@ function maihoaDoc(root, back) {
     [row("Quẻ biến"), `Sau cùng xem Quẻ biến, phần kết của việc: ${val("Quẻ biến")}.`, Q[0]],
   ]);
 }
-const DOC_TOUR = { "mai-hoa": maihoaDoc };
+
+// ---------- Kỳ Môn: chỉ từng ô theo thứ tự ----------
+// Thứ tự theo 奇門遁甲統宗 (符使 trước, rồi mới tìm tốt xấu khác); nội dung từng bước theo 寶鑑, 元靈經, 煙波釣叟歌.
+function kymonDoc(root, back) {
+  const qm = root.querySelector(".qimen");
+  if (!qm) return;
+  const Q = DOC_Q["ky-mon"];
+  const cells = [...qm.querySelectorAll(".cung[data-cung]")];
+  const phu = qm.querySelector(".cung.zhifu"), su = qm.querySelector(".cung.zhishi");
+  const byDoor = (d) => cells.find((c) => c.dataset.door === d);
+  const sinh = byDoor("Sinh"), khai = byDoor("Khai");
+  const ten = (el) => (el ? el.dataset.cung : "");
+  const tags = [phu, su].filter(Boolean).map((c) => c.querySelector(".qm-cach")).filter(Boolean);
+  runTour(root, back, "Đọc bàn Kỳ Môn theo thứ tự", [
+    [[phu, su], `Xem ô Trực phù (${ten(phu)}) và ô Trực sử (${ten(su)}) trước. Trực phù luôn đi tới can giờ, nên ô Trực phù là mình.`, Q[1]],
+    [tags.length ? tags : [phu, su], tags.length ? "Đọc tên cách trong hai ô ấy. Chạm tên cách để xem nghĩa." : "Hai ô ấy không có tên cách nào. Sách dặn xem cách, sinh khắc, hình, mộ ở hai ô này trước.", Q[0]],
+    [[sinh, khai], `Rồi tìm ô của việc đang hỏi. Hỏi tiền bạc xem ô có Sinh môn (${ten(sinh)}), hỏi chức việc xem ô có Khai môn (${ten(khai)}).`, Q[2]],
+    [sinh && sinh.querySelector(".door"), "Trong ô của việc, xem cửa trước. Lấy ô Sinh môn làm ví dụ.", Q[4]],
+    [sinh && sinh.querySelector(".td"), "Rồi xem dòng Thiên có kỳ Ất, Bính hay Đinh không. Có cửa lại có kỳ là tốt nhất; có kỳ mà không có cửa thì sách dặn chọn giờ khác."],
+    [sinh && sinh.querySelector(".qm-sao"), "Sau đó xem sao. Sao dữ như Thiên Bồng, Thiên Nhuế thì dù có kỳ có cửa sách vẫn dặn đừng dùng.", Q[5]],
+    [qm, "Sau cùng rà các ô còn lại. Ô mình dùng đã tốt thì các ô khác cũng không được có vết xấu.", Q[6]],
+  ]);
+}
+const DOC_TOUR = { "mai-hoa": maihoaDoc, "ky-mon": kymonDoc };
+const DOC_BTN = { "mai-hoa": "Chỉ từng bước trên quẻ", "ky-mon": "Chỉ từng ô theo thứ tự" };

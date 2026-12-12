@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 42 điểm trên 30 bộ sách. 8 điểm có sách chép khác nhau; 4 điểm số sách không phân định được, phải quyết bằng suy luận; 6 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 45 điểm trên 32 bộ sách. 9 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 9 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -46,6 +46,9 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Kỳ Môn | [Cung giữa gửi ở đâu (中五寄宮)](#km_trung_ngu) | A: 4 | A | Giữ nguyên |
 | Kỳ Môn | [Cung gốc của chín sao, tám cửa (九星, 八門)](#km_cuu_tinh_bat_mon) | A: 7 | A | Giữ nguyên |
 | Kỳ Môn | [Siêu thần, tiếp khí, đặt nhuận (超神接氣置閏)](#km_sieu_than) | A: 5 | A | Đổi phép tính |
+| Kỳ Môn | [Thứ tự đọc một bàn Kỳ Môn](#km_thu_tu_doc) | A: 2 | A | Thêm mới vào phép tính |
+| Kỳ Môn | [Người hỏi ứng với can nào](#km_minh_la_can_nao) | A: 2, B: 1 | A | Thêm mới vào phép tính |
+| Kỳ Môn | [Cửa và ba kỳ cùng ô](#km_ky_mon_hoi_hop) | A: 2 | A | Thêm mới vào phép tính |
 | Thái Ất | [Thái Ất đi cung (太乙行宮)](#ta_hanh_cung) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Tích niên Thái Ất (太乙積年)](#ta_tich_nien) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)](#ta_thien_muc) | A: 2 | A | Giữ nguyên |
@@ -698,6 +701,52 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, 
 
 **Kết luận (đổi phép tính).** Đối chiếu trên kho sách local ngày 2026-11-26 (tra và đọc văn bản gốc): 6 sách độc lập theo cách chọn, trong đó 5 sách có câu trích ở bảng phiếu trên. Ngày 11/12/2026 chủ dự án chọn dựng theo đa số sách: KHK đổi mặc định từ sách bổ (拆補) sang siêu thần, tiếp khí, đặt nhuận, dựng theo 超神接氣置閏訣 và 超接引例 của 遁甲演義 卷一; sách bổ còn là dị bản, in kèm khi ra cục khác. Trong 1968–2060 (giờ Việt Nam) hai phép khác cục ở 10.716 trên 33.969 ngày (31,5%). Ngưỡng đặt nhuận là lựa chọn của KHK: sách viết 超過九日 và đếm cả ngày phù đầu (ví dụ 丙戌年: phù đầu mồng 1, 芒種 mồng 9), nên KHK đặt nhuận khi cách từ 8 ngày lịch; cách đếm 9 hoặc 10 ngày là dị bản (zhirun_min_days), khác bảng ở 2.700 và 5.130 ngày của 1968–2060, trùng hẳn từ 26/06/2019 tới 11/06/2033. Tiết khí của KHK là định khí (JPL), sách thời Minh dùng bình khí. Độ tin: cao về phép, trung bình về ngưỡng.
 
+<a id="km_thu_tu_doc"></a>
+### Thứ tự đọc một bàn Kỳ Môn
+
+Câu hỏi: Đọc bàn Kỳ Môn bắt đầu từ ô nào, các ô khác xem lúc nào?
+
+Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md; web/static/huong-dan.js (HELP_DOC ky-mon-kq, kymonDoc)`
+
+**Cách A (KHK chọn): Ô Trực phù, Trực sử (hoặc ô đang dùng) trước, rồi mới rà các ô khác.** 2 sách.
+
+- Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗), trang `奇門遁甲統宗`: 「先观符使两宫是何格局，有无生克，是否刑墓，然后搜寻其吉凶而详断之」 Lời chú bài phú cuối sách; bản giản thể.
+- Yên Ba Điếu Tẩu Ca (煙波釣叟歌), trang `煙波釣叟歌`: 「更合從旁加檢點，餘宮不可有微疵」 Ô đang dùng có cửa tốt gặp kỳ rồi mới soát các ô bên cạnh.
+
+**Kết luận (thêm mới vào phép tính).** Tìm trên zh.wikisource ngày 12/12/2026. Chỉ Thống Tông nói thứ tự thành lời; Yên Ba nói cùng chiều (ô chính trước, ô khác sau). Bảo Giám, Nguyên Linh Kinh nói nội dung từng bước và không trái thứ tự này. Không sách nào nói ngược. KHK thêm thẻ Đọc theo thứ tự nào và phần chỉ từng ô cho bàn Kỳ Môn.
+
+<a id="km_minh_la_can_nao"></a>
+### Người hỏi ứng với can nào
+
+Câu hỏi: Khi xem việc theo giờ lập bàn, người hỏi (mình) là can giờ hay can ngày?
+
+Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md (bước 1); web/static/huong-dan.js (kymonDoc)`
+
+**Cách A (KHK chọn): Can giờ trên thiên bàn, tức ô Trực phù.** 2 sách.
+
+- Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗), trang `奇門遁甲統宗`: 「以正时推占，则以局内天上时干为主」 Cùng sách: 「正时推占重时位，符为我兮使为配」.
+- Kỳ Môn Độn Giáp Nguyên Linh Kinh (奇門遁甲元靈經), trang `奇門遁甲元靈經`: 「以时干为本身」 Bài tránh binh, giặc, kiện; các bài khác cũng ghi 时干为自己, 以时干为主.
+
+**Cách B: Can ngày.** 1 sách.
+
+- Kỳ Môn Độn Giáp Nguyên Linh Kinh (奇門遁甲元靈經), trang `奇門遁甲元靈經`: 「以日干为主，日干长生为处家」 Một số bài của cùng sách (xem chỗ ở, thi cử).
+
+**Kết luận (quyết bằng suy luận, thêm mới vào phép tính).** Nguyên Linh Kinh chép cả hai cách tùy bài, nên phiếu không phân định rõ. Trong sách ấy, số bài lấy can giờ nhiều hơn số bài lấy can ngày; Thống Tông chỉ lấy can giờ; Yên Ba dặn Trực phù luôn đi tới can giờ (值符常遣加時干), nên ô Trực phù và ô can giờ là một. KHK theo can giờ.
+
+<a id="km_ky_mon_hoi_hop"></a>
+### Cửa và ba kỳ cùng ô
+
+Câu hỏi: Trong ô của việc, cửa và kỳ cái nào nặng hơn?
+
+Chỗ tính trong KHK: `web/static/huong-dan.js (kymonDoc, bước cửa và bước kỳ)`
+
+**Cách A (KHK chọn): Cửa tốt gặp kỳ là tốt nhất; có cửa không kỳ vẫn dùng; có kỳ không cửa thì chọn giờ khác.** 2 sách.
+
+- Kỳ Môn Bảo Giám (奇門寶鑑), trang `奇门宝鉴御定`: 「选择以奇门会合为上吉。若有门无奇犹为可用，有奇无门则当另择矣」 Phần 凡例; bản giản thể.
+- Yên Ba Điếu Tẩu Ca (煙波釣叟歌), trang `煙波釣叟歌`: 「吉門偶合爾三奇，萬事開三萬事宜」 Chỉ nói vế cửa tốt gặp kỳ là tốt nhất.
+
+**Kết luận (thêm mới vào phép tính).** Tìm trên zh.wikisource ngày 12/12/2026. Hai sách cùng chiều, Bảo Giám nói rõ cửa nặng hơn kỳ. Yên Ba thêm: sao dữ dù gặp kỳ và cửa vẫn không dùng (假令凶宿得奇門，萬事皆凶不堪使). KHK chưa chấm điểm, chỉ đưa vào hướng dẫn đọc.
+
 ## Thái Ất
 
 <a id="ta_hanh_cung"></a>
@@ -834,7 +883,9 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI
 - Hỏa Châu Lâm (火珠林): 3 điểm
 - Lý Hư Trung Mệnh Thư (李虛中命書): 4 điểm
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註): 4 điểm
-- Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗): 6 điểm
+- Kỳ Môn Bảo Giám (奇門寶鑑): 1 điểm
+- Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗): 8 điểm
+- Kỳ Môn Độn Giáp Nguyên Linh Kinh (奇門遁甲元靈經): 1 điểm
 - Tam Mệnh Thông Hội (三命通會): 16 điểm
 - Tam Mệnh Chỉ Mê Phú (三命指迷賦): 4 điểm
 - Thần Phong Thông Khảo (神峰通考): 14 điểm
@@ -847,7 +898,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 17 điểm
 - Tinh Mệnh Tổng Quát (星命總括): 2 điểm
 - Tinh Học Đại Thành (星學大成): 10 điểm
-- Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 2 điểm
+- Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 4 điểm
 - Dương Trạch Thập Thư (陽宅十書): 1 điểm
 - Dịch Lâm Bổ Di (易林補遺): 7 điểm
 - Uyên Hải Tử Bình (淵海子平): 8 điểm

@@ -47,15 +47,15 @@
   }
  ],
  "doc": {
-  "ngay": "2026-11-28",
-  "bo": 98,
+  "ngay": "2026-12-12",
+  "bo": 100,
   "toan_bo": 80,
-  "mot_phan": 18,
+  "mot_phan": 20,
   "chua_doc": 35,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 42
+  "diem": 45
  },
  "sach": [
   {
@@ -968,6 +968,38 @@
     "cach": "toan_bo",
     "chu": 39350,
     "phieu": 331
+   }
+  },
+  {
+   "han": "奇門寶鑑",
+   "vi": "Kỳ Môn Bảo Giám",
+   "mon": "ky_mon",
+   "soan": "Bản chép trên Wikisource mang tên 奇门宝鉴御定, đề 唐 徐道符; chưa rõ người soạn",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/奇门宝鉴御定",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Phần 凡例 (cách cục, vượng suy, kỳ môn hội hợp)"
+   }
+  },
+  {
+   "han": "奇門遁甲元靈經",
+   "vi": "Kỳ Môn Độn Giáp Nguyên Linh Kinh",
+   "mon": "ky_mon",
+   "soan": "Khuyết danh; bản chép ghi 海昌 許松如 đề",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/奇門遁甲元靈經",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Các bài 凡占 về cầu tài, thăng chức, người xem lấy can giờ hay can ngày"
    }
   },
   {

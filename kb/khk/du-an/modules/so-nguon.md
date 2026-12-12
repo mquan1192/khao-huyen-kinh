@@ -2,11 +2,11 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `ebdb5f02aea8` · State: current
+- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `b58033ed748e` · State: current
 
 ## Tổng số
 
-- `sources/works.yaml`: 38 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `sources/works.yaml`: 40 bộ KHK đã dùng hoặc đã tìm bản chép.
 - `sources/thu_muc.yaml`: 95 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | Bát Tự (`bat_tu`) | 13 | 2 |
 | Kinh sử (`kinh_su`) | 0 | 34 |
-| Kỳ Môn (`ky_mon`) | 4 | 1 |
+| Kỳ Môn (`ky_mon`) | 6 | 1 |
 | Lục Hào (`luc_hao`) | 5 | 1 |
 | Mai Hoa (`mai_hoa`) | 1 | 0 |
 | Sách nền (`nen_tang`) | 0 | 20 |
@@ -65,6 +65,8 @@
 | `yilin_buyi` | Dịch Lâm Bổ Di | 易林補遺 | `luc_hao` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `taibai_yinjing` | Thái Bạch Âm Kinh | 太白陰經 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `qimen_tongzong` | Kỳ Môn Độn Giáp Thống Tông | 奇門遁甲統宗 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `qimen_baojian` | Kỳ Môn Bảo Giám | 奇門寶鑑 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `qimen_yuanling` | Kỳ Môn Độn Giáp Nguyên Linh Kinh | 奇門遁甲元靈經 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `taiyi_mishu` | Thái Ất Bí Thư | 太乙秘書 | `thai_at` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `xingming_zongkuo` | Tinh Mệnh Tổng Quát | 星命總括 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `yuanshi` | Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) | 元史 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |

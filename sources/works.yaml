@@ -376,6 +376,28 @@ works:
       - {kind: transcription, site: zh.wikisource, title: "奇門遁甲統宗", url: "https://zh.wikisource.org/wiki/奇門遁甲統宗"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
     note: "Bản chép chữ giản thể. Có phiếu trong sources/doi_chieu.yaml."
+  - id: qimen_baojian
+    han: 奇門寶鑑
+    vi: Kỳ Môn Bảo Giám
+    mon: ky_mon
+    attribution: {text: "Bản chép trên Wikisource mang tên 奇门宝鉴御定, đề 唐 徐道符; chưa rõ người soạn", confidence: uncertain}
+    roadmap: GD6
+    match: [奇門寶鑑, 奇门宝鉴]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "奇门宝鉴御定", url: "https://zh.wikisource.org/wiki/奇门宝鉴御定"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Dùng phần 凡例 cho hướng dẫn đọc bàn Kỳ Môn (skills/khk-tam-thuc/references/reading-order.md)."
+  - id: qimen_yuanling
+    han: 奇門遁甲元靈經
+    vi: Kỳ Môn Độn Giáp Nguyên Linh Kinh
+    mon: ky_mon
+    attribution: {text: "Khuyết danh; bản chép ghi 海昌 許松如 đề", confidence: uncertain}
+    roadmap: GD6
+    match: [奇門遁甲元靈經, 奇门遁甲元灵经]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "奇門遁甲元靈經", url: "https://zh.wikisource.org/wiki/奇門遁甲元靈經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể. Dùng các bài 凡占 (cầu tài, thăng chức) cho bước tìm ô của việc trong hướng dẫn đọc bàn Kỳ Môn."
   - id: taiyi_mishu
     han: 太乙秘書
     vi: Thái Ất Bí Thư
