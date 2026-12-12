@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `c53c0ef648c4` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `cecd5f004390` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -18,19 +18,19 @@
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
 - Tóm tắt (`docs/DOI_CHIEU_SACH.md:11`)
-- Bát Tự (`docs/DOI_CHIEU_SACH.md:58`)
-- Tử Vi (`docs/DOI_CHIEU_SACH.md:389`)
-- Lục Hào (`docs/DOI_CHIEU_SACH.md:417`)
-- Chọn ngày (`docs/DOI_CHIEU_SACH.md:484`)
-- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:593`)
-- Thái Ất (`docs/DOI_CHIEU_SACH.md:701`)
-- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:745`)
-- Hướng nhà (`docs/DOI_CHIEU_SACH.md:781`)
-- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:827`)
-- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:860`)
-- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:867`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:873`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:886`)
+- Bát Tự (`docs/DOI_CHIEU_SACH.md:61`)
+- Tử Vi (`docs/DOI_CHIEU_SACH.md:392`)
+- Lục Hào (`docs/DOI_CHIEU_SACH.md:420`)
+- Chọn ngày (`docs/DOI_CHIEU_SACH.md:487`)
+- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:596`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:750`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:794`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:830`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:876`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:911`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:918`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:924`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:937`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 

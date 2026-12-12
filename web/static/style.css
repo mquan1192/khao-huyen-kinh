@@ -329,6 +329,9 @@ button.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-b
 .qimen .cung-head span { white-space: normal; }
 .qimen .num { position: absolute; right: 12px; top: 10px; font-family: "KHK Serif", Georgia, serif; font-size: calc(15px * var(--fs)); color: var(--faint); }
 .qimen .door { color: var(--gold); font-weight: 600; }
+.qimen .qm-mk { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.qimen .qm-mk span { font-size: calc(12px * var(--fs)); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); }
+.qimen .cung.zhifu, .qimen .cung.zhishi { border-color: var(--gold); }
 /* Bát Trạch: lưới tám phương dùng lại ô Kỳ Môn. */
 .bt-grid .cung { min-height: 120px; align-items: center; justify-content: center; text-align: center; gap: 4px; }
 .bt-grid .bt-dir { font-size: calc(13.5px * var(--fs)); color: var(--muted); letter-spacing: .02em; }
