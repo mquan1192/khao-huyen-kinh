@@ -1,6 +1,15 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 12/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 13/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã
+
+- Anh yêu cầu "tử vi, không cần khóa mật khẩu nữa" và duyệt 13/12/2026. Chỉ đổi cấu hình dịch vụ, mã vẫn là `88aa6dc`.
+- `khk-web.service` có thêm `UnsetEnvironment=KHK_TOKEN` và `KHK_ALLOW_NO_TOKEN=1` (PR #79 của repo `qhome-homepage`). Dòng `KHK_TOKEN` vẫn phải giữ trong `/etc/khk/khk.env`, vì dịch vụ Chứng khoán đọc nó để khóa trang của mình.
+- Từ nay `/api/health` trả `auth_required: false` và mọi `/api/*` chạy không cần mã. Các phép kiểm "401 khi thiếu mã" ở những đợt trước không còn đúng trên máy chủ.
+- Kiểm qua `https://qhome.cloud/khk/`, đường trong nhà và đường Cloudflare: trang vào thẳng, `POST /api/bat-trach` 200, không lỗi JS (Chromium hai đường, WebKit đường trong nhà). Giới hạn 30 lần tính/phút mỗi IP chạy đúng: 36 lần gọi dồn qua Cloudflare được 32 lần rồi 429. Chưa kiểm điện thoại thật.
+- Còn mở: giới hạn tần suất ở Cloudflare cho `/khk/api/` (KHK-03, anh làm trên Cloudflare).
+- Muốn khóa lại: trả unit cũ từ `/opt/homepage/backups/qhome-config/20261213-232759-apps-row/khk-web.service`, `systemctl daemon-reload`, khởi động lại `khk-web`.
 
 ## Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn)
 
