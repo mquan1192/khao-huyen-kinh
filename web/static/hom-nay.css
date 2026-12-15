@@ -33,10 +33,12 @@
 .hn-term-next strong { color: var(--ink); font-weight: 600; }
 .hn-term-next small { font-size: inherit; } /* KA-07: thẻ small mặc định thu còn 11,25px; giữ 13,5px như dòng trên */
 .hn-term-next > span[aria-hidden] { display: none; }
-.hn-orbit { position: relative; height: 3px; margin: 18px 5px 0; border-radius: 2px; background: var(--line); }
-.hn-orbit-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--gold); transition: width .6s ease; }
+/* U-07: tiến độ chạy bằng transform (không tính lại bố cục): --p là phần trăm, cqw là 1% bề ngang thanh. */
+.hn-orbit { --p: 0; position: relative; height: 3px; margin: 18px 5px 0; border-radius: 2px; background: var(--line); container-type: inline-size; }
+.hn-orbit-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--gold); transform-origin: left center; transform: scaleX(calc(max(var(--p), 2) / 100)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
 .hn-orbit-moon { position: absolute; top: 50%; left: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
-  background: var(--gold); border: 2px solid var(--bg); box-sizing: border-box; transition: left .6s ease; }
+  background: var(--gold); border: 2px solid var(--bg); box-sizing: border-box; transform: translateX(calc(var(--p) * 1cqw)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+@supports not (width: 1cqw) { .hn-orbit-moon { transform: none; left: calc(var(--p) * 1%); transition: none; } }
 
 /* Kỳ Môn: tóm tắt một dòng, rồi cửu cung Lạc Thư kẻ ô */
 .hn-chips { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 16px; }
@@ -65,7 +67,7 @@
 /* Mai Hoa */
 .hn-cast { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 46px;
   background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.hn-cast:hover { border-color: var(--gold); background: transparent; color: var(--ink); }
+@media (hover: hover) { .hn-cast:hover { border-color: var(--gold); background: transparent; color: var(--ink); } }
 .hn-cast:disabled { opacity: .55; cursor: wait; }
 .hn-cast[hidden] { display: none; }
 .hn-cast-glyph { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 18px; color: var(--gold); }
@@ -80,7 +82,8 @@
 
 .hn-foot { text-align: center; padding: 16px 0 4px; border-top: 1px solid var(--line-soft); }
 .hn-foot a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
-.hn-foot a:hover { color: var(--ink); text-decoration-color: var(--gold); }
+@media (hover: hover) { .hn-foot a:hover { color: var(--ink); text-decoration-color: var(--gold); } }
+.hn-foot a:focus-visible { color: var(--ink); text-decoration-color: var(--gold); }
 
 @media (max-width: 420px) {
   .hn { padding: 16px 16px 8px; }

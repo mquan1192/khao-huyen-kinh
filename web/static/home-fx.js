@@ -42,4 +42,10 @@
     }, { threshold: 0.6 });
     for (const t of tiles) io.observe(t);
   }
+
+  // U-09: vòng lặp của huy hiệu và sao lấp lánh ở đầu trang chủ dừng khi cuộn khỏi màn hình, chạy lại khi thấy.
+  const hero = document.querySelector(".home-hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { for (const e of es) hero.classList.toggle("fx-paused", !e.isIntersecting); }).observe(hero);
+  }
 })();
