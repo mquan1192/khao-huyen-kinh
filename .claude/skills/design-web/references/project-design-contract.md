@@ -12,6 +12,9 @@ Capture the page type (`app` | `landing`; landing relaxes only the rules in [lan
 
 For an adoption note record: target and scope, approved source/revision, selected principle, parameter mapping, owner decision or delegated choice, preserved behavior, evidence/contrast receipt and rollback where relevant. Do not impose an enterprise publish API, currency model or immutable revisions on an unrelated UI task.
 
+## Supported browsers (one policy line)
+Record one line in the contract: the browser target, for example "Baseline Widely available, plus the customer's oldest browser versions: <list>". A feature released as Baseline Newly available, or missing in one engine of that list, is allowed only as an enhancement with a written fallback (see `oklch()` / `light-dark()` in [light-dark themes](light-dark-themes.md), `:has()` in [layout](layout-responsive.md), `content-visibility` in [performance](performance.md)). Check support data on the day of the work; do not quote it from memory. If the customer's browser list is not known, ask before using a feature that is not Widely available.
+
 ## Evidence labels
 
 VERIFIED requires direct source file/DOM/measurement evidence with scope and revision. A supplied document that calls something VERIFIED remains a **reported VERIFIED claim** until you read the underlying source. DECIDED records an owner decision and its source. RULE records a process policy and the project that owns it. OBSERVED, INFERRED, PROPOSED and UNKNOWN remain useful for research and new designs. A contrast calculation can verify a modeled pair without verifying the deployed application.

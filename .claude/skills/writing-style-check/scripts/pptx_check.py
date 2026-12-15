@@ -5,6 +5,9 @@ Usage:
   python -I -B pptx_check.py <source.pptx> <translated.pptx> --from vi|ja|en --to vi|ja|en
                              [--ea-font <typeface>] [--lang-tag <tag>] [--jp-space consistent|none|space]
                              [--strict] [--json]
+  python -I -B pptx_check.py --text <deck.pptx> [--mode read|balanced|present] [--max-line N] [--max-title N]
+                             [--max-slide N] [--min-chars N] [--strict] [--json]
+  (the second form checks the text of one deck on its own: see "Text mode" below)
 
 Checks (each finding is ERROR or CHECK; CHECK = a person must look):
   SLIDES     ERROR  slide count differs; CHECK a slide is hidden
@@ -28,6 +31,24 @@ Only what is written on each run is read: a font or language inherited from the 
 resolved and counts as "not set". Fields (slide number, date) are skipped.
 Output: the summary line first, then at most --limit finding lines (default 40); the rest: an exact command
 (--full FILE). Never more than 30,000 characters (JSON is cut too, with "truncated" and "next").
+
+Text mode (--text FILE, one deck, no source needed; works on a deck made by hand or by a tool):
+  SIZE         ERROR  body text of a shape (40 characters or more) is under the hard floor (12 pt on a 7.5 in high slide)
+               CHECK  ... under the minimum of --mode (read 13.5 pt, balanced 16.5 pt, present 21 pt on a 7.5 in high
+                      slide; scaled with the slide height). The size is the one PowerPoint shows: the run, else the
+                      shape, layout and master text styles, else the deck default, times the autofit scale.
+  LINELEN      CHECK  a paragraph longer than --max-line (default 110 width units; a Japanese / Chinese character
+                      counts 2, any other character 1) or a title longer than --max-title (default 70)
+  DENSE        CHECK  the body text of one slide is longer than --max-slide (default 600 width units)
+  FIT          CHECK  estimate only: the lines the text needs (average character width, 1.2 line height) are taller
+                      than the box (more than 15 % over). Not read for tables, shapes in a group, no-wrap or auto-grow boxes.
+  PLACEHOLDER  ERROR  sample text left: "Click to add ...", lorem ipsum, "your text here", the Vietnamese / Japanese
+                      forms of these; CHECK  TBD / TODO / XXX / ○○ / {{...}} / a paragraph that is only "Title" or "Text"
+  EMPTY        CHECK  an empty title / text / picture / chart placeholder (it shows a prompt in edit view and nothing
+                      when shown)
+  METADATA     CHECK  the file title is the PowerPoint default (Presentation1, PowerPoint Presentation)
+Judged: slide text and notes (PLACEHOLDER only); not judged: footers, date and slide number, pictures.
+Sizes that cannot be resolved are counted in a note line, never guessed.
 Exit code: 0 = no ERROR (no CHECK either with --strict), 1 = findings, 2 = usage error or unreadable file.
 """
 import argparse
@@ -294,35 +315,351 @@ def check(src_path, tgt_path, args):
     return rep
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="check a translated pptx against its source")
-    ap.add_argument("source")
-    ap.add_argument("translation")
-    ap.add_argument("--from", dest="src", required=True, choices=sorted(LANG_TAGS))
-    ap.add_argument("--to", required=True, choices=sorted(LANG_TAGS))
-    ap.add_argument("--ea-font", help="required East Asian typeface for Japanese runs")
-    ap.add_argument("--lang-tag", help="required run language tag prefix (default ja-JP / vi-VN / en-)")
-    ap.add_argument("--jp-space", choices=("consistent", "none", "space"), default="consistent")
-    ap.add_argument("--strict", action="store_true", help="CHECK findings fail too")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--limit", type=int, default=40, help="finding lines printed (default 40; 0 = all, still capped)")
-    ap.add_argument("--full", metavar="FILE", help="also write the complete report as JSON to a new FILE")
-    args = ap.parse_args(argv)
-    if args.full and os.path.exists(args.full):
-        print("pptx_check: --full %s already exists; nothing was written. Fix: give a new file name" % args.full)
-        return 2
+# ---------------------------------------------------------------------------------------------------------------
+# Text mode: the text of one deck on its own (size, line length, density, fit, sample text left)
+# ---------------------------------------------------------------------------------------------------------------
+EMU_PT = 12700.0
+MODE_MIN_PT = {"read": 13.5, "balanced": 16.5, "present": 21.0}  # body text, slide 7.5 in (540 pt) high
+HARD_FLOOR_PT = 12.0  # same reference height
+REF_HEIGHT_PT = 540.0
+FOOTER_TYPES = ("ftr", "dt", "sldNum", "hdr")
+PH_NEEDS_CONTENT = ("title", "ctrTitle", "subTitle", "body", "obj", "pic", "chart", "tbl", "media", "dgm", "clipArt")
+PLACEHOLDER_ERROR = [re.compile(p, re.IGNORECASE) for p in (
+    r"lorem\s+ipsum", r"dolor\s+sit\s+amet", r"click\s+to\s+(?:edit|add)", r"click\s+here\s+to\s",
+    r"(?:your|insert|add|enter|type)\s+(?:text|title|subtitle|content|heading)\s+here",
+    r"(?:text|title|subtitle|content)\s+(?:goes\s+)?here\b", r"\bsample\s+(?:text|title)\b",
+    r"nh[ấa]p\s+(?:v[àa]o\s+)?(?:đ|d)[ểe]\s+(?:th[êe]m|ch[ỉi]nh)", r"(?:chèn|nhập|thêm)\s+(?:tiêu đề|nội dung|văn bản)\s+(?:vào\s+)?(?:ở|tại)\s+đây",
+    r"(?:nội dung|tiêu đề|văn bản)\s+(?:ở|tại)\s+đây",
+    "(?:クリック|タップ)して(?:タイトル|テキスト|サブタイトル|マスター)", "ここに(?:テキスト|タイトル|内容|文章)を?(?:入力|記入)",
+    "(?:テキスト|タイトル)を入力", "ダミー(?:テキスト|文)?", "サンプル(?:テキスト|文)")]
+PLACEHOLDER_CHECK = [re.compile(p, re.IGNORECASE) for p in (
+    r"\bTBD\b", r"\bTODO\b", r"\bFIXME\b", r"\bX{3,}\b", "[○△□●]{2,}", r"\{\{[^}]*\}\}", r"<<[^>]+>>",
+    r"\[(?:insert|your|tên|name|ここに)[^\]]*\]")]
+LABEL_ONLY = {"title", "subtitle", "text", "heading", "content", "tiêu đề", "tiêu đề slide", "nội dung", "văn bản",
+              "タイトル", "サブタイトル", "テキスト", "見出し", "本文"}
+DEFAULT_TITLES = {"presentation1", "powerpoint presentation", "bản trình bày powerpoint", "プレゼンテーション1",
+                  "powerpoint プレゼンテーション"}
+
+
+def wide(ch):
+    return unicodedata.east_asian_width(ch) in ("W", "F")
+
+
+def units(text):
+    """Width units: a wide (Japanese / Chinese) character counts 2, any other 1."""
+    return sum(2 if wide(c) else 1 for c in text)
+
+
+def text_em(text):
+    """Estimated width in em: wide characters 1.0, others 0.5, a space 0.3."""
+    return sum(1.0 if wide(c) else (0.3 if c == " " else 0.5) for c in text)
+
+
+def ph_kind(ph):
+    t = ph.get("type") if ph is not None else None
+    if t in ("title", "ctrTitle"):
+        return "title"
+    return t if t in FOOTER_TYPES else "body"
+
+
+def lvl_size(style, lvl):
+    if style is None:
+        return None
+    d = style.find("a:lvl%dpPr/a:defRPr" % (lvl + 1), NS)
     try:
-        rep = check(args.source, args.translation, args)
-    except Unreadable as exc:
-        print("pptx_check: cannot read - %s" % exc)
-        return 2
+        return int(d.get("sz")) / 100.0 if d is not None and d.get("sz") else None
+    except ValueError:
+        return None
+
+
+def sp_tree(root):
+    return root.find("p:cSld/p:spTree", NS) if root is not None else None
+
+
+def ph_of(el):
+    return el.find("p:nvSpPr/p:nvPr/p:ph", NS)
+
+
+def find_placeholder(root, ph):
+    """The placeholder of a layout / master that a slide placeholder inherits from (idx first, then type)."""
+    tree = sp_tree(root)
+    if tree is None or ph is None:
+        return None
+    idx, kind = ph.get("idx"), ph_kind(ph)
+    best = None
+    for sp in tree.iter(P + "sp"):
+        cand = ph_of(sp)
+        if cand is None:
+            continue
+        if idx is not None and cand.get("idx") == idx:
+            return sp
+        if best is None and ph_kind(cand) == kind and (idx is None or root.tag.endswith("sldMaster")):
+            best = sp
+    return best
+
+
+def xfrm_pt(sp):
+    x = sp.find("p:spPr/a:xfrm", NS)
+    if x is None:
+        x = sp.find("p:xfrm", NS)
+    if x is None:
+        return None
+    off, ext = x.find("a:off", NS), x.find("a:ext", NS)
+    if off is None or ext is None:
+        return None
+    try:
+        return (int(off.get("x")) / EMU_PT, int(off.get("y")) / EMU_PT, int(ext.get("cx")) / EMU_PT, int(ext.get("cy")) / EMU_PT)
+    except (TypeError, ValueError):
+        return None
+
+
+def read_text_deck(path):
+    try:
+        zf = zipfile.ZipFile(path)
+    except (OSError, zipfile.BadZipFile) as exc:
+        raise Unreadable("%s: not a pptx file (%s)" % (path, exc))
+    with zf:
+        pres = xml(zf, "ppt/presentation.xml")
+        if pres is None:
+            raise Unreadable("%s: no ppt/presentation.xml" % path)
+        size = pres.find("p:sldSz", NS)
+        try:
+            frame = (int(size.get("cx")) / EMU_PT, int(size.get("cy")) / EMU_PT)
+        except (AttributeError, TypeError, ValueError):
+            frame = (960.0, 540.0)
+        prel = rels(zf, "ppt/presentation.xml")
+        cache = {}
+
+        def part_root(name):
+            if name not in cache:
+                cache[name] = xml(zf, name)
+            return cache[name]
+
+        slides = []
+        for sid in pres.findall("p:sldIdLst/p:sldId", NS):
+            part = prel.get(sid.get(R_ID), ("", ""))[1]
+            root = part_root(part)
+            if root is None:
+                continue
+            layout = master = None
+            notes = []
+            for rtype, target in rels(zf, part).values():
+                if rtype.endswith("/slideLayout"):
+                    layout = part_root(target)
+                    for ltype, ltarget in rels(zf, target).values():
+                        if ltype.endswith("/slideMaster"):
+                            master = part_root(ltarget)
+                elif rtype.endswith(NOTES_TYPE):
+                    nroot = part_root(target)
+                    if nroot is not None:
+                        notes = [p for p in paragraphs(nroot) if p[1].strip()]
+            slides.append({"root": root, "layout": layout, "master": master, "notes": notes})
+        core = xml(zf, "docProps/core.xml")
+        title = (core.findtext("dc:title", default="", namespaces=NS) or "").strip() if core is not None else ""
+    return {"frame": frame, "slides": slides, "title": title, "default_style": pres.find("p:defaultTextStyle", NS)}
+
+
+def shape_records(slide, default_style):
+    """The text shapes of a slide: role, box, paragraphs with the size PowerPoint would show."""
+    tree = sp_tree(slide["root"])
+    out = []
+
+    def visit(parent, grouped):
+        for el in parent:
+            if el.tag in (P + "sp", P + "graphicFrame"):
+                out.append(build_record(el, slide, default_style, grouped))
+            elif el.tag == P + "grpSp":
+                visit(el, True)
+
+    if tree is not None:
+        visit(tree, False)
+    return out
+
+
+def build_record(el, slide, default_style, grouped):
+    is_sp = el.tag == P + "sp"
+    nv = el.find("p:nvSpPr" if is_sp else "p:nvGraphicFramePr", NS)
+    c = nv.find("p:cNvPr", NS) if nv is not None else None
+    sid = c.get("id") if c is not None else "?"
+    ph = nv.find("p:nvPr/p:ph", NS) if nv is not None else None
+    role = ph_kind(ph) if ph is not None else "body"
+    if ph is not None and ph.get("type") == "subTitle":
+        role = "subtitle"
+    body = el.find("p:txBody", NS) if is_sp else None
+    lst = body.find("a:lstStyle", NS) if body is not None else None
+    lay = find_placeholder(slide["layout"], ph)
+    mas = find_placeholder(slide["master"], ph)
+    lay_lst = lay.find("p:txBody/a:lstStyle", NS) if lay is not None else None
+    mas_lst = mas.find("p:txBody/a:lstStyle", NS) if mas is not None else None
+    tx = slide["master"].find("p:txStyles", NS) if slide["master"] is not None else None
+    style_name = "titleStyle" if role == "title" else ("bodyStyle" if ph is not None else "otherStyle")
+    style = tx.find("p:" + style_name, NS) if tx is not None else None
+    bpr = body.find("a:bodyPr", NS) if body is not None else None
+    scale, autofit = 1.0, None
+    if bpr is not None:
+        auto = bpr.find("a:normAutofit", NS)
+        if auto is not None:
+            autofit = "norm"
+            try:
+                scale = int(auto.get("fontScale", "100000")) / 100000.0
+            except ValueError:
+                scale = 1.0
+        elif bpr.find("a:spAutoFit", NS) is not None:
+            autofit = "shape"
+    box = xfrm_pt(el) or (xfrm_pt(lay) if lay is not None else None) or (xfrm_pt(mas) if mas is not None else None)
+    rec = {"id": sid, "role": role, "ph": ph is not None, "box": box, "grouped": grouped, "autofit": autofit,
+           "table": not is_sp, "wrap_none": bpr is not None and bpr.get("wrap") == "none", "paras": [], "kind": ph.get("type") if ph is not None else None,
+           "insets": (7.2, 3.6, 7.2, 3.6)}
+    if bpr is not None:
+        try:
+            rec["insets"] = (int(bpr.get("lIns", 91440)) / EMU_PT, int(bpr.get("tIns", 45720)) / EMU_PT,
+                             int(bpr.get("rIns", 91440)) / EMU_PT, int(bpr.get("bIns", 45720)) / EMU_PT)
+        except ValueError:
+            pass
+    for i, par in enumerate(el.iter(A + "p"), 1):
+        ppr = par.find("a:pPr", NS)
+        try:
+            lvl = min(int(ppr.get("lvl", "0")), 8) if ppr is not None else 0
+        except ValueError:
+            lvl = 0
+        runs = []
+        for text, rpr in paragraph_runs(par):
+            if not text.strip():
+                continue
+            sz = None
+            if rpr is not None and rpr.get("sz"):
+                try:
+                    sz = int(rpr.get("sz")) / 100.0
+                except ValueError:
+                    sz = None
+            for src in (lst, lay_lst, mas_lst, style, default_style):
+                if sz is not None:
+                    break
+                sz = lvl_size(src, lvl)
+            runs.append((text, sz * scale if sz is not None else None))
+        text = "".join(t for t, _ in paragraph_runs(par))
+        rec["paras"].append({"no": i, "text": text, "runs": runs, "ppr": ppr, "lvl": lvl})
+    return rec
+
+
+def median_size(rec):
+    """Median size of the characters of a shape (pt), or None when no run has a resolved size."""
+    pairs = sorted((s, len(t)) for p in rec["paras"] for t, s in p["runs"] if s is not None)
+    total = sum(n for _, n in pairs)
+    if not total:
+        return None
+    acc = 0
+    for s, n in pairs:
+        acc += n
+        if acc * 2 >= total:
+            return s
+
+
+def estimate_height(rec):
+    """(needed pt, available pt) for the text of a shape, or None when the box cannot be judged."""
+    if rec["box"] is None or rec["grouped"] or rec["table"] or rec["wrap_none"] or rec["autofit"] == "shape":
+        return None
+    left, top, right, bottom = rec["insets"]
+    width, height = rec["box"][2] - left - right, rec["box"][3] - top - bottom
+    if width <= 0 or height <= 0:
+        return None
+    need = 0.0
+    for p in rec["paras"]:
+        sizes = [s for _, s in p["runs"] if s is not None]
+        size = max(sizes) if sizes else 18.0
+        ppr = p["ppr"]
+        indent, pct, before = 0.0, 1.0, 0.0
+        if ppr is not None:
+            try:
+                indent = int(ppr.get("marL", "0")) / EMU_PT
+                pc = ppr.find("a:lnSpc/a:spcPct", NS)
+                pct = int(pc.get("val")) / 100000.0 if pc is not None else 1.0
+                pt = ppr.find("a:spcBef/a:spcPts", NS)
+                before = int(pt.get("val")) / 100.0 if pt is not None else 0.0
+            except (TypeError, ValueError):
+                pass
+        avail = max(width - indent, size)
+        lines = max(1, -(-int(text_em(p["text"]) * size * 100) // int(avail * 100))) if p["text"].strip() else 1
+        need += lines * size * 1.2 * pct + before
+    return need, height
+
+
+def check_text_deck(path, args):
+    deck = read_text_deck(path)
+    rep = Report()
+    scale = deck["frame"][1] / REF_HEIGHT_PT
+    floor, mode_min = HARD_FLOOR_PT * scale, MODE_MIN_PT[args.mode] * scale
+    unresolved = 0
+    for n, slide in enumerate(deck["slides"], 1):
+        body_units = 0
+        for rec in shape_records(slide, deck["default_style"]):
+            loc = "slide %d shape %s" % (n, rec["id"])
+            full = " ".join(p["text"].strip() for p in rec["paras"] if p["text"].strip())
+            if not full:
+                if rec["ph"] and rec["kind"] in PH_NEEDS_CONTENT:
+                    rep.add("CHECK", "EMPTY", loc, "empty %s placeholder (a prompt shows in edit view, nothing when shown)" % (rec["kind"] or "content"))
+                continue
+            for p in rec["paras"]:
+                text = p["text"].strip()
+                if not text:
+                    continue
+                ploc = "%s para %d" % (loc, p["no"])
+                if any(r.search(text) for r in PLACEHOLDER_ERROR):
+                    rep.add("ERROR", "PLACEHOLDER", ploc, "sample text left: %s" % text[:80])
+                elif any(r.search(text) for r in PLACEHOLDER_CHECK) or text.casefold().rstrip(" :：") in LABEL_ONLY:
+                    rep.add("CHECK", "PLACEHOLDER", ploc, "unfinished or label-only text: %s" % text[:80])
+                if rec["role"] == "footer":
+                    continue
+                limit = args.max_title if rec["role"] == "title" else args.max_line
+                if units(text) > limit:
+                    rep.add("CHECK", "LINELEN", ploc, "%d width units, limit %d (%s): %s" % (
+                        units(text), limit, "title" if rec["role"] == "title" else "paragraph", text[:60]))
+            if rec["role"] == "footer":
+                continue
+            if rec["role"] in ("body", "subtitle"):
+                body_units += sum(units(p["text"].strip()) for p in rec["paras"])
+            if rec["role"] == "body" and units(full) >= args.min_chars:
+                size = median_size(rec)
+                if size is None:
+                    unresolved += 1
+                elif size < floor:
+                    rep.add("ERROR", "SIZE", loc, "body text %.1f pt, hard floor %.1f pt: %s" % (size, floor, full[:50]))
+                elif size < mode_min:
+                    rep.add("CHECK", "SIZE", loc, "body text %.1f pt, minimum for mode %s is %.1f pt: %s" % (size, args.mode, mode_min, full[:50]))
+            est = estimate_height(rec)
+            if est is not None and est[0] > est[1] * 1.15:
+                rep.add("CHECK", "FIT", loc, "estimate: the text needs about %d pt of height, the box has %d pt" % (est[0], est[1]))
+        if body_units > args.max_slide:
+            rep.add("CHECK", "DENSE", "slide %d" % n, "body text %d width units, limit %d" % (body_units, args.max_slide))
+        for p in slide["notes"]:
+            text = p[1].strip()
+            if any(r.search(text) for r in PLACEHOLDER_ERROR):
+                rep.add("ERROR", "PLACEHOLDER", where(n, p[0], notes=True), "sample text left: %s" % text[:80])
+            elif any(r.search(text) for r in PLACEHOLDER_CHECK):
+                rep.add("CHECK", "PLACEHOLDER", where(n, p[0], notes=True), "unfinished text: %s" % text[:80])
+    if deck["title"].casefold() in DEFAULT_TITLES:
+        rep.add("CHECK", "METADATA", "docProps", "title is the PowerPoint default: %s" % deck["title"])
+    info = {"width_in": round(deck["frame"][0] / 72.0, 2), "height_in": round(deck["frame"][1] / 72.0, 2),
+            "mode": args.mode, "min_pt": round(mode_min, 1), "floor_pt": round(floor, 1), "unresolved": unresolved}
+    return rep, info
+
+
+def frame_name(width, height):
+    ratio = width / height if height else 0
+    for label, value in (("16:9", 16 / 9.0), ("16:10", 1.6), ("4:3", 4 / 3.0)):
+        if abs(ratio - value) < 0.02:
+            return label
+    return "ratio %.2f" % ratio
+
+
+def emit(rep, args, rest, header_lines, extra):
+    """Print the report (text or JSON) under the output contract; return (errors, checks)."""
     errors, checks = rep.count("ERROR"), rep.count("CHECK")
-    full = {"findings": rep.items, "errors": errors, "checks": checks, "overflow": "not checked"}
+    full = dict({"findings": rep.items, "errors": errors, "checks": checks}, **extra)
     if args.full:
         with open(args.full, "w", encoding="utf-8") as handle:
             json.dump(full, handle, ensure_ascii=False, indent=1)
-    rest = args.full or "python -I -B pptx_check.py %s %s --from %s --to %s --full pptx.json" % (
-        args.source, args.translation, args.src, args.to)
+    rest = args.full or rest
     if args.json:
         data = dict(full, truncated=False, next=None)
         text = json.dumps(data, ensure_ascii=False, indent=1)
@@ -333,16 +670,69 @@ def main(argv=None):
         print(text)
     else:
         print("pptx_check: %d error(s), %d check(s)" % (errors, checks))
-        print(OVERFLOW_LINE)
-        size, shown = 200, 0
+        for line in header_lines:
+            print(line)
+        size, shown = 200 + sum(len(l) + 1 for l in header_lines), 0
         for i in rep.items if args.limit <= 0 else rep.items[:args.limit]:
-            line = "%-5s %-9s %s: %s" % (i["level"], i["code"], i["where"], i["message"])
+            line = "%-5s %-11s %s: %s" % (i["level"], i["code"], i["where"], i["message"])
             if size + len(line) + 200 > OUTPUT_CAP:
                 break
             print(line)
             size, shown = size + len(line) + 1, shown + 1
         if shown < len(rep.items):
             print("... %d more line(s). All of them: %s" % (len(rep.items) - shown, rest))
+    return errors, checks
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="check a translated pptx against its source (or, with --text, the text of one deck)")
+    ap.add_argument("files", nargs="*", metavar="FILE", help="<source.pptx> <translation.pptx> (not with --text)")
+    ap.add_argument("--from", dest="src", choices=sorted(LANG_TAGS))
+    ap.add_argument("--to", choices=sorted(LANG_TAGS))
+    ap.add_argument("--ea-font", help="required East Asian typeface for Japanese runs")
+    ap.add_argument("--lang-tag", help="required run language tag prefix (default ja-JP / vi-VN / en-)")
+    ap.add_argument("--jp-space", choices=("consistent", "none", "space"), default="consistent")
+    ap.add_argument("--text", metavar="DECK", help="text mode: check the text of this one deck (size, line length, density, sample text)")
+    ap.add_argument("--mode", choices=sorted(MODE_MIN_PT), default="balanced", help="text mode: reading distance, sets the body size minimum")
+    ap.add_argument("--max-line", type=int, default=110, help="text mode: longest paragraph, in width units (default 110)")
+    ap.add_argument("--max-title", type=int, default=70, help="text mode: longest title, in width units (default 70)")
+    ap.add_argument("--max-slide", type=int, default=600, help="text mode: most body text on one slide, in width units (default 600)")
+    ap.add_argument("--min-chars", type=int, default=40, help="text mode: shapes with fewer width units are not judged for size (default 40)")
+    ap.add_argument("--strict", action="store_true", help="CHECK findings fail too")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--limit", type=int, default=40, help="finding lines printed (default 40; 0 = all, still capped)")
+    ap.add_argument("--full", metavar="FILE", help="also write the complete report as JSON to a new FILE")
+    args = ap.parse_args(argv)
+    if args.text:
+        if args.files or args.src or args.to:
+            ap.error("--text takes one deck and no source / --from / --to")
+    elif len(args.files) != 2 or not args.src or not args.to:
+        ap.error("give <source.pptx> <translation.pptx> --from .. --to .., or --text <deck.pptx>")
+    if args.full and os.path.exists(args.full):
+        print("pptx_check: --full %s already exists; nothing was written. Fix: give a new file name" % args.full)
+        return 2
+    try:
+        if args.text:
+            rep, info = check_text_deck(args.text, args)
+        else:
+            args.source, args.translation = args.files
+            rep = check(args.source, args.translation, args)
+    except Unreadable as exc:
+        print("pptx_check: cannot read - %s" % exc)
+        return 2
+    if args.text:
+        header = ["frame: %.2f x %.2f in (%s), mode %s: body text at least %.1f pt, hard floor %.1f pt" % (
+            info["width_in"], info["height_in"], frame_name(info["width_in"], info["height_in"]), info["mode"],
+            info["min_pt"], info["floor_pt"]),
+            "FIT: estimate only (box size, font size, average character width); look at rendered slides for real overflow"]
+        if info["unresolved"]:
+            header.append("SIZE: %d shape(s) with no resolvable font size were not judged" % info["unresolved"])
+        rest = "python -I -B pptx_check.py --text %s --full pptx.json" % args.text
+        errors, checks = emit(rep, args, rest, header, {"overflow": "estimated", "frame": info})
+    else:
+        rest = "python -I -B pptx_check.py %s %s --from %s --to %s --full pptx.json" % (
+            args.source, args.translation, args.src, args.to)
+        errors, checks = emit(rep, args, rest, [OVERFLOW_LINE], {"overflow": "not checked"})
     return 1 if errors or (args.strict and checks) else 0
 
 

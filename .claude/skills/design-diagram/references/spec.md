@@ -37,16 +37,16 @@ Shapes per type (first = default):
 
 ### Tones
 
-Each tone is a light fill, a dark border and a dark text colour; the text / fill contrast of every tone is at least 4.5:1 (WCAG AA, checked by the script's tests). The names are neutral so any tool can map its own groups onto them. The ai-skills plugin colours:
+Each tone is a light fill, a dark border and a dark text colour; the text / fill contrast of every tone is at least 4.5:1 (WCAG AA, checked by the script's tests). The names are neutral so any tool can map its own groups onto them. The Q Kit plugin colours:
 
 | Tone | Plugin |
 |---|---|
-| `blue` | `kb` |
-| `green` | `flow` |
-| `purple` | `writing-style` |
-| `amber` | `design` |
-| `rose` | `review` |
-| `teal` | `code` |
+| `blue` | `q-kb` |
+| `green` | `q-flow` |
+| `purple` | `q-write` |
+| `amber` | `q-design` |
+| `rose` | `q-review` |
+| `teal` | `q-code` |
 
 SVG and `.drawio` use the tone colours. In Mermaid (`flow`, `block`, `state`) a node with a tone gets a `classDef tone_<name>` and a `class` line; a `sequence` diagram has no per-participant colour in Mermaid, so the tone appears only in SVG and `.drawio`. The viewer draws the Mermaid colours; they are not checked here.
 

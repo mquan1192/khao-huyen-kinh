@@ -2,7 +2,7 @@
 
 # kb-index: run and explain the KB index tool
 
-A skill of the `kb` plugin, version 2.1.0. Paths in this README are relative to the plugin folder (`plugins/kb/`) unless they are said to be in the project.
+A skill of the `kb` plugin, version 2.1.0. Paths in this README are relative to the plugin folder (`plugins/q-kb/`) unless they are said to be in the project.
 
 ## 1. What it does, when to use it
 
@@ -25,7 +25,7 @@ Trigger examples (from `evals/index.triggers.json`):
 
 | Install type | Command |
 |---|---|
-| Plugin | `/kb:index [status \| update \| verify \| impact <node> \| related <node> \| doctor]` |
+| Plugin | `/q-kb:index [status \| update \| verify \| impact <node> \| related <node> \| doctor]` |
 | Folder install | `/kb-index …` (skill in `.claude/skills/kb-index/`) |
 
 Claude also calls the skill by itself when a request matches its description (the skill has no `disable-model-invocation`).
@@ -90,8 +90,8 @@ Needs: Claude Code; Python 3.10+ with SQLite FTS5 (the python.org build has it);
 
 **The `kb` plugin alone** (this skill is not installed on its own; it comes with the plugin):
 1. `/plugin marketplace add <bundle folder>` (the unzipped `ai-skills-v2.1.0.zip`; from GitHub: `mquan1192/ai-skills`)
-2. `/plugin install kb@ai-skills`
-3. Open a new session in the project folder and type `/kb:update <project>/<part>`. The first time, the skill dry-runs the installer `setup/install.py --target . --init-data` and writes only after you agree. The installer puts `qkb.py` into `.qkb/engine/`.
+2. `/plugin install q-kb@qkit`
+3. Open a new session in the project folder and type `/q-kb:update <project>/<part>`. The first time, the skill dry-runs the installer `setup/install.py --target . --init-data` and writes only after you agree. The installer puts `qkb.py` into `.qkb/engine/`.
 
 **Folder install** (machines without plugins): from the downloaded plugin, `python setup/install.py --target <project>` (dry run), add `--apply` to write. The skill goes to `.claude/skills/kb-index/`.
 
@@ -138,9 +138,9 @@ Fixed: `network_enabled` false, `auto_modify_docs` false, `semantic_mode` `appro
 
 ### Tests
 
-From the plugin folder `plugins/kb/`:
+From the plugin folder `plugins/q-kb/`:
 - `python -I -B tests/run_tests.py` runs the skill, hook, installer and engine tests (`tests/engine/test_*.py`); `--quick` leaves out the engine tests. A skipped test prints `[SKIP] <reason>`.
 - `python -I -B tests/red_proof.py`: makes deliberately broken copies of the plugin; the tests must FAIL on them and PASS on the real plugin.
 - `tests/engine/run_benchmark_fixture.py`: retrieval measurement on a sample corpus in a temporary folder (`--output` saves the numbers).
 
-From the repository root: `python tools/check.py` (every repository check), `python tools/budget_check.py --plugin plugins/kb` (context budget).
+From the repository root: `python tools/check.py` (every repository check), `python tools/budget_check.py --plugin plugins/q-kb` (context budget).

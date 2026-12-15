@@ -10,7 +10,7 @@ Rules:
   - Every number comes from the given file. The tool never fills, smooths or invents a value: an empty or
     non-numeric cell stops it with the row number (--allow-gaps: an empty cell is left as a gap and the note says so).
   - Each chart carries a source note (file, sheet, columns, date made). --source replaces the default text.
-  - .svg (default) -> drawn by svg_chart.py of the sibling report skill (report/ or design-report/). Types: bar, line, stacked, compare (clustered
+  - .svg (default) -> drawn by svg_chart.py of the sibling print skill (print/ or design-print/). Types: bar, line, stacked, compare (clustered
     bars, two or more --y columns), kpi (line plus a dashed target line from the --target column). Standard library
     only; a .xlsx data file needs openpyxl to be read (without it: save the sheet as CSV UTF-8).
   - .xlsx -> native Excel chart, only when openpyxl is installed: sheet "Data" (the used columns, copied) + sheet
@@ -33,8 +33,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.dirname(os.path.dirname(HERE))
-# the sibling report skill: "report" in a plugin install, "design-report" in a folder install (.claude/skills/design-*)
-SVG_CHART_CANDIDATES = [os.path.join(SKILLS, d, 'scripts', 'svg_chart.py') for d in ('report', 'design-report')]
+# the sibling print skill: "print" in a plugin install, "design-print" in a folder install (.claude/skills/design-*)
+SVG_CHART_CANDIDATES = [os.path.join(SKILLS, d, 'scripts', 'svg_chart.py') for d in ('print', 'design-print')]
 LATIN, EAST = 'Segoe UI', 'Yu Gothic UI'
 PALETTE = ['2A78D6', 'EB6834', '1C9E77', '7A5AC8', 'D4A017', '6E7471', 'C2185B', '0E6B66']
 SIZES = {'word': (16.0, 9.0), 'ppt': (33.87, 19.05), 'excel': (15.0, 9.0), 'a4': (17.0, 11.0)}   # cm
@@ -313,7 +313,7 @@ def write_xlsx(m, out, size):
 def load_svg_chart():
     found = [p for p in SVG_CHART_CANDIDATES if os.path.isfile(p)]
     if not found:
-        raise InputError('svg_chart.py not found in the report skill next to this one (looked in %s): the design plugin is incomplete'
+        raise InputError('svg_chart.py not found in the print skill next to this one (looked in %s): the design plugin is incomplete'
                          % ', '.join(os.path.dirname(os.path.dirname(p)) for p in SVG_CHART_CANDIDATES))
     spec = importlib.util.spec_from_file_location('svg_chart_lib', found[0])
     mod = importlib.util.module_from_spec(spec)

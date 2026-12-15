@@ -16,9 +16,16 @@ What it reads (per line, after Unicode NFKC, so full-width digits count):
           ja 千 / 万 / 百万 / 千万 / 億 (so "1,35 triệu" = "1.35 million" = "135万")
 Not read: numbers written as words (ba, three, 三), Roman numerals, sums such as 1億2000万.
 
+Mode summary also checks, in the output only (a summary, minutes, a comparison):
+  file    a file name or path with a known extension (spec_v2.pdf, docs/plan.md): must occur in the source text
+  quote   text in quotes "…" “…” 「…」 『…』 (8 characters or more) or in `backticks`: must occur in the source
+          text, spaces ignored; only when source and output have the same language
+  An ADDED number that is a source number rounded (to 2 or more significant digits or to whole units), or
+  the same value ×/÷ 100 or 1000 (unit change: % or ms -> s), is a hint, not an error.
+
 Levels:
   MISSING  in the source, not in the output: error (mode keep), hint (mode summary)
-  ADDED    in the output, not in the source: error in both modes
+  ADDED    in the output, not in the source: error in both modes (file, quote: mode summary only)
   A whole number from 0 to 10 is a hint only (often written as a word or a list number).
   --strict: hints fail too.
 
@@ -50,6 +57,7 @@ MSG = {
         "hint_added": "hint ADDED {kind} \"{text}\" (output line {line}{more}): {why}",
         "why_small": "small number, may be written as a word or a list number; check by eye",
         "why_summary": "mode summary: a summary may drop it; check that it is not important",
+        "why_rounded": "near source number {near} (rounded or unit changed?); check that the value is right",
         "more_lines": ", {n} times",
         "rest": "... {n} more line(s). All of them: {cmd}",
         "err_read": "fact_check: cannot read {path}: {why}. Fix: give a UTF-8 text file (.md, .txt, .csv)",
@@ -66,6 +74,7 @@ MSG = {
         "hint_added": "gợi ý THÊM {kind} \"{text}\" (bản ra dòng {line}{more}): {why}",
         "why_small": "số nhỏ, có thể viết bằng chữ hoặc là số thứ tự; xem bằng mắt",
         "why_summary": "chế độ summary: bản tóm tắt được bỏ; kiểm xem có quan trọng không",
+        "why_rounded": "gần số nguồn {near} (làm tròn hay đổi đơn vị?); kiểm lại giá trị",
         "more_lines": ", {n} lần",
         "rest": "... còn {n} dòng. Xem hết: {cmd}",
         "err_read": "fact_check: không đọc được {path}: {why}. Sửa: dùng file văn bản UTF-8 (.md, .txt, .csv)",
@@ -75,8 +84,8 @@ MSG = {
         "full_written": "báo cáo đầy đủ: {path}",
     },
 }
-KIND = {"en": {"number": "number", "date": "date", "time": "time", "id": "ID"},
-        "vi": {"number": "số", "date": "ngày", "time": "giờ", "id": "mã"}}
+KIND = {"en": {"number": "number", "date": "date", "time": "time", "id": "ID", "file": "file", "quote": "quote"},
+        "vi": {"number": "số", "date": "ngày", "time": "giờ", "id": "mã", "file": "tên file", "quote": "trích dẫn"}}
 
 # ---- scale words ----
 SCALE = {
@@ -290,8 +299,60 @@ def extract(text, lang, ignore=()):
     return facts
 
 
+# ---- mode summary: file names and quotes of the output must occur in the source ----
+FILE_EXT = ("md txt csv tsv json jsonl yaml yml xml html htm css js ts py ps1 psm1 sh bat cmd ini cfg toml sql log "
+            "docx doc xlsx xls xlsm pptx ppt pdf zip png jpg jpeg gif svg drawio c cpp h hpp cs java go rs").split()
+FILE_RX = re.compile(r"(?<![\w./\\-])(?:[\w.-]+[/\\])*[\w][\w.-]*\.(?:%s)(?![\w])" % "|".join(FILE_EXT), re.IGNORECASE)
+QUOTE_RX = re.compile(r"\"([^\"\n]{8,}?)\"|“([^”\n]{8,}?)”|「([^」\n]{8,}?)」|『([^』\n]{8,}?)』|`([^`\n]{2,}?)`")
+
+
+def _flat(text):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text)).lower()
+
+
+def claims(out_text, src_text, quotes=True, ignore=()):
+    """ADDED items for file names / quotes of the output that the source text lacks (mode summary)."""
+    src = _flat(src_text)
+    seen, items = {}, []
+    for lineno, raw in enumerate(out_text.splitlines(), 1):
+        line = unicodedata.normalize("NFKC", raw)
+        found = [("file", m.group(0)) for m in FILE_RX.finditer(line)]
+        if quotes:
+            found += [("quote", next(g for g in m.groups() if g is not None)) for m in QUOTE_RX.finditer(line)]
+        for kind, text in found:
+            text = text.strip()
+            if not text or _flat(text) in src or any(rx.search(text) for rx in ignore):
+                continue
+            ident = (kind, text)
+            if ident in seen:
+                seen[ident]["count"] += 1
+                continue
+            seen[ident] = {"kind": kind, "text": text, "keys": [kind + ":" + text], "line": lineno, "small": False,
+                           "type": "added", "level": "error", "why": None, "count": 1}
+            items.append(seen[ident])
+    return items
+
+
+def _near(value, src_values):
+    """A source number this value may be a rounded or unit-changed form of (a hint, not an error), else None."""
+    def same(x, y):
+        return abs(x - y) <= 1e-9 * max(1.0, abs(x), abs(y))
+    for src in src_values:
+        if src == 0 or same(value, src):
+            continue
+        for v in (value, value * 100, value / 100, value * 1000, value / 1000):
+            if same(v, src):
+                return src                                    # same value, other unit (% <-> share, ms <-> s)
+            if any(same(v, round(src, k)) for k in range(4)):
+                return src                                    # rounded to 0-3 decimals
+            if any(same(v, float("%.*g" % (n, src))) for n in range(2, 7)):
+                return src                                    # rounded to 2-6 significant digits
+    return None
+
+
 def compare(src_facts, out_facts, mode="keep", strict=False):
     src_keys = {k for f in src_facts for k in f["keys"]}
+    src_numbers = sorted({float(k.split(":", 1)[1]) for f in src_facts for k in f["keys"] if k.startswith("number:")})
     out_keys = {k for f in out_facts for k in f["keys"]}
 
     def group(facts, other, label):
@@ -309,6 +370,11 @@ def compare(src_facts, out_facts, mode="keep", strict=False):
                 level, why = "hint", "why_small"
             elif label == "missing" and mode == "summary":
                 level, why = "hint", "why_summary"
+            elif label == "added" and mode == "summary" and f["kind"] == "number":
+                near = _near(float(f["keys"][0].split(":", 1)[1]), src_numbers)
+                if near is not None:
+                    level, why = "hint", "why_rounded"
+                    f = dict(f, near=fmt(near))
             if strict and level == "hint":
                 level = "error"
             seen[ident] = dict(f, type=label, level=level, why=why, count=1)
@@ -324,7 +390,7 @@ def render(item, ui):
     more = t["more_lines"].format(n=item["count"]) if item["count"] > 1 else ""
     args = dict(kind=KIND[ui][item["kind"]], text=item["text"], line=item["line"], more=more)
     if item["level"] == "hint" and item["why"]:
-        return t["hint_" + item["type"]].format(why=t[item["why"]], **args)
+        return t["hint_" + item["type"]].format(why=t[item["why"]].format(near=item.get("near", "")), **args)
     return t[item["type"]].format(**args)
 
 
@@ -362,7 +428,8 @@ def main(argv=None):
     ap.add_argument("--to", dest="out_lang", choices=("auto",) + LANGS, default="auto",
                     help="language of the output (default: detected)")
     ap.add_argument("--mode", choices=("keep", "summary"), default="keep",
-                    help="keep: every fact must stay (edit, translate); summary: facts may be dropped, none added")
+                    help="keep: every fact must stay (edit, translate); summary: facts may be dropped, none added; "
+                         "file names and quotes of the output must be in the source")
     ap.add_argument("--strict", action="store_true", help="hints fail too")
     ap.add_argument("--ignore", action="append", metavar="REGEX", help="skip facts whose text matches (repeatable)")
     ap.add_argument("--limit", type=int, default=30, help="item lines printed (default 30; 0 = all, still capped)")
@@ -388,6 +455,11 @@ def main(argv=None):
     ol = args.out_lang if args.out_lang != "auto" else detect(out_text)
     src_facts, out_facts = extract(src_text, sl, ignore), extract(out_text, ol, ignore)
     items, errors = compare(src_facts, out_facts, args.mode, args.strict)
+    if args.mode == "summary":
+        reported = {i["text"] for i in items if i["type"] == "added"}
+        extra = [i for i in claims(out_text, src_text, sl == ol, ignore) if i["text"] not in reported]
+        items += extra
+        errors += len(extra)
     items.sort(key=lambda i: (i["level"] != "error", i["type"], i["line"]))
     result = "FAIL" if errors else "PASS"
     counts = {"missing": sum(1 for i in items if i["type"] == "missing" and i["level"] == "error"),

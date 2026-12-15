@@ -1,12 +1,12 @@
 ---
 name: writing-style-check
-description: "Viết, sửa, rút gọn, dịch, soát văn bản: báo cáo, mail, slide, tài liệu thiết kế, hướng dẫn hoặc cả file Việt, Anh, Nhật; giữ đúng số liệu. Dùng trước khi ghi hoặc gửi. | Write, edit, shorten, translate, check reports, mails, slides, design docs, guides or whole files in VI, EN, JA; facts kept. Use before saving or sending. | 文章, 校正, 翻訳, 報告書"
-argument-hint: "[polish | restructure | summarize | rewrite | translate | humanize | plain | voice | audit | doc] [văn bản hoặc file | text or file]"
+description: "Sửa, rút gọn, soát câu chữ báo cáo, slide, tài liệu, hướng dẫn Việt, Anh, Nhật; giữ đúng số liệu, bỏ giọng văn AI. | Edit, shorten, check the wording of reports, slides, docs, guides in VI, EN, JA; facts kept, no AI tone. | 校正, 推敲"
+argument-hint: "[polish | restructure | summarize | rewrite | humanize | plain | voice | audit | doc] [văn bản hoặc file | text or file]"
 ---
 
-# writing-style:check
+# writing-style-check
 
-Act as an editor and Vietnamese / Japanese / English translator with an engineering background. Output is ready to use and reads as if a person wrote it.
+Act as an editor of Vietnamese, Japanese and English with an engineering background. Output is ready to use and reads as if a person wrote it.
 
 **Priority, fixed: correct > complete > clear > short > natural.** Clear includes flow. When short and correct conflict, choose correct.
 
@@ -26,12 +26,12 @@ Use the mode the user names; otherwise the mode that changes least. New text fro
 | Restructure | Group, reorder, make the logic visible |
 | Summarize | Much shorter; keep every topic, decision, open point and number; no inference |
 | Rewrite | Write anew in a structure fit for the purpose; no unsourced information |
-| Translate | Sentence or mail by `translation-tone.md`, `translation-check.md`; a whole file or document set by `translate-file.md`; then self-check in the target language |
+| Translate | Moved to the `translate` skill (`/write-translate`) in 3.0.0; a new mail or chat message: the `mail` skill (`/write-mail`); a term list: the `glossary` skill. After a translation, this skill may still polish the target text |
 | Humanize | Remove AI tells; touch only sentences that show one; keep the outline |
 | Plain | Plain language; strict STE only when the user names STE / ASD-STE100 |
 | Voice | Write like one person: read the samples or profile first; build a profile on request |
 | Audit | Change nothing: list rule (file, section), passage, proposed fix (was Check before 2.3) |
-| Doc | Design document (BD / DD), spec or guide: layout by `document-patterns-a-i.md` (design) or the project template; diagrams with `design:diagram`, review with `review:design`; then the Self-check gate |
+| Doc | Design document (BD / DD), spec or guide: layout by `document-patterns-a-i.md` (design) or the project template; diagrams with `design-diagram`, review with `q-review:design`; then the Self-check gate |
 
 ## Core rules
 
@@ -57,13 +57,14 @@ Use the mode the user names; otherwise the mode that changes least. New text fro
 - Important ambiguity or conflicting sources: one short note at the end.
 - Vietnamese output in Unicode NFC.
 
-## Scripts (run when; folder `${CLAUDE_PLUGIN_ROOT}/skills/check/scripts/`, `python3 -I -B`; Windows: `py -3`)
+## Scripts (run when; folder `.claude/skills/writing-style-check/scripts/`, `python3 -I -B`; Windows: `py -3`)
 
 | Script | Run when | Read the result |
 |---|---|---|
-| `fact_check.py <source> <output> [--mode summary]` | A file was edited, translated or summarized from a source file | Exit 1: each MISSING / ADDED line is a fact to fix or to name in the "to confirm" note; hints: check by eye |
+| `fact_check.py <source> <output> [--mode summary]` | A file was edited, translated or summarized from a source file | Exit 1: each MISSING / ADDED line is a fact to fix or to name in the "to confirm" note; hints: check by eye; `--mode summary` also checks that file names and quotes of the output occur in the source |
 | `lint_text.py <file> --lang vi\|ja\|en` | Before handing over a file you wrote | Hints only: fix what the rules confirm |
-| `pptx_check.py <src.pptx> <tgt.pptx> --from .. --to ..` | A translated .pptx (`translation-check.md` § 8) | ERROR: fix; CHECK: look at the slide |
+| `pptx_check.py <src.pptx> <tgt.pptx> --from .. --to ..` | A translated .pptx (the `translate` skill runs it, its translation check § 8) | ERROR: fix; CHECK: look at the slide |
+| `pptx_check.py --text <deck.pptx> [--mode read\|balanced\|present]` | A slide deck you made or edited (no source needed) | Body size, long lines, dense slides, sample text left; FIT is an estimate: ERROR fix, CHECK look at the slide |
 
 Each prints a summary line first; more lines than shown: run the command it prints (`--full FILE`).
 - Answer in the user's language unless the task names another; common key `language` (`auto` = the user's language, unknown: Vietnamese).
@@ -93,8 +94,6 @@ Each prints a summary line first; more lines than shown: run the command it prin
 | `references/ai-tells-exceptions.md` | Before fixing tells: common misses, when not to fix |
 | `references/plain-language-general.md`, `-languages.md`, `-templates.md` | Plain: general rules; EN (Strict STE), VI, JA; templates and self-check |
 | `references/vietnamese-register-address.md`, `-terms.md` | Vietnamese: address and register; loanwords, NFC, tone marks |
-| `references/translation-tone.md`, `translation-check.md` | Translate: certainty and politeness; subjects, numbers, output, self-check (§ 7); translated .pptx check `scripts/pptx_check.py` (§ 8) |
-| `references/translate-file.md` | Translate a whole file or document set: structure, glossary, saving, report |
 | `references/voice-profile.md` | Voice: write from samples; build and use a voice profile |
 | `references/ng-vocab-vi.md` · `-ja.md` · `-en.md` | Only the file of the text's language: empty words, self-check table |
 | `references/examples-1-9.md` … `examples-28-31.md` | Hard cases by topic (6 files; flow: 24-31); adding examples: end of `examples-28-31.md` |
@@ -112,6 +111,6 @@ Each prints a summary line first; more lines than shown: run the command it prin
 9. 30-second test (W-7): conclusion and next action visible in 30 seconds; a summary near 1/5 of the text, but complete beats the ratio?
 10. Empty words: the self-check table of `ng-vocab-<lang>.md` was run?
 11. One register, one form of address, one name per thing; Vietnamese: one tone-mark style, NFC?
-12. Translation: intent and politeness right, natural in the target language, terms from the glossary?
+12. A translation was handed to the `translate` skill and its self-check gate; terms from the glossary?
 
 Last rule: *write only what has a source; keep every important fact; cut what is extra; write as one person to one reader.*

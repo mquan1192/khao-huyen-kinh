@@ -1,33 +1,35 @@
 [Tiếng Việt](README.md) · English
 
-# writing-style: write, edit and translate Vietnamese, English and Japanese text
+# writing-style: write and edit Vietnamese, English and Japanese text
 
 Plugin `writing-style` · version 2.2.1 · skill invoked by the model or typed by the user · works the same in `solo` and `team`
 
 ## 1. What the skill does, when to use it
 
-`writing-style` gives Claude a set of style rules for writing, editing, shortening, rewriting or translating Vietnamese,
+`writing-style` gives Claude a set of style rules for writing, editing, shortening or rewriting Vietnamese,
 English and Japanese text: numbers, names, dates and terms stay exact; filler and "AI writing" tells go; the text reads
 as one person writing to one reader. The priority is fixed: **correct > complete > clear > short > natural**. Before
 answering or writing a file, Claude checks the result against 12 questions (the self-check gate at the end of `SKILL.md`).
 
 **Use it** when drafting or checking text before sending or saving: reports, documents, mail, chat, tickets, slides,
-guides, release notes. Examples (from `evals/check.triggers.json`):
+guides, release notes. Examples (from `evals/edit.triggers.json`):
 
 - "Rewrite this Slack message to my team so it sounds friendlier but still makes it clear the deadline moved to Thursday."
 - "This doc sounds robotic. Humanize it without changing the facts, please."
-- "Translate this README intro into Japanese, natural tone, keep the technical terms in English."
+- "Can you tighten this paragraph? It feels wordy: …"
 
 **Do not use it** for PDF layout, UI design, writing code, looking up project documents or rebuilding a KB index.
 Summaries of several files, comparisons of two versions and meeting minutes go to the `digest` skill of the same plugin.
+From 3.0.0, translation goes to the `translate` skill, writing or answering mails and chat messages to the `mail` skill,
+and term lists to the `glossary` skill (same plugin).
 
 | Install | Command |
 |---|---|
-| Plugin (`/plugin install writing-style@ai-skills`) | `/writing-style <mode>` as the plugin README writes it; the skill list shows the full name `writing-style:check` |
+| Plugin (`/plugin install q-write@qkit`) | `/writing-style <mode>` as the plugin README writes it; the skill list shows the full name `q-write:edit` |
 | Folder install | Not available in 2.2.1: the plugin has no `setup/install.py` (plugin README, known limits) |
 
-Typing a command is optional: when you ask for writing, editing or translating, Claude uses the skill on its own.
-Argument hint: `[polish | restructure | summarize | rewrite | translate | humanize | plain | voice | audit | doc] [text or file]`.
+Typing a command is optional: when you ask for writing or editing, Claude uses the skill on its own.
+Argument hint: `[polish | restructure | summarize | rewrite | humanize | plain | voice | audit | doc] [text or file]`.
 
 ## 2. How it works
 
@@ -39,7 +41,7 @@ Request ──> Step 0: text type, reader, target language, register, form of ad
         ──> compare with the source (nothing lost, nothing added) ──> 12-point self-check ──> result
 ```
 
-**Nine modes** (`SKILL.md`, Modes):
+**Nine modes** (`SKILL.md`, Modes; Translate moved to the `translate` skill in 3.0.0):
 
 | Mode | Does |
 |---|---|
@@ -47,12 +49,12 @@ Request ──> Step 0: text type, reader, target language, register, form of ad
 | Restructure | Group, reorder, make the logic visible |
 | Summarize | Much shorter; keep every topic, decision, open point and number; no inference |
 | Rewrite | Write anew in a structure fit for the purpose; no unsourced information |
-| Translate | Sentence, mail (`translation-*.md`) or a whole file or document set (`translate-file.md`); then self-check in the target language |
+| Translate | Moved to the `translate` skill (3.0.0); this skill still polishes the wording of a translation when asked |
 | Humanize | Remove AI tells; touch only sentences that show one; keep the outline |
 | Plain | Plain language; strict STE only when the user names STE / ASD-STE100 |
 | Voice | Write like one person: read the samples or the voice profile first |
 | Audit | Change nothing: list rule (file, section), passage, proposed fix (was Check before 2.3) |
-| Doc | Design document (BD / DD), spec or guide in the design layout or the project template; diagrams `design:diagram`, review `review:design` |
+| Doc | Design document (BD / DD), spec or guide in the design layout or the project template; diagrams `q-design:diagram`, review `q-review:design` |
 
 **Precedence of rule sources:** the user's request > project rules and glossary (keys `project_rules`, `glossary`) > the
 voice in use (a sample from the user, or `voice_profile`) > this skill. A voice decides how to write, never facts,
@@ -62,15 +64,14 @@ numbers or the status of a statement.
 "To confirm" notes go at the end, addressed to the approver (key `approver`). Editing a file: read the whole file first,
 change prose only, keep code, commands, paths, YAML, data and URLs.
 
-**Reference files** (31 files in `skills/check/references/`, each at most 8 KB, read only when needed): general
+**Reference files** (28 files in `skills/edit/references/`, each at most 8 KB, read only when needed): general
 principles, guides for Vietnamese (§ 1.1 Vietnamese report / document frame), Japanese and English, layouts by document
-type, AI tells (groups A to F and exceptions), plain language, Vietnamese address and terms, translation tone and
-check, whole-file translation, flow (opening, connectives, paragraph turns), two voices (internal, for a reader),
+type, AI tells (groups A to F and exceptions), plain language, Vietnamese address and terms, flow (opening, connectives, paragraph turns), two voices (internal, for a reader),
 voice profile, empty words per language, hard examples.
 
 ## 3. Technologies used
 
-- **Skill**: Markdown (`skills/check/SKILL.md`, body in English) and 31 reference files.
+- **Skill**: Markdown (`skills/edit/SKILL.md`, body in English) and 31 reference files.
 - **Reminder hook** `hooks/style_remind.py`, event `UserPromptSubmit` (`hooks/hooks.json`), started by `hooks/run-hook.sh`
   (bash; Git Bash on Windows). Python 3.8+, standard library: `hashlib`, `json`, `os`, `re`, `stat`, `sys`, `tempfile`,
   `time`, `unicodedata`. Config read by `lib/aiskills/config.py`; string tables `i18n/vi.json`, `en.json`, `ja.json`.
@@ -114,7 +115,7 @@ voice profile, empty words per language, hard examples.
   writes the complete JSON report to a new file; an existing file is refused). Output never exceeds 30,000 characters,
   `--json` included (`pptx_check.py` adds the keys `truncated` and `next`; `lint_text.py` keeps its `{file: [...]}` shape
   and prints a note on stderr).
-- **Running the three scripts.** The scripts are in the skill's `scripts/` folder: plugin `${CLAUDE_PLUGIN_ROOT}/skills/check/scripts/`,
+- **Running the three scripts.** The scripts are in the skill's `scripts/` folder: plugin `.claude/skills/writing-style-check/scripts/`,
   folder copy `.claude/skills/writing-style-check/scripts/`. Windows: `py -3` instead of `python`.
 
   ```
@@ -153,7 +154,7 @@ voice profile, empty words per language, hard examples.
 **The `writing-style` plugin alone.**
 
 1. `/plugin marketplace add <bundle folder>` (the unzipped `ai-skills-v2.2.1.zip`; from GitHub: `mquan1192/ai-skills`)
-2. `/plugin install writing-style@ai-skills`
+2. `/plugin install q-write@qkit`
 3. Open a new session. Type `/writing-style check` and paste a sentence: Claude returns a list of style findings (or "no findings").
 
 The plugin writes nothing into the project. `.writing-style/style.config.json` and the `CLAUDE.md` block exist only if
@@ -173,7 +174,7 @@ files are read unchanged; an old `skill_name` value (`q-writing-style`, `q-doc-e
 
 **Portable package (Windows x64).** `ai-skills-v2.2.1-portable.zip` holds the plugin zip and the embeddable Python
 3.12.10 from python.org. `install-all.cmd --target <project> writing-style` (dry run), add `--apply`: it copies
-`skills/check/` and `skills/digest/` into `.claude/skills/` (the copy has no reminder hook). The bundled Python
+`skills/edit/` and `skills/digest/` into `.claude/skills/` (the copy has no reminder hook). The bundled Python
 serves the hook and the two scripts:
 `setx AI_SKILLS_PYTHON "<folder>\python\python.exe"`. The hook still needs bash (Git for Windows).
 
@@ -213,7 +214,7 @@ trigger tests in `evals/` run only with Claude Code.
 | `pptx_check.py` reports `FONT` though the slide looks right | Font comes from the layout / master, not set on the run | Look at the slide; if right, ignore that item |
 | `fact_check.py` reports `1234` as missing or added, but the Vietnamese text writes `1.234` | A dot followed by exactly 3 digits is read as a thousands separator, so 1234; here it is a decimal | Run again with `--from en`, or add `--ignore` for that number |
 
-**Tests** (from `plugins/writing-style/`):
+**Tests** (from `plugins/q-write/`):
 
 ```bash
 python -I -B tests/test_style_remind.py      # hook, string tables, templates

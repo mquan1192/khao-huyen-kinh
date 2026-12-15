@@ -1,33 +1,34 @@
 Tiếng Việt · [English](README.en.md)
 
-# writing-style: viết, sửa và dịch văn bản Việt, Anh, Nhật
+# writing-style: viết và sửa văn bản Việt, Anh, Nhật
 
 Gói `writing-style` · phiên bản 2.2.1 · skill do mô hình tự gọi hoặc người dùng gõ · chạy như nhau ở `solo` và `team`
 
 ## 1. Skill làm gì, khi nào dùng
 
-`writing-style` cho Claude một bộ quy tắc văn phong khi viết, sửa, rút gọn, viết lại hoặc dịch văn bản tiếng Việt,
+`writing-style` cho Claude một bộ quy tắc văn phong khi viết, sửa, rút gọn hoặc viết lại văn bản tiếng Việt,
 tiếng Anh, tiếng Nhật: giữ đúng số, tên, ngày, thuật ngữ; bỏ chữ thừa và các dấu hiệu "văn AI"; viết như một người viết
 cho một người đọc. Thứ tự ưu tiên cố định: **đúng > đủ > rõ > ngắn > tự nhiên**. Trước khi trả lời hoặc ghi file, Claude
 tự soát theo 12 câu hỏi (cổng tự soát cuối `SKILL.md`).
 
 **Dùng khi** soạn hoặc soát văn bản trước khi gửi hay ghi file: báo cáo, tài liệu, mail, chat, ticket, slide, hướng
-dẫn, release note. Ví dụ (từ `evals/check.triggers.json`):
+dẫn, release note. Ví dụ (từ `evals/edit.triggers.json`):
 
 - "Viết lại đoạn báo cáo tiến độ sprint này cho gọn, giữ nguyên số liệu và tên người phụ trách."
 - "Bài blog này đọc như AI viết quá, bạn gỡ bớt giọng đó giúp mình nhưng đừng đổi ý nhé."
-- "Translate this README intro into Japanese, natural tone, keep the technical terms in English."
+- "Can you tighten this paragraph? It feels wordy: …"
 
 **Không dùng khi**: dàn trang PDF, thiết kế giao diện, viết code, tra tài liệu dự án, dựng lại chỉ mục KB. Tóm tắt
-nhiều file, so sánh hai phiên bản, lập biên bản họp: dùng skill `digest` cùng gói.
+nhiều file, so sánh hai phiên bản, lập biên bản họp: dùng skill `digest` cùng gói. Từ 3.0.0, dịch dùng skill `translate`,
+viết hoặc trả lời mail, tin chat dùng skill `mail`, bảng thuật ngữ dùng skill `glossary` (cùng gói).
 
 | Cách cài | Lệnh gọi |
 |---|---|
-| Plugin (`/plugin install writing-style@ai-skills`) | `/writing-style <chế độ>` như README của gói ghi; danh sách skill hiện tên đầy đủ `writing-style:check` |
+| Plugin (`/plugin install q-write@qkit`) | `/writing-style <chế độ>` như README của gói ghi; danh sách skill hiện tên đầy đủ `q-write:edit` |
 | Cài bằng thư mục | Chưa có ở bản 2.2.1: gói không có `setup/install.py` (README của gói, mục Giới hạn) |
 
-Không gõ lệnh cũng được: khi bạn nhờ viết, sửa hay dịch, Claude tự dùng skill. Tham số gợi ý:
-`[polish | restructure | summarize | rewrite | translate | humanize | plain | voice | audit | doc] [văn bản hoặc file]`.
+Không gõ lệnh cũng được: khi bạn nhờ viết hay sửa, Claude tự dùng skill. Tham số gợi ý:
+`[polish | restructure | summarize | rewrite | humanize | plain | voice | audit | doc] [văn bản hoặc file]`.
 
 ## 2. Cách hoạt động
 
@@ -39,7 +40,7 @@ Yêu cầu ──> Bước 0: loại văn bản, người đọc, ngôn ngữ đ
         ──> so với bản gốc (không mất, không thêm) ──> cổng tự soát 12 câu ──> trả kết quả
 ```
 
-**Chín chế độ** (`SKILL.md`, mục Modes):
+**Chín chế độ** (`SKILL.md`, mục Modes; Translate chuyển sang skill `translate` từ 3.0.0):
 
 | Chế độ | Làm gì |
 |---|---|
@@ -47,12 +48,12 @@ Yêu cầu ──> Bước 0: loại văn bản, người đọc, ngôn ngữ đ
 | Restructure | Gom nhóm, sắp lại, làm rõ mạch |
 | Summarize | Ngắn hơn nhiều; giữ mọi chủ đề, quyết định, điểm mở, con số; không suy luận |
 | Rewrite | Viết mới theo cấu trúc hợp mục đích; không thêm thông tin không có nguồn |
-| Translate | Câu, mail (`translation-*.md`) hoặc cả file, bộ tài liệu (`translate-file.md`); sau đó tự soát bằng ngôn ngữ đích |
+| Translate | Chuyển sang skill `translate` (3.0.0); skill này vẫn soát câu chữ của bản dịch nếu được nhờ |
 | Humanize | Bỏ dấu hiệu văn AI; chỉ chạm câu có dấu hiệu; giữ dàn ý |
 | Plain | Ngôn ngữ đơn giản; chuẩn STE chặt chỉ khi người dùng nêu STE / ASD-STE100 |
 | Voice | Viết theo giọng một người: đọc mẫu hoặc hồ sơ giọng văn trước |
 | Audit | Không sửa gì: liệt kê quy tắc (file, mục), đoạn văn, câu sửa đề xuất (trước 2.3 tên là Check) |
-| Doc | Tài liệu thiết kế (BD / DD), đặc tả hoặc hướng dẫn theo bố cục thiết kế hoặc mẫu của dự án; hình `design:diagram`, soát `review:design` |
+| Doc | Tài liệu thiết kế (BD / DD), đặc tả hoặc hướng dẫn theo bố cục thiết kế hoặc mẫu của dự án; hình `q-design:diagram`, soát `q-review:design` |
 
 **Thứ tự ưu tiên nguồn quy tắc:** yêu cầu của người dùng > quy tắc và bảng thuật ngữ của dự án (khóa `project_rules`,
 `glossary`) > giọng văn đang dùng (mẫu của người dùng hoặc `voice_profile`) > skill này. Giọng văn quyết cách viết,
@@ -62,15 +63,15 @@ không quyết sự thật, con số hay trạng thái của một câu.
 luôn là danh sách). Ghi chú "cần xác nhận" để ở cuối, gửi người duyệt (khóa `approver`). Sửa file: đọc cả file trước,
 chỉ sửa phần văn xuôi, giữ code, lệnh, đường dẫn, YAML, dữ liệu, URL.
 
-**File tham chiếu** (31 file trong `skills/check/references/`, mỗi file tối đa 8 KB, chỉ đọc file cần): nguyên
+**File tham chiếu** (28 file trong `skills/edit/references/`, mỗi file tối đa 8 KB, chỉ đọc file cần): nguyên
 tắc chung, hướng dẫn riêng cho tiếng Việt (§ 1.1 khung báo cáo / tài liệu tiếng Việt), tiếng Nhật và tiếng Anh, mẫu theo
-loại tài liệu, dấu hiệu văn AI (nhóm A đến F và ngoại lệ), ngôn ngữ đơn giản, xưng hô và thuật ngữ tiếng Việt, giọng và
-soát bản dịch, dịch cả file, mạch văn (mở bài, từ nối, chuyển đoạn), hai giọng (nội bộ, gửi người đọc), hồ sơ giọng
+loại tài liệu, dấu hiệu văn AI (nhóm A đến F và ngoại lệ), ngôn ngữ đơn giản, xưng hô và thuật ngữ tiếng Việt, mạch
+văn (mở bài, từ nối, chuyển đoạn), hai giọng (nội bộ, gửi người đọc), hồ sơ giọng
 văn, từ rỗng theo từng ngôn ngữ, ví dụ khó.
 
 ## 3. Công nghệ dùng
 
-- **Skill**: Markdown (`skills/check/SKILL.md`, phần thân bằng tiếng Anh) và 31 file tham chiếu.
+- **Skill**: Markdown (`skills/edit/SKILL.md`, phần thân bằng tiếng Anh) và 31 file tham chiếu.
 - **Hook nhắc** `hooks/style_remind.py`, sự kiện `UserPromptSubmit` (`hooks/hooks.json`), chạy qua `hooks/run-hook.sh`
   (bash; Windows cần Git Bash). Python 3.8 trở lên, thư viện chuẩn: `hashlib`, `json`, `os`, `re`, `stat`, `sys`,
   `tempfile`, `time`, `unicodedata`. Đọc cấu hình bằng `lib/aiskills/config.py`, bảng câu `i18n/vi.json`, `en.json`, `ja.json`.
@@ -113,7 +114,7 @@ văn, từ rỗng theo từng ngôn ngữ, ví dụ khó.
   cáo JSON đầy đủ vào file mới; file đã có thì bị từ chối). Không bao giờ in quá 30.000 ký tự, `--json` cũng bị cắt
   (`pptx_check.py` thêm khóa `truncated` và `next`; `lint_text.py` giữ dạng `{file: [...]}` và ghi một dòng chú thích
   ra stderr).
-- **Cách chạy ba script.** Script nằm trong `scripts/` của skill: bản plugin `${CLAUDE_PLUGIN_ROOT}/skills/check/scripts/`,
+- **Cách chạy ba script.** Script nằm trong `scripts/` của skill: bản plugin `.claude/skills/writing-style-check/scripts/`,
   cài bằng chép thư mục `.claude/skills/writing-style-check/scripts/`. Windows: `py -3` thay cho `python`.
 
   ```
@@ -152,7 +153,7 @@ văn, từ rỗng theo từng ngôn ngữ, ví dụ khó.
 **Chỉ gói `writing-style`.**
 
 1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.2.1.zip`; từ GitHub: `mquan1192/ai-skills`)
-2. `/plugin install writing-style@ai-skills`
+2. `/plugin install q-write@qkit`
 3. Mở phiên mới. Gõ `/writing-style check` rồi dán một câu: Claude trả danh sách lỗi văn phong (hoặc "không có lỗi").
 
 Gói không ghi gì vào dự án. Cấu hình `.writing-style/style.config.json` và khối `CLAUDE.md` chỉ có khi bạn tự thêm.
@@ -171,7 +172,7 @@ còn gọi được qua skill chuyển hướng tới 3.0.0. File cấu hình b�
 (`q-writing-style`, `q-doc-edit`) được thay bằng `writing-style`.
 
 **Gói portable (Windows x64).** `ai-skills-v2.2.1-portable.zip` có zip của gói và Python 3.12.10 nhúng của
-python.org. `install-all.cmd --target <dự án> writing-style` (chạy thử), thêm `--apply`: chép `skills/check/`
+python.org. `install-all.cmd --target <dự án> writing-style` (chạy thử), thêm `--apply`: chép `skills/edit/`
 và `skills/digest/` vào `.claude/skills/` (cách chép không có hook nhắc). Python đi kèm dùng cho hook và hai script: `setx AI_SKILLS_PYTHON "<thư mục>\python\python.exe"`. Hook vẫn cần bash (Git for Windows).
 
 ## 6. Cấu hình, giới hạn, xử lý sự cố, kiểm thử
@@ -208,7 +209,7 @@ trong `evals/` chỉ chạy khi có Claude Code.
 | `pptx_check.py` báo `FONT` dù slide hiện đúng | Font kế thừa từ layout / master, không ghi trên run | Xem slide; nếu đúng thì bỏ qua mục đó |
 | `fact_check.py` báo số `1234` thiếu hoặc thừa, trong khi văn bản tiếng Việt ghi `1.234` | Dấu chấm kèm đúng 3 chữ số được đọc là phân cách nghìn, tức 1234; số này vốn là số thập phân | Chạy lại với `--from en`, hoặc thêm `--ignore` cho số đó |
 
-**Kiểm thử** (từ `plugins/writing-style/`):
+**Kiểm thử** (từ `plugins/q-write/`):
 
 ```bash
 python -I -B tests/test_style_remind.py      # hook, bảng câu, mẫu

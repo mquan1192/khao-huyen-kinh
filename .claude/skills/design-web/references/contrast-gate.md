@@ -26,3 +26,7 @@ Composite alpha over the actual backdrop before testing text. Unknown-backdrop e
 A configured gate may block theme publication only when that product has adopted the policy and supports it. Do not publish automatically after a pass. A missing onAccent or unresolved alias is incomplete, not a license to choose a convenient color. A numerical PASS covers only the listed modeled pairs, not keyboard behavior, all graphics or full WCAG conformance.
 
 Normative context: [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Keep project-specific policy separate from the criterion's scope and exceptions.
+
+## Colour as background + text pairs
+
+Declare every colour as a pair: the text (or icon, border) role together with the background role it sits on, one `checks` entry per pair and per state or mode. Measure each pair on its own; one passing pair says nothing about another. A body-text pair under 4.5:1 is reported even when the brand specification asks for it, with the pair named. The gate already does this: each check measures its own foreground/background roles, `requiredRoles` marks mandatory ones, and a missing role stays INCOMPLETE. No script change was needed (idea: shadcn/ui, MIT). Pair the gate with the [edge-case matrix](components.md) so disabled, error and empty states have a pair too.

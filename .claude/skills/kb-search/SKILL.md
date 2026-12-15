@@ -1,11 +1,11 @@
 ---
 name: kb-search
-description: "Tra cứu tri thức dự án trong KB và trả lời kèm nguồn; chỉ đọc. Dùng khi có câu hỏi về dự án, quy tắc, thuật ngữ, quyết định đã ghi, hoặc sửa một phần thì ảnh hưởng gì. | Look up project knowledge in the KB and answer with sources; read-only. Use for questions about the project, its rules, terms, recorded decisions, or what a change affects. | 検索, 調べる, ナレッジ, 影響"
+description: "Tra KB dự án, trả lời kèm nguồn, chỉ đọc: quy tắc, nghĩa thuật ngữ, quyết định đã ghi, ảnh hưởng của một thay đổi. | Answer from the project KB with sources, read-only: rules, term meanings, decisions, impact of a change. | 検索, 調べる, ナレッジ, 影響"
 argument-hint: "[--project <scope> | --project all] <question>"
 allowed-tools: Read, Grep, Glob, Bash(python -E -s -B .qkb/engine/scripts/qkb.py status *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py query *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py search *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py read *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py related *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py path *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py impact *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py explore *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py status *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py query *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py search *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py read *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py related *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py path *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py impact *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py explore *)
 ---
 
-# kb-search
+# q-kb:search
 
 Four rules never change: **read only · index first · cite the source · no inference**.
 A project policy file (`policy_file`) stays in force on top of this skill.
@@ -17,7 +17,7 @@ Read `kb.config.json` at the project root once per session (again when the user 
 `search.read_paths` (`["kb/"]`), `search.never_read`, `requests_folder`, `locks_folder`, `glossary_files`,
 `languages.kb_content`. Below, `qkb` = `qkb_command`, run from the project root.
 
-- No `kb.config.json` and no `kb/` → say there is no KB in this folder and how to start (`/kb:update <project>/<part>`; folder install: `/kb-update`); stop.
+- No `kb.config.json` and no `kb/` → say there is no KB in this folder and how to start (`/q-kb:update <project>/<part>`; folder install: `/q-kb-update`); stop.
 - `kb.config.json` but no `.qkb/engine/` → the engine is not set up yet: say so and point to the `update` skill of the `kb` plugin; stop.
 
 ## 1. Scope
@@ -26,7 +26,7 @@ Order: `--project <scope>` in this call (remember it for this conversation) → 
 machine with `python .qkb/engine/scripts/kb_scope.py set <scope>`; this skill never writes it) → `default_scope` → `all`.
 A scope is a key of `project_scopes`, a `<project>` or `<project>/<part>` folder below `kb_root`, or `all`.
 Unknown scope → list the choices and ask once. Every answer ends with one scope line, e.g.
-`🔎 KB scope: <scope> (<saved | this time | default>) · change: /kb:search --project <scope | all>` (folder install: `/kb-search`; in the reply language).
+`🔎 KB scope: <scope> (<saved | this time | default>) · change: /q-kb:search --project <scope | all>` (folder install: `/q-kb-search`; in the reply language).
 
 ## 2. Read only
 

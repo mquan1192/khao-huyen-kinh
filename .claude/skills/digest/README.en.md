@@ -23,11 +23,11 @@ marked as an inference; where sources disagree, the conflict is shown and no sid
 
 | Install | Command |
 |---|---|
-| Plugin (`/plugin install writing-style@ai-skills`) | `/writing-style:digest summary \| compare \| minutes [file…]` |
+| Plugin (`/plugin install q-write@qkit`) | `/digest summary \| compare \| minutes [file…]` |
 | Folder install | Not available in 2.1.0 (the plugin has no `setup/install.py`). Inference: if added, the skill folder would be `writing-style-digest`, following the `<plugin>-<skill>` rule noted in `setup/rename-map.json` |
 
-Examples from the plugin README: `/writing-style:digest summary docs/*.md`,
-`/writing-style:digest compare spec_v1.md spec_v2.md`, `/writing-style:digest minutes transcript.txt`.
+Examples from the plugin README: `/digest summary docs/*.md`,
+`/digest compare spec_v1.md spec_v2.md`, `/digest minutes transcript.txt`.
 
 ## 2. How it works
 
@@ -101,8 +101,8 @@ listed; empty sections are left out.
 **The `writing-style` plugin alone** (`digest` ships with the `writing-style` skill and cannot be installed separately):
 
 1. `/plugin marketplace add <bundle folder>` (the unzipped `ai-skills-v2.2.1.zip`; from GitHub: `mquan1192/ai-skills`)
-2. `/plugin install writing-style@ai-skills`
-3. Open a new session. The skill list shows `writing-style:check` and `writing-style:digest`.
+2. `/plugin install q-write@qkit`
+3. Open a new session. The skill list shows `q-write:edit` and `q-write:digest`.
 
 The plugin writes nothing into the project; the skill needs no configuration of its own.
 
@@ -113,7 +113,7 @@ for, else the main language of the sources), not the `language` key.
 move. To move the plugin itself from version 1, see the README of the `writing-style` skill.
 
 **Portable package (Windows x64).** `ai-skills-v2.2.1-portable.zip`: `install-all.cmd --target <project> writing-style`
-(dry run), add `--apply`: it copies `skills/check/` and `skills/digest/` into `.claude/skills/`. The `digest`
+(dry run), add `--apply`: it copies `skills/edit/` and `skills/digest/` into `.claude/skills/`. The `digest`
 skill runs no Python, so it does not need the bundled Python.
 
 ## 6. Configuration, limits, troubleshooting, tests
@@ -132,12 +132,12 @@ skill runs no Python, so it does not need the bundled Python.
 
 | Symptom | Fix |
 |---|---|
-| Claude uses `writing-style` instead of `digest` | Type `/writing-style:digest <mode> <file>` directly |
+| Claude uses `writing-style` instead of `digest` | Type `/digest <mode> <file>` directly |
 | Claude asks which mode | The request was unclear; name `summary`, `compare` or `minutes` |
 | Old / new order reversed in a comparison | Put a version or date in the file names, or say which one is newer |
 | Many "not stated" entries | The sources lack that information; add a source instead of asking Claude to fill it in |
 
-**Tests** (from `plugins/writing-style/`):
+**Tests** (from `plugins/q-write/`):
 
 ```bash
 python -I -B tests/test_digest.py

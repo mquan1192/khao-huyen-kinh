@@ -19,7 +19,22 @@ Running text 45–75 characters per line (`max-width: 65ch`), never above 80, at
 ## Numbers and content
 Number cells and KPI displays use font-variant-numeric:tabular-nums. Reserve width or use a stable flex column when values update. Display currency, unit, time range and comparison baseline explicitly. Localize formatting with Intl.NumberFormat; do not truncate significant digits without showing an accessible full value.
 
+Heading spacing (3.0.1): the space above a heading is clearly larger than the space below it (about 1.5em above, 0.5em below), so the heading belongs to the text it opens, not to the text before it. Two neighbouring levels differ in at most two of size, weight and colour; changing all three at once is kept for the single most important element of the view.
+
 Maintain h1→h2 hierarchy by meaning, not size. Supporting text uses --q-text-muted and passes its own contrast check. Table header text can be smaller (not below 12px) but must not rely on low opacity. Use real label elements; a placeholder is not a label. Truncation requires a way to reach the full content by keyboard/touch, not just a title attribute.
+
+## CJK and Vietnamese UI text
+
+Rules for screens in Japanese or Vietnamese; where one differs from the Latin rules above, this one wins. Ideas from unslop (CC BY 4.0, by its author) and modern-web-guidance (Apache-2.0), rewritten. All PROPOSED.
+
+- Set `lang` on `<html>` (`ja`, `vi`, `en`) and on mixed passages. The browser picks glyph shapes, fonts and line breaking from it. Pair it with a Japanese font stack (see [report print layout](../../print/references/print-layout.md) § Fonts and languages) under `:lang(ja)`.
+- Headings use weight 600–700; a 500 heading barely differs from 400 CJK body text. No italic for CJK: fonts have no true italic and the browser slants the glyphs. Use weight or colour.
+- Body line height 1.5–1.7 for Japanese (glyphs fill the whole em box). Vietnamese stacked diacritics need at least 1.5 for body text and at least 1.25 for headings (INFERRED: tone marks above capitals clip below that). This replaces the 1.15 heading value for these two languages.
+- Letter spacing 0 for body and small text.
+- Line breaking: `word-break: keep-all` is a Korean rule (words are separated by spaces). Do not use it on Japanese running text: it forbids breaks between characters and overflows. For Japanese use `line-break: strict` and `overflow-wrap: anywhere` for long URLs. `keep-all` only fits a short Japanese label that must not split. Add `text-wrap: balance` to short headings.
+- Enter must not submit while an IME composition is active. In a custom `keydown` handler for Enter, return early when `event.isComposing` is true or `event.keyCode === 229` (the second covers Safari, which reports the flag late), and call `preventDefault()` for the newline or implicit submit. Native form submission needs nothing. Keep a visible submit button.
+
+Cross-check with the report skill: it sets `lang`, the same Japanese stack and line height about 1.45 for print on paper. Screen 1.5–1.7 against print 1.45 is a medium difference, not a conflict; no other number overlaps.
 
 ## Landing scale (page type `landing`)
 Landing pages use their own tokens in `tokens/landing.css`, separate from the app scale: `--q-size-hero` `clamp(2.25rem, 1.35rem + 4vw, 5rem)` (36 px at 360, about 80 px at 1440; line-height 1.0–1.1, letter-spacing −0.02 to −0.04em, about 18ch wide, `text-wrap: balance`), optional `--q-size-hero-ultra` (6rem cap, off unless `html[data-q-hero-ultra]`), `--q-size-section` `clamp(1.75rem, 1.25rem + 2vw, 3rem)` for h2, `--q-size-lead` `clamp(1.125rem, 1.02rem + 0.35vw, 1.375rem)` for leads (≤ 60ch), body 1–1.125rem (≤ 65ch). Hero heading ≤ 3 lines on desktop, ≤ 4 at 360. Fonts: at most 2 families and 4 `woff2` files, preload only the heading file, `font-display: swap` with a `size-adjust`-tuned fallback. All PROPOSED; details in [landing](landing.md) § 3.

@@ -60,7 +60,7 @@ Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của K
 
 ## KB dự án và bộ skill cho Claude Code
 
-`.claude/` chứa ba gói skill của repo `mquan1192/ai-skills` bản 2.3.1, cài kiểu thư mục: `kb` (skill `kb-search`, `kb-update`, `kb-index`; engine ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `writing-style` (skill `writing-style-check`, `digest`; hook nhắc ở `.writing-style/engine/`) và `design` (skill `design-web`, `design-report`, `design-diagram`, `design-chart`). Hai gói `review` và `code` chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install review@ai-skills`, `/plugin install code@ai-skills`. Gói quy trình `flow` không cài.
+`.claude/` chứa ba gói skill của bộ Q Kit (repo `mquan1192/ai-skills`, tên cũ ai-skills) bản 3.0.1, cài kiểu thư mục: `q-kb` (skill `kb-search`, `kb-update`, `kb-index`; engine ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `q-write` (skill `writing-style-check`, `digest`, `write-translate`, `write-mail`, `write-glossary`, `write-report`, `write-present`; hook nhắc ở `.writing-style/engine/`) và `q-design` (skill `design-web`, `design-print`, `design-deck`, `design-diagram`, `design-chart`, `design-extract`). Các gói `q-core`, `q-review`, `q-code` và bốn gói tùy chọn chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install q-review@qkit` và tương tự. Gói quy trình `q-flow` không cài.
 
 - `kb/khk/du-an/`: KB của toàn dự án. `INDEX.md`, `_sources.md`, `modules/*.md` sinh tự động từ repo; `notes.md` và `topics/*.md` viết tay.
 - Mỗi PR có sửa skill, sổ nguồn, thẻ, văn khấn, phong thủy, web hoặc tài liệu: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit `kb/`. Test `sources/tests/test_kb_dong_bo.py` (nằm trong bước 2 dưới đây) đỏ khi KB lệch với repo.

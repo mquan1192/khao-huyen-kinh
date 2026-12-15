@@ -35,4 +35,36 @@ New in 1.2.0. Signs that a UI was assembled from defaults instead of designed. I
 | AP-L6 | Full-height hero that shows nothing below it | Looks like the page ends there | Hero ≤ 85–90 % of the viewport (L-HERO-3) |
 | AP-L7 | Hero heading or image fading in from `opacity: 0` | Delays LCP; blank first screen without JS | Show at once; `transform` only (L-LCP-6) |
 
+## More signs by area (new in 2.4.0)
+
+Objective signs only: each can be checked on the screen or in the CSS. Personal taste (a dark grey background, thin type, a banned font) is not a sign. Ideas also from unslop (CC BY 4.0, heydamir) and hallmark (MIT, Hallmark contributors); wording is ours.
+
+| ID | Area | Sign | Fix |
+|---|---|---|---|
+| AP-19 | Spacing | Gaps and paddings off any scale (13 px, 17 px, 22 px) | One scale on a 4 px base; use steps from it only |
+| AP-20 | Spacing | Same padding in a card, a button and a page section | Padding grows with the container size |
+| AP-21 | Spacing | Inner radius equals outer radius on nested boxes | Inner radius = outer radius minus the padding between them |
+| AP-22 | Colour | Many accent colours, each used once | One accent plus status colours; the rest neutral |
+| AP-23 | Colour | Rainbow bars or slices inside one data series | One hue for the series; a second hue only to mark the point to read |
+| AP-24 | Colour | Coloured shadows or glows under flat cards | Soft neutral shadow, or a border only |
+| AP-25 | Icons | Mixed icon sets, stroke widths or corner styles | One set, one stroke width, one size per role |
+| AP-26 | Icons | An icon in a rounded tile beside every heading or list item | Icon only where it adds meaning; plain text otherwise |
+| AP-27 | Icons | A glossy orb, sparkle or generic swirl as the logo mark | Use the real logo, or a plain wordmark |
+| AP-28 | Type | Small uppercase labels with wide tracking above every heading | Sentence-case labels; one eyebrow at most, and only if it names something |
+| AP-29 | Type | A pill badge ("New", a sparkle line) above the main heading | Remove it, or put the news in the body text |
+| AP-30 | Type | More than two families or more than about five sizes on one screen | One family (two at most) and a fixed size scale |
+| AP-31 | Type | Text baked into a generated image | Real text over the image; the image carries no words |
+| AP-32 | Layout | A sparkline or mini chart inside every stat card | Numbers only in stat cards; one chart where the trend matters |
+| AP-33 | Layout | Equal cards in a row, each with the same chart or icon | Vary by importance: one large item, the rest small |
+| AP-34 | Layout | Centred hero over a gradient, three feature cards, logo strip, then a call to action | Build the order from the page job (L-HERO-1) |
+| AP-35 | Copy | Greeting headlines ("Welcome back!"), exclamation marks, hype words | State what the screen shows or does |
+| AP-36 | Copy | A change figure without its base ("+12 %") | Say against what: "+12 % vs last month" |
+| AP-37 | Copy | Round, invented-looking numbers and "Trusted by 10,000+" with no source | Real figures with source; otherwise a visible placeholder |
+| AP-38 | Motion | `transition: all` or animated layout properties (width, height, top) | List the properties; animate `transform` and `opacity` |
+| AP-39 | Motion | Several easing curves and entrance styles on one page | One curve, one entrance pattern |
+
+### Product-swap test
+
+Swap the product name, logo and copy for those of an unrelated product. If the page still fits without any other change, it is a template: its layout, colour and wording carry no product fact. Push the direction harder: take the layout from the page job, the colour from the brand, the wording from real data. Run the test after the polish pass and cite it as "AP-T" in the audit.
+
 Remove an anti-pattern before adding a compensating layer (extra shadow, extra border, extra blur).

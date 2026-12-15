@@ -24,6 +24,9 @@ Source: web.dev Core Web Vitals thresholds (INP and CLS confirmed via search sum
 
 Transform / opacity are a good start, not a guarantee of compositor-only work. Check a trace when something looks janky.
 
+### Off-screen rendering: `content-visibility`
+Put `content-visibility: auto` on long, below-the-fold sections or repeated blocks (long feeds, report sections, big card lists) and pair it with `contain-intrinsic-size: auto <expected height>` so the scrollbar and layout do not jump (CLS). Never use it on the LCP block, on sticky or anchored targets, or on content that in-page search or screen-reader navigation must reach before it scrolls into view. Browsers without support render the content normally: the cost is speed only, so no polyfill is needed. Confirm the gain in a trace, do not assume it.
+
 ## 3. Glass, blur and layer limits (PROPOSED)
 
 | Item | Desktop (mouse, ≥ 1024) | Mobile / touch |
