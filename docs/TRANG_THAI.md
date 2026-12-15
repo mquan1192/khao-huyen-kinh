@@ -21,7 +21,11 @@ Cập nhật 15/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
   - Thẻ Hôm nay: chấm tròn và vạch vàng cùng ở 57,6%, đúng `aria-valuenow`. Thẻ Lịch trên trang nhà gọi `/khk/api/lich-ngay` 200, hiện "mùng 7/11 · Hắc đạo".
   - Console: không lỗi qua đường trong nhà; qua Cloudflare chỉ có hai lỗi CSP đã biết (script phát hiện bot, `cloudflareinsights`).
   - `web/tests/browser_smoke.cjs` chạy với `https://qhome.cloud/khk/` qua đường trong nhà: đạt.
-- S-03 (IP thật qua NPM): chưa đọc được cấu hình NPM vì khóa SSH Proxmox đang đóng; không đổi NPM. Phía `khk-web`: unit có `KHK_TRUST_PROXY=1`, `/etc/khk/khk.env` có đặt `KHK_CLIENT_IP_HEADER` (không in giá trị).
+- S-03 (IP thật qua NPM), đọc lúc 22:56 bằng khóa SSH Proxmox anh mở, không đổi NPM:
+  - `nginx.conf` (toàn cục) có `real_ip_header X-Real-IP`, `real_ip_recursive on`, `set_real_ip_from` cho 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 và tệp `ip_ranges.conf` (274 dải do NPM sinh, có dải Cloudflare như 173.245.48.0/20, 104.16.0.0/13, 2400:cb00::/32; cập nhật 15/12 18:07).
+  - Proxy host `qhome.cloud`, location `/khk/`: `proxy_set_header X-Real-IP $remote_addr` và `X-Forwarded-For $remote_addr`.
+  - Thực tế: khách qua Cloudflare tới NPM bằng đường hầm `172.16.1.200` và đường hầm không gửi `X-Real-IP`, nên NPM ghi mọi khách ngoài là `172.16.1.200` và chuyển đúng IP đó cho `khk-web` qua `X-Real-IP`. Em thử gửi `X-Real-IP` giả qua Cloudflare: NPM vẫn ghi `172.16.1.200`, không nhận IP giả.
+  - Vì vậy giới hạn theo IP của `khk-web` dựa vào `KHK_CLIENT_IP_HEADER` (đặt trong `/etc/khk/khk.env`, header `CF-Connecting-IP` do Cloudflare ghi đè). Máy gọi thẳng NPM không qua Cloudflare (trong nhà) tự đặt được header này; trần chung 120 phép tính/phút vẫn chặn. Chưa kiểm cổng 443 của NPM có mở thẳng ra Internet không.
 - Chưa thử trên điện thoại thật.
 - `/opt/khk/releases` có 16 bản. Bản quay về: `88aa6dc`:
 
