@@ -45,6 +45,10 @@ Rules
     QL19 scroll-listener                     addEventListener('scroll') / onscroll in JS (use IntersectionObserver or scroll-driven CSS)
     QL20 hero-100vh                          100vh in a rule whose selector contains `hero` (no svh / dvh twin)
     QL21 marquee-infinite-without-pause      infinite animation on a marquee / ticker selector with no :hover / .is-paused / play-state rule
+  Token / overflow / focus rules (2.4.0):
+    QL23 hard-coded-color-outside-tokens     hex / rgb() / hsl() / oklch() literal in a colour property when the run already defines colour tokens (--x)
+    QL24 100vw-overflow                      100vw (also dvw / svw / lvw) or Tailwind w-screen: the width includes the scrollbar and causes horizontal scroll
+    QL25 hover-without-focus-visible         the file styles :hover on interactive elements but has no :focus-visible (or :focus) rule at all
   Run-level rule (needs the CSS and the HTML / JSX of one run):
     QL22 input-inherits-small-font           input / select / textarea with `font: inherit` that sits inside a class whose
                                              font-size is below 16px, with no rule giving the control itself 16px or more (R-TY3)
@@ -80,6 +84,13 @@ not a browser. It cannot run the cascade.
       resets the size to 16px is not seen; ids, attribute selectors and :is() / :where() are ignored; a size that is
       not px / rem / em (for example 100%) on the control counts as "set". With no HTML / JSX in the run it falls
       back to descendant rules (`.cls select`) in the CSS.
+    * QL23 judges only a run that defines colour tokens (a `--name` whose value is a colour literal); `--name`
+      declarations, named colours, `transparent` / `currentColor` and colour functions that contain var() are not
+      flagged. Tokens defined in a file that is not part of the run are not seen: pass the token file too.
+    * QL24 skips `min(100%, 100vw)` style values (they contain 100%); `calc(50% - 50vw)` full-bleed tricks are not read.
+    * QL25 reads one file at a time: a focus style kept in another file is not seen (suppress with ui-lint-ignore).
+      Interactive means a selector with a, button, input, select, textarea, summary, [role=button] or a class that
+      contains btn / button / link / tab / chip / menu-item.
     * Comments are removed before parsing (/* */ and <!-- -->); a `//` line comment in JSX is not.
 """
 from __future__ import annotations
@@ -113,6 +124,9 @@ RULES = {
     "QL20": "hero-100vh",
     "QL21": "marquee-infinite-without-pause",
     "QL22": "input-inherits-small-font",
+    "QL23": "hard-coded-color-outside-tokens",
+    "QL24": "100vw-overflow",
+    "QL25": "hover-without-focus-visible",
 }
 MIN_FONT_PX = 12
 MIN_INPUT_PX = 16
@@ -531,6 +545,80 @@ def chk_ql03(ctx):
             for m in re.finditer(r"""\boutline\s*:\s*(?:['"]none['"]|0\b)""", ctx.text):
                 out.append((ctx.line(m.start()), "style object removes outline and the file has no `focus-visible` style"))
     return out
+
+COLOR_PROP = re.compile(r"^(color|background|background-color|background-image|border|border-[a-z-]*|outline|outline-color|"
+                        r"fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration|"
+                        r"text-decoration-color|column-rule|column-rule-color|scrollbar-color)$")
+COLOR_LIT = re.compile(r"(?<![\w&-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![\w-])"
+                       r"|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([^()]*\)", re.I)
+
+
+def _color_literal(value):
+    v = re.sub(r"url\([^)]*\)", "", value)
+    m = COLOR_LIT.search(v)
+    return m.group(0) if m else None
+
+
+def chk_ql23(ctx):
+    if ctx.kind == "jsx":
+        return []
+    if not any(p.startswith("--") and any(_color_literal(v) for v in vals) for p, vals in ctx.vars.items()):
+        return []                           # no colour tokens in this run: nothing to be "outside" of
+    out = []
+    for r in ctx.rules:
+        if r.kind not in ("rule", "frame"):
+            continue
+        for d in r.decls:
+            if d.prop.startswith("--") or not COLOR_PROP.match(d.prop):
+                continue
+            lit = _color_literal(d.value)
+            if lit:
+                out.append((d.line, "`%s: %s` in %s uses the literal `%s` but the project has colour tokens; use a token (var(--...))"
+                            % (d.prop, d.value.strip()[:40], sel_label(r), lit[:24])))
+    return out
+
+
+VW_RE = re.compile(r"(?<![\w.])100[dsl]?vw\b")
+VW_PROP = re.compile(r"^(width|min-width|max-width|inline-size|min-inline-size|max-inline-size|flex-basis|left|right|inset(-inline)?)$")
+
+
+def chk_ql24(ctx):
+    out = []
+    for r in ctx.rules:
+        for d in r.decls:
+            if d.prop.startswith("--") or not VW_PROP.match(d.prop):
+                continue
+            if VW_RE.search(d.value) and not ("100%" in d.value and re.search(r"\bmin\(", d.value)):
+                out.append((d.line, "`%s: %s` in %s: 100vw includes the scrollbar and makes the page scroll sideways; use 100%% or 100dvw only inside min(100%%, ...)"
+                            % (d.prop, d.value.strip()[:40], sel_label(r))))
+    if ctx.kind != "css":
+        for m in re.finditer(r"""class(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*[`'"]([^`'"]*)[`'"]\s*\})""", ctx.text):
+            cls = next(g for g in m.groups() if g is not None)
+            if re.search(r"(?<![\w:-])(?:min-|max-)?w-(?:screen|\[100vw\])(?![\w-])", cls):
+                out.append((ctx.line(m.start()), "Tailwind `w-screen` / `w-[100vw]` is 100vw; use `w-full`"))
+        if ctx.kind == "jsx":
+            for m in re.finditer(r"""\b(?:width|minWidth|maxWidth)\s*:\s*['"`]100vw['"`]""", ctx.text):
+                out.append((ctx.line(m.start()), "style object width 100vw; use 100%"))
+    return out
+
+
+INTERACTIVE_SEL = re.compile(r"(?:^|[\s>+~,(])(?:a|button|input|select|textarea|summary)(?![\w-])|\[role=[\"']?button"
+                             r"|\.[\w-]*(?:btn|button|link|tab|chip|menu-item)[\w-]*", re.I)
+
+
+def chk_ql25(ctx):
+    if ctx.kind == "jsx":
+        return []
+    if any(re.search(r":focus(?:-visible)?\b", r.selector) for r in ctx.rules):
+        return []
+    for r in ctx.rules:
+        if r.kind != "rule":
+            continue
+        for sel in split_selectors(r.selector):
+            if ":hover" in sel and INTERACTIVE_SEL.search(sel.split(":hover")[0] + " "):
+                return [(r.line, "`%s` is styled on :hover but the file has no :focus-visible (or :focus) rule: keyboard users get no state; add `%s:focus-visible{outline:2px solid ...}`"
+                         % (sel[:50], _focus_base(sel)))]
+    return []
 
 
 def chk_ql04(ctx):
@@ -1081,6 +1169,7 @@ CHECKS = {
     "QL11": chk_ql11, "QL12": chk_ql12, "QL13": chk_ql13, "QL14": chk_ql14,
     "QL15": chk_ql15, "QL16": chk_ql16, "QL17": chk_ql17, "QL18": chk_ql18, "QL19": chk_ql19,
     "QL20": chk_ql20, "QL21": chk_ql21,
+    "QL23": chk_ql23, "QL24": chk_ql24, "QL25": chk_ql25,
 }
 
 
@@ -1189,7 +1278,7 @@ def lint_paths(paths, ignore=()):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="ui_lint.py", description="Static check for Web Design visual-effect and responsive rules (QL01-QL22).")
+    ap = argparse.ArgumentParser(prog="ui_lint.py", description="Static check for Web Design visual-effect and responsive rules (QL01-QL25).")
     ap.add_argument("paths", nargs="*", help=".css / .html / .jsx / .tsx files or folders")
     ap.add_argument("--warn-only", action="store_true", help="print findings but exit 0")
     ap.add_argument("--ignore", default="", metavar="IDS", help="comma-separated rule ids to skip, e.g. QL06,QL07")

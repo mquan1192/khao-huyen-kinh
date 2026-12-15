@@ -1,6 +1,6 @@
 ---
 name: design-chart
-description: "Vẽ biểu đồ cột, đường, KPI từ file CSV / Excel, xuất SVG hoặc chart Excel; số lấy đúng từ file. Không dùng cho sơ đồ. | Draw bar, line or KPI charts from a CSV / Excel file as SVG or an Excel chart, numbers from the file only. Not for diagrams. | CSVやExcelからグラフを描きます。数値はファイルのまま使います。"
+description: "Vẽ biểu đồ cột, đường, tròn, KPI, Gantt từ file CSV / Excel, xuất SVG hoặc chart Excel; số lấy đúng từ file. | Bar, line, pie, KPI, Gantt charts from a CSV / Excel file as SVG or an Excel chart; numbers from the file only. | グラフ, チャート"
 argument-hint: "[data file] [bar|line|stacked|compare|kpi|pie|gantt] [svg|xlsx] [vi|ja|en]"
 ---
 
@@ -36,7 +36,7 @@ python "<skill dir>/scripts/chart.py" --data FILE.csv --type bar|line|stacked|co
 
 ## Boundaries
 
-Not for diagrams (flowchart, sequence, ERD), interactive dashboards (the `web` skill), or a chart without a data file (ask for the file). A whole printed report is the `report` skill's job; this skill makes its figures.
+Not for diagrams (flowchart, sequence, ERD), interactive dashboards (the `web` skill), or a chart without a data file (ask for the file). A whole printed report is the `print` skill's job; this skill makes its figures.
 
 ## References
 

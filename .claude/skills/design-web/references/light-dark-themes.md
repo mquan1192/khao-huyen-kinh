@@ -10,6 +10,12 @@ The example theme controller listens to matchMedia changes only effectively when
 ## Map roles rather than literals
 Canvas, surface, raised surface, text, muted text, border, control border, primary/on-primary, focus, positive, warning, danger, chart-series and overlay. State colors must work on their actual composited surface. Disabled contrast is not the same criterion as enabled body text; label exceptions explicitly.
 
+## Colour syntax: `oklch()`, `light-dark()`, `color-scheme`
+- Write token values in `oklch(L C H)` when the project allows it: equal lightness steps look equal, so a dark set is built by choosing lightness per role, not by inverting. Keep the hex or `rgb()` value on the line before as the fallback for browsers without `oklch()`; the contrast receipt is computed on the value that actually renders.
+- Declare `color-scheme: light dark` on the root (and the matching `<meta name="color-scheme">`) so native controls, scrollbars and the canvas follow the theme. An explicit `[data-theme]` choice sets `color-scheme` to that one value.
+- `light-dark(<light>, <dark>)` keeps both values of one role on one line and follows `color-scheme`. Use it for the system-preference path; keep the explicit light / dark token blocks when the user can override the system. Fallback: a plain light value first, then a `@media (prefers-color-scheme: dark)` override; a browser without `light-dark()` drops the declaration and keeps the first line.
+- Never put colour literals in components: components read the role tokens only (`ui_lint.py` QL23).
+
 ## Validation
 Check initial load, reload after a choice, system preference before load, system changes while open, invalid saved preference, blocked localStorage and two tabs. Verify hover/focus, table selection, modal backdrop, form errors, chart legend and skeleton in each theme. Test the same content/viewport to isolate theme differences. Compare screenshots after motion settles. Do not assert theme support because you can force CSS variables on a source page.
 

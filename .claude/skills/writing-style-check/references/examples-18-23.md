@@ -46,7 +46,7 @@ CSV出力機能について、ファイルの末尾に「単位」列を追加�
 
 Sai: "「単位」列を追加します。" (đề xuất thành quyết định); "自動ツールが読み込めなくなります。" (bỏ mất "có thể")
 
-Vì sao: giữ trạng thái đề xuất (ご提案, 提案の段階), mức "có thể" (可能性) và lý do mà nguồn nói ra; câu hỏi gửi người Nhật dùng です・ます, 謙譲語 và câu đệm (`translation-tone.md` § 2–3). Thư không theo quy tắc khoảng trắng của tài liệu mới (`style-guide-ja-en.md` § 2).
+Vì sao: giữ trạng thái đề xuất (ご提案, 提案の段階), mức "có thể" (可能性) và lý do mà nguồn nói ra; câu hỏi gửi người Nhật dùng です・ます, 謙譲語 và câu đệm (`translation-tone.md` § 2–3 của skill `translate`). Thư không theo quy tắc khoảng trắng của tài liệu mới (`style-guide-ja-en.md` § 2).
 
 ## 22. Câu trả lời trong luồng: quyết định lên đầu (VI · Rewrite)
 

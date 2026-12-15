@@ -12,7 +12,9 @@
 ## Readability
 - [ ] Fonts: Segoe UI (Latin, Vietnamese), Yu Gothic UI (Japanese). No □ boxes, Vietnamese tone marks intact.
 - [ ] Text readable at the target size (a report page 16 cm wide, a full slide, an Excel cell area 15 cm).
-- [ ] Colours: the palette of the script, as few as the message allows; the target line is dashed. The chart reads in black and white (lines also differ by dash pattern).
+- [ ] Colours: the palette of the script, as few as the message allows; the target line is dashed. The chart reads in black and white (lines also differ by dash pattern). Red against green is never the only difference between two series or two states: add a direct label or a dash pattern.
+- [ ] The form was chosen from the question first (see `chart-types.md`), not from the look.
+- [ ] One accent colour marks the message; the rest is neutral. A stat tile shows only number, label, unit and change.
 - [ ] No 3-D, no shadows, no second value axis. A legend only with more than one series (bar and stacked), or a name at the end of each line.
 - [ ] Long labels: shorten them, or use horizontal bars in the Excel chart.
 

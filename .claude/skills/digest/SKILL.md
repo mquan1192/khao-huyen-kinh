@@ -1,6 +1,6 @@
 ---
 name: digest
-description: "Tóm tắt, so sánh hai bản, biên bản họp từ file nguồn, transcript hoặc ghi chú; chỉ theo nguồn. | Summaries, version comparisons and meeting minutes from source files, transcripts or notes; sources only. | 要約, 差分, 議事録"
+description: "Tóm tắt, so sánh hai bản, biên bản họp từ file nguồn, transcript hoặc ghi chú; chỉ theo nguồn. | Summaries, two-version comparisons, meeting minutes from source files, transcripts or notes; sources only. | 要約, 差分, 議事録"
 argument-hint: "[summary | compare | minutes] [file…]"
 ---
 
@@ -39,3 +39,4 @@ Shortening or polishing one paragraph the user pasted is not a digest: that is t
 - Every number, date, name and ID in the result is in a source, unchanged.
 - Nothing important of the sources is missing (decisions, open points, risks, conditions, exceptions).
 - Inferences are marked; conflicts are listed; empty template sections are left out.
+- Machine check when the digest is a text file: `python -I -B ".claude/skills/writing-style-check/scripts/fact_check.py" <source> <digest> --mode summary` (several sources: join them into one text file first). Every number, date, ID, file name and quote of the digest must be found in the source: fix each `ADDED` line, or name it in the answer. A hint for a rounded number or a changed unit is checked by eye.

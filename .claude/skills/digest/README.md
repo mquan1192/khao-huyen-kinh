@@ -23,11 +23,11 @@ skill `writing-style`. Cũng không dùng để thiết kế giao diện hay tr�
 
 | Cách cài | Lệnh gọi |
 |---|---|
-| Plugin (`/plugin install writing-style@ai-skills`) | `/writing-style:digest summary \| compare \| minutes [file…]` |
+| Plugin (`/plugin install q-write@qkit`) | `/digest summary \| compare \| minutes [file…]` |
 | Cài bằng thư mục | Chưa có ở bản 2.1.0 (gói không có `setup/install.py`). Suy luận: nếu có, thư mục skill sẽ là `writing-style-digest`, theo quy tắc `<plugin>-<skill>` ghi trong `setup/rename-map.json` |
 
-Ví dụ trong README của gói: `/writing-style:digest summary docs/*.md`, `/writing-style:digest compare spec_v1.md spec_v2.md`,
-`/writing-style:digest minutes transcript.txt`.
+Ví dụ trong README của gói: `/digest summary docs/*.md`, `/digest compare spec_v1.md spec_v2.md`,
+`/digest minutes transcript.txt`.
 
 ## 2. Cách hoạt động
 
@@ -99,8 +99,8 @@ trọng (quyết định, điểm mở, rủi ro, điều kiện, ngoại lệ);
 **Chỉ gói `writing-style`** (skill `digest` đi cùng skill `writing-style`, không cài riêng được):
 
 1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.2.1.zip`; từ GitHub: `mquan1192/ai-skills`)
-2. `/plugin install writing-style@ai-skills`
-3. Mở phiên mới. Danh sách skill hiện `writing-style:check` và `writing-style:digest`.
+2. `/plugin install q-write@qkit`
+3. Mở phiên mới. Danh sách skill hiện `q-write:edit` và `q-write:digest`.
 
 Gói không ghi gì vào dự án; skill không cần cấu hình riêng.
 
@@ -111,7 +111,7 @@ cầu, nếu không thì ngôn ngữ chính của nguồn), không theo khóa `l
 chuyển. Chuyển gói từ bản 1: xem README của skill `writing-style`.
 
 **Gói portable (Windows x64).** `ai-skills-v2.2.1-portable.zip`: `install-all.cmd --target <dự án> writing-style`
-(chạy thử), thêm `--apply`: chép `skills/check/` và `skills/digest/` vào `.claude/skills/`. Skill `digest`
+(chạy thử), thêm `--apply`: chép `skills/edit/` và `skills/digest/` vào `.claude/skills/`. Skill `digest`
 không chạy Python nên không cần Python đi kèm.
 
 ## 6. Cấu hình, giới hạn, xử lý sự cố, kiểm thử
@@ -130,12 +130,12 @@ không chạy Python nên không cần Python đi kèm.
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Claude dùng `writing-style` thay vì `digest` | Gõ thẳng `/writing-style:digest <chế độ> <file>` |
+| Claude dùng `writing-style` thay vì `digest` | Gõ thẳng `/digest <chế độ> <file>` |
 | Claude hỏi lại chế độ | Yêu cầu chưa rõ; nêu `summary`, `compare` hoặc `minutes` |
 | Thứ tự cũ / mới bị đảo khi so | Đặt tên file có phiên bản hoặc ngày, hoặc nói rõ bản nào mới |
 | Nhiều mục "not stated" | Nguồn không có thông tin đó; bổ sung nguồn thay vì yêu cầu Claude tự điền |
 
-**Kiểm thử** (từ `plugins/writing-style/`):
+**Kiểm thử** (từ `plugins/q-write/`):
 
 ```bash
 python -I -B tests/test_digest.py

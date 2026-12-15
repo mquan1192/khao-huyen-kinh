@@ -2,7 +2,7 @@ Tiếng Việt · [English](README.en.md)
 
 # kb-index: chạy và giải thích công cụ chỉ mục KB
 
-Skill của gói `kb`, phiên bản 2.1.0. Đường dẫn trong README này tính từ thư mục gói (`plugins/kb/`), trừ khi ghi rõ là trong dự án.
+Skill của gói `kb`, phiên bản 2.1.0. Đường dẫn trong README này tính từ thư mục gói (`plugins/q-kb/`), trừ khi ghi rõ là trong dự án.
 
 ## 1. Skill làm gì, khi nào dùng
 
@@ -26,7 +26,7 @@ Ví dụ câu kích hoạt (lấy từ `evals/index.triggers.json`):
 
 | Cách cài | Lệnh gọi |
 |---|---|
-| Plugin | `/kb:index [status \| update \| verify \| impact <node> \| related <node> \| doctor]` |
+| Plugin | `/q-kb:index [status \| update \| verify \| impact <node> \| related <node> \| doctor]` |
 | Cài kiểu thư mục | `/kb-index …` (skill nằm ở `.claude/skills/kb-index/`) |
 
 Claude cũng tự gọi skill này khi câu hỏi khớp mô tả (skill không có `disable-model-invocation`).
@@ -91,8 +91,8 @@ Cần: Claude Code; Python 3.10+ có SQLite FTS5 (bản python.org có sẵn); `
 
 **Cài riêng gói `kb`** (skill này không cài riêng lẻ được; nó đi cùng gói):
 1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.1.0.zip`; từ GitHub: `mquan1192/ai-skills`)
-2. `/plugin install kb@ai-skills`
-3. Mở phiên mới trong thư mục dự án, gõ `/kb:update <dự án>/<phần>`. Lần đầu, skill chạy thử bộ cài `setup/install.py --target . --init-data` và chỉ ghi khi bạn đồng ý. Bộ cài đặt `qkb.py` vào `.qkb/engine/`.
+2. `/plugin install q-kb@qkit`
+3. Mở phiên mới trong thư mục dự án, gõ `/q-kb:update <dự án>/<phần>`. Lần đầu, skill chạy thử bộ cài `setup/install.py --target . --init-data` và chỉ ghi khi bạn đồng ý. Bộ cài đặt `qkb.py` vào `.qkb/engine/`.
 
 **Cài kiểu thư mục** (máy không dùng plugin): từ bản tải về của gói, `python setup/install.py --target <dự án>` (chạy thử), thêm `--apply` để ghi. Skill nằm ở `.claude/skills/kb-index/`.
 
@@ -139,9 +139,9 @@ Cố định: `network_enabled` false, `auto_modify_docs` false, `semantic_mode`
 
 ### Kiểm thử
 
-Từ thư mục gói `plugins/kb/`:
+Từ thư mục gói `plugins/q-kb/`:
 - `python -I -B tests/run_tests.py` chạy test skill, hook, bộ cài và engine (`tests/engine/test_*.py`); `--quick` bỏ test engine. Ca bị bỏ qua in `[SKIP] <lý do>`.
 - `python -I -B tests/red_proof.py`: tạo bản lỗi cố ý của gói, test phải FAIL trên bản lỗi và PASS trên bản thật.
 - `tests/engine/run_benchmark_fixture.py`: đo truy xuất trên bộ dữ liệu mẫu trong thư mục tạm (`--output` để lưu số đo).
 
-Từ gốc repo: `python tools/check.py` (mọi bước kiểm của repo), `python tools/budget_check.py --plugin plugins/kb` (ngân sách ngữ cảnh).
+Từ gốc repo: `python tools/check.py` (mọi bước kiểm của repo), `python tools/budget_check.py --plugin plugins/q-kb` (ngân sách ngữ cảnh).

@@ -1,6 +1,6 @@
 ---
 name: design-diagram
-description: "Vẽ flowchart, sơ đồ luồng, khối, tuần tự, trạng thái ra SVG, draw.io hoặc Mermaid cho README. Không dùng cho biểu đồ số liệu. | Draw flowchart, block, sequence, state diagrams as SVG, draw.io, Mermaid. Not data charts."
+description: "Vẽ flowchart, sơ đồ khối, tuần tự, trạng thái ra SVG, draw.io hoặc Mermaid cho README. | Flowchart, block, sequence and state diagrams as SVG, draw.io or Mermaid for a README. | 図, フローチャート, シーケンス図"
 argument-hint: "[what to draw] [flow|block|sequence|state] [svg|drawio|md] [vi|ja|en]"
 ---
 

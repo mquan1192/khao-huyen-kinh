@@ -17,3 +17,20 @@ For each component record purpose, anatomy, light/dark roles, responsive behavio
 | Skeleton/empty/error | ../patterns/cards.md | stable dimensions, retry |
 
 Use native elements or the project's tested primitives. Do not invent incomplete ARIA widgets where a select, button, dialog or details element works. State tokens belong in tokens/semantic.json; actual state behavior belongs in the component controller.
+
+## Edge-case matrix per component
+
+Show or test each component in these cases, next to the normal one; one row per case in the review sheet. Idea from the shadcn/ui showcase guidance (MIT), rewritten.
+
+| Case | What to check |
+|---|---|
+| Long text | Wraps or truncates with a way to read the full value; no overflow at 375 px; a long unbroken word or ID |
+| Empty | Says what is missing and what to do next; no blank box |
+| Error | Message names the field and the fix; the entered value is kept; not colour only |
+| Loading | Skeleton or spinner keeps the final size; no layout jump; pending blocks a second submit |
+| Many items | 1, 3 and 200 items; scroll or pagination works |
+| Missing image or icon | A fallback, with the same dimensions |
+| Disabled | Still readable; contrast rule per [contrast gate](contrast-gate.md) |
+| Japanese / Vietnamese text | Longer labels and tone marks fit; see [typography](typography.md) § CJK and Vietnamese UI text |
+
+Record the cases not tested as UNKNOWN; do not claim support.

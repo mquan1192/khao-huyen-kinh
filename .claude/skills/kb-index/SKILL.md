@@ -1,11 +1,11 @@
 ---
 name: kb-index
-description: "Vận hành chỉ mục KB (qkb.py): dựng, cập nhật, kiểm chỉ mục và liên kết, xem đồ thị phụ thuộc. Dùng khi chỉ mục báo cũ hoặc cần kiểm liên kết. | Run the KB index tool (qkb.py): build, update and check the index and links, show the dependency graph. Use when the index is out of date or links need a check. | 索引"
+description: "Dựng, cập nhật, kiểm chỉ mục KB (qkb.py) và liên kết; xem đồ thị phụ thuộc. | Build, update, check the KB index (qkb.py) and its links; show the dependency graph. | 索引, リンク検査"
 argument-hint: "[status | update | verify | impact <node> | related <node> | doctor] [options]"
 allowed-tools: Read, Bash(python -E -s -B .qkb/engine/scripts/qkb.py status *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py doctor *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py update *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py build *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py verify *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py query *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py search *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py read *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py explore *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py map *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py related *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py path *), Bash(python -E -s -B .qkb/engine/scripts/qkb.py impact *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py status *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py doctor *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py update *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py build *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py verify *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py query *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py search *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py read *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py explore *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py map *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py related *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py path *), Bash(python3 -E -s -B .qkb/engine/scripts/qkb.py impact *)
 ---
 
-# kb-index
+# q-kb:index
 
 The offline index of the KB (Q-KnowledgeBase engine, `qkb.py`). Python standard library only, SQLite FTS5, no network,
 never calls a model. Run from the project root with `qkb_command` of `kb.config.json`

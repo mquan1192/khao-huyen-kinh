@@ -31,6 +31,26 @@ Chart entrance is decorative: its data and description are available immediately
 
 Where supported, a native `dialog` can fade out on close with CSS only: give the closed state the exit values, the `[open]` state the rest values, an `@starting-style` block with the entry values, and `transition-behavior: allow-discrete` on `display` and `overlay` alongside `opacity` / `transform`. Browser support as reported (not re-verified 2026-11-11): Chrome 117, Safari 17.5, Firefox 129. Without support the dialog closes at once, which is the 1.1.0 behaviour and stays acceptable. Under reduced motion it closes at once everywhere. Focus return must not wait for the exit.
 
+## Recommended limits by element type
+
+Recommended limits from one vendor's guidance (motion-design-skill, MIT); they are inputs, not measured facts of our demos. Our proposed presets above stay the default; use this table to check a value that falls outside them.
+
+| Element | Duration (ms) |
+|---|---|
+| Tooltip, micro feedback | 80–120 |
+| Button, toggle | 120–180 |
+| Icon change | 150–250 |
+| Card enter / exit | 200–350 |
+| Modal, dialog | 300–400 |
+| Page transition | 400–600 |
+
+- Exit is about 65–75 % of the entrance duration (enter 30–50 % longer). Longer travel may take longer: about 1.3x at 200 px against 100 px.
+- Hover feedback starts in under 100 ms; press feedback in under 150 ms.
+- Stagger: 20–40 ms per child for small items, 50–100 ms for larger ones; the whole sequence under 500 ms (our preset above is stricter: 6 children, 200 ms).
+- With three or more animated elements, at most one third move at the same time; start the next when the first has nearly settled.
+- Medical, financial and enterprise screens use low motion density: few moving elements, calm 200–400 ms values, no loops. The vendor suggests up to 600 ms for healthcare; we keep to 400 ms.
+- Note: the vendor puts a modal at 300–400 ms, R-MO2 at 200–300 ms. The project rule R-MO2 wins; the vendor range is the upper bound.
+
 ## Reduced motion
 Use @media(prefers-reduced-motion:reduce) to remove transforms, loops, reveal clips, smooth scroll and delays while preserving final visibility. JS matchMedia must also disable JS timelines/counters. Test mid-animation preference changes. No functionality may depend solely on animationend or transitionend firing.
 

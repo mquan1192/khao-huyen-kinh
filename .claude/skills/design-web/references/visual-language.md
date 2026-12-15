@@ -15,6 +15,9 @@ Three tiers (`solid`, `frosted`, `clear`), layering rules, the five required fal
 
 Background lighting should be static by default, clipped to a decorative layer and marked aria-hidden. Maximum one decorative region per view in the starter. If text crosses it, increase surface opacity and retest contrast at the brightest and darkest positions. Provide solid backgrounds for reduced transparency, more contrast and forced colors.
 
+## Text on images (3.0.1)
+Text placed on a photo or a busy picture sits on a dark (or light) overlay that fades across the picture, or on a solid band; a bare text shadow is not enough. Measure contrast on the result, at the brightest and the darkest spot behind the text, not on the text colour against the overlay colour alone.
+
 ## States
 Default, hover, focus-visible, pressed, selected, disabled and pending need separate decisions. Hover uses the interactive surface token and lives inside `@media (hover: hover)`; derive hover/pressed colours from the base colour (`color-mix()`), do not pick them by hand. Focus is a 2px ring with 3px offset (a two-layer ring — surface gap plus accent — reads well on glass) and cannot be replaced by a shadow alone in forced colors. Press shifts at most 1px and does not move adjacent content. Disabled controls retain labels and must be programmatically disabled. A selected row gets a label/checkbox as well as a tint. Hover / focus / pressed values of the reference demos were not measured; all state values are PROPOSED.
 

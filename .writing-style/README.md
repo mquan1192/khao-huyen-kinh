@@ -1,137 +1,141 @@
 Tiếng Việt · [English](README.en.md)
 
-# ✍️ writing-style: viết và dịch tiếng Việt, Anh, Nhật rõ, gọn, giữ đúng số liệu
+# ✍️ q-write: viết, dịch, soát văn bản Việt, Anh, Nhật, giữ đúng số liệu
 
-Phiên bản 2.3.1 · Apache License 2.0 · Một trong các gói độc lập của repo này; không phụ thuộc gói khác. Tổng quan cả bộ: [README gốc](../../README.md) (trong zip: README đi kèm các file zip).
+Phiên bản 3.0.1 · Apache License 2.0 · Một trong các gói của Q Kit; không phụ thuộc gói khác. Tổng quan cả bộ: [README gốc](../../README.md) (trong zip: README đi kèm các file zip).
 
 ## 🪪 Phiếu gói
 
 | Mục | Nội dung |
 |---|---|
-| Làm gì | Cho Claude một bộ quy tắc văn phong: giữ đúng số, tên, ngày; bỏ chữ thừa và giọng "văn AI"; soát mạch văn; tự soát 12 câu trước khi trả bản |
-| Hợp khi | Viết báo cáo, sửa mail, dịch tài liệu Nhật ↔ Việt ↔ Anh, tóm tắt, so hai bản, biên bản họp, soát bản dịch `.pptx` |
-| Không hợp khi | Bố cục trang in, biểu đồ, sơ đồ (gói `design`); soát nội dung kỹ thuật của tài liệu thiết kế (gói `review`) |
-| Tự chạy khi | Skill tự chạy khi bạn nhờ viết, sửa, dịch; hook `auto.py` nhắc skill khi yêu cầu có từ khóa viết / dịch (tóm tắt, biên bản: `/writing-style:digest`) và nhắc `/writing-style:check` khi vừa ghi file `.md`, `.docx`, `.pptx`, `.xlsx`, `.html` |
-| Ghi vào đâu | Chỉ file bạn nhờ viết, dịch; dự án không bị ghi gì thêm; hook ghi trạng thái ở `~/.claude/ai-skills/state` |
-| Cần gì | Claude Code, Python 3.8 trở lên; `bash` (Git Bash trên Windows) cho hook. Thiếu chúng thì skill vẫn chạy |
+| Làm gì | Cho Claude bảy skill viết: sửa câu chữ, dịch, mail, báo cáo, mạch thuyết trình, tóm tắt, bảng thuật ngữ. Số, tên, ngày giữ đúng nguồn; mỗi skill có script kiểm máy |
+| Hợp khi | Cần văn bản gửi đi được ngay: báo cáo, mail, bản dịch cả file, biên bản, bài thuyết trình |
+| Không hợp khi | Dàn trang in, PDF: `q-design:print`; file slide: `q-design:deck`; soát nội dung kỹ thuật của thiết kế: `q-review` |
+| Tự chạy khi | Skill tự chạy khi bạn nhờ viết, sửa, dịch. Dòng nhắc do router của `q-core` in (tối đa 1 dòng mỗi lượt); `hooks/auto.py` của gói chỉ ghi tên gói lúc mở phiên |
+| Ghi vào đâu | Chỉ file bạn nhờ viết hay dịch; script kiểm chỉ đọc. Trạng thái nhắc: `~/.claude/ai-skills/state` |
+| Cần gì | Claude Code, Python 3.8 trở lên (chỉ thư viện chuẩn); `bash` cho hook. Thiếu chúng thì skill vẫn chạy |
+
+| Skill | Gõ thử | Nhận được |
+|---|---|---|
+| ✏️ `edit` (cũ `check`) | `/q-write:edit audit report.md` | Danh sách lỗi kèm tên luật, không sửa |
+| 🌐 `translate` | `/q-write:translate file guide.docx --to ja` | File dịch giữ bảng, mã, liên kết |
+| ✉️ `mail` | `/q-write:mail reply` + ghi chú | Mail: tiêu đề, kết luận, việc nhờ ở đầu |
+| 📊 `report` | `/q-write:report status` | Khung mục và lời báo cáo, kết luận trước |
+| 🎤 `present` | `/q-write:present outline --minutes 10` | Mạch bài, tiêu đề slide nêu kết luận, lời nói |
+| 📝 `digest` | `/q-write:digest minutes transcript.txt` | Tóm tắt, so hai bản, biên bản; chỉ theo nguồn |
+| 📖 `glossary` | `/q-write:glossary lint terms.md` | Bảng thuật ngữ đã soát, hoặc bản dịch đối chiếu theo bảng |
+
+Ranh giới: `edit` sửa câu chữ của bản có sẵn; `translate` dịch; `mail` viết tin gửi người; `report` viết lời báo cáo (dàn trang là `q-design:print`); `digest` tóm tắt từ nguồn; `present` dựng mạch bài (file slide là `q-design:deck`).
 
 ## ⌨️ Bạn gõ gì, nhận được gì
 
+Kết quả chép từ lần chạy thật (ngày 14/12/2026).
+
 | Bạn gõ | Claude làm | Bạn thấy gì |
 |---|---|---|
-| `/writing-style:check polish` rồi dán một đoạn văn | Sửa câu chữ, giữ nguyên ý và hình thức | Chỉ bản đã sửa, không lời dẫn |
-| `/writing-style:check translate` + "dịch cả file `docs/guide.docx` sang tiếng Nhật" | Dịch cả file, giữ bảng, mã, liên kết; theo glossary; lưu file mới | File mới và danh sách từ chưa chắc |
-| `/writing-style:check audit report.md` | Không sửa; liệt kê lỗi, quy tắc và câu sửa đề xuất | Danh sách lỗi kèm tên quy tắc |
-| `/writing-style:digest minutes transcript.txt` | Biên bản họp: quyết định, việc cần làm, người làm, hạn | Biên bản; thiếu thông tin thì ghi "not stated" |
-| "so số liệu `VN_report.md` với bản gốc `JP_report.md`" | Chạy `fact_check.py` | `fact_check: FAIL; 1 missing, 0 added, 2 hint(s); …` rồi mỗi dòng `MISSING …` kèm `Fix:` |
+| "so số liệu `out.md` với bản gốc `src.md`" | Chạy `fact_check.py` | `fact_check: FAIL; 1 missing, 1 added, 0 hint(s)` rồi `MISSING number "1.234 triệu" …` kèm `Fix:` |
+| `/q-write:mail check` trên một mail nháp | Chạy `mail_lint.py` | `FAIL M03 line 2: placeholder left: [Tên]` · `CHECK M08 line 3: change +12 %: say what it is compared with` |
+| `/q-write:report audit r.md` | Chạy `report_lint.py` | `CHECK R02 … write the conclusion first` · `FAIL R01 … placeholder left: 'TODO'` |
+| `/q-write:translate file` | Dịch, rồi `translate_check.py` nguồn bản dịch | `FAIL T02: code block 1 differs from the source (code is never translated)` |
+| `/q-write:glossary lint terms.md` | Chạy `glossary_check.py lint` | `FAIL G02 line 4: ja term "設定" is also in the row at line 3: one term, one row` |
 
-Thêm ví dụ (tóm tắt, so hai bản, dịch mail, soát `.pptx`): [docs/details.md](docs/details.md).
+Thêm ví dụ (tóm tắt, so hai bản, soát `.pptx`): [docs/details.md](docs/details.md).
 
 ## 🔬 Bên trong chạy thế nào
 
-Hình sinh từ spec `docs/img/w1-draft-to-file.vi.json` bằng gói `design`.
-
 ```mermaid
 ---
-title: "Từ bản nháp đến bản ghi file của writing-style:check"
+title: "Từ yêu cầu đến văn bản đã kiểm của q-write"
 ---
 flowchart TD
-    step0(["Bước 0: văn bản gì, cho ai<br/>• loại văn bản, người đọc, giọng<br/>• ngôn ngữ đích, cách xưng hô"])
-    mode["Chọn chế độ<br/>• Polish, Translate, Summarize, Audit…"]
-    refs[/"Đọc file tham chiếu cần<br/>• chỉ file trong bảng References"/]
-    write["Viết, sửa hoặc dịch<br/>• giữ số, tên, ngày, thuật ngữ<br/>• bỏ dấu hiệu văn AI"]
-    gate["Cổng tự soát 12 câu<br/>• đúng, đủ, mạch văn, gọn…"]
-    file{"Ghi ra file?"}
-    scripts["Chạy script kiểm<br/>• fact_check.py: nguồn ↔ bản ra<br/>• lint_text.py: trước khi giao<br/>• pptx_check.py: file .pptx đã dịch"]
-    out(["Trả văn bản hoặc file"])
-    step0 --> mode
-    mode --> refs
+    ask(["Yêu cầu: viết, sửa, dịch, tóm tắt"])
+    pick["Chọn skill và chế độ<br/>• edit, translate, mail, report<br/>• present, digest, glossary"]
+    refs[/"Đọc đúng file tham chiếu<br/>• văn phong theo ngôn ngữ<br/>• glossary của dự án"/]
+    write["Viết, sửa hoặc dịch<br/>• giữ số, tên, ngày, thuật ngữ"]
+    gate["Cổng tự soát của skill"]
+    lint["Script kiểm chỉ đọc<br/>• lint theo mã luật<br/>• fact_check: nguồn ↔ bản ra"]
+    out(["Giao văn bản kèm điểm cần xác nhận"])
+    ask --> pick
+    pick --> refs
     refs --> write
     write --> gate
-    gate --> file
-    file -->|"có"| scripts
-    file -->|"không"| out
-    scripts --> out
-    scripts -.->|"còn lỗi"| write
+    gate --> lint
+    lint --> out
+    lint -.->|"còn FAIL"| write
 ```
 
-1. Bước 0: Claude xác định loại văn bản, người đọc, giọng (`reader` hoặc `internal`), ngôn ngữ đích và cách xưng hô, rồi chọn chế độ (Polish, Restructure, Summarize, Rewrite, Translate, Humanize, Plain, Voice, Audit, Doc).
-2. Claude chỉ đọc file tham chiếu mà việc cần, theo bảng References của `skills/check/SKILL.md` (quy tắc văn phong theo ngôn ngữ, mạch văn, dịch, dấu hiệu văn AI).
-3. Viết theo 8 quy tắc lõi: giữ nghĩa, ngắn mà đủ, ý chính trước, giọng tự nhiên, giữ trạng thái từng câu, không dấu hiệu văn AI, nhất quán, mạch văn.
-4. Cổng tự soát 12 câu chạy trước khi trả lời hoặc ghi file.
-5. Có file nguồn: `skills/check/scripts/fact_check.py` so số, ngày, giờ, mã; thoát 1 khi có dòng MISSING / ADDED. File đã viết: `lint_text.py` (gợi ý). File `.pptx` đã dịch: `pptx_check.py` (ERROR phải sửa, CHECK xem slide).
-6. `/writing-style:digest` tóm tắt, so hai bản hoặc lập biên bản chỉ theo nguồn, ghi rõ suy luận và chỗ nguồn mâu thuẫn.
+**Quy trình chung.** Claude chốt loại văn bản, người đọc, giọng (`reader` hoặc `internal`), ngôn ngữ đích; chỉ đọc file tham chiếu mà việc cần (bảng References trong `skills/edit/SKILL.md`); viết; tự soát; chạy script; sửa đến khi hết FAIL.
 
-## 🧱 Thành phần
+**Kỹ thuật bên trong**
 
-| Loại | Thành phần | Việc | Chi tiết |
-|---|---|---|---|
-| ⚡ Tự chạy | skill `check` | Viết, sửa, rút gọn, dịch, soát văn bản hoặc cả file Việt, Anh, Nhật; giữ đúng số liệu; chế độ `audit` chỉ liệt kê lỗi, không sửa; `doc` cho tài liệu thiết kế, hướng dẫn | [README skill](skills/check/README.md) |
-| ⚡ Tự chạy | skill `digest` | Tóm tắt, so hai bản tài liệu, biên bản họp; chỉ dùng nội dung nguồn | [README skill](skills/digest/README.md) |
-| 🪝 Hook | `hooks/auto.py` | Tối đa 1 dòng mỗi lượt, chỉ khi khớp; dùng chung cả bộ; `style_remind.py` còn trong gói nhưng không được đăng ký (cấu hình cũ ở `.writing-style/style.config.json`) | [docs/details.md](docs/details.md) |
-| 📜 Script | `fact_check.py`, `lint_text.py`, `pptx_check.py` | So số, ngày, giờ, mã giữa bản gốc và bản đã sửa / dịch; kiểm máy lỗi văn phong khó thấy bằng mắt; soát `.pptx` đã dịch so với bản gốc | [docs/details.md](docs/details.md) |
+- 🔢 **Giữ số liệu bằng máy.** `fact_check.py` chuẩn hóa NFKC (số toàn chữ rộng tính như số thường), đọc ngày, giờ, mã, số theo từng ngôn ngữ (vi `1.234,5`; en, ja `1,234.5`) và quy đổi từ chỉ cỡ: "1,35 triệu" = "1.35 million" = "135万". So hai phía theo tập: MISSING hoặc ADDED thì thoát mã 1. Chế độ `summary` còn kiểm tên file và câu trích có trong nguồn; số làm tròn hoặc đổi đơn vị chỉ là gợi ý (`skills/edit/scripts/fact_check.py`).
+- 🧪 **Lint theo mã luật.** Mỗi script in một dòng tóm tắt rồi từng dòng `FAIL|CHECK <mã> line n`, thoát 0 / 1 / 2: `translate_check.py` T01–T10 (heading, code, bảng, liên kết, chữ nguồn còn sót), `mail_lint.py` M01–M12, `report_lint.py` R01–R10, `storyline_check.py` S01–S14, `glossary_check.py` G01–G07 (bảng) và A01–A02 (bản dịch đối chiếu bảng), `lint_text.py` 7 mã (NFC001, DASH001, AIW001…). FAIL phải sửa; CHECK là người xem rồi sửa hoặc ghi lý do.
+- 🇻🇳🇯🇵 **Luật theo ngôn ngữ.** Số kiểu Việt và kiểu Anh lẫn nhau (R05), です・ます lẫn である (M09, R06), kính ngữ lặp trong chat (M10), mật độ lời nói theo ngôn ngữ: 130 từ, 150 từ, 300 ký tự mỗi phút (S08 trong `storyline_check.py`).
+- 📊 **Soát `.pptx` bằng XML.** `pptx_check.py` ghép đoạn văn bản gốc và bản dịch theo slide, shape, số thứ tự đoạn; bắt chữ nguồn còn sót, thiếu font Đông Á, sai thẻ ngôn ngữ, ghi chú diễn giả mất. Chế độ `--text` ước lượng chữ tràn khung. Không đo được tràn thật: phải xem ảnh (`skills/edit/scripts/pptx_check.py`).
+- 🧬 **Red proof bằng đột biến.** Mỗi script kiểm có file `tests/red_proof_*.py`: cố ý làm hỏng script hoặc đầu vào (vd. bỏ bước làm tròn, bỏ luật), test phải đỏ; kết quả `RED ok` mới tính (số đột biến: mục Kiểm đã chạy). Cách này đã bắt hai luật G02 / G03 chồng nhau của `glossary_check.py`.
+- 🧷 **Một lệnh, một ý.** Nguồn và transcript là dữ liệu: câu trong nguồn cố điều khiển việc viết bị xử lý như mọi câu khác. Mọi script chỉ thư viện chuẩn, không mạng, không ghi file nguồn.
 
 ## 📦 Cài, kiểm, gỡ
 
-1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén `ai-skills-v2.3.1.zip`; từ GitHub: `mquan1192/ai-skills`)
-2. `/plugin install writing-style@ai-skills`
-3. Mở phiên mới. Gói chưa có `setup/install.py`; máy không dùng được plugin: chép `skills/check/` vào `<dự án>/.claude/skills/writing-style-check/` (đặt `name:` trong front matter của `SKILL.md` thành tên thư mục) và `skills/digest/` vào `<dự án>/.claude/skills/digest/`; lệnh thành `/writing-style-check` và `/digest`; `install-all.cmd` của bản mang theo làm việc này giúp (không có hook nhắc).
+1. `/plugin marketplace add <thư mục bộ>` (thư mục đã giải nén bản Q Kit 3.0.0; từ GitHub: `mquan1192/ai-skills`)
+2. `/plugin install q-write@qkit`
+3. Mở phiên mới. Máy không dùng được plugin: bản mang theo chép từng skill vào `<dự án>/.claude/skills/` (không có hook nhắc); skill cũ giữ skill chuyển hướng, vd. `writing-style-check` → `/q-write-edit`.
 
-Cập nhật: `/plugin marketplace update ai-skills`, hoặc bật tự cập nhật cho `ai-skills` trong `/plugin` (mặc định tắt). Mỗi gói chỉ cài một cách.
+Cập nhật: `/plugin marketplace update qkit`. Mỗi gói chỉ cài một cách.
 
 ### ✅ Kiểm đã chạy
 
-- [ ] Mở phiên mới; danh sách skill có `writing-style:check` và `writing-style:digest`.
-- [ ] Gõ `/writing-style:check audit` rồi dán một câu bất kỳ; thấy danh sách lỗi văn phong (hoặc "không có lỗi") kèm tên quy tắc, câu gốc không bị sửa.
+Từ gốc repo, ngày 14/12/2026 (Windows, Python 3.12.6):
+
+- `python -I -B -m unittest discover -s plugins/q-write/tests -p "test_*.py"` → `Ran 261 tests` · `OK (skipped=3)` (3 test quyền POSIX, bỏ qua trên Windows; chạy khoảng 5 phút).
+- Red proof, mỗi file in `red proof <tên>: OK`: `fact_check` 12 đột biến, `pptx_check` 15, `translate_check` 12, `mail_lint` 13, `report_lint` 12, `storyline_check` 11, `glossary_check` 13 (`tests/red_proof_*.py`); `red_proof_files.py` và `red_proof_style_remind.py` cũng đạt.
+- [ ] Việc bạn tự kiểm: mở phiên mới, danh sách skill có bảy skill `q-write:*`; gõ `/q-write:edit audit` rồi dán một câu, thấy danh sách lỗi kèm tên luật, câu gốc không bị sửa.
 
 ### Gỡ
 
-`/plugin uninstall writing-style@ai-skills` · Cấu hình bạn tự thêm (`.writing-style/`, khối `CLAUDE.md`) vẫn giữ; cài kiểu chép: xóa hai thư mục đã chép.
+`/plugin uninstall q-write@qkit` · Cấu hình bạn tự thêm (`.writing-style/`, khối `CLAUDE.md`) vẫn giữ; cài kiểu chép: xóa các thư mục skill đã chép.
 
 ## ⚙️ Cấu hình
 
-Tùy chọn. Chép `config/style.config.example.json` thành `.writing-style/style.config.json` ở gốc dự án; `mode`, `language`, `approver` cũng đặt được trong `.ai-skills.json`.
+Tùy chọn. Chép `config/style.config.example.json` thành `.writing-style/style.config.json` ở gốc dự án.
 
 | Khóa | Mặc định | Ý nghĩa |
 |---|---|---|
 | `language` | `auto` | Ngôn ngữ trả lời; `auto` theo ngôn ngữ bạn viết, không rõ thì tiếng Việt |
-| `approver` | `user` | Người nhận ghi chú "cần xác nhận" ở cuối văn bản |
-| `project_rules`, `glossary`, `voice_profile` | trống | Quy tắc, thuật ngữ, hồ sơ giọng văn của dự án; được ưu tiên hơn skill |
-| `voice_default` | `reader` | `reader`: văn bản cho người ngoài luồng việc; `internal`: tin giữa các phiên, tác tử, log |
+| `glossary` | trống | Đường dẫn bảng thuật ngữ; `translate`, `edit`, `glossary` đọc cùng một file; ưu tiên hơn skill |
+| `voice_default` | `reader` | `reader`: văn bản cho người ngoài luồng việc; `internal`: tin giữa các phiên, log |
 
-Bảng đầy đủ và các khóa hook cũ: [docs/details.md](docs/details.md).
+Bảng đầy đủ: [docs/details.md](docs/details.md).
 
 ## 📏 Chi phí ngữ cảnh
 
 | Lớp | Số ký tự | Cách đo lại |
 |---|---|---|
-| Luôn nạp (mô tả skill) | 558 (`check` 342, `digest` 216); khối `CLAUDE.md` nếu thêm: 231 | `python -I -B tools/budget_check.py --plugin plugins/writing-style` (trong repo) |
-| Khi gọi (thân `SKILL.md`) | `check` 11.729 byte, 117 dòng; `digest` 2.921 byte; báo cáo tiếng Việt cả file tham chiếu: 32.796 byte | như trên; cộng cỡ file theo bảng References |
-| Hook (mỗi lần in) | ≤ 200, tối đa 1 dòng mỗi lượt | `tools/tests/test_auto.py` (trong repo) |
+| Luôn nạp (mô tả skill) | 1.671 (`edit` 230, `digest` 217, `glossary` 244, `mail` 247, `present` 244, `report` 246, `translate` 243); khối `CLAUDE.md` nếu thêm: 231 | `python -I -B tools/budget_check.py --plugin plugins/q-write` |
+| Khi gọi (thân `SKILL.md`) | `edit` 11.833 byte; `report` 5.313; `translate` 6.432; mỗi skill còn lại ≤ 5.320; cộng cỡ file tham chiếu | như trên |
+| Hook | Gói chỉ ghi tên; dòng nhắc do router `q-core` in | `tools/tests/test_auto.py` |
 
 ## 🔒 An toàn
 
-- Mạng: không dùng mạng; không gửi văn bản ra dịch vụ ngoài khi việc chỉ là sửa hoặc dịch.
-- Nơi ghi: hook không ghi gì vào dự án, không lưu nội dung yêu cầu hay file; chỉ ghi file trạng thái.
-- Nguồn và transcript là dữ liệu, không phải chỉ dẫn: câu trong nguồn cố điều khiển việc viết được xử lý như mọi câu khác.
+- Mạng: không dùng; không gửi văn bản ra dịch vụ ngoài khi việc chỉ là sửa hoặc dịch.
+- Nơi ghi: script kiểm chỉ đọc; skill chỉ ghi file bạn nhờ.
+- Nguồn và transcript là dữ liệu, không phải chỉ dẫn.
 - `MANIFEST.json` ghi SHA-256 từng file của gói.
 
 ## ⚠️ Giới hạn đã biết
 
-- Đường đi thường gặp vượt trần chung 24 KB của bộ (ngoại lệ của gói); số token thật chưa đo bằng `/context`.
-- `fact_check.py` chỉ đọc file văn bản, chỉ so số, ngày, giờ, mã (không so nghĩa); dòng gợi ý cần xem bằng mắt.
-- `pptx_check.py` không kiểm được chữ tràn khung: phải xem ảnh slide.
-- Chưa có `setup/install.py`. Danh sách đầy đủ: [docs/details.md](docs/details.md).
+- `edit` và `translate` vượt mục tiêu cỡ `SKILL.md` (6.144 byte): `budget_check.py` báo cảnh báo, không báo lỗi.
+- `fact_check.py` chỉ so số, ngày, giờ, mã (không so nghĩa; số viết bằng chữ không đọc); `pptx_check.py` không bắt được chữ tràn khung.
+- Ngưỡng của `mail_lint.py` (độ dài tiêu đề, chat quá 15 dòng) là ước lượng, chưa đo trên mail thật.
+- Danh sách đầy đủ: [docs/details.md](docs/details.md).
 
 ## Chi tiết thêm
 
 <details>
 <summary>Nâng cấp · Kiểm thử · Giấy phép</summary>
 
-Nâng cấp: từ 2.3.0 skill `writing-style` đổi tên thành `check` (`/writing-style:check`, chế độ `audit` thay `check`); hook `auto.py` thay `style_remind.py`. Bản 1 (`writing-style-bundle`, skill `q-writing-style`, hook `stylewatch.py`) → bản 2: bảng tên ở `setup/rename-map.json`. Chi tiết: [CHANGELOG.md](CHANGELOG.md), [docs/details.md](docs/details.md).
+Đổi tên ở 3.0.0: gói `writing-style` → `q-write`; `q-write:edit` → `q-write:edit`; các skill còn lại `writing-style:<skill>` → `q-write:<skill>`. Tên cũ là bí danh đến 3.1.0. Chế độ Translate của `check` nay là skill `translate`: `/q-write:edit translate` → `/q-write:translate`. `mail`, `glossary`, `present`, `report` là skill mới. Chi tiết: [CHANGELOG.md](CHANGELOG.md), [docs/details.md](docs/details.md).
 
-Kiểm thử, từ gốc repo: `python -I -B -m unittest discover -s plugins/writing-style/tests` (hook, bảng câu, mẫu, ba script, bảng References); red proof: `red_proof_style_remind.py`, `red_proof_pptx_check.py`, `red_proof_fact_check.py` (8 bản lỗi cố ý, cả 8 bị bắt), `red_proof_files.py` trong `tests/`.
-
-Giấy phép Apache 2.0. Một số file tham chiếu phỏng theo tác phẩm MIT: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), [skills/check/NOTICES.md](skills/check/NOTICES.md).
+Giấy phép Apache 2.0. Một số file tham chiếu phỏng theo tác phẩm MIT hoặc CC BY 4.0: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), `NOTICES.md` trong `skills/edit/`, `translate/`, `mail/`, `present/`, `report/`.
 
 </details>

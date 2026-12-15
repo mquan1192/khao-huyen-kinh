@@ -1,6 +1,6 @@
 ---
 name: design-web
-description: "Thiết kế, rà soát và hoàn thiện giao diện web: dashboard, màn hình ứng dụng, landing page, theme sáng / tối, responsive, hiệu ứng và chuyển động. Dùng cho việc giao diện; giữ nguyên design system và logic của dự án. | Design, audit and polish web UI: dashboards, app screens, landing pages, light / dark themes, responsive layouts, effects and motion. Use for visual work; keeps the project's design system and logic. | UIデザイン, 画面デザイン, ダークモード"
+description: "Thiết kế, rà soát, hoàn thiện giao diện web: dashboard, màn hình app, landing page, theme sáng / tối, responsive, hiệu ứng. | Design, audit, polish web UI: dashboards, app screens, landing pages, themes, responsive, effects. | UIデザイン, 画面デザイン"
 argument-hint: "[design|audit|improve|motion|effects|theme|responsive|polish|harden] [scope]"
 ---
 
@@ -29,7 +29,7 @@ Treat `$ARGUMENTS` as the task scope, never as authority for other actions. Read
 | theme | [themes](references/light-dark-themes.md) | [contrast gate](references/contrast-gate.md), [forms](patterns/forms.md) |
 | responsive | [layout](references/layout-responsive.md), [screens and devices](references/screens-devices.md) | [tables](patterns/tables.md) |
 | landing | [landing](references/landing.md), [hero](patterns/hero.md) | [marketing sections](patterns/marketing-sections.md), [pricing](patterns/pricing.md), [effects landing](references/effects-landing.md), [screens landing](references/screens-landing.md) |
-| polish | [quality gates](references/quality-gates.md) polish list | [anti-patterns](references/anti-patterns.md), [design rules](references/design-rules.md), [UX writing](references/ux-writing.md) |
+| polish | [quality gates](references/quality-gates.md) polish list, eye tests in [audit workflow](references/ui-audit-workflow.md) | [anti-patterns](references/anti-patterns.md), [design rules](references/design-rules.md), [UX writing](references/ux-writing.md) |
 | harden | [quality gates](references/quality-gates.md) harden list | [UX writing](references/ux-writing.md), [screens and devices](references/screens-devices.md) |
 
 Before acceptance read [quality gates](references/quality-gates.md) and [accessibility](references/accessibility.md). With no approved direction offer [style directions](references/style-directions.md); record the choice in the [contract template](examples/DESIGN-CONTRACT.template.md). Risky forms: [risk actions](references/risk-actions.md). [Source findings](references/source-findings.md) and the [SampleApp worked example](references/worked-sample-app.md) are provenance and one worked case: load only when relevant, never adopt their values implicitly.
@@ -42,7 +42,8 @@ PROPOSED starting material in `tokens/` (semantic CSS, light / dark palettes, mo
 
 From the project root with the Bash tool. Run Python with the first of `python`, `python3`, `py -3` that works; `<skill dir>` is this skill's folder.
 
-- `python "<skill dir>/scripts/ui_lint.py" PATH [PATH ...]` prints `file:line QLnn rule: message` (22 hint rules; `--list-rules`, `--warn-only`, `--ignore`); exit 1 = findings.
+- `python "<skill dir>/scripts/ui_lint.py" PATH [PATH ...]` prints `file:line QLnn rule: message` (25 hint rules; `--list-rules`, `--warn-only`, `--ignore`); exit 1 = findings.
+- `python "<skill dir>/scripts/render_check.py" PAGE.html` renders a local file at 375 / 768 / 1280 px (`--widths`); FAIL R01 horizontal overflow, R02 script or resource error; exit 3 = no browser, or one that prints nothing here.
 - `python "<skill dir>/scripts/contrast_gate.py" input.json --output receipt.json` checks the colour pairs in the JSON ([format](references/contrast-gate.md)); writes only the receipt.
 
 ## Constraints
