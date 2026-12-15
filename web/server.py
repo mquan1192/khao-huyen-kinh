@@ -25,6 +25,10 @@ Biến môi trường (đều không bắt buộc):
   KHK_CLIENT_IP_HEADER  header chứa IP thật do proxy đặt (vd CF-Connecting-IP khi qua Cloudflare); cần KHK_TRUST_PROXY=1
   KHK_RATE_PER_MIN      số yêu cầu tối đa mỗi IP mỗi phút (mọi đường dẫn), mặc định 240
   KHK_COMPUTE_PER_MIN   số phép tính (POST /api/*) tối đa mỗi IP mỗi phút, mặc định 30
+  KHK_COMPUTE_GLOBAL_PER_MIN  số phép tính tối đa mỗi phút của cả máy (mọi IP cộng lại), mặc định 120;
+                        chặn kiểu dội từ nhiều IP khi trang mở công khai. Kết quả lấy từ bộ đệm không tính
+  KHK_RESULT_CACHE      số kết quả giữ trong bộ nhớ đệm (RAM, không ghi đĩa), mặc định 256; 0 = tắt
+  KHK_RESULT_CACHE_S    thời gian giữ mỗi kết quả, mặc định 600 giây
   KHK_MAX_CONNECTIONS   số kết nối mở cùng lúc tối đa, mặc định 64; quá thì đóng ngay kết nối mới
   KHK_IO_TIMEOUT_S      thời gian chờ đọc/ghi socket, mặc định 15 (chống giữ kết nối kiểu slowloris)
   KHK_BASE_PATH         khi chạy sau reverse proxy dưới một đường dẫn con (vd /khk); máy chủ nhận cả
@@ -51,6 +55,7 @@ import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from collections import OrderedDict
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
@@ -102,6 +107,9 @@ class Config:
         self.client_ip_header = env.get("KHK_CLIENT_IP_HEADER", "").strip()
         self.rate_per_min = max(1, int(env.get("KHK_RATE_PER_MIN", "240")))
         self.compute_per_min = max(1, int(env.get("KHK_COMPUTE_PER_MIN", "30")))
+        self.compute_global_per_min = max(1, int(env.get("KHK_COMPUTE_GLOBAL_PER_MIN", "120")))
+        self.result_cache = max(0, int(env.get("KHK_RESULT_CACHE", "256")))
+        self.result_cache_s = max(1.0, float(env.get("KHK_RESULT_CACHE_S", "600")))
         self.max_connections = max(1, int(env.get("KHK_MAX_CONNECTIONS", "64")))
         self.io_timeout = max(1.0, float(env.get("KHK_IO_TIMEOUT_S", "15")))
 
@@ -211,6 +219,81 @@ class RateLimit:
             return ok
 
 
+class ResultCache:
+    """Bộ đệm kết quả tính trong RAM (LRU, có hạn giờ). Các môn đều tất định: cùng thân yêu cầu cho cùng kết quả,
+    nên một yêu cầu lặp lại không phải chạy lại CLI. Khóa là mã băm SHA-256 của (môn, format, thân yêu cầu);
+    không ghi đĩa, không log. Sổ vận mệnh (có nhật ký riêng) không đi qua bộ đệm."""
+
+    SKIP = frozenset({"van-menh", "xuat-md"})
+    MAX_ENTRY_BYTES = 2 * 1024 * 1024
+
+    def __init__(self, size: int, ttl_s: float):
+        self.size, self.ttl = size, ttl_s
+        self.lock = threading.Lock()
+        self.items: "OrderedDict[str, tuple[float, int, bytes]]" = OrderedDict()
+
+    @staticmethod
+    def key(mon: str, fmt: str, raw: bytes) -> str:
+        return hashlib.sha256(mon.encode() + b"\0" + fmt.encode() + b"\0" + raw).hexdigest()
+
+    def get(self, key: str, now: float | None = None) -> tuple[int, bytes] | None:
+        if not self.size:
+            return None
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            hit = self.items.get(key)
+            if not hit:
+                return None
+            if hit[0] < now:
+                del self.items[key]
+                return None
+            self.items.move_to_end(key)
+            return hit[1], hit[2]
+
+    def put(self, key: str, status: int, body: bytes, now: float | None = None) -> None:
+        if not self.size or len(body) > self.MAX_ENTRY_BYTES:
+            return
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            self.items[key] = (now + self.ttl, status, body)
+            self.items.move_to_end(key)
+            while len(self.items) > self.size:
+                self.items.popitem(last=False)
+
+
+class StaticCache:
+    """Giữ nội dung và ETag của tệp tĩnh trong RAM, đọc lại khi tệp đổi (mtime hoặc cỡ khác)."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.items: dict[Path, tuple[int, int, bytes, str]] = {}
+
+    def get(self, target: Path) -> tuple[bytes, str]:
+        st = target.stat()
+        with self.lock:
+            hit = self.items.get(target)
+            if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+                return hit[2], hit[3]
+        body = target.read_bytes()
+        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        with self.lock:
+            self.items[target] = (st.st_mtime_ns, st.st_size, body, etag)
+        return body, etag
+
+
+def ip_key(ip: str) -> str:
+    """Khóa đếm giới hạn theo IP. IPv6 gom theo dải /64: một máy thường có cả dải nên đổi địa chỉ không né được."""
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip
+    if addr.version == 4:
+        return str(addr)
+    if addr.ipv4_mapped is not None:
+        return str(addr.ipv4_mapped)
+    return str(ipaddress.ip_network(f"{addr}/64", strict=False))
+
+
 def _is_loopback(host: str) -> bool:
     if host in ("localhost", ""):
         return host == "localhost"
@@ -232,6 +315,9 @@ class Handler(BaseHTTPRequestHandler):
     global_throttle: GlobalThrottle
     rate: RateLimit
     compute_rate: RateLimit
+    compute_global: RateLimit
+    results: ResultCache
+    statics: StaticCache
 
     # ---------- tiện ích ----------
     def _origin_allowed(self) -> str | None:
@@ -288,7 +374,9 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _json(self, status: int, data: Any) -> None:
-        body = json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")
+        self._send_json_bytes(status, json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+    def _send_json_bytes(self, status: int, body: bytes) -> None:
         self._send(status, body, "application/json; charset=utf-8", {"Cache-Control": "no-store"})
 
     def _client_ip(self) -> str:
@@ -303,13 +391,18 @@ class Handler(BaseHTTPRequestHandler):
                     return v[:64]
         return self.client_address[0]
 
+    def _internal(self, e: Exception) -> None:
+        sys.stderr.write(f"{self.log_date_time_string()} ERROR {self.command} {urlsplit(self.path).path} {type(e).__name__}\n")
+        self._json(500, {"ok": False, "error": {"code": "INTERNAL", "message": "máy chủ gặp lỗi, thử lại sau"},
+                         "ask_user": []})
+
     def _security(self, event: str, ip: str) -> None:
         sys.stderr.write(f"{self.log_date_time_string()} SECURITY {event} ip={ip}\n")
 
     def _authorized(self, query: dict[str, list[str]]) -> bool:
         if not self.cfg.token:
             return True
-        ip = self._client_ip()
+        ip = ip_key(self._client_ip())
         left = max(self.throttle.locked_for(ip), self.global_throttle.locked_for(ip))
         if left > 0:
             raise A.ApiError(429, "AUTH_LOCKED", f"nhập sai mật mã nhiều lần, thử lại sau {int(left // 60) + 1} phút")
@@ -330,9 +423,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def _rate_ok(self, compute: bool = False) -> None:
         ip = self._client_ip()
-        if not self.rate.allow(ip) or (compute and not self.compute_rate.allow(ip)):
+        k = ip_key(ip)
+        if not self.rate.allow(k) or (compute and not self.compute_rate.allow(k)):
             self._security("RATE_LIMIT", ip)
             raise A.ApiError(429, "RATE_LIMIT", "gửi quá nhiều yêu cầu, chờ một chút rồi thử lại")
+
+    def _compute_global_ok(self) -> None:
+        if not self.compute_global.allow("*"):
+            self._security("RATE_LIMIT_GLOBAL", self._client_ip())
+            raise A.ApiError(503, "BUSY", "máy chủ đang bận, thử lại sau ít phút")
 
     def log_message(self, fmt: str, *args: Any) -> None:  # không ghi query string (có thể chứa token)
         pass
@@ -392,10 +491,9 @@ class Handler(BaseHTTPRequestHandler):
         except A.ApiError as e:
             status = e.status
             self._json(status, e.body())
-        except Exception as e:  # không để lộ chi tiết lỗi
+        except Exception as e:  # không để lộ chi tiết lỗi: tên lớp lỗi chỉ ghi vào log
             status = 500
-            self._json(status, {"ok": False, "error": {"code": "INTERNAL", "message": type(e).__name__},
-                                "ask_user": []})
+            self._internal(e)
         self._log(status, started)
 
     def do_POST(self) -> None:
@@ -411,8 +509,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(status, e.body())
         except Exception as e:  # không để lộ dữ liệu người dùng trong log
             status = 500
-            self._json(status, {"ok": False, "error": {"code": "INTERNAL", "message": type(e).__name__},
-                                "ask_user": []})
+            self._internal(e)
         self._log(status, started)
 
     def _api_get(self, path: str, query: dict[str, list[str]]) -> int:
@@ -467,6 +564,12 @@ class Handler(BaseHTTPRequestHandler):
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise A.ApiError(400, "JSON_INVALID", "thân yêu cầu không phải JSON hợp lệ")
         fmt = (query.get("format") or ["json"])[0]
+        ckey = None if key in ResultCache.SKIP else ResultCache.key(key, fmt, raw)
+        hit = self.results.get(ckey) if ckey else None
+        if hit:
+            self._send_json_bytes(*hit)
+            return hit[0]
+        self._compute_global_ok()
         if not self.gate.acquire(timeout=self.cfg.timeout):
             raise A.ApiError(503, "BUSY", "máy chủ đang bận, thử lại sau")
         try:
@@ -477,7 +580,10 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             self.gate.release()
         status = 200 if result.get("ok") else 422
-        self._json(status, result)
+        body = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if ckey:
+            self.results.put(ckey, status, body)
+        self._send_json_bytes(status, body)
         return status
 
     def _lich_ngay(self) -> int:
@@ -508,9 +614,8 @@ class Handler(BaseHTTPRequestHandler):
         ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
         if ctype.startswith("text/") or ctype in ("application/javascript", "text/javascript"):
             ctype += "; charset=utf-8"
-        body = target.read_bytes()
         # KA-08: ETag theo mã băm nội dung; trình duyệt hỏi lại bằng If-None-Match thì trả 304 không kèm thân.
-        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        body, etag = self.statics.get(target)
         extra = {"ETag": etag, "Cache-Control": "no-cache"}
         if path.startswith(ASSETS_PREFIX):
             extra.update({"Cache-Control": ASSET_CACHE, "Access-Control-Allow-Origin": "*",
@@ -567,6 +672,9 @@ def make_server(cfg: Config) -> ThreadingHTTPServer:
                                                                                 cfg.auth_lock_s),
                                               "rate": RateLimit(cfg.rate_per_min),
                                               "compute_rate": RateLimit(cfg.compute_per_min),
+                                              "compute_global": RateLimit(cfg.compute_global_per_min),
+                                              "results": ResultCache(cfg.result_cache, cfg.result_cache_s),
+                                              "statics": StaticCache(),
                                               "timeout": cfg.io_timeout})
     srv = Server((cfg.host, cfg.port), handler, cfg.max_connections)
     srv.daemon_threads = True

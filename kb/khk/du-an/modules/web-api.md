@@ -2,32 +2,32 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 94 · Dấu nguồn: `fb973f518aa0` · State: current
+- Nguồn: `web/` · Số file: 95 · Dấu nguồn: `7165a9393729` · State: current
 
 ## Các mục của web/README.md
 
 - Chạy trên máy (`web/README.md:9`)
 - Cấu hình (biến môi trường) (`web/README.md:17`)
-- API (`web/README.md:41`)
-- Nhúng vào trang khác (`web/README.md:70`)
-- Chọn ngày dạng lịch (`web/README.md:82`)
-- Hướng nhà (Bát Trạch) (`web/README.md:109`)
-- Xuất file Markdown (`xuat_md.py`, `static/xuat-md.js`) (`web/README.md:113`)
-- Lịch vạn niên (`web/README.md:123`)
-- Chú giải ⓘ và Từ điển (`web/README.md:140`)
-- Hướng dẫn cho người mới (`static/huong-dan.js`) (`web/README.md:148`)
-- Chữ Hán: chạm để xem âm và nghĩa (`web/README.md:173`)
-- Lá số: chế độ Gọn và Đủ sao (`web/README.md:185`)
-- Lá số: Khôi, Việt, Hỏa, Linh có dấu ° (`web/README.md:189`)
-- Mật mã gia đình 6 số (`web/README.md:193`)
-- Phòng vệ trước tấn công từ ngoài (`web/README.md:197`)
-- Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:213`)
-  - Bố cục desktop từ 1.500 CSS px (`web/README.md:223`)
-- Đưa cho cả nhà dùng (`web/README.md:239`)
-- Thẻ Lịch của dashboard (`lich_ngay.py`) và tệp dùng chung `static/assets/` (`web/README.md:247`)
-- Gắn vào dashboard qhome.cloud (`web/README.md:269`)
-- Kiểm tra (`web/README.md:273`)
-- Trang "Về KHK" (`#ve-khk`) (`web/README.md:281`)
+- API (`web/README.md:44`)
+- Nhúng vào trang khác (`web/README.md:73`)
+- Chọn ngày dạng lịch (`web/README.md:85`)
+- Hướng nhà (Bát Trạch) (`web/README.md:112`)
+- Xuất file Markdown (`xuat_md.py`, `static/xuat-md.js`) (`web/README.md:116`)
+- Lịch vạn niên (`web/README.md:126`)
+- Chú giải ⓘ và Từ điển (`web/README.md:143`)
+- Hướng dẫn cho người mới (`static/huong-dan.js`) (`web/README.md:151`)
+- Chữ Hán: chạm để xem âm và nghĩa (`web/README.md:176`)
+- Lá số: chế độ Gọn và Đủ sao (`web/README.md:188`)
+- Lá số: Khôi, Việt, Hỏa, Linh có dấu ° (`web/README.md:192`)
+- Mật mã gia đình 6 số (`web/README.md:196`)
+- Phòng vệ trước tấn công từ ngoài (`web/README.md:200`)
+- Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:218`)
+  - Bố cục desktop từ 1.500 CSS px (`web/README.md:228`)
+- Đưa cho cả nhà dùng (`web/README.md:244`)
+- Thẻ Lịch của dashboard (`lich_ngay.py`) và tệp dùng chung `static/assets/` (`web/README.md:252`)
+- Gắn vào dashboard qhome.cloud (`web/README.md:274`)
+- Kiểm tra (`web/README.md:278`)
+- Trang "Về KHK" (`#ve-khk`) (`web/README.md:286`)
 
 ## Đường dẫn API thấy trong `web/server.py` (6)
 
@@ -49,10 +49,10 @@
 | `web/lich_ngay.py` | 241 | Lịch một ngày cho thẻ "Lịch" của dashboard (QHome): âm lịch, can chi, hoàng đạo hay hắc đạo, trực, việc nên làm |
 | `web/lich_thang.py` | 268 | Lịch vạn niên dạng lịch tháng: mỗi ngày có dương lịch, âm lịch, can chi, nạp âm, tiết khí, trực, thần hoàng đạo |
 | `web/phong_thuy_api.py` | 83 | API Phong thủy: POST /api/phong-thuy. |
-| `web/server.py` | 592 | Máy chủ web + API nhúng của KHK. Chỉ dùng thư viện chuẩn Python (3.10+), không cần cài thêm gì. |
+| `web/server.py` | 700 | Máy chủ web + API nhúng của KHK. Chỉ dùng thư viện chuẩn Python (3.10+), không cần cài thêm gì. |
 | `web/tools/gen_nguon.py` | 118 | Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml, |
 | `web/van_khan_api.py` | 57 | API Văn khấn: POST /api/van-khan. |
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
 | `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 59. Test: 174 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 59. Test: 181 hàm `test_` trong `web/tests/`.
