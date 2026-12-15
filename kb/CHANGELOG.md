@@ -3,6 +3,7 @@
 One line per project per publish, newest first, each starting with the project tag:
 `[<project>/<sub>] version · date time · files · request IDs · one-line summary`.
 
+- [khk/du-an] 2026.12.15-02 · 2026-12-15 20:41 · 3 trang · kb_dong_bo · modules/web-api.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.15-01 · 2026-12-15 20:08 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.12-09 · 2026-12-12 11:41 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.12-08 · 2026-12-12 11:13 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md

@@ -27,5 +27,5 @@ RUN useradd --system --no-create-home khk && chown -R khk /khk
 USER khk
 EXPOSE 8787
 HEALTHCHECK --interval=60s --timeout=5s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8787/api/health',timeout=4)"
-# Máy chủ từ chối khởi động nếu chưa đặt KHK_TOKEN (hoặc KHK_ALLOW_NO_TOKEN=1)
+# Máy chủ từ chối khởi động nếu chưa đặt KHK_TOKEN; mở công khai thì đặt KHK_ALLOW_NO_TOKEN=1 (xem web/README.md)
 CMD ["python", "web/server.py"]

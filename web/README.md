@@ -12,7 +12,7 @@ Một máy chủ Python thuần (thư viện chuẩn, Python 3.10+, không cần
 python web/server.py            # mở http://127.0.0.1:8787
 ```
 
-Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không lưu và không log ngày sinh, câu hỏi hay nhật ký; log chỉ có phương thức, đường dẫn, mã trạng thái và thời gian.
+Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không ghi đĩa và không log ngày sinh, câu hỏi hay nhật ký (kết quả tính chỉ nằm trong bộ đệm RAM tối đa 10 phút, xem `KHK_RESULT_CACHE`); log chỉ có phương thức, đường dẫn, mã trạng thái và thời gian.
 
 ## Cấu hình (biến môi trường)
 
@@ -33,7 +33,10 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không l�
 | `KHK_TRUST_PROXY` | (trống) | Đặt `1` khi chạy sau reverse proxy của mình (NPM…), để khóa theo IP thật trong `X-Forwarded-For`. Không bật khi không có proxy, vì header này giả được. |
 | `KHK_CLIENT_IP_HEADER` | (trống) | Header chứa IP thật do proxy đặt (ví dụ `CF-Connecting-IP` khi qua Cloudflare). Cần `KHK_TRUST_PROXY=1`. |
 | `KHK_RATE_PER_MIN` | `240` | Số yêu cầu tối đa mỗi IP mỗi phút (mọi đường dẫn). |
-| `KHK_COMPUTE_PER_MIN` | `30` | Số phép tính (`POST /api/*`) tối đa mỗi IP mỗi phút. |
+| `KHK_COMPUTE_PER_MIN` | `30` | Số phép tính (`POST /api/*`) tối đa mỗi IP mỗi phút. IPv6 đếm theo dải /64. |
+| `KHK_COMPUTE_GLOBAL_PER_MIN` | `120` | Số phép tính tối đa mỗi phút của cả máy (mọi IP cộng lại); quá thì trả `503 BUSY`. Chặn kiểu dội từ nhiều IP khi trang mở công khai. |
+| `KHK_RESULT_CACHE` | `256` | Số kết quả giữ trong bộ đệm RAM (không ghi đĩa); yêu cầu lặp lại trả ngay, không tính lại, không tốn suất. `0` = tắt. Sổ vận mệnh và xuất `.md` không đi qua bộ đệm. |
+| `KHK_RESULT_CACHE_S` | `600` | Thời gian giữ mỗi kết quả trong bộ đệm (giây). |
 | `KHK_MAX_CONNECTIONS` | `64` | Số kết nối mở cùng lúc tối đa; quá thì đóng ngay kết nối mới. |
 | `KHK_IO_TIMEOUT_S` | `15` | Thời gian chờ đọc/ghi socket (giây), chống giữ kết nối kiểu slowloris. |
 | `KHK_HOM_NAY_FILE` | (trống) | File JSON tính sẵn cho thẻ "Hôm nay" (xem dưới). Đúng canh giờ thì đọc file, sai hoặc hỏng thì tự tính. |
@@ -202,11 +205,13 @@ Mã 6 số chỉ để hạn chế người lạ. Phòng vệ thật nằm ở n
 |---|---|---|
 | 1. Cloudflare (proxy cam) | DDoS, bot quét, IP xấu; luật WAF có sẵn; luật giới hạn tần suất cho `/khk/api/*` | Bảng điều khiển Cloudflare (cần chủ nhà duyệt) |
 | 2. Nginx Proxy Manager | Chỉ mở đường `/khk/`, ép HTTPS, bật "Block Common Exploits"; tường lửa chỉ cho proxy gọi cổng KHK | NPM, tường lửa LXC (cần chủ nhà duyệt) |
-| 3. Máy chủ KHK | Dò mã theo IP (5 lần/15 phút) và dò mã phân tán (30 lần sai chung thì khóa chung, chỉ IP đã từng vào đúng mới qua); giới hạn tần suất mỗi IP (240 yêu cầu, 30 phép tính mỗi phút); trần 64 kết nối và 4 phép tính cùng lúc; ngắt kết nối treo sau 15 giây; giới hạn kích thước dữ liệu; không tin mục đầu `X-Forwarded-For`; header CSP chặt, `noindex`, `Permissions-Policy`, HSTS khi qua HTTPS | `web/server.py` (biến môi trường ở đầu file) |
+| 3. Máy chủ KHK | Dò mã theo IP (5 lần/15 phút) và dò mã phân tán (30 lần sai chung thì khóa chung, chỉ IP đã từng vào đúng mới qua); giới hạn tần suất mỗi IP, IPv6 theo dải /64 (240 yêu cầu, 30 phép tính mỗi phút); trần chung 120 phép tính mỗi phút cho cả máy; bộ đệm kết quả; trần 64 kết nối và 4 phép tính cùng lúc; ngắt kết nối treo sau 15 giây; giới hạn kích thước dữ liệu; không tin mục đầu `X-Forwarded-For`; header CSP chặt, `noindex`, `Permissions-Policy`, HSTS khi qua HTTPS | `web/server.py` (biến môi trường ở đầu file) |
 | 4. Hệ điều hành | Người dùng riêng không quyền, chỉ đọc mã nguồn, không leo quyền, trần RAM/CPU/luồng | `deploy/khk-web.service` |
 | 5. Giám sát | Dòng log `SECURITY AUTH_FAIL / AUTH_LOCK / AUTH_GLOBAL_LOCK / RATE_LIMIT ip=…` | `journalctl -u khk-web`; có thể cho fail2ban đọc |
 
-Mã vào web chỉ đặt ở cấu hình lúc chạy (`/etc/khk/khk-web.env`, quyền 0600, mẫu ở `deploy/khk-web.env.example`), không ghi vào Git. Đổi mã: sửa file đó rồi khởi động lại dịch vụ; trình duyệt cũ sẽ hỏi mã mới. Tránh mở bằng `?token=` trên liên kết vì mã sẽ nằm trong log của proxy.
+Mã vào web chỉ đặt ở cấu hình lúc chạy (`/etc/khk/khk-web.env`, quyền 0600, mẫu ở `deploy/khk-web.env.example`), không ghi vào Git. Đổi mã: sửa file đó rồi khởi động lại dịch vụ; trình duyệt cũ sẽ hỏi mã mới. Tránh mở bằng `?token=` trên liên kết vì mã sẽ nằm trong log của proxy; nếu có, trang tự xóa `token` khỏi thanh địa chỉ sau khi đọc.
+
+Chế độ công khai (đang dùng từ 13/12/2026): unit đặt `UnsetEnvironment=KHK_TOKEN` và `KHK_ALLOW_NO_TOKEN=1`, `/api/health` trả `auth_required: false`, trang vào thẳng. Khi đó lớp 3 chỉ còn giới hạn tần suất, trần chung và bộ đệm; luật giới hạn ở Cloudflare (lớp 1) càng nên có. Lấy IP thật qua Cloudflare: NPM cần `real_ip_header CF-Connecting-IP` kèm `set_real_ip_from` các dải IP Cloudflare và ghi đè `X-Real-IP` bằng `$remote_addr`; không đặt `KHK_CLIENT_IP_HEADER=CF-Connecting-IP` nếu đường trong nhà cũng vào được, vì người trong mạng tự ghi header đó được.
 
 Fail2ban (tùy chọn, chặn ở tường lửa IP bị khóa nhiều lần): filter `failregex = SECURITY (AUTH_LOCK|AUTH_FAIL) ip=<HOST>$`, đọc `journalctl -u khk-web`, `maxretry = 10`, `findtime = 1h`, `bantime = 1d`. Chỉ dùng khi KHK thấy IP thật (không phải IP của proxy).
 

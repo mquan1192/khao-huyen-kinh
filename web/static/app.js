@@ -326,7 +326,11 @@ async function boot() {
   setupTheme();
   setupText();
   todayLine();
-  if (qs.get("token")) store.set(TOKEN_KEY, qs.get("token"));
+  if (qs.get("token")) {
+    store.set(TOKEN_KEY, qs.get("token"));
+    // Không để mã nằm lại trên thanh địa chỉ, lịch sử trình duyệt hay ảnh chụp màn hình.
+    const u = new URL(location.href); u.searchParams.delete("token"); history.replaceState(null, "", u);
+  }
   setupPin();
   const health = await api("api/health");
   if (health.auth_required && !token()) return showAuth();
