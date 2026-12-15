@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `3db0e83170ff` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `19cad1c96aae` · State: current
 
 ## Khảo Huyền Kinh — GitHub source tree (`README.md`)
 
@@ -52,22 +52,22 @@
 ## Trạng thái KHK (web và bản đang chạy) (`docs/TRANG_THAI.md`)
 
 - Đợt 15/12/2026 21:44: `b8a0344` lên máy chủ (audit Q Kit) (`docs/TRANG_THAI.md:5`)
-- Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã (`docs/TRANG_THAI.md:32`)
-- Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn) (`docs/TRANG_THAI.md:41`)
-- Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự) (`docs/TRANG_THAI.md:58`)
-- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`) (`docs/TRANG_THAI.md:69`)
-- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:78`)
-- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:89`)
-- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:102`)
-- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:110`)
-- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:122`)
-- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:139`)
-- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:146`)
-- 1. Bản đang chạy (`docs/TRANG_THAI.md:153`)
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:340`)
-- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:355`)
-- 4. Việc còn mở (`docs/TRANG_THAI.md:661`)
-- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:680`)
+- Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã (`docs/TRANG_THAI.md:36`)
+- Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn) (`docs/TRANG_THAI.md:45`)
+- Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự) (`docs/TRANG_THAI.md:62`)
+- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`) (`docs/TRANG_THAI.md:73`)
+- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12) (`docs/TRANG_THAI.md:82`)
+- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ) (`docs/TRANG_THAI.md:93`)
+- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn) (`docs/TRANG_THAI.md:106`)
+- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son) (`docs/TRANG_THAI.md:114`)
+- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review) (`docs/TRANG_THAI.md:126`)
+- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm) (`docs/TRANG_THAI.md:143`)
+- Đợt 02/12/2026: `c6ea1ff` lên máy chủ (`docs/TRANG_THAI.md:150`)
+- 1. Bản đang chạy (`docs/TRANG_THAI.md:157`)
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới (`docs/TRANG_THAI.md:344`)
+- 3. Kiểm tra đã chạy (`docs/TRANG_THAI.md:359`)
+- 4. Việc còn mở (`docs/TRANG_THAI.md:665`)
+- 5. Cách đưa một bản mới lên (`docs/TRANG_THAI.md:684`)
 
 ## Gói hỏi Fable: thành môn, linh thần (Huyền Không) (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md`)
 
