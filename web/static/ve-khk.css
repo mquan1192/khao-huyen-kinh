@@ -21,7 +21,7 @@
 .vk-pill { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted);
   font: inherit; font-size: calc(14px * var(--fs)); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s, border-color .2s; }
 .vk-pill small { color: var(--faint); font-size: calc(13.5px * var(--fs)); }
-.vk-pill:hover { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+@media (hover: hover) { .vk-pill:hover { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, transparent); } }
 .vk-pill[aria-pressed="true"] { color: var(--gold-ink); background: var(--gold); border-color: var(--gold); font-weight: 600; }
 .vk-pill[aria-pressed="true"] small { color: inherit; opacity: .75; }
 .vk-pill:focus-visible, .vk-row a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -32,7 +32,7 @@
 .vk-row { border-bottom: 1px solid var(--line-soft); min-width: 0; }
 .vk-row > a, .vk-row > div { display: grid; gap: 3px; padding: 12px 0 12px 12px; border-left: 2px solid transparent; color: inherit; text-decoration: none; height: 100%; align-content: start; }
 .vk-row > a { transition: background .2s, border-color .2s; }
-.vk-row > a:hover { background: color-mix(in srgb, var(--gold) 7%, transparent); }
+@media (hover: hover) { .vk-row > a:hover { background: color-mix(in srgb, var(--gold) 7%, transparent); } }
 .vk-row.lop-trich > * { border-left-color: var(--gold); }
 .vk-row.lop-so > * { border-left-color: color-mix(in srgb, var(--jade) 60%, transparent); }
 .vk-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
@@ -50,10 +50,10 @@
 .vk-legend .vk-read { margin-left: 0; }
 .vk-src { color: var(--azure); white-space: nowrap; }
 .vk-src.none { color: var(--faint); }
-.vk-row > a:hover .vk-src { text-decoration: underline; }
+@media (hover: hover) { .vk-row > a:hover .vk-src { text-decoration: underline; } }
 .vk-end { text-align: center; margin: 40px 0 0; }
 footer#foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-footer#foot a:hover { color: var(--ink); }
+@media (hover: hover) { footer#foot a:hover { color: var(--ink); } }
 
 @media (max-width: 720px) {
   .vk-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -64,3 +64,6 @@ footer#foot a:hover { color: var(--ink); }
   .vk-pill { flex: none; }
   .vk-list { grid-template-columns: 1fr; }
 }
+
+/* U-02 (audit 15/12/2026): thẻ lặp lại dùng kính nhẹ, không làm mờ nền (xem fx.css). */
+.vk-stat { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, var(--gl-lite-a, var(--card)), var(--gl-lite-b, var(--card))); }

@@ -185,12 +185,9 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  let themeT = 0;
+  // Đổi Sáng/Tối: app.js hòa màu cả trang bằng View Transition; ở đây chỉ đổi bảng màu bầu trời.
   new MutationObserver(() => {
     palette();
-    root.classList.add("fx-theming");
-    clearTimeout(themeT);
-    themeT = setTimeout(() => root.classList.remove("fx-theming"), 650);
     if (reduce) drawSky(0);
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -205,6 +202,9 @@
     if (!running) { running = true; requestAnimationFrame(loop); }
   }
   document.addEventListener("visibilitychange", start);
+  // Tab ẩn: dừng mọi hiệu ứng CSS lặp vô hạn (cực quang, huy hiệu, sao), quay lại thì chạy tiếp.
+  const pauseHidden = () => root.classList.toggle("fx-hidden", document.hidden);
+  document.addEventListener("visibilitychange", pauseHidden);
   let rsT = 0;
   window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { resize(); start(); }, 120); });
   if (mq && mq.addEventListener) mq.addEventListener("change", () => { reduce = mq.matches; start(); });

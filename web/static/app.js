@@ -244,9 +244,24 @@ function setupTheme() {
   if (!seg || !kt) return;
   seg.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-set]");
-    if (b) { kt.set(b.dataset.set); paint(); }
+    if (b) { themeSwap(() => kt.set(b.dataset.set)); paint(); }
   });
-  kt.follow(() => { if (root.dataset.themeMode === "auto") kt.apply("auto"); });
+  kt.follow(() => { if (root.dataset.themeMode === "auto") themeSwap(() => kt.apply("auto")); });
+}
+
+// U-01: đổi Sáng/Tối bằng một lần hòa màu cả trang (View Transition, 0,32 giây), thay cho hàng trăm
+// chuyển màu từng phần tử. Trình duyệt không hỗ trợ hoặc "giảm chuyển động" thì đổi ngay.
+function themeSwap(change) {
+  const root = document.documentElement;
+  const before = root.dataset.theme;
+  const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || document.hidden || typeof document.startViewTransition !== "function" || root.classList.contains("vt-trang")) { change(); return; }
+  root.classList.add("vt-theme");
+  let t;
+  try {
+    t = document.startViewTransition(() => { change(); if (root.dataset.theme === before) t?.skipTransition?.(); });
+  } catch { root.classList.remove("vt-theme"); change(); return; }
+  t.finished.finally(() => root.classList.remove("vt-theme"));
 }
 
 // ---------- cỡ chữ: ba nút riêng Vừa / To / Rất to (theme-boot.js đặt sẵn lúc nạp trang) ----------
@@ -454,6 +469,11 @@ $("guide-show").addEventListener("click", () => { showGuide(true); $("guide").sc
 function route() {
   const key = location.hash.slice(1) || qs.get("mon") || (EMBED ? MON[0].key : "");
   $("panel").dataset.view = key;
+  // U-08: tiêu đề tab theo trang đang mở (lịch sử, dấu trang, trình đọc màn hình phân biệt được các trang).
+  queueMicrotask(() => {
+    const t = key ? ($("mon-title").textContent || "").trim() : "";
+    document.title = t ? `${t} · Khảo Huyền Kinh` : "Khảo Huyền Kinh";
+  });
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
   palaceClose(); tourEnd();
@@ -473,7 +493,8 @@ function route() {
   const mon = MON.find((m) => m.key === key) || MON[0];
   current = mon;
   setNav("cong-cu");
-  $("mon-title").textContent = mon.ten;
+  // C-02: ô trang chủ gọi trang này là "Hỏi một việc"; tiêu đề giữ tên đó để người mới nhận ra.
+  $("mon-title").textContent = mon.key === "mai-hoa" ? "Hỏi một việc (Mai Hoa)" : mon.ten;
   // Trang có thẻ hướng dẫn riêng (Mai Hoa, mở từ ô "Hỏi một việc" ở trang chủ) thì mô tả bằng lời thường.
   const plain = HELP[mon.key] && glossFind(mon.ten);
   $("mon-desc").textContent = plain ? plain.plain : mon.mo_ta;
@@ -657,11 +678,32 @@ function collapseForm(custom) {
   form.classList.add("done");
 }
 
+// C-03: lỗi do máy chủ trả có thể kèm tên trường máy (start_date, YYYY-MM-DD, action…). Giao diện đổi sang lời thường;
+// câu gốc vẫn ở title của thẻ để tra.
+const FRIENDLY = {
+  DATE_RANGE_REQUIRED: "chọn ngày bắt đầu và ngày kết thúc",
+  DATE_RANGE_INVALID: "khoảng ngày chưa đúng: ngày kết thúc phải sau ngày bắt đầu và không quá 400 ngày",
+  DATE_INVALID: "ngày chưa đúng, chọn lại ngày, tháng, năm",
+  BIRTH_DATE_REQUIRED: "thiếu ngày sinh dương lịch của một người",
+  PERSON_INVALID: "thông tin một người chưa đủ, kiểm lại tên, ngày sinh, vai",
+  YEAR_INVALID: "năm sinh âm lịch chưa đúng, gõ đủ 4 số",
+  ACTION_UNKNOWN: "chưa chọn việc cần xem",
+  INPUT_NOT_OBJECT: "dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại",
+  JSON_INVALID: "dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại",
+};
+const TECH = /[a-z]+_[a-z_]+|YYYY|JSON|--[a-z]|\baction\b|\byear\b/;
+function friendly(e) {
+  const m = e.message || "";
+  if (!TECH.test(m)) return m;
+  return FRIENDLY[e.code] || "dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại";
+}
+
 function showError(box, r) {
   const e = r.error || {};
   // K-10: mã lỗi máy (INVALID_INPUT…) không in ra cho người đọc; vẫn để ở title của thẻ và trong JSON.
-  box.replaceChildren(h("div", { class: "card err", title: e.code || null },
-    h("strong", {}, "Chưa tính được"), h("p", {}, cap(e.message || "Lỗi không rõ")),
+  const msg = friendly(e);
+  box.replaceChildren(h("div", { class: "card err", title: [e.code, msg !== e.message ? e.message : ""].filter(Boolean).join(": ") || null },
+    h("strong", {}, "Chưa tính được"), h("p", {}, cap(msg || "Lỗi không rõ")),
     (r.ask_user || []).length ? h("ul", {}, r.ask_user.map((q) => h("li", {}, q))) : null));
 }
 

@@ -103,3 +103,5 @@ button.hk-ch:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px
   .tile-fx { right: 4px; width: 102px; height: 68px; margin-top: -34px; }
 }
 @media (forced-colors: active) { .tile-fx { display: none; } #home .tile { padding-right: 20px; } }
+/* U-09: home-fx.js đặt fx-paused khi đầu trang khuất màn hình. */
+.home-hero.fx-paused, .home-hero.fx-paused * { animation-play-state: paused !important; }

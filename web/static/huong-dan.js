@@ -107,7 +107,9 @@ function helpCard(id, [title, steps, faq], extra, shut) {
   const key = `khk.help.${id}`;
   const first = store.get(key) === null;
   if (first) store.set(key, "0");
-  const box = h("details", { class: "card help", open: first && !shut },
+  // U-10: điện thoại để gập cả lần đầu (5 bước chiếm trọn màn hình đầu); dấu ? sáng nhẹ để người mới thấy.
+  const narrow = window.matchMedia && matchMedia("(max-width: 560px)").matches;
+  const box = h("details", { class: `card help${first ? " help-new" : ""}`, open: first && !shut && !narrow },
     h("summary", {}, h("span", { class: "help-q", "aria-hidden": "true" }, "?"), title),
     h("ol", {}, steps.map((s) => h("li", {}, s))),
     extra || null,

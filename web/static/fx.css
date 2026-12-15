@@ -56,7 +56,7 @@ header#top.fx-scrolled { border-bottom-color: var(--g-line); box-shadow: 0 16px 
 .theme-btn { background: var(--card); border-color: var(--g-line); }
 .seg { background: var(--card); border-color: var(--g-line); }
 /* Nút đầu trang không đổi sang nền vàng khi rê hoặc chạm (button:hover bên dưới mạnh hơn .theme-btn). */
-.theme-btn:hover { background: var(--card-2); box-shadow: none; }
+@media (hover: hover) { .theme-btn:hover { background: var(--card-2); box-shadow: none; } }
 nav#nav a { position: relative; transition: color .2s ease; }
 nav#nav a.on { text-shadow: 0 0 18px var(--g-glow); }
 nav#nav a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 12px 1px var(--g-glow); }
@@ -68,7 +68,7 @@ button, button:hover { position: relative; border-color: color-mix(in srgb, var(
   background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 82%, #fff), var(--gold) 46%, var(--gold-2));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 26px -12px var(--g-glow); }
 button.ghost, .hn-cast { background: var(--card); border-color: var(--g-line); box-shadow: inset 0 1px 0 var(--g-hi); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-button.ghost:hover, .hn-cast:hover { background: var(--card-2); border-color: var(--gold); }
+@media (hover: hover) { button.ghost:hover, .hn-cast:hover { background: var(--card-2); border-color: var(--gold); } }
 button.tab, button.tab:hover, button.gl, .cn-grid .d, .cn-grid .mt, .cn-best button.chip { box-shadow: none; }
 button.tab { position: relative; transition: color .2s ease; }
 button.tab[aria-selected="true"] { text-shadow: 0 0 18px var(--g-glow); }
@@ -105,7 +105,7 @@ select option { background: #fffcf4; color: #221e18; }
 .tile { padding: 18px 20px; border-radius: 20px; }
 .tile:hover, .tile:focus-visible { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
 .tile .glyph { border-color: var(--g-line); border-radius: 14px; background: var(--field); text-shadow: 0 0 16px var(--g-glow); box-shadow: inset 0 1px 0 var(--g-hi); }
-.tile:hover::after { border-color: var(--gold); }
+@media (hover: hover) { .tile:hover::after { border-color: var(--gold); } }
 /* Một nhịp mở trang: huy hiệu hiện trước, ba mục lên lần lượt. */
 #home:not([hidden]) .home-hero .emblem { animation: bloom .9s var(--ease) both; }
 /* Màn mở đầu của huy hiệu ở trang chủ (1,6 giây, quầng sáng và lấp lánh) nằm ở home-fx.css. */
@@ -190,7 +190,7 @@ svg.fx-tam .x { stroke: var(--violet); stroke-dasharray: .02 .02; stroke-dashoff
 
 /* ---------- Chọn ngày ---------- */
 .act span { background: var(--g-cell); border-color: var(--g-line); }
-.act span:hover { border-color: var(--faint); }
+@media (hover: hover) { .act span:hover { border-color: var(--faint); } }
 .act input:checked + span { background: color-mix(in srgb, var(--gold) 12%, var(--g-cell)); box-shadow: inset 0 0 0 1px var(--gold), 0 0 24px -8px var(--g-glow); }
 .act input:checked + span .glyph { text-shadow: 0 0 14px var(--g-glow); }
 .cn-year > .cn-grid { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, var(--g-a), var(--g-b)), var(--g-cell); animation: cell-in .5s var(--ease) both; }
@@ -207,7 +207,7 @@ svg.fx-tam .x { stroke: var(--violet); stroke-dasharray: .02 .02; stroke-dashoff
 .cn-day .badge { background: color-mix(in srgb, var(--lv) 12%, transparent); box-shadow: 0 0 30px -8px var(--lv), inset 0 1px 0 var(--g-hi); }
 .cn-day .badge b { text-shadow: 0 0 20px color-mix(in srgb, var(--lv) 60%, transparent); }
 .cn-best button.chip { background: var(--card); }
-.cn-best button.chip:hover { background: color-mix(in srgb, var(--lv) 14%, var(--card)); box-shadow: none; }
+@media (hover: hover) { .cn-best button.chip:hover { background: color-mix(in srgb, var(--lv) 14%, var(--card)); box-shadow: none; } }
 
 /* ---------- Chú giải ---------- */
 .gl-pop { background: var(--g-pop); border-radius: 16px; box-shadow: inset 0 1px 0 var(--g-hi), 0 24px 50px -18px var(--g-shadow), 0 0 40px -18px var(--g-glow); animation: pop .28s var(--ease) both; transform-origin: 50% 0; }
@@ -233,8 +233,11 @@ svg.fx-tam .x { stroke: var(--violet); stroke-dasharray: .02 .02; stroke-dashoff
 .hn-cast-glyph { text-shadow: 0 0 14px var(--g-glow); }
 .hn-foot { border-top: 0; padding-top: 6px; }
 
-/* Đổi Sáng/Tối: màu chuyển êm thay vì bật tắt. */
-html.fx-theming *, html.fx-theming *::before, html.fx-theming *::after { transition: background-color .5s ease, border-color .5s ease, color .5s ease, box-shadow .5s ease !important; }
+/* Đổi Sáng/Tối: hòa màu cả trang một lần (app.js themeSwap), không chuyển màu từng phần tử. */
+html.vt-theme::view-transition-old(root) { animation: khk-theme-out .32s cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: normal; }
+html.vt-theme::view-transition-new(root) { animation: khk-theme-in .32s cubic-bezier(.4, 0, .2, 1) both; mix-blend-mode: normal; }
+@keyframes khk-theme-out { to { opacity: 0; } }
+@keyframes khk-theme-in { from { opacity: 0; } }
 
 @media (max-width: 720px) {
   .tuvi, .qimen { padding: 10px; border-radius: 20px; }
@@ -272,7 +275,7 @@ details.dict-group > summary small { margin-left: auto; color: var(--faint); fon
 details.dict-group > summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 4px 0 0; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .25s var(--ease); }
 details.dict-group[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
 details.dict-group[open] > summary { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); color: var(--gold); }
-details.dict-group > summary:hover { color: var(--gold); }
+@media (hover: hover) { details.dict-group > summary:hover { color: var(--gold); } }
 @media print { .fx-sky { display: none; } body { background: #fff; } }
 .hn-title .hint { text-wrap: balance; }
 .cn-day { margin-top: 24px; }
@@ -297,5 +300,47 @@ button.gl-x, button.gl-x:hover { position: absolute; border: 0; background: none
 button.gl-back, button.gl-back:hover, .gl-seg button, .gl-seg button:hover { border: 0; background: none; box-shadow: none; }
 .gl-seg button[aria-pressed="true"], .gl-seg button[aria-pressed="true"]:hover { background: var(--card-2); }
 .gl-rel button.chip, .gl-terms button.chip { background: var(--card); border-color: var(--line-soft); box-shadow: none; }
-.gl-rel button.chip:hover, .gl-terms button.chip:hover { background: var(--card-2); border-color: var(--gold); box-shadow: none; }
+@media (hover: hover) { .gl-rel button.chip:hover, .gl-terms button.chip:hover { background: var(--card-2); border-color: var(--gold); box-shadow: none; } }
 .gl-rel button.chip, .gl-terms button.chip { min-height: 0; padding: 5px 14px; border-radius: 999px; justify-self: start; }
+
+/* U-02 (audit 15/12/2026): kính mờ thật (backdrop-filter) chỉ còn ở đầu trang, khung chính, tấm tra nghĩa và nút 典.
+   Thẻ lặp lại (ô trang chủ, Cách dùng, nhóm Từ điển, bài văn khấn, nút phụ, kính lồng trong kính) dùng "kính nhẹ":
+   cùng ánh màu, đục hơn một chút, không làm mờ nền. Điện thoại tầm trung không phải tính lại nhiều lớp mờ khi cuộn. */
+:root { --gl-lite-a: color-mix(in srgb, var(--g-a) 55%, var(--g-pop)); --gl-lite-b: color-mix(in srgb, var(--g-b) 55%, var(--g-pop)); }
+.tile, .card.help, details.dict-group, .vkh-le, button.ghost, .hn-cast, .card .card, .card button.ghost, .pt-dat-sum {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.tile, .card.help, details.dict-group, .vkh-le, .card .card { background: linear-gradient(150deg, var(--gl-lite-a), var(--gl-lite-b)); }
+
+/* U-03: người dùng xin bớt trong suốt hoặc tăng tương phản: nền đặc, viền rõ, bỏ làm mờ. */
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme="dark"] { --g-a: rgba(30, 34, 66, 0.97); --g-b: rgba(18, 21, 44, 0.97); --g-head: rgba(8, 10, 24, 0.98); --g-pop: rgba(20, 23, 46, 0.99); }
+  :root[data-theme="light"] { --g-a: rgba(255, 253, 246, 0.98); --g-b: rgba(250, 244, 230, 0.98); --g-head: rgba(244, 236, 218, 0.99); --g-pop: rgba(255, 252, 244, 0.99); }
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .fx-sky i { opacity: .35; }
+}
+@media (prefers-contrast: more) {
+  :root, :root[data-theme="dark"] { --g-line: rgba(235, 229, 215, 0.6); --line-soft: rgba(235, 229, 215, 0.45); --muted: var(--ink); --faint: var(--ink); }
+  :root[data-theme="light"] { --g-line: rgba(40, 30, 10, 0.55); --line-soft: rgba(40, 30, 10, 0.4); --muted: var(--ink); --faint: var(--ink); }
+  .card, .tile, .pillars, .tuvi, .qimen, .hn-card, header#top { background: var(--g-pop); }
+}
+
+/* Chạm, bấm (audit 15/12/2026): trạng thái rê chuột chỉ có ở máy có chuột (@media (hover: hover)), nên trên điện thoại
+   nút không còn kẹt màu vàng sau khi chạm; thay vào đó nút lún nhẹ ngay lúc nhấn. Dùng thuộc tính scale riêng để không
+   đè transform sẵn có của nút. */
+button:not(:disabled):active, .tile:active, .vkh-le:active { scale: .97; }
+.seg button:active, button.gl-x:active { scale: 1; }
+
+/* U-04: vùng chạm tối thiểu 24px cho chữ bấm được nằm trong câu (thuật ngữ, chữ Hán, link chân trang); không đổi dòng chữ. */
+.gl-t, .hanzi { padding-block: 4px; }
+footer#foot a { display: inline-block; padding: 10px 4px; }
+
+/* U-05: chừa chỗ cho nút 典 nổi ở cuối trang để nút không che dòng cuối hay nút bấm cuối. */
+body:has(.gloss-fab:not([hidden])) #main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* U-10: thẻ Cách dùng lần đầu ở điện thoại gập lại; dấu ? phát sáng vài nhịp rồi thôi. */
+.card.help.help-new:not([open]) .help-q { animation: help-glow 1.6s ease-in-out 3; }
+@keyframes help-glow { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent), 0 0 18px var(--g-glow); } }
+
+/* Tab ẩn (fx.js): dừng hiệu ứng lặp. */
+html.fx-hidden *, html.fx-hidden *::before, html.fx-hidden *::after { animation-play-state: paused !important; }

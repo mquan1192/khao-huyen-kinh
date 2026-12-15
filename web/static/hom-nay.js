@@ -68,8 +68,7 @@
     $("hn-orbit").setAttribute("aria-valuenow", String(pct));
     $("hn-orbit").setAttribute("aria-valuetext", `Đã qua ${pct}% tiết ${st.current.vi}`);
     // CSP chặn thuộc tính style trong HTML, nhưng cho phép đặt qua CSSOM.
-    $("hn-orbit-fill").style.width = Math.max(pct, 2) + "%";
-    $("hn-orbit-moon").style.left = pct + "%";
+    $("hn-orbit").style.setProperty("--p", String(pct));
   }
 
   function renderQimen(qm) {
