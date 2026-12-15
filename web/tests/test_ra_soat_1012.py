@@ -14,6 +14,7 @@ REPO = WEB.parent
 sys.path.insert(0, str(REPO / "skills" / "khk-tu-vi" / "scripts"))
 sys.path.insert(0, str(REPO / "skills" / "khk-lich" / "scripts"))
 import tuvi_cli  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 
 def read(name: str) -> str:
@@ -21,7 +22,7 @@ def read(name: str) -> str:
 
 
 def test_ka01_o_mui_gio_co_min_max_khop_may_chu():
-    app = read("app.js")
+    app = app_text()
     m = re.search(r"const UTC_MIN = (-?\d+), UTC_MAX = (\d+);", app)
     assert m, "app.js phải khai báo UTC_MIN, UTC_MAX"
     assert (float(m[1]), float(m[2])) == (tuvi_cli.UTC_OFFSET_MIN, tuvi_cli.UTC_OFFSET_MAX)
@@ -34,7 +35,7 @@ def test_ka01_o_mui_gio_co_min_max_khop_may_chu():
 
 
 def test_ka03_mui_gio_0_khong_doi_thanh_7():
-    app = read("app.js")
+    app = app_text()
     assert 'Number(v("utc").value) || 7' not in app
     assert 'utc_offset: v("utc").value.trim() === "" ? 7 : Number(v("utc").value)' in app
 
@@ -42,7 +43,7 @@ def test_ka03_mui_gio_0_khong_doi_thanh_7():
 def test_ka02_nhan_can_chi_theo_tiet_khi_va_dau_trang_dung_nam_am_lich():
     lich = read("lich.js")
     assert "(theo tiết khí)" in lich and "x.ganzhi.year.vi !== l.year_vi" in lich
-    app = read("app.js")
+    app = app_text()
     assert "r.lunar ? r.lunar.year_vi" in app
     assert "${r.ganzhi.year.vi} · ${r.solar_term" not in app  # đầu trang không còn lấy năm theo Lập Xuân
 

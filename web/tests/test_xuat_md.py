@@ -15,6 +15,7 @@ sys.path.insert(0, str(WEB))
 import khk_api as A  # noqa: E402
 import xuat_md as M  # noqa: E402
 from test_server import _start, jreq  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 LA_SO = {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "query_year": 2026,
          "utc_offset": 7, "secondary_aux_profiles": True, "vn_stars": True}
@@ -140,7 +141,7 @@ def test_endpoint_and_page_wiring():
     html = (static / "index.html").read_text(encoding="utf-8")
     assert '<script src="xuat-md.js" defer></script>' in html and 'href="xuat-md.css"' in html
     assert html.index("xuat-md.js") < html.index('"app.js"')
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert 'xuatMdBar("la-so", tuviIn)' in app and 'xuatMdBar("mai-hoa", body)' in app
     js = (static / "xuat-md.js").read_text(encoding="utf-8")
     assert "innerHTML" not in js and "api/xuat-md" in js

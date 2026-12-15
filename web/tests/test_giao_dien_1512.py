@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from _js import app_text, gloss_text  # noqa: E402
 
 S = Path(__file__).resolve().parents[1] / "static"
 CSS = {p.name: p.read_text(encoding="utf-8") for p in S.glob("*.css")}
-APP = (S / "app.js").read_text(encoding="utf-8")
+APP = app_text()
 
 
 def test_theme_swap_uses_one_view_transition():

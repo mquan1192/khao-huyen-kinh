@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 96 · Dấu nguồn: `d6d5ce4070d1` · State: current
+- Nguồn: `web/` · Số file: 105 · Dấu nguồn: `1cd97b8b03e3` · State: current
 
 ## Các mục của web/README.md
 
@@ -23,11 +23,11 @@
 - Phòng vệ trước tấn công từ ngoài (`web/README.md:200`)
 - Giao diện và thẻ "Hôm nay theo KHK" (`web/README.md:218`)
   - Bố cục desktop từ 1.500 CSS px (`web/README.md:228`)
-- Đưa cho cả nhà dùng (`web/README.md:244`)
-- Thẻ Lịch của dashboard (`lich_ngay.py`) và tệp dùng chung `static/assets/` (`web/README.md:252`)
-- Gắn vào dashboard qhome.cloud (`web/README.md:274`)
-- Kiểm tra (`web/README.md:278`)
-- Trang "Về KHK" (`#ve-khk`) (`web/README.md:286`)
+- Đưa cho cả nhà dùng (`web/README.md:248`)
+- Thẻ Lịch của dashboard (`lich_ngay.py`) và tệp dùng chung `static/assets/` (`web/README.md:256`)
+- Gắn vào dashboard qhome.cloud (`web/README.md:278`)
+- Kiểm tra (`web/README.md:282`)
+- Trang "Về KHK" (`#ve-khk`) (`web/README.md:290`)
 
 ## Đường dẫn API thấy trong `web/server.py` (6)
 
@@ -55,4 +55,4 @@
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
 | `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 59. Test: 186 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 65. Test: 187 hàm `test_` trong `web/tests/`.

@@ -332,7 +332,7 @@ button:not(:disabled):active, .tile:active, .vkh-le:active { scale: .97; }
 .seg button:active, button.gl-x:active { scale: 1; }
 
 /* U-04: vùng chạm tối thiểu 24px cho chữ bấm được nằm trong câu (thuật ngữ, chữ Hán, link chân trang); không đổi dòng chữ. */
-.gl-t, .hanzi { padding-block: 4px; }
+.gl-t, .hanzi { padding-block: 5px; }
 footer#foot a { display: inline-block; padding: 10px 4px; }
 
 /* U-05: chừa chỗ cho nút 典 nổi ở cuối trang để nút không che dòng cuối hay nút bấm cuối. */

@@ -13,6 +13,7 @@ for p in ("web", "skills/khk-luc-hao/scripts", "skills/khk-lich/scripts"):
 import han_viet as V  # noqa: E402
 import khk_dich as D  # noqa: E402
 import khk_lich as K  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 JS = (STATIC / "han.js").read_text(encoding="utf-8")
 ROW = re.compile(r'\["([^"]+)", "([^"]+)", "([^"]+)"\]')
@@ -76,7 +77,7 @@ def test_readings_match_skill_tables():
 
 def test_covers_glyphs_on_pages():
     """Chữ trang trí trên trang (ô trang chủ, đầu trang, việc cần chọn ngày) đều có trong bảng."""
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     cn = (STATIC / "chon-ngay.js").read_text(encoding="utf-8")
     html = (STATIC / "index.html").read_text(encoding="utf-8") + (STATIC / "hom-nay.html").read_text(encoding="utf-8")
     glyphs = set(CJK.findall(html)) | set(CJK.findall(re.search(r"const GLYPH = \{.*?\};", app).group(0)))
@@ -93,7 +94,7 @@ def test_pages_load_han_script():
     assert index.count('class="tile-han"') == 6 and 'id="mon-glyph"></span>' in index
     # Không viết HTML thô, không kiểu nội tuyến (CSP).
     assert "innerHTML" not in JS and "style=" not in JS
-    gloss = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     assert "hanLine(" in gloss and "hanDict(" in gloss and "// Gắn ⓘ" in gloss
     css = (STATIC / "style.css").read_text(encoding="utf-8")
     assert ".hanzi {" in css and ".hz-pop" in css

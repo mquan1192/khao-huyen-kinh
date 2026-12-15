@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 239 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `sources/tools/doi_chieu.py` | 11825 | `aa5c9c80e503` | `modules/doi-chieu-sach.md` | current |
 | `sources/works.yaml` | 22360 | `5916fe5c06ef` | `modules/so-nguon.md` | current |
 | `web/Dockerfile` | 1199 | `1e6858e209e6` | `modules/web-api.md` | current |
-| `web/README.md` | 46466 | `4f1dd8535da2` | `modules/web-api.md` | current |
+| `web/README.md` | 47512 | `d867190435f0` | `modules/web-api.md` | current |
 | `web/bat_trach.py` | 8467 | `97ed169fe9e3` | `modules/web-api.md` | current |
 | `web/deploy/khk-web.env.example` | 1051 | `41bccfed8543` | `modules/web-api.md` | current |
 | `web/deploy/khk-web.service` | 1492 | `8d9b6c575ec6` | `modules/web-api.md` | current |
@@ -154,7 +154,12 @@ Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/phong_thuy_api.py` | 5488 | `a2fbb7a1a675` | `modules/web-api.md` | current |
 | `web/server.py` | 34416 | `25c24f997d2f` | `modules/web-api.md` | current |
 | `web/static/am-duong.svg` | 674 | `b4125963febf` | `modules/web-api.md` | current |
-| `web/static/app.js` | 75756 | `6f9b733ef7db` | `modules/web-api.md` | current |
+| `web/static/app-core.js` | 8490 | `d99610d47eb7` | `modules/web-api.md` | current |
+| `web/static/app-form.js` | 11827 | `23dc0c1f8f8d` | `modules/web-api.md` | current |
+| `web/static/app-laso.js` | 7919 | `cfe3d540f306` | `modules/web-api.md` | current |
+| `web/static/app-main.js` | 22742 | `643d8759bdf0` | `modules/web-api.md` | current |
+| `web/static/app-render.js` | 25718 | `5cb2da9220a4` | `modules/web-api.md` | current |
+| `web/static/app.js` | 657 | `3d9b7be38316` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 20145 | `a1582905b9fc` | `modules/web-api.md` | current |
 | `web/static/assets/brand/favicon-180.png` | 35288 | `ed9d5b719764` | `modules/web-api.md` | current |
 | `web/static/assets/brand/pwa-192.png` | 44971 | `94f4e09c14c6` | `modules/web-api.md` | current |
@@ -187,9 +192,10 @@ Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-latin-ext.woff2` | 186552 | `2654f8d1261a` | `modules/web-api.md` | current |
 | `web/static/fonts/notoserif-latin.woff2` | 36756 | `462814562340` | `modules/web-api.md` | current |
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
-| `web/static/fx.css` | 29701 | `2fbfd6c1d546` | `modules/web-api.md` | current |
+| `web/static/fx.css` | 29701 | `3ba6449caff2` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10432 | `1c8fb7c2387b` | `modules/web-api.md` | current |
-| `web/static/glossary.js` | 105806 | `9e3e683190be` | `modules/web-api.md` | current |
+| `web/static/glossary-data.js` | 87549 | `1ceeb081c9dd` | `modules/web-api.md` | current |
+| `web/static/glossary.js` | 18546 | `5904fbdc8863` | `modules/web-api.md` | current |
 | `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 7011 | `20644f4e8723` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3859 | `96ea500bfac1` | `modules/web-api.md` | current |
@@ -197,7 +203,7 @@ Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/home-fx.css` | 9274 | `449ceb0b5edb` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2514 | `119898f2155b` | `modules/web-api.md` | current |
 | `web/static/huong-dan.js` | 48204 | `b26fabaa5ad0` | `modules/web-api.md` | current |
-| `web/static/index.html` | 14341 | `7e8631b4d608` | `modules/web-api.md` | current |
+| `web/static/index.html` | 14600 | `8b3f93589e44` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 53069 | `b7f9ce313d69` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 35660 | `f2ebff96cead` | `modules/web-api.md` | current |
@@ -212,26 +218,29 @@ Tổng 230 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/xuat-md.css` | 683 | `2e636240457d` | `modules/web-api.md` | current |
 | `web/static/xuat-md.js` | 2320 | `b816166fc538` | `modules/web-api.md` | current |
 | `web/static/yinyang.svg` | 3740 | `2f55a44f631c` | `modules/web-api.md` | current |
+| `web/tests/_js.py` | 740 | `4f402fa96778` | `modules/web-api.md` | current |
 | `web/tests/browser_layout.cjs` | 12472 | `363c17826e23` | `modules/web-api.md` | current |
+| `web/tests/browser_smoke.cjs` | 3433 | `8756ca375ea5` | `modules/web-api.md` | current |
 | `web/tests/test_auth.py` | 6883 | `88ed08fa048d` | `modules/web-api.md` | current |
 | `web/tests/test_bao_mat_1512.py` | 3069 | `6722e26f507c` | `modules/web-api.md` | current |
 | `web/tests/test_bat_trach.py` | 7444 | `b54bf7e2b34d` | `modules/web-api.md` | current |
-| `web/tests/test_chuyen_canh.py` | 2795 | `2f708aae8914` | `modules/web-api.md` | current |
-| `web/tests/test_giao_dien_1512.py` | 1688 | `2f28ef60f230` | `modules/web-api.md` | current |
-| `web/tests/test_glossary.py` | 15930 | `f03f6a85aded` | `modules/web-api.md` | current |
-| `web/tests/test_han.py` | 4680 | `481c6a065f61` | `modules/web-api.md` | current |
+| `web/tests/test_browser_smoke.py` | 1063 | `fbe722111cee` | `modules/web-api.md` | current |
+| `web/tests/test_chuyen_canh.py` | 2842 | `ae18698c3c77` | `modules/web-api.md` | current |
+| `web/tests/test_giao_dien_1512.py` | 1707 | `9cc6acd40a41` | `modules/web-api.md` | current |
+| `web/tests/test_glossary.py` | 15848 | `9aea57af1462` | `modules/web-api.md` | current |
+| `web/tests/test_han.py` | 4654 | `3ce58179db87` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 5641 | `f489ca3e86bf` | `modules/web-api.md` | current |
 | `web/tests/test_home_fx.py` | 3157 | `cb78a73efe23` | `modules/web-api.md` | current |
 | `web/tests/test_lich_ngay.py` | 10321 | `bd60301de247` | `modules/web-api.md` | current |
-| `web/tests/test_lich_thang.py` | 15851 | `a9d426937093` | `modules/web-api.md` | current |
-| `web/tests/test_nguon.py` | 5472 | `cd565acc9882` | `modules/web-api.md` | current |
-| `web/tests/test_phong_thuy_web.py` | 15586 | `5a7b73d8a9d4` | `modules/web-api.md` | current |
-| `web/tests/test_ra_soat_1012.py` | 3162 | `d2556af31804` | `modules/web-api.md` | current |
-| `web/tests/test_server.py` | 22786 | `e1cc22342f96` | `modules/web-api.md` | current |
-| `web/tests/test_theme.py` | 1784 | `677f8a569430` | `modules/web-api.md` | current |
-| `web/tests/test_van_khan_web.py` | 5361 | `9cfd43fe93be` | `modules/web-api.md` | current |
+| `web/tests/test_lich_thang.py` | 15865 | `fd9b6528bb69` | `modules/web-api.md` | current |
+| `web/tests/test_nguon.py` | 5486 | `222b6bc2f4a6` | `modules/web-api.md` | current |
+| `web/tests/test_phong_thuy_web.py` | 15480 | `e9f412656ca1` | `modules/web-api.md` | current |
+| `web/tests/test_ra_soat_1012.py` | 3201 | `30b1c040fae7` | `modules/web-api.md` | current |
+| `web/tests/test_server.py` | 22225 | `badd99a65bb5` | `modules/web-api.md` | current |
+| `web/tests/test_theme.py` | 1865 | `94a5b215e47d` | `modules/web-api.md` | current |
+| `web/tests/test_van_khan_web.py` | 5375 | `f5b0363cbc10` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `faa091095304` | `modules/web-api.md` | current |
-| `web/tests/test_xuat_md.py` | 7240 | `acf10a1f9902` | `modules/web-api.md` | current |
+| `web/tests/test_xuat_md.py` | 7254 | `ecde987896c2` | `modules/web-api.md` | current |
 | `web/tools/gen_nguon.py` | 6136 | `f56a03553574` | `modules/web-api.md` | current |
 | `web/van_khan_api.py` | 2359 | `14aef92760c8` | `modules/web-api.md` | current |
 | `web/xem_ngay.py` | 25513 | `8be03bef3552` | `modules/web-api.md` | current |

@@ -8,14 +8,15 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from _js import app_text, gloss_text  # noqa: E402
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
-JS = STATIC / "glossary.js"
+JS = "|".join(str(STATIC / f) for f in ("glossary-data.js", "glossary.js"))  # dữ liệu + hàm, theo thứ tự nạp
 
 # Chạy phần dữ liệu và hàm tra (không cần DOM) trong Node.
 PROBE = r"""
 const fs = require("fs");
-const src = fs.readFileSync(process.argv[1], "utf8");
+const src = process.argv[1].split("|").map((p) => fs.readFileSync(p, "utf8")).join("\n");
 const head = src.slice(0, src.indexOf("// Gắn ⓘ"));
 const out = new Function(head + "; return { rows: GLOSS_ROWS, find: glossFind, plain: GLOSS_PLAIN };")();
 const ask = JSON.parse(process.argv[2]);
@@ -30,14 +31,14 @@ console.log(JSON.stringify({
 def test_index_loads_glossary_before_app():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="glossary.js"') < html.index('src="app.js"')
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert 'key === "tu-dien"' in app and 'href: "#tu-dien"' in app
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="cần node")
 def test_rows_and_lookup():
     ask = ["Mệnh", "Thiên Ất Quý Nhân", "Kim Lâu", "Tam Tai", "Thất Sát · 七殺", "không có thuật ngữ này"]
-    r = subprocess.run(["node", "-e", PROBE, str(JS), json.dumps(ask, ensure_ascii=False)],
+    r = subprocess.run(["node", "-e", PROBE, JS, json.dumps(ask, ensure_ascii=False)],
                        capture_output=True, text=True, timeout=30, check=True)
     data = json.loads(r.stdout)
     rows = data["rows"]
@@ -62,7 +63,7 @@ def test_rows_and_lookup():
 def test_home_has_dismissible_guide():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert 'id="guide"' in html and 'id="guide-ok"' in html and 'id="guide-show"' in html and 'href="#tu-dien"' in html
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "GUIDE_KEY" in app and "store.set(GUIDE_KEY" in app
 
 
@@ -73,7 +74,7 @@ BANNED = ("chắc chắn", "định mệnh", "không tránh được", "sẽ g�
 @pytest.mark.skipif(not shutil.which("node"), reason="cần node")
 def test_every_term_has_plain_line():
     """Mỗi thuật ngữ có đúng một câu lời thường, ngắn, không phán; thẻ chú giải hiện lời thường trước."""
-    r = subprocess.run(["node", "-e", PROBE, str(JS), "[]"], capture_output=True, text=True, timeout=30, check=True)
+    r = subprocess.run(["node", "-e", PROBE, JS, "[]"], capture_output=True, text=True, timeout=30, check=True)
     data = json.loads(r.stdout)
     terms = {row[1] for row in data["rows"]}
     plain = data["plain"]
@@ -81,7 +82,7 @@ def test_every_term_has_plain_line():
     for term, line in plain.items():
         assert 10 <= len(line) <= 180, term
         assert not any(b in line.lower() for b in BANNED), term
-    src = JS.read_text(encoding="utf-8")
+    src = gloss_text()
     assert "e.plain" in src and "Xem chi tiết" in src and "GLOSS_PLAIN[term]" in src
     # Sao phụ trong ô lá số cũng chạm được để xem nghĩa.
     assert ".tuvi .aux > span" in src
@@ -94,7 +95,7 @@ def test_beginner_guide_wired():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="glossary.js"') < html.index('src="huong-dan.js"') < html.index('src="app.js"')
     assert 'id="text-seg"' in html and 'id="help"' in html and 'class="tile-sub"' in html
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert '"#cong-cu"' in app and "showCongCu" in app and "for (const m of MON) nav.append" not in app
     assert "setHelp(" in app and "palaceWire(grid, ctx)" in app and '"Đọc từng ô"' in app and "tuviTour(" in app
     guide = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
@@ -123,7 +124,7 @@ def test_beginner_guide_wired():
     side = re.search(r"@media \(min-width: 1180px\) \{(.*?)\n\}", css, re.S).group(1)
     assert "right: 0" in side and "top: var(--head-h" in side and "margin-right: max(400px" in side and ".pc-fold { display: none; }" in side
     assert 'class: "pc-fold"' in guide and '"--head-h"' in guide and "e.defaultPrevented" in guide
-    gloss = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     han = (STATIC / "han.js").read_text(encoding="utf-8")
     assert "glossClose(); b.focus({ preventScroll: true }); ev.preventDefault();" in gloss
     assert "hanClose(); b.focus({ preventScroll: true }); ev.preventDefault();" in han
@@ -140,7 +141,7 @@ def test_every_fixed_gloss_resolves():
         terms |= set(re.findall(r'"data-gloss": "([^"]+)"', f.read_text(encoding="utf-8")))
     terms = sorted(terms)
     assert terms
-    r = subprocess.run(["node", "-e", PROBE, str(JS), json.dumps(terms, ensure_ascii=False)],
+    r = subprocess.run(["node", "-e", PROBE, JS, json.dumps(terms, ensure_ascii=False)],
                        capture_output=True, text=True, timeout=30, check=True)
     found = json.loads(r.stdout)["found"]
     assert [t for t in terms if not found[t]] == []
@@ -158,7 +159,7 @@ def test_tool_pages_have_plain_help():
 
 def test_o_ngay_dung_chung():
     """Ô ngày dùng chung (29/11/2026): mọi chỗ nhập ngày dùng dateBox, không còn ô date của trình duyệt đứng riêng."""
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "function dateBox(o)" in app and "hid.khkSet = set;" in app and "native.showPicker()" in app
     # Lá số, form các môn (ngày, ngày giờ), Chọn ngày, Văn khấn đều gọi dateBox.
     assert 'dateBox({ parts: ["d", "m", "y"], required: true' in app and 'f.type === "date" || f.type === "datetime"' in app
@@ -167,7 +168,7 @@ def test_o_ngay_dung_chung():
     assert 'dateBox({ value: r.ngay.duong, label: "Ngày cúng (dương lịch)", lazy: true,' in (STATIC / "van-khan.js").read_text(encoding="utf-8")
     assert "if (o.onchange && !o.lazy) o.onchange(v);" in app and 'el.addEventListener("focusout"' in app
     for f in ("app.js", "chon-ngay.js", "van-khan.js"):
-        js = (STATIC / f).read_text(encoding="utf-8")
+        js = app_text() if f == "app.js" else (STATIC / f).read_text(encoding="utf-8")
         assert js.count('type: "date"') == (3 if f == "app.js" else 0), f  # ô lịch ẩn trong dateBox và hai khai báo trường Trạch Nhật
     assert "1990-05-15 14:30\", hint: TIME_HINT" not in app
     css = (STATIC / "style.css").read_text(encoding="utf-8")
@@ -182,7 +183,7 @@ def test_doc_theo_thu_tu():
     """Đọc theo thứ tự (11/12/2026): ngoài thẻ "Cách đọc" (trên màn hình có gì), Tử Vi và Bát Tự có thẻ chỉ xem ô nào trước,
     ô nào sau theo lời sách. Câu chữ Hán chép đúng nguyên văn; phần chỉ trên lá số không đoán tốt xấu thay người xem."""
     hd = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "function runTour(root, back, label, raw)" in hd and "function tuviDoc(root, back, ctx)" in hd
     assert '"data-cung": p.name_vi' in app and "tuviDoc(wrap, docBtn, ctx)" in app and "HELP_DOC.battu" in app
     # Nguyên văn Tử Vi Đẩu Số Toàn Thư (quyển 1, quyển 3) và Uyên Hải Tử Bình.
@@ -215,7 +216,7 @@ def test_ky_mon_doc_theo_thu_tu():
     """Kỳ Môn (12/12/2026): thứ tự theo 奇門遁甲統宗 (符使 trước), từng bước theo 寶鑑, 元靈經, 煙波釣叟歌.
     Thẻ chỉ hiện với bàn Kỳ Môn, không hiện với Thái Ất, Thất Chính."""
     hd = (STATIC / "huong-dan.js").read_text(encoding="utf-8")
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     ref = (STATIC.parents[1] / "skills" / "khk-tam-thuc" / "references" / "reading-order.md").read_text(encoding="utf-8")
     ge = (STATIC.parents[1] / "skills" / "khk-tam-thuc" / "data" / "yanbo_diaosou_ge.wikisource.txt").read_text(encoding="utf-8").replace("\n", "")
     assert '"ky-mon-kq": ["Đọc theo thứ tự nào", [' in hd and '"ky-mon-kq": ["Cách đọc bàn Kỳ Môn", [' in hd
