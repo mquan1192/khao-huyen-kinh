@@ -17,6 +17,7 @@ import khk_api as A  # noqa: E402
 import lich_thang as L  # noqa: E402
 import xem_ngay as X  # noqa: E402
 from test_server import _start, jreq  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 RUN = lambda k, p: A.run_mon(k, p)  # noqa: E731
 CHI = "子丑寅卯辰巳午未申酉戌亥"
@@ -186,7 +187,7 @@ def test_api_needs_token_and_runs():
 def test_page_is_wired_without_inline_code():
     static = WEB / "static"
     html = (static / "index.html").read_text(encoding="utf-8")
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     js = (static / "lich.js").read_text(encoding="utf-8")
     assert html.index('src="lich.js"') < html.index('src="app.js"') and 'href="#lich-van-nien"' in html
     assert 'key === "lich-van-nien"' in app and 'href: "#lich-van-nien"' in app

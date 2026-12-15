@@ -10,6 +10,7 @@ sys.path.insert(0, str(WEB))
 import khk_api as A  # noqa: E402
 import phong_thuy_api as PTA  # noqa: E402
 import server as S  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 STATIC = WEB / "static"
 
@@ -46,7 +47,7 @@ def test_page_wiring():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="phong-thuy.js"') < html.index('src="app.js"') and 'href="phong-thuy.css"' in html
     assert 'href="#phong-thuy"' in html
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert 'if (key === "phong-thuy") return showPhongThuy();' in app and '"data-key": "phong-thuy"' in app
     js = (STATIC / "phong-thuy.js").read_text(encoding="utf-8")
     assert "innerHTML" not in js and "style=" not in js
@@ -117,7 +118,7 @@ def test_van_la_gi():
     assert 'class: "pt-nien-box"' in js
     # Trang Phong thủy tra "Thượng nguyên" theo nghĩa Tam nguyên (60 năm), không theo Kỳ Môn (5 ngày).
     assert '"data-gloss-group": "Phong thủy"' in js
-    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    gl = gloss_text()
     assert "function glossPick(key, el)" in gl and "glossPick(m[1].toLowerCase(), host)" in gl
 
 
@@ -154,7 +155,7 @@ def test_phi_tinh_panel():
     assert "PT_NIEN_LAYOUT.map(cell)" in js and "ptPhiTinhSoon();" in js
     # Có ghi nguồn một sách và đưa vào tờ tổng hợp (.md, in).
     assert "Theo Thẩm Thị Huyền Không Học" in js and "Phi tinh (Huyền Không, theo Thẩm Thị Huyền Không Học)" in js
-    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    gl = gloss_text()
     for t in ("Phi tinh", "Vận bàn", "Sơn tinh", "Hướng tinh", "Đáo sơn đáo hướng", "Thượng sơn hạ thủy", "Nhập tù", "Phục ngâm", "Sao thế"):
         assert f'["Phong thủy", "{t}"' in gl and f'  "{t}": "' in gl, t
     css = (STATIC / "phong-thuy.css").read_text(encoding="utf-8")
@@ -173,7 +174,7 @@ def test_boi_mach_action_va_tam_doc():
     # Nhóm truyền thuyết quét chú giải riêng, để chữ "long mạch" trong tên mục chạm được
     # (phần trên đã gạch chấm "đứt mạch", tên khác của Long mạch).
     assert 'h("details", { class: "pt-more pt-tuc", "data-gloss-scan": "" },' in js
-    gl = (STATIC / "glossary.js").read_text(encoding="utf-8")
+    gl = gloss_text()
     assert '["Phong thủy", "Long mạch",' in gl
 
 

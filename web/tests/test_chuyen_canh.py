@@ -2,6 +2,7 @@
 Phần chạy thật trên trình duyệt nằm ở browser_layout.cjs (checkMotion, checkUnlock)."""
 import re
 from pathlib import Path
+from _js import app_text, gloss_text  # noqa: E402
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
 
@@ -44,7 +45,7 @@ def test_giam_chuyen_dong_va_bo_qua():
 
 
 def test_mat_ma_giu_cach_cu_khi_can():
-    app = read("app.js")
+    app = app_text()
     pin = re.search(r"function setupPin\(\) \{(.*?)\n\}\n", app, re.S).group(1)
     # Lần mở đầu: mở kho, dựng trang tại chỗ. Mã đổi giữa chừng hoặc thiếu chuyen-canh.js: tải lại như cũ.
     assert "khkChuyen.moKho(" in pin and "startApp(list.mon)" in pin

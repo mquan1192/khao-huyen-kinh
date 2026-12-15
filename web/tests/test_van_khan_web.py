@@ -14,6 +14,7 @@ sys.path.insert(0, str(WEB))
 import khk_api as A  # noqa: E402
 import server as S  # noqa: E402
 import van_khan_api as VKA  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 STATIC = WEB / "static"
 
@@ -51,7 +52,7 @@ def test_page_wiring():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="van-khan.js"') < html.index('src="app.js"') and 'href="van-khan.css"' in html
     assert 'href="#van-khan"' in html
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert 'if (key === "van-khan") return showVanKhan();' in app and '"data-key": "van-khan"' in app
     js = (STATIC / "van-khan.js").read_text(encoding="utf-8")
     assert "innerHTML" not in js and "style=" not in js

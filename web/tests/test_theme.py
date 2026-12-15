@@ -1,5 +1,6 @@
 """Giao diện Sáng/Tối: trang tự khai báo màu để trình duyệt không ép tối, mỗi lựa chọn một nút riêng."""
 from pathlib import Path
+from _js import app_text, gloss_text  # noqa: E402
 
 STATIC = Path(__file__).resolve().parents[1] / "static"
 
@@ -28,11 +29,11 @@ def test_moi_lua_chon_mot_nut():
     boot = read("theme-boot.js")
     assert "function set(mode)" in boot and '"only light"' in boot and '"only dark"' in boot
     for js in ("app.js", "hom-nay.js"):
-        src = read(js)
+        src = app_text() if js == "app.js" else read(js)
         assert "kt.set(b.dataset.set)" in src, js
         # không còn nút xoay vòng hay nút lật
         assert 'dark: "auto"' not in src and "toggle()" not in src, js
-    html, app = read("index.html"), read("app.js")
+    html, app = read("index.html"), app_text()
     # Cỡ chữ cũng ba nút riêng: Vừa, To, Rất to
     assert 'id="text-seg"' in html
     for size in ("", "to", "rat-to"):

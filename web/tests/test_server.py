@@ -17,6 +17,7 @@ WEB = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WEB))
 import khk_api as A  # noqa: E402
 import server as S  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 
 def _start(env: dict[str, str]):
@@ -95,9 +96,9 @@ def test_la_so_shows_khoi_viet_hoa_linh_as_variant(base):
     # Canh Ngọ, giờ Mùi: Khôi Sửu, Việt Mùi (甲戊庚牛羊); Hỏa từ Sửu, Linh từ Mão đếm thuận 7 cung.
     assert marked(on) == {"Thiên Khôi": "丑", "Thiên Việt": "未", "Hỏa Tinh": "申", "Linh Tinh": "戌"}
     assert any("SECONDARY_AUX_PROFILE_ENABLED" in w for w in on["warnings"])
-    app = (A.REPO / "web" / "static" / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "secondary_aux_profiles: true" in app and "s.profile ?" in app and '"° dị bản"' in app
-    gloss = (A.REPO / "web" / "static" / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     assert '"° dị bản"' in gloss
 
 
@@ -111,10 +112,10 @@ def test_la_so_has_minor_stars_and_full_mode(base):
     vn = {m["vi"]: p["branch"] for p in v["chart"]["palaces"] for m in p["minor_stars"] if m["tier"] == "SACH_VIET"}
     assert len(vn) == 38 and vn["Đào Hoa"] == "卯" and vn["Thái Tuế"] == "午"
     minor |= dict.fromkeys(vn)
-    app = (A.REPO / "web" / "static" / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "p.minor_stars" in app and '"Đủ sao"' in app and "p.triet" in app and "c.menh_chu" in app
     assert "vn_stars: true" in app and '"ᵛ sách Việt"' in app and 'tier === "SACH_VIET"' in app
-    gloss = (A.REPO / "web" / "static" / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     for name in list(minor) + ["Tuần", "Triệt", "Mệnh chủ", "Thân chủ", "ᵛ sách Việt"]:
         assert f'"{name}"' in gloss or f'"{name} (sao)"' in gloss, name
 
@@ -124,7 +125,7 @@ def test_glass_layer_and_palace_pick():
     static = A.REPO / "web" / "static"
     fx = (static / "fx.js").read_text(encoding="utf-8")
     css = (static / "fx.css").read_text(encoding="utf-8")
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "window.khkFx" in fx and "burst(" in fx and "refresh(" in fx
     assert "prefers-reduced-motion" in fx and "document.hidden" in fx
     assert "(i + 4) % 12" in fx and "(i + 8) % 12" in fx and "(i + 6) % 12" in fx
@@ -287,9 +288,9 @@ def test_bat_tu_additions_reach_api_and_page(base):
     hit = {t["vi"] for t in d["than_sat"] if t["at"]}
     assert {"Thiên Ất Quý Nhân", "Vong Thần", "Kiếp Sát", "Quả Tú", "Nguyệt Đức"} <= hit
     static = A.REPO / "web" / "static"
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "p.nap_am" in app and "r.than_sat" in app and '"Hợp xung"' in app and "ln.than_sat_hits" in app
-    gloss = (static / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     assert "el.dataset.gloss" in gloss
     names = {t["vi"] for t in d["than_sat"]} - {"Hàm Trì (Đào Hoa)", "Không Vong"} | {"Hàm Trì", "Nạp âm", "Can hợp", "Lục xung", "Tam hình", "Lục hại"}
     for name in names:
@@ -305,9 +306,9 @@ def test_am_nhan_reference_reaches_api_and_page(base):
     P = d["pillars"]
     assert any(P[k]["branch"] in r["targets"] for r in rows for k in ("year", "month", "day", "hour"))
     static = A.REPO / "web" / "static"
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert "r.than_sat_tham_khao" in app and '"Tham khảo"' in app and "không tính điểm" in app
-    gloss = (static / "glossary.js").read_text(encoding="utf-8")
+    gloss = gloss_text()
     assert '"Nhận can âm"' in gloss
 
 
@@ -377,7 +378,7 @@ def test_cli_failure_hides_traceback(capsys):
 
 def test_form_time_defaults_read_when_form_opens():
     """K-01: giờ và năm mặc định là hàm, field() gọi lúc dựng form."""
-    src = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf-8")
+    src = app_text()
     assert "value: nowStr()" not in src and src.count("value: nowStr }") == 3
     assert "const thisYear = () =>" in src
     assert 'typeof f.value === "function" ? f.value() : f.value' in src
@@ -403,7 +404,7 @@ def test_query_year_range_over_http(base):
 
 def test_query_year_range_in_form():
     """K-06: ô Năm xem (ba form môn và trang Xem lá số) có min/max và câu báo tiếng Việt."""
-    src = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf-8")
+    src = app_text()
     assert "const YEAR_MIN = 1900, YEAR_MAX = 2100;" in src
     assert (A.QUERY_YEAR_MIN, A.QUERY_YEAR_MAX) == (1900, 2100)
     assert src.count('label: "Năm xem", type: "number", value: thisYear, year: true }') == 3
@@ -415,7 +416,7 @@ def test_beginner_wording():
     """K-07..K-10: chân trang ẩn ở màn mật mã; hướng dẫn tả đúng nút cỡ chữ; nút Chọn ngày khác ô "Xem lịch";
     trang Mai Hoa không hiện chữ kỹ thuật; mã lỗi không in ra."""
     static = Path(__file__).resolve().parents[1] / "static"
-    app = (static / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     html = (static / "index.html").read_text(encoding="utf-8")
     cn = (static / "chon-ngay.js").read_text(encoding="utf-8")
     guide = (static / "huong-dan.js").read_text(encoding="utf-8")

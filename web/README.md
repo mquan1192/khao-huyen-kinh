@@ -142,7 +142,7 @@ Lịch không phán ngày tốt xấu cho việc nào; cuối thẻ ngày có l�
 
 ## Chú giải ⓘ và Từ điển
 
-Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện thẻ chú giải, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, sao chính và sao phụ, bốn trụ, chip) thì chữ có gạch chấm vàng và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary.js`: chỉ giải nghĩa thuật ngữ, không phán cát hung.
+Thuật ngữ khó (tên cung, sao, thập thần, cửa Kỳ Môn, thần sát chọn ngày, Kim Lâu…) chạm vào là hiện thẻ chú giải, bấm ra ngoài hoặc Esc để đóng. Chỗ dày chữ (ô cung lá số, sao chính và sao phụ, bốn trụ, chip) thì chữ có gạch chấm vàng và chạm thẳng vào chữ; ở tiêu đề thì có nút *i* nhỏ cạnh chữ. Trang `#tu-dien` liệt kê toàn bộ, có ô tìm. Dữ liệu nằm trong `static/glossary-data.js`, hàm tra và tấm nghĩa ở `static/glossary.js`: chỉ giải nghĩa thuật ngữ, không phán cát hung.
 
 - Thẻ hiện **lời thường** trước (`GLOSS_PLAIN`: một hai câu ngắn bằng chữ quen thuộc, cho người chưa học thuật số), rồi "Xem chi tiết" là chú giải theo sách (`GLOSS_ROWS`, cột thứ ba), cuối cùng là tên sách. Trang Từ điển cũng xếp như vậy.
 - Lời thường chỉ nói lại ý của chú giải và của sách, không thêm ý mới, không đoán tốt xấu cho lá số. Mỗi thuật ngữ có đúng một dòng, dài không quá 180 ký tự, không dùng các chữ như "chắc chắn", "định mệnh" (`web/tests/test_glossary.py`). Viết theo bộ văn phong Writing Style Bundle 1.0.1 của anh Quân: đúng trước, rồi đủ, rõ, gọn; mỗi câu một ý.
@@ -238,6 +238,10 @@ Fail2ban (tùy chọn, chặn ở tường lửa IP bị khóa nhiều lần): f
 Khi chuyển trang trong ứng dụng, nội dung hiện dần trong 200 ms bằng độ mờ. Bấm liên tiếp thì hủy hiệu ứng trước, còn tùy chọn Giảm chuyển động cho nội dung hiện ngay. Kiểm mở trực tiếp, menu, nút Back/Forward, đổi tùy chọn Giảm chuyển động và phản hồi API về sau khi đã sang trang khác.
 
 Khi sửa bố cục, kiểm Trang chủ, Lịch vạn niên, Xem lá số, Chọn ngày, Phong thủy và Văn khấn trên cửa sổ 1.536 × 864, 1.920 × 1.080 và 2.560 × 1.440. Kiểm thêm cỡ Chữ rất to, giao diện sáng, thao tác bàn phím trong lá số và chiều rộng 390, 1.024, 1.280 CSS px, hai bên ngưỡng 1.500 px. Chạy với `KHK_BASE_PATH=/khk` để thử cả `/khk/` và `/khk/?embed=1&mon=tu-vi`.
+
+Mã giao diện chia theo việc, đều là script thường (`defer`) dùng chung biến toàn cục, nạp theo thứ tự trong `index.html`: `app-core.js` (tiện ích DOM, bộ nhớ, ô ngày), `app-form.js` (form từng môn, nút Sáng/Tối, cỡ chữ), `app-main.js` (API, định tuyến, báo lỗi), `app-render.js` (hiển thị từng môn), `app-laso.js` (Xem lá số), `app.js` (nạp cuối, gọi `boot()`). Test đọc cả nhóm qua `web/tests/_js.py`. Chưa chuyển sang ES module vì các tệp khác (`glossary.js`, `phong-thuy.js`…) gọi thẳng hàm của nhau.
+
+Kiểm nhanh trên trình duyệt thật: `web/tests/browser_smoke.cjs` (10 trang × điện thoại tối và máy tính sáng: lỗi console, tràn ngang, tiêu đề tab, vùng chạm ≥ 24px, giảm chuyển động không còn hiệu ứng chạy). Bước 2 của 4 bước kiểm tự chạy nó qua `test_browser_smoke.py` khi máy có node và Playwright, không có thì bỏ qua.
 
 Với bản thử Local chạy ở cổng 8787 và chưa bật mật mã, dùng `node web/tests/browser_layout.cjs` trong môi trường có Playwright và Chromium. Đặt `KHK_TEST_URL` nếu dùng URL khác, và `CHROMIUM_EXECUTABLE` nếu dùng trình duyệt có sẵn.
 

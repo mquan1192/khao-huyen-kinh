@@ -12,6 +12,7 @@ STATIC = ROOT / "web" / "static"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "web" / "tools"))
 import gen_nguon as G  # noqa: E402
+from _js import app_text, gloss_text  # noqa: E402
 
 
 def test_json_up_to_date():
@@ -63,7 +64,7 @@ def test_page_wired():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert html.index('src="ve-khk.js"') < html.index('src="app.js"')
     assert 'href="ve-khk.css"' in html and 'href="#ve-khk"' in html
-    app = (STATIC / "app.js").read_text(encoding="utf-8")
+    app = app_text()
     assert 'key === "ve-khk"' in app and 'href: "#ve-khk"' in app
     js = (STATIC / "ve-khk.js").read_text(encoding="utf-8")
     assert "function showVeKhk" in js and "nguon.json" in js
