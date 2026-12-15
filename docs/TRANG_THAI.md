@@ -1,6 +1,33 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 13/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 15/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Đợt 15/12/2026 21:44: `b8a0344` lên máy chủ (audit Q Kit)
+
+- Anh duyệt 15/12/2026 ("Sửa hết, cả P3 và tách module"; deploy gộp một lượt): đưa một lần PR #144, #145, #146; #143 (Q Kit 3.0.1) chỉ sửa `.claude/`, `kb/`, nằm sẵn trong bản này.
+  - #144, bảo mật máy chủ: trần chung `KHK_COMPUTE_GLOBAL_PER_MIN` (mặc định 120 phép tính/phút cả máy, quá thì 503 `BUSY`), bộ đệm kết quả `KHK_RESULT_CACHE`, IPv6 gom theo /64, JSON gọn, lỗi 500 không lộ tên lớp lỗi, tệp tĩnh giữ trong RAM, trang tự xóa `?token=`.
+  - #145, giao diện và câu chữ: đổi Sáng/Tối bằng một lần hòa màu, kính mờ có chọn lọc, hover chỉ trên máy có chuột, vùng chạm ≥ 24px, chừa chỗ cho nút 典, tiêu đề tab theo trang, thanh tiến trình Hôm nay chạy bằng transform.
+  - #146, cấu trúc: `app.js` tách thành 6 tệp, dữ liệu Từ điển sang `glossary-data.js`, thêm kiểm trình duyệt tự động.
+- Kiểm ở máy nhà trên `b8a0344` (worktree riêng): `verify_source` ok trước và sau; pytest 1800 passed, 4 skipped (prompt cho phép: máy không đủ điều kiện thì `test_browser_smoke` tự bỏ qua; bản kiểm trình duyệt chạy riêng ở dưới); `artifact/` sạch.
+- Lên máy chủ lúc 21:44: trước đó `/opt/khk/current` là `88aa6dc`, `khk-web` active. Gói `git archive` sha256 `c3873731…`, 6463 tệp, khớp số tệp Git, không tệp nào cho nhóm hay người khác ghi. Prompt ghi 22 tệp máy chủ dùng có đổi, nhưng danh sách và `git diff` chỉ có 21 (`web/server.py` và 20 tệp `web/static`); cả 21 khớp mã băm với repo. Chỉ khởi động lại `khk-web`; năm dịch vụ khác giữ nguyên tiến trình. Không đổi unit, không thêm biến vào `/etc/khk/khk.env`.
+- Kiểm API sau khi chuyển: `/api/health` 200, `auth_required: false`, thân JSON một dòng. `POST /api/bat-tu` (1990-05-15 14:30, nam, năm 2026) hai lần: cả hai 200, cùng nội dung, lần đầu 85 ms, lần hai 0,6 ms (từ bộ đệm). `thuoc_lo_ban` 28 tấc: `cung.vi` "Cát". Journal không có lỗi.
+- Qua `https://qhome.cloud/khk/`, đường trong nhà và đường Cloudflare: `/api/lich-ngay` 200; `app-core.js`, `glossary-data.js`, `fx.css` khớp repo ngay (Cloudflare MISS hoặc EXPIRED). `index.html` khớp qua đường trong nhà; qua Cloudflare chỉ khác ở đoạn script phát hiện bot Cloudflare chèn trước `</body>`.
+- Trình duyệt, 390 cảm ứng, sáng và tối, cả hai đường:
+  - Đổi Sáng/Tối chạy một view transition, màu nền đổi thẳng sang màu đích, không qua màu thứ ba.
+  - Tab ghi "Phong thủy · Khảo Huyền Kinh".
+  - Chạm "Đọc khi khấn", đóng màn đọc: nút giữ đúng màu như nút bên cạnh chưa chạm.
+  - Nút 典 ở Lịch và Phong thủy: cuộn tới cuối rồi nhích lên cho nút hiện lại, nút không che dòng chữ nào.
+  - Từ điển: tìm "Thái Tuế" ra kết quả, 513 mục nạp từ `glossary-data.js`; chạm chữ gạch chấm ở Lịch ra tấm nghĩa.
+  - Thẻ Hôm nay: chấm tròn và vạch vàng cùng ở 57,6%, đúng `aria-valuenow`. Thẻ Lịch trên trang nhà gọi `/khk/api/lich-ngay` 200, hiện "mùng 7/11 · Hắc đạo".
+  - Console: không lỗi qua đường trong nhà; qua Cloudflare chỉ có hai lỗi CSP đã biết (script phát hiện bot, `cloudflareinsights`).
+  - `web/tests/browser_smoke.cjs` chạy với `https://qhome.cloud/khk/` qua đường trong nhà: đạt.
+- S-03 (IP thật qua NPM): chưa đọc được cấu hình NPM vì khóa SSH Proxmox đang đóng; không đổi NPM. Phía `khk-web`: unit có `KHK_TRUST_PROXY=1`, `/etc/khk/khk.env` có đặt `KHK_CLIENT_IP_HEADER` (không in giá trị).
+- Chưa thử trên điện thoại thật.
+- `/opt/khk/releases` có 16 bản. Bản quay về: `88aa6dc`:
+
+```bash
+ln -sfn /opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c /opt/khk/current && systemctl restart khk-web
+```
 
 ## Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã
 
