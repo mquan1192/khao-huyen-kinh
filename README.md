@@ -88,3 +88,7 @@ Chỉ merge khi bước 1 và 3 in `"ok": true`, bước 2 pass hết, và bư�
 - Ghi kết quả 4 bước vào mô tả PR, gồm số test pass và `ok`.
 
 Workflow `.github/workflows/verify-source.yml` vẫn giữ nguyên thứ tự 4 bước trên. Khi GitHub chạy lại được thì CI tự làm thay phần này.
+
+## Giấy phép
+
+Apache License 2.0 (`LICENSE`). Phông chữ, bộ skill và nguyên văn cổ thư giữ giấy phép gốc, xem `NOTICE`.

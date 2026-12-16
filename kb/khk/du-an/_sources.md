@@ -7,10 +7,10 @@ Tổng 243 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 10669 | `774b091f16bc` | `modules/tai-lieu.md` | current |
+| `README.md` | 10811 | `2399df9acb8f` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 96763 | `af216731b174` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
-| `docs/TRANG_THAI.md` | 109347 | `5a3923985c90` | `modules/tai-lieu.md` | current |
+| `docs/TRANG_THAI.md` | 107868 | `bba7308200d2` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
@@ -65,7 +65,7 @@ Tổng 243 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-bat-tu/scripts/bat_tu_cli.py` | 19941 | `746df9fe82f4` | `modules/khk-bat-tu.md` | current |
 | `skills/khk-bat-tu/scripts/bo_sung.py` | 28454 | `359b8f8fa039` | `modules/khk-bat-tu.md` | current |
 | `skills/khk-bat-tu/scripts/tests/test_bat_tu_cli.py` | 5492 | `dbec1bc077a4` | `modules/khk-bat-tu.md` | current |
-| `skills/khk-bat-tu/scripts/tests/test_bo_sung.py` | 20236 | `54334c26f574` | `modules/khk-bat-tu.md` | current |
+| `skills/khk-bat-tu/scripts/tests/test_bo_sung.py` | 20236 | `3c55ac2860b3` | `modules/khk-bat-tu.md` | current |
 | `skills/khk-lich/SKILL.md` | 2112 | `2e97d2912104` | `modules/khk-lich.md` | current |
 | `skills/khk-lich/data/PROVENANCE.md` | 1828 | `8bd712c93d69` | `modules/khk-lich.md` | current |
 | `skills/khk-lich/data/tiet_khi_utc.csv` | 124451 | `2036ee093727` | `modules/khk-lich.md` | current |
@@ -243,7 +243,7 @@ Tổng 243 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_server.py` | 22225 | `badd99a65bb5` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1865 | `94a5b215e47d` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 5375 | `f5b0363cbc10` | `modules/web-api.md` | current |
-| `web/tests/test_xem_ngay.py` | 16263 | `faa091095304` | `modules/web-api.md` | current |
+| `web/tests/test_xem_ngay.py` | 16263 | `63d00c51545c` | `modules/web-api.md` | current |
 | `web/tests/test_xuat_md.py` | 7254 | `ecde987896c2` | `modules/web-api.md` | current |
 | `web/tools/gen_nguon.py` | 6136 | `f56a03553574` | `modules/web-api.md` | current |
 | `web/van_khan_api.py` | 2359 | `14aef92760c8` | `modules/web-api.md` | current |

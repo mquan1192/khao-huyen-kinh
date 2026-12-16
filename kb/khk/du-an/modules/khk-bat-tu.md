@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-bat-tu/` · Số file: 8 · Dấu nguồn: `a3a4b5b65b37` · State: current
+- Nguồn: `skills/khk-bat-tu/` · Số file: 8 · Dấu nguồn: `48412b86a468` · State: current
 
 ## Dùng khi nào
 

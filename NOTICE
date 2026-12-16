@@ -1,0 +1,18 @@
+Khảo Huyền Kinh (考玄經)
+Copyright 2026 mquan1192
+
+Mã nguồn và nội dung do dự án viết được cấp phép theo Apache License 2.0 (tệp LICENSE).
+
+Phần không thuộc giấy phép trên, giữ giấy phép gốc:
+- Phông chữ Inter, Lexend, Noto Serif: SIL Open Font License 1.1
+  (web/static/assets/fonts/OFL-Inter.txt, web/static/fonts/OFL-*.txt).
+- Bộ skill Q Kit trong .claude/ (repo mquan1192/ai-skills): giấy phép và ghi công
+  bên thứ ba nằm trong từng thư mục skill (NOTICES.md, LICENSE*).
+- Nguyên văn cổ thư trong sources/ và knowledge/: các đoạn ngắn chép từ zh.wikisource,
+  sách đã hết thời hạn bảo hộ; nguồn và vị trí ghi kèm từng thẻ. Bản dịch tiếng Việt
+  do dự án làm.
+- Văn khấn: lời soạn lại theo khung chung của nhiều bản, không chép nguyên bản in nào
+  (knowledge/van_khan/nguon.yaml).
+
+Nội dung KHK chỉ để tra cứu và tham khảo theo sách cổ, không phải lời khuyên
+cho quyết định về sức khỏe, pháp lý hay tài chính.

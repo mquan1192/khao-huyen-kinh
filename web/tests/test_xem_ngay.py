@@ -132,7 +132,7 @@ def test_roles_table_is_consistent():
 
 def test_wedding_roles_apply_folk_rules_to_the_right_person():
     r = X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-12-31",
-                 "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-11-23", "role": "co_dau"},
+                 "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-08-14", "role": "co_dau"},
                             {"name": "Mẹ", "birth_date": "1965-03-02", "role": "cha_me"}]}, RUN)
     by = {p["name"]: p for p in r["people"]}
     assert by["Chú rể"]["main"] and by["Cô dâu"]["main"] and not by["Mẹ"]["main"]
@@ -150,7 +150,7 @@ def test_wedding_roles_apply_folk_rules_to_the_right_person():
     assert hit and all(c["person"] == "Mẹ" for d in hit for c in d["conflicts_other"])
     assert all(c["person"] != "Mẹ" for d in r["days"] for c in d["conflicts"] + d["supports"])
     same = X.build({"action": "嫁娶", "start_date": "2027-01-01", "end_date": "2027-12-31",
-                    "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-11-23", "role": "co_dau"}]}, RUN)
+                    "people": [{"birth_date": "1990-05-15", "role": "chu_re"}, {"birth_date": "1992-08-14", "role": "co_dau"}]}, RUN)
     assert [d["score"] for d in same["days"]] == [d["score"] for d in r["days"]]
     # Tháng đại lợi chỉ theo tuổi cô dâu (Nhâm Thân: tháng 2 và 8), chỉ báo, không đổi điểm.
     assert [(t["person"], t["dai_loi_months"]) for t in r["thang_cuoi"]] == [("Cô dâu", [2, 8])]
@@ -175,7 +175,7 @@ def test_dai_loi_follows_the_quoted_rule():
 
 def test_engagement_has_no_wedding_month():
     r = X.build({"action": "納采問名", "start_date": "2027-01-01", "end_date": "2027-01-31",
-                 "people": [{"birth_date": "1992-11-23", "role": "co_dau"}]}, RUN)
+                 "people": [{"birth_date": "1992-08-14", "role": "co_dau"}]}, RUN)
     assert r["thang_cuoi"] == [] and not any("THANG_CUOI_TUC" in w for w in r["warnings"])
 
 
@@ -273,7 +273,7 @@ def test_api_roles_endpoint():
         s, _, d = jreq(f"{url}/api/xem-ngay/roles", headers={"Authorization": "Bearer 246810"})
         assert s == 200 and d["roles"]["嫁娶"][0]["key"] == "co_dau" and d["max_people"] == X.MAX_PEOPLE
         body = {"action": "嫁娶", "start_date": "2027-03-01", "end_date": "2027-03-31",
-                "people": [{"birth_date": "1992-11-23", "role": "co_dau"}, {"birth_date": "1990-05-15", "role": "chu_re"}]}
+                "people": [{"birth_date": "1992-08-14", "role": "co_dau"}, {"birth_date": "1990-05-15", "role": "chu_re"}]}
         s, _, d = jreq(f"{url}/api/xem-ngay", body, headers={"Authorization": "Bearer 246810"})
         assert s == 200 and [p["role_vi"] for p in d["people"]] == ["Cô dâu", "Chú rể"]
     finally:

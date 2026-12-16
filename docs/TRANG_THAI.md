@@ -21,11 +21,7 @@ Cập nhật 15/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy 
   - Thẻ Hôm nay: chấm tròn và vạch vàng cùng ở 57,6%, đúng `aria-valuenow`. Thẻ Lịch trên trang nhà gọi `/khk/api/lich-ngay` 200, hiện "mùng 7/11 · Hắc đạo".
   - Console: không lỗi qua đường trong nhà; qua Cloudflare chỉ có hai lỗi CSP đã biết (script phát hiện bot, `cloudflareinsights`).
   - `web/tests/browser_smoke.cjs` chạy với `https://qhome.cloud/khk/` qua đường trong nhà: đạt.
-- S-03 (IP thật qua NPM), đọc lúc 22:56 bằng khóa SSH Proxmox anh mở, không đổi NPM:
-  - `nginx.conf` (toàn cục) có `real_ip_header X-Real-IP`, `real_ip_recursive on`, `set_real_ip_from` cho 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 và tệp `ip_ranges.conf` (274 dải do NPM sinh, có dải Cloudflare như 173.245.48.0/20, 104.16.0.0/13, 2400:cb00::/32; cập nhật 15/12 18:07).
-  - Proxy host `qhome.cloud`, location `/khk/`: `proxy_set_header X-Real-IP $remote_addr` và `X-Forwarded-For $remote_addr`.
-  - Thực tế: khách qua Cloudflare tới NPM bằng đường hầm `172.16.1.200` và đường hầm không gửi `X-Real-IP`, nên NPM ghi mọi khách ngoài là `172.16.1.200` và chuyển đúng IP đó cho `khk-web` qua `X-Real-IP`. Em thử gửi `X-Real-IP` giả qua Cloudflare: NPM vẫn ghi `172.16.1.200`, không nhận IP giả.
-  - Vì vậy giới hạn theo IP của `khk-web` dựa vào `KHK_CLIENT_IP_HEADER` (đặt trong `/etc/khk/khk.env`, header `CF-Connecting-IP` do Cloudflare ghi đè). Máy gọi thẳng NPM không qua Cloudflare (trong nhà) tự đặt được header này; trần chung 120 phép tính/phút vẫn chặn. Chưa kiểm cổng 443 của NPM có mở thẳng ra Internet không.
+- S-03 (IP thật sau proxy): đã kiểm cấu hình proxy trên máy chủ, giới hạn theo IP của `khk-web` lấy IP khách từ header Cloudflare (`KHK_CLIENT_IP_HEADER`). Chi tiết hạ tầng ghi ở repo riêng của qhome.
 - Chưa thử trên điện thoại thật.
 - `/opt/khk/releases` có 16 bản. Bản quay về: `88aa6dc`:
 
@@ -39,7 +35,7 @@ ln -sfn /opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c /opt/khk/curr
 - `khk-web.service` có thêm `UnsetEnvironment=KHK_TOKEN` và `KHK_ALLOW_NO_TOKEN=1` (PR #79 của repo `qhome-homepage`). Dòng `KHK_TOKEN` vẫn phải giữ trong `/etc/khk/khk.env`, vì dịch vụ Chứng khoán đọc nó để khóa trang của mình.
 - Từ nay `/api/health` trả `auth_required: false` và mọi `/api/*` chạy không cần mã. Các phép kiểm "401 khi thiếu mã" ở những đợt trước không còn đúng trên máy chủ.
 - Kiểm qua `https://qhome.cloud/khk/`, đường trong nhà và đường Cloudflare: trang vào thẳng, `POST /api/bat-trach` 200, không lỗi JS (Chromium hai đường, WebKit đường trong nhà). Giới hạn 30 lần tính/phút mỗi IP chạy đúng: 36 lần gọi dồn qua Cloudflare được 32 lần rồi 429. Chưa kiểm điện thoại thật.
-- Còn mở: giới hạn tần suất ở Cloudflare cho `/khk/api/` (KHK-03, anh làm trên Cloudflare).
+- Còn mở: giới hạn tần suất ở Cloudflare cho `/khk/api/` (anh làm trên Cloudflare).
 - Muốn khóa lại: trả unit cũ từ `/opt/homepage/backups/qhome-config/20261213-232759-apps-row/khk-web.service`, `systemctl daemon-reload`, khởi động lại `khk-web`.
 
 ## Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn)
@@ -138,7 +134,7 @@ ln -sfn /opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c /opt/khk/curr
   - `git archive` (sha256 `6395a56b…`), 6342 tệp, `verify_source` ok, nạp `server` bằng `khk-web`;
   - chuyển `/opt/khk/current`, chỉ khởi động lại `khk-web`;
   - `/api/health` ok; `app.js`, `van-khan.js`, `index.html` qua `https://qhome.cloud/khk/` khớp repo.
-- Bản quay về: `44a4959`. `/opt/khk/releases` nay có 7 bản, không xóa bản nào. Đĩa LXC: `rw`, dùng 17%.
+- Bản quay về: `44a4959`. `/opt/khk/releases` nay có 7 bản, không xóa bản nào. Đĩa máy chủ: `rw`, dùng 17%.
 
 ## Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm)
 
@@ -159,7 +155,7 @@ ln -sfn /opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c /opt/khk/curr
 | Mục | Giá trị |
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
-| Máy chủ | LXC `homepage`, dịch vụ `khk-web.service`, cổng 8090 |
+| Máy chủ | Máy chủ nhà, dịch vụ `khk-web.service` |
 | Bản | `main` @ `88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` (PR #134 đến #140, trên nền `79aad5a`) |
 | Thư mục | `/opt/khk/current` → `/opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` |
 | Đưa lên lúc | 12/12/2026, 11:29. Chỉ khởi động lại `khk-web`. |
@@ -204,7 +200,7 @@ Bản `44a4959` là `c6ea1ff` cộng PR #116 (mở kho tàng, chuyển trang êm
 
 Bản `327cdb8` mở rộng bố cục desktop từ 1.500 CSS px. Trang chủ xếp ba cột, lịch đặt chi tiết ngày bên cạnh và lá số chừa chỗ cho ngăn giải nghĩa. Bố cục nhúng giữ khung gọn.
 
-- Lượt buổi sáng dừng trước khi ghi vì ext4 của LXC 113 có `emergency_ro` và lỗi I/O. Lượt sau xác nhận mount `rw`, hết cờ `emergency_ro`, thin pool Proxmox dùng 35,62% dữ liệu và 1,63% metadata. LXC còn khoảng 5,28 GiB sau triển khai. Giữ các release trước.
+- Lượt buổi sáng dừng trước khi ghi vì ext4 của máy chủ có `emergency_ro` và lỗi I/O. Lượt sau xác nhận mount `rw`, hết cờ `emergency_ro`, ổ đĩa còn khoảng 5,28 GiB sau triển khai. Giữ các release trước.
 - Bốn bước kiểm README đạt trên đúng SHA với Python 3.12, 1.596 bài đạt và 6 bài bỏ qua. Bản thử đã kiểm desktop thật, các cỡ desktop 1.536, 1.920 và 2.560 CSS px, điện thoại mô phỏng 390 px và chế độ nhúng.
 - SHA-256 gói `git archive` là `c7041523035027e2d74fdd6b5a14efc8eea9d7ed7930a4f011cfae2b2f62027e`. Máy chủ khớp checksum, đủ 6.246 tệp, qua kiểm niêm phong và nạp `server` bằng tài khoản `khk-web`.
 - Sau khi chuyển symlink và khởi động lại riêng `khk-web`, API xác thực lấy được danh sách môn, lịch tháng mẫu đủ 30 ngày và lá số mẫu đủ 12 cung. Trang chủ, bản nhúng và health trả `200` qua LAN/WAN. `wide.css` và `app.js` khớp byte với Git ở cả hai đường.
@@ -388,11 +384,11 @@ GitHub Actions không khởi động (tài khoản lỗi thanh toán), nên mọ
 - Lúc đưa lên, `origin/main` đúng bằng `7615a7e`. Chạy lại ở máy nhà trên `7615a7e`: `verify_source.py` ok; `pytest skills sources knowledge web` 1598 passed, 3 skipped; `verify_source.py` lại ok; `git status --short artifact` rỗng.
 - Trên máy chủ, trước khi chuyển: `/opt/khk/current` là `7f4206e`, `khk-web` active. Số tệp bằng số tệp trong Git (6.245); không tệp nào cho nhóm hay người khác ghi. 14 tệp `web/static` ở mục 1 khớp mã băm với repo. Nạp thử `server` (`python3 -B`, tài khoản `khk-web`): được, không sinh tệp mới.
 - Sau khi đưa lên (11:47:00): `khk-web` active, không lỗi lúc khởi động, NRestarts 0. `api/health` 200; không có mã thì `api/mon` trả 401. Có mã (không in ra): `toa_huong` 172 ra "Tọa Nhâm hướng Bính"; `api/van-khan` list 20 lễ. Gọi lại sau sự cố bên dưới, kết quả như cũ.
-- **Cúp điện lúc 11:59** (chủ nhà cho biết; nhật ký phù hợp): nhật ký của container dừng giữa chừng lúc 11:59:00, không có trình tự tắt máy; `last` ghi `crash`. Nhân hệ thống khởi động lúc 12:00:21. Container dùng chung nhân với máy Proxmox, nên đây là máy Proxmox khởi động lại. Container lên lúc 12:04:48. Trong lúc đó, máy nhà không phân giải được `qhome.cloud`, rồi nhận 502.
+- **Cúp điện lúc 11:59** (chủ nhà cho biết; nhật ký phù hợp): nhật ký của container dừng giữa chừng lúc 11:59:00, không có trình tự tắt máy; `last` ghi `crash`. Nhân hệ thống khởi động lúc 12:00:21. Đây là máy chủ khởi động lại. Container lên lúc 12:04:48. Trong lúc đó, máy nhà không phân giải được `qhome.cloud`, rồi nhận 502.
   - Trong container không có dấu hiệu KHK gây ra: không có lỗi hết bộ nhớ, dòng cuối của nhật ký là các yêu cầu tệp tĩnh của lần kiểm. Mức bộ nhớ của `7615a7e` trước sự cố không được ghi lại.
   - Sau sự cố: `khk-web`, `homepage`, `almanac-widget`, `homepage-ics` tự chạy lại, không unit nào lỗi. Cả 6.245 tệp của `7615a7e` khớp mã băm với Git; bản `7f4206e` đủ 6.237 tệp (chỉ đếm số tệp). Từ 11:47 tới 12:10 không có lần nhập sai mã, không có yêu cầu bị trả 429. Kiểm lại lúc 12:28: chưa khởi động lại lần nào từ 12:04, không unit nào lỗi, nhật ký trong container không có lỗi đọc ghi, ghi đĩa được; `qhome.cloud` và `/khk/` trả 200 trên cả hai đường.
 - Tệp công khai, kiểm theo hai đường:
-  - Từ máy nhà, `qhome.cloud` trỏ thẳng vào Nginx Proxy Manager (`172.16.1.201`, `server: openresty`), không qua Cloudflare: 14 tệp khớp từng byte; `favicon-32.png` 200, `image/png`.
+  - Từ máy nhà, `qhome.cloud` trỏ thẳng vào proxy trong nhà, không qua Cloudflare: 14 tệp khớp từng byte; `favicon-32.png` 200, `image/png`.
   - Qua Cloudflare (ép địa chỉ công khai, có `cf-ray`): 12 tệp khớp; `index.html` và `hom-nay.html` chỉ khác đoạn script Cloudflare chèn.
   - Mục "Qua `https://qhome.cloud/khk/`" của các bản trước không ghi đường đi. Hai lần có xem tiêu đề (`aa66d89`, `9d9491d`) đều không thấy `cf-cache-status`, nên các lần đó chưa chứng minh được tệp đã khớp qua Cloudflare.
 - Trình duyệt (Chromium không giao diện qua Playwright), trên giao diện thật trong mạng nội bộ. Lệnh API được chặn trong trình duyệt và trả lời bằng `7615a7e` chạy ở máy nhà, không dùng mật mã. Phông chữ Hán mượn tạm từ Windows để đo chỗ đè chữ.
@@ -666,13 +662,10 @@ Chưa kiểm: bấm thử bằng tay trên điện thoại thật sau khi nhập
 
 | Việc | Ghi chú |
 |---|---|
-| KHK-01 | Cổng 8090 còn mở trong mạng nội bộ; cần luật tường lửa của máy chủ (chủ nhà duyệt) |
-| KHK-02 | Thử lại IP thật sau Cloudflare: nhập sai mã một lần trên 4G rồi xem log |
-| KHK-03 | Giới hạn tần suất ở Cloudflare cho `/khk/api/*`, bật "Block Common Exploits" ở NPM |
+| Hạ tầng | Vài việc ở máy chủ, proxy và Cloudflare, chủ nhà làm; ghi ở repo riêng của qhome |
 | GitHub Actions | Không chạy vì lỗi thanh toán; đang thay bằng kiểm tra tại máy |
 | Nhánh tài liệu | `docs/2026-11-30-khk-layout-motion-live` (ghi chép lượt `d2cfc88` ngày 30/11) chưa vào `main`; phần chính đã chép vào tệp này |
 
-Chi tiết KHK-01 đến KHK-03: `qhome-homepage/docs/CURRENT_STATE.md`.
 
 Lỗi đã biết, không cần sửa (chủ nhà chọn để nguyên ngày 29/11/2026): khi mở trang chủ hoặc `hom-nay.html` qua Cloudflare, console của mỗi trang có hai lỗi CSP, do CSP chặn đoạn script Cloudflare chèn và `beacon.min.js`. Lỗi CSP khác hai lỗi này thì vẫn phải xem.
 

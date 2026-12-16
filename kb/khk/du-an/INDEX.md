@@ -34,7 +34,7 @@
 | File | Nguồn | Dấu nguồn | State | Loại |
 |---|---|---|---|---|
 | `modules/khao-huyen-kinh.md` | `skills/khao-huyen-kinh/` | `80fbee60f984` | current | tự động |
-| `modules/khk-bat-tu.md` | `skills/khk-bat-tu/` | `a3a4b5b65b37` | current | tự động |
+| `modules/khk-bat-tu.md` | `skills/khk-bat-tu/` | `48412b86a468` | current | tự động |
 | `modules/khk-lich.md` | `skills/khk-lich/` | `4c7ce831a7c7` | current | tự động |
 | `modules/khk-luc-hao.md` | `skills/khk-luc-hao/` | `677f153aca17` | current | tự động |
 | `modules/khk-mai-hoa.md` | `skills/khk-mai-hoa/` | `eeef484a9650` | current | tự động |
@@ -47,8 +47,8 @@
 | `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `2aa90c7282fe` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `31c535d6ff5b` | current | tự động |
-| `modules/web-api.md` | `web/` | `bc56ee19faa4` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `610a6552653e` | current | tự động |
+| `modules/web-api.md` | `web/` | `a91146465a3d` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `236a55fb6bfd` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
