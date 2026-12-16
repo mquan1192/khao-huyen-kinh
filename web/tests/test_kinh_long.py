@@ -46,3 +46,12 @@ def test_dock_is_built_from_menu_and_more_is_solid():
 def test_embed_mode_untouched():
     assert 'classList.contains("embed")' in JS
     assert "body:not(.embed) nav#nav { display: none; }" in CSS
+
+
+def test_footer_github_link_small_and_safe():
+    foot = HTML[HTML.index('<footer id="foot">'):]
+    assert 'href="https://github.com/mquan1192/khao-huyen-kinh"' in foot
+    assert 'rel="noopener noreferrer"' in foot and 'aria-label="Mã nguồn trên GitHub' in foot
+    assert "footer#foot a.gh-link" in (S / "ve-khk.css").read_text(encoding="utf-8")
+    # Điện thoại: chừa chỗ ở chân trang để thanh đáy không che link.
+    assert "footer#foot { margin-bottom: calc(96px" in CSS

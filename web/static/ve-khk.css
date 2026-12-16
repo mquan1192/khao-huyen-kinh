@@ -67,3 +67,8 @@ footer#foot a { color: inherit; text-decoration: underline; text-underline-offse
 
 /* U-02 (audit 15/12/2026): thẻ lặp lại dùng kính nhẹ, không làm mờ nền (xem fx.css). */
 .vk-stat { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, var(--gl-lite-a, var(--card)), var(--gl-lite-b, var(--card))); }
+/* Link GitHub nhỏ ở chân trang: chỉ biểu tượng, mờ như chữ chân trang, sáng lên khi rê hoặc Tab tới. */
+footer#foot a.gh-link { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; margin-left: 10px; padding: 10px 6px; text-decoration: none; opacity: .7; transition: opacity .2s ease, color .2s ease; }
+footer#foot a.gh-link:focus-visible { opacity: 1; outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { footer#foot a.gh-link:hover { opacity: 1; color: var(--gold); } }
+@media (prefers-reduced-motion: reduce) { footer#foot a.gh-link { transition: none; } }

@@ -57,8 +57,9 @@ body:not(.embed) button.gloss-fab.lg, body:not(.embed) button.gloss-fab.lg:hover
   body:not(.embed):has(#gloss-fab:not([hidden])) .lg-dock { right: 82px; }
   /* Văn khấn đọc toàn màn hình, bảng in: không cần thanh đáy. */
   body:has(.vkh-read) .lg-dock, body:has(.vkh-read) .lg-more { display: none !important; }
-  body:not(.embed) #main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  body:not(.embed):has(#gloss-fab:not([hidden])) #main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* Chân trang nằm sau main nên chừa chỗ ở chân trang, để dòng cuối không nằm dưới thanh đáy. */
+  body:not(.embed) footer#foot { margin-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body:not(.embed):has(#gloss-fab:not([hidden])) #main { padding-bottom: 24px; }
   .pt-dat-sum { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 /* Không gộp :hover vào đây: trên điện thoại :hover bám lại sau khi chạm và sẽ xóa nền của mục đang chọn. */
