@@ -1,5 +1,5 @@
-<!-- BEGIN ai-skills:writing-style -->
-## Văn phong và dịch (gói q-write 3.0.1)
+<!-- BEGIN qkit:writing-style -->
+## Văn phong và dịch (gói q-write 3.1.0)
 
 - Viết, sửa hoặc dịch báo cáo, report, tài liệu, mail, biên bản, chat, ticket, bài viết, hướng dẫn, release note, prompt: dùng skill loại tài liệu của dự án trước (nếu có), sau đó skill `writing-style-check`, rồi chạy cổng tự soát của skill đó **trước khi trả lời hoặc ghi file**. Văn bản trong HTML, Excel, Word, PowerPoint do mình tạo cũng áp dụng.
 - Báo cáo / tài liệu tiếng Việt theo `writing-style-check` `references/style-guide-vi.md` § 1.1: giọng trung tính, dựa số liệu; tiêu đề → mục đích / phạm vi → phương pháp → kết quả (câu dẫn, "Nhận xét:" / "Kết luận:") → điều kiện → kết luận, "Định hướng:"; số dạng 1.234,5; ngày dd/mm/yyyy.
@@ -8,10 +8,10 @@
 - Quy tắc và glossary riêng của dự án (khóa `project_rules`, `glossary` trong `.writing-style/style.config.json`) được ưu tiên hơn skill.
 - Giữ đúng số, ngày, mã, tên, thuật ngữ; tách sự thật / suy luận / đề xuất; không thêm điều nguồn không có.
 - Hook `style_remind.py` (`.writing-style/engine/hooks/`) nhắc một dòng khi yêu cầu có từ khóa báo cáo / tài liệu và sau khi ghi file tài liệu trong thư mục đầu ra; bật / tắt trong config.
-<!-- END ai-skills:writing-style -->
+<!-- END qkit:writing-style -->
 
 <!-- BEGIN khk-kb -->
-## KB dự án (gói q-kb 3.0.1)
+## KB dự án (gói q-kb 3.1.0)
 
 - Hỏi về dự án (môn nào tính gì, sách nào, quyết định nào, file nào): tra KB trước bằng `/kb-search <câu hỏi>` hoặc `python -E -s -B .qkb/engine/scripts/qkb.py search "<từ khóa>" --top 5`. Mục lục: `kb/khk/du-an/INDEX.md`.
 - Mọi PR có sửa `skills/`, `sources/`, `knowledge/`, `web/`, `docs/`, `README.md` hoặc `CLAUDE.md`: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit thư mục `kb/`. Bước pytest của 4 bước kiểm sẽ đỏ nếu KB lệch với repo.
