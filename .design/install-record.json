@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "package": "q-design",
-  "version": "3.0.1",
-  "installed_at": "2026-12-15T13:07:12",
+  "version": "3.1.0",
+  "installed_at": "2026-12-16T09:19:59",
   "files": [
     {
       "dest": ".claude/skills/design-chart/SKILL.md",
@@ -22,7 +22,7 @@
     },
     {
       "dest": ".claude/skills/design-deck/SKILL.md",
-      "sha256": "d4f2f2d9b4eb50bf3b3ffc5d882162a37f1e8d8eef00b9edac13d8186ca777f0"
+      "sha256": "9516beb013345fc8bcd9397c60b4f78916fa7383ed40db65e6e4675725255dfc"
     },
     {
       "dest": ".claude/skills/design-deck/references/checks.md",
@@ -46,7 +46,7 @@
     },
     {
       "dest": ".claude/skills/design-diagram/SKILL.md",
-      "sha256": "023546f483459b9a5495f317198ea458b598c5770ad7d5e8f6a59a039dd36adf"
+      "sha256": "6b1949c4c3f6694cb6120c6b6d64eda81b1268a57422bdb8c67070098c22e670"
     },
     {
       "dest": ".claude/skills/design-diagram/references/spec.md",
@@ -89,12 +89,108 @@
       "sha256": "29e81ded20e7cbb458cf471c5335ce5d0b73d717a5f495b33d388f1456a6d2ee"
     },
     {
+      "dest": ".claude/skills/design-liquid-glass/SKILL.md",
+      "sha256": "9b9a68c3668fc9a10def7bc7945a7b55cdbdd6fddd739b117eeaa7671aaccab8"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/css/contrast.json",
+      "sha256": "15f3c780006219a41bf66dda580891cc387aea850a62c15329bc2ae2a4643095"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/css/demo.html",
+      "sha256": "3cb689fae8984edf91869b0607dff42b071c6b48201850e5f3904c2fc023ed3a"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/css/liquid-glass.css",
+      "sha256": "bea68be05583604312a73240ad3830b7a636d8949f9672b52c6440f24a1dcdb8"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/css/liquid-glass.js",
+      "sha256": "4e60c187f41b4b4c0abbc2636ee8a682d83614f5b8e12d92ed937161b371186c"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/extras/contrast.json",
+      "sha256": "8906e4966386ce386144e2f26f2ed7587d033d35146b99cfcce64085d043bc69"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/extras/example.tsx",
+      "sha256": "e6711e29786341061eec4811af1ced1fe3e907dcdfe49802f3c6b84b1d6a5a8f"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/extras/glass-fallback.css",
+      "sha256": "0a140780eeff3ccb403f4f3948ee515f204e8d53952243b9496c5777e23f5c8d"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/extras/use-solid-glass.ts",
+      "sha256": "c420fca33daf1d18266443c75ddb79d67e71a13547501d22b583a019f98b45a6"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/LICENSE",
+      "sha256": "d2efc5797d974d50e4a7e6270bd6564be163ce3406d58398c5ddbc886e08d669"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/THIRD-PARTY-LICENSES.txt",
+      "sha256": "7f2b6c76f7bc624f2835d34a9b6e6373f3dd9658ef9db7b0f31ae24f0b5b61f5"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/dom-snapshot.ts",
+      "sha256": "75ed63f359151153fd4e94258f3fb415180452d32b0ddb22adc629475f48b04a"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/engine.ts",
+      "sha256": "59740922602553684212aded79fae149e0284843b67629c0f46af0b89c3686d1"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-action-button.tsx",
+      "sha256": "227dac31d4833a7e97b9b0bda82030b947c1197ac409ece6993a95fdbb6d8f1c"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-badge.tsx",
+      "sha256": "6ddc49e9e538bce5379dd4251117eb9ebaf9294e4c4df7a2149ba1e76350553f"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-card.tsx",
+      "sha256": "83cd1eb12d5e887bcd04331e3adc87a2d1ad0526c87276af31f4fa17269a3259"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-gather.ts",
+      "sha256": "88124e11e2e1921835b6776e067a4558ddca9c19fc463c455edbe27d42baf5c1"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-layer.tsx",
+      "sha256": "700aff9aeb168bcaa4a7e533ee5843f725902adab9f635f44620eb3ec23167c7"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-slide-to-confirm.tsx",
+      "sha256": "fb1083a108af0f5d60e4e6bf9601ffc7793fe75de129bb54b563d958259da4a6"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-sweep.ts",
+      "sha256": "5d84860ff26ca212b1881b25d64f478de28dc1c99ea11a44c1f47efc327a2a7d"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-wave-model.ts",
+      "sha256": "fc3783318dd216818719805ee6663a3c7fb0ded32fbbc8614b108ce2ea6d1404"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/assets/react/liquid-glass/glass-wave-renderer.ts",
+      "sha256": "a9521f8658633bab086b5ea9c594db53d473e763ff88a92a27440afcb7c06974"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/references/css-svg.md",
+      "sha256": "3891348a28e16e5b2eddf6c8a36d049c48e59fa5d6d8392579dbdadf97f27f5a"
+    },
+    {
+      "dest": ".claude/skills/design-liquid-glass/references/react.md",
+      "sha256": "d473abaeb2d13c445a80edb8694f001a244a6bdfe652cf7a5168475a9c62d37c"
+    },
+    {
       "dest": ".claude/skills/design-print/README.en.md",
-      "sha256": "0f9ca48ed82ae7c42d8e4ec7094f5aaa8f5163880305a8ad2dbe5198d1da45d1"
+      "sha256": "39df06eff6ca0095cae8bd06313b388942d3337ab063ad796caa127b5d6e0964"
     },
     {
       "dest": ".claude/skills/design-print/README.md",
-      "sha256": "b2bdf47b1a74553b220e62b4bd52537b0b2ac7e0f44a91d5db02f792d5119803"
+      "sha256": "a4ade0ef818c92cc3ae339c0045ddd001c7ec5bd3d94f70904fdaa027294f553"
     },
     {
       "dest": ".claude/skills/design-print/SKILL.md",
@@ -146,15 +242,15 @@
     },
     {
       "dest": ".claude/skills/design-web/README.en.md",
-      "sha256": "a0931557c3dd9ad00450adadebe45c28c6dabba66bf02b689e5330989467cc94"
+      "sha256": "3f05cfbf99c7178f3953025c350aa225607101cb6611a01ae2220f8e464ab49c"
     },
     {
       "dest": ".claude/skills/design-web/README.md",
-      "sha256": "d7674f4a946a9c37581a06dd31489bdcd68472084742f25550f633722115face"
+      "sha256": "a8c0b7ec96387adb9a5c55496bfd0a6a6289cb7f58dd4fdffd349d6390f14fc1"
     },
     {
       "dest": ".claude/skills/design-web/SKILL.md",
-      "sha256": "5124e4e02276784cc5c72c6f2227ee42b13edc94dbaa577fdef3bd826f0eb0c7"
+      "sha256": "39364c1e44302945c6b7738e49dceedd6b5df37cd22664729436e6a8d6f4c6e9"
     },
     {
       "dest": ".claude/skills/design-web/examples/DESIGN-CONTRACT.template.md",
@@ -310,7 +406,7 @@
     },
     {
       "dest": ".claude/skills/design-web/references/glass.md",
-      "sha256": "f813625309fa072b0beda794f04532e0d216d72925728755fc38e47c57726426"
+      "sha256": "2f736e3e57dd3b4952c04c1e2f33cedcf8d1b1f935841d98ef1860fa510fd729"
     },
     {
       "dest": ".claude/skills/design-web/references/implementation-workflow.md",
@@ -434,6 +530,7 @@
   "history": [
     "20261202-152649",
     "20261211-071558",
-    "20261215-130712"
+    "20261215-130712",
+    "20261216-091959"
   ]
 }

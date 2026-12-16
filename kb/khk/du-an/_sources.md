@@ -6,7 +6,7 @@ Tổng 239 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
-| `CLAUDE.md` | 3308 | `088d594cbf63` | `modules/tai-lieu.md` | current |
+| `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
 | `README.md` | 10669 | `774b091f16bc` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 96763 | `af216731b174` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
