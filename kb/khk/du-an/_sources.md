@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 239 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 243 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -203,8 +203,11 @@ Tổng 239 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/home-fx.css` | 9274 | `449ceb0b5edb` | `modules/web-api.md` | current |
 | `web/static/home-fx.js` | 2514 | `119898f2155b` | `modules/web-api.md` | current |
 | `web/static/huong-dan.js` | 48204 | `b26fabaa5ad0` | `modules/web-api.md` | current |
-| `web/static/index.html` | 14600 | `8b3f93589e44` | `modules/web-api.md` | current |
+| `web/static/index.html` | 14734 | `a5b678d1f135` | `modules/web-api.md` | current |
+| `web/static/kinh-long.css` | 8738 | `31674045bbd6` | `modules/web-api.md` | current |
+| `web/static/kinh-long.js` | 5274 | `37b3f424c13f` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
+| `web/static/liquid-glass.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
 | `web/static/nguon.json` | 53069 | `b7f9ce313d69` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 35660 | `f2ebff96cead` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 84259 | `a6ee0193f93b` | `modules/web-api.md` | current |
@@ -231,6 +234,7 @@ Tổng 239 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_han.py` | 4654 | `3ce58179db87` | `modules/web-api.md` | current |
 | `web/tests/test_hom_nay.py` | 5641 | `f489ca3e86bf` | `modules/web-api.md` | current |
 | `web/tests/test_home_fx.py` | 3157 | `cb78a73efe23` | `modules/web-api.md` | current |
+| `web/tests/test_kinh_long.py` | 2226 | `6080afe7f266` | `modules/web-api.md` | current |
 | `web/tests/test_lich_ngay.py` | 10321 | `bd60301de247` | `modules/web-api.md` | current |
 | `web/tests/test_lich_thang.py` | 15865 | `fd9b6528bb69` | `modules/web-api.md` | current |
 | `web/tests/test_nguon.py` | 5486 | `222b6bc2f4a6` | `modules/web-api.md` | current |
