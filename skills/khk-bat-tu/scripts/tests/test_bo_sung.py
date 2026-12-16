@@ -204,7 +204,7 @@ def test_cli_carries_additions():
 
 
 def test_void_flag_on_pillar():
-    r = B.run({"birth_time": "1992-11-23 08:15", "sex": "nu"})
+    r = B.run({"birth_time": "1992-08-14 08:15", "sex": "nu"})
     assert r["ok"], r
     void = r["tuan_khong"]["day"]["void"]
     for k in ("year", "month", "hour"):
