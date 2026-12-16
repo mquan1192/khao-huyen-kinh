@@ -1,6 +1,27 @@
 # Trạng thái KHK (web và bản đang chạy)
 
-Cập nhật 15/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+Cập nhật 16/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
+
+## Đợt 16/12/2026 18:06: `2a78e25` lên máy chủ (kính lỏng)
+
+- Anh duyệt 16/12/2026 (chọn "Làm cả 3 chỗ" cho kính lỏng, "Merge, gộp deploy sau" cho PR #150; deploy gộp một lượt). Mã chạy là của PR #150 (`891338f`). Bản đưa lên là `main` @ `2a78e25ef27b881d37f82f76877f928a9bde2953`, gồm thêm #151 và #152, theo prompt duyệt lần hai. Hai PR này không đổi tệp máy chủ dùng: chỉ sửa tài liệu, ngày trong hai test, công cụ KB, thêm `LICENSE` và `NOTICE`. #147, #148 (tài liệu) và #149 (Q Kit 3.1.0) cũng không đổi mã chạy.
+  - Kính lỏng cho ba lớp nổi. Đầu trang thành đảo nổi cách mép. Điện thoại (≤ 720px) có thanh đáy Trang chủ, Lá số, Chọn ngày, Lịch, Thêm thay hàng tab cuộn ngang; "Thêm" mở bảng các mục còn lại. Nút 典 thành nút tròn. Mép khúc xạ chỉ có trên Chrome, Edge, Android; Safari và Firefox thấy kính mờ.
+  - Chân trang có biểu tượng GitHub nhỏ sau "Về KHK và nguồn", mở thẻ mới.
+- Kiểm ở máy nhà trên `2a78e25` (worktree riêng): `verify_source` ok trước và sau; pytest 1807 passed, 4 skipped; `artifact/` sạch.
+- Lên máy chủ lúc 18:06: trước đó `/opt/khk/current` là `b8a0344`, `khk-web` active. Gói `git archive` có 6503 tệp, bằng `git ls-files`, đã `chmod -R go-w`. Năm tệp đổi ở `web/static` (`index.html`, `kinh-long.css`, `kinh-long.js`, `liquid-glass.js`, `ve-khk.css`) và `web/server.py` khớp mã băm với repo. Chỉ khởi động lại `khk-web`; không đổi unit, không thêm biến môi trường.
+- Kiểm sau khi chuyển: `khk-web` active, journal chỉ có dòng khởi động, không lỗi; `/api/health` 200 với `auth_required: false`.
+- Qua `https://qhome.cloud/khk/`, đường trong nhà và đường Cloudflare: `/api/lich-ngay` 200. `kinh-long.css`, `kinh-long.js`, `liquid-glass.js` khớp repo ngay (Cloudflare REVALIDATED). `index.html` khớp qua đường trong nhà; qua Cloudflare chỉ khác ở đoạn script phát hiện bot Cloudflare chèn trước `</body>`, bỏ đoạn đó thì khớp.
+- Trình duyệt Chromium, đường trong nhà, sáng và tối:
+  - 390 cảm ứng: đầu trang là đảo nổi bo 24px, cách mép 8px, kính khúc xạ (`data-lg="refract"`). Thanh đáy 5 mục, mục đang mở sáng lên. "Thêm" mở bảng Văn khấn, Phong thủy, Từ điển, Công cụ khác, Về KHK; chọn Văn khấn thì bảng đóng, trang đổi, nút "Thêm" sáng. Nút 典 tròn 60px nằm bên phải thanh đáy, không chồng lên thanh (thử bằng cách chèn hai thuật ngữ vào trang Lịch, vì trang chưa lập lá số không hiện nút). Cuối trang: dòng "Về KHK và nguồn" và biểu tượng GitHub nằm trên thanh đáy, không bị che. Không tràn ngang.
+  - Văn khấn, "Đọc khi khấn": màn đọc mở, thanh đáy ẩn.
+  - 1440: đầu trang là đảo nổi bo 28px, không có thanh đáy, menu đủ 9 mục.
+  - Console không lỗi. Thẻ Lịch trên trang nhà hiện "Hôm nay: mùng 8/11 · Hoàng đạo".
+- Chưa thử trên điện thoại thật, Safari, Firefox.
+- `/opt/khk/releases` có 17 bản, không xóa bản nào. Bản quay về: `b8a0344`:
+
+```bash
+ln -sfn /opt/khk/releases/b8a034450c77c7506a2a2dbb0df64b68485e35b3 /opt/khk/current && systemctl restart khk-web
+```
 
 ## Đợt 15/12/2026 21:44: `b8a0344` lên máy chủ (audit Q Kit)
 
@@ -156,10 +177,10 @@ ln -sfn /opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c /opt/khk/curr
 |---|---|
 | Địa chỉ | `https://qhome.cloud/khk/` (qua Cloudflare và Nginx Proxy Manager) |
 | Máy chủ | Máy chủ nhà, dịch vụ `khk-web.service` |
-| Bản | `main` @ `88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` (PR #134 đến #140, trên nền `79aad5a`) |
-| Thư mục | `/opt/khk/current` → `/opt/khk/releases/88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` |
-| Đưa lên lúc | 12/12/2026, 11:29. Chỉ khởi động lại `khk-web`. |
-| Bản quay lui trực tiếp | `79aad5ac4c02eace2f227ed54977107fd1fc1e4c` (PR #131 + #132, chạy từ 11/12 16:05 tới 12/12 11:29), rồi `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129, chạy từ 11/12 13:55 tới 16:05), rồi `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
+| Bản | `main` @ `2a78e25ef27b881d37f82f76877f928a9bde2953` (kính lỏng PR #150, cùng #147 đến #152; trên nền `b8a0344`) |
+| Thư mục | `/opt/khk/current` → `/opt/khk/releases/2a78e25ef27b881d37f82f76877f928a9bde2953` |
+| Đưa lên lúc | 16/12/2026, 18:06. Chỉ khởi động lại `khk-web`. |
+| Bản quay lui trực tiếp | `b8a034450c77c7506a2a2dbb0df64b68485e35b3` (chạy từ 15/12 21:44 tới 16/12 18:06), rồi `88aa6dcafe589f80a1de7c93bd033b62fc8f7f6c` (chạy từ 12/12 11:29 tới 15/12 21:44), rồi `79aad5ac4c02eace2f227ed54977107fd1fc1e4c` (PR #131 + #132, chạy từ 11/12 16:05 tới 12/12 11:29), rồi `8ccfe93dc16006407f843dcfaa3fbf44c8361540` (PR #129, chạy từ 11/12 13:55 tới 16:05), rồi `9a23d04ea6e25ce1c80005d8125cee8e62569c63` (PR #127, chạy từ 11/12 01:02 tới 13:55; trước khi quay về bản này phải quay dashboard về `b886d32`), rồi `9c054e7010f547a915e557e38704abca3603ce70` (PR #125, chạy từ 09/12 23:04 tới 11/12 01:02), rồi `bd0a728bbc7d3442c85e27ebaa37e5ad46c8af06` (PR #123, chạy từ 09/12 21:10 tới 23:04), rồi `5d65d66d9a6f6299abcb91220444d75f2b7cc183` (PR #121, chạy từ 09/12 17:53 tới 21:10), rồi `372ed6b25cd3e29e6519f9268feaa3bc0e73cdad` (PR #118 + #119, chạy từ 08/12 23:25 tới 09/12 17:53), rồi `44a4959d6f8ea2cbc6b2c61b4cac4f1ab898ed2e` (PR #116, chạy từ 03/12 00:36 tới 08/12 23:25), rồi `c6ea1ffb55ab2b54c027b8bcbfc2bee7a29ceded` (PR #112–#114, chạy từ 02/12 23:22 tới 03/12 00:36), rồi `d2cfc882590c7970e8095a4cf94745a7c354b5fa` (`fix/desktop-layout-and-page-motion`, chạy từ 30/11 22:20 tới 02/12 23:22), rồi `327cdb817f16d4d484ef756263c8a07bb4a81364` (`feat/desktop-wide-layout`, chạy từ 30/11 13:24 tới 22:20), rồi `9baebdb5f02282e7ac2a556d7374b2f57db7abc9` (PR #110) |
 | Bản từng chạy (ngày 02/12 trên máy chủ chỉ còn `d2cfc88`, `327cdb8`, `9baebdb`, `7615a7e` và `c6ea1ff`) | `7615a7eec4d7…` (PR #108, chạy từ 29/11 11:47 tới 12:55, gián đoạn vì cúp điện từ 11:59 tới 12:04), `7f4206e7d2c8…` (PR #106, chạy từ 29/11 10:25 tới 11:47), `ec3858ac072d…` (PR #104, chạy từ 29/11 09:25 tới 10:25), `6a241f35d3f5…` (PR #102, chạy từ 28/11 19:04 tới 29/11 09:25), `9d9491d0ef3d…` (PR #100, chạy từ 28/11 18:27 tới 19:04), `cb140175230b…` (PR #98, chạy từ 28/11 16:32 tới 18:27), `aa66d891fef9…` (PR #95, chạy từ 28/11 16:13 tới 16:32), `7a4c31874cbb…` (PR #84, chạy từ 28/11 11:07 tới 16:13), `8d17bbbc8a44…` (PR #82, chạy từ 28/11 10:34 tới 11:07), `db4057885f02…` (PR #79, chạy từ 28/11 08:53 tới 10:34), `931809967ac3…` (PR #73), `84a79065ceb7…` (PR #70), `4476364a20bc…` (PR #66), `65bd082eb8cd…` (PR #60), `2287b4215e3a…` (PR #50), `11e8e196e530…` (PR #48), `cacde389133e…` (PR #46) và `9f8663b37a2c…` |
 
 Bản `88aa6dc` là `79aad5a` cộng PR #134 đến #140. Quay về bản trước, sau khi được duyệt (dashboard không cần đổi):
