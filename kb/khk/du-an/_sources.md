@@ -2,15 +2,23 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 243 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 251 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 10811 | `2399df9acb8f` | `modules/tai-lieu.md` | current |
+| `README.md` | 17912 | `5e4c28b5fe69` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 96763 | `af216731b174` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 107868 | `bba7308200d2` | `modules/tai-lieu.md` | current |
+| `docs/anh/bat-tu.jpg` | 72766 | `a92ee8f22131` | `modules/tai-lieu.md` | current |
+| `docs/anh/dien-thoai.jpg` | 185819 | `429cc5064ba4` | `modules/tai-lieu.md` | current |
+| `docs/anh/lich.jpg` | 87765 | `dbaab5a2fce2` | `modules/tai-lieu.md` | current |
+| `docs/anh/phong-thuy.jpg` | 91062 | `e5d38e3698db` | `modules/tai-lieu.md` | current |
+| `docs/anh/trang-chu-sang.jpg` | 67729 | `97a319152cd5` | `modules/tai-lieu.md` | current |
+| `docs/anh/trang-chu-toi.jpg` | 70855 | `22fe1bb30650` | `modules/tai-lieu.md` | current |
+| `docs/anh/tu-vi.jpg` | 107248 | `35464b397401` | `modules/tai-lieu.md` | current |
+| `docs/anh/ve-khk.jpg` | 88080 | `9ab07920726e` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |

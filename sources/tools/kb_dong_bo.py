@@ -293,7 +293,7 @@ def page_tai_lieu(ctx: dict):
     src = ["README.md", "docs/", "CLAUDE.md", "migration_tools/verify_source.py"]
     fs = files_under(*src)
     L = head("Tài liệu dự án và cách kiểm", src, fs)
-    for p in [ROOT / "README.md"] + files_under("docs"):
+    for p in [ROOT / "README.md"] + [d for d in files_under("docs") if d.suffix.lower() == ".md"]:  # bỏ ảnh docs/anh/
         L += [f"## {first_title(p)} (`{rel(p)}`)", ""] + outline(p, levels=(2,), limit=30) + [""]
     L += ["## Kiểm trước khi merge", "", "Bốn bước trong `README.md`, mục \"Kiểm tra trước khi merge\". Bước 2 (pytest) có kiểm KB còn khớp repo."]
     return "modules/tai-lieu.md", "\n".join(L) + "\n", fs

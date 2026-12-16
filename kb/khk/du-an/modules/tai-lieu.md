@@ -2,19 +2,23 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 9 · Dấu nguồn: `236a55fb6bfd` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 17 · Dấu nguồn: `44b7b6c394fb` · State: current
 
-## Khảo Huyền Kinh — GitHub source tree (`README.md`)
+## README (`README.md`)
 
-- Skills (outside the sealed package) (`README.md:11`)
-- Web và API nhúng (`README.md:31`)
-- Sổ nguồn cổ thư (`README.md:41`)
-- Thẻ tri thức cổ thư (`README.md:47`)
-- Văn khấn (`README.md:51`)
-- Phong thủy (`README.md:55`)
-- KB dự án và bộ skill cho Claude Code (`README.md:61`)
-- Kiểm tra trước khi merge (thay cho CI) (`README.md:73`)
-- Giấy phép (`README.md:92`)
+- ✨ Dùng để làm gì (`README.md:21`)
+- 📸 Ảnh màn hình (`README.md:34`)
+- 📚 Con số (`README.md:51`)
+- 🧱 Kỹ thuật (`README.md:64`)
+- Skill cho Claude (ngoài gói niêm phong) (`README.md:72`)
+- Web và API nhúng (`README.md:92`)
+- Sổ nguồn cổ thư (`README.md:102`)
+- Thẻ tri thức cổ thư (`README.md:108`)
+- Văn khấn (`README.md:112`)
+- Phong thủy (`README.md:116`)
+- KB dự án và bộ skill cho Claude Code (`README.md:122`)
+- Kiểm tra trước khi merge (thay cho CI) (`README.md:134`)
+- Giấy phép (`README.md:153`)
 
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
