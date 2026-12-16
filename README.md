@@ -1,14 +1,75 @@
-# Khảo Huyền Kinh — GitHub source tree
+<div align="center">
 
-Private source-of-truth for **Khảo Huyền Kinh V0.26.0-RC1**.
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1e1b4b,55:4c2a85,100:c9a227&amp;height=190&amp;section=header&amp;text=Kh%E1%BA%A3o%20Huy%E1%BB%81n%20Kinh&amp;fontSize=46&amp;fontColor=ffffff&amp;fontAlignY=36&amp;desc=Tra%20x%C3%A9t%20%C4%91i%E1%BB%81u%20huy%E1%BB%81n%20di%E1%BB%87u%20theo%20s%C3%A1ch%20x%C6%B0a&amp;descSize=18&amp;descAlignY=58&amp;animation=fadeIn" width="100%" alt="Khảo Huyền Kinh · Tra xét điều huyền diệu theo sách xưa" />
 
-- Canonical package bytes live under `artifact/` and are preserved from the supplied A1 ZIP.
-- `migration_tools/verify_source.py` validates wrapper checksum coverage, Run42854 engine checksum, and RC release gates.
-- GitHub metadata / CI / Skill files live outside `artifact/` and therefore do not mutate the sealed package.
-- Huyền Cơ Giới is reference/router metadata only and is not required to boot this repo.
-- Default persona provider is `HOST_NATIVE`. Never fetch a private persona merely because KHK is selected.
+<img src="https://readme-typing-svg.demolab.com?font=Be+Vietnam+Pro&amp;weight=600&amp;size=21&amp;pause=1300&amp;color=B8892B&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=102+b%E1%BB%99+c%E1%BB%95+th%C6%B0+%C4%91%C3%A3+%C4%91%E1%BB%8Dc%2C+6%2C2+tri%E1%BB%87u+ch%E1%BB%AF+H%C3%A1n;62.381+c%C3%A2u+tr%C3%ADch%2C+99%2C83%25+kh%E1%BB%9Bp+t%E1%BB%ABng+ch%E1%BB%AF+b%E1%BA%A3n+g%E1%BB%91c;M%E1%BB%97i+ph%C3%A9p+t%C3%ADnh+ghi+r%C3%B5+s%C3%A1ch+n%C3%A0o%2C+quy%E1%BB%83n+n%C3%A0o" alt="102 bộ cổ thư đã đọc; 62.381 câu trích khớp bản gốc; mỗi phép tính ghi rõ sách nào, quyển nào" />
 
-## Skills (outside the sealed package)
+Web tra cứu Tử Vi, Bát Tự, lịch âm, chọn ngày, phong thủy và văn khấn cho người Việt. Mỗi phép tính lấy từ nguyên văn cổ thư và ghi rõ sách nào, quyển nào. Viết bằng Python, chạy trên máy chủ nhà.
+
+[![Mở web](https://img.shields.io/badge/M%E1%BB%9F_web-qhome.cloud%2Fkhk-b8892b?style=for-the-badge)](https://qhome.cloud/khk/)
+[![Python](https://img.shields.io/badge/Python-th%C6%B0_vi%E1%BB%87n_chu%E1%BA%A9n-3b2a6b?style=for-the-badge&logo=python&logoColor=white)](#web-và-api-nhúng)
+[![Cổ thư](https://img.shields.io/badge/C%E1%BB%95_th%C6%B0-102%2F136_b%E1%BB%99_%C4%91%C3%A3_%C4%91%E1%BB%8Dc-7a4b12?style=for-the-badge)](#-con-số)
+[![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y_ph%C3%A9p-Apache_2.0-555?style=for-the-badge)](LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/anh/trang-chu-sang.jpg" />
+  <img src="docs/anh/trang-chu-toi.jpg" width="88%" alt="Trang chủ Khảo Huyền Kinh: logo bát quái, tên 考玄經 và sáu lối vào" />
+</picture>
+
+</div>
+
+## ✨ Dùng để làm gì
+
+| | |
+|---|---|
+| 🌌 **Xem lá số** | Nhập ngày giờ sinh một lần, xem cả lá số Tử Vi 12 cung (độ sáng sao, tứ hóa năm sinh và lưu niên, đại hạn), tứ trụ Bát Tự (thập thần, tàng can, đại vận, thần sát), hướng nhà hợp tuổi và Sổ vận mệnh. Mỗi lá số có phần "Cách đọc" và "Đọc theo thứ tự" chỉ từng bước. |
+| 📅 **Lịch và chọn ngày** | Lịch vạn niên dạng tháng: âm lịch, can chi, tiết khí, trực, sao, giờ hoàng đạo, tuổi xung, thần sát của từng ngày. Chọn ngày cho 93 việc (cưới hỏi, làm nhà, khai trương...) theo Khâm Định Hiệp Kỷ Biện Phương Thư. Tiết khí tính từ lịch thiên văn JPL DE440s. |
+| 🧭 **Phong thủy** | Năm bước từ người ở tới kết luận: vòng la bàn 24 sơn, Bát Trạch theo Dương Trạch Thập Thư, phi tinh Huyền Không theo Thẩm Thị Huyền Không Học, thế đất và thế nước, Thước Lỗ Ban, cách sửa khi nhà không hợp hướng. So được 2 đến 3 căn khi đang chọn nhà, có cả nhà đất và chung cư. Không chấm điểm nhà. |
+| ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số cho việc đang hỏi; mục Công cụ khác có Lục Hào, Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
+| 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, từ Tết, giỗ tới nhập trạch, khai trương; tự điền ngày âm và can chi, tải ra file .md hoặc in. |
+| 📖 **Tra nghĩa tại chỗ** | Từ điển 513 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
+| 🔍 **Rõ nguồn** | 45 điểm tính đã đối chiếu nhiều sách; chỗ sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào, vì sao. Trang chỉ lập bảng và giải nghĩa, không phán tương lai. |
+| 📱 **Dễ dùng** | Chạy tốt trên điện thoại; nút riêng cho Sáng, Tối, Tự động và ba cỡ chữ. Ngày sinh chỉ nhớ trên máy người dùng, máy chủ không ghi lại. Kết quả xuất được ra Markdown kèm hình Mermaid. |
+
+## 📸 Ảnh màn hình
+
+<table>
+<tr>
+<td width="50%"><img src="docs/anh/tu-vi.jpg" alt="Lá số Tử Vi 12 cung"><br><sub><b>Lá số Tử Vi</b>: 12 cung, độ sáng sao, nhãn Lộc Quyền Khoa Kỵ năm sinh và năm đang xem; chạm một ô để đọc giải thích.</sub></td>
+<td width="50%"><img src="docs/anh/bat-tu.jpg" alt="Tứ trụ Bát Tự"><br><sub><b>Bát Tự</b>: bốn trụ, ngũ hành tô màu, thập thần, tàng can, vòng trường sinh.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/anh/lich.jpg" alt="Lịch vạn niên tháng 12/2026"><br><sub><b>Lịch vạn niên</b>: ngày hoàng đạo, tiết khí, ngày kỵ dân gian đánh dấu ngay trên lịch; chạm một ngày để xem chi tiết.</sub></td>
+<td width="50%"><img src="docs/anh/phong-thuy.jpg" alt="Phong thủy: la bàn 24 sơn và kết luận"><br><sub><b>Phong thủy</b>: kéo la bàn theo độ đo được, thẻ Kết luận tóm tắt căn nhà theo từng sách.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/anh/ve-khk.jpg" alt="Trang Về KHK: số sách đã đọc và thư tịch"><br><sub><b>Về KHK</b>: số sách đã đọc, nguyên tắc làm việc, thư tịch 136 bộ có trạng thái từng bộ.</sub></td>
+<td width="50%" align="center"><img src="docs/anh/dien-thoai.jpg" alt="Trang chủ, lá số và lịch trên điện thoại"><br><sub><b>Trên điện thoại</b>: thanh lối tắt ở đáy màn hình, chữ to, chạm là ra nghĩa.</sub></td>
+</tr>
+</table>
+
+## 📚 Con số
+
+| Thư tịch | Đã đọc | Chữ Hán đã đọc | Câu trích nguyên văn | Điểm đối chiếu |
+|:---:|:---:|:---:|:---:|:---:|
+| **136 bộ** | **102 bộ** (80 đọc hết, 22 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **45** |
+
+Kèm theo: 165 thẻ lời sách có bản dịch Việt, 513 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
+
+> [!NOTE]
+> Khảo Huyền Kinh là công cụ tra cứu cá nhân, chỉ để tham khảo. Trang kể lại điều sách cổ viết, không thay cho lời khuyên chuyên môn về sức khỏe, pháp lý, tài chính hay kết cấu nhà.
+
+---
+
+## 🧱 Kỹ thuật
+
+Phần dưới dành cho người vận hành và phát triển. Nguồn gốc của KHK là gói **Khảo Huyền Kinh V0.26.0-RC1**:
+
+- Gói gốc nằm nguyên trong `artifact/`, giữ đúng từng byte của bản ZIP A1. `migration_tools/verify_source.py` kiểm checksum của gói, của engine Run42854 và các cổng phát hành RC.
+- Skill, web, sổ nguồn và cấu hình GitHub nằm ngoài `artifact/`, nên không làm đổi gói đã niêm phong.
+- Huyền Cơ Giới chỉ là siêu dữ liệu tham chiếu, không cần để chạy repo này. Persona mặc định là `HOST_NATIVE`; không tải persona riêng chỉ vì chọn KHK.
+
+## Skill cho Claude (ngoài gói niêm phong)
 
 | Skill | Purpose |
 |---|---|
@@ -46,7 +107,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 ## Thẻ tri thức cổ thư
 
-`knowledge/cards.yaml`: 59 đoạn nguyên văn ngắn (Toàn Thư, Uyên Hải Tử Bình, Trích Thiên Tủy và bốn bộ Bát Tự khác) kèm bản dịch Việt chưa hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
+`knowledge/cards.yaml`: 165 đoạn nguyên văn ngắn (32 thẻ Tử Vi, 27 thẻ Bát Tự, 106 thẻ điều hậu theo Cùng Thông Bảo Giám) kèm bản dịch Việt đã rà ba lượt nhưng chưa có người hiệu đính, tra bằng `python knowledge/tools/cards.py --key <sao hoặc thập thần>`. Xem `knowledge/README.md`.
 
 ## Văn khấn
 
@@ -60,7 +121,7 @@ Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của K
 
 ## KB dự án và bộ skill cho Claude Code
 
-`.claude/` chứa ba gói skill của bộ Q Kit (repo `mquan1192/ai-skills`, tên cũ ai-skills) bản 3.0.1, cài kiểu thư mục: `q-kb` (skill `kb-search`, `kb-update`, `kb-index`; engine ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `q-write` (skill `writing-style-check`, `digest`, `write-translate`, `write-mail`, `write-glossary`, `write-report`, `write-present`; hook nhắc ở `.writing-style/engine/`) và `q-design` (skill `design-web`, `design-print`, `design-deck`, `design-diagram`, `design-chart`, `design-extract`). Các gói `q-core`, `q-review`, `q-code` và bốn gói tùy chọn chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install q-review@qkit` và tương tự. Gói quy trình `q-flow` không cài.
+`.claude/` chứa ba gói skill của bộ Q Kit (repo `mquan1192/ai-skills`, tên cũ ai-skills) bản 3.1.0, cài kiểu thư mục: `q-kb` (skill `kb-search`, `kb-update`, `kb-index`; engine ở `.qkb/engine/`, tìm toàn văn bằng SQLite FTS5), `q-write` (skill `writing-style-check`, `digest`, `write-translate`, `write-mail`, `write-glossary`, `write-report`, `write-present`; hook nhắc ở `.writing-style/engine/`) và `q-design` (skill `design-web`, `design-print`, `design-deck`, `design-diagram`, `design-chart`, `design-extract`, `design-liquid-glass`). Các gói `q-core`, `q-review`, `q-code` và bốn gói tùy chọn chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install q-review@qkit` và tương tự. Gói quy trình `q-flow` không cài.
 
 - `kb/khk/du-an/`: KB của toàn dự án. `INDEX.md`, `_sources.md`, `modules/*.md` sinh tự động từ repo; `notes.md` và `topics/*.md` viết tay.
 - Mỗi PR có sửa skill, sổ nguồn, thẻ, văn khấn, phong thủy, web hoặc tài liệu: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit `kb/`. Test `sources/tests/test_kb_dong_bo.py` (nằm trong bước 2 dưới đây) đỏ khi KB lệch với repo.
