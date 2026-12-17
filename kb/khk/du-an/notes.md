@@ -9,6 +9,7 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 ## Quyết định (mới nhất ở trên)
 
+- 2026-12-17 · Chủ dự án đổi tên hiển thị thành QMystic cho đồng bộ với QHome, QKit; đổi nhẹ, vẫn giữ Khảo Huyền Kinh làm phụ đề và giữ chữ KHK trong lời giải. Tên repo, đường dẫn `qhome.cloud/khk/`, biến `KHK_*` giữ nguyên. Logo giữ bát quái và âm dương, đổi sang nét kim loại vàng bạc của QHome, thêm vòng và đuôi chữ Q (sinh bằng `web/tools/logo_qmystic.py`, PNG bằng `web/tools/logo_png.js`).
 - 2026-12-11 · Chủ dự án dặn cài bộ skill mới từ repo ai-skills rồi audit lại. Chốt: lên ai-skills 2.3.1 kiểu cài thư mục cho `kb`, `writing-style`, `design`; tên skill đổi: `kb-engine` thành `kb-index`, `writing-style` thành `writing-style-check`; thêm `design-diagram`, `design-chart`. `flow` không cài; `review`, `code` chỉ có dạng plugin.
 - 2026-12-11 · Kỳ Môn: chủ dự án chọn dựng phép siêu thần, tiếp khí, đặt nhuận theo đa số sách (OPEN-001). Mặc định đổi từ sách bổ sang siêu tiếp; sách bổ là dị bản, in kèm khi khác cục. Ngưỡng đặt nhuận cách 8 ngày lịch là lựa chọn của KHK theo ví dụ 丙戌年 của 遁甲演義, ngưỡng 9 và 10 là dị bản. Chi tiết: `docs/KIEM_CHUNG.md`, `docs/DOI_CHIEU_SACH.md` mục km_sieu_than.
 - 2026-11-30 · Chủ dự án duyệt sửa lệch trái, chồng cụm ngày và nút trên desktop, làm mượt chuyển trang toàn KHK, đồng bộ KB và đẩy nhánh cho các phiên khác kiểm. Phạm vi kiểm và lệnh tái hiện ghi trong `web/README.md`, kết quả bàn giao trong `docs/TRANG_THAI.md`.

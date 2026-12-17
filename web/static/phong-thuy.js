@@ -1265,7 +1265,7 @@ function ptMd() {
       L.push(row(b.x[0]), `|${b.x[0].map(() => " --- ").join("|")}|`, ...b.x.slice(1).map(row), "");
     }
   }
-  L.push("", "---", "", "*Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu. File này do người xem tự tải về; máy chủ không lưu dữ liệu.*", "");
+  L.push("", "---", "", "*QMystic · Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu. File này do người xem tự tải về; máy chủ không lưu dữ liệu.*", "");
   return L.join("\n");
 }
 
@@ -1296,7 +1296,7 @@ function ptPrint() {
         h("tbody", {}, ...b.x.slice(1).map((r) => h("tr", {}, h("th", {}, r[0]), ...r.slice(1).map((c) => h("td", {}, c)))))));
     } else sheet.append(h(b.t, {}, b.x));
   }
-  sheet.append(h("p", { class: "pt-print-foot" }, "Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu."));
+  sheet.append(h("p", { class: "pt-print-foot" }, "QMystic · Khảo Huyền Kinh. Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu."));
   for (const old of document.querySelectorAll(".pt-print")) old.remove();
   const done = () => { sheet.remove(); document.body.classList.remove("pt-printing"); window.removeEventListener("afterprint", done); };
   document.body.append(sheet);

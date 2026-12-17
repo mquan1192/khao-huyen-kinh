@@ -20,6 +20,15 @@ def test_logo_va_favicon():
     assert ".seal" not in read("style.css") and ".seal" not in read("fx.css")
 
 
+def test_ten_qmystic():
+    """17/12/2026: tên hiển thị đổi thành QMystic, vẫn giữ Khảo Huyền Kinh làm phụ đề."""
+    html = read("index.html")
+    assert "<title>QMystic · Khảo Huyền Kinh</title>" in html and "<strong>QMystic</strong>" in html
+    assert "Về QMystic" in read("app-main.js") and "Hôm nay theo QMystic" in read("hom-nay.html")
+    ring = read("yinyang.svg")
+    assert 'aria-label="QMystic"' in ring and "#F6C552" in ring and ring.count('rotate(') == 8
+
+
 def test_ten_khao_huyen_kinh():
     html = read("index.html")
     assert [m for m in re.findall(r'<b lang="zh">(.)</b>', html)] == ["考", "玄", "經"]

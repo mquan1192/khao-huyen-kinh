@@ -14,7 +14,7 @@
   if (me.dataset.token) src.searchParams.set("token", me.dataset.token);
   var frame = document.createElement("iframe");
   frame.src = src.toString();
-  frame.title = "Khảo Huyền Kinh";
+  frame.title = "QMystic · Khảo Huyền Kinh";
   frame.loading = "lazy";
   frame.style.cssText = "width:100%;border:0;display:block;height:" + (parseInt(me.dataset.height, 10) || 900) + "px";
   me.parentNode.insertBefore(frame, me.nextSibling);

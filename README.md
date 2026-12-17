@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1e1b4b,55:4c2a85,100:c9a227&amp;height=190&amp;section=header&amp;text=Kh%E1%BA%A3o%20Huy%E1%BB%81n%20Kinh&amp;fontSize=46&amp;fontColor=ffffff&amp;fontAlignY=36&amp;desc=Tra%20x%C3%A9t%20%C4%91i%E1%BB%81u%20huy%E1%BB%81n%20di%E1%BB%87u%20theo%20s%C3%A1ch%20x%C6%B0a&amp;descSize=18&amp;descAlignY=58&amp;animation=fadeIn" width="100%" alt="Khảo Huyền Kinh · Tra xét điều huyền diệu theo sách xưa" />
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1e1b4b,55:4c2a85,100:c9a227&amp;height=190&amp;section=header&amp;text=QMystic&amp;fontSize=52&amp;fontColor=ffffff&amp;fontAlignY=36&amp;desc=Kh%E1%BA%A3o%20Huy%E1%BB%81n%20Kinh%20%C2%B7%20Tra%20x%C3%A9t%20%C4%91i%E1%BB%81u%20huy%E1%BB%81n%20di%E1%BB%87u%20theo%20s%C3%A1ch%20x%C6%B0a&amp;descSize=18&amp;descAlignY=58&amp;animation=fadeIn" width="100%" alt="QMystic · Khảo Huyền Kinh · Tra xét điều huyền diệu theo sách xưa" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Be+Vietnam+Pro&amp;weight=600&amp;size=21&amp;pause=1300&amp;color=B8892B&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=102+b%E1%BB%99+c%E1%BB%95+th%C6%B0+%C4%91%C3%A3+%C4%91%E1%BB%8Dc%2C+6%2C2+tri%E1%BB%87u+ch%E1%BB%AF+H%C3%A1n;62.381+c%C3%A2u+tr%C3%ADch%2C+99%2C83%25+kh%E1%BB%9Bp+t%E1%BB%ABng+ch%E1%BB%AF+b%E1%BA%A3n+g%E1%BB%91c;M%E1%BB%97i+ph%C3%A9p+t%C3%ADnh+ghi+r%C3%B5+s%C3%A1ch+n%C3%A0o%2C+quy%E1%BB%83n+n%C3%A0o" alt="102 bộ cổ thư đã đọc; 62.381 câu trích khớp bản gốc; mỗi phép tính ghi rõ sách nào, quyển nào" />
 
-Web tra cứu Tử Vi, Bát Tự, lịch âm, chọn ngày, phong thủy và văn khấn cho người Việt. Mỗi phép tính lấy từ nguyên văn cổ thư và ghi rõ sách nào, quyển nào. Viết bằng Python, chạy trên máy chủ nhà.
+**QMystic** (tên cũ Khảo Huyền Kinh, KHK) là web tra cứu Tử Vi, Bát Tự, lịch âm, chọn ngày, phong thủy và văn khấn cho người Việt. Mỗi phép tính lấy từ nguyên văn cổ thư và ghi rõ sách nào, quyển nào. Viết bằng Python, chạy trên máy chủ nhà.
 
 [![Mở web](https://img.shields.io/badge/M%E1%BB%9F_web-qhome.cloud%2Fkhk-b8892b?style=for-the-badge)](https://qhome.cloud/khk/)
 [![Python](https://img.shields.io/badge/Python-th%C6%B0_vi%E1%BB%87n_chu%E1%BA%A9n-3b2a6b?style=for-the-badge&logo=python&logoColor=white)](#web-và-api-nhúng)
