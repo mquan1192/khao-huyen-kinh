@@ -165,7 +165,7 @@ Tổng 253 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/app-core.js` | 8490 | `d99610d47eb7` | `modules/web-api.md` | current |
 | `web/static/app-form.js` | 11827 | `23dc0c1f8f8d` | `modules/web-api.md` | current |
 | `web/static/app-laso.js` | 7919 | `cfe3d540f306` | `modules/web-api.md` | current |
-| `web/static/app-main.js` | 22774 | `46f5a814cfd5` | `modules/web-api.md` | current |
+| `web/static/app-main.js` | 22775 | `003b804e8927` | `modules/web-api.md` | current |
 | `web/static/app-render.js` | 25718 | `5cb2da9220a4` | `modules/web-api.md` | current |
 | `web/static/app.js` | 657 | `3d9b7be38316` | `modules/web-api.md` | current |
 | `web/static/apple-touch-icon.png` | 57195 | `8e8e3a2aa561` | `modules/web-api.md` | current |

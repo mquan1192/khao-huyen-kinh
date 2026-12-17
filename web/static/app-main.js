@@ -161,7 +161,7 @@ function route() {
   // U-08: tiêu đề tab theo trang đang mở (lịch sử, dấu trang, trình đọc màn hình phân biệt được các trang).
   queueMicrotask(() => {
     const t = key ? ($("mon-title").textContent || "").trim() : "";
-    document.title = !t ? "QMystic · Khảo Huyền Kinh" : t.includes("QMystic") ? t : `${t} · QMystic`;
+    document.title = t ? (t.includes("QMystic") ? t : `${t} · QMystic`) : "QMystic · Khảo Huyền Kinh";
   });
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;
