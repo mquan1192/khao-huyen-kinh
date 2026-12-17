@@ -62,14 +62,56 @@ def trigrams():
     return "".join(out)
 
 
-def tail():
-    (x0, y0), (x1, y1) = pt(30, TAIL_DEG), pt(66.5, TAIL_DEG)
+def tail(r0=30, r1=66.5):
+    (x0, y0), (x1, y1) = pt(r0, TAIL_DEG), pt(r1, TAIL_DEG)
     return x0, y0, x1, y1
 
 
-def ring_svg(nho=False):
+def metal_ring(r, w, segs=True):
+    """Vòng vàng kiểu QHome: thân vàng, viền sáng trong, viền tối ngoài; segs=True thì có chỗ hở chữ Q."""
+    d = (lambda rr: ring_segments(rr)) if segs else (lambda rr: f"M{C - rr} {C}a{rr} {rr} 0 1 0 {2 * rr} 0a{rr} {rr} 0 1 0 {-2 * rr} 0")
+    return (f'<path d="{d(r)}" fill="none" stroke="url(#gd)" stroke-width="{w}"/>'
+            f'<path d="{d(r - w * .38)}" fill="none" stroke="url(#hi)" stroke-width="{w * .18:.2f}"/>'
+            f'<path d="{d(r + w * .47)}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>')
+
+
+def metal_tail(r0, r1, w=6.6):
+    x0, y0, x1, y1 = tail(r0, r1)
+    return (f'<line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" stroke="url(#tl)" stroke-width="{w}"/>'
+            f'<line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" stroke="#fff" stroke-opacity=".45" stroke-width=".9" transform="translate(-1.5 -.6)"/>')
+
+
+# Ba kiểu nét chữ Q (MAU):
+#   vong-trong: vòng Q quanh âm dương, đuôi chéo ra góc dưới phải.
+#   vong-ngoai: vòng Q lớn chạy quanh cả tám quẻ, đuôi cắt qua vòng ra góc; vòng nhỏ quanh âm dương giữ liền.
+#   vong-o:      như vong-ngoai nhưng bỏ đuôi, vòng lớn hở hai chỗ như vòng QHome (chọn 17/12/2026).
+#   vong-o-lien: vòng lớn liền, không hở.
+#   bao-que:    vòng Q quanh âm dương, đuôi thành khung bo góc bao trọn quẻ Càn (dưới phải).
+MAU = "vong-o"
+
+
+def q_part(mau):
+    if mau == "vong-ngoai":
+        return metal_ring(35.5, 2.2, segs=False) + metal_ring(56.6, 3.2) + metal_tail(47, 66.5, 5.6)
+    if mau == "vong-o":
+        return metal_ring(35.5, 2.2, segs=False) + metal_ring(56.6, 3.2)
+    if mau == "vong-o-lien":
+        return metal_ring(35.5, 2.2, segs=False) + metal_ring(56.6, 3.2, segs=False)
+    if mau == "bao-que":
+        khung = ('<g transform="rotate(135 64 64)">'
+                 '<rect x="51.4" y="6.4" width="25.2" height="31" rx="4.5" fill="none" stroke="url(#gd)" stroke-width="2.6"/>'
+                 '<rect x="52.4" y="7.4" width="23.2" height="29" rx="3.8" fill="none" stroke="url(#hi)" stroke-width=".5" opacity=".7"/></g>')
+        return metal_ring(35.5, 5) + khung
+    return metal_ring(35.5, 5) + metal_tail(30, 66.5)
+
+
+def ring_svg(nho=False, mau=None):
+    mau = mau or MAU
     x0, y0, x1, y1 = tail()
-    r = 35.5
+    rim_w, rim_in = (3.2, 1.6) if mau == "vong-trong" else (2.2, 1.1)
+    que = trigrams()
+    if mau.startswith("vong-") and mau != "vong-trong":
+        que = f'<g transform="translate(64 64) scale(.92) translate(-64 -64)">{que}</g>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="QMystic">
   <defs>
     <linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="120" y2="120">{GOLD}</linearGradient>
@@ -82,17 +124,11 @@ def ring_svg(nho=False):
   </defs>
   <polygon points="{octagon(0)}" fill="url(#fd)"/>
   <polygon points="{octagon(0)}" fill="url(#gl)" clip-path="url(#oc)"/>
-  <polygon points="{octagon(1.6)}" fill="none" stroke="url(#gd)" stroke-width="3.2" stroke-linejoin="round"/>
+  <polygon points="{octagon(rim_in)}" fill="none" stroke="url(#gd)" stroke-width="{rim_w}" stroke-linejoin="round"/>
   <polygon points="{octagon(0.6)}" fill="none" stroke="url(#hi)" stroke-width=".8" stroke-linejoin="round"/>
-  <polygon points="{octagon(5.2)}" fill="none" stroke="#F6C552" stroke-opacity=".22" stroke-width=".8" stroke-linejoin="round"/>
-  {"" if nho else f'<g fill="url(#gd)" filter="url(#sd)">{trigrams()}</g>'}
-  <g filter="url(#sd)">
-    <path d="{ring_segments(r)}" fill="none" stroke="url(#gd)" stroke-width="5"/>
-    <path d="{ring_segments(r - 1.9)}" fill="none" stroke="url(#hi)" stroke-width=".9"/>
-    <path d="{ring_segments(r + 2.35)}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>
-    <line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" stroke="url(#tl)" stroke-width="6.6"/>
-    <line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" stroke="#fff" stroke-opacity=".45" stroke-width=".9" transform="translate(-1.5 -.6)"/>
-  </g>
+  {"" if mau != "vong-trong" else f'<polygon points="{octagon(5.2)}" fill="none" stroke="#F6C552" stroke-opacity=".22" stroke-width=".8" stroke-linejoin="round"/>'}
+  {"" if nho else f'<g fill="url(#gd)" filter="url(#sd)">{que}</g>'}
+  <g filter="url(#sd)">{q_part(mau)}</g>
 </svg>
 '''
 
@@ -117,6 +153,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--nho":
         # Bản 16 px cho favicon: bỏ tám quẻ (nhỏ quá thành nhòe), giữ vành, vòng Q và âm dương.
         Path(sys.argv[2]).write_text(ring_svg(nho=True), encoding="utf-8")
+        raise SystemExit(0)
+    if len(sys.argv) > 2 and sys.argv[1] == "--mau":
+        # Xem thử một kiểu: --mau <kiểu> <thư mục ra>, ghi <kiểu>.svg, không đụng web/static.
+        Path(sys.argv[3], sys.argv[2] + ".svg").write_text(ring_svg(mau=sys.argv[2]), encoding="utf-8")
         raise SystemExit(0)
     (STATIC / "yinyang.svg").write_text(ring_svg(), encoding="utf-8")
     (STATIC / "am-duong.svg").write_text(core_svg(), encoding="utf-8")

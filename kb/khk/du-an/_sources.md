@@ -168,7 +168,7 @@ Tổng 253 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/app-main.js` | 22775 | `003b804e8927` | `modules/web-api.md` | current |
 | `web/static/app-render.js` | 25718 | `5cb2da9220a4` | `modules/web-api.md` | current |
 | `web/static/app.js` | 657 | `3d9b7be38316` | `modules/web-api.md` | current |
-| `web/static/apple-touch-icon.png` | 57195 | `8e8e3a2aa561` | `modules/web-api.md` | current |
+| `web/static/apple-touch-icon.png` | 60340 | `94130613bd66` | `modules/web-api.md` | current |
 | `web/static/assets/brand/favicon-180.png` | 35288 | `ed9d5b719764` | `modules/web-api.md` | current |
 | `web/static/assets/brand/pwa-192.png` | 44971 | `94f4e09c14c6` | `modules/web-api.md` | current |
 | `web/static/assets/brand/pwa-512.png` | 247340 | `10592fed2aab` | `modules/web-api.md` | current |
@@ -188,9 +188,9 @@ Tổng 253 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/chuyen-canh.css` | 8441 | `8efe38f37569` | `modules/web-api.md` | current |
 | `web/static/chuyen-canh.js` | 8203 | `c37e2276428f` | `modules/web-api.md` | current |
 | `web/static/embed.js` | 1377 | `717122d9cddb` | `modules/web-api.md` | current |
-| `web/static/favicon-16.png` | 913 | `9b77e85ad859` | `modules/web-api.md` | current |
-| `web/static/favicon-32.png` | 2978 | `a50c8ee90ca0` | `modules/web-api.md` | current |
-| `web/static/favicon-48.png` | 5896 | `c829de69b4b5` | `modules/web-api.md` | current |
+| `web/static/favicon-16.png` | 942 | `5c0a629660d0` | `modules/web-api.md` | current |
+| `web/static/favicon-32.png` | 2983 | `02009dfffa9f` | `modules/web-api.md` | current |
+| `web/static/favicon-48.png` | 6016 | `e787a029cc3b` | `modules/web-api.md` | current |
 | `web/static/fonts.css` | 2285 | `3001a8cb84cd` | `modules/web-api.md` | current |
 | `web/static/fonts/OFL-Lexend.txt` | 4436 | `5da8505887d0` | `modules/web-api.md` | current |
 | `web/static/fonts/OFL-NotoSerif.txt` | 4396 | `cee9892f9f0c` | `modules/web-api.md` | current |
@@ -228,7 +228,7 @@ Tổng 253 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/wide.css` | 2417 | `3a8ed37d6730` | `modules/web-api.md` | current |
 | `web/static/xuat-md.css` | 683 | `2e636240457d` | `modules/web-api.md` | current |
 | `web/static/xuat-md.js` | 2320 | `b816166fc538` | `modules/web-api.md` | current |
-| `web/static/yinyang.svg` | 5520 | `caf022304ad3` | `modules/web-api.md` | current |
+| `web/static/yinyang.svg` | 5535 | `eb37cbfec577` | `modules/web-api.md` | current |
 | `web/tests/_js.py` | 740 | `4f402fa96778` | `modules/web-api.md` | current |
 | `web/tests/browser_layout.cjs` | 12472 | `363c17826e23` | `modules/web-api.md` | current |
 | `web/tests/browser_smoke.cjs` | 3437 | `f9f81d07b089` | `modules/web-api.md` | current |
@@ -255,7 +255,7 @@ Tổng 253 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_xuat_md.py` | 7254 | `ecde987896c2` | `modules/web-api.md` | current |
 | `web/tools/gen_nguon.py` | 6136 | `f56a03553574` | `modules/web-api.md` | current |
 | `web/tools/logo_png.js` | 2336 | `0769e2746a60` | `modules/web-api.md` | current |
-| `web/tools/logo_qmystic.py` | 6687 | `0f71ebbd649b` | `modules/web-api.md` | current |
+| `web/tools/logo_qmystic.py` | 9053 | `3c83a90afcc8` | `modules/web-api.md` | current |
 | `web/van_khan_api.py` | 2359 | `14aef92760c8` | `modules/web-api.md` | current |
 | `web/xem_ngay.py` | 25513 | `8be03bef3552` | `modules/web-api.md` | current |
 | `web/xuat_md.py` | 24041 | `a0b9d02fd018` | `modules/web-api.md` | current |
