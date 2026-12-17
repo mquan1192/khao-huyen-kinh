@@ -35,7 +35,7 @@ const fail = (m) => { fails.push(m); console.log("FAIL " + m); };
       }, r);
       const tag = `${w}px ${theme} #${r || "trang-chu"}`;
       if (m.ovf > 0) fail(`${tag}: tràn ngang ${m.ovf}px`);
-      if (r && !/ · Khảo Huyền Kinh$/.test(m.title)) fail(`${tag}: tiêu đề tab "${m.title}"`);
+      if (r && !/(^Về QMystic| · QMystic)$/.test(m.title)) fail(`${tag}: tiêu đề tab "${m.title}"`);
       if (m.small.length) fail(`${tag}: nút nhỏ hơn 24px: ${m.small.slice(0, 4).join(", ")}`);
     }
     if (errs.length) fail(`${w}px: lỗi console: ${errs.slice(0, 3).join(" | ")}`);

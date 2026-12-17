@@ -50,7 +50,7 @@ function startApp(mon) {
   const nav = $("nav");
   // Menu chỉ giữ các mục dùng hằng ngày; các môn chuyên sâu nằm trong trang "Công cụ khác".
   nav.append(h("a", { href: "#", "data-key": "" }, "Trang chủ"), h("a", { href: "#la-so", "data-key": "la-so" }, "Xem lá số"), h("a", { href: "#chon-ngay", "data-key": "chon-ngay" }, "Chọn ngày"), h("a", { href: "#lich-van-nien", "data-key": "lich-van-nien" }, "Lịch"), h("a", { href: "#van-khan", "data-key": "van-khan" }, "Văn khấn"), h("a", { href: "#phong-thuy", "data-key": "phong-thuy" }, "Phong thủy"), h("a", { href: "#tu-dien", "data-key": "tu-dien" }, "Từ điển"),
-    h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"), h("a", { href: "#ve-khk", "data-key": "ve-khk" }, "Về KHK"));
+    h("a", { href: "#cong-cu", "data-key": "cong-cu" }, "Công cụ khác"), h("a", { href: "#ve-khk", "data-key": "ve-khk" }, "Về QMystic"));
   // Đổi trang êm (chuyen-canh.js): trang cũ mờ đi, trang mới hiện dần và trượt nhẹ vào; "giảm chuyển động" thì đổi ngay.
   window.addEventListener("hashchange", () => {
     const from = $("home").hidden ? $("panel").dataset.view : "";
@@ -161,7 +161,7 @@ function route() {
   // U-08: tiêu đề tab theo trang đang mở (lịch sử, dấu trang, trình đọc màn hình phân biệt được các trang).
   queueMicrotask(() => {
     const t = key ? ($("mon-title").textContent || "").trim() : "";
-    document.title = t ? `${t} · Khảo Huyền Kinh` : "Khảo Huyền Kinh";
+    document.title = t ? (t.includes("QMystic") ? t : `${t} · QMystic`) : "QMystic · Khảo Huyền Kinh";
   });
   $("form").hidden = false;
   $("home").hidden = true; $("panel").hidden = false;

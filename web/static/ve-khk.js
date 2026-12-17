@@ -84,8 +84,8 @@ function vkDraw(d) {
 function showVeKhk() {
   current = null;
   setNav("ve-khk");
-  $("mon-title").textContent = "Về Khảo Huyền Kinh";
-  $("mon-desc").textContent = "Không ai chứng minh được thuật số đúng hay sai. Vì vậy KHK chọn cách kiểm lại được: mỗi phép tính đều chỉ ra sách nào, quyển nào.";
+  $("mon-title").textContent = "Về QMystic";
+  $("mon-desc").textContent = "QMystic là tên mới của Khảo Huyền Kinh (KHK). Không ai chứng minh được thuật số đúng hay sai, vì vậy KHK chọn cách kiểm lại được: mỗi phép tính đều chỉ ra sách nào, quyển nào.";
   $("mon-glyph").textContent = "源";
   const form = $("form");
   form.classList.remove("done");
