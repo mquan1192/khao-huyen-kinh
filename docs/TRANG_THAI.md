@@ -2,6 +2,24 @@
 
 Cập nhật 16/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 
+## Đợt 17/12/2026 20:26: `824e833` lên máy chủ (QMystic)
+
+- Anh duyệt 17/12/2026 13:31 ("ok O1, merge, lên luôn") và duyệt đợt deploy chung QKit, QLaw, QMystic lúc tối ("Duyệt cả đợt"). Bản đưa lên là `main` @ `824e83391fd8c78e3e26296b8e110c8d7665afa6` (PR #154); giữa bản cũ và bản này còn #153, chỉ sửa `docs/TRANG_THAI.md`.
+  - Tên hiển thị đổi thành QMystic, giữ Khảo Huyền Kinh làm phụ đề: tab "QMystic · Khảo Huyền Kinh", đầu trang "QMystic", mục "Về QMystic", thẻ "Hôm nay theo QMystic". Đường dẫn `/khk/`, API, biến `KHK_*` không đổi.
+  - Logo mới bằng vàng bạc kim loại, vòng vàng lớn dáng chữ O hở hai chỗ quanh tám quẻ; favicon 16/32/48 và `apple-touch-icon` chụp lại. `yinyang.svg` mới để trống lõi; âm dương nằm riêng ở `am-duong.svg`.
+- Kiểm ở máy nhà trên `824e833` (worktree riêng): `verify_source` ok trước và sau; pytest 1808 passed, 4 skipped; `artifact/` sạch; repo 6505 tệp.
+- Lên máy chủ lúc 20:26:41: trước đó `/opt/khk/current` là `2a78e25`, `khk-web` active. Gói `git archive` sha256 `32feedeb…`, 6505 tệp, bằng `git ls-files`, đã `chmod -R go-w`. Mười hai tệp đổi ở `web/static` khớp mã băm với repo. Không đổi `web/server.py`, unit hay biến môi trường. Chỉ khởi động lại `khk-web`.
+- Kiểm sau khi chuyển: `khk-web` active, journal chỉ có dòng khởi động; `/api/health` 200 với `auth_required: false`.
+- Qua `https://qhome.cloud/khk/`, đường trong nhà và đường Cloudflare: `yinyang.svg`, `am-duong.svg`, `favicon-32.png` khớp repo (Cloudflare REVALIDATED). `index.html` khớp qua đường trong nhà; qua Cloudflare chỉ khác ở script phát hiện bot Cloudflare chèn trước `</body>`. Không xóa cache Cloudflare.
+- Trình duyệt Chromium, sáng và tối, 1440 và 390: tab "QMystic · Khảo Huyền Kinh", đầu trang "QMystic", logo có vòng vàng quanh tám quẻ, âm dương vẫn xoay, trang chủ vẫn có 考 玄 經, "Về QMystic" có câu "QMystic là tên mới của Khảo Huyền Kinh". Console không lỗi.
+- Trang nhà (`qhome-homepage` PR #99, #100, config `69cbb87`): ô "Tử Vi" thành "QMystic", chữ phụ "Khảo Huyền Kinh: lá số, chọn ngày", icon `yinyang.svg?v=qmystic`. Vì lõi `yinyang.svg` nay để trống, lớp `am-duong.svg` trên thẻ luôn hiện, chỉ xoay khi bật Hiệu ứng và rê chuột. Thẻ Lịch hiện "Hôm nay: mùng 9/11 · Hoàng đạo".
+- Chưa thử trên điện thoại thật, Safari, Firefox.
+- `/opt/khk/releases` có 4 bản (`88aa6dc`, `b8a0344`, `2a78e25`, `824e833`), không xóa bản nào. Bản quay về: `2a78e25`:
+
+```bash
+ln -sfn /opt/khk/releases/2a78e25ef27b881d37f82f76877f928a9bde2953 /opt/khk/current && systemctl restart khk-web
+```
+
 ## Đợt 16/12/2026 18:06: `2a78e25` lên máy chủ (kính lỏng)
 
 - Anh duyệt 16/12/2026 (chọn "Làm cả 3 chỗ" cho kính lỏng, "Merge, gộp deploy sau" cho PR #150; deploy gộp một lượt). Mã chạy là của PR #150 (`891338f`). Bản đưa lên là `main` @ `2a78e25ef27b881d37f82f76877f928a9bde2953`, gồm thêm #151 và #152, theo prompt duyệt lần hai. Hai PR này không đổi tệp máy chủ dùng: chỉ sửa tài liệu, ngày trong hai test, công cụ KB, thêm `LICENSE` và `NOTICE`. #147, #148 (tài liệu) và #149 (Q Kit 3.1.0) cũng không đổi mã chạy.
