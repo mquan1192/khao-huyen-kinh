@@ -119,7 +119,7 @@ def _van_menh_md_py():
 PY_ADAPTER = {"am-lich": _am_lich_py, "van-menh-md": _van_menh_md_py}
 
 
-def _nho_yaml(mod, ten: str = "_yaml") -> None:
+def _nho_yaml_mod(mod, ten: str = "_yaml") -> None:
     """Đọc mỗi tệp YAML một lần cho cả bộ ca (bản Python đọc lại ở mỗi lần gọi, rất chậm).
     Mỗi lần gọi vẫn nhận bản sao mới (qua JSON), như `yaml.safe_load`."""
     goc, nho = getattr(mod, ten), {}
@@ -157,7 +157,7 @@ def _api_web_py(ten_mo_dun: str, truoc=None):
 
 def _phong_thuy_py():
     api, chay = _api_web_py("phong_thuy_api")
-    _nho_yaml(api.PT)
+    _nho_yaml_mod(api.PT)
     return chay
 
 
@@ -181,7 +181,7 @@ def _van_khan_py():
         return payload
 
     api, chay = _api_web_py("van_khan_api", truoc)
-    _nho_yaml(api.VK)
+    _nho_yaml_mod(api.VK)
     return chay
 
 
