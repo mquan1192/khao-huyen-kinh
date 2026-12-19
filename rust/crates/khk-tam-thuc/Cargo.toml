@@ -1,0 +1,20 @@
+[package]
+name = "khk-tam-thuc"
+description = "Tam Thức KHK: Kỳ Môn Độn Giáp (siêu thần tiếp khí), Thái Ất 歲計, Thất Chính Tứ Dư"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2.workspace = true
+khk-lich.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+
+[lints]
+workspace = true

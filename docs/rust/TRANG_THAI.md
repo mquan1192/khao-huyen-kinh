@@ -12,7 +12,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R2 | Tử Vi (`khk-tu-vi`, `khk tu-vi`) | Xong | 3.694 ca: 3.693 khớp, 1 khác biệt đã biết | #160 |
 | R2 | Lục Hào, Mai Hoa (`khk-dich`, `khk luc-hao`, `khk mai-hoa`) | Xong | Lục Hào 6.527 ca: 6.525 khớp, 2 khác biệt đã biết; Mai Hoa 4.207 ca: 4.206 khớp, 1 khác biệt đã biết | #159 |
 | R2 | Trạch Nhật | Chưa | | |
-| R2 | Tam Thức | Chưa | | |
+| R2 | Tam Thức: Kỳ Môn, Thái Ất, Thất Chính (`khk-tam-thuc`, `khk tam-thuc`) | Xong | 4.971 ca: 4.970 khớp, 1 khác biệt đã biết | #160 |
 | R2 | Sổ vận mệnh | Chưa | | |
 | R2 | Phong thủy, văn khấn, thẻ cổ thư | Chưa | | |
 | R3 | Máy chủ `khk-web` | Chưa | | |
@@ -31,6 +31,7 @@ Trong container, 19/12/2026, bản build release:
 | Một lệnh `mai-hoa` (tiến trình mới, trung bình 10 lần) | 113 ms | 2,7 ms |
 | Một lệnh `bat-tu` (tiến trình mới, trung bình 10 lần) | 96,2 ms | 2,1 ms |
 | Một lệnh `tu-vi` (tiến trình mới, trung bình 10 lần) | 92,3 ms | 3,1 ms |
+| Một lệnh `tam-thuc` Kỳ Môn / Thái Ất / Thất Chính (tiến trình mới, trung bình 10 lần) | 124,8 / 71,1 / 326,8 ms | 1,9 / 1,4 / 25,4 ms |
 
 ## Cách chạy
 
