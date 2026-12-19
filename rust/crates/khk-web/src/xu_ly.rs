@@ -16,7 +16,9 @@ use tokio::sync::Semaphore;
 
 use crate::api::{self, ApiError, CLI_FAILED_MESSAGE, Loi, MAX_INPUT_BYTES};
 use crate::bo_dem::BoDem;
-use crate::cau_hinh::{CauHinh, doc_gio_thu, strip_py};
+#[cfg(feature = "test-hooks")]
+use crate::cau_hinh::doc_gio_thu;
+use crate::cau_hinh::{CauHinh, strip_py};
 use crate::ghep::{self, Chay, hom_nay, lich_ngay};
 use crate::ket_noi::KetNoi;
 use crate::phong_ve::{GioiHan, KhoaChung, KhoaSaiMa, ip_key};
@@ -267,8 +269,17 @@ impl<'a> YeuCau<'a> {
         &self.may.cfg
     }
 
-    /// "Bây giờ" (micro giây UTC): đồng hồ máy, hoặc đồng hồ thử khi `KHK_DEBUG_CLOCK=1`.
+    /// "Bây giờ" (micro giây UTC): đồng hồ máy, hoặc đồng hồ thử khi `KHK_DEBUG_CLOCK=1` (chỉ ở
+    /// bản build với tính năng `test-hooks`).
+    #[cfg_attr(
+        not(feature = "test-hooks"),
+        expect(
+            clippy::unused_self,
+            reason = "bản phát hành không đọc header đồng hồ thử của yêu cầu"
+        )
+    )]
     fn bay_gio(&self) -> i64 {
+        #[cfg(feature = "test-hooks")]
         if let Some(d) = &self.cfg().dong_ho_thu {
             if let Some(t) = self.header("x-khk-test-now").and_then(|s| doc_gio_thu(&s)) {
                 return t;
@@ -711,14 +722,20 @@ impl<'a> YeuCau<'a> {
         } else {
             duong_dan
         };
-        let Some(tep) = tinh::tim_tep(&self.cfg().thu_muc_tinh, duong_dan) else {
-            return Err(ApiError::new(404, "NOT_FOUND", "không có trang này").into());
+        let khong_co = || Loi::from(ApiError::new(404, "NOT_FOUND", "không có trang này"));
+        let (ten, than, etag) = if let Some(thu_muc) = &self.cfg().thu_muc_tinh {
+            let tep = tinh::tim_tep(thu_muc, duong_dan).ok_or_else(khong_co)?;
+            let ten = tep
+                .file_name()
+                .map_or_else(String::new, |t| t.to_string_lossy().into_owned());
+            let (than, etag) = self.may.tep.lay(&tep).map_err(|_| Loi::NoiBo("OSError"))?;
+            (ten, than, etag)
+        } else {
+            let t = tinh::tim_nhung(duong_dan).ok_or_else(khong_co)?;
+            let ten = t.ten.rsplit('/').next().unwrap_or(t.ten).to_owned();
+            (ten, Bytes::from_static(t.than), t.etag.to_owned())
         };
-        let ten = tep
-            .file_name()
-            .map_or_else(String::new, |t| t.to_string_lossy().into_owned());
         let ctype = tinh::content_type(&ten);
-        let (than, etag) = self.may.tep.lay(&tep).map_err(|_| Loi::NoiBo("OSError"))?;
         let mut them = vec![
             ("etag", etag.clone()),
             ("cache-control", "no-cache".to_owned()),

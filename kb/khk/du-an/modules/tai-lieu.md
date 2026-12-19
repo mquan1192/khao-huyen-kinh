@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 20 · Dấu nguồn: `9f0f392ec1a6` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 21 · Dấu nguồn: `fcd40e15e04c` · State: current
 
 ## README (`README.md`)
 
@@ -116,11 +116,21 @@
 
 - Máy chủ web (`docs/rust/KHAC_BIET.md:25`)
 
+## Phát hành và cài đặt `khk-web` (`docs/rust/PHAT_HANH.md`)
+
+- 1. Một bản phát hành gồm gì (`docs/rust/PHAT_HANH.md:7`)
+- 2. Ba job của workflow (`docs/rust/PHAT_HANH.md:23`)
+- 3. Việc chủ dự án cần làm một lần (`docs/rust/PHAT_HANH.md:37`)
+- 4. Cắt một bản phát hành (`docs/rust/PHAT_HANH.md:49`)
+- 5. Cài trên máy chủ (`docs/rust/PHAT_HANH.md:58`)
+- 6. Quay về bản trước (`docs/rust/PHAT_HANH.md:92`)
+- 7. Kiểm thử đã chạy (19/12/2026) (`docs/rust/PHAT_HANH.md:108`)
+
 ## Tiến độ chuyển KHK sang Rust (`docs/rust/TRANG_THAI.md`)
 
-- Số đo (`docs/rust/TRANG_THAI.md:23`)
-- Cách chạy (`docs/rust/TRANG_THAI.md:40`)
-- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:52`)
+- Số đo (`docs/rust/TRANG_THAI.md:24`)
+- Cách chạy (`docs/rust/TRANG_THAI.md:41`)
+- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:53`)
 
 ## Kiểm trước khi merge
 

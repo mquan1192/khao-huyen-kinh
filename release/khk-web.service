@@ -1,0 +1,59 @@
+# khk-web.service: systemd unit template for khk-web (docs/rust/PHAT_HANH.md).
+#
+# Install once, as root:
+#   useradd --system --no-create-home --shell /usr/sbin/nologin khk
+#   install -d -m 0750 -o root -g khk /etc/khk
+#   install -m 0640 -o root -g khk release/khk.env.example /etc/khk/khk.env   # then edit
+#   install -m 0644 release/khk-web.service /etc/systemd/system/khk-web.service
+#   systemctl daemon-reload && systemctl enable khk-web
+# release/install.sh then unpacks each release under /opt/khk/releases/,
+# points /opt/khk/current at it and restarts this unit.
+#
+# Inside an unprivileged container (LXC) without nesting, systemd may refuse
+# the sandbox lines below (status 226/NAMESPACE). Remove them one by one, then
+# `systemctl daemon-reload`.
+
+[Unit]
+Description=KHK (Khảo Huyền Kinh) web and API
+Documentation=https://github.com/mquan1192/khao-huyen-kinh/blob/main/docs/rust/PHAT_HANH.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=khk
+Group=khk
+EnvironmentFile=/etc/khk/khk.env
+ExecStart=/opt/khk/current/khk-web
+Restart=on-failure
+RestartSec=2
+# khk-web stops cleanly on SIGTERM (finishes the requests in flight).
+KillSignal=SIGTERM
+TimeoutStopSec=20
+UMask=0077
+
+# Sandbox: khk-web only reads its own binary and listens on TCP.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

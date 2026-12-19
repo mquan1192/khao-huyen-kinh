@@ -24,7 +24,7 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 
 ## Máy chủ web
 
-So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu cầu, so mã trạng thái, thân (JSON theo giá trị) và các header bảo mật, bộ đệm, CORS. Các khác biệt dưới đây là cố ý; `golden_web.py` tính riêng thành "khác biệt đã biết". Các đường dẫn theo giờ (`/api/hom-nay`, `/api/lich-ngay`, Văn khấn không kèm ngày) so bằng đồng hồ thử: bản Python chạy qua `rust/tools/may_chu_gio_thu.py`, bản Rust đặt `KHK_DEBUG_CLOCK=1`; cả hai lấy "bây giờ" từ header `X-KHK-Test-Now` rồi từ `KHK_TEST_NOW`. Khi chạy thật không đặt `KHK_DEBUG_CLOCK` thì bản Rust bỏ qua cả hai.
+So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu cầu, so mã trạng thái, thân (JSON theo giá trị) và các header bảo mật, bộ đệm, CORS. Các khác biệt dưới đây là cố ý; `golden_web.py` tính riêng thành "khác biệt đã biết". Các đường dẫn theo giờ (`/api/hom-nay`, `/api/lich-ngay`, Văn khấn không kèm ngày) so bằng đồng hồ thử: bản Python chạy qua `rust/tools/may_chu_gio_thu.py`, bản Rust build với tính năng cargo `test-hooks` và đặt `KHK_DEBUG_CLOCK=1`; cả hai lấy "bây giờ" từ header `X-KHK-Test-Now` rồi từ `KHK_TEST_NOW`. Bản phát hành không có `test-hooks` nên luôn bỏ qua cả hai (`PHAT_HANH.md`).
 
 | # | Trường hợp | Python | Rust | Lý do |
 |---|---|---|---|---|
