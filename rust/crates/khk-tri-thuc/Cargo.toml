@@ -1,0 +1,16 @@
+[package]
+name = "khk-tri-thuc"
+description = "Tri thức KHK: phong thủy (24 sơn, Huyền Không, Bát Trạch, Thước Lỗ Ban), văn khấn, thẻ cổ thư"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+khk-lich.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

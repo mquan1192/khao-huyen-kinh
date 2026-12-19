@@ -10,7 +10,8 @@ use khk_lich::thoi_gian::Moc;
 use serde_json::{Map, Value, json};
 
 use crate::dich_chung::{
-    LoiDich, chay_tho, dung, int_py, repr_py, so_json, str_py, strip_py, tinh_tu_tru,
+    LoiDich, chay_tho, chu, chu_loi, dung, int_py, noi_dung_ghi_chu, repr_py, so_json, str_py,
+    strip_py, tinh_tu_tru,
 };
 use crate::py;
 
@@ -409,6 +410,76 @@ fn build(raw: &Map<String, Value>) -> Result<Value, LoiDich> {
 /// Chạy một yêu cầu (`--input`, `--jsonl`).
 pub(crate) fn run_tho(dau_vao: Result<&str, String>) -> Value {
     chay_tho(SCHEMA, dau_vao, build)
+}
+
+/// `QI_VI` của Python.
+fn qi_vi(k: &str) -> String {
+    match k {
+        "盛" => "thịnh (盛)".into(),
+        "衰" => "suy (衰)".into(),
+        "NOT_LISTED" => "sách không xếp vào thịnh hay suy".into(),
+        x => x.into(),
+    }
+}
+
+/// Bản chữ của kết quả (`render_text` của `mai_hoa_cli.py`), không kể dòng xuống cuối do `print`.
+pub(crate) fn ve_chu(r: &Value) -> String {
+    if !dung(r.get("ok")) {
+        return chu_loi(r);
+    }
+    let (m, c, mu) = (&r["main"], &r["changed"], &r["mutual"]);
+    let mut out = vec![
+        format!("Hỏi: {}", chu(&r["question"])),
+        format!(
+            "Quẻ chủ {} ({}), động hào {} → quẻ biến {} ({}); hỗ {}{} ({})",
+            chu(&m["name"]),
+            chu(&m["name_vi"]),
+            chu(&r["moving_line"]),
+            chu(&c["name"]),
+            chu(&c["name_vi"]),
+            chu(&mu["upper"]["han"]),
+            chu(&mu["lower"]["han"]),
+            chu(&mu["name"]),
+        ),
+        format!(
+            "Thể: {} {} ({}); Dụng: {} {} ({})",
+            chu(&r["body"]["han"]),
+            chu(&r["body"]["vi"]),
+            chu(&r["body"]["element_vi"]),
+            chu(&r["use"]["han"]),
+            chu(&r["use"]["vi"]),
+            chu(&r["use"]["element_vi"]),
+        ),
+    ];
+    for (k, nhan) in [
+        ("use", "Dụng"),
+        ("mutual_upper", "Hỗ trên"),
+        ("mutual_lower", "Hỗ dưới"),
+        ("changed", "Biến"),
+    ] {
+        let x = &r["relations"][k];
+        out.push(format!(
+            "  {nhan}: {} → {}: {}",
+            chu(&x["trigram"]["han"]),
+            chu(&x["relation"]),
+            chu(&x["relation_vi"]),
+        ));
+    }
+    let s = &r["season"];
+    if dung(Some(s)) {
+        out.push(format!(
+            "Mùa: {}. Khí của quẻ Thể: {}",
+            chu(&s["season_vi"]),
+            qi_vi(&chu(&s["body_qi"])),
+        ));
+    }
+    if let Some(ws) = r["warnings"].as_array() {
+        for w in ws {
+            out.push(format!("Ghi chú: {}", noi_dung_ghi_chu(&chu(w))));
+        }
+    }
+    out.push(String::new());
+    out.join("\n")
 }
 
 #[cfg(test)]

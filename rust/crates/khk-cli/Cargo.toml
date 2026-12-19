@@ -18,6 +18,9 @@ khk-dich.workspace = true
 khk-bat-tu.workspace = true
 khk-tu-vi.workspace = true
 khk-tam-thuc.workspace = true
+khk-van-menh.workspace = true
+khk-tri-thuc.workspace = true
+khk-trach-nhat.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

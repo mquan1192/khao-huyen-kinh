@@ -1,0 +1,17 @@
+[package]
+name = "khk-trach-nhat"
+description = "Trạch Nhật KHK: chọn ngày giờ theo 欽定協紀辨方書 (chuỗi operator engine run 42854)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+khk-lich.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

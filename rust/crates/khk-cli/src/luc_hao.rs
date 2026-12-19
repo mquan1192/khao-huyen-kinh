@@ -1,5 +1,7 @@
 //! `khk luc-hao`: cùng hợp đồng với `skills/khk-luc-hao/scripts/luc_hao_cli.py`.
 
+use std::fmt::Write as _;
+
 use khk_dich::{
     BRANCHES, Hanh, Hao, LucThan, Que, branch_han, branch_hanh, branch_index, branch_vi, clash,
     combine, element_relation, hexagram, kin, label_vi, que_thuan, signal_vi, six_spirits,
@@ -8,7 +10,10 @@ use khk_dich::{
 use khk_lich::thoi_gian::Moc;
 use serde_json::{Map, Value, json};
 
-use crate::dich_chung::{LoiDich, chay_tho, dung, str_py, strip_py, tinh_tu_tru};
+use crate::dich_chung::{
+    LoiDich, chay_tho, chu, chu_loi, dem_phai, dong_ghi_chu, ds_chu, dung, hanh_vi, str_py,
+    strip_py, tinh_tu_tru,
+};
 use crate::py;
 
 const SCHEMA: &str = "KHK_LUC_HAO_CLI_V1";
@@ -448,6 +453,121 @@ fn build(raw: &Map<String, Value>) -> Result<Value, LoiDich> {
 /// Chạy một yêu cầu (`--input`, `--jsonl`).
 pub(crate) fn run_tho(dau_vao: Result<&str, String>) -> Value {
     chay_tho(SCHEMA, dau_vao, build)
+}
+
+/// `TAG_VI` của Python: nhãn hào biến kèm lời Việt.
+fn tag_vi(t: &str) -> String {
+    match t {
+        "回頭生" => "回頭生, quay lại sinh hào".into(),
+        "回頭克" => "回頭克, quay lại khắc hào".into(),
+        "回頭沖" => "回頭沖, quay lại xung hào".into(),
+        "化合" => "化合, hóa ra hợp với hào".into(),
+        x => x.into(),
+    }
+}
+
+/// Phần đầu bản chữ: câu hỏi, ngày tháng, quẻ chủ và quẻ biến.
+fn dau_chu(r: &Value) -> String {
+    let (main, doi, tg) = (&r["main"], &r["changed"], &r["time"]);
+    let mut head = format!(
+        "Hỏi: {}\nNgày {}, tháng {} (nguyệt kiến); tuần không {}\nQuẻ chủ: {} ({}), cung {} {}",
+        chu(&r["question"]),
+        chu(&tg["day_ganzhi"]),
+        chu(&tg["month_branch"]),
+        ds_chu(&tg["xunkong"]).concat(),
+        chu(&main["name"]),
+        chu(&main["name_vi"]),
+        chu(&main["palace"]),
+        chu(&main["stage_han"]),
+    );
+    if dung(Some(doi)) {
+        let _ = write!(
+            head,
+            " → quẻ biến: {} ({}), cung {} {}",
+            chu(&doi["name"]),
+            chu(&doi["name_vi"]),
+            chu(&doi["palace"]),
+            chu(&doi["stage_han"]),
+        );
+    } else {
+        head.push_str(" (tĩnh)");
+    }
+    head.push('\n');
+    head
+}
+
+/// Phần đổi của hào động: `→ nhãn (nhãn biến hoặc quan hệ)`.
+fn doi_chu(ct: &Value) -> String {
+    if !dung(Some(ct)) {
+        return String::new();
+    }
+    let tags: Vec<String> = ds_chu(&ct["tags"]).iter().map(|x| tag_vi(x)).collect();
+    let nhan = if tags.is_empty() {
+        chu(&ct["relation_vi"])
+    } else {
+        tags.join(", ")
+    };
+    format!(" → {} ({nhan})", chu(&ct["label_vi"]))
+}
+
+/// Một dòng hào của quẻ chủ.
+fn dong_hao(hao: &Value) -> String {
+    let duong = dung(hao.get("yang"));
+    let mark = match (dung(hao.get("moving")), duong) {
+        (true, true) => "○",
+        (true, false) => "ㄨ",
+        (false, true) => "⚊",
+        (false, false) => "⚋",
+    };
+    let tag = if dung(hao.get("shi")) {
+        "Thế"
+    } else if dung(hao.get("ying")) {
+        "Ứng"
+    } else {
+        ""
+    };
+    let mut extra = ds_chu(&hao["time"]["signals_vi"]);
+    if dung(hao["time"].get("xunkong")) {
+        extra.push("tuần không".into());
+    }
+    let mut ket = format!(
+        "{} {} {}{}{} {mark} {}{}",
+        chu(&hao["line"]),
+        dem_phai(&chu(&hao["spirit_vi"]), 10),
+        chu(&hao["kin"]),
+        chu(&hao["branch"]),
+        hanh_vi(&chu(&hao["element"])),
+        dem_phai(tag, 3),
+        doi_chu(&hao["changes_to"]),
+    );
+    if !extra.is_empty() {
+        let _ = write!(ket, "  [{}]", extra.join(", "));
+    }
+    ket
+}
+
+/// Bản chữ của kết quả (`render_text` của `luc_hao_cli.py`), không kể dòng xuống cuối do `print`.
+pub(crate) fn ve_chu(r: &Value) -> String {
+    if !dung(r.get("ok")) {
+        return chu_loi(r);
+    }
+    let rows: Vec<String> = r["main"]["lines"]
+        .as_array()
+        .map_or_else(Vec::new, |a| a.iter().rev().map(dong_hao).collect());
+    let q = &r["quai_than"];
+    let vi_tri = if dung(q.get("lines")) {
+        format!("ở hào {}", ds_chu(&q["lines"]).join(", "))
+    } else {
+        "không hiện trên quẻ".into()
+    };
+    format!(
+        "{}{}\nQuái thân (theo Hỏa Châu Lâm): {} {}, {vi_tri}. Dịch Lâm Bổ Di và Hoàng Kim Sách cũng dùng; Tăng San Bốc Dịch cho là không nghiệm, chỉ dùng hào Thế.\n{}",
+        dau_chu(r),
+        rows.join("\n"),
+        chu(&q["branch"]),
+        chu(&q["branch_vi"]),
+        dong_ghi_chu(r),
+    )
 }
 
 #[cfg(test)]

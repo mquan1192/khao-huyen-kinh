@@ -15,7 +15,10 @@ mod luc_hao;
 mod mai_hoa;
 mod py;
 mod tam_thuc;
+mod trach_nhat;
+mod tri_thuc;
 mod tu_vi;
+mod van_menh;
 
 use std::io::{self, BufRead, Read, Write};
 use std::process::ExitCode;
@@ -80,8 +83,38 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "mai-hoa" => Some(mai_hoa::run_tho),
         "tu-vi" => Some(tu_vi_tho),
         "tam-thuc" => Some(tam_thuc::chay),
+        "van-menh" => Some(van_menh::run_tho),
+        "van-menh-md" => Some(van_menh::run_md_tho),
+        "phong-thuy" => Some(tri_thuc::phong_thuy),
+        "van-khan" => Some(tri_thuc::van_khan),
+        "the-co-thu" => Some(tri_thuc::the_co_thu),
+        "trach-nhat" => Some(trach_nhat::chay),
+        "trach-nhat-text" => Some(trach_nhat::do_ban_chu),
         _ => None,
     }
+}
+
+/// Môn có bản chữ (`--format text`): hàm đổi kết quả JSON thành chữ như `render_text` của Python.
+fn ban_chu(ten: &str) -> Option<fn(&Value) -> String> {
+    match ten {
+        "luc-hao" => Some(luc_hao::ve_chu),
+        "mai-hoa" => Some(mai_hoa::ve_chu),
+        _ => None,
+    }
+}
+
+/// Giá trị của `--format` (`--format x` hoặc `--format=x`); `None` nếu không khai.
+fn dinh_dang(args: &[String]) -> Option<&str> {
+    let mut it = args.iter().skip(1);
+    while let Some(a) = it.next() {
+        if a == "--format" {
+            return it.next().map(String::as_str);
+        }
+        if let Some(v) = a.strip_prefix("--format=") {
+            return Some(v);
+        }
+    }
+    None
 }
 
 /// Câu trả lời riêng của môn khi JSON gốc đọc được nhưng không phải object (bản Python của
@@ -136,21 +169,56 @@ fn huong_dan() -> ExitCode {
     // Không ghi được ra stderr thì cũng không còn cách báo nào khác.
     let _ = writeln!(
         err,
-        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, bat-tu, luc-hao, mai-hoa"
+        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, am-lich, bat-tu, tu-vi, luc-hao, mai-hoa, tam-thuc, trach-nhat, van-menh, phong-thuy, van-khan, the-co-thu"
     );
     ExitCode::from(64)
 }
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    // Sổ vận mệnh có thêm `--format md|json` (mặc định Markdown) và `--output`, như bản Python.
+    if args.first().is_some_and(|m| m == "van-menh") && args.get(1).is_some_and(|a| a != "--jsonl")
+    {
+        return van_menh::lenh(&args[1..]);
+    }
+    // Trạch Nhật có thêm `--format text`, `--list-actions`, `--output`, `--engine-dir`, như bản Python.
+    if args.first().is_some_and(|m| m == "trach-nhat") && trach_nhat::can_lenh_rieng(&args[1..]) {
+        let (text, ma) = trach_nhat::lenh(&args[1..], || {
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).map(|_| s)
+        });
+        if io::stdout().lock().write_all(text.as_bytes()).is_err() {
+            return ExitCode::from(1);
+        }
+        return ExitCode::from(ma);
+    }
     let Some(f) = args
         .first()
         .and_then(|m| mon(m).map(Chay::Doi).or_else(|| mon_tho(m).map(Chay::Tho)))
     else {
         return huong_dan();
     };
+    let chu = match dinh_dang(&args) {
+        None | Some("json") => None,
+        Some("text") => ban_chu(&args[0]),
+        Some(x) => {
+            // argparse: lựa chọn không hợp lệ thì thoát mã 2, stdout trống.
+            let _ = writeln!(
+                io::stderr(),
+                "khk: --format: lựa chọn không hợp lệ: {x:?} (json, text)"
+            );
+            return ExitCode::from(2);
+        }
+    };
     let mut out = io::stdout().lock();
-    match args.get(1).map(String::as_str) {
+    // `--input` đứng đâu cũng được, như argparse; chỉ nhận dạng `--input X` tách rời.
+    let vi_tri_input = args.iter().position(|a| a == "--input");
+    match args
+        .get(1)
+        .map(String::as_str)
+        .filter(|a| *a == "--jsonl")
+        .or(vi_tri_input.map(|_| "--input"))
+    {
         Some("--jsonl") => {
             for dong in io::stdin().lock().lines() {
                 let Ok(dong) = dong else {
@@ -164,7 +232,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Some("--input") => {
-            let Some(nguon) = args.get(2) else {
+            let Some(nguon) = vi_tri_input.and_then(|i| args.get(i + 1)) else {
                 return huong_dan();
             };
             let dau_vao = if nguon == "-" {
@@ -186,7 +254,10 @@ fn main() -> ExitCode {
                     }
                     Err(e) => (json_loi(&e), 2),
                 };
-            let text = serde_json::to_string_pretty(&v).unwrap_or_default();
+            let text = match chu {
+                Some(ve) => ve(&v),
+                None => serde_json::to_string_pretty(&v).unwrap_or_default(),
+            };
             if writeln!(out, "{text}").is_err() {
                 return ExitCode::from(1);
             }

@@ -33,7 +33,11 @@ CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
               "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli"),
               "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli"),
               "tu-vi": ("skills/khk-tu-vi/scripts", "tuvi_cli"),
-              "tam-thuc": ("skills/khk-tam-thuc/scripts", "tam_thuc_cli")}
+              "tam-thuc": ("skills/khk-tam-thuc/scripts", "tam_thuc_cli"),
+              "van-menh": ("skills/khk-van-menh/scripts", "so_van_menh"),
+              "trach-nhat": ("skills/khk-trach-nhat/scripts", "trach_nhat_cli")}
+# Tham số thêm khi gọi `main()` (Sổ vận mệnh mặc định in Markdown; bộ ca mẫu JSON cần `--format json`).
+CLI_THAM_SO = {"van-menh": ["--format", "json"]}
 
 
 def _am_lich_py():
@@ -64,20 +68,216 @@ def _am_lich_py():
     return chay
 
 
-PY_ADAPTER = {"am-lich": _am_lich_py}
+def _nho_the_sach(mod) -> None:
+    """Sổ vận mệnh đọc lại knowledge/cards.yaml mỗi lần chạy (khoảng 40 ms); bộ ca mẫu chỉ đọc một
+    lần. Tệp không đổi trong lúc chạy và `_cards` không sửa dữ liệu đọc được, nên kết quả như cũ."""
+    yaml = mod.yaml
+
+    class _Nho:
+        _bo: dict[str, object] = {}
+
+        @classmethod
+        def safe_load(cls, text: str) -> object:
+            if text not in cls._bo:
+                cls._bo[text] = yaml.safe_load(text)
+            return cls._bo[text]
+
+    mod.yaml = _Nho
+
+
+def _van_menh_md_py():
+    """Hàm nối cho `khk van-menh-md`: stdout của `--format md` (so nguyên văn) và mã thoát; khi lỗi
+    thì kèm `error`, `schema`, `ask_user` của bản JSON để so lỗi như mọi môn."""
+    sys.path.insert(0, str(REPO / "skills/khk-van-menh/scripts"))
+    mod = importlib.import_module("so_van_menh")
+    _nho_the_sach(mod)
+
+    def goi(dong: str, dang: str) -> tuple[str, int]:
+        out = io.StringIO()
+        cu = sys.argv, sys.stdin
+        sys.argv, sys.stdin = ["so_van_menh", "--input", "-", "--format", dang], io.StringIO(dong)
+        try:
+            with contextlib.redirect_stdout(out):
+                ma = mod.main()
+        finally:
+            sys.argv, sys.stdin = cu
+        return out.getvalue(), ma
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        try:
+            kq = json.loads(goi(dong, "json")[0])
+            text, ma = goi(dong, "md")
+        except Exception as e:  # Python sập: Rust phải trả INPUT_INVALID
+            return None, type(e).__name__
+        if kq.get("ok"):
+            return {"ok": True, "text": text, "exit": ma}, None
+        return {**kq, "text": text, "exit": ma}, None
+
+    return chay
+
+
+PY_ADAPTER = {"am-lich": _am_lich_py, "van-menh-md": _van_menh_md_py}
+
+
+def _nho_yaml_mod(mod, ten: str = "_yaml") -> None:
+    """Đọc mỗi tệp YAML một lần cho cả bộ ca (bản Python đọc lại ở mỗi lần gọi, rất chậm).
+    Mỗi lần gọi vẫn nhận bản sao mới (qua JSON), như `yaml.safe_load`."""
+    goc, nho = getattr(mod, ten), {}
+
+    def doc(x):
+        if str(x) not in nho:
+            nho[str(x)] = json.dumps(goc(x), ensure_ascii=False)
+        return json.loads(nho[str(x)])
+
+    setattr(mod, ten, doc)
+
+
+def _api_web_py(ten_mo_dun: str, truoc=None):
+    """Hàm nối cho `khk phong-thuy`, `khk van-khan`: gọi thẳng `build()` của web/*_api.py.
+    Lỗi `ApiError` thành thân JSON như máy chủ trả; ngoại lệ khác là bản Python sập."""
+    sys.path.insert(0, str(REPO / "web"))
+    api = importlib.import_module(ten_mo_dun)
+    loi_api = importlib.import_module("khk_api").ApiError
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        try:
+            payload = json.loads(dong)
+            if truoc is not None:
+                payload = truoc(api, payload)
+            try:
+                kq = api.build(payload)
+            except loi_api as e:
+                kq = e.body()
+            return json.loads(json.dumps(kq, ensure_ascii=False)), None
+        except Exception as e:  # noqa: BLE001  bản Python sập
+            return None, type(e).__name__
+
+    return api, chay
+
+
+def _phong_thuy_py():
+    api, chay = _api_web_py("phong_thuy_api")
+    _nho_yaml_mod(api.PT)
+    return chay
+
+
+def _van_khan_py():
+    """`_today` (chỉ có ở bộ ca) cố định ngày hôm nay của `date.today()` trong van_khan.py."""
+    goc = {}
+
+    def truoc(api, payload):
+        vk = api.VK
+        goc.setdefault("date", vk.date)
+        vk.date = goc["date"]
+        if isinstance(payload, dict) and "_today" in payload:
+            d0 = goc["date"].fromisoformat(payload.pop("_today"))
+
+            class Ngay(goc["date"]):
+                @classmethod
+                def today(cls):
+                    return d0
+
+            vk.date = Ngay
+        return payload
+
+    api, chay = _api_web_py("van_khan_api", truoc)
+    _nho_yaml_mod(api.VK)
+    return chay
+
+
+def _the_co_thu_py():
+    """`{"key": [...]}` chạy `cards.py --key=…`; `{}` hoặc `{"check": true}` chạy `cards.py --check`."""
+    sys.path.insert(0, str(REPO / "knowledge/tools"))
+    cards = importlib.import_module("cards")
+    nho = json.dumps(cards.load(), ensure_ascii=False)
+    cards.load = lambda: json.loads(nho)
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        out = io.StringIO()
+        cu = sys.argv
+        try:
+            r = json.loads(dong)
+            keys = r.get("key", []) if isinstance(r, dict) else None
+            if (not isinstance(r, dict) or set(r) - {"key", "check"} or not isinstance(keys, list)
+                    or not all(isinstance(k, str) for k in keys) or not isinstance(r.get("check", False), bool)):
+                raise TypeError("đầu vào là {\"key\": [chuỗi…]} hoặc {\"check\": true}")
+            sys.argv = ["cards.py", *[f"--key={k}" for k in keys], *(["--check"] if r.get("check") else [])]
+            with contextlib.redirect_stdout(out):
+                cards.main()
+        except Exception as e:  # noqa: BLE001
+            return None, type(e).__name__
+        finally:
+            sys.argv = cu
+        return json.loads(out.getvalue()), None
+
+    return chay
+
+
+PY_ADAPTER["phong-thuy"] = _phong_thuy_py
+PY_ADAPTER["van-khan"] = _van_khan_py
+PY_ADAPTER["the-co-thu"] = _the_co_thu_py
+
+
+def _nho_yaml() -> None:
+    """Engine Trạch Nhật đọc lại các tệp YAML ở mỗi lần tìm (~0,1 s); nhớ kết quả đọc theo nội dung tệp
+    và trả bản sao sâu, để bộ ca mẫu chạy nhanh mà kết quả không đổi."""
+    import copy  # noqa: PLC0415
+    import functools  # noqa: PLC0415
+
+    import yaml  # noqa: PLC0415
+
+    goc = yaml.safe_load
+    doc = functools.lru_cache(maxsize=None)(goc)
+
+    def safe_load(stream):
+        return copy.deepcopy(doc(stream)) if isinstance(stream, str) else goc(stream)
+
+    yaml.safe_load = safe_load
+
+
+def _trach_nhat_text_py():
+    """Hàm nối cho `khk trach-nhat-text`: chạy `main(argv)` của trach_nhat_cli.py, lấy stdout và mã thoát."""
+    _nho_yaml()
+    sys.path.insert(0, str(REPO / "skills/khk-trach-nhat/scripts"))
+    mod = importlib.import_module("trach_nhat_cli")
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        r = json.loads(dong)
+        out, cu = io.StringIO(), sys.stdin
+        sys.stdin = io.StringIO(r["stdin"])
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    ma = mod.main(r["argv"])
+                except SystemExit as e:
+                    ma = e.code
+        except Exception as e:  # Python sập
+            return None, type(e).__name__
+        finally:
+            sys.stdin = cu
+        return {"stdout": out.getvalue(), "exit": ma}, None
+
+    return chay
+
+
+PY_ADAPTER["trach-nhat-text"] = _trach_nhat_text_py
 
 
 def _py_runner(mon: str):
     if mon in PY_ADAPTER:
         return PY_ADAPTER[mon]()
+    if mon == "trach-nhat":
+        _nho_yaml()
     thu_muc, ten = CLI_PYTHON[mon]
     sys.path.insert(0, str(REPO / thu_muc))
     mod = importlib.import_module(ten)
+    if mon == "van-menh":
+        _nho_the_sach(mod)
 
     def chay(dong: str) -> tuple[object, str | None]:
         out = io.StringIO()
         cu = sys.argv, sys.stdin
-        sys.argv, sys.stdin = [ten, "--input", "-"], io.StringIO(dong)
+        sys.argv, sys.stdin = [ten, "--input", "-", *CLI_THAM_SO.get(mon, [])], io.StringIO(dong)
         try:
             with contextlib.redirect_stdout(out):
                 mod.main()
@@ -88,6 +288,75 @@ def _py_runner(mon: str):
         return json.loads(out.getvalue()), None
 
     return chay
+
+
+def _py_runner_chu(mon: str):
+    """Chạy CLI Python với `--format text` trong tiến trình: trả (stdout, mã thoát) hoặc (None, tên lỗi)."""
+    thu_muc, ten = CLI_PYTHON[mon]
+    sys.path.insert(0, str(REPO / thu_muc))
+    mod = importlib.import_module(ten)
+
+    def chay(dong: str) -> tuple[tuple[str, int] | None, str | None]:
+        out = io.StringIO()
+        cu = sys.stdin
+        sys.stdin = io.StringIO(dong)
+        try:
+            with contextlib.redirect_stdout(out):
+                ma = mod.main(["--input", "-", "--format", "text"])
+        except Exception as e:  # Python sập
+            return None, type(e).__name__
+        finally:
+            sys.stdin = cu
+        return (out.getvalue(), ma), None
+
+    return chay
+
+
+_LOI_THU_VIEN = "Lỗi INVALID_INPUT: "
+
+
+def _chu_khop(py: tuple[str, int], rs: tuple[str, int]) -> bool:
+    """Khớp từng byte; riêng lời báo của thư viện JSON / Python trong lỗi INVALID_INPUT được phép khác."""
+    if py == rs:
+        return True
+    return py[1] == rs[1] == 2 and py[0].startswith(_LOI_THU_VIEN) and rs[0].startswith(_LOI_THU_VIEN) \
+        and "input phải là JSON object" not in py[0] + rs[0]
+
+
+def _chay_chu(a: argparse.Namespace, mon: str) -> int:
+    dong = [c if isinstance(c, str) else json.dumps(c, ensure_ascii=False) for c in CA_MAU[a.mon]()]
+    chay_py = _py_runner_chu(mon)
+    so_khop = so_sap = so_da_biet = 0
+    bao_cao: list[str] = []
+    for i, vao in enumerate(dong):
+        p, sap = chay_py(vao)
+        r = subprocess.run([a.khk, mon, "--input", "-", "--format", "text"], input=vao.encode("utf-8"),
+                           capture_output=True, check=False)
+        rs = (r.stdout.decode("utf-8"), r.returncode)
+        if sap is not None:
+            so_sap += 1
+            if rs[1] == 2 and rs[0].startswith("Lỗi INPUT_INVALID: "):
+                so_khop += 1
+            else:
+                bao_cao.append(f"ca {i}: Python sập ({sap}), Rust trả {rs!r:.200}\n  vào: {vao}")
+            continue
+        assert p is not None
+        if p == rs:
+            so_khop += 1
+        elif _chu_khop(p, rs):
+            so_khop += 1  # chỉ lời báo của thư viện khác (KHAC_BIET.md mục 3)
+        elif not _json_chuan(vao) and rs[1] == 2 and rs[0].startswith(("Lỗi INVALID_INPUT: ", "Lỗi INPUT_INVALID: ")):
+            so_da_biet += 1
+        else:
+            bao_cao.append(f"ca {i}: chữ khác\n  vào: {vao}\n  Python: {p!r:.300}\n  Rust:   {rs!r:.300}")
+    tong = len(dong)
+    print(f"golden {a.mon}: {so_khop}/{tong} khớp, {so_da_biet} khác biệt đã biết, {len(bao_cao)} ca khác"
+          f" (trong đó {so_sap} ca bản Python sập, Rust phải trả INPUT_INVALID)")
+    for b in bao_cao[:5]:
+        print(b)
+    if a.report:
+        Path(a.report).write_text("\n".join(bao_cao) + "\n", encoding="utf-8")
+    return 1 if bao_cao else 0
 
 
 def _cung_kieu(a: object, b: object, duong: str, khac: list[str]) -> None:
@@ -161,6 +430,8 @@ def main() -> int:
         print(f"không thấy {a.khk}; chạy `cargo build --release` trong rust/", file=sys.stderr)
         return 2
 
+    if a.mon.endswith("-text"):
+        return _chay_chu(a, a.mon.removesuffix("-text"))
     dong = [c if isinstance(c, str) else json.dumps(c, ensure_ascii=False) for c in CA_MAU[a.mon]()]
     rs = subprocess.run([a.khk, a.mon, "--jsonl"], input="\n".join(dong) + "\n", capture_output=True,
                         text=True, check=False)
