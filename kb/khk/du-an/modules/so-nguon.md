@@ -2,11 +2,11 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `c250fb72dd25` · State: current
+- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `f5de8245069e` · State: current
 
 ## Tổng số
 
-- `sources/works.yaml`: 40 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `sources/works.yaml`: 44 bộ KHK đã dùng hoặc đã tìm bản chép.
 - `sources/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
@@ -18,12 +18,13 @@
 | Kinh sử (`kinh_su`) | 0 | 34 |
 | Kỳ Môn (`ky_mon`) | 6 | 1 |
 | Lục Hào (`luc_hao`) | 5 | 1 |
+| Lục Nhâm (`luc_nham`) | 1 | 0 |
 | Mai Hoa (`mai_hoa`) | 1 | 0 |
 | Sách nền (`nen_tang`) | 0 | 20 |
 | Phong thủy (`phong_thuy`) | 3 | 23 |
 | Thái Ất (`thai_at`) | 2 | 0 |
 | Thất Chính (`that_chinh`) | 4 | 9 |
-| Trạch Nhật (`trach_nhat`) | 3 | 5 |
+| Trạch Nhật (`trach_nhat`) | 6 | 5 |
 | Tử Vi (`tu_vi`) | 3 | 1 |
 
 ## Sách trong works.yaml
@@ -55,7 +56,7 @@
 | `dunjia_yanyi` | Độn Giáp Diễn Nghĩa | 遁甲演義 | `ky_mon` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `dili_bianzheng` | Địa Lý Biện Chính | 地理辨正 | `phong_thuy` | PUBLIC_TRANSCRIPTION_PARTIAL |
 | `yangzhai_shishu` | Dương Trạch Thập Thư | 陽宅十書 | `phong_thuy` | PUBLIC_TRANSCRIPTION_LOCATED |
-| `bazhai_mingjing` | Bát Trạch Minh Kính | 八宅明鏡 | `phong_thuy` | SOURCE_NOT_LOCATED_PUBLIC |
+| `bazhai_mingjing` | Bát Trạch Minh Kính | 八宅明鏡 | `phong_thuy` | PUBLIC_FACSIMILE_LOCATED |
 | `wuxing_jingji` | Ngũ Hành Tinh Kỷ | 五行精紀 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `sanming_zhimifu` | Tam Mệnh Chỉ Mê Phú | 三命指迷賦 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `wuxing_dayi` | Ngũ Hành Đại Nghĩa | 五行大義 | `bat_tu` | PUBLIC_TRANSCRIPTION_LOCATED |
@@ -70,13 +71,17 @@
 | `taiyi_mishu` | Thái Ất Bí Thư | 太乙秘書 | `thai_at` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `xingming_zongkuo` | Tinh Mệnh Tổng Quát | 星命總括 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `yuanshi` | Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) | 元史 | `that_chinh` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `liuren_daquan` | Lục Nhâm Đại Toàn | 六壬大全 | `luc_nham` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xuanze_jiyao` | Tuyển Trạch Kỷ Yếu (Triều Tiên) | 選擇紀要 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `xuanze_yaolue` | Tuyển Trạch Yếu Lược (Triều Tiên) | 選擇要略 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `donggong_xuanze` | Đổng Công Tuyển Trạch Nhật Yếu Lãm | 董公選擇日要覽 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 
 ## Quy ước
 
 - Quy ước (`sources/README.md:9`)
 - Đối chiếu chéo giữa các sách (`sources/README.md:22`)
-- Chưa định vị được bản công khai (kiểm lại 2026-11-26) (`sources/README.md:32`)
-- Nguồn ngoài cổ thư (`sources/README.md:36`)
-- Thư mục kinh điển (`thu_muc.yaml`) (`sources/README.md:42`)
+- Chưa định vị được bản công khai (kiểm lại 2026-12-19) (`sources/README.md:32`)
+- Nguồn ngoài cổ thư (`sources/README.md:38`)
+- Thư mục kinh điển (`thu_muc.yaml`) (`sources/README.md:44`)
 
 Kiểm: `python sources/tools/check_sources.py`, `python sources/tools/check_thu_muc.py`.

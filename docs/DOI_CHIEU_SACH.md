@@ -2,26 +2,26 @@
 
 File này sinh tự động từ `sources/doi_chieu.yaml` bằng `python sources/tools/doi_chieu.py --write`. Đừng sửa tay.
 
-Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`.
+Ngày đọc các bản chép: 2026-12-19. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc (không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 45 điểm trên 32 bộ sách. 9 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 9 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 47 điểm trên 37 bộ sách. 10 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 9 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
 | Môn | Điểm đối chiếu | Số sách theo từng cách | KHK dùng | Kết quả |
 |---|---|---|---|---|
-| Bát Tự | [Thiên Ất Quý Nhân (天乙貴人)](#bt_thien_at) | A: 8, B: 4 | A | Giữ nguyên |
+| Bát Tự | [Thiên Ất Quý Nhân (天乙貴人)](#bt_thien_at) | A: 10, B: 4 | A | Giữ nguyên |
 | Bát Tự | [Can tàng trong chi (地支藏干)](#bt_tang_can) | A: 2, B: 1 | A | Giữ nguyên |
-| Bát Tự | [Lộc của mười can (十干祿)](#bt_loc) | A: 9 | A | Giữ nguyên |
-| Bát Tự | [Dương Nhận (羊刃, 陽刃)](#bt_duong_nhan) | A: 3, B: 9, C: 2, D: 1 | A | Giữ nguyên |
-| Bát Tự | [Trường sinh của Thổ (戊己長生)](#bt_truong_sinh_tho) | A: 3, B: 6, C: 2 | A | Giữ nguyên |
-| Bát Tự | [Vòng trường sinh của can âm (陽生陰死)](#bt_am_can_nghich) | A: 3, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
-| Bát Tự | [Thiên Đức (天德)](#bt_thien_duc) | A: 7, B: 1 | A | Thêm mới vào phép tính |
-| Bát Tự | [Nguyệt Đức (月德)](#bt_nguyet_duc) | A: 6 | A | Giữ nguyên |
-| Bát Tự | [Nguyệt Đức Hợp (月德合)](#bt_nguyet_duc_hop) | A: 6 | A | Thêm mới vào phép tính |
-| Bát Tự | [Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)](#bt_sao_tam_hop) | A: 5 | A | Giữ nguyên |
+| Bát Tự | [Lộc của mười can (十干祿)](#bt_loc) | A: 11 | A | Giữ nguyên |
+| Bát Tự | [Dương Nhận (羊刃, 陽刃)](#bt_duong_nhan) | A: 3, B: 11, C: 2, D: 1 | A | Giữ nguyên |
+| Bát Tự | [Trường sinh của Thổ (戊己長生)](#bt_truong_sinh_tho) | A: 3, B: 7, C: 2 | A | Giữ nguyên |
+| Bát Tự | [Vòng trường sinh của can âm (陽生陰死)](#bt_am_can_nghich) | A: 4, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
+| Bát Tự | [Thiên Đức (天德)](#bt_thien_duc) | A: 10, B: 1 | A | Thêm mới vào phép tính |
+| Bát Tự | [Nguyệt Đức (月德)](#bt_nguyet_duc) | A: 8 | A | Giữ nguyên |
+| Bát Tự | [Nguyệt Đức Hợp (月德合)](#bt_nguyet_duc_hop) | A: 8 | A | Thêm mới vào phép tính |
+| Bát Tự | [Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)](#bt_sao_tam_hop) | A: 6 | A | Giữ nguyên |
 | Bát Tự | [Tuổi vào đại vận (起運)](#bt_khoi_van) | A: 6 | A | Giữ nguyên |
 | Bát Tự | [Nạp âm sáu mươi Giáp Tý (納音)](#bt_nap_am) | A: 10 | A | Giữ nguyên |
 | Bát Tự | [Cô Thần, Quả Tú (孤辰, 寡宿)](#bt_co_than_qua_tu) | A: 8 | A | Giữ nguyên |
@@ -31,15 +31,15 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Tử Vi | [Mệnh chủ, Thân chủ (命主, 身主)](#tv_menh_chu) | A: 1 | A | Giữ nguyên |
 | Lục Hào | [Quái thân (卦身)](#lh_quai_than) | A: 3, B: 1 | A | Thêm mới vào phép tính |
 | Lục Hào | [Phục thần (伏神)](#lh_phuc_than) | A: 3 | A | Giữ nguyên |
-| Lục Hào | [Nạp giáp (納甲)](#lh_nap_giap) | A: 5 | A | Giữ nguyên |
+| Lục Hào | [Nạp giáp (納甲)](#lh_nap_giap) | A: 6 | A | Giữ nguyên |
 | Lục Hào | [Lục thú (六獸)](#lh_luc_thu) | A: 2 | A | Giữ nguyên |
-| Chọn ngày | [Thiên Xá (天赦)](#tn_thien_xa) | A: 4 | A | Giữ nguyên |
-| Chọn ngày | [Thiên Ân (天恩)](#tn_thien_an) | A: 3 | A | Giữ nguyên |
-| Chọn ngày | [Mẫu Thương (母倉)](#tn_mau_thuong) | A: 3 | A | Giữ nguyên |
+| Chọn ngày | [Thiên Xá (天赦)](#tn_thien_xa) | A: 7 | A | Giữ nguyên |
+| Chọn ngày | [Thiên Ân (天恩)](#tn_thien_an) | A: 4 | A | Giữ nguyên |
+| Chọn ngày | [Mẫu Thương (母倉)](#tn_mau_thuong) | A: 4 | A | Giữ nguyên |
 | Chọn ngày | [Tam Sát (三煞)](#tn_tam_sat) | A: 4 | A | Giữ nguyên |
-| Chọn ngày | [Hoàng đạo, hắc đạo (黃道黑道)](#tn_hoang_dao) | A: 3 | A | Giữ nguyên |
-| Chọn ngày | [Nguyệt Yếm (月厭)](#tn_nguyet_yem) | A: 4 | A | Giữ nguyên |
-| Chọn ngày | [Nguyệt Ân, Tứ Tướng, Thời Đức (月恩, 四相, 時德)](#tn_nguyet_an) | A: 2 | A | Giữ nguyên |
+| Chọn ngày | [Hoàng đạo, hắc đạo (黃道黑道)](#tn_hoang_dao) | A: 5 | A | Giữ nguyên |
+| Chọn ngày | [Nguyệt Yếm (月厭)](#tn_nguyet_yem) | A: 5 | A | Giữ nguyên |
+| Chọn ngày | [Nguyệt Ân, Tứ Tướng, Thời Đức (月恩, 四相, 時德)](#tn_nguyet_an) | A: 4 | A | Giữ nguyên |
 | Kỳ Môn | [Số cục theo tiết khí (陰陽遁局)](#km_cuc_tiet_khi) | A: 3 | A | Giữ nguyên |
 | Kỳ Môn | [Lục nghi kích hình (六儀擊刑)](#km_luc_nghi_kich_hinh) | A: 5 | A | Thêm mới vào phép tính |
 | Kỳ Môn | [Tên tám thần (八神)](#km_bat_than) | A: 3, B: 2 | A | Giữ phép tính, thêm ghi chú trong kết quả |
@@ -54,9 +54,11 @@ Ngày đọc các bản chép: 2026-11-26. Mọi câu trích chép đúng từng
 | Thái Ất | [Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)](#ta_thien_muc) | A: 2 | A | Giữ nguyên |
 | Thất Chính Tứ Dư | [Ranh mười hai cung (過宮度數)](#tc_cung_do) | A: 4 | A | Thêm mới vào phép tính |
 | Thất Chính Tứ Dư | [Phân dã (分野)](#tc_phan_da) | A: 4 | chưa có | Chưa làm, chờ thêm nguồn |
-| Hướng nhà | [Bài Đại Du Niên (大遊年歌)](#pt_dai_du_nien) | A: 2 | A | Giữ nguyên |
-| Hướng nhà | [Mệnh quái Bát Trạch (命卦)](#pt_menh_quai) | A: 2 | A | Giữ nguyên |
-| Hướng nhà | [Hai mươi bốn sơn (二十四山)](#pt_24_son) | A: 4 | A | Giữ nguyên |
+| Hướng nhà | [Bài Đại Du Niên (大遊年歌)](#pt_dai_du_nien) | A: 3 | A | Giữ nguyên |
+| Hướng nhà | [Mệnh quái Bát Trạch (命卦)](#pt_menh_quai) | A: 5, B: 2 | A | Giữ nguyên |
+| Hướng nhà | [Hai mươi bốn sơn (二十四山)](#pt_24_son) | A: 5 | A | Giữ nguyên |
+| Hướng nhà | [Tam nguyên và năm mốc (三元)](#pt_tam_nguyen) | A: 4 | A | Giữ nguyên |
+| Hướng nhà | [Sao năm và đường bay (年家九星)](#pt_sao_nam) | A: 4 | A | Giữ nguyên |
 
 ## Bát Tự
 
@@ -67,7 +69,7 @@ Câu hỏi: Can Canh và can Tân có quý nhân ở đâu?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_AT)`
 
-**Cách A (KHK chọn): Giáp Mậu Canh ở Sửu Mùi; Tân ở Dần Ngọ.** 8 sách.
+**Cách A (KHK chọn): Giáp Mậu Canh ở Sửu Mùi; Tân ở Dần Ngọ.** 10 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「甲阳木、戊阳土、庚阳金，皆喜土位。」 Cùng mục chép 「六幸阴金，喜阳火生旺之地，故以马虎为贵」; chữ 幸 là bản chép nhầm chữ 辛.
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷07`: 「乙與庚合所以庚用丑為貴人以丙加寅丙與辛合所以辛用寅為貴人」 Dẫn 蠡海集; sách còn giải bằng phép can đức hợp, ra cùng bảng.
@@ -77,6 +79,8 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_AT)`
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷5`: 「天乙貴人歌曰甲戊庚牛羊乙巳鼠猴鄉丙丁豬鷄位」 Bản chép ghi 乙巳, tức 乙己; câu cuối 六辛逢馬虎.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「用甲戊庚者，取三奇之意也。占六壬課用此。」 Sách này chép cả hai bài và chia việc: bài này dùng cho Lục Nhâm.
 - Dịch Lâm Bổ Di (易林補遺), trang `易林補遺/74`: 「六辛逢马虎」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「甲戊庚牛羊，乙己鼠猴鄕。丙丁猪鷄位，壬癸蛇兎藏。六辛逢馬虎，盡是貴人方。」 Cùng mục chép bài cũ 「甲戊兼牛羊，庚辛逢馬虎」 rồi nói 「訛錯已久」 (sai đã lâu), đời Thuận Trị khảo lại thì lấy bài này.
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全 (四庫全書本)/卷06`: 「甲戊庚日干上丑例為貴人臨身」 Gián tiếp: ba ngày Giáp, Mậu, Canh cùng lấy Sửu làm quý nhân, tức Canh đi với Giáp Mậu.
 
 **Cách B: Giáp Mậu ở Sửu Mùi; Canh Tân ở Dần Ngọ.** 4 sách.
 
@@ -85,9 +89,9 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_AT)`
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「甲戊兼牛羊，乙巳鼠猴鄉，丙丁豬雞位，壬癸蛇免藏，庚辛逢馬虎，此是貴人方。凡占周易卦，用此貴人。」 Bài thứ hai, sách dặn dùng khi bói quẻ Dịch.
 - Tăng San Bốc Dịch (增刪卜易), trang `增刪卜易`: 「壬癸兔蛇藏﹐庚辛逢馬虎﹐此是貴人方。」 星煞章 第三十三, sách bói quẻ Dịch.
 
-**Kết luận (giữ nguyên).** Tám sách theo cách A, bốn sách có chép cách B (Ngọc Hạp Ký chép cả hai). Tam Mệnh Thông Hội và Hiệp Kỷ Biện Phương Thư giải thích từng can vì sao (can đức hợp, dương quý đi thuận, âm quý đi nghịch), ra đúng Canh ở Sửu Mùi. Ngọc Hạp Ký còn chia việc: cách A dùng cho Lục Nhâm, cách B dùng khi bói quẻ Dịch, và Tăng San Bốc Dịch (sách bói quẻ) đúng là chép cách B; riêng Dịch Lâm Bổ Di cũng là sách bói quẻ mà chép cách A. Bát Tự của KHK giữ cách A. Skill Lục Hào hiện không tính quý nhân nên không bị ảnh hưởng.
+**Kết luận (giữ nguyên).** Mười sách theo cách A, bốn sách có chép cách B (Ngọc Hạp Ký chép cả hai). Tam Mệnh Thông Hội và Hiệp Kỷ Biện Phương Thư giải thích từng can vì sao (can đức hợp, dương quý đi thuận, âm quý đi nghịch), ra đúng Canh ở Sửu Mùi. Ngọc Hạp Ký còn chia việc: cách A dùng cho Lục Nhâm, cách B dùng khi bói quẻ Dịch, và Tăng San Bốc Dịch (sách bói quẻ) đúng là chép cách B; riêng Dịch Lâm Bổ Di cũng là sách bói quẻ mà chép cách A. Bát Tự của KHK giữ cách A. Skill Lục Hào hiện không tính quý nhân nên không bị ảnh hưởng. Bổ sung 19/12/2026: Tuyển Trạch Kỷ Yếu (sách chọn ngày Triều Tiên, 1867) chép cách A và nói thẳng bài 「甲戊兼牛羊，庚辛逢馬虎」 đã sai từ lâu; Lục Nhâm Đại Toàn cho ba ngày Giáp, Mậu, Canh cùng lấy Sửu làm quý nhân.
 
-Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này (tìm toàn văn, chưa đọc kỹ nên chưa tính phiếu): 選擇紀要/上編 (chép cả hai bài); 事林廣記/續集/卷11 (bài 六辛逢馬虎, cách A); 祛疑説 (bài 庚辛逢馬虎, cách B); 説郛 (四庫全書本)/卷073上 (cách B); 御定子史精華 (四庫全書本)/卷116 (cách B).
+Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này (tìm toàn văn, chưa đọc kỹ nên chưa tính phiếu): 事林廣記/續集/卷11 (bài 六辛逢馬虎, cách A); 祛疑説 (bài 庚辛逢馬虎, cách B); 説郛 (四庫全書本)/卷073上 (cách B); 御定子史精華 (四庫全書本)/卷116 (cách B).
 
 <a id="bt_tang_can"></a>
 ### Can tàng trong chi (地支藏干)
@@ -114,7 +118,7 @@ Câu hỏi: Lộc của Mậu và Kỷ ở đâu?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_LOC)`
 
-**Cách A (KHK chọn): Giáp Dần, Ất Mão, Bính Mậu Tỵ, Đinh Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý.** 9 sách.
+**Cách A (KHK chọn): Giáp Dần, Ất Mão, Bính Mậu Tỵ, Đinh Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý.** 11 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷五`: 「戊生寅死酉，己生酉死寅，就禄于巳午，」
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「甲禄到寅，乙禄到卯，丙戊禄在巳，丁己禄居午，庚禄居申，辛禄居酉，壬禄居亥，癸禄居子。」
@@ -125,8 +129,10 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_LOC)`
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷5`: 「如甲禄在寅乙禄在卯甲辰旬寅卯空」 Mục 無禄日.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「甲祿在寅，乙祿在卯」
 - Tam Mệnh Chỉ Mê Phú (三命指迷賦), trang `三命指迷賦 (四庫全書本)/卷上`: 「禄者甲禄在寅」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「甲寅乙卯祿盈豐。丙戊祿巳丁己午。庚申辛酉喜相逢。壬亥癸子偏相優。」
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全 (四庫全書本)/卷01`: 「日禄寅夘己午己午申酉亥子」 Hàng 日祿 của bảng thần sát mười can, Giáp đến Quý; bản chép viết 巳 thành 己.
 
-**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản.
+**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Lục Nhâm Đại Toàn, cùng cách đã chọn.
 
 <a id="bt_duong_nhan"></a>
 ### Dương Nhận (羊刃, 陽刃)
@@ -141,7 +147,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (than_sat_targets)`
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「此禄前一位，是惟阳位有刃，阴位无矣。」
 - Uyên Hải Tử Bình (淵海子平), trang `淵海子平`: 「夫阳刃者，号天上之凶星，作人间之恶杀，以禄前一位是也；如甲禄在寅，卯为阳刃。」 Chỉ nêu ví dụ can dương.
 
-**Cách B: Cả mười can đều có, can âm cũng lấy chi đứng sau Lộc (Ất ở Thìn, Đinh Kỷ ở Mùi, Tân ở Tuất, Quý ở Sửu; 辰未未戌丑), có sách gọi là Âm Nhận.** 9 sách.
+**Cách B: Cả mười can đều có, can âm cũng lấy chi đứng sau Lộc (Ất ở Thìn, Đinh Kỷ ở Mùi, Tân ở Tuất, Quý ở Sửu; 辰未未戌丑), có sách gọi là Âm Nhận.** 11 sách.
 
 - Quả Lão Tinh Tông (果老星宗), trang `張果星宗`: 「乙禄到卯、辰为阴刃、戌为飞刃唐符、亥为国印。」
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「甲禄到寅，卯为羊刃，乙禄卯，辰为羊刃。」 Bài 羊刃歌 chép lại cách cũ; phần luận của sách này theo cách A.
@@ -152,6 +158,8 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (than_sat_targets)`
 - Lý Hư Trung Mệnh Thư (李虛中命書), trang `李虛中命書 (四庫全書本)/卷上`: 「丁未退神羊刃貴神〔一云半吉〕己未羊刃貴神」
 - Tử Vi Đẩu Số Toàn Thư (紫微斗數全書), trang `紫微斗數全書/卷二`: 「此二星随禄存安之，前安擎羊禄后安陀罗。假如癸禄在子，丑宫安擎羊，亥宫安陀罗，余仿此。」
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷34`: 「本年禄前一位為羊刃對衝為飛刃名李廣箭凶然惟八干山有之」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「甲刃在卯乙刃辰。丙戊午上丁己未。庚刃在酉辛刃戌。壬子癸丑細推究。」 Mục 天干刃位, ghi 「祿前一位是」.
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全 (四庫全書本)/卷01`: 「羊刃夘辰午未午未酉戌子丑」 Hàng 羊刃 của bảng mười can, Giáp đến Quý.
 
 **Cách C: Âm Nhận là chi đứng ngay trước Lộc (người Giáp gặp Sửu), khác hẳn với Nhận đứng sau Lộc.** 2 sách.
 
@@ -162,7 +170,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (than_sat_targets)`
 
 - Trích Thiên Tủy Xiển Vi (滴天髓闡微), trang `滴天髓闡微`: 「如春之甲用卯刃，乙用寅刃；夏之丙用午刃丁用巳刃，秋之庚用酉刃，辛用申刃，冬之用子刃，癸用亥刃是也。」
 
-**Kết luận (quyết bằng suy luận, giữ nguyên).** Đếm lại trên kho sách local ngày 2026-11-26: 3 sách chỉ cho can dương có Nhận (ba bộ Tử Bình), 9 sách cho cả mười can đều có Nhận ở chi sau Lộc (bảy sách có trong sổ nguồn ghi ở trên, cùng 星命溯源 chưa có trong sổ nguồn; Tam Mệnh Thông Hội và Thần Phong Thông Khảo chép cả hai cách), 1 sách (Trích Thiên Tủy Xiển Vi) đặt Nhận can âm ở chi trước Lộc. Trong chín sách ấy chỉ Thần Phong Thông Khảo là sách Bát Tự; còn lại thuộc Thất Chính, Tử Vi, trạch nhật, lục hào và mệnh thư cổ pháp. Đếm thô thì cách B nhiều sách nhất, nên đây là chỗ chọn bằng suy luận: chủ nhà quyết ngày 2026-11-26 giữ mặc định dòng Tử Bình, luận Bát Tự chỉ dùng Nhận can dương; Nhận can âm (hai vị trí dị bản 辰未未戌丑 và 寅巳申亥) chỉ là dòng tham khảo, không tính điểm, không đưa vào lời giải. Hai sách đời Tống (Ngũ Hành Tinh Kỷ, Tam Mệnh Chỉ Mê Phú) dùng tên Âm Nhận cho chi đứng trước Lộc của can dương, tức một thần sát khác.
+**Kết luận (quyết bằng suy luận, giữ nguyên).** Đếm lại trên kho sách local ngày 2026-11-26: 3 sách chỉ cho can dương có Nhận (ba bộ Tử Bình), 9 sách cho cả mười can đều có Nhận ở chi sau Lộc (bảy sách có trong sổ nguồn ghi ở trên, cùng 星命溯源 chưa có trong sổ nguồn; Tam Mệnh Thông Hội và Thần Phong Thông Khảo chép cả hai cách), 1 sách (Trích Thiên Tủy Xiển Vi) đặt Nhận can âm ở chi trước Lộc. Trong chín sách ấy chỉ Thần Phong Thông Khảo là sách Bát Tự; còn lại thuộc Thất Chính, Tử Vi, trạch nhật, lục hào và mệnh thư cổ pháp. Đếm thô thì cách B nhiều sách nhất, nên đây là chỗ chọn bằng suy luận: chủ nhà quyết ngày 2026-11-26 giữ mặc định dòng Tử Bình, luận Bát Tự chỉ dùng Nhận can dương; Nhận can âm (hai vị trí dị bản 辰未未戌丑 và 寅巳申亥) chỉ là dòng tham khảo, không tính điểm, không đưa vào lời giải. Hai sách đời Tống (Ngũ Hành Tinh Kỷ, Tam Mệnh Chỉ Mê Phú) dùng tên Âm Nhận cho chi đứng trước Lộc của can dương, tức một thần sát khác. Bổ sung 19/12/2026: Tuyển Trạch Kỷ Yếu (sách chọn ngày) và Lục Nhâm Đại Toàn cũng chép mười can đều có Nhận ở chi sau Lộc, nên cách B nay có 11 sách. Cả hai đều ngoài dòng Tử Bình, nên quyết định trên không đổi.
 
 <a id="bt_truong_sinh_tho"></a>
 ### Trường sinh của Thổ (戊己長生)
@@ -177,7 +185,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_SINH)`
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「戊日生遇寅月，或寅时。」 Mục 学堂 (học đường là chỗ trường sinh của can ngày); Kỷ ghi ở Dậu.
 - Uyên Hải Tử Bình (淵海子平), trang `淵海子平`: 「六戊生寅，月令水金。」
 
-**Cách B: Thổ đi cùng Thủy, sinh ở Thân.** 6 sách.
+**Cách B: Thổ đi cùng Thủy, sinh ở Thân.** 7 sách.
 
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「四生 火生在寅，金生在巳，水土长生居申，木生在亥。」
 - Ngọc Chiếu Định Chân Kinh (玉照定真經), trang `玉照定真經 (四庫全書本)`: 「戊己土壬癸水到申」
@@ -185,13 +193,14 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_SINH)`
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「水土长生申，临官亥，丙丁壬癸人得之；」
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「水土生申，陰陽家之說也，土生於巳，醫家之說也」 Dẫn Lý Hư Trung thư; nói về hành Thổ.
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷2`: 「如宫姓屬土長生於申則巳年氣絶」 Nói về họ thuộc hành Thổ (ngũ tính), không nói về can Mậu Kỷ.
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「水ㆍ土生」 Bảng 長生訣: ô Thân ghi Thủy, Thổ sinh; ô Dần ghi Hỏa sinh, tức Thổ không đi theo Hỏa.
 
 **Cách C: Thổ sinh ở Tỵ (thuyết của nhà y; có sách chia thể sinh ở Tỵ, dụng sinh ở Thân).** 2 sách.
 
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「體生於巳，乘父母之祿，用生於申，繼父母之位而生也。」 Thể của Thổ sinh ở Tỵ, dụng của Thổ sinh ở Thân.
 - Ngũ Hành Đại Nghĩa (五行大義), trang `五行大義/1`: 「土王四季。本生於巳。」 Sách đời Tùy. Quyển 2 lại chép Thổ 「寄行於寅。生於卯」, và chia riêng cho Thổ ở Thìn Tuất Sửu Mùi.
 
-**Kết luận (quyết bằng suy luận, giữ nguyên).** Đếm phiếu thì cách B nhiều nhất (sáu sách), cách A ba sách, cách C hai sách; KHK vẫn giữ cách A, quyết bằng suy luận. Lý do: các câu của cách B và C nói về hành Thổ (dùng cho nạp âm, ngũ tính, thần sát tính theo ngũ hành), không nói về can Mậu, can Kỷ; ba bộ Tử Bình chép cả hai câu, mỗi câu dùng cho một việc. Mọi sách đều chép Lộc của Mậu ở Tỵ, Kỷ ở Ngọ (mục bt_loc, chín sách không lệch), mà Lộc chính là cung Lâm Quan của vòng trường sinh; vòng khởi ở Dần mới ra Lâm Quan ở Tỵ, khởi ở Thân thì ra Hợi, trái với bảng Lộc. Vòng trường sinh của KHK tính theo can ngày nên giữ cách A. Nếu sau này KHK tính trường sinh theo nạp âm thì phải dùng cách B.
+**Kết luận (quyết bằng suy luận, giữ nguyên).** Đếm phiếu thì cách B nhiều nhất (sáu sách), cách A ba sách, cách C hai sách; KHK vẫn giữ cách A, quyết bằng suy luận. Lý do: các câu của cách B và C nói về hành Thổ (dùng cho nạp âm, ngũ tính, thần sát tính theo ngũ hành), không nói về can Mậu, can Kỷ; ba bộ Tử Bình chép cả hai câu, mỗi câu dùng cho một việc. Mọi sách đều chép Lộc của Mậu ở Tỵ, Kỷ ở Ngọ (mục bt_loc, chín sách không lệch), mà Lộc chính là cung Lâm Quan của vòng trường sinh; vòng khởi ở Dần mới ra Lâm Quan ở Tỵ, khởi ở Thân thì ra Hợi, trái với bảng Lộc. Vòng trường sinh của KHK tính theo can ngày nên giữ cách A. Nếu sau này KHK tính trường sinh theo nạp âm thì phải dùng cách B. Bổ sung 19/12/2026: Tuyển Trạch Kỷ Yếu chép bảng trường sinh theo hành, Thổ sinh ở Thân như cách B. Đó vẫn là bảng theo hành, không nói can Mậu, can Kỷ, nên lý do trên không đổi.
 
 <a id="bt_am_can_nghich"></a>
 ### Vòng trường sinh của can âm (陽生陰死)
@@ -200,18 +209,19 @@ Câu hỏi: Can âm có đi nghịch (chỗ can dương sinh là chỗ can âm t
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (truong_sinh)`
 
-**Cách A (KHK chọn): Có. Can dương đi thuận, can âm đi nghịch.** 3 sách.
+**Cách A (KHK chọn): Có. Can dương đi thuận, can âm đi nghịch.** 4 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷二`: 「阳生阴死，阳死阴生，循环逆顺，变化见矣。」
 - Uyên Hải Tử Bình (淵海子平), trang `淵海子平`: 「阳生阴死，阳死阴生，循环逆顺，变化见矣！」
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「阳生阴死，阳死阴生，循环逆顺，变化见矣。」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「乙ㆍ丁ㆍ己ㆍ辛ㆍ癸陰干，起長生逆行」 Mục 天干正祿 dẫn 《五行論》; bảng 長生訣 cũng ghi 「陽死處陰生；陰死處陽生」.
 
 **Cách B: Không nên câu nệ; xét vượng suy thì can âm đi cùng can dương.** 2 sách.
 
 - Trích Thiên Tủy (滴天髓), trang `滴天髓/03`: 「若專執生死推斷，則誤矣」 Lời chú trong bản chép. Câu 「陽順陰逆，其理固殊，陽生陰死，其論勿執」 ghi ở bản trước không có trong trang 滴天髓/03 (revision 844351) cũng như trong 滴天髓闡微; chưa xác định được sách chứa câu ấy nên thay bằng câu có thật cùng ý.
 - Trích Thiên Tủy Xiển Vi (滴天髓闡微), trang `滴天髓闡微`: 「若论命理，则不专以顺逆为凭，」
 
-**Kết luận (giữ phép tính, thêm ghi chú trong kết quả).** Ba sách theo cách A, hai sách (cùng một dòng Trích Thiên Tủy) bác. KHK giữ cách A để gọi tên mười hai cung, và ghi thêm lời Trích Thiên Tủy vào kết quả để người xem biết đừng lấy riêng chữ Tử, Tuyệt của can âm mà kết luận yếu.
+**Kết luận (giữ phép tính, thêm ghi chú trong kết quả).** Ba sách theo cách A, hai sách (cùng một dòng Trích Thiên Tủy) bác. KHK giữ cách A để gọi tên mười hai cung, và ghi thêm lời Trích Thiên Tủy vào kết quả để người xem biết đừng lấy riêng chữ Tử, Tuyệt của can âm mà kết luận yếu. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn.
 
 <a id="bt_thien_duc"></a>
 ### Thiên Đức (天德)
@@ -220,7 +230,7 @@ Câu hỏi: Thiên Đức của mười hai tháng ở đâu?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_DUC)`
 
-**Cách A (KHK chọn): Giêng Đinh, hai Thân (Khôn), ba Nhâm, tư Tân, năm Hợi (Càn), sáu Giáp, bảy Quý, tám Dần (Cấn), chín Bính, mười Ất, một Tỵ (Tốn), chạp Canh.** 7 sách.
+**Cách A (KHK chọn): Giêng Đinh, hai Thân (Khôn), ba Nhâm, tư Tân, năm Hợi (Càn), sáu Giáp, bảy Quý, tám Dần (Cấn), chín Bính, mười Ất, một Tỵ (Tốn), chạp Canh.** 10 sách.
 
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「天德贵人，正丁二坤，三壬四辛，五乾六甲，七癸八寅，九丙十乙，子巽丑庚之例。」
 - Tinh Học Đại Thành (星學大成), trang `星學大成 (四庫全書本)/卷01`: 「正丁二坤宫三壬四辛同五乾六甲上七癸八寅同九丙十居乙子巽丑庚中」
@@ -229,12 +239,15 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_DUC)`
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「正丁二坤宮，三壬四辛同，五亥六是甲，七癸八艮宮，九丙十乙處，子巳必有功，庚居丑月內」 Dẫn 神白經. Ghi thẳng tháng năm là Hợi, tháng một là Tỵ, đúng cách KHK đổi Càn ra Hợi, Tốn ra Tỵ.
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「堪輿經曰天德者正月丁二月坤三月壬四月辛五月乾六月甲七月癸八月艮九月丙十月乙十一月巽十二月庚」
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「正丁二坤宮，三壬四辛同，五乾六甲上，七癸八艮中，九丙十居乙，子巽五在庚。」 Chữ 五 ở câu cuối là bản chép nhầm chữ 丑.
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「正丁二坤宮。三壬四辛同。五乾六甲上。七癸八艮逢。九丙十居乙。子巽丑庚中。」
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「丁申壬辛亥甲癸寅丙乙巳庚」 Hàng 天德 của bảng 日吉, tháng Giêng tới tháng Chạp; bốn quẻ Khôn, Càn, Cấn, Tốn ghi bằng chi 申, 亥, 寅, 巳.
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全 (四庫全書本)/卷01`: 「丁坤壬辛亥甲癸寅丙乙己庚」 Mục 天徳 ở quyển 1; chữ 己 là 巳 (Tốn) chép lẫn.
 
 **Cách B: Như A, riêng tháng một ghi chữ Tý.** 1 sách.
 
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「十一月生见子字，十二月生见庚字，此为天德。」 Cùng sách, chỗ khác chép 子巽 (tháng Tý ở Tốn); chữ 子 ở đây có lẽ là chép nhầm chữ 巳.
 
-**Kết luận (thêm mới vào phép tính).** Bảy sách trùng nhau. Trước đây KHK chưa an Thiên Đức vì bản chép Tam Mệnh Thông Hội chỉ nêu bốn tháng; nay đủ căn cứ nên thêm. Bốn tháng giữa mùa sách ghi quẻ Khôn, Càn, Cấn, Tốn; Thần Phong Thông Khảo và Tinh Học Đại Thành cho biết trên lá số thì xét chi Thân, Hợi, Dần, Tỵ; Ngũ Hành Tinh Kỷ ghi thẳng Hợi và Tỵ. Chỗ ghi Tý ở tháng một chỉ có một lần và trái với chính sách ấy, KHK không theo.
+**Kết luận (thêm mới vào phép tính).** Mười sách trùng nhau (19/12/2026 thêm hai sách chọn ngày Triều Tiên và Lục Nhâm Đại Toàn). Trước đây KHK chưa an Thiên Đức vì bản chép Tam Mệnh Thông Hội chỉ nêu bốn tháng; nay đủ căn cứ nên thêm. Bốn tháng giữa mùa sách ghi quẻ Khôn, Càn, Cấn, Tốn; Thần Phong Thông Khảo và Tinh Học Đại Thành cho biết trên lá số thì xét chi Thân, Hợi, Dần, Tỵ; Ngũ Hành Tinh Kỷ ghi thẳng Hợi và Tỵ. Chỗ ghi Tý ở tháng một chỉ có một lần và trái với chính sách ấy, KHK không theo.
 
 <a id="bt_nguyet_duc"></a>
 ### Nguyệt Đức (月德)
@@ -243,7 +256,7 @@ Câu hỏi: Nguyệt Đức của mười hai tháng ở đâu?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC)`
 
-**Cách A (KHK chọn): Dần Ngọ Tuất ở Bính; Thân Tý Thìn ở Nhâm; Hợi Mão Mùi ở Giáp; Tỵ Dậu Sửu ở Canh.** 6 sách.
+**Cách A (KHK chọn): Dần Ngọ Tuất ở Bính; Thân Tý Thìn ở Nhâm; Hợi Mão Mùi ở Giáp; Tỵ Dậu Sửu ở Canh.** 8 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「申子辰会酉出，庚入垣于壬；」
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「寅午戌月在丙，申子辰月在壬，亥卯未月在甲，巳酉丑月在庚，此为月德。」
@@ -251,8 +264,10 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC)`
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「正五九月在丙二六十月在甲三七十一月在壬四八十二月在庚」
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰月德者正五九月在丙二六十月在甲三七十一月在壬四八十二月在庚」
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「寅午戌月丙為德。亥卯未局甲旺時，申子辰逢壬水是，巳酉醜庚金生輝。」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「正五九月在丙方。二六十月甲上當。三七十一向壬走。四八十二入庚鄕。」
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「丙甲壬庚丙甲壬庚丙甲壬庚」 Hàng 月德 của bảng 日吉, tháng Giêng tới tháng Chạp.
 
-**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản.
+**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="bt_nguyet_duc_hop"></a>
 ### Nguyệt Đức Hợp (月德合)
@@ -261,7 +276,7 @@ Câu hỏi: Nguyệt Đức Hợp của mười hai tháng ở can nào?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)`
 
-**Cách A (KHK chọn): Dần Ngọ Tuất ở Tân; Thân Tý Thìn ở Đinh; Hợi Mão Mùi ở Kỷ; Tỵ Dậu Sửu ở Ất.** 6 sách.
+**Cách A (KHK chọn): Dần Ngọ Tuất ở Tân; Thân Tý Thìn ở Đinh; Hợi Mão Mùi ở Kỷ; Tỵ Dậu Sửu ở Ất.** 8 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「月备合，如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。」 月备合 là chữ chép nhầm của 月德合.
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「正月丁为天德，丙为月德，辛为月合，壬为月空。」 Nguyệt Đức Hợp gọi là 月合.
@@ -269,8 +284,10 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)`
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰月德合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙」 巳 đúng là 己.
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「歴例曰月徳合者正五九月在辛二六十月在巳三七十一月在丁四八十二月在乙」 Chép lại 星厯考原, cùng dẫn 厯例; 巳 đúng là 己.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「正月辛，二月己，三月丁，四月乙，五月辛，六月已，七月丁，」 已 đúng là 己.
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「月德合辛巳丁乙辛巳丁乙辛巳丁乙」 Hàng 月德合 của bảng tháng; bản chép viết 己 thành 巳.
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「辛己丁己辛己丁乙辛己丁乙」 Hàng 月德合 của bảng 日吉. Tháng Tư chép 己, các tháng Tám, Chạp cùng nhóm đều là 乙, có lẽ chép nhầm một chữ.
 
-**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào bo_sung.py (_NGUYET_DUC_HOP), chỉ nêu vị trí, không phán cát hung.
+**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào bo_sung.py (_NGUYET_DUC_HOP), chỉ nêu vị trí, không phán cát hung. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="bt_sao_tam_hop"></a>
 ### Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)
@@ -279,15 +296,16 @@ Câu hỏi: Dịch Mã, Hàm Trì, Kiếp Sát an theo chi năm ra sao?
 
 Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_by_cuc)`
 
-**Cách A (KHK chọn): Thân Tý Thìn có Mã ở Dần, Hàm Trì ở Dậu, Kiếp Sát ở Tỵ; ba nhóm còn lại xoay theo.** 5 sách.
+**Cách A (KHK chọn): Thân Tý Thìn có Mã ở Dần, Hàm Trì ở Dậu, Kiếp Sát ở Tỵ; ba nhóm còn lại xoay theo.** 6 sách.
 
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「申子辰人，马在寅」
 - Thần Phong Thông Khảo (神峰通考), trang `神峰通考`: 「寅午戌生见申字,申子辰生见寅字,巳酉丑生见亥字,亥卯未生见巳字,此为驿马。」
 - Quả Lão Tinh Tông (果老星宗), trang `張果星宗`: 「咸池：主色欲，酉午卯子酉午卯子酉午卯子。」 Mười hai chữ xếp theo chi năm Tý đến Hợi; dòng Kiếp Sát là 巳寅亥申 lặp ba lần.
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「申子辰馬在寅」
 - Tam Mệnh Chỉ Mê Phú (三命指迷賦), trang `三命指迷賦 (四庫全書本)/卷上`: 「馬者如寅午戌馬在申」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「寅午戌馬在申。亥卯未馬在巳。申子辰馬在寅。巳酉丑馬在亥。」 Chỉ chép Dịch Mã.
 
-**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản.
+**Kết luận (giữ nguyên).** Các sách đã đọc đều chép như nhau, không có dị bản. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn.
 
 <a id="bt_khoi_van"></a>
 ### Tuổi vào đại vận (起運)
@@ -460,15 +478,16 @@ Câu hỏi: Tám quẻ nạp can nào, và nạp chi từng hào thế nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (NAJIA, profile ZENSHAN_BUYI_WIKISOURCE_AUGMENTED_NAJIA_K3; cảnh báo NAJIA_EDITORIAL_LAYER ở ski`
 
-**Cách A (KHK chọn): 乾 nạp 甲壬, 坤 乙癸, 震 庚, 巽 辛, 坎 戊, 離 己, 艮 丙, 兌 丁; chi theo bảng 渾天甲子.** 5 sách.
+**Cách A (KHK chọn): 乾 nạp 甲壬, 坤 乙癸, 震 庚, 巽 辛, 坎 戊, 離 己, 艮 丙, 兌 丁; chi theo bảng 渾天甲子.** 6 sách.
 
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷1`: 「乾納甲壬坤納乙癸乾坤包括始終之義也其餘六卦則自下而上法畫卦者之自下而上也震巽隂陽起於下故震納庚巽納辛坎離隂陽交於中故坎納戊離納己艮兌隂陽極於上故艮納丙兌納丁」 Đủ 8 quẻ nạp can.
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷01`: 「考原曰乾納甲壬坤納乙癸乾坤包括始終之義也其餘六卦則自下而上」 Dẫn nguyên 考原 (có ghi 考原曰)
 - Tăng San Bốc Dịch (增刪卜易), trang `增刪卜易`: 「乾內甲外壬，三男丙戊庚；坤內乙外癸，三女丁己辛。」 Nạp can: 乾甲壬 坤乙癸, 艮丙 坎戊 震庚, 兌丁 離己 巽辛.
 - Độn Giáp Diễn Nghĩa (遁甲演義), trang `遁甲演義 (四庫全書本)/卷3`: 「易稱乾納甲壬乾為天天道上升以甲數至壬其數九」 Chỉ nói 乾坤 (甲壬, 乙癸)
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷一`: 「纳音与《易》纳甲同法：乾纳甲、坤纳癸」 Giản thể, chỉ nói lược 乾甲 坤癸 (không đủ 壬/乙).
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「乾金甲子外壬午。」 Mục 渾天納甲裝卦訣, đủ tám quẻ; quẻ Khôn ghi 「坤土乙未外癸丑」.
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: mười sách độc lập cùng một bảng, chỉ có chữ chép nhầm. Bảng KHK khớp từng ô. Địa chi hào hai, hào ba chỉ Tăng San Bốc Dịch nêu trực tiếp.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: mười sách độc lập cùng một bảng, chỉ có chữ chép nhầm. Bảng KHK khớp từng ô. Địa chi hào hai, hào ba chỉ Tăng San Bốc Dịch nêu trực tiếp. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn.
 
 <a id="lh_luc_thu"></a>
 ### Lục thú (六獸)
@@ -493,14 +512,17 @@ Câu hỏi: Ngày Thiên Xá là những ngày nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天赦)`
 
-**Cách A (KHK chọn): Mùa xuân ngày Mậu Dần, mùa hạ ngày Giáp Ngọ, mùa thu ngày Mậu Thân, mùa đông ngày Giáp Tý.** 4 sách.
+**Cách A (KHK chọn): Mùa xuân ngày Mậu Dần, mùa hạ ngày Giáp Ngọ, mùa thu ngày Mậu Thân, mùa đông ngày Giáp Tý.** 7 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「歴例曰春戊寅夏甲午秋戊申冬甲子是也」
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰春戊寅夏甲午秋戊申冬甲子是也」
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「天赦吉日春戊寅，夏甲午，秋戊申，冬甲子。」
 - Ngũ Hành Tinh Kỷ (五行精紀), trang `五行精紀`: 「春戊寅夏甲午秋戊申冬甲子」 Mục 天赦日.
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「戊寅甲午戊申甲子」 Hàng 天赦, bốn cột xuân, hạ, thu, đông.
+- Đổng Công Tuyển Trạch Nhật Yếu Lãm (董公選擇日要覽), trang `董公選擇日要覽`: 「戊寅天赦用之卻吉」 Tháng Giêng, ngày Khai Dần. Các tháng Năm, Bảy, Mười Một chép 甲午天赦, 戊申天赦, 甲子天赦.
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全 (四庫全書本)/卷01`: 「春戊寅夏甲午」 Bảng chép dồn cột: nửa sau 「秋戊申冬甲子」 nằm cách mấy chữ trong cùng mục 天赦.
 
-**Kết luận (giữ nguyên).** Bốn sách chép giống nhau từng chữ. KHK giữ nguyên.
+**Kết luận (giữ nguyên).** Bảy sách chép giống nhau; Lục Nhâm Đại Toàn chép dồn cột nhưng đủ bốn ngày, Đổng Công Tuyển Trạch ghi bốn ngày ở bốn tháng giữa mùa. KHK giữ nguyên.
 
 <a id="tn_thien_an"></a>
 ### Thiên Ân (天恩)
@@ -509,13 +531,14 @@ Câu hỏi: Ngày Thiên Ân là những ngày nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天恩)`
 
-**Cách A (KHK chọn): Mười lăm ngày. Giáp Tý tới Mậu Thìn, Kỷ Mão tới Quý Mùi, Kỷ Dậu tới Quý Sửu.** 3 sách.
+**Cách A (KHK chọn): Mười lăm ngày. Giáp Tý tới Mậu Thìn, Kỷ Mão tới Quý Mùi, Kỷ Dậu tới Quý Sửu.** 4 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「歴例曰常以甲子至戊辰巳卯至癸未巳酉至癸丑凡一十五日」 Bản Tứ Khố viết 巳 thay 己.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「天恩吉日甲子，乙丑，丙寅，丁卯，戊辰，已卯，庚辰，辛巳，壬午，癸未，已酉．庚戌，辛亥，壬子，癸醜。」 Bản chép viết 已 thay 己, 醜 thay 丑.
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰常以甲子至戊辰己夘至癸未己酉至癸丑凡一十五日」
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「甲子，乙丑，丙寅，丁卯，戊辰，己卯，庚辰，辛巳，壬午，癸未，己酉，庚戌，辛亥，壬子，癸丑。」
 
-**Kết luận (giữ nguyên).** Các sách chép cùng mười lăm ngày. KHK giữ nguyên.
+**Kết luận (giữ nguyên).** Các sách chép cùng mười lăm ngày. KHK giữ nguyên. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="tn_mau_thuong"></a>
 ### Mẫu Thương (母倉)
@@ -524,13 +547,14 @@ Câu hỏi: Ngày Mẫu Thương theo mùa là những chi nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (母倉)`
 
-**Cách A (KHK chọn): Xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu.** 3 sách.
+**Cách A (KHK chọn): Xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu.** 4 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「歴例曰春亥子夏寅卯秋辰戌丑未冬申酉土王後巳午」
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「母倉吉日春亥子，夏寅卯，秋辰戊醜未，冬申酉。土王用事後巳午日。」 Bản chép viết 戊 thay 戌, 醜 thay 丑.
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「厯例曰春亥子夏寅卯秋辰戌丑未冬申酉土王後己午」
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「亥子寅卯辰戌丑未申酉」 Hàng 母倉, bốn cột xuân, hạ, thu, đông; sau tiết thổ vượng dùng ngày 巳, 午.
 
-**Kết luận (giữ nguyên).** Các sách chép cùng một bảng. Cả ba còn thêm ngày Tỵ, Ngọ sau khi Thổ vượng (mười tám ngày cuối mỗi mùa); phần này engine của KHK ghi là tính theo ngữ cảnh.
+**Kết luận (giữ nguyên).** Các sách chép cùng một bảng. Cả ba còn thêm ngày Tỵ, Ngọ sau khi Thổ vượng (mười tám ngày cuối mỗi mùa); phần này engine của KHK ghi là tính theo ngữ cảnh. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="tn_tam_sat"></a>
 ### Tam Sát (三煞)
@@ -555,13 +579,15 @@ Câu hỏi: Thanh Long khởi ở giờ nào theo chi ngày, và thứ tự mư�
 
 Chỗ tính trong KHK: `web/xem_ngay.py (HOANG_DAO_SEQ, HOANG_DAO_GOOD, HOANG_DAO_START)`
 
-**Cách A (KHK chọn): Thứ tự 青龍 明堂 天刑 朱雀 金匱 天德 白虎 玉堂 天牢 玄武 司命 勾陳; 寅申 khởi 子, 卯酉 khởi 寅, 辰戌 khởi 辰, 巳亥 khởi 午, 子午 khởi 申, 丑未 khởi 戌.** 3 sách.
+**Cách A (KHK chọn): Thứ tự 青龍 明堂 天刑 朱雀 金匱 天德 白虎 玉堂 天牢 玄武 司命 勾陳; 寅申 khởi 子, 卯酉 khởi 寅, 辰戌 khởi 辰, 巳亥 khởi 午, 子午 khởi 申, 丑未 khởi 戌.** 5 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷07`: 「考原曰黄黒二道者黄道六黑道六共十有二以配十有二辰一青龍二明堂三天刑四朱雀五金匱六天德七白虎八玉堂九天牢十元武十一司命十二勾陳其法則寅申青龍起子卯酉起寅辰戌起辰巳亥起午子午起申丑未起戌順行十二辰」 Thứ tự 12 thần + điểm khởi theo chi ngày (cho giờ).
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷5`: 「寅申青龍起子卯酉起寅辰戌起辰巳亥起午子午起申丑未起戌順行十二辰」 Nguồn gốc của đoạn 協紀
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「寅申須加子，卯酉卻居寅，辰戌龍位上，巳亥午上存，子午臨申他，醜未戌相尋。」 Cùng bảng khởi giờ theo chi ngày
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「靑龍寅ㆍ申起子，卯ㆍ酉起寅，辰ㆍ戌起辰，己ㆍ亥起午，子ㆍ午起申，丑ㆍ未起戌。」 Thứ tự mười hai thần ở cùng mục: 靑龍 明堂 天刑 朱雀 金櫃 大德 白虎 玉堂 天牢 玄武 司命 句陳 (大德 chép thay 天德).
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「靑龍黃道子寅辰午申戌子寅辰午申戌」 Hàng 靑龍黃道 theo tháng Giêng tới tháng Chạp; các hàng 明堂, 金匱, 天德黃道 kế dưới cũng khớp.
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: hai nguồn độc lập cùng một bảng (Hiệp Kỷ chép lại Tinh Lịch Khảo Nguyên). Bảng KHK khớp; KHK ghi tên 寶光 ở chỗ sách ghi 天德.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: hai nguồn độc lập cùng một bảng (Hiệp Kỷ chép lại Tinh Lịch Khảo Nguyên). Bảng KHK khớp; KHK ghi tên 寶光 ở chỗ sách ghi 天德. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="tn_nguyet_yem"></a>
 ### Nguyệt Yếm (月厭)
@@ -570,14 +596,15 @@ Câu hỏi: Nguyệt Yếm của mười hai tháng ở chi nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml (trường 月厭 theo từng tháng; MONTH_KEYS trong factor_engine.py dòng 9)`
 
-**Cách A (KHK chọn): 月厭 tháng 1 tại 戌, đi nghịch 12 chi (1戌 2酉 3申 4未 5午 6巳 7辰 8卯 9寅 10丑 11子 12亥); 厭對 = chi đối xung (tháng 1 tại 辰, đi nghịch).** 4 sách.
+**Cách A (KHK chọn): 月厭 tháng 1 tại 戌, đi nghịch 12 chi (1戌 2酉 3申 4未 5午 6巳 7辰 8卯 9寅 10丑 11子 12亥); 厭對 = chi đối xung (tháng 1 tại 辰, đi nghịch).** 5 sách.
 
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷4`: 「月厭者正月在戌逆行十二辰」 Dẫn 厯例 (和 天寶厯)
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷04`: 「月厭為隂謂之隂建正月起戌逆行十二辰」 Chép lại 考原/天寶厯, không tính độc lập
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「如正月，月厭在戌，厭對在辰，逆行十二辰」 Có bảng 12 tháng đủ (正月戌/厭對辰 ...
 - Tam Mệnh Thông Hội (三命通會), trang `三命通會/卷三`: 「有月厌，正月戊，二月酉，三月申，四月未，五月午，六月巳，七月辰，八月卯，九月寅，十月丑，十一月子，十二月亥。」 Giản thể 厌
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「月厭戌酉申未午巳辰卯寅丑子亥」
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="tn_nguyet_an"></a>
 ### Nguyệt Ân, Tứ Tướng, Thời Đức (月恩, 四相, 時德)
@@ -586,12 +613,14 @@ Câu hỏi: Nguyệt Ân theo tháng, Tứ Tướng và Thời Đức theo mùa 
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (factor 月恩 MONTH_STEM_LOOKUP; 四相 SEASON_STEM_SET; 時徳 SEASON_BRANCH_SET)`
 
-**Cách A (KHK chọn): 月恩 theo tháng 1..12 = 丙 丁 庚 己 戊 辛 壬 癸 庚 乙 甲 辛 (thiên can do chi tháng kiến sinh ra, dương sinh dương, âm sinh âm); 四相 xuân 丙丁, hạ 戊己, thu 壬癸, đông 甲乙; 時德 xuân 午, hạ 辰, thu 子, đông 寅.** 2 sách.
+**Cách A (KHK chọn): 月恩 theo tháng 1..12 = 丙 丁 庚 己 戊 辛 壬 癸 庚 乙 甲 辛 (thiên can do chi tháng kiến sinh ra, dương sinh dương, âm sinh âm); 四相 xuân 丙丁, hạ 戊己, thu 壬癸, đông 甲乙; 時德 xuân 午, hạ 辰, thu 子, đông 寅.** 4 sách.
 
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷3`: 「月恩者正月丙二月丁三月庚四月己五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛」 dẫn 厯例
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「月恩者正月丙二月丁三月庚四月巳五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛」 chép lại 厯例 như 星厯考原
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「月恩丙丁庚己戊辛壬癸庚乙甲辛」 Hàng 月恩 của bảng tháng.
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「丙丁庚己戊辛壬癸庚乙甲辛」 Hàng 月恩 của bảng 日吉; hàng 四相 (丙丁, 戊己, 壬癸, 甲乙) và 時德 (午, 辰, 子, 寅) cùng bảng cũng khớp.
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 1 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 1 sách độc lập theo cách chọn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 ## Kỳ Môn
 
@@ -836,12 +865,13 @@ Câu hỏi: Tám sao du niên xếp vào tám hướng theo bài nào?
 
 Chỗ tính trong KHK: `web/bat_trach.py (YOU_NIAN)`
 
-**Cách A (KHK chọn): Càn lục thiên ngũ họa tuyệt diên sinh; Khảm ngũ thiên sinh diên tuyệt họa lục; sáu câu còn lại xoay theo.** 2 sách.
+**Cách A (KHK chọn): Càn lục thiên ngũ họa tuyệt diên sinh; Khảm ngũ thiên sinh diên tuyệt họa lục; sáu câu còn lại xoay theo.** 3 sách.
 
 - Dương Trạch Thập Thư (陽宅十書), trang `Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/81`: 「乾六天五禍絕延生」 Trang ảnh đã chép chữ của 欽定古今圖書集成 藝術典 第676卷; bảy câu kia ở cùng trang.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「乾六天五禍絕延生，巽天五六禍生絕延，坎五天生延絕禍六，離六五絕延禍生天。艮六絕禍生延天五，坤天延絕生禍五六，震延生禍絕五天六，兌生禍延絕六五天。」
+- Bát Trạch Minh Kính (八宅明鏡), trang `archive.org/20260507_20260507_0702, tờ 288 (卷上 葉七)`: 「乾六天五禍絶延生，坎五天生延絶禍六，艮六絶禍生延天五，震延生禍絶五天六，巽天五六禍生絶延，離六五絶延禍生天，坤天延絶生禍五六，兊生禍延絶六五天」 Mục 遊年歌, chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng (1760); bản khắc viết 絶, 兊.
 
-**Kết luận (giữ nguyên).** Hai sách chép tám câu giống nhau từng chữ, trùng bảng KHK đang dùng (test so từng câu). KHK giữ nguyên.
+**Kết luận (giữ nguyên).** Ba sách chép tám câu giống nhau; Bát Trạch Minh Kính đọc trên ảnh bản khắc 1760, chỉ khác dạng chữ 絶, 兊. Bảng trùng bảng KHK đang dùng (test so từng câu). KHK giữ nguyên.
 
 <a id="pt_menh_quai"></a>
 ### Mệnh quái Bát Trạch (命卦)
@@ -850,12 +880,20 @@ Câu hỏi: Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5
 
 Chỗ tính trong KHK: `web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan)`
 
-**Cách A (KHK chọn): Nam: thượng nguyên khởi 1 (Khảm), trung 4 (Tốn), hạ 7 (Đoài), nghịch, 5 ký Khôn. Nữ: 5, 2, 8, thuận, 5 ký Cấn. Đông tứ = Chấn Tốn Khảm Ly; Tây tứ = Càn Khôn Cấn Đoài..** 2 sách.
+**Cách A (KHK chọn): Nam: thượng nguyên khởi 1 (Khảm), trung 4 (Tốn), hạ 7 (Đoài), nghịch, 5 ký Khôn. Nữ: 5, 2, 8, thuận, 5 ký Cấn. Đông tứ = Chấn Tốn Khảm Ly; Tây tứ = Càn Khôn Cấn Đoài..** 5 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷35`: 「三元經曰九宫建宅男命上元甲子起坎一中元甲子起巽四下元甲子起兑七逆行九宫女命上元甲子起中五中元甲子起坤二下元甲子起艮八順行九宫」 Dẫn 三元經
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「凡男女五宮，男寄坤二宮，女寄艮八宮」 Chỉ chép phần 5 ký cung.
+- Bát Trạch Minh Kính (八宅明鏡), trang `archive.org/20260507_20260507_0702, tờ 288 (卷上 葉七)`: 「上元甲子一宮連，中元起巽下兊間，上五中二下八女，男逆女順起根源」 Bài 排山掌上起三元甲子訣, chép tay từ ảnh bản khắc 1760.
+- Dương Trạch Thập Thư (陽宅十書), trang `Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/75`: 「甲子一宮連，中元起巽下兌間。上五中二下八女，男逆女順起根源。」 Mục 起男女上中下元訣, cùng bài với 八宅明鏡.
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷2`: 「今以三元九星例推之則起兌七者乃下元非上元也起坎一者乃上元非中元也起巽四者乃中元非下元也」 Sách chép cách B (lối hợp hôn) rồi bác: theo phép cửu tinh ba nguyên thì nam khởi Khảm Nhất phải là thượng nguyên.
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 3 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (1 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: cao.
+**Cách B: Nam: thượng nguyên khởi 7 (Đoài), trung 1 (Khảm), hạ 4 (Tốn), nghịch; nữ như cách A (5, 2, 8, thuận). Sách ghi là lối hợp hôn..** 2 sách.
+
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷2`: 「上元甲子男起七宫女起五宫中元甲子男起一宫女起二宫下元甲子男起四宫女起八宫男逆而女順」 Mục 男女九宫; sách nói người làm âm dương dùng để hợp hôn, rồi bác (xem phiếu ở cách A).
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/中`: 「三元男女合婚：上元甲子，男起七宮，女起五宮。中元甲子，男起一宮，女起二宮。下元甲子，男起四宮，女起八宮。」 Dùng để hợp hôn; câu sau ghi 「男並逆行，女並順行」.
+
+**Kết luận (giữ nguyên).** Năm sách theo cách A: Hiệp Kỷ Biện Phương Thư (dẫn 三元經), Ngọc Hạp Ký, Dương Trạch Thập Thư và Bát Trạch Minh Kính (cùng chép bài 「上元甲子一宮連」), Tinh Lịch Khảo Nguyên. Cách B có ở Tuyển Trạch Yếu Lược (Triều Tiên, thế kỷ 15) và được Tinh Lịch Khảo Nguyên chép lại, cả hai đều nói là lối hợp hôn; Khảo Nguyên bác cách này vì lệch với phép cửu tinh ba nguyên (nam khởi Khảm Nhất phải là thượng nguyên). Phần của nữ hai cách giống nhau. KHK giữ cách A cho mệnh quái Bát Trạch. Nếu sau này làm hợp hôn theo sách Triều Tiên thì cách B là dị bản phải ghi.
 
 <a id="pt_24_son"></a>
 ### Hai mươi bốn sơn (二十四山)
@@ -864,24 +902,60 @@ Câu hỏi: Mỗi quẻ quản ba sơn nào?
 
 Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI_DIRECTIONAL_PROFILES_V1.yaml (XIEJI_24SHAN_V1.groups)`
 
-**Cách A (KHK chọn): 8 quẻ x 3 sơn: 戌乾亥/壬子癸/丑艮寅/甲卯乙/辰巽巳/丙午丁/未坤申/庚酉辛 (24 = 8 can + 4 duy + 12 chi, bỏ 戊己).** 4 sách.
+**Cách A (KHK chọn): 8 quẻ x 3 sơn: 戌乾亥/壬子癸/丑艮寅/甲卯乙/辰巽巳/丙午丁/未坤申/庚酉辛 (24 = 8 can + 4 duy + 12 chi, bỏ 戊己).** 5 sách.
 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷02`: 「以二十四山分屬八卦則一卦筦三山戌乾亥屬乾壬子癸屬坎丑艮寅屬艮甲卯乙屬震辰巽巳屬巽丙午丁屬離未坤申屬坤庚酉辛屬兌謂之八宫」 Nói rõ thứ tự và cách chia
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷1`: 「戌乾亥也壬子癸也丑艮寅也甲卯乙也辰巽巳也丙午丁也未坤申也庚酉辛」 Cùng nguồn với 協紀辨方書 (協紀chép lại 考原)
 - Quả Lão Tinh Tông (果老星宗), trang `張果星宗`: 「干居戌亥，坎子宫。艮立丑寅，震卯中。巽在辰巳，离午位。坤占未申，兑酉同。」 Chỉ nêu cặp chi theo quẻ, không liệt kê 壬癸/甲乙/丙丁/庚辛
 - Thái Ất Bí Thư (太乙秘書), trang `太乙秘書`: 「二黄始宫 燕吴越青 丑艮寅 三艮宫。」 Nhóm 戌干亥 / 丑艮寅 / 辰巽巳 / 未坤申 và 子午卯酉 ở trung cung
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「乾戌亥。坎壬癸。艮丑寅。辰甲乙。巽辰巳。离丙丁。坤未申。兌庚辛。」 Mục 一卦統三山; chữ 辰 ở nhóm thứ tư là 震 chép nhầm.
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (3 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (3 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn.
+
+<a id="pt_tam_nguyen"></a>
+### Tam nguyên và năm mốc (三元)
+
+Câu hỏi: Một vòng tam nguyên bao nhiêu năm, năm Giáp Tý nào vào thượng nguyên?
+
+Chỗ tính trong KHK: `web/bat_trach.py (YUAN_EPOCH); knowledge/tools/phong_thuy.py (NIEN_EPOCH, VAN_YEARS)`
+
+**Cách A (KHK chọn): Ba nguyên, mỗi nguyên 60 năm, 180 năm một vòng; các năm Giáp Tý 1504, 1684, 1864, 2044 vào thượng nguyên.** 4 sách.
+
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷08`: 「上元甲子中宫起一白中元甲子起四緑下元甲子起七赤三元一百八十年而一週」 Dẫn 星曆考原; cùng mục lấy năm Giáp Tý Khang Hy 23 (1684) làm thượng nguyên.
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷2`: 「上元甲子中宫起一白中元甲子起四綠下元甲子起七赤三元一百八十年而一週」 Cùng mục 三元年九星 lấy năm Giáp Tý Khang Hy 23 (1684) làm thượng nguyên.
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「蓋三元者，以六十年爲一元，一百八十年分爲三元。近自康熙二十三年甲子爲上元，乾隆九年甲子爲中元，嘉慶九年甲子爲下元，至同治三年甲子復爲上元。」 Đồng Trị 3 là năm 1864.
+- Dương Trạch Thập Thư (陽宅十書), trang `Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/75`: 「第一甲子六十年為上元，第二甲子六十年為中元，第三甲子六十年為下元」 Cùng trang: 「弘治十七年甲子以後，「上元」」 (năm 1504, sớm hơn 1684 đúng 180 năm).
+
+**Kết luận (giữ nguyên).** Bốn sách cùng một vòng 180 năm và cùng mốc: Dương Trạch Thập Thư lấy năm 1504, Hiệp Kỷ và Tinh Lịch Khảo Nguyên lấy năm 1684, Tuyển Trạch Kỷ Yếu (Triều Tiên) kể tới năm 1864; ba mốc cách nhau đúng 180 năm. KHK lấy 1504 làm mốc ở Bát Trạch và 1864 ở Huyền Không, cùng một vòng. Chia mỗi nguyên ba vận, mỗi vận 20 năm thì chưa sách nào ở đây nói; KHK theo riêng Thẩm Thị Huyền Không Học và đã ghi là một nguồn (knowledge/phong_thuy/huyen_khong.yaml, van_20).
+
+<a id="pt_sao_nam"></a>
+### Sao năm và đường bay (年家九星)
+
+Câu hỏi: Sao năm khởi từ sao nào, đổi mỗi năm ra sao, bay ra tám phương theo đường nào?
+
+Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH)`
+
+**Cách A (KHK chọn): Năm Giáp Tý thượng nguyên Nhất Bạch vào giữa, trung nguyên Tứ Lục, hạ nguyên Thất Xích, mỗi năm lùi một sao; sao vào giữa rồi bay thuận: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn.** 4 sách.
+
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷08`: 「甲子一白入中宫二黑在乾三碧在兌四緑在艮五黄在離六白在坎七赤在坤八白在震九紫在巽」 Ví dụ năm Giáp Tý Khang Hy 23; trước đó ghi 「逐年逆轉」 (mỗi năm lùi một sao).
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷2`: 「甲子一白入中宫二黑居乾三碧居兌四綠居艮五黃居離六白居坎七赤居坤八白居震九紫居巽」
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「上元甲子一白求。中元四綠甲子遊。下元七赤兌上發。九星順走逆年頭。」 Lời giải cùng mục: 「若丁卯年用事，卽以七赤入中宮，順行九宮，八白加乾，九紫加兌」.
+- Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「將一白移于二黑上，二黑移於三碧上，三碧移於四綠上」 Mục 洛書九宮順行圖: các sao dời theo thứ tự số, tức đi theo đường Lạc thư thuận.
+
+**Kết luận (giữ nguyên).** Bốn sách cùng một cách, không có dị bản. Ngọc Hạp Ký không nêu tên tám phương mà tả cách dời sao theo thứ tự số, ra cùng đường bay. KHK giữ nguyên.
 
 ## Sách đã dùng để đối chiếu
 
+- Bát Trạch Minh Kính (八宅明鏡): 2 điểm
 - Trích Thiên Tủy (滴天髓): 2 điểm
 - Trích Thiên Tủy Xiển Vi (滴天髓闡微): 3 điểm
+- Đổng Công Tuyển Trạch Nhật Yếu Lãm (董公選擇日要覽): 1 điểm
 - Độn Giáp Diễn Nghĩa (遁甲演義): 6 điểm
 - Quả Lão Tinh Tông (果老星宗): 9 điểm
 - Hoàng Kim Sách (黃金策): 1 điểm
 - Hỏa Châu Lâm (火珠林): 3 điểm
 - Lý Hư Trung Mệnh Thư (李虛中命書): 4 điểm
+- Lục Nhâm Đại Toàn (六壬大全): 5 điểm
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註): 4 điểm
 - Kỳ Môn Bảo Giám (奇門寶鑑): 1 điểm
 - Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗): 8 điểm
@@ -894,16 +968,18 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI
 - Thái Ất Bí Thư (太乙秘書): 5 điểm
 - Ngũ Hành Đại Nghĩa (五行大義): 2 điểm
 - Ngũ Hành Tinh Kỷ (五行精紀): 15 điểm
-- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 24 điểm
-- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 17 điểm
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 26 điểm
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 20 điểm
 - Tinh Mệnh Tổng Quát (星命總括): 2 điểm
 - Tinh Học Đại Thành (星學大成): 10 điểm
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要): 15 điểm
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略): 10 điểm
 - Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 4 điểm
-- Dương Trạch Thập Thư (陽宅十書): 1 điểm
+- Dương Trạch Thập Thư (陽宅十書): 3 điểm
 - Dịch Lâm Bổ Di (易林補遺): 7 điểm
 - Uyên Hải Tử Bình (淵海子平): 8 điểm
 - Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) (元史): 1 điểm
-- Ngọc Hạp Ký (玉匣記): 15 điểm
+- Ngọc Hạp Ký (玉匣記): 16 điểm
 - Ngọc Chiếu Định Chân Kinh (玉照定真經): 2 điểm
 - Tăng San Bốc Dịch (增刪卜易): 5 điểm
 - Tử Vi Đẩu Số Toàn Thư (紫微斗數全書): 4 điểm
@@ -941,4 +1017,3 @@ Chưa đọc được nên không tính phiếu, chỉ giữ tên trong sổ ngu
 - Tử Bình Chân Thuyên (子平真詮)
 - Tử Vi Đẩu Số Toàn Tập (紫微斗數全集)
 - Tử Vi Đẩu Số Tiệp Lãm (1581) (新刻纂集紫微斗數捷覽)
-- Bát Trạch Minh Kính (八宅明鏡)

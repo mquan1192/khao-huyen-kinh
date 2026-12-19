@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 THU_MUC = ROOT / "sources" / "thu_muc.yaml"
 WORKS = ROOT / "sources" / "works.yaml"
-MON = {"bat_tu", "tu_vi", "luc_hao", "mai_hoa", "trach_nhat", "phong_thuy", "ky_mon", "thai_at", "that_chinh", "nen_tang", "kinh_su"}
+MON = {"bat_tu", "tu_vi", "luc_hao", "mai_hoa", "trach_nhat", "phong_thuy", "ky_mon", "luc_nham", "thai_at", "that_chinh", "nen_tang", "kinh_su"}
 HOST = {"ws": "zh.wikisource.org", "wp": "zh.wikipedia.org"}
 
 

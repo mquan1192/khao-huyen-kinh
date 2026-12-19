@@ -8,7 +8,7 @@
 
 [![Mở web](https://img.shields.io/badge/M%E1%BB%9F_web-qhome.cloud%2Fkhk-b8892b?style=for-the-badge)](https://qhome.cloud/khk/)
 [![Python](https://img.shields.io/badge/Python-th%C6%B0_vi%E1%BB%87n_chu%E1%BA%A9n-3b2a6b?style=for-the-badge&logo=python&logoColor=white)](#web-và-api-nhúng)
-[![Cổ thư](https://img.shields.io/badge/C%E1%BB%95_th%C6%B0-102%2F136_b%E1%BB%99_%C4%91%C3%A3_%C4%91%E1%BB%8Dc-7a4b12?style=for-the-badge)](#-con-số)
+[![Cổ thư](https://img.shields.io/badge/C%E1%BB%95_th%C6%B0-102%2F140_b%E1%BB%99_%C4%91%C3%A3_%C4%91%E1%BB%8Dc-7a4b12?style=for-the-badge)](#-con-số)
 [![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y_ph%C3%A9p-Apache_2.0-555?style=for-the-badge)](LICENSE)
 
 <picture>
@@ -28,7 +28,7 @@
 | ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số cho việc đang hỏi; mục Công cụ khác có Lục Hào, Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, từ Tết, giỗ tới nhập trạch, khai trương; tự điền ngày âm và can chi, tải ra file .md hoặc in. |
 | 📖 **Tra nghĩa tại chỗ** | Từ điển 513 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
-| 🔍 **Rõ nguồn** | 45 điểm tính đã đối chiếu nhiều sách; chỗ sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào, vì sao. Trang chỉ lập bảng và giải nghĩa, không phán tương lai. |
+| 🔍 **Rõ nguồn** | 47 điểm tính đã đối chiếu nhiều sách; chỗ sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào, vì sao. Trang chỉ lập bảng và giải nghĩa, không phán tương lai. |
 | 📱 **Dễ dùng** | Chạy tốt trên điện thoại; nút riêng cho Sáng, Tối, Tự động và ba cỡ chữ. Ngày sinh chỉ nhớ trên máy người dùng, máy chủ không ghi lại. Kết quả xuất được ra Markdown kèm hình Mermaid. |
 
 ## 📸 Ảnh màn hình
@@ -43,7 +43,7 @@
 <td width="50%"><img src="docs/anh/phong-thuy.jpg" alt="Phong thủy: la bàn 24 sơn và kết luận"><br><sub><b>Phong thủy</b>: kéo la bàn theo độ đo được, thẻ Kết luận tóm tắt căn nhà theo từng sách.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/anh/ve-khk.jpg" alt="Trang Về KHK: số sách đã đọc và thư tịch"><br><sub><b>Về KHK</b>: số sách đã đọc, nguyên tắc làm việc, thư tịch 136 bộ có trạng thái từng bộ.</sub></td>
+<td width="50%"><img src="docs/anh/ve-khk.jpg" alt="Trang Về KHK: số sách đã đọc và thư tịch"><br><sub><b>Về KHK</b>: số sách đã đọc, nguyên tắc làm việc, thư tịch 140 bộ có trạng thái từng bộ.</sub></td>
 <td width="50%" align="center"><img src="docs/anh/dien-thoai.jpg" alt="Trang chủ, lá số và lịch trên điện thoại"><br><sub><b>Trên điện thoại</b>: thanh lối tắt ở đáy màn hình, chữ to, chạm là ra nghĩa.</sub></td>
 </tr>
 </table>
@@ -52,7 +52,7 @@
 
 | Thư tịch | Đã đọc | Chữ Hán đã đọc | Câu trích nguyên văn | Điểm đối chiếu |
 |:---:|:---:|:---:|:---:|:---:|
-| **136 bộ** | **102 bộ** (80 đọc hết, 22 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **45** |
+| **140 bộ** | **102 bộ** (80 đọc hết, 22 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **47** |
 
 Kèm theo: 165 thẻ lời sách có bản dịch Việt, 513 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
 
@@ -103,7 +103,7 @@ Cấu hình, danh sách endpoint, cách nhúng và cách cho cả nhà dùng: `w
 
 `sources/works.yaml` liệt kê các bộ cổ thư KHK dựa vào, bản công khai đã kiểm và trạng thái; `sources/engine_index.json` chỉ ra file engine nào trích sách nào. Kiểm bằng `python sources/tools/check_sources.py` (thêm `--online` để hỏi lại Wikisource). Quy ước trích dẫn: `sources/README.md`.
 
-`sources/doi_chieu.yaml` là bảng đối chiếu chéo: cùng một bảng tính, từng sách chép thế nào, bao nhiêu sách theo mỗi cách, KHK chọn cách nào và vì sao. Bản đọc được: `docs/DOI_CHIEU_SACH.md` (sinh bằng `python sources/tools/doi_chieu.py --write`; thêm `--online` để kiểm lại từng câu trích). Hiện có 19 điểm trên 27 bộ sách; sách nền đã đọc mà chưa dùng được cũng ghi ở đó kèm lý do.
+`sources/doi_chieu.yaml` là bảng đối chiếu chéo: cùng một bảng tính, từng sách chép thế nào, bao nhiêu sách theo mỗi cách, KHK chọn cách nào và vì sao. Bản đọc được: `docs/DOI_CHIEU_SACH.md` (sinh bằng `python sources/tools/doi_chieu.py --write`; thêm `--online` để kiểm lại từng câu trích). Hiện có 47 điểm; sách nền đã đọc mà chưa dùng được cũng ghi ở đó kèm lý do.
 
 ## Thẻ tri thức cổ thư
 

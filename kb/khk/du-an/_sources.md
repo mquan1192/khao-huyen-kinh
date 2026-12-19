@@ -7,8 +7,8 @@ Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 17994 | `c19db0f90d2b` | `modules/tai-lieu.md` | current |
-| `docs/DOI_CHIEU_SACH.md` | 96763 | `af216731b174` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
+| `README.md` | 17974 | `3cfcc5c4b438` | `modules/tai-lieu.md` | current |
+| `docs/DOI_CHIEU_SACH.md` | 113338 | `44f40ab404a2` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 114425 | `94c0e63e42c3` | `modules/tai-lieu.md` | current |
 | `docs/anh/bat-tu.jpg` | 72766 | `a92ee8f22131` | `modules/tai-lieu.md` | current |
@@ -144,13 +144,13 @@ Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-van-menh/examples/profile.example.json` | 384 | `da950f1b41eb` | `modules/khk-van-menh.md` | current |
 | `skills/khk-van-menh/scripts/so_van_menh.py` | 25568 | `3d33e3abb697` | `modules/khk-van-menh.md` | current |
 | `skills/khk-van-menh/scripts/tests/test_so_van_menh.py` | 7306 | `985535eeda85` | `modules/khk-van-menh.md` | current |
-| `sources/README.md` | 4638 | `ef117411291d` | `modules/so-nguon.md` | current |
+| `sources/README.md` | 5075 | `633f81100c38` | `modules/so-nguon.md` | current |
 | `sources/doc_sach_tong_hop.json` | 46668 | `d78c4f79e274` | `modules/so-nguon.md` | current |
-| `sources/doi_chieu.yaml` | 92493 | `3d6f562428ef` | `modules/doi-chieu-sach.md` | current |
-| `sources/engine_index.json` | 21517 | `e05949cbf0db` | `modules/so-nguon.md` | current |
+| `sources/doi_chieu.yaml` | 108112 | `9ad90587003f` | `modules/doi-chieu-sach.md` | current |
+| `sources/engine_index.json` | 24737 | `3ccffeb7414f` | `modules/so-nguon.md` | current |
 | `sources/thu_muc.yaml` | 17326 | `2fad93907707` | `modules/so-nguon.md` | current |
-| `sources/tools/doi_chieu.py` | 11825 | `aa5c9c80e503` | `modules/doi-chieu-sach.md` | current |
-| `sources/works.yaml` | 22360 | `5916fe5c06ef` | `modules/so-nguon.md` | current |
+| `sources/tools/doi_chieu.py` | 12762 | `df8e1dc1c528` | `modules/doi-chieu-sach.md` | current |
+| `sources/works.yaml` | 26578 | `80d772f97ae9` | `modules/so-nguon.md` | current |
 | `web/Dockerfile` | 1199 | `1e6858e209e6` | `modules/web-api.md` | current |
 | `web/README.md` | 47512 | `d867190435f0` | `modules/web-api.md` | current |
 | `web/bat_trach.py` | 8467 | `97ed169fe9e3` | `modules/web-api.md` | current |
@@ -219,7 +219,7 @@ Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/kinh-long.js` | 5274 | `37b3f424c13f` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
 | `web/static/liquid-glass.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
-| `web/static/nguon.json` | 53069 | `b7f9ce313d69` | `modules/web-api.md` | current |
+| `web/static/nguon.json` | 54499 | `1c75878138df` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 35660 | `f2ebff96cead` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 84281 | `d682085432c8` | `modules/web-api.md` | current |
 | `web/static/style.css` | 63719 | `a5b778516ea6` | `modules/web-api.md` | current |
@@ -256,7 +256,7 @@ Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_van_khan_web.py` | 5375 | `f5b0363cbc10` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `63d00c51545c` | `modules/web-api.md` | current |
 | `web/tests/test_xuat_md.py` | 7254 | `ecde987896c2` | `modules/web-api.md` | current |
-| `web/tools/gen_nguon.py` | 6136 | `f56a03553574` | `modules/web-api.md` | current |
+| `web/tools/gen_nguon.py` | 6165 | `dc3c2ed9104f` | `modules/web-api.md` | current |
 | `web/tools/logo_png.js` | 2336 | `0769e2746a60` | `modules/web-api.md` | current |
 | `web/tools/logo_qmystic.py` | 9053 | `3c83a90afcc8` | `modules/web-api.md` | current |
 | `web/van_khan_api.py` | 2359 | `14aef92760c8` | `modules/web-api.md` | current |
