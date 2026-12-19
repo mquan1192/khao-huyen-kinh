@@ -8,7 +8,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R1 | Workspace `rust/`, lệnh `khk`, `golden.py`, CI `rust.yml` | Xong |  | #157 |
 | R2 | Lịch (`khk-lich`, `khk lich`) | Xong | 4.187 ca: 4.186 khớp, 1 khác biệt đã biết | #157 |
 | R2 | Âm lịch Việt (`khk_lich::am_lich`, dùng chung cho Tử Vi, Mai Hoa, Trạch Nhật) | Xong | 94.607 ca (mọi ngày 1900-2100, đổi ngược từng tháng): khớp hết | #158 |
-| R2 | Bát Tự | Chưa | | |
+| R2 | Bát Tự (`khk-bat-tu`, `khk bat-tu`) | Xong | 2.830 ca: 2.828 khớp, 2 khác biệt đã biết | #160 |
 | R2 | Tử Vi | Chưa | | |
 | R2 | Lục Hào, Mai Hoa (`khk-dich`, `khk luc-hao`, `khk mai-hoa`) | Xong | Lục Hào 6.527 ca: 6.525 khớp, 2 khác biệt đã biết; Mai Hoa 4.207 ca: 4.206 khớp, 1 khác biệt đã biết | #159 |
 | R2 | Trạch Nhật | Chưa | | |
@@ -29,6 +29,7 @@ Trong container, 19/12/2026, bản build release:
 | 4.187 ca `lich` trong một tiến trình |  | 0,10 s (khoảng 24 µs mỗi ca) |
 | Một lệnh `luc-hao` (tiến trình mới, trung bình 10 lần) | 111 ms | 2,4 ms |
 | Một lệnh `mai-hoa` (tiến trình mới, trung bình 10 lần) | 113 ms | 2,7 ms |
+| Một lệnh `bat-tu` (tiến trình mới, trung bình 10 lần) | 96,2 ms | 2,1 ms |
 
 ## Cách chạy
 

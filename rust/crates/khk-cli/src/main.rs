@@ -161,18 +161,19 @@ fn main() -> ExitCode {
             } else {
                 std::fs::read_to_string(nguon)
             };
-            let (v, ma) = match chay_dong(&args[0], f, dau_vao.as_deref().map_err(ToString::to_string)) {
-                // Môn tự đọc văn bản thô báo lỗi bằng `"ok": false` trong kết quả; mã thoát vẫn là 2.
-                Ok(v) => {
-                    let ma = if v.get("ok") == Some(&Value::Bool(false)) {
-                        2
-                    } else {
-                        0
-                    };
-                    (v, ma)
-                }
-                Err(e) => (json_loi(&e), 2),
-            };
+            let (v, ma) =
+                match chay_dong(&args[0], f, dau_vao.as_deref().map_err(ToString::to_string)) {
+                    // Môn tự đọc văn bản thô báo lỗi bằng `"ok": false` trong kết quả; mã thoát vẫn là 2.
+                    Ok(v) => {
+                        let ma = if v.get("ok") == Some(&Value::Bool(false)) {
+                            2
+                        } else {
+                            0
+                        };
+                        (v, ma)
+                    }
+                    Err(e) => (json_loi(&e), 2),
+                };
             let text = serde_json::to_string_pretty(&v).unwrap_or_default();
             if writeln!(out, "{text}").is_err() {
                 return ExitCode::from(1);
