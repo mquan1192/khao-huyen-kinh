@@ -10,3 +10,6 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 | 4 | Chữ số không phải ASCII trong ngày giờ (ví dụ `١٩٩٠`) | `strptime` nhận | Từ chối | Không ai nhập; giữ bộ đọc đơn giản |
 | 5 | Năm (`year`) lớn quá 38 chữ số | Báo `YEAR_OUT_OF_RANGE` kèm số | `INPUT_INVALID` | Ngoài phạm vi `i128` |
 | 6 | Thứ tự khóa khi in JSON | Theo thứ tự trong mã | Theo bảng chữ cái | Người dùng API đọc theo khóa; nội dung giống nhau |
+| 7 | Lục Hào, Mai Hoa: số nguyên ngoài khoảng 64 bit trong kết quả (`leap_month_number`, `numbers`, tổng của chúng) | Tính tiếp bằng số nguyên Python | `INPUT_INVALID` | `serde_json` không giữ số nguyên lớn hơn `u64`; không ai gieo quẻ bằng số cỡ này |
+| 8 | Lục Hào, Mai Hoa: `question` hay `lines` là object nhiều khóa, in lại bằng `str()` | Theo thứ tự khóa trong JSON | Theo bảng chữ cái | Cùng lý do mục 6 (`serde_json` không giữ thứ tự khóa) |
+| 9 | Lục Hào, Mai Hoa: JSON hỏng hoặc `ValueError` thoát khỏi `build()` (`leap_month_number` là chữ không đổi được sang số) | `INVALID_INPUT`, lời của thư viện Python | `INVALID_INPUT`, lời của Rust | Cùng mã và cùng dạng kết quả (`schema`, `ask_user`); lời chỉ để người đọc |

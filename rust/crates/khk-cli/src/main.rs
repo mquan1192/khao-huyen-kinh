@@ -8,7 +8,10 @@
 //! Lỗi trả `{"ok": false, "error": {"code", "message"}}`, không đoán thay người dùng.
 
 mod am_lich;
+mod dich_chung;
 mod lich;
+mod luc_hao;
+mod mai_hoa;
 mod py;
 
 use std::io::{self, BufRead, Read, Write};
@@ -64,12 +67,36 @@ fn mon(ten: &str) -> Option<Mon> {
     }
 }
 
+/// Môn tự đọc cả văn bản thô (mã lỗi, lời lỗi và kết quả lỗi riêng, như CLI Python của môn đó).
+type MonTho = fn(Result<&str, String>) -> Value;
+
+fn mon_tho(ten: &str) -> Option<MonTho> {
+    match ten {
+        "luc-hao" => Some(luc_hao::run_tho),
+        "mai-hoa" => Some(mai_hoa::run_tho),
+        _ => None,
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Chay {
+    Doi(Mon),
+    Tho(MonTho),
+}
+
 fn chay(f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
     let raw: Value = serde_json::from_str(dau_vao).map_err(|e| CliError::input(e.to_string()))?;
     let Value::Object(obj) = raw else {
         return Err(CliError::input("JSON đầu vào phải là object"));
     };
     f(&obj)
+}
+
+fn chay_dong(f: Chay, dau_vao: Result<&str, String>) -> Result<KetQua, CliError> {
+    match f {
+        Chay::Doi(f) => chay(f, dau_vao.map_err(CliError::input)?),
+        Chay::Tho(f) => Ok(f(dau_vao)),
+    }
 }
 
 fn json_loi(e: &CliError) -> Value {
@@ -85,14 +112,17 @@ fn huong_dan() -> ExitCode {
     // Không ghi được ra stderr thì cũng không còn cách báo nào khác.
     let _ = writeln!(
         err,
-        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich"
+        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, luc-hao, mai-hoa"
     );
     ExitCode::from(64)
 }
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let Some(f) = args.first().and_then(|m| mon(m)) else {
+    let Some(f) = args
+        .first()
+        .and_then(|m| mon(m).map(Chay::Doi).or_else(|| mon_tho(m).map(Chay::Tho)))
+    else {
         return huong_dan();
     };
     let mut out = io::stdout().lock();
@@ -102,7 +132,7 @@ fn main() -> ExitCode {
                 let Ok(dong) = dong else {
                     return ExitCode::from(1);
                 };
-                let v = chay(f, &dong).unwrap_or_else(|e| json_loi(&e));
+                let v = chay_dong(f, Ok(&dong)).unwrap_or_else(|e| json_loi(&e));
                 if writeln!(out, "{v}").is_err() {
                     return ExitCode::from(1);
                 }
@@ -119,11 +149,16 @@ fn main() -> ExitCode {
             } else {
                 std::fs::read_to_string(nguon)
             };
-            let (v, ma) = match dau_vao
-                .map_err(|e| CliError::input(e.to_string()))
-                .and_then(|s| chay(f, &s))
-            {
-                Ok(v) => (v, 0),
+            let (v, ma) = match chay_dong(f, dau_vao.as_deref().map_err(ToString::to_string)) {
+                // Môn tự đọc văn bản thô báo lỗi bằng `"ok": false` trong kết quả; mã thoát vẫn là 2.
+                Ok(v) => {
+                    let ma = if v.get("ok") == Some(&Value::Bool(false)) {
+                        2
+                    } else {
+                        0
+                    };
+                    (v, ma)
+                }
                 Err(e) => (json_loi(&e), 2),
             };
             let text = serde_json::to_string_pretty(&v).unwrap_or_default();

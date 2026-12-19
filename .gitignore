@@ -16,3 +16,5 @@ process-log/
 
 # Rust: thư mục build
 rust/target/
+# Worktree của subagent
+.claude/worktrees/
