@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 111 · Dấu nguồn: `86e0577f84e4` · State: current
+- Nguồn: `web/` · Số file: 111 · Dấu nguồn: `ed9b7e9645fb` · State: current
 
 ## Các mục của web/README.md
 
@@ -50,7 +50,7 @@
 | `web/lich_thang.py` | 268 | Lịch vạn niên dạng lịch tháng: mỗi ngày có dương lịch, âm lịch, can chi, nạp âm, tiết khí, trực, thần hoàng đạo |
 | `web/phong_thuy_api.py` | 83 | API Phong thủy: POST /api/phong-thuy. |
 | `web/server.py` | 700 | Máy chủ web + API nhúng của KHK. Chỉ dùng thư viện chuẩn Python (3.10+), không cần cài thêm gì. |
-| `web/tools/gen_nguon.py` | 118 | Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml, |
+| `web/tools/gen_nguon.py` | 119 | Sinh web/static/nguon.json cho trang "Về KHK" từ sources/works.yaml, sources/thu_muc.yaml, web/nguon_khac.yaml, |
 | `web/tools/logo_qmystic.py` | 163 | Sinh logo QMystic (bát quái + âm dương, nét kim loại QHome, vòng chữ Q) ra web/static. |
 | `web/van_khan_api.py` | 57 | API Văn khấn: POST /api/van-khan. |
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
