@@ -7,6 +7,7 @@
 //! - Fail-closed: ngoài 1900-2101, thiếu múi giờ cho năm trước 1976, sinh 23:xx mà chưa
 //!   chọn quy tắc giờ Tý muộn, đều trả lỗi chứ không đoán.
 
+pub mod am_lich;
 pub mod thoi_gian;
 
 use std::fmt;

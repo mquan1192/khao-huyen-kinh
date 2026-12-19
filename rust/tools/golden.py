@@ -31,7 +31,40 @@ from ca_mau import CA_MAU  # noqa: E402
 CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli")}
 
 
+def _am_lich_py():
+    """Hàm nối cho `khk am-lich`: gọi thẳng vn_lunar.py (không có CLI Python)."""
+    sys.path.insert(0, str(REPO / "skills/khk-tu-vi/scripts"))
+    vl = importlib.import_module("vn_lunar")
+
+    def am(lu) -> dict:
+        return {"ok": True, "year": lu.year, "month": lu.month, "day": lu.day, "is_leap": lu.is_leap,
+                "year_stem": lu.year_stem, "year_branch": lu.year_branch}
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        r = json.loads(dong)
+        d, m, y = r["d"], r["m"], r["y"]
+        try:
+            if r["op"] == "s2l":
+                return am(vl.solar_to_lunar(d, m, y)), None
+            if r["op"] == "s2l_pre1968":
+                return am(vl.solar_to_lunar_pre1968(d, m, y)), None
+            if r["op"] == "l2s":
+                return {"ok": True, "solar": list(vl.lunar_to_solar(d, m, y, r.get("leap", False)))}, None
+            return {"ok": True, "solar": list(vl.add_days(d, m, y, r["n"]))}, None
+        except vl.CalendarRangeError as e:
+            return {"ok": False, "error": {"code": "CALENDAR_RANGE", "message": str(e)}}, None
+        except ValueError as e:
+            return {"ok": False, "error": {"code": "VALUE_ERROR", "message": str(e)}}, None
+
+    return chay
+
+
+PY_ADAPTER = {"am-lich": _am_lich_py}
+
+
 def _py_runner(mon: str):
+    if mon in PY_ADAPTER:
+        return PY_ADAPTER[mon]()
     thu_muc, ten = CLI_PYTHON[mon]
     sys.path.insert(0, str(REPO / thu_muc))
     mod = importlib.import_module(ten)
