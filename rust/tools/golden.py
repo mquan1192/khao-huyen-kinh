@@ -67,6 +67,105 @@ def _am_lich_py():
 PY_ADAPTER = {"am-lich": _am_lich_py}
 
 
+def _nho_yaml(mod, ten: str = "_yaml") -> None:
+    """Đọc mỗi tệp YAML một lần cho cả bộ ca (bản Python đọc lại ở mỗi lần gọi, rất chậm).
+    Mỗi lần gọi vẫn nhận bản sao mới (qua JSON), như `yaml.safe_load`."""
+    goc, nho = getattr(mod, ten), {}
+
+    def doc(x):
+        if str(x) not in nho:
+            nho[str(x)] = json.dumps(goc(x), ensure_ascii=False)
+        return json.loads(nho[str(x)])
+
+    setattr(mod, ten, doc)
+
+
+def _api_web_py(ten_mo_dun: str, truoc=None):
+    """Hàm nối cho `khk phong-thuy`, `khk van-khan`: gọi thẳng `build()` của web/*_api.py.
+    Lỗi `ApiError` thành thân JSON như máy chủ trả; ngoại lệ khác là bản Python sập."""
+    sys.path.insert(0, str(REPO / "web"))
+    api = importlib.import_module(ten_mo_dun)
+    loi_api = importlib.import_module("khk_api").ApiError
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        try:
+            payload = json.loads(dong)
+            if truoc is not None:
+                payload = truoc(api, payload)
+            try:
+                kq = api.build(payload)
+            except loi_api as e:
+                kq = e.body()
+            return json.loads(json.dumps(kq, ensure_ascii=False)), None
+        except Exception as e:  # noqa: BLE001  bản Python sập
+            return None, type(e).__name__
+
+    return api, chay
+
+
+def _phong_thuy_py():
+    api, chay = _api_web_py("phong_thuy_api")
+    _nho_yaml(api.PT)
+    return chay
+
+
+def _van_khan_py():
+    """`_today` (chỉ có ở bộ ca) cố định ngày hôm nay của `date.today()` trong van_khan.py."""
+    goc = {}
+
+    def truoc(api, payload):
+        vk = api.VK
+        goc.setdefault("date", vk.date)
+        vk.date = goc["date"]
+        if isinstance(payload, dict) and "_today" in payload:
+            d0 = goc["date"].fromisoformat(payload.pop("_today"))
+
+            class Ngay(goc["date"]):
+                @classmethod
+                def today(cls):
+                    return d0
+
+            vk.date = Ngay
+        return payload
+
+    api, chay = _api_web_py("van_khan_api", truoc)
+    _nho_yaml(api.VK)
+    return chay
+
+
+def _the_co_thu_py():
+    """`{"key": [...]}` chạy `cards.py --key=…`; `{}` hoặc `{"check": true}` chạy `cards.py --check`."""
+    sys.path.insert(0, str(REPO / "knowledge/tools"))
+    cards = importlib.import_module("cards")
+    nho = json.dumps(cards.load(), ensure_ascii=False)
+    cards.load = lambda: json.loads(nho)
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        out = io.StringIO()
+        cu = sys.argv
+        try:
+            r = json.loads(dong)
+            keys = r.get("key", []) if isinstance(r, dict) else None
+            if (not isinstance(r, dict) or set(r) - {"key", "check"} or not isinstance(keys, list)
+                    or not all(isinstance(k, str) for k in keys) or not isinstance(r.get("check", False), bool)):
+                raise TypeError("đầu vào là {\"key\": [chuỗi…]} hoặc {\"check\": true}")
+            sys.argv = ["cards.py", *[f"--key={k}" for k in keys], *(["--check"] if r.get("check") else [])]
+            with contextlib.redirect_stdout(out):
+                cards.main()
+        except Exception as e:  # noqa: BLE001
+            return None, type(e).__name__
+        finally:
+            sys.argv = cu
+        return json.loads(out.getvalue()), None
+
+    return chay
+
+
+PY_ADAPTER["phong-thuy"] = _phong_thuy_py
+PY_ADAPTER["van-khan"] = _van_khan_py
+PY_ADAPTER["the-co-thu"] = _the_co_thu_py
+
+
 def _py_runner(mon: str):
     if mon in PY_ADAPTER:
         return PY_ADAPTER[mon]()

@@ -1,0 +1,3953 @@
+{
+ "bo_tri": {
+  "version": 1,
+  "nguon": "dttt",
+  "quyen": 675,
+  "muc_sach": "論福元第二",
+  "viec": {
+   "o": "Gian nên ở",
+   "trach": "Nhà quay hướng nào",
+   "cua": "Cửa",
+   "loi": "Lối đi trong nhà",
+   "gieng": "Giếng",
+   "bep": "Bếp",
+   "coi_xay": "Cối xay",
+   "chuong": "Chuồng trâu ngựa",
+   "nuoc": "Đường thoát nước"
+  },
+  "nguyen_tac": [
+   {
+    "id": "cat_o_hung_dat",
+    "han": "數至吉星得地處，宜居住開門；凶星宜碾磨豬圈之類",
+    "dich": "Phương gặp sao tốt thì nên ở và mở cửa; phương gặp sao xấu thì đặt cối xay, chuồng lợn và những thứ tương tự."
+   },
+   {
+    "id": "sai_nhom",
+    "han": "若福元一錯，則東四修西，西四修東，吉星反變為凶星，雖外形內形俱吉，皆無用矣",
+    "dich": "Tính sai cung mệnh thì người Đông tứ lại sửa nhà theo phương Tây, người Tây tứ lại sửa theo phương Đông, sao tốt hóa sao xấu; khi đó hình thế ngoài và trong nhà có tốt cũng vô ích."
+   },
+   {
+    "id": "dong_tu",
+    "han": "福元在震巽坎離宮，為東四位生人，其吉星俱在震巽坎離之方，門所宜開，路所宜行，房樓所宜高大，主人所宜居",
+    "dich": "Cung mệnh là Chấn, Tốn, Khảm, Ly thì thuộc nhóm Đông tứ. Sao tốt của người này đều ở bốn phương Đông, Đông Nam, Bắc, Nam: nên mở cửa, đi lối, xây phần nhà cao và ở tại các phương đó."
+   },
+   {
+    "id": "tay_tu",
+    "han": "福元在乾坤艮兌宮，為西四位生人，其吉星俱在乾坤艮兌之方，門所宜開，路所宜行，房樓所宜高大，主人所宜居",
+    "dich": "Cung mệnh là Càn, Khôn, Cấn, Đoài thì thuộc nhóm Tây tứ. Sao tốt của người này đều ở bốn phương Tây Bắc, Tây Nam, Đông Bắc, Tây: nên mở cửa, đi lối, xây phần nhà cao và ở tại các phương đó."
+   },
+   {
+    "id": "chia_vien",
+    "han": "凡宅大門，但取遊年一法，應以家長為主，然大門非能盡主一宅之兆，由大門入，凡有一牆一門隔蔽，皆當從所開門起",
+    "dich": "Cửa lớn của nhà thì xét theo người chủ nhà. Nhưng cửa lớn không quyết định hết cả nhà: từ cửa lớn đi vào, hễ có một bức tường, một cái cửa ngăn lại thì phần bên trong tính lại từ cái cửa đó."
+   },
+   {
+    "id": "chia_vien_2",
+    "quyen": 676,
+    "muc_sach": "論穿宮九星第四",
+    "han": "故一宅之內各分各院，各取吉凶，此宅法中第一緊要之訣",
+    "dich": "Trong một nhà, mỗi phần ngăn riêng thì xét tốt xấu riêng. Sách gọi đây là phép quan trọng nhất khi xét nhà."
+   },
+   {
+    "id": "moi_nguoi_mot_vien",
+    "han": "震巽坎離生人則修東四位一院，乾坤艮兌生人則修西四位一院，各修各居，何相悖之有",
+    "dich": "Người nhóm Đông tứ sửa và ở một khu theo phương Đông tứ, người nhóm Tây tứ sửa và ở một khu theo phương Tây tứ. Mỗi người ở phần hợp với mình thì không còn trái nhau."
+   }
+  ],
+  "vo_chong": {
+   "dong": {
+    "ten": "Chồng nhóm Đông tứ, vợ nhóm Tây tứ",
+    "han": "若住北房，則夫居中間而妻居西間，或東間，乾艮皆宜，若住南房，則夫居東間中間，而妻居西間，坤其所宜。若住東房，則夫居南間中間，而妻居北間，艮其所宜。大抵夫婦福德不同，則當以夫為主耳",
+    "dich": "Ở dãy phía bắc: chồng ở gian giữa, vợ ở gian tây hoặc gian đông. Ở dãy phía nam: chồng ở gian đông hoặc gian giữa, vợ ở gian tây. Ở dãy phía đông: chồng ở gian nam hoặc gian giữa, vợ ở gian bắc. Sách chốt: vợ chồng khác cung mệnh thì lấy người chồng làm chính."
+   },
+   "tay": {
+    "ten": "Chồng nhóm Tây tứ, vợ nhóm Đông tứ",
+    "han": "若住北房，則夫居兩間而妻居中間，坎其所宜。若住南房，則夫居西間而妻居中間，東間，離巽皆宜。若住東房，則夫居北間而妻居中間，南間，震巽皆宜。若住西房，則夫居中間而妻居南間北間，其安床大端首向東南為可耳",
+    "dich": "Ở dãy phía bắc: chồng ở hai gian bên, vợ ở gian giữa. Ở dãy phía nam: chồng ở gian tây, vợ ở gian giữa hoặc gian đông. Ở dãy phía đông: chồng ở gian bắc, vợ ở gian giữa hoặc gian nam. Ở dãy phía tây: chồng ở gian giữa, vợ ở gian nam hoặc gian bắc, đặt giường thì đầu quay về đông nam là được."
+   }
+  },
+  "cung": {
+   "坎": {
+    "nhom": "dong",
+    "quyet": "坎五天生延絕禍六",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居南房東間上上吉，東房南間上吉，北房中間亦吉",
+      "dich": "Tốt nhất là ở dãy phía nam, gian đông. Dãy phía đông, gian nam là tốt. Dãy phía bắc, gian giữa cũng tốt."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南宅上上吉，坐南向北宅上吉，坐西向東宅亦吉。惟坐東向西宅不宜居，不便修，蓋以乾兌坤俱不宜開門故也。若用截路分房法亦可居",
+      "dich": "Nhà lưng bắc mặt nam là tốt nhất; lưng nam mặt bắc là tốt; lưng tây mặt đông cũng tốt. Riêng nhà lưng đông mặt tây thì không nên ở và khó sửa, vì ba phương Tây Bắc, Tây, Tây Nam đều không nên mở cửa. Nếu ngăn lại và mở cửa trong để tính riêng thì vẫn ở được.",
+      "ky": [
+       "兌"
+      ]
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走東南巽方巳字、辰字、生氣門上，上吉；正北坎方，福德門上吉；正南離方，延年門亦吉",
+      "dich": "Cửa nên mở phương Đông Nam (sơn Tỵ, sơn Thìn), là cửa Sinh Khí, tốt nhất. Phương chính Bắc là cửa Phúc Đức, tốt. Phương chính Nam là cửa Diên Niên, cũng tốt.",
+      "phuong": [
+       "巽",
+       "坎",
+       "離"
+      ],
+      "sao": [
+       "生",
+       "伏",
+       "延"
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "宅中所行路，宜由東方上吉",
+      "dich": "Lối đi trong nhà nên theo phía đông.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在宅東南，辰巳方，長生位，大吉",
+      "dich": "Giếng nên đặt ở phía đông nam của nhà (sơn Thìn, sơn Tỵ), sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "巽"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在宅東北，甲寅字五鬼方，大吉",
+      "dich": "Bếp nên đặt ở phía đông bắc của nhà (sơn Giáp, sơn Dần), là phương Ngũ Quỷ.",
+      "phuong": [
+       "艮"
+      ],
+      "sao": [
+       "五"
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅東北五鬼方，正西禍害方，大吉",
+      "dich": "Cối xay nên đặt ở phía đông bắc (Ngũ Quỷ) hoặc chính tây (Họa Hại).",
+      "phuong": [
+       "艮",
+       "兌"
+      ],
+      "sao": [
+       "五",
+       "禍"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在宅東南生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở phía đông nam, phương Sinh Khí.",
+      "phuong": [
+       "巽"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "宜在甲乙巨門方，巨門水去來皆可",
+      "dich": "Nước nên thoát ở phương Giáp, Ất (phía đông), là phương Cự Môn; ở phương này nước chảy đến hay chảy đi đều được.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       "天"
+      ]
+     }
+    ]
+   },
+   "離": {
+    "nhom": "dong",
+    "quyet": "離六五絕延禍生天",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居南房東間，東房南間俱上上吉，北房中間亦吉",
+      "dich": "Tốt nhất là ở dãy phía nam, gian đông, hoặc dãy phía đông, gian nam. Dãy phía bắc, gian giữa cũng tốt."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南宅上上吉，坐南向北宅上吉，坐西向東宅亦吉。惟坐東向西宅不宜居",
+      "dich": "Nhà lưng bắc mặt nam là tốt nhất; lưng nam mặt bắc là tốt; lưng tây mặt đông cũng tốt. Riêng nhà lưng đông mặt tây thì không nên ở.",
+      "ky": [
+       "兌"
+      ]
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走東南巽方己字，天乙門上，上吉。正北坎方壬字，延年門，亦上吉。東方甲卯乙字，生氣門，亦大吉",
+      "dich": "Cửa nên mở phương Đông Nam (sơn Tỵ), là cửa Thiên Ất, tốt nhất. Phương chính Bắc (sơn Nhâm) là cửa Diên Niên, cũng rất tốt. Phương Đông (sơn Giáp, Mão, Ất) là cửa Sinh Khí, cũng rất tốt.",
+      "phuong": [
+       "巽",
+       "坎",
+       "震"
+      ],
+      "sao": [
+       "天",
+       "延",
+       "生"
+      ],
+      "ghi": "Bản chép viết 己字; phương Tốn chỉ có sơn 巳 (Tỵ), nên đọc là 巳."
+     },
+     {
+      "viec": "loi",
+      "han": "宅中所行路，宜由東方上吉",
+      "dich": "Lối đi trong nhà nên theo phía đông.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在正東卯字方，長生位，大吉",
+      "dich": "Giếng nên đặt ở chính đông (sơn Mão), sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在宅東北，甲寅字禍害方，大吉",
+      "dich": "Bếp nên đặt ở phía đông bắc của nhà (sơn Giáp, sơn Dần), là phương Họa Hại.",
+      "phuong": [
+       "艮"
+      ],
+      "sao": [
+       "禍"
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅正西五鬼方，東北禍害方，大吉",
+      "dich": "Cối xay nên đặt ở chính tây (Ngũ Quỷ) hoặc đông bắc (Họa Hại).",
+      "phuong": [
+       "兌",
+       "艮"
+      ],
+      "sao": [
+       "五",
+       "禍"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在宅正東生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở chính đông, phương Sinh Khí.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "避忌陰水，只宜在乾破軍方",
+      "dich": "Nước thoát phải tránh các phương âm, chỉ nên ở phương Càn (tây bắc), là phương Phá Quân.",
+      "phuong": [
+       "乾"
+      ],
+      "sao": [
+       "絕"
+      ]
+     }
+    ]
+   },
+   "震": {
+    "nhom": "dong",
+    "quyet": "震延生禍絕五天六",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜住東房南間，南房東間俱上吉，北房中間亦吉",
+      "dich": "Nên ở dãy phía đông, gian nam, hoặc dãy phía nam, gian đông, đều tốt. Dãy phía bắc, gian giữa cũng tốt."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南，巽方巳字門宅，上上吉。坐南向北，坎方壬字門宅吉。坐西向東，巽方辰字門宅，亦吉。惟坐東向西，宅不宜居",
+      "dich": "Nhà lưng bắc mặt nam, cửa ở phương Đông Nam (sơn Tỵ) là tốt nhất. Nhà lưng nam mặt bắc, cửa ở phương Bắc (sơn Nhâm) là tốt. Nhà lưng tây mặt đông, cửa ở phương Đông Nam (sơn Thìn) cũng tốt. Riêng nhà lưng đông mặt tây thì không nên ở.",
+      "ky": [
+       "兌"
+      ]
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走東南巽方延年門，正北坎方天乙、巨門，俱上吉，正南離門亦吉",
+      "dich": "Cửa nên mở phương Đông Nam là cửa Diên Niên, hoặc chính Bắc là cửa Thiên Ất (Cự Môn), đều rất tốt. Cửa chính Nam cũng tốt.",
+      "phuong": [
+       "巽",
+       "坎",
+       "離"
+      ],
+      "sao": [
+       "延",
+       "天",
+       null
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "宅中所行路，宜由東方上吉",
+      "dich": "Lối đi trong nhà nên theo phía đông.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅西南禍害方，西北五鬼方，大吉",
+      "dich": "Cối xay nên đặt ở tây nam (Họa Hại) hoặc tây bắc (Ngũ Quỷ).",
+      "phuong": [
+       "坤",
+       "乾"
+      ],
+      "sao": [
+       "禍",
+       "五"
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在宅南丙字長生位，大吉",
+      "dich": "Giếng nên đặt ở phía nam của nhà (sơn Bính), sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "離"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在西方庚字上，大吉",
+      "dich": "Bếp nên đặt ở phía tây (sơn Canh).",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在宅正南生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở chính nam, phương Sinh Khí.",
+      "phuong": [
+       "離"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "放水宜在西方辛字、庚字上，大吉",
+      "dich": "Nước nên thoát ở phía tây (sơn Tân, sơn Canh).",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     }
+    ]
+   },
+   "巽": {
+    "nhom": "dong",
+    "quyet": "巽天五六禍生絕延",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居東房南間，南房東間俱上吉，北房中間亦吉",
+      "dich": "Nên ở dãy phía đông, gian nam, hoặc dãy phía nam, gian đông, đều tốt. Dãy phía bắc, gian giữa cũng tốt."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南，巽門宅上上吉。坐南向北，坎門宅上吉。坐西向東，巽門宅亦吉。惟坐東向西，宅不宜居，蓋因開大門不便，若用截路分房法亦可居",
+      "dich": "Nhà lưng bắc mặt nam, cửa Đông Nam là tốt nhất. Nhà lưng nam mặt bắc, cửa Bắc là tốt. Nhà lưng tây mặt đông, cửa Đông Nam cũng tốt. Riêng nhà lưng đông mặt tây thì không nên ở vì khó mở cửa lớn; nếu ngăn lại và mở cửa trong để tính riêng thì vẫn ở được.",
+      "ky": [
+       "兌"
+      ]
+     },
+     {
+      "viec": "cua",
+      "han": "宜走東南巽方巳字、辰字福德門，正北坎方生氣門，俱上吉；正南離方天乙門，亦吉",
+      "dich": "Cửa nên mở phương Đông Nam (sơn Tỵ, sơn Thìn) là cửa Phúc Đức, hoặc chính Bắc là cửa Sinh Khí, đều rất tốt. Chính Nam là cửa Thiên Ất, cũng tốt.",
+      "phuong": [
+       "巽",
+       "坎",
+       "離"
+      ],
+      "sao": [
+       "伏",
+       "生",
+       "天"
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "宅中所行路，宜由東方上吉",
+      "dich": "Lối đi trong nhà nên theo phía đông.",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅西南五鬼方，西北禍害方，大吉",
+      "dich": "Cối xay nên đặt ở tây nam (Ngũ Quỷ) hoặc tây bắc (Họa Hại).",
+      "phuong": [
+       "坤",
+       "乾"
+      ],
+      "sao": [
+       "五",
+       "禍"
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在正北方長生位，大吉",
+      "dich": "Giếng nên đặt ở chính bắc, sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "坎"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在西方庚字上，大吉",
+      "dich": "Bếp nên đặt ở phía tây (sơn Canh).",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在正北生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở chính bắc, phương Sinh Khí.",
+      "phuong": [
+       "坎"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "放水宜在西方辛字、庚字俱上吉，南方丁字亦可",
+      "dich": "Nước nên thoát ở phía tây (sơn Tân, sơn Canh); phía nam (sơn Đinh) cũng được.",
+      "phuong": [
+       "兌",
+       "離"
+      ],
+      "sao": [
+       null,
+       null
+      ]
+     }
+    ]
+   },
+   "乾": {
+    "nhom": "tay",
+    "quyet": "乾六天五禍絕延生",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居西房西樓上，上吉，次居北房西間，福德吉，北房東間，天乙吉。南房西間，延年亦可居，但房之中間未善耳。北房中一間，六煞文曲，南房中一間，絕命破軍",
+      "dich": "Tốt nhất là ở dãy phía tây, trên lầu phía tây. Kế đó là dãy phía bắc, gian tây (Phúc Đức) và gian đông (Thiên Ất). Dãy phía nam, gian tây (Diên Niên) cũng ở được. Gian giữa của các dãy thì chưa tốt: gian giữa dãy bắc là Lục Sát, gian giữa dãy nam là Tuyệt Mệnh."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南坤門宅坐南向北，乾門宅俱上吉。坐東向西，乾門、坤門、兌門宅俱上吉。坐南向北宅，艮方丑字門亦吉。坐西向東宅，艮方寅字門亦吉",
+      "dich": "Nhà lưng bắc mặt nam có cửa Tây Nam, nhà lưng nam mặt bắc có cửa Tây Bắc, đều tốt. Nhà lưng đông mặt tây có cửa Tây Bắc, Tây Nam hoặc Tây, đều tốt. Nhà lưng nam mặt bắc có cửa Đông Bắc (sơn Sửu) cũng tốt. Nhà lưng tây mặt đông có cửa Đông Bắc (sơn Dần) cũng tốt."
+     },
+     {
+      "viec": "cua",
+      "han": "乾方亥字戌字福德門，西南坤方未字申字，延年門，上吉。正西辛字生氣門，東北艮方寅字丑字門亦吉。但不可正當艮字別法謂之鬼門",
+      "dich": "Cửa nên mở phương Tây Bắc (sơn Hợi, sơn Tuất) là cửa Phúc Đức, hoặc Tây Nam (sơn Mùi, sơn Thân) là cửa Diên Niên, đều rất tốt. Chính Tây (sơn Tân) là cửa Sinh Khí, Đông Bắc (sơn Dần, sơn Sửu) cũng tốt. Nhưng không mở đúng sơn Cấn; phép khác gọi chỗ đó là cửa Quỷ.",
+      "phuong": [
+       "乾",
+       "坤",
+       "兌",
+       "艮"
+      ],
+      "sao": [
+       "伏",
+       "延",
+       "生",
+       null
+      ],
+      "ghi": "Ngay trước câu này bản chép viết 西牝; theo câu sau (乾方) thì là 西北."
+     },
+     {
+      "viec": "loi",
+      "han": "所行路宜由西方上吉",
+      "dich": "Lối đi trong nhà nên theo phía tây.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在宅正西方長生位，大吉",
+      "dich": "Giếng nên đặt ở chính tây của nhà, sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在宅南方丙字上，大吉",
+      "dich": "Bếp nên đặt ở phía nam của nhà (sơn Bính).",
+      "phuong": [
+       "離"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅正東五鬼方、東南禍害方，大吉",
+      "dich": "Cối xay nên đặt ở chính đông (Ngũ Quỷ) hoặc đông nam (Họa Hại).",
+      "phuong": [
+       "震",
+       "巽"
+      ],
+      "sao": [
+       "五",
+       "禍"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在宅正西生氣方上，吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở chính tây, phương Sinh Khí.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "宜在東方甲字乙字，北方壬字癸字，俱吉",
+      "dich": "Nước nên thoát ở phía đông (sơn Giáp, sơn Ất) hoặc phía bắc (sơn Nhâm, sơn Quý).",
+      "phuong": [
+       "震",
+       "坎"
+      ],
+      "sao": [
+       null,
+       null
+      ]
+     }
+    ]
+   },
+   "坤": {
+    "nhom": "tay",
+    "quyet": "坤天延絕生禍五六",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居西房西樓，南間北間，俱上上吉。北房西間東間，南房西間，亦吉，但房之中間未善耳。北房中一間謂之絕命，南房中一間謂之六煞",
+      "dich": "Tốt nhất là ở dãy phía tây hoặc lầu phía tây, gian nam hay gian bắc đều được. Dãy phía bắc, gian tây và gian đông, cùng dãy phía nam, gian tây cũng tốt. Gian giữa của các dãy thì chưa tốt: gian giữa dãy bắc là Tuyệt Mệnh, gian giữa dãy nam là Lục Sát."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南坤門宅，坐南向北乾門宅，俱上上吉；坐南向北艮方丑字門，坐東向西坤門、兌門乾門宅，坐西向東艮方寅字門宅，亦上吉",
+      "dich": "Nhà lưng bắc mặt nam có cửa Tây Nam, nhà lưng nam mặt bắc có cửa Tây Bắc, đều tốt nhất. Nhà lưng nam mặt bắc có cửa Đông Bắc (sơn Sửu), nhà lưng đông mặt tây có cửa Tây Nam, Tây hoặc Tây Bắc, nhà lưng tây mặt đông có cửa Đông Bắc (sơn Dần), cũng rất tốt."
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走西北乾方亥字戌字延年門，西南坤方未字申字福德門上吉，東北艮方丑字寅字門亦吉，但不宜正當艮字，別法謂之鬼門",
+      "dich": "Cửa nên mở phương Tây Bắc (sơn Hợi, sơn Tuất) là cửa Diên Niên, hoặc Tây Nam (sơn Mùi, sơn Thân) là cửa Phúc Đức, đều rất tốt. Đông Bắc (sơn Sửu, sơn Dần) cũng tốt, nhưng không mở đúng sơn Cấn; phép khác gọi chỗ đó là cửa Quỷ.",
+      "phuong": [
+       "乾",
+       "坤",
+       "艮"
+      ],
+      "sao": [
+       "延",
+       "伏",
+       null
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "宜由西方大吉",
+      "dich": "Lối đi trong nhà nên theo phía tây.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在東北方長生位，大吉",
+      "dich": "Giếng nên đặt ở đông bắc, sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "艮"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在宅北方癸字上，大吉",
+      "dich": "Bếp nên đặt ở phía bắc của nhà (sơn Quý).",
+      "phuong": [
+       "坎"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅正東禍害方，東南五鬼方，大吉",
+      "dich": "Cối xay nên đặt ở chính đông (Họa Hại) hoặc đông nam (Ngũ Quỷ).",
+      "phuong": [
+       "震",
+       "巽"
+      ],
+      "sao": [
+       "禍",
+       "五"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在東北生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở đông bắc, phương Sinh Khí.",
+      "phuong": [
+       "艮"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "宜在東方甲字乙字，北方壬字癸字，俱吉",
+      "dich": "Nước nên thoát ở phía đông (sơn Giáp, sơn Ất) hoặc phía bắc (sơn Nhâm, sơn Quý).",
+      "phuong": [
+       "震",
+       "坎"
+      ],
+      "sao": [
+       null,
+       null
+      ]
+     }
+    ]
+   },
+   "艮": {
+    "nhom": "tay",
+    "quyet": "艮六絕禍生延天五",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居西房西樓，俱上上吉，北房西間東間亦吉，南房西間亦可居，但房之中間未善耳。北房中一間謂之五鬼，南房中一間謂之六煞",
+      "dich": "Tốt nhất là ở dãy phía tây hoặc lầu phía tây. Dãy phía bắc, gian tây và gian đông cũng tốt; dãy phía nam, gian tây cũng ở được. Gian giữa của các dãy thì chưa tốt: gian giữa dãy bắc là Ngũ Quỷ, gian giữa dãy nam là Lục Sát."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南；坤門宅，坐南向北；乾門宅，坐南向北艮方丑字門宅；坐東向西；坤兌乾門宅，坐西向東艮方寅字門宅，亦上吉",
+      "dich": "Nhà lưng bắc mặt nam có cửa Tây Nam; nhà lưng nam mặt bắc có cửa Tây Bắc hoặc cửa Đông Bắc (sơn Sửu); nhà lưng đông mặt tây có cửa Tây Nam, Tây hoặc Tây Bắc; nhà lưng tây mặt đông có cửa Đông Bắc (sơn Dần): đều rất tốt."
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走西北乾方亥字戌字，天乙門，西南坤方未字申字生氣門，俱上吉，東北艮方丑字寅字福德門亦吉。但不宜正當艮字別法，謂之鬼門",
+      "dich": "Cửa nên mở phương Tây Bắc (sơn Hợi, sơn Tuất) là cửa Thiên Ất, hoặc Tây Nam (sơn Mùi, sơn Thân) là cửa Sinh Khí, đều rất tốt. Đông Bắc (sơn Sửu, sơn Dần) là cửa Phúc Đức, cũng tốt, nhưng không mở đúng sơn Cấn; phép khác gọi chỗ đó là cửa Quỷ.",
+      "phuong": [
+       "乾",
+       "坤",
+       "艮"
+      ],
+      "sao": [
+       "天",
+       "生",
+       "伏"
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "宜由西方大吉",
+      "dich": "Lối đi trong nhà nên theo phía tây.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在西南長生位，大吉",
+      "dich": "Giếng nên đặt ở tây nam, sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "坤"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在宅東方乙字上，大吉",
+      "dich": "Bếp nên đặt ở phía đông của nhà (sơn Ất).",
+      "phuong": [
+       "震"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "宜在宅正南禍害方，正北五鬼方，大吉",
+      "dich": "Cối xay nên đặt ở chính nam (Họa Hại) hoặc chính bắc (Ngũ Quỷ).",
+      "phuong": [
+       "離",
+       "坎"
+      ],
+      "sao": [
+       "禍",
+       "五"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在宅西南生氣方，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở tây nam, phương Sinh Khí.",
+      "phuong": [
+       "坤"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "放水宜在南方，丙字、丁字俱上吉",
+      "dich": "Nước nên thoát ở phía nam (sơn Bính, sơn Đinh).",
+      "phuong": [
+       "離"
+      ],
+      "sao": [
+       null
+      ]
+     }
+    ]
+   },
+   "兌": {
+    "nhom": "tay",
+    "quyet": "兌生禍延絕六五天",
+    "muc": [
+     {
+      "viec": "o",
+      "han": "宜居西房西樓上吉，次居北房西間，生氣貪狼；南房西間，天乙巨門、北房東間，延年武曲亦吉，但房之中間未善耳。北房中間禍害，南房中間五鬼",
+      "dich": "Nên ở dãy phía tây hoặc lầu phía tây. Kế đó là dãy phía bắc, gian tây (Sinh Khí); dãy phía nam, gian tây (Thiên Ất); dãy phía bắc, gian đông (Diên Niên), cũng tốt. Gian giữa của các dãy thì chưa tốt: gian giữa dãy bắc là Họa Hại, gian giữa dãy nam là Ngũ Quỷ."
+     },
+     {
+      "viec": "trach",
+      "han": "坐北向南坤門宅；坐南向北乾門宅，俱上上吉。坐南向北，艮方丑字門宅，坐東向西，坤門、乾門、兌門宅，坐西向東艮方寅字門宅亦上吉",
+      "dich": "Nhà lưng bắc mặt nam có cửa Tây Nam, nhà lưng nam mặt bắc có cửa Tây Bắc, đều tốt nhất. Nhà lưng nam mặt bắc có cửa Đông Bắc (sơn Sửu), nhà lưng đông mặt tây có cửa Tây Nam, Tây Bắc hoặc Tây, nhà lưng tây mặt đông có cửa Đông Bắc (sơn Dần), cũng rất tốt."
+     },
+     {
+      "viec": "cua",
+      "han": "定門宜走西北乾方亥字戌字，生氣門，西南坤方未字申字，天乙門上吉。次定宜走東北艮方丑字寅字，延年門，亦吉。但不宜正當艮字，別法謂之鬼門",
+      "dich": "Cửa nên mở phương Tây Bắc (sơn Hợi, sơn Tuất) là cửa Sinh Khí, hoặc Tây Nam (sơn Mùi, sơn Thân) là cửa Thiên Ất, đều rất tốt. Kế đó là Đông Bắc (sơn Sửu, sơn Dần), cửa Diên Niên, cũng tốt, nhưng không mở đúng sơn Cấn; phép khác gọi chỗ đó là cửa Quỷ.",
+      "phuong": [
+       "乾",
+       "坤",
+       "艮"
+      ],
+      "sao": [
+       "生",
+       "天",
+       "延"
+      ]
+     },
+     {
+      "viec": "loi",
+      "han": "所行路宜由西方上吉",
+      "dich": "Lối đi trong nhà nên theo phía tây.",
+      "phuong": [
+       "兌"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "gieng",
+      "han": "宜在西北方長生位，大吉",
+      "dich": "Giếng nên đặt ở tây bắc, sách gọi là vị Trường Sinh.",
+      "phuong": [
+       "乾"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "bep",
+      "han": "宜在北方，癸字，大吉",
+      "dich": "Bếp nên đặt ở phía bắc (sơn Quý).",
+      "phuong": [
+       "坎"
+      ],
+      "sao": [
+       null
+      ]
+     },
+     {
+      "viec": "coi_xay",
+      "han": "在正東方，絕命破軍正南方，五鬼，廉貞吉",
+      "dich": "Cối xay đặt ở chính đông (Tuyệt Mệnh) hoặc chính nam (Ngũ Quỷ).",
+      "phuong": [
+       "震",
+       "離"
+      ],
+      "sao": [
+       "絕",
+       "五"
+      ]
+     },
+     {
+      "viec": "chuong",
+      "han": "宜在西北方，生氣貪狼，大吉",
+      "dich": "Chuồng trâu ngựa nên đặt ở tây bắc, phương Sinh Khí.",
+      "phuong": [
+       "乾"
+      ],
+      "sao": [
+       "生"
+      ]
+     },
+     {
+      "viec": "nuoc",
+      "han": "放水宜在南方丙字、丁字上吉",
+      "dich": "Nước nên thoát ở phía nam (sơn Bính, sơn Đinh).",
+      "phuong": [
+       "離"
+      ],
+      "sao": [
+       null
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "boi_mach": {
+  "version": 1,
+  "nhom": [
+   {
+    "key": "nguyen_ly",
+    "ten": "Sức người làm được gì",
+    "ghi": "Sách cho phép sửa thế đất, và gọi việc đó là tài thành (裁成), tức cắt chỗ thừa, bù chỗ thiếu."
+   },
+   {
+    "key": "gioi_han",
+    "ten": "Chỗ không sửa được",
+    "ghi": "Mạch đất và chỗ khí tụ là trời sinh. Sách chỉ cho sửa phần bao quanh và đường nước."
+   },
+   {
+    "key": "dut_mach",
+    "ten": "Điều làm đứt mạch",
+    "ghi": "Những việc sách dặn tránh vì làm tổn mạch đất."
+   },
+   {
+    "key": "cach_boi",
+    "ten": "Cách đắp, cách chắn",
+    "ghi": "Việc cụ thể sách cho làm khi thế đất thiếu."
+   },
+   {
+    "key": "khoi_nuoc",
+    "ten": "Khơi nước",
+    "ghi": "Việc gần nhất với ý \"khai mạch\" mà sách có nói."
+   }
+  ],
+  "muc": [
+   {
+    "id": "tai_thanh",
+    "nhom": "nguyen_ly",
+    "ten": "Cắt chỗ dài, bù chỗ ngắn",
+    "nguon": "pvl",
+    "muc_sach": "裁成篇",
+    "goc": "chung",
+    "ban": 1,
+    "han": "山川之融結在天，而山水之裁成在人。或過焉，吾則裁其過；或不及焉，吾則益其不及，使適於中。截長補短，損髙益下，莫不有當然之理",
+    "dich": "Núi sông kết tụ là việc của trời, còn sửa sang núi nước là việc của người. Chỗ thừa thì cắt bớt, chỗ thiếu thì thêm vào cho vừa. Cắt chỗ dài bù chỗ ngắn, hạ chỗ cao bồi chỗ thấp, việc nào cũng có lẽ của nó.",
+    "nay": "San nền, đắp sân, trồng cây chắn gió, nắn lối nước đều thuộc việc này."
+   },
+   {
+    "id": "cong_luc",
+    "nhom": "nguyen_ly",
+    "ten": "Mắt xem cho khéo, tay làm cho đủ",
+    "nguon": "tas",
+    "muc_sach": "內篇",
+    "goc": "am",
+    "ban": 2,
+    "di_ban": "Bản quyển 665 chép 目工之巧 và 趨全避缺.",
+    "han": "目力之巧，工力之具，趨全避闕，增高益下",
+    "dich": "Mắt xem cho khéo, sức làm cho đủ: tìm về chỗ vẹn, tránh chỗ khuyết, đắp cao chỗ thấp. Sách chú: việc sửa không có khuôn cố định, tùy chỗ mà liệu."
+   },
+   {
+    "id": "than_the",
+    "nhom": "nguyen_ly",
+    "ten": "Ngôi nhà như một thân người",
+    "nguon": "htk",
+    "muc_sach": "總論",
+    "goc": "duong",
+    "ban": 2,
+    "di_ban": "Bản Tứ khố chép 毛髪.",
+    "han": "宅以形勢為身體，以泉水為血脈，以土地為皮肉，以草木為毛髮，以舍屋為衣服，以門戶為冠帶",
+    "dich": "Nhà lấy thế đất làm thân, mạch nước làm máu, đất làm da thịt, cây cỏ làm tóc, nhà cửa làm áo quần, cửa ngõ làm mũ đai. Đủ cả như vậy thì sách gọi là rất tốt.",
+    "nay": "Xem nhà thì xem đủ cả sáu thứ: thế đất, nước, nền đất, cây, nhà, cửa."
+   },
+   {
+    "id": "phai_sua",
+    "nhom": "nguyen_ly",
+    "ten": "Nhà tốt vẫn phải sửa sang",
+    "nguon": "htk",
+    "muc_sach": "總論",
+    "goc": "duong",
+    "ban": 2,
+    "han": "其田雖良，薅鋤乃芳；其宅雖善，修移乃昌",
+    "dich": "Ruộng tốt cũng phải làm cỏ mới xanh; nhà tốt cũng phải sửa sang mới thịnh."
+   },
+   {
+    "id": "chi_sua_sa_thuy",
+    "nhom": "gioi_han",
+    "ten": "Chỉ sửa được phần bao quanh và cửa nước",
+    "nguon": "tkd",
+    "quyen": 670,
+    "muc_sach": "難解二十四篇 (câu hỏi 12)",
+    "goc": "am",
+    "ban": 1,
+    "han": "障空補闕，祇可施之砂水及水口，或加培補，或植林木。若夫龍穴，則皆天然一定而不可移",
+    "dich": "Chắn chỗ trống, bù chỗ khuyết chỉ làm được với sa (gò đất bao quanh), với nước và thủy khẩu (chỗ nước chảy ra): đắp thêm đất hoặc trồng cây. Còn long (mạch đất) và huyệt (chỗ khí tụ) là trời định sẵn, không dời được.",
+    "nay": "Với nhà ở: sửa được tường rào, hàng cây, sân, lối nước; không đổi được thế đất lớn của cả khu."
+   },
+   {
+    "id": "thuong_long",
+    "nhom": "gioi_han",
+    "ten": "Mạch đã đứt thì không nối lại được",
+    "nguon": "tkd",
+    "quyen": 670,
+    "muc_sach": "難解二十四篇 (câu hỏi 12)",
+    "goc": "am",
+    "ban": 1,
+    "han": "昔人謂傷穴可葬，傷龍不可葬。既知其廢可補完者，則完之以復其舊。譬如肉傷，可以傅藥使合，骨斷，則不可復矣",
+    "dich": "Người xưa nói: huyệt bị thương còn dùng được, long bị thương thì không. Chỗ hư mà vá được thì vá cho như cũ. Ví như thịt bị thương, bôi thuốc thì lành; xương đã gãy thì không trở lại như trước.",
+    "nay": "Đất bị xẻ ngang, đào sâu ở phía sau (phía mạch tới) nặng hơn nhiều so với sân trước bị lở, bị trũng."
+   },
+   {
+    "id": "khong_dap_lai_son",
+    "nhom": "gioi_han",
+    "ten": "Không đắp đất lạ lên phía mạch tới",
+    "nguon": "qtdl",
+    "quyen": 662,
+    "muc_sach": "夷天發越第七十 (lời chú, dẫn Lý Thuần Phong)",
+    "goc": "am",
+    "ban": 1,
+    "han": "裁剪妝補，止於左右案應，明堂之內，施工可也。若四勢不順，難於妝補，或若培客土於來山，則未見其吉，必有不測之凶",
+    "dich": "Cắt sửa, đắp vá chỉ nên làm ở hai bên, ở gò phía trước và trong minh đường (khoảng trống trước nhà). Nếu bốn phía vốn không thuận thì khó vá; còn chở đất nơi khác về đắp lên núi mạch tới thì chưa thấy tốt mà sẽ có họa khó lường.",
+    "nay": "Đắp, sửa ở sân trước và hai bên thì sách cho; phía sau nhà, nơi đất cao dẫn tới, thì để nguyên."
+   },
+   {
+    "id": "khong_tao_duoc",
+    "nhom": "gioi_han",
+    "ten": "Thế đất không làm giả được",
+    "nguon": "qtdl",
+    "quyen": 660,
+    "muc_sach": "迷徒寡學第五十一",
+    "goc": "chung",
+    "ban": 1,
+    "han": "山川形勢，積於太始之初，窟不可造，的不可培",
+    "dich": "Thế núi sông có từ thuở ban đầu. Chỗ trũng tụ khí không đào ra được, chỗ nhô kết khí không đắp nên được."
+   },
+   {
+    "id": "nuong_tu_nhien",
+    "nhom": "gioi_han",
+    "ten": "Sửa lối nước cũng chỉ nương theo tự nhiên",
+    "nguon": "qtdl",
+    "quyen": 658,
+    "muc_sach": "二道釋微第三十一 (lời chú)",
+    "goc": "chung",
+    "ban": 1,
+    "han": "漏道出於天成，息道可以人為，然息道之為，亦不過因其自然，略為轉動而已",
+    "dich": "Cửa nước ngoài (chỗ nước ra khỏi cả khu) là trời sinh. Lối nước trong (trong sân, sát nhà) thì người làm được, nhưng cũng chỉ là nương theo thế có sẵn mà xoay đi một chút."
+   },
+   {
+    "id": "tam_dia",
+    "nhom": "gioi_han",
+    "ten": "Đất tốt không bằng lòng tốt",
+    "nguon": "pvl",
+    "muc_sach": "感應篇",
+    "goc": "chung",
+    "ban": 1,
+    "han": "諺云：隂地好不如心地好",
+    "dich": "Tục ngữ nói: đất tốt không bằng lòng tốt. Sách kết: tìm đất phải lấy việc tích đức làm gốc."
+   },
+   {
+    "id": "tang_cao_dao_bua",
+    "nhom": "dut_mach",
+    "ten": "Xây cao bừa, đào khoét bừa",
+    "nguon": "bst",
+    "quyen": 666,
+    "muc_sach": "論陽宅",
+    "goc": "duong",
+    "ban": 1,
+    "han": "妄增高，恣穿鑿，傷龍神，消己福",
+    "dich": "Tùy tiện nâng cao, mặc sức đào khoét thì làm tổn long thần, hao phúc của chính mình. Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋).",
+    "nay": "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất."
+   },
+   {
+    "id": "duong_cat",
+    "nhom": "dut_mach",
+    "ten": "Đường và mương cắt ngang mạch",
+    "nguon": "qtdl",
+    "quyen": 658,
+    "muc_sach": "盛衰改度第四十 (lời chú)",
+    "goc": "chung",
+    "ban": 1,
+    "han": "路久能斷龍，水急能衝岸，溝渠之於氣脈，若斧刃之於枝條",
+    "dich": "Đường đi lâu ngày cắt đứt được long, nước xiết xói lở được bờ. Mương rãnh đối với khí mạch cũng như lưỡi rìu đối với cành cây.",
+    "nay": "Đường mới mở, mương mới đào cắt ngang phía sau nhà là điều sách xếp vào kỵ. Chủ nhà thường không tự quyết được; nên biết để cân nhắc khi mua.",
+    "khi": {
+     "the_dat": [
+      "song_nui",
+      "dong_chay"
+     ]
+    }
+   },
+   {
+    "id": "dao_san",
+    "nhom": "dut_mach",
+    "ten": "Đào sâu khoảng sân sát nhà",
+    "nguon": "qtdl",
+    "quyen": 662,
+    "muc_sach": "陰陽釋微第六十五 (lời chú)",
+    "goc": "am",
+    "ban": 1,
+    "han": "凡濬穵內堂者，多暴亡之患，戒之戒之",
+    "dich": "Hễ đào khoét nội đường (khoảng trống sát ngay phía trước) thì hay gặp họa bất ngờ, phải răn, phải răn. Sách giải: khí âm dương do trời tạo, thêm bớt một chút chẳng những vô ích mà còn làm hại.",
+    "nay": "Dương Trạch Thập Thư cũng dặn không đào ao mới trước cửa. Hai sách cùng một ý.",
+    "khi": {
+     "the_dat": [
+      "ao_moi",
+      "hai_ao"
+     ]
+    }
+   },
+   {
+    "id": "khai_khan",
+    "nhom": "dut_mach",
+    "ten": "Khai ruộng, đào ao làm lở bờ",
+    "nguon": "qtdl",
+    "quyen": 664,
+    "muc_sach": "闔闢循環第九十四",
+    "goc": "chung",
+    "ban": 1,
+    "han": "田塘開墾，蟄蟻穿蝕，木根聚散，風雷震動，岸圯脈斷",
+    "dich": "Khai ruộng đào ao, mối kiến đục khoét, rễ cây ăn lan, mưa gió sấm sét làm bờ sụp thì mạch đứt. Sách kể đây là những cách thế đất đổi theo năm tháng.",
+    "nay": "Bờ đất, bờ kè sau nhà bị sạt thì gia cố sớm."
+   },
+   {
+    "id": "minh_duong_trung",
+    "nhom": "cach_boi",
+    "ten": "Sân trước trũng thì đắp",
+    "nguon": "bst",
+    "quyen": 666,
+    "muc_sach": "論穴",
+    "goc": "am",
+    "ban": 1,
+    "han": "穴有賊風，當避則避。明堂低下，當培則培。相其輕重，細加剪裁",
+    "dich": "Chỗ ở có gió lùa thì nên tránh thì tránh. Minh đường (khoảng trống phía trước) trũng thấp thì nên đắp thì đắp. Xét nặng nhẹ rồi sửa cho kỹ.",
+    "nay": "Sân trước đọng nước, thấp hơn đường: nâng nền sân. Hướng gió lùa mạnh: xây tường, trồng hàng cây."
+   },
+   {
+    "id": "san_bang_duong_vong",
+    "nhom": "cach_boi",
+    "ten": "Sân rộng và phẳng, lối đi vòng, nước ôm",
+    "nguon": "bst",
+    "quyen": 666,
+    "muc_sach": "論陽宅",
+    "goc": "duong",
+    "ban": 1,
+    "han": "明堂闊更坦平，路要環，水要纏，門中正，家道成",
+    "dich": "Minh đường rộng và bằng phẳng, đường đi nên vòng, nước nên ôm quanh, cửa ngay ngắn thì nếp nhà thành.",
+    "nay": "Lối từ cổng vào cửa nên đi vòng nhẹ thay vì thẳng một đường; rãnh thoát nước nên ôm theo sân.",
+    "khi": {
+     "the_dat": [
+      "duong_dam",
+      "nuoc_dam",
+      "dau_duong"
+     ],
+     "the_nuoc": [
+      "thang_tuot"
+     ]
+    }
+   },
+   {
+    "id": "nuoc_san_ngang",
+    "nhom": "cach_boi",
+    "ten": "Nước trong sân dốc thì san, thẳng thì nắn",
+    "nguon": "qtdl",
+    "quyen": 658,
+    "muc_sach": "二道釋微第三十一 (lời chú)",
+    "goc": "chung",
+    "ban": 1,
+    "han": "內水貴平，有不平者，以人力平之，故曰「平不平。」內水貴橫，有不橫者，以人力橫之",
+    "dich": "Nước trong sân quý ở chỗ bằng, chưa bằng thì dùng sức người làm cho bằng. Nước trong sân quý ở chỗ chảy ngang trước mặt, chưa ngang thì dùng sức người nắn cho ngang.",
+    "nay": "Rãnh nước trước nhà nên chạy ngang mặt tiền, độ dốc vừa phải.",
+    "khi": {
+     "the_dat": [
+      "nuoc_dam"
+     ]
+    }
+   },
+   {
+    "id": "nuoc_san_khoa",
+    "nhom": "cach_boi",
+    "ten": "Chia lối nước thành từng đoạn",
+    "nguon": "qtdl",
+    "quyen": 658,
+    "muc_sach": "二道釋微第三十一 (lời chú)",
+    "goc": "chung",
+    "ban": 1,
+    "han": "內水傾，務令其不傾，內水直，務令其不直。其法在做兜堂，度其長短，鎖為幾節",
+    "dich": "Nước trong sân chảy dốc thì phải làm cho hết dốc, chảy thẳng thì phải làm cho hết thẳng. Cách làm là đắp sân lòng chảo hứng nước (兜堂), đo dài ngắn rồi khóa thành mấy đoạn.",
+    "nay": "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Suy luận từ dữ liệu hiện có.)",
+    "khi": {
+     "the_dat": [
+      "nuoc_dam"
+     ],
+     "the_nuoc": [
+      "chay_xiet",
+      "thang_tuot"
+     ]
+    }
+   },
+   {
+    "id": "got_mui",
+    "nhom": "cach_boi",
+    "ten": "Mũi đất chĩa thẳng thì gọt cho cong",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "界水外抱圖說",
+    "goc": "am",
+    "ban": 1,
+    "han": "《賦》云：「內直外勾，儘可剪裁。」以工力掘去直指，使成彎勢",
+    "dich": "Bài phú nói: trong thẳng ngoài cong thì cứ việc cắt sửa. Dùng công đào bỏ phần chĩa thẳng cho thành thế cong.",
+    "nay": "Bờ đất, góc tường, mép bồn cây chĩa thẳng vào cửa: bo tròn hoặc dời đi.",
+    "khi": {
+     "the_dat": [
+      "tuong_dam",
+      "mai_dam"
+     ]
+    }
+   },
+   {
+    "id": "nan_tron",
+    "nhom": "cach_boi",
+    "ten": "Dòng nước hơi cong ngược thì nắn tròn lại",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "一水橫攔圖說",
+    "goc": "am",
+    "ban": 1,
+    "han": "當面若有小反，亦不為害，可以人力改員，或內堂左右各開腮水，插進作內蕩，則不見其反矣",
+    "dich": "Trước mặt nếu nước hơi cong ngược ra thì cũng chưa hại: có thể dùng sức người sửa cho tròn, hoặc ở hai bên sân mở hai nhánh nước dẫn vào thành vũng trong, thì không còn thấy chỗ cong ngược nữa.",
+    "nay": "Chỉ áp dụng cho mương, rạch trong đất nhà mình. Sông rạch công cộng thì không tự nắn được.",
+    "khi": {
+     "the_nuoc": [
+      "phan_cung"
+     ]
+    }
+   },
+   {
+    "id": "noi_mach",
+    "nhom": "cach_boi",
+    "ten": "Đầu mạch hụt thì đắp đất nối",
+    "nguon": "tbk",
+    "quyen": 667,
+    "muc_sach": "lời chú câu 孤陽無分",
+    "goc": "am",
+    "ban": 1,
+    "han": "孤陽之地，下有合水，上無分水，倘或中有正穴，不可棄也，於來脈處，培土接之，分界其水，使兩邊而流",
+    "dich": "Đất phía dưới có nước hợp lại mà phía trên không có sống đất chia nước, nếu giữa có chỗ kết thật thì đừng bỏ: đắp đất nối ở chỗ mạch tới, để nước chia ra chảy về hai bên.",
+    "nay": "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Suy luận từ dữ liệu hiện có: sách nói về mộ.)"
+   },
+   {
+    "id": "dao_ao_hoi_khi",
+    "nhom": "cach_boi",
+    "ten": "Cuối mạch không có nước tụ thì đào ao",
+    "nguon": "tbk",
+    "quyen": 667,
+    "muc_sach": "lời chú câu 寡陰無合",
+    "goc": "am",
+    "ban": 1,
+    "han": "寡陰之地，上有分水，下無合水，倘龍氣果真，不可棄也。於脈止處鑿池，合其水而會其氣",
+    "dich": "Đất phía trên có sống chia nước mà phía dưới không có chỗ nước hợp, nếu mạch thật thì đừng bỏ: đào ao ở chỗ mạch dừng để gom nước và hội khí. Sách dặn thêm: mạch không thật, chỗ không chính thì không gượng được.",
+    "nay": "Khác với ao mới đào ngay trước cửa mà Dương Trạch Thập Thư xếp vào kỵ: ở đây là chỗ nước hai bên vốn đã chảy về mà chưa có nơi tụ."
+   },
+   {
+    "id": "tuong_khuyet",
+    "nhom": "cach_boi",
+    "ten": "Tường bao khuyết thì gió lạnh vào",
+    "nguon": "tbk",
+    "quyen": 667,
+    "muc_sach": "神寶經",
+    "goc": "am",
+    "ban": 1,
+    "han": "牆垣凹陷者，風寒",
+    "dich": "Vòng tường bao bị lõm, bị khuyết thì gió lạnh lùa vào. Sách nói tiếp: bớt chỗ cao bù chỗ thấp, cắt chỗ dài bù chỗ ngắn (或損高而益低，或截長而補短).",
+    "nay": "Trạch Kinh cũng xếp tường rào không trọn vào năm điều hư của nhà (xem mục Năm hư, năm thực)."
+   },
+   {
+    "id": "thuy_khau_trong",
+    "nhom": "cach_boi",
+    "ten": "Cửa nước trống thì khí tản",
+    "nguon": "tbk",
+    "quyen": 667,
+    "muc_sach": "神寶經 (lời chú)",
+    "goc": "am",
+    "ban": 1,
+    "han": "關攔不合法，水口曠蕩，故真氣隨之而散",
+    "dich": "Chỗ chắn giữ không đúng phép, thủy khẩu (nơi nước chảy ra) trống trải thì khí thật theo đó mà tản.",
+    "nay": "Chỗ nước ra khỏi đất nhà nên khuất, có bờ, có cây che; không để nhìn thẳng thấy nước chảy tuột đi.",
+    "khi": {
+     "the_nuoc": [
+      "ra_thang"
+     ]
+    }
+   },
+   {
+    "id": "han_mon",
+    "nhom": "cach_boi",
+    "ten": "Vật đứng chắn ở cửa nước",
+    "nguon": "qtdl",
+    "quyen": 658,
+    "muc_sach": "二道釋微第三十一 (lời chú, dẫn Xư Lý Tử)",
+    "goc": "chung",
+    "ban": 1,
+    "han": "水去則風來，故外口謂之風門，貴有捍門，華表羅星禽獸等者，所以塞其風之入也",
+    "dich": "Nước đi ra chỗ nào thì gió vào chỗ đó, nên cửa nước ngoài gọi là cửa gió. Quý ở chỗ có hãn môn (hai gò đứng hai bên như cánh cổng), hoa biểu (trụ, gò cao giữa dòng), la tinh (cồn đất, đá giữa dòng) để chặn gió vào.",
+    "nay": "Quyển 663 của cùng sách kể tháp và miếu dựng ở cửa nước cũng như khóa cổng (塔如華表，廟猶鎖鑰). Đây là việc của cả làng, cả vùng, không phải việc của một nhà."
+   },
+   {
+    "id": "ngu_hu",
+    "nhom": "cach_boi",
+    "ten": "Năm hư, năm thực của nhà",
+    "nguon": "htk",
+    "muc_sach": "總論",
+    "goc": "duong",
+    "ban": 2,
+    "di_ban": "Bản Tứ khố chép 五虚, 井竈.",
+    "han": "宅有五虛，令人貧耗，五實令人富貴。宅大人少，一虛；宅門大內小，二虛；牆院不完，三虛；井灶不處，四虛；宅地多屋少庭院廣，五虛。宅小人多，一實；宅大門小，二實；牆院完全，三實；宅小六畜多，四實；宅水溝東南流，五實",
+    "dich": "Nhà có năm điều hư làm hao nghèo, năm điều thực làm giàu sang. Hư: nhà lớn người ít; cửa lớn nhà trong nhỏ; tường rào không trọn; giếng và bếp không đúng chỗ; đất rộng mà nhà ít, sân quá lớn. Thực: nhà nhỏ người đông; nhà lớn cửa nhỏ; tường rào trọn vẹn; nhà nhỏ mà nuôi được nhiều gia súc; rãnh nước chảy về đông nam.",
+    "nay": "Việc làm được ngay: xây kín tường rào, thu cửa chính cho vừa với nhà."
+   },
+   {
+    "id": "thu_tu_sua",
+    "nhom": "cach_boi",
+    "ten": "Sửa nhà thì sửa phương xấu trước",
+    "nguon": "htk",
+    "muc_sach": "凡修宅次第法",
+    "goc": "duong",
+    "ban": 2,
+    "di_ban": "Bản Tứ khố chép 福徳.",
+    "han": "先修刑禍，後修福德即吉。先修福德，後修刑禍即凶",
+    "dich": "Sửa phương hình họa trước, phương phúc đức sau thì tốt. Sửa phương phúc đức trước, phương hình họa sau thì xấu. Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工).",
+    "nay": "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. KHK chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
+   },
+   {
+    "id": "ho_chan_nuoc_dam",
+    "nhom": "cach_boi",
+    "ten": "Nước đâm thẳng thì cho ao hứng hoặc gò chắn",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "來水撞城圖說",
+    "goc": "chung",
+    "ban": 1,
+    "han": "凡穴前有此直水，或得池湖受之，或橫案遮之，差能免禍",
+    "dich": "Trước mặt có dòng nước thẳng như vậy thì hoặc có ao hồ hứng lấy, hoặc có gò ngang che lại, mới tạm tránh được họa.",
+    "nay": "Kênh, rạch đâm thẳng vào nhà: để một ao, hồ nước ở giữa hứng dòng, hoặc đắp bờ, xây tường, trồng hàng cây chắn ngang.",
+    "khi": {
+     "the_dat": [
+      "nuoc_dam"
+     ],
+     "the_nuoc": [
+      "dam_thang",
+      "ban_ben"
+     ]
+    }
+   },
+   {
+    "id": "khoi_nuoc",
+    "nhom": "khoi_nuoc",
+    "ten": "Đắp núi không ứng, khơi nước mới ứng",
+    "nguon": "tnnc",
+    "muc_sach": "水龍修補之妙",
+    "goc": "chung",
+    "ban": 1,
+    "han": "從來水路後天成，不同山骨先天生；山骨培補終不應，水脈疏濬引真情；當年無着修龍法，修着之時旦夕靈",
+    "dich": "Đường nước thành hình về sau, khác với xương núi có từ đầu. Đắp vá xương núi rốt cuộc không ứng; khơi thông mạch nước thì dẫn được khí thật. Xưa nay chưa nói rõ phép sửa long; sửa trúng thì sớm chiều thấy linh.",
+    "nay": "Ở đồng bằng sông rạch như miền Tây, việc sách cho làm là nạo vét, khơi thông mương rạch trong đất nhà mình cho nước chảy ôm, không tù đọng.",
+    "khi": {
+     "the_nuoc": [
+      "nuoc_duc",
+      "nam_xau"
+     ]
+    }
+   },
+   {
+    "id": "nuoc_dong_nam",
+    "nhom": "khoi_nuoc",
+    "ten": "Rãnh nước chảy về đông nam",
+    "nguon": "htk",
+    "muc_sach": "總論 (năm thực)",
+    "goc": "duong",
+    "ban": 2,
+    "han": "宅水溝東南流，五實",
+    "dich": "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm.",
+    "nay": "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; KHK ghi cả hai, không chọn."
+   }
+  ],
+  "truyen_thuyet": {
+   "nhan": "Truyền thuyết, chưa có sách",
+   "muc": [
+    {
+     "id": "tran_yem",
+     "ten": "Trấn yểm long mạch",
+     "han": "鎮壓龍脈",
+     "ke": "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La.",
+     "sach": "Các sách phong thủy KHK đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, KHK chưa đọc bản gốc.",
+     "luu_y": "KHK không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
+    },
+    {
+     "id": "xay_thap_tran",
+     "ten": "Xây tháp để trấn",
+     "han": "作塔",
+     "ke": "Có nơi dựng tháp, dựng trụ trên gò hay ở cửa sông để giữ khí cho làng.",
+     "sach": "Quản Thị Địa Lý Chỉ Mông (quyển 663) chỉ nói tháp, miếu sẵn có ở cửa nước là điểm tốt. Phần Kỷ sự (quyển 680) dẫn Lão Học Am Bút Ký: mộ cha Thái Kinh ở núi hình lạc đà, thầy bảo xây tháp trên bướu để giữ, sau nhà vẫn bại; người chép kết rằng thầy tục không tin được (俗師之不可信如此).",
+     "luu_y": "Sách kể như một lời răn, không phải lời dặn làm theo."
+    },
+    {
+     "id": "khai_mo_long_mach",
+     "ten": "Khai mở long mạch",
+     "han": "開龍脈",
+     "ke": "Lời truyền miệng nói có nghi thức hoặc cách xây để mở mạch đất bị bế, đón vượng khí về nhà.",
+     "sach": "Sách đã đọc không có nghi thức nào tên như vậy. Việc gần nhất sách nói tới là khơi thông đường nước (Thiên Nguyên Ngũ Ca) và đắp đất nối chỗ mạch hụt (Thần Bảo Kinh). Sách còn nói thẳng thế đất không làm giả được (窟不可造，的不可培).",
+     "luu_y": "Gặp lời mời làm lễ khai mạch thu tiền thì nên dè dặt."
+    }
+   ]
+  }
+ },
+ "cai_tao": {
+  "version": 1,
+  "nguon": "dttt",
+  "muc": [
+   {
+    "id": "doi_cua",
+    "ten": "Đổi cửa, đổi lối vào",
+    "quyen": 676,
+    "muc_sach": "門戶歌",
+    "han": "時師曉得移門法，便是楊公天地窮",
+    "dich": "Thầy đời nay biết phép dời cửa thì tới được chỗ tận cùng của phép Dương Quân Tùng. Ý sách: cửa không hợp thì dời cửa sang phương sao tốt.",
+    "khi": {
+     "sao_xau": [
+      "cua"
+     ]
+    },
+    "nay": "Nhà ống, chung cư khó đổi cửa chính: có thể dùng lối đi hằng ngày khác (cửa hông, cửa sau) nếu nằm ở phương tốt."
+   },
+   {
+    "id": "ngan_rieng",
+    "ten": "Ngăn lại, mở cửa trong để tính riêng",
+    "quyen": 676,
+    "muc_sach": "截路分房說",
+    "han": "凡宅中有牆隔斷，牆間開有門，其九星即當從此處起，與別院并無關涉",
+    "dich": "Trong nhà có tường ngăn và mở cửa trên tường đó thì sao của phần bên trong tính lại từ cửa đó, không dính tới phần bên ngoài. Sách gọi đây là phép quan trọng nhất.",
+    "khi": {
+     "sao_xau": [
+      "cua"
+     ],
+     "khac_nhom": true
+    },
+    "nay": "Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó. (Suy luận từ dữ liệu hiện có.)"
+   },
+   {
+    "id": "o_phuong_tot",
+    "ten": "Chọn phòng ở theo phương tốt của mình",
+    "quyen": 675,
+    "muc_sach": "論福元第二",
+    "han": "門所宜開，路所宜行，房樓所宜高大，主人所宜居",
+    "dich": "Ở các phương sao tốt của mình thì nên mở cửa, đi lối, làm phần nhà cao lớn, và là chỗ người chủ nên ở.",
+    "khi": {
+     "sao_xau": [
+      "o"
+     ]
+    },
+    "nay": "Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần bố trí."
+   },
+   {
+    "id": "bep_phuong_xau",
+    "ten": "Dời bếp sang phương xấu",
+    "quyen": 677,
+    "muc_sach": "火唵說",
+    "han": "火唵即是廚房廚竈，止宜在宅凶方，不宜在吉方",
+    "dich": "Bếp chỉ nên ở phương xấu của nhà, không nên ở phương tốt. Sách giải: lửa khói có hại, nên dùng nó để đè phương xấu.",
+    "khi": {
+     "bep_tot": true,
+     "noi_hinh": [
+      "bep_phuong_tot"
+     ]
+    },
+    "nay": "Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên 2). (Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng.)"
+   },
+   {
+    "id": "cao_thap",
+    "ten": "Phần cao đặt ở phương tốt, phần thấp ở phương xấu",
+    "quyen": 676,
+    "muc_sach": "論穿宮九星第四",
+    "han": "吉星宜高大，凶星宜低小。切不可凶星作高房，吉星作低房",
+    "dich": "Phương sao tốt thì nhà nên cao lớn, phương sao xấu thì thấp nhỏ. Không được làm nhà cao ở phương xấu và nhà thấp ở phương tốt.",
+    "khi": {
+     "sao_xau": [
+      "cao"
+     ]
+    },
+    "nay": "Khi xây thêm tầng, lầu, tum: đặt phần cao ở phương sao tốt của người chủ."
+   },
+   {
+    "id": "da_chan_duong",
+    "ten": "Đặt đá lớn chắn đường đâm vào cửa",
+    "quyen": 675,
+    "muc_sach": "論宅外形第一",
+    "han": "南來大路正衝門，速避直行過路人，急取大石宜改鎮",
+    "dich": "Đường lớn từ phía nam đâm thẳng vào cửa thì nhanh chóng tránh lối đi thẳng của người qua đường, lấy ngay đá lớn mà trấn.",
+    "khi": {
+     "the_dat": [
+      "duong_dam",
+      "giao_xung",
+      "tuong_dam"
+     ]
+    },
+    "nay": "Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà. (Suy luận từ dữ liệu hiện có: sách nói đá lớn.)"
+   },
+   {
+    "id": "lap_ao_sau",
+    "ten": "Lấp ao sau nhà",
+    "quyen": 675,
+    "muc_sach": "陽宅外形吉凶圖說",
+    "han": "後塘急用泥填起，免得其後受禍殃",
+    "dich": "Ao phía sau nhà thì nhanh lấy đất lấp lại, để về sau khỏi chịu tai họa.",
+    "khi": {
+     "the_dat": [
+      "hai_ao",
+      "ao_moi"
+     ]
+    },
+    "nay": "Sách nói ao sau nhà (trước có ao, sau có ao). Ao mới đào trước cửa thì sách chỉ dặn đừng đào, không nói cách sửa."
+   },
+   {
+    "id": "rao_chan",
+    "ten": "Thêm lan can, hàng rào",
+    "quyen": 675,
+    "muc_sach": "陽宅外形吉凶圖說",
+    "han": "欄柵添置猶防可",
+    "dich": "Thêm lan can, hàng rào thì còn phòng được. Sách nói câu này ở hình tre rủ bên mép nước, trẻ nhỏ dễ ngã xuống nước.",
+    "khi": {
+     "the_dat": [
+      "thanh_long",
+      "chu_tuoc",
+      "nuoc_dong"
+     ]
+    },
+    "nay": "Nhà gần sông, ao, hồ bơi: làm lan can, rào chắn cho trẻ nhỏ."
+   },
+   {
+    "id": "canh_cua_deu",
+    "ten": "Hai cánh cửa và hai bên tường bằng nhau",
+    "quyen": 675,
+    "muc_sach": "論宅外形第一",
+    "han": "凡大門門扇，及兩畔牆壁，須要大小一般",
+    "dich": "Hai cánh của cửa lớn và hai bên tường cạnh cửa phải lớn nhỏ như nhau.",
+    "khi": {}
+   },
+   {
+    "id": "khong_che_truoc",
+    "ten": "Không dựng thêm nhà che trước cửa",
+    "quyen": 677,
+    "muc_sach": "內形篇",
+    "han": "門外不須更架屋，蔽卻好山壞明堂",
+    "dich": "Ngoài cửa đừng dựng thêm nhà, che mất núi đẹp và làm hỏng khoảng sáng trước nhà (minh đường).",
+    "khi": {}
+   },
+   {
+    "id": "kin_gio",
+    "ten": "Bịt khe gió ở phòng ở",
+    "quyen": 677,
+    "muc_sach": "論宅內形第八",
+    "han": "凡人家居住之屋，必須周密，勿令有細隙，致有風氣入",
+    "dich": "Phòng ở phải kín, không để khe hở cho gió lùa.",
+    "khi": {}
+   },
+   {
+    "id": "sua_dung_ngay",
+    "ten": "Sửa cửa phải chọn ngày",
+    "quyen": 676,
+    "muc_sach": "論開門修造門第六",
+    "han": "開門修造門宜天德月德滿成，開日合門光星吉",
+    "dich": "Mở cửa, sửa cửa nên chọn ngày Thiên Đức, Nguyệt Đức, ngày Mãn, ngày Thành, ngày Khai, và hợp sao Môn Quang. Sách dẫn câu cổ: thà xây mười ngôi mộ cho người, không sửa một cái cửa cho người.",
+    "han_them": "寧與人家造十墳，不與人家修一門",
+    "khi": {
+     "sao_xau": [
+      "cua"
+     ]
+    },
+    "nay": "Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ)."
+   },
+   {
+    "id": "da_thach_cam_duong",
+    "ten": "Đặt đá Thạch Cảm Đương nơi đường đâm vào nhà",
+    "loai": "tran",
+    "quyen": 678,
+    "muc_sach": "論符鎮第十",
+    "han": "凡道路衝宅，用大石一塊，書泰山石敢當，吉",
+    "dich": "Đường đâm thẳng vào nhà thì dùng một tảng đá lớn, khắc chữ \"Thái Sơn Thạch Cảm Đương\" (泰山石敢當).",
+    "khi": {
+     "the_dat": [
+      "duong_dam",
+      "dau_duong"
+     ]
+    },
+    "nay": "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Suy luận từ dữ liệu hiện có.)"
+   },
+   {
+    "id": "da_can_nguyen",
+    "ten": "Đặt đá chữ Càn Nguyên khi nóc nhà bên cạnh chĩa vào",
+    "loai": "tran",
+    "quyen": 678,
+    "muc_sach": "論符鎮第十",
+    "han": "凡鄰屋脊射宅者，用大石一塊，書乾元二字，吉",
+    "dich": "Nóc, góc mái nhà hàng xóm chĩa vào nhà mình thì dùng một tảng đá lớn viết hai chữ \"Càn Nguyên\" (乾元).",
+    "khi": {
+     "the_dat": [
+      "mai_dam"
+     ]
+    },
+    "nay": "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Suy luận từ dữ liệu hiện có.)"
+   },
+   {
+    "id": "da_ngoc_thanh",
+    "ten": "Đặt đá chữ Ngọc Thanh khi đền chùa đâm vào",
+    "loai": "tran",
+    "quyen": 678,
+    "muc_sach": "論符鎮第十",
+    "han": "凡人宅舍有神廟寺觀相衝射者，大凶。用大石一塊，硃書玉清二字對之，吉",
+    "dich": "Nhà có đền, miếu, chùa, quán đâm thẳng vào thì sách xếp vào rất xấu; dùng một tảng đá lớn viết son hai chữ \"Ngọc Thanh\" (玉清), đặt đối diện.",
+    "khi": {
+     "the_dat": [
+      "chua_mieu"
+     ]
+    },
+    "nay": "Bảng kiểm ghi \"sát chùa, miếu\"; câu sách này nói đền chùa đâm thẳng vào nhà, hẹp hơn. Chỉ dùng khi đúng là bị đâm thẳng."
+   }
+  ]
+ },
+ "huyen_khong": {
+  "version": 1,
+  "nguon": "tttkh",
+  "ten": "Huyền Không phi tinh theo Thẩm thị",
+  "nguyen_long": {
+   "han": "以上二十四山分为天人地三元。天元之子午卯酉为阴，乾巽艮坤为阳。人元之乙辛丁癸为阴，寅申巳亥为阳。地元之辰戌丑未为阴，甲庚壬丙为阳。",
+   "quyen": 4,
+   "muc": "九宫挨星掌诀",
+   "thien": {
+    "vi": "Thiên nguyên",
+    "am": "子午卯酉",
+    "duong": "乾巽艮坤"
+   },
+   "nhan": {
+    "vi": "Nhân nguyên",
+    "am": "乙辛丁癸",
+    "duong": "寅申巳亥"
+   },
+   "dia": {
+    "vi": "Địa nguyên",
+    "am": "辰戌丑未",
+    "duong": "甲庚壬丙"
+   }
+  },
+  "the_quai_sao": {
+   "han": "子癸并甲申，贪狼一路行。壬卯乙未坤，五位为巨门。乾亥辰巽巳，连戌武曲名。酉辛丑艮丙，天星说破军。寅午庚丁上，右弼四星临。",
+   "quyen": 1,
+   "muc": "论起星",
+   "sao": {
+    "子": 1,
+    "癸": 1,
+    "甲": 1,
+    "申": 1,
+    "壬": 2,
+    "卯": 2,
+    "乙": 2,
+    "未": 2,
+    "坤": 2,
+    "乾": 6,
+    "亥": 6,
+    "辰": 6,
+    "巽": 6,
+    "巳": 6,
+    "戌": 6,
+    "酉": 7,
+    "辛": 7,
+    "丑": 7,
+    "艮": 7,
+    "丙": 7,
+    "寅": 9,
+    "午": 9,
+    "庚": 9,
+    "丁": 9
+   }
+  },
+  "nguong_the_do": 3,
+  "da_kiep_nen_trong": [
+   {
+    "van": 3,
+    "son": "子",
+    "cung": "乾"
+   },
+   {
+    "van": 6,
+    "son": "子",
+    "cung": "震"
+   },
+   {
+    "van": 9,
+    "son": "酉",
+    "cung": "乾"
+   }
+  ],
+  "da_kiep_khong_dung": [
+   {
+    "van": 6,
+    "son": "巽"
+   },
+   {
+    "van": 6,
+    "son": "巳"
+   },
+   {
+    "van": 9,
+    "son": "壬"
+   },
+   {
+    "van": 1,
+    "son": "丙"
+   },
+   {
+    "van": 4,
+    "son": "乾"
+   },
+   {
+    "van": 4,
+    "son": "亥"
+   }
+  ],
+  "phan_ngam_van5": [
+   "艮",
+   "坤",
+   "寅",
+   "申"
+  ],
+  "quy_tac": [
+   {
+    "id": "van_20",
+    "ten": "Mỗi vận 20 năm",
+    "quyen": 4,
+    "muc": "玄空浅说 (江迂生)",
+    "han": "三元九运者，将六十甲子分为上中下三元，一元六十年。又分为三运，每运二十年，故三元九运共一百八十年，周而复始。如同治三年甲子交上元",
+    "dich": "Ba nguyên chín vận là chia sáu mươi năm Giáp Tý thành Thượng, Trung, Hạ nguyên, mỗi nguyên 60 năm. Mỗi nguyên lại chia ba vận, mỗi vận 20 năm, chín vận cộng lại 180 năm rồi quay vòng. Năm Giáp Tý Đồng Trị thứ ba (1864) vào Thượng nguyên."
+   },
+   {
+    "id": "van_ban",
+    "ten": "Vận bàn",
+    "quyen": 4,
+    "muc": "九宫挨星掌诀",
+    "han": "挨星时，先将用事之元运入中宫顺行，名曰挨星。",
+    "dich": "Lấy số của vận lúc xây nhà đặt vào ô giữa, rồi đi thuận ra tám ô. Bàn này gọi là vận bàn."
+   },
+   {
+    "id": "phi_tinh",
+    "ten": "Sơn tinh, hướng tinh",
+    "quyen": 4,
+    "muc": "九宫挨星掌诀",
+    "han": "再将山上向上挨得之星入中宫分阳顺阴逆飞去，名曰飞星。",
+    "dich": "Số của vận bàn rơi vào ô sau lưng nhà (sơn) và ô trước mặt nhà (hướng) lại đem đặt vào ô giữa, mỗi số một bàn riêng. Sơn đó là dương thì đi thuận, âm thì đi nghịch. Hai bàn này gọi là sơn tinh và hướng tinh."
+   },
+   {
+    "id": "thuan_nghich",
+    "ten": "Đường bay thuận và nghịch",
+    "quyen": 4,
+    "muc": "九宫挨星掌诀",
+    "han": "顺飞者由中五至乾六、兑七、艮八、离九、坎一、坤二、震三、巽四，是。逆飞者由中五至巽四、震三、坤二、坎一、离九、艮八、兑七、乾六，是。",
+    "dich": "Đi thuận là từ giữa sang Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn. Đi nghịch là ngược lại, từ giữa sang Tốn, Chấn, Khôn, Khảm, Ly, Cấn, Đoài, Càn."
+   },
+   {
+    "id": "ngu_trung",
+    "ten": "Số 5 vào sơn hay hướng",
+    "quyen": 4,
+    "muc": "九宫挨星掌诀",
+    "han": "若中宫五数戊阳己阴，此阴阳视山向为准。",
+    "dich": "Số 5 không có phương riêng. Khi số 5 rơi vào sơn hay hướng, thuận hay nghịch xét theo chính sơn hay hướng của nhà."
+   },
+   {
+    "id": "dao_son_dao_huong",
+    "ten": "Đáo sơn đáo hướng, thượng sơn hạ thủy",
+    "quyen": 2,
+    "muc": "论上山下水到山到向",
+    "han": "经云：山上龙神不下水，水里龙神不上山。",
+    "dich": "Sao vượng của sơn tinh phải ở sau lưng nhà, sao vượng của hướng tinh phải ở trước mặt nhà thì gọi là đáo sơn đáo hướng. Đổi chỗ cho nhau thì gọi là thượng sơn hạ thủy."
+   },
+   {
+    "id": "ky_thuong_son",
+    "ten": "Kỵ thượng sơn hạ thủy",
+    "quyen": 2,
+    "muc": "论上山下水到山到向",
+    "han": "立向最忌上山下水，乃往往犯此亦发者，其地必龙真穴的，又得向首与入中之卦合十，并有一二节连珠吉水，可通相照，故发耳。然福来不全，祸来甚速",
+    "dich": "Đặt hướng kỵ nhất là thượng sơn hạ thủy. Có nơi phạm mà vẫn khá là nhờ thế đất thật tốt và có nước tốt soi vào. Nhưng phúc đến không trọn, họa đến rất nhanh."
+   },
+   {
+    "id": "nhap_tu",
+    "ten": "Nhập tù",
+    "quyen": 2,
+    "muc": "论令星入囚",
+    "han": "令星入中谓之囚，阴阳二宅，逢囚即败。然有囚得住、囚不住之别。……惟五黄入中则不囚",
+    "dich": "Tới vận mà sao vượng của hướng tinh nằm ở ô giữa thì gọi là nhập tù; nhà và mộ gặp lúc này thì suy. Sách nói có lúc tù được, có lúc không (tùy cửa, nước ở phương đối diện). Số 5 vào giữa thì không tù."
+   },
+   {
+    "id": "dia_van",
+    "ten": "Thời hạn của căn nhà",
+    "quyen": 2,
+    "muc": "论令星入囚 (江志伊 án)",
+    "han": "地运之长短，即于向星之入囚定之。",
+    "dich": "Thời hạn tốt của căn nhà dài hay ngắn xét theo lúc hướng tinh nhập tù."
+   },
+   {
+    "id": "phuc_ngam",
+    "ten": "Phục ngâm, phản ngâm",
+    "quyen": 2,
+    "muc": "论反吟伏吟",
+    "han": "凡山向之飞星，五入中顺行，则离又遇离、坎又遇坎，飞星之数与地盘相同。为之伏吟。……其祸害较上山下水为尤甚",
+    "dich": "Sơn tinh hay hướng tinh có số 5 vào giữa mà đi thuận thì ô nào cũng gặp lại đúng số của mình, gọi là phục ngâm. Sách nói họa còn nặng hơn thượng sơn hạ thủy."
+   },
+   {
+    "id": "phan_ngam_5",
+    "ten": "Phản ngâm ở vận 5",
+    "quyen": 2,
+    "muc": "论反吟伏吟",
+    "han": "五运之艮坤坤申、寅申申寅，仅犯反吟，但兼犯上山下水。",
+    "dich": "Vận 5, các nhà tọa Cấn hướng Khôn, tọa Khôn hướng Cấn, tọa Dần hướng Thân, tọa Thân hướng Dần chỉ phạm phản ngâm, nhưng kèm thượng sơn hạ thủy."
+   },
+   {
+    "id": "the_quai",
+    "ten": "Thế quái khi kiêm hướng",
+    "quyen": 1,
+    "muc": "论起星",
+    "han": "凡兼向必须用替星，非特出卦兼为然，即阴阳互兼，亦当用替，而用替又宜看兼之多寡。如兼一二分者，无须寻替。若兼三四分者，当用替星。",
+    "dich": "Hướng lệch sang sơn bên cạnh (kiêm hướng) thì phải dùng sao thế. Lệch ít thì không cần, lệch nhiều thì dùng. Cách dùng là đổi số đặt vào ô giữa theo khẩu quyết, chiều đi giữ nguyên."
+   },
+   {
+    "id": "the_quai_5",
+    "ten": "Số 5 không có sao thế",
+    "quyen": 1,
+    "muc": "论起星",
+    "han": "至五黄加临之地，则皆属廉贞，戊则顺行，己则逆行，然飞星仍五黄入中，亦不能作用替论。",
+    "dich": "Sơn hay hướng gặp số 5 thì vẫn đặt 5 vào giữa, không dùng sao thế."
+   },
+   {
+    "id": "nguong_do",
+    "ten": "Lệch từ 3 độ thì dùng thế quái",
+    "quyen": 5,
+    "muc": "附说 (申聽禪)",
+    "han": "凡兼向至三度以上者，即须起星，若仅兼一二度可免",
+    "dich": "Hướng lệch khỏi giữa sơn từ 3 độ trở lên thì phải dùng sao thế; lệch một hai độ thì thôi."
+   },
+   {
+    "id": "kiem_sai",
+    "ten": "Kiêm được, sai âm dương, ra khỏi quái",
+    "quyen": 4,
+    "muc": "玄空浅说 (江迂生)",
+    "han": "如午向兼丁尚可，兼丙即犯差错。丙兼午亦然，兼巳则出卦矣。",
+    "dich": "Hướng Ngọ lệch sang Đinh thì còn được; lệch sang Bính là sai âm dương. Bính lệch sang Tỵ là ra khỏi quái."
+   },
+   {
+    "id": "son_dinh",
+    "ten": "Sơn lo người, nước lo của",
+    "quyen": 3,
+    "muc": "章仲山宅断详注 (王則先 án)",
+    "han": "山管人丁水管财，源为《玄空秘断》唯一简诀。",
+    "dich": "Sao bàn sơn xét về người trong nhà, sao bàn hướng (phía có nước, có cửa) xét về tiền của. Câu này sách dẫn từ Huyền Không Bí Đoán."
+   },
+   {
+    "id": "tu_tao",
+    "ten": "Vận lúc xây hay sửa",
+    "quyen": 3,
+    "muc": "章仲山宅断详注, 宁波府基",
+    "han": "宁波府基　癸丁兼丑未　八运修造",
+    "dich": "Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). KHK lấy năm xây xong hoặc năm sửa lớn của căn nhà."
+   },
+   {
+    "id": "thanh_mon",
+    "ten": "Thành môn",
+    "quyen": 1,
+    "muc": "论城门",
+    "han": "城门维何？即向首一星之旁二卦也。如天元龙之山向，旁二卦天元爻中见有水光，即为城门。",
+    "dich": "Thành môn là hai cung nằm hai bên cung trước mặt nhà. Nhà thuộc nguyên nào (thiên, địa, nhân) thì lấy sơn cùng nguyên ở hai cung đó; phương ấy có nước sáng (hoặc chỗ trống đón khí) mới gọi là thành môn."
+   },
+   {
+    "id": "thanh_mon_quyet",
+    "ten": "Thành môn dùng được hay không",
+    "quyen": 1,
+    "muc": "论城门",
+    "han": "二运挨星为七，七为酉阴，以七入中宫，逆飞二到子，为旺星到城门。……故城门遇阴入中，即可将旺星排到。",
+    "dich": "Lấy số của vận bàn ở cung thành môn, xét sơn cùng nguyên của số đó. Sơn ấy âm thì đặt số vào giữa đi nghịch, sao vượng của vận tới đúng thành môn, dùng được. Sơn ấy dương thì không dùng."
+   },
+   {
+    "id": "thanh_mon_chinh",
+    "ten": "Thành môn chính",
+    "quyen": 1,
+    "muc": "论城门",
+    "han": "如酉山卯向，以艮为城门，即三八为朋也。子山午向，以巽为城门，即四九为友也。卯山酉向，以坤为城门，即二七同道也。午山子向，以乾为城门，即一六共宗也。此为正城门。",
+    "dich": "Trong hai cung, cung nào hợp số Hà Đồ với cung trước mặt (1 với 6, 2 với 7, 3 với 8, 4 với 9) là thành môn chính. Sách nêu bốn ví dụ cho bốn hướng chính."
+   },
+   {
+    "id": "thanh_mon_han",
+    "ten": "Thành môn chỉ tốt trong vận của nó",
+    "quyen": 1,
+    "muc": "论城门",
+    "han": "龙真穴的，当旺即发，运过即败。",
+    "dich": "Thành môn đương vượng thì phát, qua vận thì hết. Sách còn dặn bốn phía trống nhiều chỗ thì không dùng được phép này (四山缺口多者不能用)."
+   },
+   {
+    "id": "linh_chinh",
+    "ten": "Chính thần và linh thần",
+    "quyen": 1,
+    "muc": "论阴阳零正",
+    "han": "盖当元之令神为正神，与正神对待者为零神。如一运以一白以正神，九紫即为零神。",
+    "dich": "Sao của vận đang chạy là chính thần; sao đối diện với nó là linh thần. Lời án trong sách nói phương chính thần hợp đất cao, đất đặc; phương linh thần hợp chỗ thấp có nước (零神方位，独取河流低洼)."
+   },
+   {
+    "id": "linh_chinh_5",
+    "ten": "Linh thần của vận 5",
+    "quyen": 1,
+    "muc": "论阴阳零正",
+    "han": "五黄中前十年寄坤，以八白为零神，后十年寄艮，以二黑为零神也。",
+    "dich": "Vận 5 không có phương riêng. Mười năm đầu gửi ở Khôn (Tây Nam), linh thần là Bát Bạch (Đông Bắc); mười năm sau gửi ở Cấn (Đông Bắc), linh thần là Nhị Hắc (Tây Nam)."
+   },
+   {
+    "id": "linh_chinh_5_q5",
+    "ten": "Linh thần vận 5, lời quyển 5",
+    "quyen": 5,
+    "muc": "零神照神",
+    "han": "惟五黄主运，须分甲申甲午二旬。上十年以戌丑为正吉零神，午丁为催吉照神；下十年以辰未为正吉零神，子癸为催吉照神。",
+    "dich": "Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. KHK vẫn tính theo quyển 1, phần này chỉ ghi để biết."
+   },
+   {
+    "id": "ngu_hoang_tu_tao",
+    "ten": "Năm Ngũ Hoàng tới phía sau nhà thì kỵ xây sửa",
+    "quyen": 2,
+    "muc": "论选择",
+    "han": "惟用玄空，于五黄入中之年忌修造，此五黄非板五黄也。如九紫丙午丁山，对宫为一白壬子癸向，以一白入中宫之年为五黄。",
+    "dich": "Phái Huyền Không chỉ kỵ xây sửa vào năm Ngũ Hoàng. Ngũ Hoàng ở đây tính theo từng nhà. Ví dụ nhà tọa Bính, Ngọ, Đinh (phía Nam) thì năm Nhất Bạch vào giữa là năm Ngũ Hoàng của nhà đó, vì năm ấy sao Ngũ Hoàng bay tới phía Nam."
+   },
+   {
+    "id": "thai_tue",
+    "ten": "Phương Thái Tuế của năm",
+    "quyen": 2,
+    "muc": "论选择",
+    "han": "太岁子年在坎、丑寅年在艮、卯年在震、辰巳年在巽、午年在离、未申年在坤、酉年在兑、戌亥年在乾，此为地盘一定之太岁也。",
+    "dich": "Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên KHK chỉ nêu phương."
+   },
+   {
+    "id": "thuy_phap",
+    "ten": "Nước ở đâu, đất cao ở đâu",
+    "quyen": 1,
+    "muc": "论阴阳零正",
+    "han": "山上排龙，由山排到本元之旺星为正神，是方要实地高山，水里排龙，由向排到本元之旺星为零神，是方要低洼有水，而零正无差矣。",
+    "dich": "Phương có sao vượng của bàn sơn nên là đất cao, đất đặc. Phương có sao vượng của bàn hướng nên là chỗ thấp, có nước. Sao vượng là sao của vận đang chạy."
+   },
+   {
+    "id": "thuy_phap_dong_nguyen",
+    "ten": "Sao cùng nguyên có nước cũng được",
+    "quyen": 1,
+    "muc": "论阴阳零正",
+    "han": "子山必午向，得五属阴，逆排到向上是一，有水即吉。……余方得二三，谓之同元一气。",
+    "dich": "Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. KHK hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp."
+   },
+   {
+    "id": "thuy_phap_tuong_dac",
+    "ten": "Bàn sao hợp với linh thần, chính thần",
+    "quyen": 1,
+    "muc": "论阴阳零正 (王則先 án)",
+    "han": "是故飞星与零正相得，其力愈雄厚，反之而与零正相背，纵得旺山旺向，而无形中究不免减色耳。",
+    "dich": "Sao vượng của bàn hướng rơi đúng phương linh thần, sao vượng của bàn sơn rơi đúng phương chính thần thì sức càng mạnh. Ngược lại thì dù sơn hướng đều vượng cũng kém đi."
+   },
+   {
+    "id": "thuy_phap_sai",
+    "ten": "Sao vượng của bàn hướng gặp đất cao",
+    "quyen": 1,
+    "muc": "论阴阳零正",
+    "han": "若向中所排一二三之旺星到实地高山，即谓之水里龙神上山，不吉。",
+    "dich": "Sao vượng của bàn hướng mà rơi vào phương có đất cao, nhà cao chắn thì gọi là rồng dưới nước lên núi, không tốt."
+   },
+   {
+    "id": "da_kiep",
+    "ten": "Thất tinh đả kiếp",
+    "quyen": 1,
+    "muc": "论七星打劫",
+    "han": "凡旺星到向者，乾上飞星，与离宫相合，为真打劫。若旺星到向，巽上飞星，与坎宫相合，为假打劫。相合者，即一四七、二五八、三六九之三般卦也。",
+    "dich": "Cả hai sao vượng cùng tới trước mặt nhà. Nếu cung trước mặt thuộc nhóm Ly, Càn, Chấn thì ba cung này hợp thành bộ 1-4-7, 2-5-8, 3-6-9, gọi là đả kiếp thật. Nếu thuộc nhóm Khảm, Tốn, Đoài thì gọi là đả kiếp giả. Đả kiếp là mượn trước khí của vận sau."
+   },
+   {
+    "id": "da_kiep_dung",
+    "ten": "Đả kiếp thật, giả dùng thế nào",
+    "quyen": 1,
+    "muc": "论七星打劫",
+    "han": "凡遇真打劫，葬之自能发福，总须视乾上形势若何而定。假打劫，有时亦可用，惟须视巽上形势若何耳。",
+    "dich": "Gặp đả kiếp thật thì tốt, nhưng còn tùy thế đất phía Tây Bắc (Càn). Đả kiếp giả có lúc dùng được, tùy thế đất phía Đông Nam (Tốn)."
+   },
+   {
+    "id": "da_kiep_suc",
+    "ten": "Đả kiếp kém đáo sơn đáo hướng",
+    "quyen": 1,
+    "muc": "论七星打劫",
+    "han": "至打劫法，不过难于卜地时用之，较到山到向已觉不及",
+    "dich": "Đả kiếp chỉ là cách dùng khi khó tìm đất; sức của nó kém cách đáo sơn đáo hướng."
+   },
+   {
+    "id": "da_kiep_tru",
+    "ten": "Cục đả kiếp sách loại ra",
+    "quyen": 1,
+    "muc": "论七星打劫",
+    "han": "内除六运之巽乾、巳亥，九运之壬丙三局犯反吟伏吟不用，三运之午向乾宫宜空，六运之午向震宫宜空，九运之卯向乾宫宜空。……内除一运之丙壬，四运之乾巽、亥巳三局，犯反吟伏吟不用。",
+    "dich": "Cục nào cũng phạm phản ngâm, phục ngâm thì sách không dùng đả kiếp. Ba cục cần một phương để trống mới dùng được."
+   },
+   {
+    "id": "hop_thap",
+    "ten": "Toàn cục hợp thập",
+    "quyen": 1,
+    "muc": "论夫妇合十",
+    "han": "用合十者，皆借戊己之力。气运得此，则触类旁通，运运贞吉矣。",
+    "dich": "Ở cả tám phương, số vận bàn cộng số bàn sơn (hoặc cộng số bàn hướng) đều bằng 10. Sách nói cách này thông được khí các vận, vận nào cũng tốt."
+   },
+   {
+    "id": "tam_ban",
+    "ten": "Toàn cục hợp tam ban",
+    "quyen": 1,
+    "muc": "论七星打劫 (江志伊 án)",
+    "han": "若一局而得一四七、二五八、三六九之三般卦，使三元九运之气皆通，其贞吉当与全局合十等。",
+    "dich": "Ở cả chín ô, ba số (vận bàn, bàn sơn, bàn hướng) hợp thành bộ 1-4-7, 2-5-8 hoặc 3-6-9. Sách nói khí ba nguyên chín vận đều thông, tốt ngang toàn cục hợp thập. Sách ghi thêm rằng các cục tọa Cấn, Khôn, Dần, Thân ở vận 2, 5, 8 cũng phạm phản ngâm, phục ngâm."
+   },
+   {
+    "id": "sao_thang",
+    "ten": "Sao tháng",
+    "quyen": 8,
+    "muc": "三元月九星入中宫",
+    "nguon": "xkbf",
+    "han": "子午卯酉年正月八白，辰戌丑未年正月五黄，寅申巳亥年正月二黑……逐月逆轉亦以其月所值星入中宫順布九宫與年九星同",
+    "dich": "Năm Tý, Ngọ, Mão, Dậu tháng Giêng sao Bát Bạch vào giữa; năm Thìn, Tuất, Sửu, Mùi sao Ngũ Hoàng; năm Dần, Thân, Tỵ, Hợi sao Nhị Hắc. Mỗi tháng sau lùi một sao, rồi bay ra tám phương như sao năm. Tháng tính theo tiết, tháng Giêng bắt đầu từ Lập Xuân."
+   },
+   {
+    "id": "sao_thang_5",
+    "ten": "Tháng Ngũ Hoàng vào giữa",
+    "quyen": 6,
+    "muc": "九星吊替 (月替月)",
+    "han": "盖五黄入中，四面八方此月俱不宜动作也。此名暗建杀，为伏吟，即大月建，犯必损人。",
+    "dich": "Tháng nào Ngũ Hoàng vào giữa thì cả tháng đó tám phương đều không nên động thổ, xây sửa. Thẩm thị chép cùng phép tính sao tháng (四仲之年正月八，四孟二黑却相逢，若问四季如何取，正月黄星逆数通)."
+   }
+  ],
+  "doi_chieu": [
+   {
+    "voi": "Bảng 下卦图 9 vận × 24 sơn (quyển 4)",
+    "ket": "216/216 dòng khớp số tới sơn, số tới hướng, lời phạm (上山, 下水, 当旺). Chữ thuận/nghịch khớp 213/216; 3 dòng chép ngược (卯山 vận 4, 酉山 vận 1, 巽山 vận 6) mà lời phạm của chính dòng đó khớp phép tính."
+   },
+   {
+    "voi": "Bảng 起星图 216 cục (quyển 5, 申聽禪 soạn)",
+    "ket": "428/432 nửa bàn khớp số vào giữa và chiều đi. 4 chỗ lệch (庚山 vận 5 hướng, 癸山 vận 8 hướng, 寅山 vận 1 sơn, 申山 vận 2 sơn) đều tự mâu thuẫn: tên sao thế chép trong câu khớp phép tính, số vào giữa chép sai."
+   },
+   {
+    "voi": "Thời hạn (地运) 24 sơn (quyển 4)",
+    "ket": "24/24 khớp cách tính theo lúc hướng tinh nhập tù."
+   },
+   {
+    "voi": "Phục ngâm (quyển 2)",
+    "ket": "Phép ngũ vào giữa đi thuận cho đúng danh sách của sách ở các vận 1–4, 6–9."
+   },
+   {
+    "voi": "5 án đầu của 章仲山 (quyển 3)",
+    "ket": "5/5 khớp, gồm lời chính 章仲山 ghi 雙二到山 cho mộ 乙山辛向 vận 2."
+   },
+   {
+    "voi": "Lời tóm tắt đầu mỗi sơn của 九運挨星立成圖 (quyển 4, 江志伊 soạn), 24 dòng",
+    "ket": "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, KHK tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như KHK (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), KHK tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; KHK tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."
+   },
+   {
+    "voi": "Lời án quyển 4 về số 5 ở cung thành môn (向旁天盘遇五黄…)",
+    "ket": "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); KHK lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."
+   },
+   {
+    "voi": "天玉經 (tnk)",
+    "ket": "「幹維乾艮巽坤壬，陽順星辰輪。支神坎震離兌癸，陰卦逆行取」 khớp âm dương của 10/24 sơn và phép dương thuận âm nghịch."
+   }
+  ]
+ },
+ "ngu_hanh": {
+  "version": 1,
+  "nguon": "dttt",
+  "quyen": 676,
+  "muc_sach": "五行生剋訣",
+  "hanh_cung": {
+   "坎": "水",
+   "離": "火",
+   "震": "木",
+   "巽": "木",
+   "乾": "金",
+   "兌": "金",
+   "坤": "土",
+   "艮": "土"
+  },
+  "tong": {
+   "han": "天有九星，地有九宮，星宮相生，主富貴資財，人丁豪旺。星宮相剋，主人口不利，資財不興，主凶",
+   "dich": "Trời có chín sao, đất có chín cung. Sao và cung sinh nhau thì giàu sang, của cải, người đông. Sao và cung khắc nhau thì người không lợi, của cải không lên, là xấu."
+  },
+  "quan_he": {
+   "sao_sinh_cung": "Sao sinh phương",
+   "cung_sinh_sao": "Phương sinh sao",
+   "sao_khac_cung": "Sao khắc phương",
+   "cung_khac_sao": "Phương khắc sao",
+   "ty_hoa": "Cùng hành"
+  },
+  "ca": [
+   {
+    "sao": "金",
+    "cung": "木",
+    "quan_he": "sao_khac_cung",
+    "ket": "xau",
+    "han": "金為星，震巽為宮，金在上，木在下，是星剋宮，身稍受剋",
+    "dich": "Sao Kim vào phương Chấn, Tốn (Mộc): sao khắc phương, người trong nhà chịu khắc nhẹ. Sách nói vào Chấn hại con trai trưởng, vào Tốn hại con dâu trưởng; Vũ Khúc hay Phá Quân đều vậy."
+   },
+   {
+    "sao": "金",
+    "cung": "水",
+    "quan_he": "sao_sinh_cung",
+    "ket": "tot",
+    "theo_sao": {
+     "延": "tot",
+     "絕": "xau"
+    },
+    "han": "是星生宮，金能生水，主興隆，人口平安",
+    "dich": "Sao Kim vào phương Khảm (Thủy): sao sinh phương, nhà hưng thịnh, người yên. Sách nói điều này chỉ đúng với Vũ Khúc (Diên Niên); nếu là Phá Quân (Tuyệt Mệnh) thì xấu nhiều hơn tốt.",
+    "han_them": "此指武曲而言，若是破軍，凶多吉少"
+   },
+   {
+    "sao": "金",
+    "cung": "火",
+    "quan_he": "cung_khac_sao",
+    "ket": "xau",
+    "han": "是宮剋星，發凶尢甚根，身受剋貲財速退",
+    "dich": "Sao Kim vào phương Ly (Hỏa): phương khắc sao, xấu nặng, của cải hao nhanh. Sách giải: lửa nung chảy kim."
+   },
+   {
+    "sao": "金",
+    "cung": "土",
+    "quan_he": "cung_sinh_sao",
+    "ket": "tot",
+    "han": "是宮生星，土能生金家業興，人財兩樣永興隆",
+    "dich": "Sao Kim vào phương Khôn, Cấn (Thổ): phương sinh sao, nhà cửa hưng, người và của đều thịnh. Sách cũng dặn đất âm quá nhiều thì kim bị chôn, hết sinh khí.",
+    "han_them": "土能生金入陰土，終必埋沒，反無生意"
+   },
+   {
+    "sao": "金",
+    "cung": "金",
+    "quan_he": "ty_hoa",
+    "ket": "tot",
+    "theo_sao": {
+     "延": "tot",
+     "絕": "xau"
+    },
+    "han": "武曲入乾兌二宮是比肩，貲財增盛，六畜繁衍，人口平安",
+    "dich": "Sao Kim vào phương Càn, Đoài (Kim): cùng hành. Vũ Khúc (Diên Niên) vào đây thì của cải tăng, người yên. Phá Quân (Tuyệt Mệnh) vào đây thì sách nói nhiều việc xấu, tiền của tan.",
+    "han_them": "破軍入乾兌多主凶事，財帛退散"
+   },
+   {
+    "sao": "木",
+    "cung": "金",
+    "quan_he": "cung_khac_sao",
+    "ket": "tron_khong",
+    "han": "乃宮剋星根身受剋。木入乾宮傷陽，木入兌宮傷陰。貪狼雖吉不吉，不宜入乾兌內，先吉後凶",
+    "dich": "Sao Mộc vào phương Càn, Đoài (Kim): phương khắc sao. Tham Lang (Sinh Khí) là sao tốt nhưng ở đây tốt mà không trọn: lúc đầu tốt, về sau xấu. Sách nói khoảng ba mươi năm sau người và của đều lui."
+   },
+   {
+    "sao": "木",
+    "cung": "木",
+    "quan_he": "ty_hoa",
+    "ket": "tot",
+    "han": "木入木宮是貪狼，其家興旺，廣進田莊，子孫繁衍，家道茂盛，人口平安，百事順利",
+    "dich": "Sao Mộc vào phương Chấn, Tốn (Mộc): cùng hành. Tham Lang ở đây thì nhà hưng vượng, thêm ruộng đất, con cháu đông, mọi việc thuận."
+   },
+   {
+    "sao": "木",
+    "cung": "水",
+    "quan_he": "cung_sinh_sao",
+    "ket": "tot",
+    "han": "是宮生星，木水養根身茂盛",
+    "dich": "Sao Mộc vào phương Khảm (Thủy): phương sinh sao, như nước nuôi rễ cây, nhà thịnh, tiền của và vật nuôi đều vượng."
+   },
+   {
+    "sao": "木",
+    "cung": "火",
+    "quan_he": "sao_sinh_cung",
+    "ket": "tron_khong",
+    "han": "乃星生宮，田蠶興旺，人口平安，貲財茂盛，六畜盈欄，木雖生火，又恐火旺",
+    "dich": "Sao Mộc vào phương Ly (Hỏa): sao sinh phương, ruộng vườn và của cải thịnh, người yên. Nhưng sách dặn lửa quá vượng thì đốt hết gốc cây, về lâu dài sợ mất người nối dõi."
+   },
+   {
+    "sao": "木",
+    "cung": "土",
+    "quan_he": "sao_khac_cung",
+    "ket": "xau",
+    "han": "乃星剋宮，身稍受剋，其家財物漸漸消退",
+    "dich": "Sao Mộc vào phương Khôn, Cấn (Thổ): sao khắc phương, người chịu khắc nhẹ, của cải trong nhà hao dần."
+   },
+   {
+    "sao": "水",
+    "cung": "金",
+    "quan_he": "cung_sinh_sao",
+    "ket": "tron_khong",
+    "han": "是宮生星，六煞主事。六煞雖凶，其宮相生，貲財六畜，始順利而終絕敗",
+    "dich": "Sao Thủy (Văn Khúc, Lục Sát) vào phương Càn, Đoài (Kim): phương sinh sao. Lục Sát là sao xấu nhưng được phương sinh, nên của cải lúc đầu thuận, về sau suy bại."
+   },
+   {
+    "sao": "水",
+    "cung": "木",
+    "quan_he": "sao_sinh_cung",
+    "ket": "tron_khong",
+    "han": "是星生宮，六煞雖凶，吉星相順，六畜亦旺，貲財亦興，人口亦安，田蠶亦盛，厥後不免，寡婦當家",
+    "dich": "Sao Thủy (Lục Sát) vào phương Chấn, Tốn (Mộc): sao sinh phương. Lục Sát xấu nhưng thuận, vật nuôi, của cải, người đều được; về sau sách nói khó tránh cảnh góa bụa phải lo việc nhà."
+   },
+   {
+    "sao": "水",
+    "cung": "水",
+    "quan_he": "ty_hoa",
+    "ket": "xau",
+    "han": "是水入水宮，壬癸太重，家業飄零",
+    "dich": "Sao Thủy (Lục Sát) vào phương Khảm (Thủy): cùng hành nhưng nước quá nặng, nhà cửa trôi nổi, sách kể nhiều bệnh do nước."
+   },
+   {
+    "sao": "水",
+    "cung": "火",
+    "quan_he": "sao_khac_cung",
+    "ket": "xau",
+    "han": "是星剋宮，名為水火相煎",
+    "dich": "Sao Thủy (Lục Sát) vào phương Ly (Hỏa): sao khắc phương, sách gọi là nước lửa nấu nhau: kiện tụng, trộm cắp, hỏa hoạn, nhà trống."
+   },
+   {
+    "sao": "水",
+    "cung": "土",
+    "quan_he": "cung_khac_sao",
+    "ket": "xau",
+    "han": "是宮剋星，根身受剋",
+    "dich": "Sao Thủy (Lục Sát) vào phương Khôn, Cấn (Thổ): phương khắc sao, gốc rễ bị khắc, tiền của không lên, nhiều tai họa."
+   },
+   {
+    "sao": "火",
+    "cung": "金",
+    "quan_he": "sao_khac_cung",
+    "ket": "xau",
+    "han": "是火在上，金在下，乃星剋宮",
+    "dich": "Sao Hỏa (Liêm Trinh, Ngũ Quỷ) vào phương Càn, Đoài (Kim): sao khắc phương. Vào Đoài hại con gái út trước; vào Càn hại người chủ nhà; có kiện tụng, tranh cãi."
+   },
+   {
+    "sao": "火",
+    "cung": "木",
+    "quan_he": "cung_sinh_sao",
+    "ket": "xau",
+    "han": "是宮生星，但廉貞勢大，木雖生火，不見吉祥反招凶",
+    "dich": "Sao Hỏa (Ngũ Quỷ) vào phương Chấn, Tốn (Mộc): phương sinh sao, nhưng Liêm Trinh quá mạnh nên được sinh mà không thấy tốt, lại chuốc xấu: ruộng nhà lui, trộm cắp, trên dưới không thuận."
+   },
+   {
+    "sao": "火",
+    "cung": "水",
+    "quan_he": "cung_khac_sao",
+    "ket": "xau",
+    "han": "是宮剋星",
+    "dich": "Sao Hỏa (Ngũ Quỷ) vào phương Khảm (Thủy): phương khắc sao. Sách ví như bông tuyết rơi vào lò lửa: của cải tan, tai họa nối nhau."
+   },
+   {
+    "sao": "火",
+    "cung": "火",
+    "quan_he": "ty_hoa",
+    "ket": "xau",
+    "han": "火焰騰發凶尤速",
+    "dich": "Sao Hỏa (Ngũ Quỷ) vào phương Ly (Hỏa): cùng hành, lửa bốc mạnh nên cái xấu đến càng nhanh."
+   },
+   {
+    "sao": "火",
+    "cung": "土",
+    "quan_he": "sao_sinh_cung",
+    "ket": "xau",
+    "han": "是星生宮，但火為五鬼，凶星多凶少吉",
+    "dich": "Sao Hỏa (Ngũ Quỷ) vào phương Khôn, Cấn (Thổ): sao sinh phương, nhưng đây là Ngũ Quỷ, sao xấu, nên xấu nhiều tốt ít."
+   },
+   {
+    "sao": "土",
+    "cung": "金",
+    "quan_he": "sao_sinh_cung",
+    "ket": "tot",
+    "theo_sao": {
+     "天": "tot",
+     "禍": "xau"
+    },
+    "han": "是星生宮，但土有不同，祿存為陰土",
+    "dich": "Sao Thổ vào phương Càn, Đoài (Kim): sao sinh phương, nhưng hai sao Thổ khác nhau. Cự Môn (Thiên Ất) vào đây thì của cải vượng, con cháu đông. Lộc Tồn (Họa Hại) là đất âm, sinh kim mà cuối cùng chôn kim, ruộng vườn và tiền của không lên.",
+    "han_them": "若是巨門星入於乾兌宮中，貲財大旺"
+   },
+   {
+    "sao": "土",
+    "cung": "木",
+    "quan_he": "cung_khac_sao",
+    "ket": "xau",
+    "han": "是宮剋星，根身受剋，災害必重",
+    "dich": "Sao Thổ vào phương Chấn, Tốn (Mộc): phương khắc sao, gốc rễ bị khắc, tai họa nặng. Lộc Tồn bị khắc thì hại phụ nữ, Cự Môn bị khắc thì hại đàn ông."
+   },
+   {
+    "sao": "土",
+    "cung": "水",
+    "quan_he": "sao_khac_cung",
+    "ket": "xau",
+    "han": "是星剋宮，星宮不順，身稍受剋，家業飄零",
+    "dich": "Sao Thổ vào phương Khảm (Thủy): sao khắc phương, sao và phương không thuận, người chịu khắc nhẹ, nhà cửa trôi nổi."
+   },
+   {
+    "sao": "土",
+    "cung": "火",
+    "quan_he": "cung_sinh_sao",
+    "ket": "tot",
+    "theo_sao": {
+     "天": "tot",
+     "禍": "xau"
+    },
+    "han": "是宮生星，星宮相順，富貴資財，錢財大旺",
+    "dich": "Sao Thổ vào phương Ly (Hỏa): phương sinh sao, thuận nhau, giàu sang, tiền của vượng. Sách nói đây là nói Cự Môn (Thiên Ất); nếu là Lộc Tồn (Họa Hại) thì xấu nhiều tốt ít.",
+    "han_them": "此指巨門土說，若祿存土，凶多吉少"
+   },
+   {
+    "sao": "土",
+    "cung": "土",
+    "quan_he": "ty_hoa",
+    "ket": "xau",
+    "han": "土入土宮重土埋，資財耗散，人多病",
+    "dich": "Sao Thổ vào phương Khôn, Cấn (Thổ): cùng hành nhưng đất chồng lên đất như chôn vùi, của cải hao, người hay bệnh."
+   }
+  ]
+ },
+ "nguon": {
+  "version": 1,
+  "ngay_xem": "2026-11-28",
+  "nguon": [
+   {
+    "id": "tnk",
+    "han": "天玉經內傳",
+    "vi": "Thiên Ngọc Kinh nội truyện",
+    "tac_gia": "Đề Đường Dương Quân Tùng (楊筠松), có lời Ngô Công phát huy",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/天玉經內傳",
+    "ghi": "Nêu thứ tự 24 long theo vòng (子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申…) và câu \"二十四龍管三卦\"."
+   },
+   {
+    "id": "tnan",
+    "han": "青囊奧語",
+    "vi": "Thanh Nang Áo Ngữ",
+    "tac_gia": "Đề Đường Dương Quân Tùng",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/青囊奧語",
+    "ghi": "Câu \"坤壬乙巨門從頭出…\" và \"二十四山有珠寶\", gọi 24 phương là 24 sơn."
+   },
+   {
+    "id": "dttt",
+    "han": "陽宅十書",
+    "vi": "Dương Trạch Thập Thư",
+    "tac_gia": "Đời Minh, chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–678 (thiên 1–10)",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷",
+    "ghi": "Tam nguyên 180 năm, mỗi nguyên 60 năm, \"弘治十七年甲子以後上元\" (1504). Mô-đun Bát Trạch của KHK đã dùng."
+   },
+   {
+    "id": "tnnc",
+    "han": "天元五歌",
+    "vi": "Thiên Nguyên Ngũ Ca",
+    "tac_gia": "Tưởng Đại Hồng (蔣大鴻), cuối Minh đầu Thanh",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/天元五歌",
+    "ghi": "Mục \"八卦三元氣運衰旺\", câu \"八卦三元並九曜\" và \"上下三元各有宜\", khí vận chia theo tam nguyên, cửu tinh."
+   },
+   {
+    "id": "xkbf",
+    "han": "欽定協紀辨方書",
+    "vi": "Khâm định Hiệp Kỷ Biện Phương Thư",
+    "tac_gia": "Thanh Càn Long khâm định, bản Tứ khố toàn thư; trùng sách xieji_bianfang ở sources/works.yaml",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)",
+    "ghi": "Quyển 8 \"三元九星\" (Giáp Tý 1684 Thượng nguyên, sao năm vào giữa bay thuận); quyển 33 \"三層二十四山一卦三山也\", định hướng dùng 正針; quyển 12 độ mặt trời mọc lặn theo 24 sơn; quyển 34 Lập Xuân là lúc \"新舊歲官交承\"."
+   },
+   {
+    "id": "yhj",
+    "han": "玉匣記",
+    "vi": "Ngọc Hạp Ký",
+    "tac_gia": "Tương truyền Hứa Chân Nhân (許真人) đời Đông Tấn; sách thông thư dân gian",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/玉匣記",
+    "ghi": "Mục \"洛書九宮順行圖\" (cửu tinh bay thuận) và \"安葬從權法\" (Lập Xuân là lúc đổi năm của các thần)."
+   },
+   {
+    "id": "tttkh",
+    "han": "沈氏玄空學",
+    "vi": "Thẩm Thị Huyền Không Học",
+    "tac_gia": "Thẩm Trúc Nhưng (沈竹礽, mất 1906); con là Thẩm Tổ Miên (沈祖緜) và bạn soạn lại, in 1925; bản tăng bổ sáu quyển in 1933",
+    "loai": "dan_quoc",
+    "url": "https://www.shicihui.com/book/shenshixuankongxue",
+    "url_khac": "https://www.diancangwang.cn/xuanxuewushu/f6f37803664b/",
+    "ghi": "Bản gõ chữ giản thể trên mạng, hai trang giống nhau ở đoạn đã so; chưa so với bản in. Quyển 1–2 自得齋地理叢說 (論起星, 論上山下水到山到向, 論令星入囚, 論反吟伏吟), quyển 3 章仲山宅斷詳注, quyển 4 九運挨星立成圖 và 玄空淺說 (江迂生), quyển 5 phần phụ của 申聽禪 (起星圖二百一十六局), quyển 6 玄空古義. Một phái, một nguồn."
+   },
+   {
+    "id": "pvl",
+    "han": "發微論",
+    "vi": "Phát Vi Luận",
+    "tac_gia": "Tống Thái Nguyên Định (蔡元定), theo đề yếu Tứ khố toàn thư",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/發微論_(四庫全書本)",
+    "ghi": "Thiên 裁成篇 (sức người cắt chỗ thừa bù chỗ thiếu) và 感應篇 (tích đức làm gốc). Bản Tứ khố, không có dấu câu. Dùng ở boi_mach.yaml."
+   },
+   {
+    "id": "tas",
+    "han": "葬書",
+    "vi": "Táng Thư",
+    "tac_gia": "Đề Tấn Quách Phác (郭璞); bản có lời chú đời sau",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/葬書",
+    "url_khac": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第665卷",
+    "ghi": "Sách âm trạch. KHK chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ."
+   },
+   {
+    "id": "htk",
+    "han": "黃帝宅經",
+    "vi": "Hoàng Đế Trạch Kinh",
+    "tac_gia": "Khuyết danh, đề Hoàng Đế; chép trong Tứ khố toàn thư và Cổ kim đồ thư tập thành quyển 651",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第651卷",
+    "url_khac": "https://zh.wikisource.org/wiki/宅經_(四庫全書本)",
+    "ghi": "Sách dương trạch. Phần 總論 (nhà như thân người, năm hư năm thực) và 凡修宅次第法. Hai bản khớp, chỉ khác chữ dị thể."
+   },
+   {
+    "id": "qtdl",
+    "han": "管氏地理指蒙",
+    "vi": "Quản Thị Địa Lý Chỉ Mông",
+    "tac_gia": "Đề Tam Quốc Quản Lộ (管輅); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 655–664 (100 thiên, có lời chú)",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第655卷",
+    "ghi": "Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu KHK dùng là lời chú. Một bản."
+   },
+   {
+    "id": "bst",
+    "han": "博山篇",
+    "vi": "Bác Sơn Thiên",
+    "tac_gia": "Đề Hoàng Diệu Ứng (黃妙應); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 666",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第666卷",
+    "ghi": "Mục 論穴 và 論陽宅 (dựng nhà phải xét thế đất, không nâng cao, đào khoét bừa). Một bản."
+   },
+   {
+    "id": "tbk",
+    "han": "神寶經",
+    "vi": "Thần Bảo Kinh",
+    "tac_gia": "Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 667, có lời chú",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第667卷",
+    "ghi": "Sách âm trạch. KHK lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản."
+   },
+   {
+    "id": "tkd",
+    "han": "葬經翼",
+    "vi": "Táng Kinh Dực",
+    "tac_gia": "Minh Mậu Hy Ung (繆希雍); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 670",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第670卷",
+    "ghi": "Mục 難解二十四篇 câu hỏi 12 (chỉ sửa được sa, thủy, thủy khẩu; long huyệt là trời định) và 水口篇十. Một bản."
+   },
+   {
+    "id": "tlk",
+    "han": "水龍經",
+    "vi": "Thủy Long Kinh",
+    "tac_gia": "Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 671–674",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷",
+    "ghi": "Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, KHK chỉ dùng phần lời. Một bản."
+   },
+   {
+    "id": "slqj",
+    "han": "事林廣記",
+    "vi": "Sự Lâm Quảng Ký",
+    "tac_gia": "Nam Tống Trần Nguyên Lượng (陳元靚); bản Wikisource là bản khắc đời Nguyên (新編纂圖增類羣書類要事林廣記)",
+    "loai": "co_thu",
+    "url": "https://zh.wikisource.org/wiki/事林廣記/別集/卷05",
+    "ghi": "Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất KHK tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản."
+   },
+   {
+    "id": "lbk",
+    "han": "魯班經",
+    "vi": "Lỗ Ban Kinh",
+    "tac_gia": "Minh Ngọ Vinh (午榮) biên, Chương Nghiêm (章嚴) tập, Chu Ngôn (周言) hiệu chính; tên đủ 工師雕斲正式魯班木經匠家鏡",
+    "loai": "co_thu",
+    "url": "https://archive.org/details/1_20260605_20260605_0652",
+    "url_khac": "https://archive.org/details/20260605_20260605_0605",
+    "ghi": "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); KHK chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
+   }
+  ],
+  "sach_thieu": [
+   {
+    "han": "地理辨正疏",
+    "vi": "Địa Lý Biện Chính Sớ",
+    "tac_gia": "Trương Tâm Ngôn (張心言) 1827",
+    "ghi": "Có trên ctext, chưa lấy được (ctext chặn máy cloud). Theo lối 64 quẻ, khác phái Thẩm thị."
+   },
+   {
+    "han": "地理辨正直解",
+    "vi": "Địa Lý Biện Chính Trực Giải",
+    "tac_gia": "Chương Trọng Sơn (章仲山)",
+    "bản Thiện Thành Đường 1823": null,
+    "ghi": "Ảnh bản khắc trên Internet Archive (20260509_20260509_0115); chữ nhận dạng hỏng vì sách khắc dọc, chưa đọc."
+   },
+   {
+    "han": "羅經透解",
+    "vi": "La Kinh Thấu Giải",
+    "tac_gia": "Thanh Vương Đạo Hanh (王道亨)",
+    "ghi": "Sách về la bàn; chưa tìm được bản công khai."
+   },
+   {
+    "han": "陽宅三要",
+    "vi": "Dương Trạch Tam Yếu",
+    "tac_gia": "Thanh Triệu Cửu Phong (趙九峰)",
+    "ghi": "Chưa tìm được bản công khai."
+   },
+   {
+    "han": "宅運新案",
+    "vi": "Trạch Vận Tân Án",
+    "tac_gia": "Vưu Tích Âm (尤惜陰)",
+    "Thân Thính Thiền (申聽禪)": null,
+    "thập niên 1930": null,
+    "ghi": "Coi như còn bản quyền, chỉ ghi tên."
+   }
+  ]
+ },
+ "noi_hinh": {
+  "version": 1,
+  "nguon": "dttt",
+  "quyen": 677,
+  "muc_sach": "論宅內形第八",
+  "nhom": [
+   {
+    "key": "cua_loi",
+    "ten": "Cửa và lối đi"
+   },
+   {
+    "key": "dang_nha",
+    "ten": "Dáng nhà, cao thấp"
+   },
+   {
+    "key": "bep",
+    "ten": "Bếp",
+    "ghi": "Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần bố trí theo cung mệnh."
+   },
+   {
+    "key": "sinh_hoat",
+    "ten": "Trong nhà"
+   }
+  ],
+  "muc": [
+   {
+    "id": "xuyen_tam",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡宅開門路及車門，不要直射，謂之穿心殺，主家長橫死之患",
+    "viec": "Cửa trước và cửa sau (hoặc lối đi) thẳng một đường xuyên qua nhà",
+    "dich": "Cửa và lối đi không được đâm thẳng xuyên nhà; sách gọi là Xuyên tâm sát, chủ nhà gặp nạn bất ngờ."
+   },
+   {
+    "id": "sau_mo_cua",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡宅屋後莫開車門，要被盜退財，如在側邊，不妨",
+    "viec": "Có cửa xe ra vào ở sau nhà",
+    "dich": "Sau nhà đừng mở cửa xe, dễ bị trộm, hao của; mở ở bên hông thì không sao."
+   },
+   {
+    "id": "cua_xe_huong",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡宅開車門，不要見子午坤艮四方",
+    "viec": "Cửa xe mở ở phương chính Bắc, chính Nam, Tây Nam hoặc Đông Bắc",
+    "dich": "Cửa xe không mở ở bốn phương Tý (Bắc), Ngọ (Nam), Khôn (Tây Nam), Cấn (Đông Bắc). Sách giải: Tý Ngọ là tâm trời đất, Khôn là đầu Bạch Hổ, Cấn là cửa Quỷ."
+   },
+   {
+    "id": "nha_phu_dam",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡宅側屋，不可衝大門",
+    "viec": "Nhà phụ, chái bên hông chĩa vào cửa lớn",
+    "dich": "Nhà phụ bên hông không được đâm vào cửa lớn, sách nói dễ có tai họa."
+   },
+   {
+    "id": "mai_nuoc_cua",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡宅住屋，莫要屋角水射其門",
+    "viec": "Nước từ góc mái nhà đổ thẳng vào cửa",
+    "dich": "Đừng để nước từ góc mái đổ thẳng vào cửa."
+   },
+   {
+    "id": "lau_tren_cua",
+    "nhom": "cua_loi",
+    "loai": "hung",
+    "han": "凡人家宅門上不可起樓，必主家長不利",
+    "viec": "Xây lầu ngay trên cổng, cửa lớn",
+    "dich": "Trên cửa lớn không được xây lầu, người chủ nhà không lợi. Sách dẫn câu cổ: \"門上起高樓，家長遭獄囚\"."
+   },
+   {
+    "id": "truoc_thap_sau_cao",
+    "nhom": "dang_nha",
+    "loai": "cat",
+    "han": "凡宅起屋前低後高，主發財祿興旺",
+    "viec": "Nhà phía trước thấp, phía sau cao",
+    "dich": "Nhà trước thấp sau cao thì tiền của, lộc lá hưng vượng."
+   },
+   {
+    "id": "pha_nua",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "凡人住屋拆去半邊及中間拆去者，謂之破家",
+    "viec": "Nhà đang ở bị phá đi một nửa hoặc phá khoảng giữa",
+    "dich": "Nhà đang ở mà phá bỏ một nửa hay phá phần giữa, sách gọi là \"phá gia\", chủ nhà không vượng."
+   },
+   {
+    "id": "nha_nho_sau",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "凡人家起屋，屋後莫起小屋，謂之停喪，損人口",
+    "viec": "Có căn nhà nhỏ dựng sát sau nhà chính",
+    "dich": "Sau nhà chính đừng dựng nhà nhỏ, sách gọi là \"đình tang\", hao người; người ở trong nhà nhỏ đó càng không tốt."
+   },
+   {
+    "id": "kho_sau",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "凡人家蓋屋，後不許起倉屋，謂之龍頓宅，主家財不興",
+    "viec": "Xây nhà kho sát sau nhà",
+    "dich": "Sau nhà không được xây kho, sách gọi là \"long đốn trạch\", tiền của không lên."
+   },
+   {
+    "id": "noi_mai_sau",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "凡宅起披孝屋，即後接連披蓋是也",
+    "viec": "Nối thêm mái che liền phía sau nhà",
+    "dich": "Nối mái che liền phía sau, sách gọi là nhà \"phi hiếu\" (như khoác áo tang), xếp vào kỵ."
+   },
+   {
+    "id": "chu_dinh",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "凡宅起丁字屋，主無家，主絕人丁",
+    "viec": "Nhà xây hình chữ Đinh (丁, hình chữ T)",
+    "dich": "Nhà hình chữ Đinh thì sách nói khó giữ nhà, ít người nối dõi."
+   },
+   {
+    "id": "xay_tuong_truoc",
+    "nhom": "dang_nha",
+    "loai": "hung",
+    "han": "大凡人家建立新宅，莫要先築牆，謂之困字，主人家不興發",
+    "viec": "Xây nhà mới mà xây tường rào trước",
+    "dich": "Xây nhà mới đừng xây tường bao trước, sách ví như chữ Khốn (困: người bị vây trong khung), nhà không phát."
+   },
+   {
+    "id": "bep_trai",
+    "nhom": "bep",
+    "loai": "cat",
+    "han": "廚竈必須居左位，不宜安在白虎方",
+    "viec": "Bếp đặt bên trái nhà (khi nhìn ra cửa)",
+    "dich": "Bếp phải ở bên trái (phía Thanh Long), không đặt bên phải (phía Bạch Hổ)."
+   },
+   {
+    "id": "bep_phuong_tot",
+    "nhom": "bep",
+    "loai": "hung",
+    "han": "火唵即是廚房廚竈，止宜在宅凶方，不宜在吉方",
+    "viec": "Bếp đặt ở phương tốt của người chủ (Sinh Khí, Thiên Ất, Diên Niên, Phục Vị)",
+    "dich": "Bếp chỉ nên ở phương xấu của nhà, không nên ở phương tốt. Sách chê thầy đời sau đặt bếp vào chỗ tốt."
+   },
+   {
+    "id": "gieng_troi_nuoc",
+    "nhom": "sinh_hoat",
+    "loai": "hung",
+    "han": "天井中不可積屋水，主患疫痢；不可堆亂石，主患眼疾",
+    "viec": "Giếng trời, sân trong đọng nước mưa hoặc chất đá lộn xộn",
+    "dich": "Sân trong không được đọng nước mái (dễ bệnh dịch, kiết lỵ), không chất đá lộn xộn (dễ đau mắt)."
+   },
+   {
+    "id": "gieng_troi_hep",
+    "nhom": "sinh_hoat",
+    "loai": "hung",
+    "han": "天井不可作一字，一字帶殺少神氣",
+    "viec": "Giếng trời, sân trong dài hẹp như một vạch (chữ Nhất 一)",
+    "dich": "Sân trong không làm hình chữ Nhất (dài hẹp), sách nói hình này mang sát khí, thiếu sinh khí. Sách dặn dài một trượng thì rộng ít nhất năm thước."
+   },
+   {
+    "id": "kin_gio",
+    "nhom": "sinh_hoat",
+    "loai": "cat",
+    "han": "凡人家居住之屋，必須周密，勿令有細隙，致有風氣入",
+    "viec": "Phòng ở kín gió, không có khe hở lùa gió",
+    "dich": "Phòng ở phải kín, đừng để có khe hở cho gió lùa vào; thấy có gió thì nên tránh chỗ đó, đừng cố ngồi lâu."
+   },
+   {
+    "id": "phoi_do_be",
+    "nhom": "sinh_hoat",
+    "loai": "hung",
+    "han": "凡人家有食乳小兒穢衣，不可高曬，並過夜",
+    "viec": "Phơi đồ của trẻ còn bú ở chỗ cao và để qua đêm",
+    "dich": "Áo bẩn của trẻ còn bú không phơi chỗ cao và không để qua đêm, sách nói trẻ dễ ốm."
+   }
+  ]
+ },
+ "son24": {
+  "version": 1,
+  "son": [
+   {
+    "han": "壬",
+    "vi": "Nhâm",
+    "tam": 345,
+    "que": "坎",
+    "que_vi": "Khảm",
+    "phuong": "Bắc"
+   },
+   {
+    "han": "子",
+    "vi": "Tý",
+    "tam": 0,
+    "que": "坎",
+    "que_vi": "Khảm",
+    "phuong": "Bắc"
+   },
+   {
+    "han": "癸",
+    "vi": "Quý",
+    "tam": 15,
+    "que": "坎",
+    "que_vi": "Khảm",
+    "phuong": "Bắc"
+   },
+   {
+    "han": "丑",
+    "vi": "Sửu",
+    "tam": 30,
+    "que": "艮",
+    "que_vi": "Cấn",
+    "phuong": "Đông Bắc"
+   },
+   {
+    "han": "艮",
+    "vi": "Cấn",
+    "tam": 45,
+    "que": "艮",
+    "que_vi": "Cấn",
+    "phuong": "Đông Bắc"
+   },
+   {
+    "han": "寅",
+    "vi": "Dần",
+    "tam": 60,
+    "que": "艮",
+    "que_vi": "Cấn",
+    "phuong": "Đông Bắc"
+   },
+   {
+    "han": "甲",
+    "vi": "Giáp",
+    "tam": 75,
+    "que": "震",
+    "que_vi": "Chấn",
+    "phuong": "Đông"
+   },
+   {
+    "han": "卯",
+    "vi": "Mão",
+    "tam": 90,
+    "que": "震",
+    "que_vi": "Chấn",
+    "phuong": "Đông"
+   },
+   {
+    "han": "乙",
+    "vi": "Ất",
+    "tam": 105,
+    "que": "震",
+    "que_vi": "Chấn",
+    "phuong": "Đông"
+   },
+   {
+    "han": "辰",
+    "vi": "Thìn",
+    "tam": 120,
+    "que": "巽",
+    "que_vi": "Tốn",
+    "phuong": "Đông Nam"
+   },
+   {
+    "han": "巽",
+    "vi": "Tốn",
+    "tam": 135,
+    "que": "巽",
+    "que_vi": "Tốn",
+    "phuong": "Đông Nam"
+   },
+   {
+    "han": "巳",
+    "vi": "Tỵ",
+    "tam": 150,
+    "que": "巽",
+    "que_vi": "Tốn",
+    "phuong": "Đông Nam"
+   },
+   {
+    "han": "丙",
+    "vi": "Bính",
+    "tam": 165,
+    "que": "離",
+    "que_vi": "Ly",
+    "phuong": "Nam"
+   },
+   {
+    "han": "午",
+    "vi": "Ngọ",
+    "tam": 180,
+    "que": "離",
+    "que_vi": "Ly",
+    "phuong": "Nam"
+   },
+   {
+    "han": "丁",
+    "vi": "Đinh",
+    "tam": 195,
+    "que": "離",
+    "que_vi": "Ly",
+    "phuong": "Nam"
+   },
+   {
+    "han": "未",
+    "vi": "Mùi",
+    "tam": 210,
+    "que": "坤",
+    "que_vi": "Khôn",
+    "phuong": "Tây Nam"
+   },
+   {
+    "han": "坤",
+    "vi": "Khôn",
+    "tam": 225,
+    "que": "坤",
+    "que_vi": "Khôn",
+    "phuong": "Tây Nam"
+   },
+   {
+    "han": "申",
+    "vi": "Thân",
+    "tam": 240,
+    "que": "坤",
+    "que_vi": "Khôn",
+    "phuong": "Tây Nam"
+   },
+   {
+    "han": "庚",
+    "vi": "Canh",
+    "tam": 255,
+    "que": "兌",
+    "que_vi": "Đoài",
+    "phuong": "Tây"
+   },
+   {
+    "han": "酉",
+    "vi": "Dậu",
+    "tam": 270,
+    "que": "兌",
+    "que_vi": "Đoài",
+    "phuong": "Tây"
+   },
+   {
+    "han": "辛",
+    "vi": "Tân",
+    "tam": 285,
+    "que": "兌",
+    "que_vi": "Đoài",
+    "phuong": "Tây"
+   },
+   {
+    "han": "戌",
+    "vi": "Tuất",
+    "tam": 300,
+    "que": "乾",
+    "que_vi": "Càn",
+    "phuong": "Tây Bắc"
+   },
+   {
+    "han": "乾",
+    "vi": "Càn",
+    "tam": 315,
+    "que": "乾",
+    "que_vi": "Càn",
+    "phuong": "Tây Bắc"
+   },
+   {
+    "han": "亥",
+    "vi": "Hợi",
+    "tam": 330,
+    "que": "乾",
+    "que_vi": "Càn",
+    "phuong": "Tây Bắc"
+   }
+  ]
+ },
+ "the_dat": {
+  "version": 1,
+  "nguon": "dttt",
+  "quyen": 675,
+  "muc_sach": "論宅外形第一",
+  "nhom": [
+   {
+    "key": "tu_linh",
+    "ten": "Bốn phía của nhà",
+    "ghi": "Đủ cả bốn thì sách gọi là đất quý nhất (為最貴地)."
+   },
+   {
+    "key": "cao_thap",
+    "ten": "Cao thấp và hình đất"
+   },
+   {
+    "key": "duong_nuoc",
+    "ten": "Đường đi và nước"
+   },
+   {
+    "key": "cua",
+    "ten": "Trước cửa"
+   },
+   {
+    "key": "tranh",
+    "ten": "Chỗ sách dặn không nên ở"
+   }
+  ],
+  "muc": [
+   {
+    "id": "thanh_long",
+    "nhom": "tu_linh",
+    "loai": "cat",
+    "han": "左有流水，謂之青龍",
+    "viec": "Bên trái có dòng nước chảy",
+    "dich": "Bên trái có nước chảy, gọi là Thanh Long."
+   },
+   {
+    "id": "bach_ho",
+    "nhom": "tu_linh",
+    "loai": "cat",
+    "han": "右有長道，謂之白虎",
+    "viec": "Bên phải có con đường dài",
+    "dich": "Bên phải có đường dài, gọi là Bạch Hổ."
+   },
+   {
+    "id": "chu_tuoc",
+    "nhom": "tu_linh",
+    "loai": "cat",
+    "han": "前有汙池，謂之朱雀",
+    "viec": "Phía trước có ao, hồ",
+    "dich": "Phía trước có ao, gọi là Chu Tước."
+   },
+   {
+    "id": "huyen_vu",
+    "nhom": "tu_linh",
+    "loai": "cat",
+    "han": "後有丘陵，謂之元武",
+    "viec": "Phía sau có gò, đồi",
+    "dich": "Phía sau có gò đồi, gọi là Huyền Vũ (sách chép 元武, tránh húy chữ 玄)."
+   },
+   {
+    "id": "dong_thap",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "東下西高，富貴英豪",
+    "viec": "Đất phía đông thấp, phía tây cao",
+    "dich": "Đông thấp tây cao thì giàu sang, sinh người tài."
+   },
+   {
+    "id": "sau_cao",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "後高前下，多足牛馬",
+    "viec": "Đất sau nhà cao, trước nhà thấp",
+    "dich": "Sau cao trước thấp thì nhiều trâu ngựa (của cải)."
+   },
+   {
+    "id": "truoc_cao",
+    "nhom": "cao_thap",
+    "loai": "hung",
+    "han": "前高後下，絕無門戶",
+    "viec": "Đất trước nhà cao, sau nhà thấp",
+    "dich": "Trước cao sau thấp thì không giữ được nhà cửa."
+   },
+   {
+    "id": "trai_thap",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "左下右昂，長子榮昌。陽宅則吉",
+    "viec": "Bên trái thấp, bên phải cao",
+    "dich": "Trái thấp phải cao thì con trưởng hiển đạt; nhà ở thì tốt."
+   },
+   {
+    "id": "phai_thap",
+    "nhom": "cao_thap",
+    "loai": "hung",
+    "han": "右下左高，陰宅豐豪，陽宅非吉",
+    "viec": "Bên phải thấp, bên trái cao",
+    "dich": "Phải thấp trái cao: mộ phần thì tốt, nhà ở thì không tốt."
+   },
+   {
+    "id": "nam_bac_dai",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "南北長，東西狹吉",
+    "viec": "Mảnh đất dài theo nam bắc, hẹp theo đông tây",
+    "dich": "Dài nam bắc, hẹp đông tây thì tốt."
+   },
+   {
+    "id": "dong_tay_dai",
+    "nhom": "cao_thap",
+    "loai": "ghi",
+    "han": "東西長，南北狹，初凶後吉",
+    "viec": "Mảnh đất dài theo đông tây, hẹp theo nam bắc",
+    "dich": "Dài đông tây, hẹp nam bắc thì lúc đầu xấu, về sau tốt."
+   },
+   {
+    "id": "truoc_hep",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "前狹後寬，居之穩",
+    "viec": "Đất trước hẹp, sau rộng",
+    "dich": "Trước hẹp sau rộng thì ở yên ổn."
+   },
+   {
+    "id": "truoc_rong",
+    "nhom": "cao_thap",
+    "loai": "hung",
+    "han": "前寬後狹似棺形",
+    "viec": "Đất trước rộng, sau hẹp",
+    "dich": "Trước rộng sau hẹp giống hình quan tài, sách xếp vào kỵ."
+   },
+   {
+    "id": "nhuan",
+    "nhom": "cao_thap",
+    "loai": "cat",
+    "han": "凡宅居滋潤光澤陽氣者吉",
+    "viec": "Đất ẩm vừa, sáng sủa, có nắng",
+    "dich": "Nhà ở chỗ đất tươi nhuận, sáng sủa, có dương khí thì tốt."
+   },
+   {
+    "id": "kho",
+    "nhom": "cao_thap",
+    "loai": "hung",
+    "han": "乾燥無潤澤者凶",
+    "viec": "Đất khô cằn, cây cỏ khó mọc",
+    "dich": "Đất khô không tươi nhuận thì xấu."
+   },
+   {
+    "id": "nuoc_dong",
+    "nhom": "duong_nuoc",
+    "loai": "cat",
+    "han": "東有流水達江海，吉",
+    "viec": "Phía đông có dòng nước chảy ra sông lớn",
+    "dich": "Phía đông có nước chảy ra sông biển thì tốt."
+   },
+   {
+    "id": "duong_nam",
+    "nhom": "duong_nuoc",
+    "loai": "cat",
+    "han": "南有大路富貴",
+    "viec": "Phía nam có đường lớn",
+    "dich": "Phía nam có đường lớn thì giàu sang."
+   },
+   {
+    "id": "duong_dong",
+    "nhom": "duong_nuoc",
+    "loai": "hung",
+    "han": "東有大路貧",
+    "viec": "Phía đông có đường lớn",
+    "dich": "Phía đông có đường lớn thì nghèo."
+   },
+   {
+    "id": "duong_bac",
+    "nhom": "duong_nuoc",
+    "loai": "hung",
+    "han": "北有大路凶",
+    "viec": "Phía bắc có đường lớn",
+    "dich": "Phía bắc có đường lớn thì xấu."
+   },
+   {
+    "id": "giao_xung",
+    "nhom": "duong_nuoc",
+    "loai": "hung",
+    "han": "凡宅或水路橋梁四面交衝者",
+    "viec": "Đường nước, cầu đâm vào nhà từ nhiều phía",
+    "dich": "Đường nước, cầu cống đâm vào nhà từ bốn phía thì con cháu yếu, không lợi."
+   },
+   {
+    "id": "cay_huong",
+    "nhom": "duong_nuoc",
+    "loai": "cat",
+    "han": "凡宅樹木，皆欲向宅吉",
+    "viec": "Cây quanh nhà nghiêng, hướng vào nhà",
+    "dich": "Cây cối hướng về nhà thì tốt."
+   },
+   {
+    "id": "cay_quay",
+    "nhom": "duong_nuoc",
+    "loai": "hung",
+    "han": "背宅凶",
+    "viec": "Cây quanh nhà nghiêng ra, quay lưng với nhà",
+    "dich": "Cây cối quay lưng với nhà thì xấu."
+   },
+   {
+    "id": "vuong_tron",
+    "nhom": "cua",
+    "loai": "cat",
+    "han": "門前屋後，方圓大吉",
+    "viec": "Đất trước cửa và sau nhà vuông vức, tròn đầy",
+    "dich": "Trước cửa sau nhà vuông tròn thì rất tốt."
+   },
+   {
+    "id": "ao_moi",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "凡宅門前不許開新塘",
+    "viec": "Đào ao mới ngay trước cửa",
+    "dich": "Trước cửa không nên đào ao mới (sách gọi là 血盆)."
+   },
+   {
+    "id": "hai_ao",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "凡宅門前忌有雙池，謂之哭字",
+    "viec": "Trước cửa có hai cái ao",
+    "dich": "Trước cửa kỵ có hai ao, sách ví như chữ 哭 (khóc)."
+   },
+   {
+    "id": "gieng",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "凡宅井不可當大門",
+    "viec": "Giếng nằm ngay trước cửa chính",
+    "dich": "Giếng không được đặt ngay trước cửa lớn, chủ việc kiện tụng."
+   },
+   {
+    "id": "cay_cua",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "大樹當門，主招天瘟",
+    "viec": "Cây lớn mọc chắn ngay trước cửa",
+    "dich": "Cây lớn chắn cửa thì dễ có dịch bệnh."
+   },
+   {
+    "id": "tuong_dam",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "牆頭衝門，常被人論",
+    "viec": "Đầu tường nhà khác chĩa thẳng vào cửa",
+    "dich": "Đầu tường đâm vào cửa thì hay bị người ta bàn tán."
+   },
+   {
+    "id": "duong_dam",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "眾路相衝，家無老翁",
+    "viec": "Nhiều đường đâm thẳng vào cửa",
+    "dich": "Nhiều đường cùng đâm vào thì nhà không có người già."
+   },
+   {
+    "id": "nuoc_dam",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "門被水射，家散人啞",
+    "viec": "Dòng nước chảy thẳng vào cửa",
+    "dich": "Nước bắn thẳng vào cửa thì nhà tan, người câm."
+   },
+   {
+    "id": "mai_dam",
+    "nhom": "cua",
+    "loai": "hung",
+    "han": "凡宅門前不許人家屋箭來射",
+    "viec": "Góc mái nhà khác chĩa thẳng vào cửa",
+    "dich": "Trước cửa không để góc mái nhà người khác chĩa vào như mũi tên."
+   },
+   {
+    "id": "dau_duong",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居當衝口處",
+    "viec": "Nhà ngay chỗ đường đâm thẳng tới",
+    "dich": "Không ở chỗ bị đường đâm thẳng vào."
+   },
+   {
+    "id": "chua_mieu",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居寺廟，不近祠社窯冶官衙",
+    "viec": "Sát chùa, miếu, đình, lò nung, lò rèn hay công sở",
+    "dich": "Không ở chùa miếu; không ở gần đền miếu, lò nung, lò rèn, công đường."
+   },
+   {
+    "id": "chien_dia",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居故軍營戰地",
+    "viec": "Đất từng là doanh trại hay bãi chiến trận",
+    "dich": "Không ở chỗ doanh trại cũ, đất chiến trận."
+   },
+   {
+    "id": "dong_chay",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居正當水流處",
+    "viec": "Nhà nằm ngay đường nước chảy qua",
+    "dich": "Không ở ngay chỗ dòng nước chảy."
+   },
+   {
+    "id": "song_nui",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居山脊衝處",
+    "viec": "Sống núi đâm thẳng xuống nhà",
+    "dich": "Không ở chỗ sống núi đâm tới."
+   },
+   {
+    "id": "co_khong_moc",
+    "nhom": "tranh",
+    "loai": "hung",
+    "han": "不居草木不生處",
+    "viec": "Đất cây cỏ không mọc",
+    "dich": "Không ở chỗ cây cỏ không mọc."
+   }
+  ]
+ },
+ "the_nuoc": {
+  "version": 1,
+  "nguon": "tlk",
+  "nhom": [
+   {
+    "key": "dang",
+    "ten": "Dáng dòng nước",
+    "ghi": "Sách tóm một câu, nước uốn khúc và quay về nhà thì tốt (無非屈曲有情意)."
+   },
+   {
+    "key": "truoc",
+    "ten": "Nước trước nhà"
+   },
+   {
+    "key": "chat",
+    "ten": "Nước trong hay đục, lặng hay xiết"
+   },
+   {
+    "key": "ra",
+    "ten": "Chỗ nước chảy đi"
+   }
+  ],
+  "muc": [
+   {
+    "id": "uon_khuc",
+    "nhom": "dang",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "屈曲流來秀水朝",
+    "viec": "Dòng nước uốn khúc chảy về phía nhà",
+    "dich": "Nước uốn khúc chảy tới là nước đẹp chầu về."
+   },
+   {
+    "id": "om_nha",
+    "nhom": "dang",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "界水無情圖說",
+    "han": "只要水抱左右前後，委曲向內，就身圍繞",
+    "viec": "Sông rạch cong ôm lấy khu đất, phía lõm quay về nhà",
+    "dich": "Đất bằng chỉ cần nước ôm trái phải trước sau, uốn vào trong, vòng sát quanh mình."
+   },
+   {
+    "id": "vong_lai",
+    "nhom": "dang",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "三回五度轉顧穴，悠悠眷戀不忍別",
+    "viec": "Nước đi rồi còn vòng lại vài lần mới đi hẳn",
+    "dich": "Nước ba lần, năm lượt quay lại nhìn, lững lờ lưu luyến không nỡ rời."
+   },
+   {
+    "id": "thang_tuot",
+    "nhom": "dang",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "直來直去損人丁",
+    "viec": "Kênh, rạch chạy thẳng tới rồi thẳng đi",
+    "dich": "Nước thẳng tới thẳng đi thì hao người."
+   },
+   {
+    "id": "ban_co",
+    "nhom": "dang",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "界水無情圖說",
+    "han": "一直如箭，略無回顧之情，若井字，若碁格",
+    "viec": "Kênh mương đào thẳng, cắt nhau như ô bàn cờ",
+    "dich": "Nước thẳng như tên, không chút quay lại, giống chữ tỉnh, giống ô bàn cờ. Sách nói dù có nhánh nước chen vào cũng chỉ giống mà không phải."
+   },
+   {
+    "id": "phan_cung",
+    "nhom": "dang",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "水城反跳圖說",
+    "han": "此穴前水反圈，如仰瓦，如反弓",
+    "viec": "Dòng nước cong ngược, phía lồi chĩa về nhà",
+    "dich": "Nước trước mặt cong ngược như viên ngói ngửa, như cây cung quay lưng. Sách nói khí không tụ, phát một lúc rồi lui."
+   },
+   {
+    "id": "chu_bat",
+    "nhom": "dang",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "八字分開男女淫，川流三派業已傾",
+    "viec": "Nước trước nhà rẽ làm hai như chữ bát, hoặc chảy ba dòng song song",
+    "dich": "Nước tách ra như chữ bát (八), hoặc chảy ba dòng như chữ xuyên (川): sách xếp vào kỵ, cơ nghiệp nghiêng đổ."
+   },
+   {
+    "id": "song_lon_thang",
+    "nhom": "dang",
+    "loai": "ghi",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "幹水成垣圖說",
+    "han": "大江大河一二十里而來，不見回頭環繞，中間雖有屈曲，決不結穴",
+    "viec": "Nhà sát sông lớn chảy một mạch, không vòng lại",
+    "dich": "Sông lớn chảy mười, hai mươi dặm mà không quay đầu ôm lại thì dù có khúc cong cũng không tụ khí; phải tới chỗ nước vòng lớn mới là chỗ mạch dừng."
+   },
+   {
+    "id": "tu_truoc",
+    "nhom": "truoc",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "流神聚水圖說",
+    "han": "務得局前水蓄積，方為吉壤",
+    "viec": "Trước nhà có chỗ nước tụ lại (ao, vũng sông, hồ)",
+    "dich": "Phải có nước tích lại ở phía trước mới là đất tốt. Sách xếp thế nước tụ trước mặt đứng đầu (惟水聚堂第一)."
+   },
+   {
+    "id": "tu_qua_rong",
+    "nhom": "truoc",
+    "loai": "ghi",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "流神聚水圖說",
+    "han": "但蕩不宜太寬",
+    "viec": "Chỗ nước tụ trước nhà quá rộng, mênh mông",
+    "dich": "Vũng nước không nên quá rộng: nước của nhiều nhà chứ không riêng một khu, sách nói phúc cũng không chuyên."
+   },
+   {
+    "id": "ngang_vua",
+    "nhom": "truoc",
+    "loai": "ghi",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "曲水朝堂圖說",
+    "han": "其穴前橫界深水，太闊則氣蕩，太狹則氣促",
+    "viec": "Dòng nước chảy ngang trước nhà rất rộng hoặc rất hẹp",
+    "dich": "Nước sâu chắn ngang phía trước: rộng quá thì khí loãng, hẹp quá thì khí gấp."
+   },
+   {
+    "id": "dam_thang",
+    "nhom": "truoc",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "來水撞城圖說",
+    "han": "直則衝，曲則朝",
+    "viec": "Có dòng nước chảy thẳng vào trước nhà",
+    "dich": "Nước thẳng thì là đâm, nước cong thì là chầu. Sách gọi nước đâm thẳng vào trước mặt là mũi tên, họa đến nhanh."
+   },
+   {
+    "id": "ban_ben",
+    "nhom": "truoc",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "衝心射脅孤寡夭",
+    "viec": "Dòng nước chĩa vào giữa nhà hoặc vào hông nhà",
+    "dich": "Nước đâm giữa, bắn vào sườn: sách xếp vào kỵ nặng."
+   },
+   {
+    "id": "chay_xien",
+    "nhom": "truoc",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "飄飄斜出是桃花",
+    "viec": "Nước trước nhà chảy xiên, lướt qua rồi đi luôn",
+    "dich": "Nước lướt xiên ra ngoài sách gọi là nước đào hoa, người trong nhà ham chơi, phá của."
+   },
+   {
+    "id": "trong_lang",
+    "nhom": "chat",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "澄清停蓄甚為佳",
+    "viec": "Nước trong, chảy chậm, có chỗ dừng",
+    "dich": "Nước trong, lặng, tích lại là rất tốt."
+   },
+   {
+    "id": "rong_bang_om",
+    "nhom": "chat",
+    "loai": "cat",
+    "nguon": "qtdl",
+    "quyen": 663,
+    "muc_sach": "三吉五凶第八十六",
+    "han": "寬、平、遶三，吉也",
+    "viec": "Nước rộng rãi, mặt bằng lặng, chảy vòng",
+    "dich": "Rộng, bằng, ôm là ba điều tốt của nước: rộng thì chứa được, bằng thì không trôi tuột, ôm thì không quay lưng."
+   },
+   {
+    "id": "chay_xiet",
+    "nhom": "chat",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "急瀉急流財不聚",
+    "viec": "Nước chảy xiết, đổ dốc",
+    "dich": "Nước trút gấp, chảy xiết thì của không tụ."
+   },
+   {
+    "id": "nuoc_duc",
+    "nhom": "chat",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "自然水法",
+    "han": "汙濁生子蠢愚鈍",
+    "viec": "Nước đục bẩn, hôi",
+    "dich": "Nước bẩn đục: sách xếp vào kỵ, đối với câu nước trong thì sinh người sáng sủa."
+   },
+   {
+    "id": "nam_xau",
+    "nhom": "chat",
+    "loai": "hung",
+    "nguon": "qtdl",
+    "quyen": 663,
+    "muc_sach": "三吉五凶第八十六",
+    "han": "瀑潦濁〈一作渴〉瀨灘，五凶也",
+    "viec": "Thác đổ, nước đọng không nguồn, ghềnh cạn nhiều đá, nước réo ồn",
+    "dich": "Năm điều xấu của nước: thác đổ, nước đọng trên đường (không nguồn, mau cạn), nước đục, nước xiết, ghềnh cạn nhiều đá."
+   },
+   {
+    "id": "ra_khuat",
+    "nhom": "ra",
+    "loai": "cat",
+    "nguon": "tkd",
+    "quyen": 670,
+    "muc_sach": "水口篇十",
+    "han": "或隔水山來纏裹，大轉大摺，不見水去方佳",
+    "viec": "Đứng ở nhà không nhìn thấy chỗ nước chảy đi",
+    "dich": "Có gò bên kia nước vòng lại bọc lấy, nước chuyển lớn gấp lớn, không trông thấy nước đi mới tốt."
+   },
+   {
+    "id": "ra_cong",
+    "nhom": "ra",
+    "loai": "cat",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "流神聚水圖說",
+    "han": "只要屈曲不見直去為吉。局前亦宜蓄水，不至徑來徑去",
+    "viec": "Nước chảy đi theo đường cong, có chỗ dừng rồi mới đi",
+    "dich": "Nước nào rồi cũng chảy đi; chỉ cần đi uốn khúc, không thấy đi thẳng là tốt. Phía trước nên có chỗ chứa nước, để nước không tới thẳng đi thẳng."
+   },
+   {
+    "id": "ra_thang",
+    "nhom": "ra",
+    "loai": "hung",
+    "nguon": "tlk",
+    "quyen": 671,
+    "muc_sach": "界水無情圖說",
+    "han": "蕩然直去無關闌，其內豈有真龍",
+    "viec": "Nước chảy thẳng tuột ra xa, không có gì chắn",
+    "dich": "Nước trống trải chảy thẳng đi, không có gì ngăn giữ, thì bên trong làm gì có mạch thật."
+   }
+  ]
+ },
+ "thuoc_lo_ban": {
+  "version": 1,
+  "ngay_xem": "2026-12-12",
+  "nhan_tuc_le": "Tục lệ, chưa có sách",
+  "do_dai": [
+   {
+    "nguon": "lbk",
+    "han": "按魯般尺乃有曲尺一尺四寸四分，其尺間有八寸，一寸堆曲尺一寸八分",
+    "dich": "Thước Lỗ Ban dài bằng 1 thước 4 tấc 4 phân thước thợ, chia 8 tấc (8 cung); mỗi cung bằng 1 tấc 8 phân thước thợ.",
+    "tong_tac": 14.4,
+    "cung_tac": 1.8
+   },
+   {
+    "nguon": "slqj",
+    "han": "其尺也以官尺一尺二寸為準，均分為八寸",
+    "dich": "Thước lấy 1 thước 2 tấc thước quan làm chuẩn, chia đều 8 tấc.",
+    "tong_tac_quan": 12
+   },
+   {
+    "nguon": "slqj",
+    "han": "又有以官尺一尺一寸而分作長短寸者，但改吉字作本字，其餘並同",
+    "dich": "Lại có thước lấy 1 thước 1 tấc thước quan, chia tấc dài ngắn không đều, chỉ đổi chữ Cát thành chữ Bản, còn lại như nhau. Sách nói người nay phần nhiều dùng thước 1 thước 2 tấc.",
+    "tong_tac_quan": 11
+   },
+   {
+    "nguon": "dttt",
+    "han": "其尺前面八寸…後面八寸…其實二面互為表裡，吉凶相同",
+    "dich": "Mặt trước 8 tấc, mặt sau 8 tấc; hai mặt là trong và ngoài của nhau, tốt xấu như nhau. Sách không ghi thước dài bao nhiêu."
+   }
+  ],
+  "cach_dung": [
+   {
+    "nguon": "slqj",
+    "han": "用尺之法從財字量起，雖一丈十丈皆不論，但於丈尺之內量取吉寸用之，遇吉星則吉，遇凶星則凶…作門尤宜子細",
+    "dich": "Đo từ chữ Tài; dài một trượng hay mười trượng cũng vậy, chỉ lấy phần lẻ rơi vào tấc tốt mà dùng. Làm cửa càng phải kỹ."
+   },
+   {
+    "nguon": "lbk",
+    "han": "凡人造門用依尺法也",
+    "dich": "Người làm cửa thì theo phép thước này."
+   },
+   {
+    "nguon": "dttt",
+    "han": "非止量門可用，一切床房器物，俱當用此…用法但順字朝上，正算一切門窗通氣之處，縱量橫量，皆合吉星為妙",
+    "dich": "Không chỉ đo cửa: giường, phòng, đồ dùng đều nên dùng. Đặt thước chữ quay lên, đo mọi cửa, cửa sổ, chỗ thông khí, đo dọc đo ngang đều nên rơi vào sao tốt."
+   },
+   {
+    "nguon": "dttt",
+    "han": "權祿吉慶，官祿天祿之類，可用於大門廳舍。子孫橫財俊雅安穩之類，可用於內院住房。智慧聰明之類，可用於書屋。清貴美味，可用於廚竈",
+    "dich": "Các phần nhỏ: Quyền lộc, Cát khánh, Quan lộc, Thiên lộc hợp cửa lớn, nhà khách; Tử tôn, Hoạnh tài, Tuấn nhã, An ổn hợp phòng ở phía trong; Trí tuệ, Thông minh hợp phòng sách; Thanh quý, Mỹ vị hợp bếp. Sách không ghi phần nhỏ nào nằm ở đâu trên thước (hình vẽ thước không có trong bản Wikisource)."
+   }
+  ],
+  "cung": [
+   {
+    "so": 1,
+    "han": "財",
+    "vi": "Tài",
+    "tot": true,
+    "ten_khac": "天門 (slqj)",
+    "sao": "貪狼",
+    "lbk": "財字臨門仔細詳，外門招得外才良，若在中門常自有，積財須用大門當",
+    "slqj": "財門開者便多財，自見金銀日日來，萬事皆和增六畜，家中福祿甚榮哉",
+    "nghia": "Có của, tiền vào đều; hợp cửa lớn."
+   },
+   {
+    "so": 2,
+    "han": "病",
+    "vi": "Bệnh",
+    "tot": false,
+    "ten_khac": "冤門 (slqj)",
+    "sao": "破軍",
+    "lbk": "病字臨門招疫疾，外門神鬼入中庭，若在中門逢此字，災須輕可免危聲",
+    "slqj": "病門開者能招病，婢走奴亡家巳尽，急改向東及向西，庶幾可保妻兒命",
+    "nghia": "Sinh bệnh tật. lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."
+   },
+   {
+    "so": 3,
+    "han": "離",
+    "vi": "Ly",
+    "tot": false,
+    "ten_khac": "凶門 (slqj)",
+    "sao": "武曲",
+    "lbk": "離字臨門事不祥，仔細排來在甚方，若在外門并中戶，子南父北自分張",
+    "slqj": "離門開者主分離，男女潛遊不見歸，夫婦終湏相別去，更兼公事悶依依",
+    "nghia": "Chia lìa, người nhà mỗi người một nơi, vợ chồng xa cách."
+   },
+   {
+    "so": 4,
+    "han": "義",
+    "vi": "Nghĩa",
+    "tot": true,
+    "ten_khac": "宜門 (slqj)",
+    "sao": "巨門",
+    "lbk": "義字臨門孝順生，一字中字最為真，若在都門招三婦，廊門淫婦戀花聲",
+    "slqj": "義門開者出孝義，又主門闌多喜氣，湏信狀元從此來，作事和諧五福備",
+    "nghia": "Con cháu hiếu thuận, nhiều việc vui. lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."
+   },
+   {
+    "so": 5,
+    "han": "官",
+    "vi": "Quan",
+    "tot": true,
+    "ten_khac": "榮門 (slqj)",
+    "sao": "文曲",
+    "lbk": "官字臨門自要詳，莫教安在大門場，須妨公事親州府，富貴中庭房自昌",
+    "slqj": "官門開者喜加官，仕宦逢之乃喜歡，庶人莫用僧尼忌，犯著時時訟事関",
+    "nghia": "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong."
+   },
+   {
+    "so": 6,
+    "han": "劫",
+    "vi": "Kiếp",
+    "tot": false,
+    "ten_khac": "殃門 (slqj)",
+    "sao": "廉貞",
+    "han_khac": "刼",
+    "lbk": "刼字臨門不足誇，家中日日事如麻，更有害門相照看，凶來疊疊禍無差",
+    "slqj": "刼門開者恐遭刼，歐打死傷去田業，宅舍多灾妻產亡，更兼公事不寧帖",
+    "nghia": "Mất của, bị cướp, tai họa nối nhau."
+   },
+   {
+    "so": 7,
+    "han": "害",
+    "vi": "Hại",
+    "tot": false,
+    "ten_khac": "衰門 (slqj)",
+    "sao": "祿存",
+    "lbk": "害字安門用細尋，外人多被外人臨，若在內門多興禍，家財必被賊來侵",
+    "slqj": "害門開著招灾害，相閗相歐家道敗，公方重惹為君愁，万万田莊皆典賣",
+    "nghia": "Tai họa, trộm cắp, nhà sa sút."
+   },
+   {
+    "so": 8,
+    "han": "吉",
+    "vi": "Cát",
+    "tot": true,
+    "ten_khac": "安門 (slqj); lbk ghi chữ 本 (Bản) ở câu đầu mục",
+    "sao": "輔星",
+    "lbk": "吉字臨門最是良，中宮內外一齊強，子孫夫婦皆榮貴，年年月月在蠶桑",
+    "slqj": "吉門開者永凶，珍宝錢財是事豊，子息昌榮皆習讀，謀為万事尽亨通",
+    "nghia": "Mọi việc tốt, con cháu vinh hiển, tiền của đầy đủ."
+   }
+  ],
+  "mat_sau": {
+   "nguon": "dttt",
+   "han": "後面八寸，以貴人、天災、天禍、天財、官祿、孤獨、天賊、宰相為序",
+   "cung": [
+    {
+     "so": 1,
+     "han": "貴人",
+     "vi": "Quý Nhân"
+    },
+    {
+     "so": 2,
+     "han": "天災",
+     "vi": "Thiên Tai"
+    },
+    {
+     "so": 3,
+     "han": "天禍",
+     "vi": "Thiên Họa"
+    },
+    {
+     "so": 4,
+     "han": "天財",
+     "vi": "Thiên Tài"
+    },
+    {
+     "so": 5,
+     "han": "官祿",
+     "vi": "Quan Lộc"
+    },
+    {
+     "so": 6,
+     "han": "孤獨",
+     "vi": "Cô Độc"
+    },
+    {
+     "so": 7,
+     "han": "天賊",
+     "vi": "Thiên Tặc"
+    },
+    {
+     "so": 8,
+     "han": "宰相",
+     "vi": "Tể Tướng"
+    }
+   ]
+  },
+  "ap_bach": {
+   "sao_tac": [
+    "Nhất Bạch",
+    "Nhị Hắc",
+    "Tam Bích",
+    "Tứ Lục",
+    "Ngũ Hoàng",
+    "Lục Bạch",
+    "Thất Xích",
+    "Bát Bạch",
+    "Cửu Tử",
+    "Nhất Bạch"
+   ],
+   "cau": [
+    {
+     "nguon": "slqj",
+     "han": "一白二黑三綠四碧五黃六白七赤八白九紫，皆星之名也。惟有白星最吉。用之法不論丈尺，但以寸為準，遇一寸六寸八寸乃吉。縱合魯般尺，更湏巧筭，參之以白，乃為大吉",
+     "dich": "Chín sao theo tấc; chỉ sao Bạch tốt. Không kể trượng, thước, chỉ xem tấc: tấc 1, 6, 8 là tốt. Đã hợp thước Lỗ Ban thì còn nên hợp sao Bạch mới là rất tốt."
+    },
+    {
+     "nguon": "lbk",
+     "han": "一白惟如六白良，若然八白亦為昌，但將般尺來相湊，吉少凶多必主殃",
+     "dich": "Nhất Bạch như Lục Bạch là tốt, Bát Bạch cũng thịnh; nếu chỉ lấy thước Lỗ Ban mà gặp ít tốt nhiều xấu thì có họa. Hình 曲尺之圖 xếp mười tấc: Nhất Bạch… Cửu Tử, tấc thứ mười lại Nhất Bạch."
+    },
+    {
+     "nguon": "lbk",
+     "han": "曲尺者有十寸，一寸乃十分。凡遇起造經營、開門高低、長短度量，皆在此上，須當湊對魯般尺八寸吉凶相度，則吉多凶少為佳",
+     "dich": "Thước thợ có 10 tấc, mỗi tấc 10 phân. Làm nhà, mở cửa, cao thấp dài ngắn đều đo bằng thước này, rồi so với 8 tấc tốt xấu của thước Lỗ Ban, được nhiều tốt ít xấu là hay."
+    }
+   ]
+  },
+  "vi_du": {
+   "lbk": {
+    "han": "假如單扇門小者開二尺一寸，一白，般尺在義上。單扇門開二尺八寸，在八白，般尺合吉上。雙扇門者用四尺三寸一分，合四綠一白，則為本門在吉上。如財門者用四尺三寸八分，合財門吉。大雙扇門用廣五尺六寸六分，合兩白，又在吉上。今時匠人則開門闊四尺二寸，乃為二黑，般尺又在吉上。及五尺六寸者，則吉上二分，加六分正在吉中，為佳也",
+    "muc": [
+     {
+      "tac": 21,
+      "cung": 4,
+      "viec": "cửa một cánh nhỏ"
+     },
+     {
+      "tac": 28,
+      "cung": 8,
+      "viec": "cửa một cánh"
+     },
+     {
+      "tac": 43.1,
+      "cung": 8,
+      "viec": "cửa hai cánh"
+     },
+     {
+      "tac": 43.8,
+      "cung": 1,
+      "viec": "cửa Tài"
+     },
+     {
+      "tac": 56.6,
+      "cung": 8,
+      "viec": "cửa hai cánh lớn (giữa cung Cát)"
+     },
+     {
+      "tac": 42,
+      "cung": 8,
+      "viec": "thợ đời nay hay mở 4 thước 2"
+     },
+     {
+      "tac": 56,
+      "cung": 8,
+      "viec": "vừa vào cung Cát 2 phân"
+     }
+    ]
+   },
+   "slqj": {
+    "han": "一寸合白星與財，六寸合白又合義，一尺六寸合白財，二尺一寸合白義，二尺八寸合白吉，三尺六寸合白義，五尺六寸合白吉，七尺一寸合白吉，七尺八寸合白義，八尺八寸合白吉，一丈一寸合白財",
+    "muc": [
+     {
+      "tac": 1,
+      "cung": 1
+     },
+     {
+      "tac": 6,
+      "cung": 4
+     },
+     {
+      "tac": 16,
+      "cung": 1
+     },
+     {
+      "tac": 21,
+      "cung": 4
+     },
+     {
+      "tac": 28,
+      "cung": 8
+     },
+     {
+      "tac": 36,
+      "cung": 4,
+      "lech": "Tính theo cung 1,8 tấc thì 36 tấc rơi đúng ranh giới cuối Nghĩa, đầu Quan."
+     },
+     {
+      "tac": 56,
+      "cung": 8
+     },
+     {
+      "tac": 71,
+      "cung": 8
+     },
+     {
+      "tac": 78,
+      "cung": 4
+     },
+     {
+      "tac": 88,
+      "cung": 8,
+      "lech": "Tính theo cung 1,8 tấc thì 88 tấc rơi vào Tài (48,9 cung). Có thể sách chép sai hoặc đơn vị tấc khác; chưa rõ."
+     },
+     {
+      "tac": 101,
+      "cung": 1
+     }
+    ]
+   }
+  },
+  "doi_chieu": [
+   {
+    "chu_de": "Tên cung thứ 4",
+    "chon": "義 (Nghĩa)",
+    "ly_do": "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
+   },
+   {
+    "chu_de": "Tên cung thứ 8",
+    "chon": "吉 (Cát), ghi tên khác 本 (Bản)",
+    "ly_do": "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và bài thơ 吉字 của Lỗ Ban Kinh là 吉. Câu đầu mục của Lỗ Ban Kinh và bài 本門詩 dùng 本; Sự Lâm Quảng Ký nói thước 1 thước 1 tấc 'chỉ đổi chữ Cát thành chữ Bản'. Hai tên cùng chỉ một cung tốt. Thước bán ở Việt Nam hay ghi Bản."
+   },
+   {
+    "chu_de": "Độ dài cả thước",
+    "chon": "Theo Lỗ Ban Kinh: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân",
+    "ly_do": "Lỗ Ban Kinh cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. Sự Lâm Quảng Ký ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của Sự Lâm Quảng Ký cũng khớp phép chia 1 tấc 8 phân thước thợ. Dương Trạch Thập Thư không ghi độ dài."
+   },
+   {
+    "chu_de": "Đổi ra cm",
+    "chon": "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng",
+    "ly_do": "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Suy luận từ dữ liệu hiện có): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
+   },
+   {
+    "chu_de": "Hai mặt thước",
+    "chon": "Mặt sau Dương Trạch Thập Thư cùng độ dài, cùng tốt xấu với mặt trước",
+    "ly_do": "Chỉ Dương Trạch Thập Thư nói mặt sau; Sự Lâm Quảng Ký và Lỗ Ban Kinh chỉ có một mặt 8 chữ."
+   }
+  ],
+  "thuoc_khac": [
+   {
+    "id": "huyen_nu",
+    "ten": "Thước Huyền Nữ",
+    "han_ten": "玄女尺",
+    "nguon": "slqj",
+    "han": "以官尺一尺一寸為準，分作十五寸，亦各有字…其間只有田宅、長命、進益、六合、旺相、玄女六星吉，餘並凶",
+    "dich": "Dài 1 thước 1 tấc thước quan, chia 15 phần có chữ; chỉ Điền trạch, Trường mệnh, Tiến ích, Lục hợp, Vượng tướng, Huyền Nữ là tốt. Sách nói người vùng Hồ Nam, Hồ Bắc hay dùng."
+   }
+  ],
+  "thuoc_nay": [
+   {
+    "id": "thong_thuy",
+    "cm": 52.2,
+    "dung": "Đo khoảng thông thủy (lòng cửa, cửa sổ, giếng trời)",
+    "cung": [
+     "Quý Nhân",
+     "Hiểm Họa",
+     "Thiên Tai",
+     "Thiên Tài",
+     "Nhân Lộc",
+     "Cô Độc",
+     "Thiên Tặc",
+     "Tể Tướng"
+    ],
+    "so_sach": "Tên cung gần với mặt sau của Dương Trạch Thập Thư (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), lệch ở cung 2–3 và cung 5 (Nhân Lộc thay Quan Lộc). Theo Dương Trạch Thập Thư, mặt sau cùng độ dài với mặt trước; sách không có thước riêng dài hơn cho thông thủy."
+   },
+   {
+    "id": "duong_trach",
+    "cm": 42.9,
+    "dung": "Đo đồ đạc, bếp, khối xây",
+    "cung": [
+     "Tài",
+     "Bệnh",
+     "Ly",
+     "Nghĩa",
+     "Quan",
+     "Kiếp",
+     "Hại",
+     "Bản"
+    ],
+    "so_sach": "Tên cung trùng 8 chữ của Lỗ Ban Kinh (câu đầu mục, có chữ 本). Độ dài không có trong sách; gần với mức tính thử ở mục Đổi ra cm nếu thước thợ khoảng 29,8 cm."
+   },
+   {
+    "id": "am_phan",
+    "cm": 38.8,
+    "dung": "Đo mộ phần, bàn thờ",
+    "cung": [
+     "Đinh",
+     "Hại",
+     "Vượng",
+     "Khổ",
+     "Nghĩa",
+     "Quan",
+     "Tử",
+     "Hưng",
+     "Thất",
+     "Tài"
+    ],
+    "so_sach": "Mười chữ này (丁蘭尺, thước Đinh Lan) không có trong Sự Lâm Quảng Ký, Lỗ Ban Kinh, Dương Trạch Thập Thư. Chưa tìm được sách cổ nói tới."
+   }
+  ]
+ },
+ "tuc_le": {
+  "version": 1,
+  "nhan": "Tục lệ, chưa có sách",
+  "muc": [
+   {
+    "id": "guong_bat_quai",
+    "ten": "Gương bát quái",
+    "han": "八卦鏡",
+    "tuc": "Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường).",
+    "sach": "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa có trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa.",
+    "luu_y": "Tục dặn không treo trong nhà và không chĩa thẳng vào cửa nhà hàng xóm. Chung cư nên hỏi ban quản lý trước khi treo ra hành lang.",
+    "khi": {
+     "the_dat": [
+      "duong_dam",
+      "dau_duong",
+      "mai_dam",
+      "tuong_dam"
+     ]
+    }
+   },
+   {
+    "id": "binh_phong",
+    "ten": "Bình phong, kệ hoặc rèm chắn lối thẳng",
+    "han": "屏風",
+    "tuc": "Cửa chính nhìn thẳng ra cửa sau, cửa sổ hay ban công thì đặt bình phong, kệ, tủ hoặc treo rèm ở giữa để lối đi không chạy thẳng một đường.",
+    "sach": "Sách gọi thế cửa thẳng xuyên nhà là Xuyên tâm sát (thiên 8) và xếp vào kỵ, nhưng không nói cách sửa. Thiên 10 không có bình phong.",
+    "luu_y": "Không chắn lối thoát hiểm; chung cư cần chừa lối đi theo quy định phòng cháy.",
+    "khi": {
+     "noi_hinh": [
+      "xuyen_tam"
+     ]
+    }
+   },
+   {
+    "id": "ty_huu",
+    "ten": "Tượng tỳ hưu",
+    "han": "貔貅",
+    "tuc": "Đặt tượng tỳ hưu ở phòng khách hoặc bàn làm việc, đầu quay ra cửa, tin là giữ tiền của.",
+    "sach": "Sách phong thủy đã đọc không nhắc. Trong sách sử, 貔貅 là tên một loài thú dữ (Sử ký, Ngũ Đế bản kỷ: Hoàng Đế dạy 熊羆貔貅貙虎 để đánh trận), không phải vật đặt trong nhà.",
+    "luu_y": "Tục mỗi nơi nói một khác về hướng đặt và số lượng; KHK không chọn hộ.",
+    "khi": {}
+   },
+   {
+    "id": "ho_lo",
+    "ten": "Hồ lô",
+    "han": "葫蘆",
+    "tuc": "Treo hoặc đặt quả hồ lô (bằng gỗ, đồng hay quả bầu khô) ở đầu giường, chỗ người ốm, tin là giữ sức khỏe.",
+    "sach": "Sách phong thủy đã đọc không nhắc.",
+    "luu_y": "Không thay cho việc khám bệnh.",
+    "khi": {}
+   },
+   {
+    "id": "chuong_gio",
+    "ten": "Chuông gió",
+    "han": "風鈴",
+    "tuc": "Treo chuông gió ở cửa, cửa sổ hoặc ban công.",
+    "sach": "Sách phong thủy đã đọc không nhắc.",
+    "luu_y": "Tiếng chuông ban đêm có thể làm khó ngủ và phiền hàng xóm, nhất là ở chung cư.",
+    "khi": {}
+   },
+   {
+    "id": "mau_menh",
+    "ten": "Màu hợp mệnh",
+    "han": "五色",
+    "tuc": "Chọn màu sơn, rèm, đồ đạc theo hành của mệnh: dùng màu của hành mình và của hành sinh ra hành mình.",
+    "sach": "Năm màu ứng năm phương, năm hành là cách xếp có từ sách cổ (Chu lễ, Khảo công ký: đông xanh, nam đỏ, tây trắng, bắc đen, đất vàng). Dùng cách này để chọn màu nhà thì sách phong thủy đã đọc không nói.",
+    "luu_y": "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. KHK lấy theo cung mệnh cho khớp phần Bát Trạch.",
+    "khi": {}
+   }
+  ],
+  "mau_hanh": {
+   "木": "xanh lá",
+   "火": "đỏ, hồng, tím",
+   "土": "vàng, nâu",
+   "金": "trắng, xám, bạc",
+   "水": "đen, xanh dương"
+  }
+ }
+}

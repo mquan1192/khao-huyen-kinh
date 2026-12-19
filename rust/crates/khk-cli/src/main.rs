@@ -15,6 +15,7 @@ mod luc_hao;
 mod mai_hoa;
 mod py;
 mod tam_thuc;
+mod tri_thuc;
 mod tu_vi;
 
 use std::io::{self, BufRead, Read, Write};
@@ -80,6 +81,9 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "mai-hoa" => Some(mai_hoa::run_tho),
         "tu-vi" => Some(tu_vi_tho),
         "tam-thuc" => Some(tam_thuc::chay),
+        "phong-thuy" => Some(tri_thuc::phong_thuy),
+        "van-khan" => Some(tri_thuc::van_khan),
+        "the-co-thu" => Some(tri_thuc::the_co_thu),
         _ => None,
     }
 }

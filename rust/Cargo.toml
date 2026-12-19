@@ -3,7 +3,7 @@
 # (rust/tools/golden.py) trước khi bản Python bị gỡ.
 [workspace]
 resolver = "3"
-members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc"]
+members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-tri-thuc"]
 
 [workspace.package]
 version = "0.1.0"
@@ -25,6 +25,7 @@ serde_json = "1.0.157"
 sha2 = "0.11.3"
 khk-tam-thuc = { path = "crates/khk-tam-thuc" }
 flate2 = "1.1.11"
+khk-tri-thuc = { path = "crates/khk-tri-thuc" }
 
 # Theo rust/lints-beautifulrust/lints.toml (BeautifulRust, MIT), bỏ `as_conversions`
 # vì mã lịch đổi kiểu số nhiều; các phép ép có thể mất dữ liệu vẫn bị cảnh báo.

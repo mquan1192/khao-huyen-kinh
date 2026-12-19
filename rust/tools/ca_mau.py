@@ -911,3 +911,235 @@ def _co_thang_nhuan(vn_lunar, y: int, m: int) -> bool:
 
 CA_MAU["tu-vi"] = tu_vi
 CA_MAU["tam-thuc"] = tam_thuc
+
+
+# ---------------- Tri thức: phong thủy, văn khấn, thẻ cổ thư (khk-tri-thuc) ----------------
+_GUA8 = list("乾坎艮震巽離坤兌")
+
+
+def _ma_muc(ten: str) -> list[str]:
+    import json as _json
+    d = _json.loads((REPO / "rust/crates/khk-tri-thuc/du_lieu/phong_thuy.json").read_text(encoding="utf-8"))
+    return [m["id"] for m in d[ten]["muc"]]
+
+
+def _tap_con(rng: random.Random, ids: list[str]) -> list[str]:
+    k = rng.choice([0, 1, 1, 2, 3, 5, len(ids)])
+    return rng.sample(ids, min(k, len(ids)))
+
+
+def phong_thuy() -> list[dict | str]:
+    """API /api/phong-thuy: 24 sơn, vận 1–9, năm 1504–2400, Huyền Không, Bát Trạch, Lỗ Ban, đầu vào sai."""
+    rng = random.Random(HAT_GIONG + 11)
+    ca: list[dict | str] = []
+    td, nh, tn = _ma_muc("the_dat"), _ma_muc("noi_hinh"), _ma_muc("the_nuoc")
+    # Hướng: tâm mỗi sơn, sát ranh, số lẻ cần làm tròn, số âm, lớn, kiểu sai.
+    do = [15 * k for k in range(24)] + [15 * k + 7.5 for k in range(24)] + [15 * k + 7.49 for k in range(24)]
+    do += [7.125, 172.625, 172.635, 0.005, -0.005, 359.995, 359.9999999999, -1e-20, 1e-20, 720.0, -10, -725.5,
+           1e15, 1e300, -1e300, 2 ** 53, 172, 172.5, 352.49, 337.5, 337.49999999999994, 0, -0.0]
+    do += [round(rng.uniform(-400, 800), rng.choice([0, 1, 2, 3, 6])) for _ in range(300)]
+    for d in do:
+        ca.append({"action": "toa_huong", "huong": d})
+    for d in ["180", None, True, [180], {"do": 1}, ""]:
+        ca.append({"action": "toa_huong", "huong": d})
+    ca += [{"action": "toa_huong"}, {"action": "toa_huong", "huong": 10, "nam": 2026}]
+    # Vận: mọi năm 1500–2405, kiểu sai.
+    for y in range(1500, 2406, 3):
+        ca.append({"action": "van", "nam": y})
+    for y in [1503, 1504, 1505, 1863, 1864, 1883, 1884, 2003, 2004, 2023, 2024, 2043, 2044, 2399, 2400, 2401,
+              "2026", 2026.0, True, None, -5, 0, 10 ** 15, 2 ** 63, 2 ** 64 - 1]:
+        ca.append({"action": "van", "nam": y})
+    ca += [{"action": "van"}, {"action": "son"}, {"action": "son", "x": 1}]
+    # Bảng kiểm thế đất, trong nhà, thế nước, bồi mạch.
+    for act, ids in (("the_dat", td), ("noi_hinh", nh), ("the_nuoc", tn)):
+        for _ in range(40):
+            ca.append({"action": act, "chon": _tap_con(rng, ids)})
+        for chon in [None, [], "thanh_long", [1], ["khong_co"], [ids[0], ids[0]], [ids[0], "zz", "aa"], {"a": 1}]:
+            ca.append({"action": act, "chon": chon})
+        ca.append({"action": act})
+    for _ in range(50):
+        r = {"action": "boi_mach"}
+        if rng.random() < 0.8:
+            r["chon"] = _tap_con(rng, td)
+        if rng.random() < 0.6:
+            r["nuoc"] = _tap_con(rng, tn)
+        ca.append(r)
+    ca += [{"action": "boi_mach", "chon": ["x"]}, {"action": "boi_mach", "nuoc": "x"},
+           {"action": "boi_mach", "chon": td[:2], "nuoc": ["x"]}, {"action": "boi_mach", "chon": None, "nuoc": None}]
+    # Bố trí, ngũ hành: tám cung và đầu vào sai.
+    for act in ("bo_tri", "ngu_hanh"):
+        for g in _GUA8 + ["乾坎", "", None, 1, "X", "子", " 乾", ["乾"]]:
+            ca.append({"action": act, "cung": g})
+        ca.append({"action": act})
+    # Thước Lỗ Ban.
+    ca.append({"action": "thuoc_lo_ban"})
+    tac = [0, 0.001, 0.004, 0.005, 0.006, 1, 1.8, 1.79, 1.795, 1.805, 2.1, 14.4, 28, 99.995, 999.99, 1000, 1000.001,
+           -3, 1e-9, "28", " 28 ", "1_0", "abc", "inf", "nan", "-inf", True, False, None, [28], {"a": 1}, "", "1e2"]
+    tac += [round(rng.uniform(0, 1000), rng.choice([0, 1, 2, 3])) for _ in range(120)]
+    for t in tac:
+        ca.append({"action": "thuoc_lo_ban", "tac": t})
+    for _ in range(120):
+        ca.append({"action": "thuoc_lo_ban", "cm": round(rng.uniform(0.1, 5000), rng.choice([0, 1, 2])),
+                   "thuoc_tho_cm": rng.choice([20, 40, 29.8, 31.2, 30, round(rng.uniform(20, 40), 2)])})
+    for cm, tho in [(87.5, None), (87.5, 19.99), (87.5, 40.01), (87.5, "31.2"), ("87.5", 31.2), (0, 30), (-1, 30),
+                    (5000, 20), (5000.1, 40), (6000, 40), ("x", 30), (87.5, "x"), (87.5, True), (None, 30),
+                    (87.5, [30]), (1e-9, 30), ("nan", 30), (87.5, "nan"), (2000, 20)]:
+        r = {"action": "thuoc_lo_ban", "cm": cm}
+        if tho is not None:
+            r["thuoc_tho_cm"] = tho
+        ca.append(r)
+    ca += [{"action": "thuoc_lo_ban", "tac": 28, "cm": 87.5, "thuoc_tho_cm": 31.2},
+           {"action": "thuoc_lo_ban", "cm": None, "tac": 28}, {"action": "thuoc_lo_ban", "x": 1}]
+    # Huyền Không: 24 sơn × 9 vận, lệch khỏi tâm sơn, ba cách xét sao thế.
+    for van in range(1, 10):
+        for k in range(24):
+            lech = rng.choice([0, 0.5, -1.25, 2.99, 3, -3, 4.5, -6.2, 7.4, -7.49, 2.995, 3.004])
+            r = {"action": "phi_tinh", "huong": (15 * k + lech) % 360, "van": van}
+            t = rng.choice([None, "tu_dong", "co", "khong"])
+            if t:
+                r["the"] = t
+            ca.append(r)
+    for _ in range(900):
+        r = {"action": "phi_tinh", "huong": round(rng.uniform(0, 360), rng.choice([0, 1, 2]))}
+        if rng.random() < 0.6:
+            r["nam"] = rng.randint(1504, 2400)
+        else:
+            r["van"] = rng.randint(1, 9)
+        if rng.random() < 0.6:
+            r["nam_xem"] = rng.choice([rng.randint(1504, 2400), rng.randint(1899, 2102)])
+            if rng.random() < 0.6:
+                r["thang_xem"] = rng.randint(1, 12)
+        if rng.random() < 0.4:
+            r["the"] = rng.choice(["tu_dong", "co", "khong"])
+        ca.append(r)
+    for nx in (1900, 1901, 2100, 2101, 2026):
+        for th in (1, 11, 12):
+            ca.append({"action": "phi_tinh", "huong": 180, "nam": 2015, "nam_xem": nx, "thang_xem": th})
+    sai = [{"huong": 180}, {"huong": 180, "nam": 2015, "van": 8}, {"huong": 180, "nam": None, "van": None},
+           {"huong": 180, "van": 0}, {"huong": 180, "van": 10}, {"huong": 180, "van": "8"}, {"huong": 180, "van": True},
+           {"huong": 180, "van": 8.0}, {"huong": 180, "nam": 1503}, {"huong": 180, "nam": "2015"},
+           {"huong": "x", "van": 8}, {"van": 8}, {"huong": 180, "van": 8, "the": "x"}, {"huong": 180, "van": 8, "the": None},
+           {"huong": 180, "van": 8, "thang_xem": 3}, {"huong": 180, "van": 8, "nam_xem": 2026, "thang_xem": 0},
+           {"huong": 180, "van": 8, "nam_xem": 2026, "thang_xem": 13}, {"huong": 180, "van": 8, "nam_xem": 2026, "thang_xem": "3"},
+           {"huong": 180, "van": 8, "nam_xem": 2026, "thang_xem": True}, {"huong": 180, "van": 8, "nam_xem": 1503},
+           {"huong": 180, "van": 8, "nam_xem": "2026"}, {"huong": 180, "van": 8, "nam_xem": None, "thang_xem": 3},
+           {"huong": 180, "van": 8, "nam_xem": 2026, "thang_xem": None}, {"huong": 180, "van": 8, "x": 1}]
+    ca += [{"action": "phi_tinh", **r} for r in sai]
+    # Xem nhà: một hoặc hai người, cửa, bếp, phòng, thế đất, trong nhà, thế nước, ban công.
+    for _ in range(900):
+        r: dict = {"action": "xem_nha", "nguoi": rng.sample(_GUA8, rng.choice([1, 1, 2]))}
+        lay = rng.choice([None, None, "cua", "ban_cong"])
+        if lay:
+            r["lay"] = lay
+        if lay == "ban_cong":
+            r["ban_cong"] = round(rng.uniform(0, 360), 1)
+            if rng.random() < 0.5:
+                r["huong"] = round(rng.uniform(0, 360), 1)
+        else:
+            r["huong"] = round(rng.uniform(-30, 400), rng.choice([0, 1, 2]))
+            if rng.random() < 0.3:
+                r["ban_cong"] = round(rng.uniform(0, 360), 1)
+            if rng.random() < 0.4:
+                r["cua"] = rng.choice(_GUA8)
+        for k in ("bep", "phong"):
+            if rng.random() < 0.5:
+                r[k] = rng.choice(_GUA8)
+        for k, ids in (("the_dat", td), ("noi_hinh", nh), ("the_nuoc", tn)):
+            if rng.random() < 0.5:
+                r[k] = _tap_con(rng, ids)
+        ca.append(r)
+    sai = [{}, {"nguoi": []}, {"nguoi": ["坎", "離", "震"]}, {"nguoi": "坎"}, {"nguoi": ["子"]}, {"nguoi": ["坎", 1]},
+           {"nguoi": ["坎"]}, {"nguoi": ["坎"], "huong": None}, {"nguoi": ["坎"], "huong": "180"},
+           {"nguoi": ["坎"], "huong": 180, "lay": "x"}, {"nguoi": ["坎"], "huong": 180, "lay": None},
+           {"nguoi": ["坎"], "huong": 180, "lay": ["cua"]}, {"nguoi": ["坎"], "huong": 180, "lay": "ban_cong"},
+           {"nguoi": ["坎"], "lay": "ban_cong", "ban_cong": 90, "cua": "坎"}, {"nguoi": ["坎"], "lay": "ban_cong", "ban_cong": "x"},
+           {"nguoi": ["坎"], "huong": 180, "ban_cong": "x"}, {"nguoi": ["坎"], "huong": 180, "cua": "子"},
+           {"nguoi": ["坎"], "huong": 180, "bep": 1}, {"nguoi": ["坎"], "huong": 180, "phong": ""},
+           {"nguoi": ["坎"], "huong": 180, "the_dat": ["x"]}, {"nguoi": ["坎"], "huong": 180, "noi_hinh": "x"},
+           {"nguoi": ["坎"], "huong": 180, "the_nuoc": [1]}, {"nguoi": ["坎"], "huong": 180, "cua": None, "bep": None},
+           {"nguoi": ["坎"], "huong": 180, "y": 2}, {"nguoi": ["坎"], "lay": "ban_cong", "ban_cong": 90, "huong": None},
+           {"nguoi": None, "huong": 180}, {"nguoi": ["坎", "坎"], "huong": 180, "phong": "坎"}]
+    ca += [{"action": "xem_nha", **r} for r in sai]
+    # Gốc, action sai.
+    ca += [{}, {"action": None}, {"action": "x"}, {"action": 1}, {"action": True}, {"action": ["van"]},
+           {"action": {"a": 1}}, {"action": "VAN", "nam": 2026}, {"action": "van", "nam": 2026, "zz": 1, "aa": 2},
+           "{", "null", "[]", "1", '"x"', "", '{"action": "toa_huong", "huong": NaN}',
+           '{"action": "toa_huong", "huong": Infinity}', '{"a": 1,}']
+    return ca
+
+
+def van_khan() -> list[dict | str]:
+    """API /api/van-khan: danh sách, 20 lễ × ngày 1968–2100 (Tết, tháng nhuận), ngày gợi ý từ `_today`, đầu vào sai."""
+    import json as _json
+    rng = random.Random(HAT_GIONG + 12)
+    d = _json.loads((REPO / "rust/crates/khk-tri-thuc/du_lieu/van_khan.json").read_text(encoding="utf-8"))
+    bai = [b["id"] for b in d["bai"]]
+    ca: list[dict | str] = [{"action": "list"}, {"action": "list", "x": 1}, {"action": "list", "bai": "x"}]
+    dau, cuoi = datetime(1968, 1, 1), datetime(2101, 1, 1)
+
+    def ngay(t: datetime) -> str:
+        return t.strftime("%Y-%m-%d")
+
+    for b in bai:
+        for _ in range(30):
+            r: dict = {"bai": b, "ngay": ngay(_ngau_nhien_gio(rng, dau, cuoi))}
+            p = rng.choice([None, True, False])
+            if p is not None:
+                r["phat"] = p
+            ca.append(r)
+        for _ in range(25):
+            r = {"bai": b, "_today": ngay(_ngau_nhien_gio(rng, dau, cuoi))}
+            if rng.random() < 0.3:
+                r["phat"] = rng.choice([True, False])
+            ca.append(r)
+        # Cuối phạm vi lịch: gợi ý sang năm 2101 làm bản Python sập.
+        for t in ("2100-12-31", "2100-06-01", "2100-01-01", "1968-01-01", "1968-01-30", "1968-02-15"):
+            ca.append({"bai": b, "_today": t})
+    # Quanh Tết, tháng nhuận, giao thừa.
+    for y in range(1968, 2101, 3):
+        for md in ("01-20", "01-28", "02-05", "02-12", "02-18", "06-15", "08-20", "12-31"):
+            ca.append({"bai": rng.choice(["giao_thua", "mung_mot_tet", "tat_nien", "ong_tao"]), "ngay": f"{y}-{md}"})
+    for y in range(1968, 2101, 2):
+        ca.append({"bai": "giao_thua", "_today": f"{y}-{rng.choice(['01-25', '02-10', '12-28', '07-01'])}"})
+        ca.append({"bai": "thanh_minh", "_today": f"{y}-{rng.choice(['04-03', '04-04', '04-05', '04-06', '12-30'])}"})
+        ca.append({"bai": "mung_mot_ram", "_today": f"{y}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}"})
+    sai = [{}, {"bai": ""}, {"bai": None}, {"bai": 1}, {"bai": ["giao_thua"]}, {"bai": "khong_co"},
+           {"bai": "lễ 'x'"}, {"bai": "a\"b'c"}, {"bai": "tab\tline\n"}, {"bai": "GIAO_THUA"},
+           {"bai": "giao_thua", "phat": "true"}, {"bai": "giao_thua", "phat": 1}, {"bai": "giao_thua", "phat": None},
+           {"bai": "giao_thua", "ngay": None, "_today": "2026-12-19"}, {"bai": "giao_thua", "ngay": "2027-2-5"},
+           {"bai": "giao_thua", "ngay": "2027-02-30"}, {"bai": "giao_thua", "ngay": "2027-W05-5"},
+           {"bai": "giao_thua", "ngay": "2027W055xx"}, {"bai": "giao_thua", "ngay": "20270205ab"},
+           {"bai": "giao_thua", "ngay": "2026-W53-1"}, {"bai": "giao_thua", "ngay": "2027-W53-1"},
+           {"bai": "giao_thua", "ngay": "2027-W00-1"}, {"bai": "giao_thua", "ngay": "2027-W01-0"},
+           {"bai": "giao_thua", "ngay": "2027-13-01"}, {"bai": "giao_thua", "ngay": "0000-01-01"},
+           {"bai": "giao_thua", "ngay": "1967-12-31"}, {"bai": "giao_thua", "ngay": "2101-01-01"},
+           {"bai": "giao_thua", "ngay": "9999-12-31"}, {"bai": "giao_thua", "ngay": "2027-02-05 "},
+           {"bai": "giao_thua", "ngay": 20270205}, {"bai": "giao_thua", "ngay": "２０２７-02-05"},
+           {"bai": "giao_thua", "ngay": "2027–02–05"}, {"bai": "giao_thua", "ngay": ""},
+           {"bai": "giao_thua", "ngay": "2027-02-05", "tin_chu": "A"}, {"bai": "giao_thua", "action": "x"},
+           {"bai": "giao_thua", "action": None}, {"bai": "giao_thua", "_today": "1967-06-01"},
+           {"bai": "cai_tang", "_today": "2101-03-01"}, {"bai": "khong_co", "ngay": "x"}]
+    ca += sai
+    ca += ["{", "null", "[]", "1", '"x"', "", '{"bai": "giao_thua", "phat": NaN}', '{"a": 1,}']
+    return ca
+
+
+def the_co_thu() -> list[dict | str]:
+    """Thẻ cổ thư: mọi khóa của mọi thẻ, cặp khóa, khóa lạ, kiểm cấu trúc, đầu vào sai."""
+    import json as _json
+    rng = random.Random(HAT_GIONG + 13)
+    d = _json.loads((REPO / "rust/crates/khk-tri-thuc/du_lieu/the_co_thu.json").read_text(encoding="utf-8"))
+    keys = sorted({k for c in d["doc"]["cards"] for k in c["keys"]})
+    ca: list[dict | str] = [{"key": [k]} for k in keys]
+    for _ in range(80):
+        ca.append({"key": rng.sample(keys, rng.randint(2, 4))})
+    ca += [{"key": ["không có"]}, {"key": [""]}, {"key": ["紫微", "không có"]}, {"key": ["-x"]}, {"key": ["--check"]},
+           {}, {"check": True}, {"check": False}, {"key": []}, {"key": [], "check": True}, {"key": ["紫微"], "check": True},
+           {"key": "紫微"}, {"key": [1]}, {"key": None}, {"check": "yes"}, {"x": 1},
+           "{", "null", "[]", "1", '"x"', ""]
+    return ca
+
+
+CA_MAU["phong-thuy"] = phong_thuy
+CA_MAU["van-khan"] = van_khan
+CA_MAU["the-co-thu"] = the_co_thu
