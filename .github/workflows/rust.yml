@@ -50,7 +50,8 @@ jobs:
         working-directory: .
         run: |
           pip install --quiet pyyaml
-          for mon in lich am-lich; do
+          python3 -I -B rust/tools/sinh_ten_que.py --check
+          for mon in lich am-lich luc-hao mai-hoa; do
             python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
           done
       - name: artifact/ không bị ghi

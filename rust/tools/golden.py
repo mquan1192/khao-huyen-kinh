@@ -28,7 +28,9 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from ca_mau import CA_MAU  # noqa: E402
 
-CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli")}
+CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
+              "luc-hao": ("skills/khk-luc-hao/scripts", "luc_hao_cli"),
+              "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli")}
 
 
 def _am_lich_py():
@@ -120,6 +122,12 @@ def so_sanh(py: object, rs: object) -> list[str]:
     if isinstance(py, dict) and isinstance(rs, dict) and py.get("ok") is False and rs.get("ok") is False:
         if py["error"]["code"] == rs["error"]["code"] == "INPUT_INVALID":
             return []
+        # Lục Hào, Mai Hoa: `main()` báo INVALID_INPUT kèm lời của thư viện (JSON hỏng, ValueError);
+        # lời được phép khác, riêng lời "input phải là JSON object" là hằng số nên so nguyên.
+        if (py["error"]["code"] == rs["error"]["code"] == "INVALID_INPUT"
+                and py["error"]["message"] != "input phải là JSON object"):
+            return [] if (py.get("schema"), py.get("ask_user")) == (rs.get("schema"), rs.get("ask_user")) \
+                else ["INVALID_INPUT: schema hoặc ask_user khác"]
     khac: list[str] = []
     _cung_kieu(py, rs, "$", khac)
     return khac
@@ -160,7 +168,8 @@ def main() -> int:
             bao_cao.append(f"ca {i}: Python sập ({sap}), Rust trả {json.dumps(r, ensure_ascii=False)[:200]}\n  vào: {vao}")
             continue
         khac = so_sanh(p, r)
-        if khac and not _json_chuan(vao) and r.get("ok") is False and r["error"]["code"] == "INPUT_INVALID":
+        if khac and not _json_chuan(vao) and r.get("ok") is False \
+                and r["error"]["code"] in ("INPUT_INVALID", "INVALID_INPUT"):
             so_da_biet += 1  # KHAC_BIET.md mục 1: JSON có NaN / Infinity
             continue
         if khac:
