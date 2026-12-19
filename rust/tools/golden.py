@@ -30,7 +30,8 @@ from ca_mau import CA_MAU  # noqa: E402
 
 CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
               "luc-hao": ("skills/khk-luc-hao/scripts", "luc_hao_cli"),
-              "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli")}
+              "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli"),
+              "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli")}
 
 
 def _am_lich_py():
