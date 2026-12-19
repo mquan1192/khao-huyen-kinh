@@ -914,3 +914,217 @@ def _co_thang_nhuan(vn_lunar, y: int, m: int) -> bool:
 
 CA_MAU["tu-vi"] = tu_vi
 CA_MAU["tam-thuc"] = tam_thuc
+
+
+def van_menh() -> list[dict | str]:
+    """Sổ vận mệnh: sinh dương 1968-2100 (trước 1968 bị Tử Vi chặn), sinh âm có tháng nhuận, đủ 12 giờ,
+    hai giới, năm xem, vượng nhược và hỷ kỵ khai tay, nhật ký (sát Lập Xuân, sát Tết, ngoài phạm vi lịch),
+    nhãn, và đầu vào sai."""
+    sys.path.insert(0, str(REPO / "skills/khk-tu-vi/scripts"))
+    import vn_lunar  # noqa: E402  (chỉ để tìm tháng nhuận và ngày Tết có thật)
+
+    rng = random.Random(HAT_GIONG + 11)
+    ca: list[dict | str] = []
+    gioi = ["nam", "nữ", "male", "female", "M", "F", " Nam ", "nu"]
+    nhan = [None, None, None, "Quân", "  Mẫu  ", "", "   ", 5, 2.5, ["a", 1], {"k": "v"}, True, "A | B"]
+    the_gan = [None, None, ["việc"], ["a", "b"], "ab", {"x": 1}, [], [1, 2.5, None, True, ["x"]], "", 0]
+    xiji = [{"profile_id": "USER_TEACHER_A", "favorable_tokens": ["EARTH"], "unfavorable_tokens": ["FIRE"]},
+            {"profile_id": "P", "favorable_tokens": "甲乙", "unfavorable_tokens": {"庚": 1}}]
+    with open(REPO / "skills/khk-lich/data/tiet_khi_utc.csv", encoding="utf-8") as f:
+        lap_xuan = [datetime.strptime(d["utc"], "%Y-%m-%dT%H:%M:%SZ") for d in csv.DictReader(f)
+                    if d["longitude_deg"] == "315"]
+
+    def nhat_ky(nam_sinh: int, n: int) -> list[dict]:
+        out = []
+        for _ in range(n):
+            k = rng.random()
+            if k < 0.55:  # đủ lớn để đã có tiểu hạn (tuổi mụ từ số Cục trở đi)
+                y = rng.randint(min(nam_sinh + 7, 2100), 2100)
+                d = datetime(y, 1, 1) + timedelta(days=rng.randrange(365))
+            elif k < 0.75:  # sát Lập Xuân của một năm sau khi sinh
+                lx = rng.choice([t for t in lap_xuan if nam_sinh + 7 <= t.year <= 2100] or lap_xuan[-2:])
+                d = lx + timedelta(hours=7) + timedelta(days=rng.choice([-1, 0, 1]))
+            elif k < 0.85:  # sát Tết
+                y = rng.randint(min(max(nam_sinh + 7, 1968), 2100), 2100)
+                d0, m0, y0 = vn_lunar.lunar_to_solar(1, 1, y, False)
+                d = datetime(y0, m0, d0) + timedelta(days=rng.choice([-1, 0, 1]))
+            elif k < 0.92:  # trước khi sinh hoặc trước 1968
+                d = datetime(rng.randint(1900, max(1900, nam_sinh - 1)), rng.randint(1, 12), rng.randint(1, 28))
+            else:  # vài năm đầu đời (chưa có tiểu hạn: bản Python sập)
+                d = datetime(min(nam_sinh + rng.randint(0, 6), 2100), rng.randint(1, 12), rng.randint(1, 28))
+            e: dict = {"date": d.strftime("%Y-%m-%d"), "text": rng.choice(["Chuyển nhà", "Đổi việc", "Cưới", "x|y"])}
+            t = rng.choice(the_gan)
+            if t is not None:
+                e["tags"] = t
+            out.append(e)
+        return out
+
+    def them(r: dict, nam: int) -> dict:
+        k = rng.random()
+        if k < 0.12:
+            r["query_year"] = rng.choice([2026, 2100, 1899, 2101, "2026", 2026.7, " 2030 ", None, nam - 1])
+        elif k < 0.65:
+            q = nam + rng.randint(0, 80)
+            r["query_year"] = q if q <= 2100 or rng.random() < 0.1 else 2100
+        if rng.random() < 0.3:
+            r["label"] = rng.choice(nhan)
+        if rng.random() < 0.08:
+            r["strength_state"] = rng.choice(["STRONG", "WEAK", "EXTREME_STRONG", "EXTREME_WEAK", "AUTO", None])
+        if rng.random() < 0.05:
+            r["natal_xiji"] = rng.choice(xiji + [{"profile_id": ""}, None])
+        if rng.random() < 0.05:
+            r["birth_time_uncertainty_minutes"] = rng.choice([0, 15, "20", 1.9])
+        if rng.random() < 0.35:
+            r["journal"] = nhat_ky(nam, rng.choice([1, 1, 2, 3]))
+        return r
+
+    # Sinh dương lịch trong phạm vi lịch Tử Vi, đủ 12 giờ, hai giới.
+    dau, cuoi = datetime(1968, 1, 1), datetime(2100, 12, 31, 23, 59)
+    for i in range(1400):
+        t = _ngau_nhien_gio(rng, dau, cuoi)
+        if i < 240:
+            t = t.replace(hour=i % 24, minute=rng.choice([0, 15, 30, 45, 59]))
+        r: dict = {"calendar_type": "solar", "birth_time": _fmt(t), "gender": rng.choice(gioi)}
+        if t.hour == 23:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        o = rng.choice([None, None, 7, 7.0, "7", 8, -5, 5.75, 14, -12] if t.year >= 1976 else [7, 8, 7.0, None])
+        if o is not None:
+            r["utc_offset"] = o
+        ca.append(them(r, t.year))
+
+    # Sát giờ giao Lập Xuân và các tiết khác (Bát Tự đổi năm, đổi tháng).
+    with open(REPO / "skills/khk-lich/data/tiet_khi_utc.csv", encoding="utf-8") as f:
+        tiet = [datetime.strptime(d["utc"], "%Y-%m-%dT%H:%M:%SZ") for d in csv.DictReader(f)]
+    for utc in rng.sample([t for t in tiet if 1968 <= t.year <= 2100], 120):
+        for d in (-1, 1):
+            t = (utc + timedelta(hours=7)).replace(second=0) + timedelta(minutes=d)
+            r = {"calendar_type": "solar", "birth_time": _fmt(t), "gender": rng.choice(["nam", "nữ"]),
+                 "utc_offset": 7}
+            if t.hour == 23:
+                r["late_zi_rule"] = "next_day"
+            ca.append(them(r, t.year))
+
+    # Sinh âm lịch: tháng nhuận có thật, tháng nhuận không có, ngày 30.
+    nhuan = [(y, m) for y in range(1968, 2101) for m in range(1, 13) if _co_thang_nhuan(vn_lunar, y, m)]
+    for i in range(400):
+        if i < 180:
+            y, m = rng.choice(nhuan)
+            leap = rng.random() < 0.8
+        else:
+            y, m, leap = rng.randint(1968, 2100), rng.randint(1, 12), rng.random() < 0.08
+        d, h = rng.choice([1, 15, 29, 30, rng.randint(1, 30)]), rng.randrange(24)
+        r = {"calendar_type": rng.choice(["lunar", "lunar", "lunar", " Lunar"]), "is_leap_month": leap,
+             "birth_time": f"{y:04d}-{m:02d}-{d:02d} {h:02d}:{rng.randrange(60):02d}", "gender": rng.choice(gioi)}
+        if h == 23:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        if y < 1976 or rng.random() < 0.3:
+            r["utc_offset"] = rng.choice([7, 8])
+        ca.append(them(r, y))
+
+    # Ngoài phạm vi: dương trước 1968 bị Tử Vi chặn; âm trước 1968 không đổi được sang dương cho Bát Tự.
+    for _ in range(120):
+        y = rng.choice([rng.randint(1900, 1967), 1967, 1900, rng.randint(1, 1899), 2101])
+        cal = rng.choice(["solar", "lunar"])
+        h = rng.randrange(24)
+        r = {"calendar_type": cal, "birth_time": f"{y:04d}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d} {h:02d}:30",
+             "gender": rng.choice(gioi), "utc_offset": rng.choice([7, 8])}
+        if h == 23:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        ca.append(them(r, y))
+
+    # Một lá số, đủ các kiểu nhật ký và năm xem.
+    goc = {"label": "Mẫu", "calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": 7}
+    for q in [1989, 1990, 1991, 1994, 1995, 1996, 2026, 2100, 2101, 1899, 3000, -5, 0, "2026", " 2026 ", "2026.0",
+              2026.7, True, False, "abc", [2026], {"y": 2026}, "", None, 1e40]:
+        ca.append({**goc, "query_year": q})
+    nk_sai = [
+        None, [], {}, "", 0, "x", 5, {"date": "2020-01-01", "text": "a"}, [None], ["x"], [{"date": "2020-01-01"}],
+        [{"date": "2020-01-01", "text": ""}], [{"date": "2020-01-01", "text": 0}], [{"text": "a"}],
+        [{"date": None, "text": "a"}], [{"date": 20200101, "text": "a"}], [{"date": "2020", "text": "a"}],
+        [{"date": "2020-02-30", "text": "a"}], [{"date": "2021-02-29", "text": "a"}], [{"date": "2020-13-01", "text": "a"}],
+        [{"date": "2020-1-5", "text": "a"}], [{"date": "2020-01- 5", "text": "a"}], [{"date": " 2020-01-05", "text": "a"}],
+        [{"date": "2020-01-05 ", "text": "a"}], [{"date": "2020-01-05T10:00", "text": "a"}],
+        [{"date": "0000-01-01", "text": "a"}], [{"date": "0001-01-01", "text": "a"}], [{"date": "1899-12-31", "text": "a"}],
+        [{"date": "1900-01-15", "text": "a"}], [{"date": "1967-12-31", "text": "a"}], [{"date": "2101-01-15", "text": "a"}],
+        [{"date": "2101-06-01", "text": "a"}], [{"date": "2102-01-01", "text": "a"}], [{"date": "9999-12-31", "text": "a"}],
+        [{"date": "2020-01-01", "text": 5}], [{"date": "2020-01-01", "text": ["a", "b"]}],
+        [{"date": "2020-01-01", "text": {"k": "v"}}], [{"date": "2020-01-01", "text": 2.50}],
+        [{"date": "x", "text": 7}], [{"date": "x", "text": ["a"]}], [{"date": "x", "text": True}],
+        [{"date": "2020-01-01", "text": "a", "tags": 5}], [{"date": "2020-01-01", "text": "a", "tags": True}],
+        [{"date": "2020-01-01", "text": "a", "tags": "xyz"}], [{"date": "2020-01-01", "text": "a", "tags": {"k": 1}}],
+        [{"date": "2020-01-01", "text": "a", "tags": [1, 2.0, None, False, {"a": "b"}, "it's"]}],
+        [{"date": "2020-01-01", "text": "b"}, {"date": "2010-01-01", "text": "a"}, {"date": "2010-01-01", "text": "c"}],
+        [{"date": "2020-01-01", "text": "a"}, {"date": "x", "text": "b"}],
+        [{"date": "2020-01-01", "text": "a", "tags": 1}, {"date": "x", "text": "b"}],
+        [{"date": "2020-01-01", "text": "a"}, 5], [{"date": "1991-03-01", "text": "nhỏ"}],
+        [{"date": "1990-05-15", "text": "sinh"}], [{"date": "1985-01-01", "text": "trước"}],
+        [{"date": "1996-02-03", "text": "a"}, {"date": "1996-02-04", "text": "b"}, {"date": "1996-02-05", "text": "c"}],
+    ]
+    for nk in nk_sai:
+        ca.append({**goc, "journal": nk})
+        ca.append({**goc, "query_year": 2026, "journal": nk, "birth_time": "1990-05-15T14:30"})
+
+    # Đầu vào sai và các chỗ hai môn đọc khác nhau.
+    sai = [
+        {}, {"birth_time": "1990-05-15 14:30"}, {"birth_time": "1990-05-15 14:30", "gender": "nam"},
+        {"calendar_type": "solar", "gender": "nam"}, {"calendar_type": "solar", "birth_time": "", "gender": "nam"},
+        {"calendar_type": "am", "birth_time": "1990-05-15 14:30", "gender": "nam"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "x"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": None},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "sex": "nam"},
+        {"calendar_type": "solar", "birth_time": "1970-05-15 10:00", "gender": "nam"},
+        {"calendar_type": "solar", "birth_time": "1970-05-15 10:00", "gender": "nam", "utc_offset": None},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 10:00", "gender": "nam", "utc_offset": None},
+        {"calendar_type": "lunar", "birth_time": "1970-05-15 10:00", "gender": "nam"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 23:30", "gender": "nam"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 23:30", "gender": "nam", "late_zi_rule": ["next_day"]},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": "abc"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": True},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": " 8 "},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": 15},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "is_leap_month": True},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "strength_state": ["WEAK"]},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "strength_state": "weak"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "natal_xiji": {"profile_id": "P",
+                                                                                               "favorable_tokens": 5}},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "natal_xiji": "x"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam",
+         "birth_time_uncertainty_minutes": "abc"},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam",
+         "birth_time_uncertainty_minutes": [5]},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam",
+         "birth_time_uncertainty_minutes": -5},
+        {"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "secondary_aux_profiles": True,
+         "vn_stars": "x"},
+        {"calendar_type": "lunar", "birth_time": "1990-13-01 14:30", "gender": "nam"},
+        {"calendar_type": "lunar", "birth_time": "1990-01-30 14:30", "gender": "nam", "is_leap_month": True},
+        {"calendar_type": "lunar", "birth_time": "1900-02-30 14:30", "gender": "nam", "utc_offset": 7},
+        {"calendar_type": "lunar", "birth_time": "1960-02-10 14:30", "gender": "nam", "utc_offset": 7,
+         "late_zi_rule": "next_day"},
+        {"calendar_type": "lunar", "birth_time": "2100-12-29 10:00", "gender": "nữ", "query_year": 2100},
+        {"calendar_type": "lunar", "birth_time": "2100-12-29 23:10", "gender": "nữ", "late_zi_rule": "next_day"},
+        {"calendar_type": "solar", "birth_time": "2100-12-31 23:30", "gender": "nam", "late_zi_rule": "next_day"},
+        {"calendar_type": "solar", "birth_time": "1968-01-01 00:10", "gender": "nam", "utc_offset": 7},
+    ]
+    for bt in ["1990-05-15T14:30", "1990-5-5 9:05", " 1990-05-15 14:30", "1990-05-15 14:30 ", "1990-05-15 14:30\n",
+               "\t1990-05-15 14:30", "1990-05-15 14:30\t", "1990-05-15  14:30", "1990/05/15 14:30", "1990-05-15"]:
+        for cal in ("solar", "lunar"):
+            sai.append({"calendar_type": cal, "birth_time": bt, "gender": "nam", "utc_offset": 7,
+                        "journal": [{"date": "2010-06-01", "text": "a"}]})
+    ca += sai
+    ca += ["{", "null", "[]", "1", '"x"', "", '{"a": 1,}', "[1, 2",
+           '{"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": NaN}']
+    return ca
+
+
+def van_menh_md() -> list[dict | str]:
+    """Bản Markdown: một phần ba bộ ca JSON (đủ các nhánh in), cộng các ô có dấu `|`."""
+    ca = van_menh()
+    chon = ca[::3] + ca[-120:]
+    chon += [{"label": "A | B", "calendar_type": "solar", "birth_time": "1995-08-08 08:08", "gender": "nữ",
+              "query_year": 2030, "journal": [{"date": "2020-01-01", "text": "a | b", "tags": ["x|y"]}]}]
+    return chon
+
+
+CA_MAU["van-menh"] = van_menh
+CA_MAU["van-menh-md"] = van_menh_md

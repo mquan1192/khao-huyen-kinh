@@ -110,6 +110,7 @@ dependencies = [
  "khk-lich",
  "khk-tam-thuc",
  "khk-tu-vi",
+ "khk-van-menh",
  "serde",
  "serde_json",
 ]
@@ -146,6 +147,16 @@ dependencies = [
  "khk-lich",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "khk-van-menh"
+version = "0.1.0"
+dependencies = [
+ "khk-bat-tu",
+ "khk-lich",
+ "khk-tu-vi",
+ "serde_json",
 ]
 
 [[package]]

@@ -33,7 +33,10 @@ CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
               "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli"),
               "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli"),
               "tu-vi": ("skills/khk-tu-vi/scripts", "tuvi_cli"),
-              "tam-thuc": ("skills/khk-tam-thuc/scripts", "tam_thuc_cli")}
+              "tam-thuc": ("skills/khk-tam-thuc/scripts", "tam_thuc_cli"),
+              "van-menh": ("skills/khk-van-menh/scripts", "so_van_menh")}
+# Tham số thêm khi gọi `main()` (Sổ vận mệnh mặc định in Markdown; bộ ca mẫu JSON cần `--format json`).
+CLI_THAM_SO = {"van-menh": ["--format", "json"]}
 
 
 def _am_lich_py():
@@ -64,7 +67,55 @@ def _am_lich_py():
     return chay
 
 
-PY_ADAPTER = {"am-lich": _am_lich_py}
+def _nho_the_sach(mod) -> None:
+    """Sổ vận mệnh đọc lại knowledge/cards.yaml mỗi lần chạy (khoảng 40 ms); bộ ca mẫu chỉ đọc một
+    lần. Tệp không đổi trong lúc chạy và `_cards` không sửa dữ liệu đọc được, nên kết quả như cũ."""
+    yaml = mod.yaml
+
+    class _Nho:
+        _bo: dict[str, object] = {}
+
+        @classmethod
+        def safe_load(cls, text: str) -> object:
+            if text not in cls._bo:
+                cls._bo[text] = yaml.safe_load(text)
+            return cls._bo[text]
+
+    mod.yaml = _Nho
+
+
+def _van_menh_md_py():
+    """Hàm nối cho `khk van-menh-md`: stdout của `--format md` (so nguyên văn) và mã thoát; khi lỗi
+    thì kèm `error`, `schema`, `ask_user` của bản JSON để so lỗi như mọi môn."""
+    sys.path.insert(0, str(REPO / "skills/khk-van-menh/scripts"))
+    mod = importlib.import_module("so_van_menh")
+    _nho_the_sach(mod)
+
+    def goi(dong: str, dang: str) -> tuple[str, int]:
+        out = io.StringIO()
+        cu = sys.argv, sys.stdin
+        sys.argv, sys.stdin = ["so_van_menh", "--input", "-", "--format", dang], io.StringIO(dong)
+        try:
+            with contextlib.redirect_stdout(out):
+                ma = mod.main()
+        finally:
+            sys.argv, sys.stdin = cu
+        return out.getvalue(), ma
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        try:
+            kq = json.loads(goi(dong, "json")[0])
+            text, ma = goi(dong, "md")
+        except Exception as e:  # Python sập: Rust phải trả INPUT_INVALID
+            return None, type(e).__name__
+        if kq.get("ok"):
+            return {"ok": True, "text": text, "exit": ma}, None
+        return {**kq, "text": text, "exit": ma}, None
+
+    return chay
+
+
+PY_ADAPTER = {"am-lich": _am_lich_py, "van-menh-md": _van_menh_md_py}
 
 
 def _py_runner(mon: str):
@@ -73,11 +124,13 @@ def _py_runner(mon: str):
     thu_muc, ten = CLI_PYTHON[mon]
     sys.path.insert(0, str(REPO / thu_muc))
     mod = importlib.import_module(ten)
+    if mon == "van-menh":
+        _nho_the_sach(mod)
 
     def chay(dong: str) -> tuple[object, str | None]:
         out = io.StringIO()
         cu = sys.argv, sys.stdin
-        sys.argv, sys.stdin = [ten, "--input", "-"], io.StringIO(dong)
+        sys.argv, sys.stdin = [ten, "--input", "-", *CLI_THAM_SO.get(mon, [])], io.StringIO(dong)
         try:
             with contextlib.redirect_stdout(out):
                 mod.main()

@@ -1,0 +1,18 @@
+[package]
+name = "khk-van-menh"
+description = "Sổ vận mệnh cá nhân: ghép lá Tử Vi, Bát Tự, lời sách và nhật ký"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+khk-lich.workspace = true
+khk-bat-tu.workspace = true
+khk-tu-vi.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

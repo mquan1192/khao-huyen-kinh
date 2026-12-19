@@ -293,6 +293,16 @@ pub(crate) fn run(dau_vao: &str) -> Result<KetQua, KetQua> {
         })
 }
 
+/// `TV.run(dict)` của bản Python (Sổ vận mệnh gọi): lỗi có mã thành JSON `ok: false`; `Err` là
+/// lời của ngoại lệ mà `run()` bản Python không bắt.
+pub(crate) fn run_dict(raw: &Value) -> Result<KetQua, String> {
+    match chuan_hoa(raw).and_then(|n| lap_la_so(&n)) {
+        Ok(v) => Ok(v),
+        Err(LoiTuVi::CoMa(l)) => Ok(json_loi_co_ma(&l)),
+        Err(LoiTuVi::Sap(m)) => Err(m),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{doc_ngay_gio, run};
