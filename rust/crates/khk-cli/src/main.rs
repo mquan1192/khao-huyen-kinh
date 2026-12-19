@@ -7,6 +7,7 @@
 //!
 //! Lỗi trả `{"ok": false, "error": {"code", "message"}}`, không đoán thay người dùng.
 
+mod am_lich;
 mod lich;
 mod py;
 
@@ -58,6 +59,7 @@ type Mon = fn(&Map<String, Value>) -> Result<KetQua, CliError>;
 fn mon(ten: &str) -> Option<Mon> {
     match ten {
         "lich" => Some(lich::run),
+        "am-lich" => Some(am_lich::run),
         _ => None,
     }
 }

@@ -100,4 +100,28 @@ def lich() -> list[dict | str]:
     return ca
 
 
-CA_MAU = {"lich": lich}
+def am_lich() -> list[dict | str]:
+    """Mọi ngày dương 1900-2100 (s2l hoặc s2l_pre1968), và đổi ngược âm sang dương cho từng tháng."""
+    from datetime import date
+    ca: list[dict | str] = []
+    d = date(1899, 12, 25)
+    while d <= date(2101, 1, 5):
+        op = "s2l" if d.year >= 1968 else "s2l_pre1968"
+        ca.append({"op": op, "d": d.day, "m": d.month, "y": d.year})
+        if d.year < 1968 and d.day == 1:
+            ca.append({"op": "s2l", "d": d.day, "m": d.month, "y": d.year})
+        d += timedelta(days=1)
+    for y in range(1966, 2103):
+        for m in range(1, 13):
+            for day in (1, 15, 29, 30, 31, 0):
+                for leap in (False, True):
+                    ca.append({"op": "l2s", "d": day, "m": m, "y": y, "leap": leap})
+        ca.append({"op": "l2s", "d": 1, "m": 13, "y": y})
+    rng = random.Random(HAT_GIONG)
+    for _ in range(500):
+        ca.append({"op": "add", "d": rng.randint(1, 28), "m": rng.randint(1, 12), "y": rng.randint(1500, 2200),
+                   "n": rng.randint(-100000, 100000)})
+    return ca
+
+
+CA_MAU = {"lich": lich, "am-lich": am_lich}
