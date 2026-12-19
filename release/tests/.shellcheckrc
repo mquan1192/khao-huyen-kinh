@@ -1,0 +1,6 @@
+# ShellCheck for release/tests/: follow the sourced lib.sh files. The checks are
+# single-quoted strings evaluated later by check(), so their $vars and $(...)
+# look unexpanded (SC2016) and the variables they read look unused (SC2034).
+external-sources=true
+source-path=SCRIPTDIR
+disable=SC2016,SC2034
