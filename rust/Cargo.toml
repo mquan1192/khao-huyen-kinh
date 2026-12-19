@@ -1,0 +1,59 @@
+# Workspace Rust của KHK (QMystic). Kế hoạch: docs/rust/KE_HOACH.md.
+# Mỗi crate thay một phần mã Python; kết quả phải khớp bản Python trên bộ ca mẫu
+# (rust/tools/golden.py) trước khi bản Python bị gỡ.
+[workspace]
+resolver = "3"
+members = ["crates/khk-lich", "crates/khk-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+repository = "https://github.com/mquan1192/khao-huyen-kinh"
+publish = false
+
+# Chỉ dùng các thư viện qdash đã chọn (repo mquan1192/qdash, Cargo.toml).
+# Thêm thư viện mới phải hỏi chủ dự án.
+[workspace.dependencies]
+khk-lich = { path = "crates/khk-lich" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+
+# Theo rust/lints-beautifulrust/lints.toml (BeautifulRust, MIT), bỏ `as_conversions`
+# vì mã lịch đổi kiểu số nhiều; các phép ép có thể mất dữ liệu vẫn bị cảnh báo.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "allow"
+panic_in_result_fn = "warn"
+# Mã ứng dụng: các `expect` đều là bất biến có ghi lý do, không cần mục `# Panics` riêng.
+missing_panics_doc = "allow"
+missing_errors_doc = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+redundant_clone = "warn"
+string_add = "warn"
+wildcard_imports = "warn"
+dbg_macro = "warn"
+todo = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

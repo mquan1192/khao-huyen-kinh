@@ -1,0 +1,58 @@
+# Kiểm workspace Rust (docs/rust/KE_HOACH.md): fmt, clippy, test, rồi so bộ ca mẫu với bản Python.
+# Không dùng secret; token chỉ đọc. Action ghim theo commit như qdash.
+name: rust
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  rust:
+    name: fmt, clippy, test, golden
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain (rust/rust-toolchain.toml)
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: rust
+      - name: cargo fmt
+        run: cargo fmt --all --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: cargo test
+        run: cargo test --workspace --locked
+      - name: Build release
+        run: cargo build --release --locked -p khk-cli
+      - name: Golden (Rust so với Python)
+        working-directory: .
+        run: |
+          pip install --quiet pyyaml
+          for mon in lich; do
+            python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
+          done
+      - name: artifact/ không bị ghi
+        working-directory: .
+        run: git status --short artifact | (! grep .)

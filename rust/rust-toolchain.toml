@@ -1,0 +1,5 @@
+# Cùng bản với qdash để hai dự án dùng chung lint và cách build.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

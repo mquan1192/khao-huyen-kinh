@@ -13,3 +13,6 @@ process-log/
 .qkb/work/
 .design/backup/
 .design/pending/
+
+# Rust: thư mục build
+rust/target/

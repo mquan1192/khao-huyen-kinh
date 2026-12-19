@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 18 · Dấu nguồn: `661baa804efe` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 20 · Dấu nguồn: `cef5e443ca7d` · State: current
 
 ## README (`README.md`)
 
@@ -111,6 +111,15 @@
 - 7. Lộ trình (`docs/rust/KE_HOACH.md:98`)
 - 8. Rủi ro (`docs/rust/KE_HOACH.md:111`)
 - 9. Điểm cần anh quyết (`docs/rust/KE_HOACH.md:121`)
+
+## Khác biệt có chủ ý giữa bản Rust và bản Python (`docs/rust/KHAC_BIET.md`)
+
+- (không có mục con)
+
+## Tiến độ chuyển KHK sang Rust (`docs/rust/TRANG_THAI.md`)
+
+- Số đo (`docs/rust/TRANG_THAI.md:21`)
+- Cách chạy (`docs/rust/TRANG_THAI.md:30`)
 
 ## Kiểm trước khi merge
 
