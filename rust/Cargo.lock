@@ -367,7 +367,10 @@ name = "khk-web"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "khk-bat-tu",
  "khk-cli",
+ "khk-lich",
+ "khk-tri-thuc",
  "serde_json",
  "sha2",
  "tokio",

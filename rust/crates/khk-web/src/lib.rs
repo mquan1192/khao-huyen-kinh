@@ -1,5 +1,7 @@
 //! Máy chủ `khk-web`: cùng API và trang tĩnh với `web/server.py` + `web/khk_api.py`, nhưng tính
 //! ngay trong tiến trình bằng các crate Rust (qua `khk_cli::chay_mon`) thay vì chạy CLI Python.
+//! Các API ghép (`xem-ngay`, `lich-thang`, `bat-trach`, `xuat-md`, `van-khan`, `phong-thuy`), thẻ
+//! "Hôm nay" và lịch ngày ở module `ghep`, port từ các tệp cùng tên trong `web/`.
 //!
 //! Các lớp phòng vệ giữ như bản Python: mã truy cập và khóa khi dò mã, giới hạn tần suất theo IP và
 //! trần chung, trần kết nối, thời gian chờ socket, trần phép tính chạy cùng lúc, bộ đệm kết quả,
@@ -8,6 +10,7 @@
 mod api;
 mod bo_dem;
 pub mod cau_hinh;
+mod ghep;
 pub mod ket_noi;
 mod phong_ve;
 mod tinh;

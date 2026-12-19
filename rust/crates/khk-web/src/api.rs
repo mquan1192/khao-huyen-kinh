@@ -19,8 +19,6 @@ pub(crate) struct Mon {
     mo_ta: &'static str,
     pub(crate) formats: &'static [&'static str],
     vi_du: fn() -> Value,
-    /// Môn đã có bản Rust trong `khk` (gọi được qua `khk_cli::chay_mon`).
-    pub(crate) da_port: bool,
 }
 
 impl Mon {
@@ -37,9 +35,6 @@ impl Mon {
 }
 
 /// Bảng môn, cùng thứ tự và nội dung với `MON` của `web/khk_api.py` (`GET /api/mon` in đủ 8 môn).
-///
-/// Điểm mở rộng: môn có `da_port: false` (Trạch Nhật, Sổ vận mệnh) chưa có bản Rust; `POST` tới
-/// môn đó trả như đường dẫn lạ (`MON_NOT_FOUND`) cho tới khi bản port gộp vào `khk-cli`.
 pub(crate) const MON: [Mon; 8] = [
     Mon {
         key: "tu-vi",
@@ -47,7 +42,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Lá số 12 cung, 14 chính tinh, độ sáng theo Toàn Thư, tứ hóa năm sinh, đại hạn, tiểu hạn, lưu niên.",
         formats: &["json"],
         vi_du: || json!({"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "query_year": 2026}),
-        da_port: true,
     },
     Mon {
         key: "bat-tu",
@@ -55,7 +49,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên. Không tự định vượng nhược, dụng thần.",
         formats: &["json"],
         vi_du: || json!({"birth_time": "1990-05-15 14:30", "sex": "nam", "query_year": 2026}),
-        da_port: true,
     },
     Mon {
         key: "lich",
@@ -63,7 +56,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Tứ trụ theo tiết khí JPL, 24 tiết khí của một năm, số ngày tới tiết để khởi đại vận.",
         formats: &["json"],
         vi_du: || json!({"action": "pillars", "birth_time": "1990-05-15 14:30", "utc_offset": 7}),
-        da_port: true,
     },
     Mon {
         key: "luc-hao",
@@ -71,7 +63,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "An quẻ theo 增刪卜易: nạp giáp, thế ứng, lục thân, lục thần, tuần không, quẻ biến, phục thần.",
         formats: &["json", "text"],
         vi_du: || json!({"question": "Hỏi việc", "cast_time": "2026-11-22 09:30", "lines": [7, 8, 9, 7, 6, 8], "useful": "妻財"}),
-        da_port: true,
     },
     Mon {
         key: "mai-hoa",
@@ -79,7 +70,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Khởi quẻ theo năm tháng ngày giờ hoặc theo số; thể dụng, hỗ, biến, thịnh suy theo mùa.",
         formats: &["json", "text"],
         vi_du: || json!({"question": "Hỏi việc", "method": "time", "cast_time": "2026-11-22 09:30"}),
-        da_port: true,
     },
     Mon {
         key: "trach-nhat",
@@ -87,7 +77,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Chọn ngày giờ cho một việc theo 協紀辨方書: thần sát, nghi kỵ, giờ, xung tuổi.",
         formats: &["json", "text"],
         vi_du: || json!({"action": "嫁娶", "start_date": "2026-12-01", "end_date": "2026-12-31"}),
-        da_port: false,
     },
     Mon {
         key: "tam-thuc",
@@ -95,7 +84,6 @@ pub(crate) const MON: [Mon; 8] = [
         mo_ta: "Kỳ Môn Độn Giáp (qimen), Thái Ất tuế kế (taiyi), Thất Chính Tứ Dư (qizheng).",
         formats: &["json"],
         vi_du: || json!({"system": "qimen", "time": "2026-11-22 09:30"}),
-        da_port: true,
     },
     Mon {
         key: "van-menh",
@@ -106,7 +94,6 @@ pub(crate) const MON: [Mon; 8] = [
             json!({"calendar_type": "solar", "birth_time": "1990-05-15 14:30", "gender": "nam", "utc_offset": 7,
                    "query_year": 2026, "journal": []})
         },
-        da_port: false,
     },
 ];
 
@@ -118,15 +105,15 @@ pub(crate) fn tim_mon(key: &str) -> Option<&'static Mon> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct ApiError {
     pub(crate) status: u16,
-    pub(crate) code: &'static str,
+    pub(crate) code: String,
     pub(crate) message: String,
 }
 
 impl ApiError {
-    pub(crate) fn new(status: u16, code: &'static str, message: impl Into<String>) -> Self {
+    pub(crate) fn new(status: u16, code: impl Into<String>, message: impl Into<String>) -> Self {
         Self {
             status,
-            code,
+            code: code.into(),
             message: message.into(),
         }
     }
@@ -193,12 +180,85 @@ pub(crate) fn kiem_dau_vao(mon: &Mon, fmt: &str, payload: &Value) -> Result<(), 
             format!("dữ liệu vượt {} KB", MAX_INPUT_BYTES / 1024),
         ));
     }
-    if fmt != "json" {
-        // Điểm mở rộng: format `text` / `md` cần bản Rust của phần in văn bản; tới lúc đó trả
-        // như môn lạ.
-        return Err(ApiError::khong_co_mon(mon.key));
-    }
     Ok(())
+}
+
+/// Lỗi trong lúc xử lý: lỗi API có mã, hoặc lỗi nội bộ (bản Python ném ngoại lệ không bắt; chỉ ghi
+/// tên lớp lỗi vào log, trình duyệt nhận 500 `INTERNAL`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum Loi {
+    Api(ApiError),
+    NoiBo(&'static str),
+}
+
+impl From<ApiError> for Loi {
+    fn from(e: ApiError) -> Self {
+        Self::Api(e)
+    }
+}
+
+fn cli_failed() -> ApiError {
+    // Python: tiến trình con thoát mã lạ hoặc không in gì (CLI sập); lời cố định (K-05).
+    ApiError::new(500, "CLI_FAILED", CLI_FAILED_MESSAGE)
+}
+
+/// `run_mon(key, payload, fmt)` của `web/khk_api.py`, tính trong tiến trình. `van_ban` là chuỗi
+/// JSON gửi cho môn (`json.dumps(payload)`); `None` thì tự dựng từ `payload`.
+///
+/// # Errors
+///
+/// [`ApiError`] với cùng mã trạng thái, mã lỗi và lời như bản Python.
+pub(crate) fn run_mon(
+    key: &str,
+    payload: &Value,
+    fmt: &str,
+    van_ban: Option<&str>,
+) -> Result<Map<String, Value>, ApiError> {
+    let mon = tim_mon(key).ok_or_else(|| ApiError::khong_co_mon(key))?;
+    kiem_dau_vao(mon, fmt, payload)?;
+    let dung_lai;
+    let van_ban = if let Some(v) = van_ban {
+        v
+    } else {
+        dung_lai = serde_json::to_string(payload).unwrap_or_default();
+        &dung_lai
+    };
+    if fmt == "json" {
+        let (kq, ma) = khk_cli::chay_mon(key, van_ban).ok_or_else(cli_failed)?;
+        return ket_qua_mon(kq, ma);
+    }
+    let khk_cli::BanChu { text, ma, loi } =
+        khk_cli::chay_dinh_dang(key, van_ban, fmt).ok_or_else(cli_failed)?;
+    let out = crate::cau_hinh::strip_py(&text);
+    if !(ma == 0 || ma == 2) || out.is_empty() {
+        return Err(cli_failed());
+    }
+    let mut kq = Map::new();
+    kq.insert("ok".into(), Value::Bool(ma == 0));
+    kq.insert("format".into(), Value::from(fmt));
+    kq.insert("text".into(), Value::from(out));
+    if ma != 0 {
+        // Lấy lại lỗi có cấu trúc (`ask_user`) bằng lần chạy JSON.
+        let lai = match loi {
+            Some(Value::Object(o)) => o,
+            _ => run_mon(key, payload, "json", Some(van_ban))?,
+        };
+        for k in ["error", "ask_user"] {
+            if let Some(v) = lai.get(k) {
+                kq.insert(k.into(), v.clone());
+            }
+        }
+    }
+    Ok(kq)
+}
+
+/// `trach_nhat_actions()` của `web/khk_api.py`: danh sách việc của Trạch Nhật.
+///
+/// # Errors
+///
+/// `CLI_FAILED` khi danh sách không đọc được thành JSON.
+pub(crate) fn trach_nhat_actions() -> Result<Value, ApiError> {
+    serde_json::from_str(&khk_cli::trach_nhat_list_actions()).map_err(|_| cli_failed())
 }
 
 /// Đổi kết quả của `khk_cli::chay_mon` thành kết quả API (`result.setdefault("ok", ...)`).

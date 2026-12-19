@@ -294,6 +294,13 @@ impl TepTinh {
     }
 }
 
+/// `ETag` theo mã băm nội dung (32 ký tự hex đầu của SHA-256, trong dấu nháy kép).
+pub(crate) fn etag_cua(than: &[u8]) -> String {
+    let mut etag = hex(&Sha256::digest(than));
+    etag.truncate(32);
+    format!("\"{etag}\"")
+}
+
 /// `If-None-Match` khớp `ETag` (so sánh yếu: bỏ tiền tố `W/`; `*` khớp mọi bản).
 pub(crate) fn etag_khop(header: Option<&str>, etag: &str) -> bool {
     let Some(h) = header.filter(|h| !h.is_empty()) else {

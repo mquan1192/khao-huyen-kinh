@@ -55,6 +55,45 @@ pub struct CauHinh {
     pub cho_doc_ghi: f64,
     /// `KHK_STATIC_DIR`: thư mục trang tĩnh, mặc định `web/static` của repo lúc build.
     pub thu_muc_tinh: PathBuf,
+    /// `KHK_HOM_NAY_FILE`: tệp JSON tính sẵn của thẻ "Hôm nay", nếu có.
+    pub tep_hom_nay: Option<PathBuf>,
+    /// Đồng hồ thử, chỉ để so với bản Python (`rust/tools/golden_web.py`): bật khi
+    /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
+    /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`.
+    pub dong_ho_thu: Option<DongHoThu>,
+}
+
+/// Đồng hồ thử (xem [`CauHinh::dong_ho_thu`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DongHoThu {
+    /// Giờ mặc định (micro giây UTC kể từ 1970), từ `KHK_TEST_NOW`.
+    pub mac_dinh: Option<i64>,
+}
+
+/// Đọc giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]` thành micro giây UTC kể từ 1970.
+pub(crate) fn doc_gio_thu(s: &str) -> Option<i64> {
+    let s = strip_py(s);
+    let so = |a: usize, b: usize| s.get(a..b)?.parse::<u32>().ok();
+    let giay = if s.len() == 19 && s.as_bytes()[16] == b':' {
+        so(17, 19)?
+    } else if s.len() == 16 {
+        0
+    } else {
+        return None;
+    };
+    let b = s.as_bytes();
+    if b[4] != b'-' || b[7] != b'-' || b[10] != b' ' || b[13] != b':' {
+        return None;
+    }
+    let m = khk_lich::thoi_gian::Moc::tu_ngay_gio(
+        i32::try_from(so(0, 4)?).ok()?,
+        so(5, 7)?,
+        so(8, 10)?,
+        so(11, 13)?,
+        so(14, 16)?,
+        giay,
+    )?;
+    Some(m.micro() - 7 * 3_600_000_000)
 }
 
 /// Lỗi đọc cấu hình: tên biến và giá trị không đổi được sang số.
@@ -246,6 +285,15 @@ impl CauHinh {
                 .get("KHK_STATIC_DIR")
                 .filter(|s| !s.is_empty())
                 .map_or_else(thu_muc_tinh_mac_dinh, PathBuf::from),
+            tep_hom_nay: env
+                .get("KHK_HOM_NAY_FILE")
+                .filter(|s| !s.is_empty())
+                .map(PathBuf::from),
+            dong_ho_thu: (env.get("KHK_DEBUG_CLOCK").map(String::as_str) == Some("1")).then(|| {
+                DongHoThu {
+                    mac_dinh: env.get("KHK_TEST_NOW").and_then(|s| doc_gio_thu(s)),
+                }
+            }),
         })
     }
 
