@@ -72,6 +72,7 @@ name = "khk-cli"
 version = "0.1.0"
 dependencies = [
  "khk-lich",
+ "khk-tu-vi",
  "serde",
  "serde_json",
 ]
@@ -81,6 +82,15 @@ name = "khk-lich"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "sha2",
+]
+
+[[package]]
+name = "khk-tu-vi"
+version = "0.1.0"
+dependencies = [
+ "khk-lich",
+ "serde_json",
  "sha2",
 ]
 

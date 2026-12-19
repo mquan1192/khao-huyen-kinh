@@ -10,3 +10,4 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 | 4 | Chữ số không phải ASCII trong ngày giờ (ví dụ `١٩٩٠`) | `strptime` nhận | Từ chối | Không ai nhập; giữ bộ đọc đơn giản |
 | 5 | Năm (`year`) lớn quá 38 chữ số | Báo `YEAR_OUT_OF_RANGE` kèm số | `INPUT_INVALID` | Ngoài phạm vi `i128` |
 | 6 | Thứ tự khóa khi in JSON | Theo thứ tự trong mã | Theo bảng chữ cái | Người dùng API đọc theo khóa; nội dung giống nhau |
+| 7 | Tử Vi (`tu-vi`): JSON đầu vào hỏng (ví dụ `{`, chuỗi rỗng, dấu phẩy thừa) | `INVALID_INPUT`, lời là nguyên văn lỗi của thư viện `json` | `INVALID_INPUT`, lời của Rust | Cùng mã lỗi và cùng các trường `schema`, `ask_user`; lời chỉ để người đọc, như mục 3 |

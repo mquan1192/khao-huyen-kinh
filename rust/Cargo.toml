@@ -3,7 +3,7 @@
 # (rust/tools/golden.py) trước khi bản Python bị gỡ.
 [workspace]
 resolver = "3"
-members = ["crates/khk-lich", "crates/khk-cli"]
+members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-tu-vi"]
 
 [workspace.package]
 version = "0.1.0"
@@ -17,6 +17,7 @@ publish = false
 # Thêm thư viện mới phải hỏi chủ dự án.
 [workspace.dependencies]
 khk-lich = { path = "crates/khk-lich" }
+khk-tu-vi = { path = "crates/khk-tu-vi" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"

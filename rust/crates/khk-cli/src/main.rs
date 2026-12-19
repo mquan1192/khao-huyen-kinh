@@ -10,6 +10,7 @@
 mod am_lich;
 mod lich;
 mod py;
+mod tu_vi;
 
 use std::io::{self, BufRead, Read, Write};
 use std::process::ExitCode;
@@ -64,6 +65,28 @@ fn mon(ten: &str) -> Option<Mon> {
     }
 }
 
+/// Môn có dạng lỗi riêng (thêm trường như `schema`, `ask_user`): nhận chuỗi JSON, `Err` là JSON
+/// lỗi đầy đủ.
+type MonRieng = fn(&str) -> Result<KetQua, KetQua>;
+
+fn mon_rieng(ten: &str) -> Option<MonRieng> {
+    match ten {
+        "tu-vi" => Some(tu_vi::run),
+        _ => None,
+    }
+}
+
+/// Bộ chạy một yêu cầu của môn `ten`; `Err` là JSON lỗi (mã thoát 2).
+type BoChay = Box<dyn Fn(&str) -> Result<KetQua, KetQua>>;
+
+fn bo_chay(ten: &str) -> Option<BoChay> {
+    if let Some(g) = mon_rieng(ten) {
+        return Some(Box::new(g));
+    }
+    let f = mon(ten)?;
+    Some(Box::new(move |s| chay(f, s).map_err(|e| json_loi(&e))))
+}
+
 fn chay(f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
     let raw: Value = serde_json::from_str(dau_vao).map_err(|e| CliError::input(e.to_string()))?;
     let Value::Object(obj) = raw else {
@@ -72,7 +95,7 @@ fn chay(f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
     f(&obj)
 }
 
-fn json_loi(e: &CliError) -> Value {
+pub(crate) fn json_loi(e: &CliError) -> Value {
     serde_json::to_value(Fail {
         ok: false,
         error: e,
@@ -92,7 +115,7 @@ fn huong_dan() -> ExitCode {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let Some(f) = args.first().and_then(|m| mon(m)) else {
+    let Some(f) = args.first().and_then(|m| bo_chay(m)) else {
         return huong_dan();
     };
     let mut out = io::stdout().lock();
@@ -102,7 +125,7 @@ fn main() -> ExitCode {
                 let Ok(dong) = dong else {
                     return ExitCode::from(1);
                 };
-                let v = chay(f, &dong).unwrap_or_else(|e| json_loi(&e));
+                let v = f(&dong).unwrap_or_else(|v| v);
                 if writeln!(out, "{v}").is_err() {
                     return ExitCode::from(1);
                 }
@@ -120,11 +143,11 @@ fn main() -> ExitCode {
                 std::fs::read_to_string(nguon)
             };
             let (v, ma) = match dau_vao
-                .map_err(|e| CliError::input(e.to_string()))
-                .and_then(|s| chay(f, &s))
+                .map_err(|e| json_loi(&CliError::input(e.to_string())))
+                .and_then(|s| f(&s))
             {
                 Ok(v) => (v, 0),
-                Err(e) => (json_loi(&e), 2),
+                Err(v) => (v, 2),
             };
             let text = serde_json::to_string_pretty(&v).unwrap_or_default();
             if writeln!(out, "{text}").is_err() {

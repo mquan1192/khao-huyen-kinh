@@ -29,6 +29,9 @@ sys.path.insert(0, str(HERE))
 from ca_mau import CA_MAU  # noqa: E402
 
 CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli")}
+CLI_PYTHON["tu-vi"] = ("skills/khk-tu-vi/scripts", "tuvi_cli")
+# Mã lỗi CLI Python báo khi JSON đầu vào hỏng (mặc định INPUT_INVALID).
+MA_JSON_HONG = {"tu-vi": "INVALID_INPUT"}
 
 
 def _am_lich_py():
@@ -116,6 +119,15 @@ def _json_chuan(dong: str) -> bool:
     return True
 
 
+def _json_hong(dong: str) -> bool:
+    """Python cũng không đọc được dòng này (JSON hỏng)."""
+    try:
+        json.loads(dong)
+    except ValueError:
+        return True
+    return False
+
+
 def so_sanh(py: object, rs: object) -> list[str]:
     if isinstance(py, dict) and isinstance(rs, dict) and py.get("ok") is False and rs.get("ok") is False:
         if py["error"]["code"] == rs["error"]["code"] == "INPUT_INVALID":
@@ -160,8 +172,13 @@ def main() -> int:
             bao_cao.append(f"ca {i}: Python sập ({sap}), Rust trả {json.dumps(r, ensure_ascii=False)[:200]}\n  vào: {vao}")
             continue
         khac = so_sanh(p, r)
-        if khac and not _json_chuan(vao) and r.get("ok") is False and r["error"]["code"] == "INPUT_INVALID":
+        ma_hong = ("INPUT_INVALID", MA_JSON_HONG.get(a.mon, "INPUT_INVALID"))
+        if khac and not _json_chuan(vao) and r.get("ok") is False and r["error"]["code"] in ma_hong:
             so_da_biet += 1  # KHAC_BIET.md mục 1: JSON có NaN / Infinity
+            continue
+        if khac and _json_hong(vao) and p.get("ok") is False and r.get("ok") is False \
+                and p["error"]["code"] == r["error"]["code"] == ma_hong[1]:
+            so_da_biet += 1  # KHAC_BIET.md mục 7: lời báo JSON hỏng của môn tự báo mã riêng
             continue
         if khac:
             bao_cao.append(f"ca {i}: {len(khac)} chỗ khác\n  vào: {vao}\n  " + "\n  ".join(khac[:10]))
