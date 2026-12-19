@@ -31,7 +31,8 @@ from ca_mau import CA_MAU  # noqa: E402
 CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
               "luc-hao": ("skills/khk-luc-hao/scripts", "luc_hao_cli"),
               "mai-hoa": ("skills/khk-mai-hoa/scripts", "mai_hoa_cli"),
-              "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli")}
+              "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli"),
+              "tu-vi": ("skills/khk-tu-vi/scripts", "tuvi_cli")}
 
 
 def _am_lich_py():
@@ -171,7 +172,7 @@ def main() -> int:
         khac = so_sanh(p, r)
         if khac and not _json_chuan(vao) and r.get("ok") is False \
                 and r["error"]["code"] in ("INPUT_INVALID", "INVALID_INPUT"):
-            so_da_biet += 1  # KHAC_BIET.md mục 1: JSON có NaN / Infinity
+            so_da_biet += 1  # KHAC_BIET.md mục 1, 9, 10, 11: JSON có NaN / Infinity hoặc hỏng
             continue
         if khac:
             bao_cao.append(f"ca {i}: {len(khac)} chỗ khác\n  vào: {vao}\n  " + "\n  ".join(khac[:10]))

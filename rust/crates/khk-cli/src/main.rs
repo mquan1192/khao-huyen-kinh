@@ -14,6 +14,7 @@ mod lich;
 mod luc_hao;
 mod mai_hoa;
 mod py;
+mod tu_vi;
 
 use std::io::{self, BufRead, Read, Write};
 use std::process::ExitCode;
@@ -76,6 +77,7 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
     match ten {
         "luc-hao" => Some(luc_hao::run_tho),
         "mai-hoa" => Some(mai_hoa::run_tho),
+        "tu-vi" => Some(tu_vi_tho),
         _ => None,
     }
 }
@@ -111,7 +113,15 @@ fn chay_dong(ten: &str, f: Chay, dau_vao: Result<&str, String>) -> Result<KetQua
     }
 }
 
-fn json_loi(e: &CliError) -> Value {
+/// Tử Vi trả lỗi có vỏ riêng (`schema`, `ask_user`); không đọc được tệp vào thì báo `INPUT_INVALID`.
+fn tu_vi_tho(dau_vao: Result<&str, String>) -> Value {
+    match dau_vao {
+        Ok(s) => tu_vi::run(s).unwrap_or_else(|v| v),
+        Err(e) => json_loi(&CliError::input(e)),
+    }
+}
+
+pub(crate) fn json_loi(e: &CliError) -> Value {
     serde_json::to_value(Fail {
         ok: false,
         error: e,
