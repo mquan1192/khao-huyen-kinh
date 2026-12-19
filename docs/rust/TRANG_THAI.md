@@ -1,0 +1,40 @@
+# Tiến độ chuyển KHK sang Rust
+
+Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Deploy chờ duyệt một lượt cuối.
+
+| Chặng | Phần | Trạng thái | Bộ ca mẫu | PR |
+|---|---|---|---|---|
+| R0 | Skill Rust, kế hoạch | Xong |  | #156 |
+| R1 | Workspace `rust/`, lệnh `khk`, `golden.py`, CI `rust.yml` | Xong |  | #157 |
+| R2 | Lịch (`khk-lich`, `khk lich`) | Xong | 4.187 ca: 4.186 khớp, 1 khác biệt đã biết | #157 |
+| R2 | Bát Tự | Chưa | | |
+| R2 | Tử Vi | Chưa | | |
+| R2 | Lục Hào, Mai Hoa | Chưa | | |
+| R2 | Trạch Nhật | Chưa | | |
+| R2 | Tam Thức | Chưa | | |
+| R2 | Sổ vận mệnh | Chưa | | |
+| R2 | Phong thủy, văn khấn, thẻ cổ thư | Chưa | | |
+| R3 | Máy chủ `khk-web` | Chưa | | |
+| R4 | Mockup, giao diện mới | Chưa | | |
+| R5 | Phát hành, gỡ bản Python, prompt deploy | Chưa | | |
+
+## Số đo
+
+Trong container, 19/12/2026, bản build release:
+
+| Phép đo | Python | Rust |
+|---|---|---|
+| Một lệnh `lich pillars` (chạy tiến trình mới, trung bình 20 lần) | 81 ms | 1,7 ms |
+| 4.187 ca `lich` trong một tiến trình |  | 0,10 s (khoảng 24 µs mỗi ca) |
+
+## Cách chạy
+
+```bash
+cd rust
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo build --release -p khk-cli
+cd ..
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B rust/tools/golden.py lich
+```
