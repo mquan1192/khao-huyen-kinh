@@ -174,7 +174,9 @@ jobs:
       # thêm tính năng test-hooks. Bản này không được đóng gói.
       - name: Golden web (musl khk-web with test-hooks vs web/server.py)
         run: |
-          cargo build --release --locked --target "$TARGET" -p khk-web --features test-hooks --manifest-path rust/Cargo.toml
+          # Chạy trong rust/ để rustup đọc rust/rust-toolchain.toml (1.100.1 có đích musl);
+          # --manifest-path từ gốc repo sẽ dùng toolchain mặc định của runner, không có musl.
+          (cd rust && cargo build --release --locked --target "$TARGET" -p khk-web --features test-hooks)
           python3 -I -B rust/tools/golden_web.py --khk-web "rust/target/$TARGET/release/khk-web"
 
       - name: artifact/ untouched

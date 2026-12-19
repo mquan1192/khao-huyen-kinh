@@ -65,7 +65,7 @@ jobs:
         working-directory: .
         run: |
           # Đồng hồ thử chỉ có trong bản build với tính năng test-hooks (bản phát hành không có).
-          cargo build --release --locked -p khk-web --features test-hooks --manifest-path rust/Cargo.toml
+          (cd rust && cargo build --release --locked -p khk-web --features test-hooks)
           python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web
       - name: artifact/ không bị ghi
         working-directory: .
