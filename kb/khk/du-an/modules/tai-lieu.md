@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 20 · Dấu nguồn: `4de3ec25168a` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 20 · Dấu nguồn: `117eaadd56ab` · State: current
 
 ## README (`README.md`)
 
@@ -23,19 +23,19 @@
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
 - Tóm tắt (`docs/DOI_CHIEU_SACH.md:11`)
-- Bát Tự (`docs/DOI_CHIEU_SACH.md:61`)
-- Tử Vi (`docs/DOI_CHIEU_SACH.md:392`)
-- Lục Hào (`docs/DOI_CHIEU_SACH.md:420`)
-- Chọn ngày (`docs/DOI_CHIEU_SACH.md:487`)
-- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:596`)
-- Thái Ất (`docs/DOI_CHIEU_SACH.md:750`)
-- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:794`)
-- Hướng nhà (`docs/DOI_CHIEU_SACH.md:830`)
-- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:876`)
-- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:911`)
-- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:918`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:924`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:937`)
+- Bát Tự (`docs/DOI_CHIEU_SACH.md:63`)
+- Tử Vi (`docs/DOI_CHIEU_SACH.md:410`)
+- Lục Hào (`docs/DOI_CHIEU_SACH.md:438`)
+- Chọn ngày (`docs/DOI_CHIEU_SACH.md:506`)
+- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:625`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:779`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:823`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:859`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:947`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:987`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:994`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1000`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1013`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 

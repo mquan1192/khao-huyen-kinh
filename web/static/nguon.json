@@ -30,6 +30,10 @@
    "ten": "Kỳ Môn"
   },
   {
+   "key": "luc_nham",
+   "ten": "Lục Nhâm"
+  },
+  {
    "key": "thai_at",
    "ten": "Thái Ất"
   },
@@ -51,11 +55,11 @@
   "bo": 102,
   "toan_bo": 80,
   "mot_phan": 22,
-  "chua_doc": 34,
+  "chua_doc": 38,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 45
+  "diem": 47
  },
  "sach": [
   {
@@ -377,6 +381,39 @@
    }
   },
   {
+   "han": "選擇紀要",
+   "vi": "Tuyển Trạch Kỷ Yếu (Triều Tiên)",
+   "mon": "trach_nhat",
+   "soan": "Triều Tiên Nam Bính Cát (南秉吉), năm 1867",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/選擇紀要",
+   "noi": "ws",
+   "doc": null
+  },
+  {
+   "han": "選擇要略",
+   "vi": "Tuyển Trạch Yếu Lược (Triều Tiên)",
+   "mon": "trach_nhat",
+   "soan": "Triều Tiên Lý Thuần Chi (李純之), thời Thế Tông (thế kỷ 15)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/選擇要略",
+   "noi": "ws",
+   "doc": null
+  },
+  {
+   "han": "董公選擇日要覽",
+   "vi": "Đổng Công Tuyển Trạch Nhật Yếu Lãm",
+   "mon": "trach_nhat",
+   "soan": "Đề Đổng Đức Chương (董德彰, hiệu Ngân Phong); không rõ đời",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/董公選擇日要覽",
+   "noi": "ws",
+   "doc": null
+  },
+  {
    "han": "日書",
    "vi": "Nhật Thư (thẻ tre Thụy Hổ Địa)",
    "mon": "trach_nhat",
@@ -475,9 +512,9 @@
    "mon": "phong_thuy",
    "soan": "Đề Nhược Quán đạo nhân (箬冠道人)",
    "lop": "so",
-   "ban": "chua_tim_duoc",
-   "url": null,
-   "noi": null,
+   "ban": "co",
+   "url": "https://archive.org/details/20260507_20260507_0702",
+   "noi": "khac",
    "doc": null
   },
   {
@@ -1037,6 +1074,17 @@
     "chu": 344912,
     "phieu": 2516
    }
+  },
+  {
+   "han": "六壬大全",
+   "vi": "Lục Nhâm Đại Toàn",
+   "mon": "luc_nham",
+   "soan": "Không ghi người soạn; bản Minh do Quách Tái Lai (郭載騋) hiệu, chép vào Tứ khố toàn thư",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/六壬大全_(四庫全書本)",
+   "noi": "ws",
+   "doc": null
   },
   {
    "han": "太乙金鏡式經",

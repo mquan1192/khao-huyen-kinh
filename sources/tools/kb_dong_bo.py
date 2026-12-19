@@ -42,7 +42,7 @@ SKIP_DIRS = {"__pycache__", ".pytest_cache", "node_modules"}
 
 MON_TEN = {
     "bat_tu": "Bát Tự", "tu_vi": "Tử Vi", "luc_hao": "Lục Hào", "mai_hoa": "Mai Hoa", "trach_nhat": "Trạch Nhật",
-    "ky_mon": "Kỳ Môn", "thai_at": "Thái Ất", "that_chinh": "Thất Chính", "phong_thuy": "Phong thủy",
+    "ky_mon": "Kỳ Môn", "luc_nham": "Lục Nhâm", "thai_at": "Thái Ất", "that_chinh": "Thất Chính", "phong_thuy": "Phong thủy",
     "kinh_su": "Kinh sử", "nen_tang": "Sách nền",
 }
 SKILL_MON = {
