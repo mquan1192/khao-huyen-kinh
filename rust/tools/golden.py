@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE))
 from ca_mau import CA_MAU  # noqa: E402
 
 CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli")}
+CLI_PYTHON["tam-thuc"] = ("skills/khk-tam-thuc/scripts", "tam_thuc_cli")
 
 
 def _am_lich_py():
@@ -116,6 +117,21 @@ def _json_chuan(dong: str) -> bool:
     return True
 
 
+def _json_hong(dong: str) -> bool:
+    """Python cũng không đọc được dòng này (CLI có `schema` báo `INVALID_INPUT` kèm lời của thư viện)."""
+    try:
+        json.loads(dong)
+    except ValueError:
+        return True
+    return False
+
+
+def _bo_loi_bao(kq: object) -> object:
+    if isinstance(kq, dict) and isinstance(kq.get("error"), dict):
+        return {**kq, "error": {k: v for k, v in kq["error"].items() if k != "message"}}
+    return kq
+
+
 def so_sanh(py: object, rs: object) -> list[str]:
     if isinstance(py, dict) and isinstance(rs, dict) and py.get("ok") is False and rs.get("ok") is False:
         if py["error"]["code"] == rs["error"]["code"] == "INPUT_INVALID":
@@ -160,6 +176,8 @@ def main() -> int:
             bao_cao.append(f"ca {i}: Python sập ({sap}), Rust trả {json.dumps(r, ensure_ascii=False)[:200]}\n  vào: {vao}")
             continue
         khac = so_sanh(p, r)
+        if khac and _json_hong(vao) and _bo_loi_bao(p) == _bo_loi_bao(r):
+            khac = []  # KHAC_BIET.md mục 3: JSON hỏng, lời báo là nguyên văn lỗi của thư viện JSON
         if khac and not _json_chuan(vao) and r.get("ok") is False and r["error"]["code"] == "INPUT_INVALID":
             so_da_biet += 1  # KHAC_BIET.md mục 1: JSON có NaN / Infinity
             continue

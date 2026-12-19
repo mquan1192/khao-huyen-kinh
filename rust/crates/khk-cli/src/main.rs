@@ -10,6 +10,7 @@
 mod am_lich;
 mod lich;
 mod py;
+mod tam_thuc;
 
 use std::io::{self, BufRead, Read, Write};
 use std::process::ExitCode;
@@ -64,6 +65,20 @@ fn mon(ten: &str) -> Option<Mon> {
     }
 }
 
+/// Môn mà bản Python tự gói mọi lỗi, kể cả JSON hỏng hay gốc không phải object, thành
+/// `{"ok": false, "schema", "error", "ask_user"}`: nhận nguyên văn đầu vào (hoặc lỗi đọc tệp).
+type MonVo = fn(Result<&str, String>) -> KetQua;
+
+/// Hàm xử lý một yêu cầu đã chọn theo môn.
+type XuLy = Box<dyn Fn(Result<&str, String>) -> Value>;
+
+fn mon_vo(ten: &str) -> Option<MonVo> {
+    match ten {
+        "tam-thuc" => Some(tam_thuc::chay),
+        _ => None,
+    }
+}
+
 fn chay(f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
     let raw: Value = serde_json::from_str(dau_vao).map_err(|e| CliError::input(e.to_string()))?;
     let Value::Object(obj) = raw else {
@@ -92,7 +107,16 @@ fn huong_dan() -> ExitCode {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let Some(f) = args.first().and_then(|m| mon(m)) else {
+    let ten = args.first().map_or("", String::as_str);
+    let xu_ly: XuLy = if let Some(g) = mon_vo(ten) {
+        Box::new(g)
+    } else if let Some(f) = mon(ten) {
+        Box::new(move |s: Result<&str, String>| {
+            s.map_err(CliError::input)
+                .and_then(|s| chay(f, s))
+                .unwrap_or_else(|e| json_loi(&e))
+        })
+    } else {
         return huong_dan();
     };
     let mut out = io::stdout().lock();
@@ -102,7 +126,7 @@ fn main() -> ExitCode {
                 let Ok(dong) = dong else {
                     return ExitCode::from(1);
                 };
-                let v = chay(f, &dong).unwrap_or_else(|e| json_loi(&e));
+                let v = xu_ly(Ok(&dong));
                 if writeln!(out, "{v}").is_err() {
                     return ExitCode::from(1);
                 }
@@ -119,12 +143,11 @@ fn main() -> ExitCode {
             } else {
                 std::fs::read_to_string(nguon)
             };
-            let (v, ma) = match dau_vao
-                .map_err(|e| CliError::input(e.to_string()))
-                .and_then(|s| chay(f, &s))
-            {
-                Ok(v) => (v, 0),
-                Err(e) => (json_loi(&e), 2),
+            let v = xu_ly(dau_vao.as_deref().map_err(ToString::to_string));
+            let ma = if v.get("ok") == Some(&Value::Bool(false)) {
+                2
+            } else {
+                0
             };
             let text = serde_json::to_string_pretty(&v).unwrap_or_default();
             if writeln!(out, "{text}").is_err() {
