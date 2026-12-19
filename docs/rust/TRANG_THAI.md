@@ -16,8 +16,8 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R2 | Sổ vận mệnh (`khk-van-menh`, `khk van-menh`, JSON và Markdown) | Xong | JSON 2.358 ca: 2.357 khớp; Markdown 907 ca: 906 khớp; mỗi loại 1 khác biệt đã biết | #162 |
 | R2 | Phong thủy, văn khấn, thẻ cổ thư (`khk-tri-thuc`) | Xong | Phong thủy 3.364 ca: 3.362 khớp, 2 khác biệt đã biết; văn khấn 1.831 ca: 1.830 khớp, 1 khác biệt đã biết; thẻ 277 ca: khớp hết | #162 |
 | R2 | Bản chữ Lục Hào, Mai Hoa (`--format text`) | Xong | Lục Hào 6.527 ca, Mai Hoa 4.207 ca: khớp như bản JSON | #162 |
-| R3 | Máy chủ `khk-web` | Chưa | | |
-| R4 | Mockup, giao diện mới | Chưa | | |
+| R3 | Máy chủ `khk-web` (axum, mọi đường dẫn của `web/server.py`, phòng vệ, bộ đệm) | Xong | `golden_web.py`, 7 hồ sơ: 2.068 yêu cầu, 2.044 khớp, 24 khác biệt đã biết (KHAC_BIET mục 18–27) | #163 |
+| R4 | Mockup, giao diện mới | Đang làm | 3 mockup chờ chủ dự án chọn | |
 | R5 | Phát hành, gỡ bản Python, prompt deploy | Chưa | | |
 
 ## Số đo
@@ -48,3 +48,17 @@ cargo build --release -p khk-cli
 cd ..
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B rust/tools/golden.py lich
 ```
+
+## Số đo máy chủ web
+
+Trong container, 19/12/2026, 100 đến 200 yêu cầu nối tiếp, `KHK_RESULT_CACHE=0`, p50 / p95:
+
+| Yêu cầu | `web/server.py` | `khk-web` |
+|---|---|---|
+| GET /api/health (kết nối mới) | 0,57 / 0,78 ms | 0,16 / 0,20 ms |
+| POST /api/bat-tu | 136 / 160 ms | 0,94 / 1,11 ms |
+| POST /api/xem-ngay (2 người, 46 ngày) | 481,3 / 575,6 ms | 3,89 / 5,05 ms |
+| POST /api/lich-thang (mỗi lần một tháng khác) | 340,1 / 375,9 ms | 6,21 / 8,15 ms |
+
+Tệp chạy `khk-web` bản release: 4.651.712 byte.
+
