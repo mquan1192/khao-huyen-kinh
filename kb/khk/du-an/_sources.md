@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 257 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -23,8 +23,9 @@ Tổng 256 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
-| `docs/rust/KHAC_BIET.md` | 9852 | `097daed87888` | `modules/tai-lieu.md` | current |
-| `docs/rust/TRANG_THAI.md` | 4470 | `b2c5bf77bdde` | `modules/tai-lieu.md` | current |
+| `docs/rust/KHAC_BIET.md` | 9903 | `80db2d76372b` | `modules/tai-lieu.md` | current |
+| `docs/rust/PHAT_HANH.md` | 10883 | `0fb77167dd2c` | `modules/tai-lieu.md` | current |
+| `docs/rust/TRANG_THAI.md` | 4764 | `04280251d639` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 10067 | `f0c72f023cb9` | `modules/phong-thuy.md` | current |
