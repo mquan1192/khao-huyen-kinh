@@ -28,7 +28,8 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from ca_mau import CA_MAU  # noqa: E402
 
-CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli")}
+CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
+              "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli")}
 
 
 def _py_runner(mon: str):

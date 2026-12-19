@@ -7,6 +7,7 @@
 //!
 //! Lỗi trả `{"ok": false, "error": {"code", "message"}}`, không đoán thay người dùng.
 
+mod bat_tu;
 mod lich;
 mod py;
 
@@ -58,14 +59,25 @@ type Mon = fn(&Map<String, Value>) -> Result<KetQua, CliError>;
 fn mon(ten: &str) -> Option<Mon> {
     match ten {
         "lich" => Some(lich::run),
+        "bat-tu" => Some(bat_tu::run),
         _ => None,
     }
 }
 
-fn chay(f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
+/// Câu trả lời riêng của môn khi JSON gốc đọc được nhưng không phải object (bản Python của
+/// môn đó trả lỗi có vỏ `schema`, `ask_user` thay vì sập).
+fn goc_khong_phai_object(ten: &str) -> Option<KetQua> {
+    match ten {
+        "bat-tu" => Some(bat_tu::khong_phai_object()),
+        _ => None,
+    }
+}
+
+fn chay(ten: &str, f: Mon, dau_vao: &str) -> Result<KetQua, CliError> {
     let raw: Value = serde_json::from_str(dau_vao).map_err(|e| CliError::input(e.to_string()))?;
     let Value::Object(obj) = raw else {
-        return Err(CliError::input("JSON đầu vào phải là object"));
+        return goc_khong_phai_object(ten)
+            .ok_or_else(|| CliError::input("JSON đầu vào phải là object"));
     };
     f(&obj)
 }
@@ -83,7 +95,7 @@ fn huong_dan() -> ExitCode {
     // Không ghi được ra stderr thì cũng không còn cách báo nào khác.
     let _ = writeln!(
         err,
-        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich"
+        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, bat-tu"
     );
     ExitCode::from(64)
 }
@@ -100,7 +112,7 @@ fn main() -> ExitCode {
                 let Ok(dong) = dong else {
                     return ExitCode::from(1);
                 };
-                let v = chay(f, &dong).unwrap_or_else(|e| json_loi(&e));
+                let v = chay(&args[0], f, &dong).unwrap_or_else(|e| json_loi(&e));
                 if writeln!(out, "{v}").is_err() {
                     return ExitCode::from(1);
                 }
@@ -119,9 +131,17 @@ fn main() -> ExitCode {
             };
             let (v, ma) = match dau_vao
                 .map_err(|e| CliError::input(e.to_string()))
-                .and_then(|s| chay(f, &s))
+                .and_then(|s| chay(&args[0], f, &s))
             {
-                Ok(v) => (v, 0),
+                // Môn có vỏ lỗi riêng (schema, ask_user) trả `ok: false` qua nhánh `Ok`.
+                Ok(v) => {
+                    let ma = if v.get("ok") == Some(&Value::Bool(false)) {
+                        2
+                    } else {
+                        0
+                    };
+                    (v, ma)
+                }
                 Err(e) => (json_loi(&e), 2),
             };
             let text = serde_json::to_string_pretty(&v).unwrap_or_default();

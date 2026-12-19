@@ -50,7 +50,7 @@ jobs:
         working-directory: .
         run: |
           pip install --quiet pyyaml
-          for mon in lich; do
+          for mon in lich bat-tu; do
             python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
           done
       - name: artifact/ không bị ghi
