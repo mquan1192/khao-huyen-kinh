@@ -230,6 +230,78 @@ pub(crate) fn tinh_tu_tru(
     })
 }
 
+/// Chuỗi hiển thị của một trường JSON trong f-string của Python (`{r['x']['y']}`).
+pub(crate) fn chu(v: &Value) -> String {
+    str_py(v)
+}
+
+/// Danh sách JSON thành danh sách chuỗi hiển thị (rỗng nếu không phải mảng).
+pub(crate) fn ds_chu(v: &Value) -> Vec<String> {
+    v.as_array()
+        .map_or_else(Vec::new, |a| a.iter().map(chu).collect())
+}
+
+/// `f"{s:<n}"` của Python: đệm phải theo số điểm mã.
+pub(crate) fn dem_phai(s: &str, n: usize) -> String {
+    let dai = s.chars().count();
+    format!("{s}{}", " ".repeat(n.saturating_sub(dai)))
+}
+
+/// Bản chữ của kết quả lỗi (`ok` sai): `Lỗi MÃ: lời` rồi mỗi câu hỏi lại một dòng `- ...`.
+pub(crate) fn chu_loi(r: &Value) -> String {
+    let mut out = format!(
+        "Lỗi {}: {}\n",
+        chu(&r["error"]["code"]),
+        chu(&r["error"]["message"])
+    );
+    if let Some(ds) = r.get("ask_user").and_then(Value::as_array) {
+        for q in ds {
+            let _ = writeln!(out, "- {}", chu(q));
+        }
+    }
+    out
+}
+
+/// `note_text` của `khk_dich.py`: bỏ mã `^[A-Z][A-Z0-9_]{2,}: ` ở đầu ghi chú.
+pub(crate) fn noi_dung_ghi_chu(w: &str) -> &str {
+    let b = w.as_bytes();
+    if !b.first().is_some_and(u8::is_ascii_uppercase) {
+        return w;
+    }
+    let mut i = 1;
+    while i < b.len() && (b[i].is_ascii_uppercase() || b[i].is_ascii_digit() || b[i] == b'_') {
+        i += 1;
+    }
+    if i >= 3 && w[i..].starts_with(": ") {
+        &w[i + 2..]
+    } else {
+        w
+    }
+}
+
+/// Các dòng `Ghi chú: ...` của `warnings`, mỗi dòng kết bằng `\n`.
+pub(crate) fn dong_ghi_chu(r: &Value) -> String {
+    let mut out = String::new();
+    if let Some(ws) = r["warnings"].as_array() {
+        for w in ws {
+            let _ = writeln!(out, "Ghi chú: {}", noi_dung_ghi_chu(&chu(w)));
+        }
+    }
+    out
+}
+
+/// Mã hành trong JSON sang tên Việt (`ELEMENT_VI`).
+pub(crate) fn hanh_vi(ma: &str) -> &str {
+    match ma {
+        "WOOD" => "Mộc",
+        "FIRE" => "Hỏa",
+        "EARTH" => "Thổ",
+        "METAL" => "Kim",
+        "WATER" => "Thủy",
+        x => x,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::json;

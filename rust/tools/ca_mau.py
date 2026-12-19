@@ -568,6 +568,9 @@ def mai_hoa() -> list[dict | str]:
 
 CA_MAU["luc-hao"] = luc_hao
 CA_MAU["mai-hoa"] = mai_hoa
+# Bản chữ (`--format text`) dùng lại đúng bộ ca của bản JSON.
+CA_MAU["luc-hao-text"] = luc_hao
+CA_MAU["mai-hoa-text"] = mai_hoa
 
 
 def bat_tu() -> list[dict | str]:

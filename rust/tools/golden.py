@@ -90,6 +90,75 @@ def _py_runner(mon: str):
     return chay
 
 
+def _py_runner_chu(mon: str):
+    """Chạy CLI Python với `--format text` trong tiến trình: trả (stdout, mã thoát) hoặc (None, tên lỗi)."""
+    thu_muc, ten = CLI_PYTHON[mon]
+    sys.path.insert(0, str(REPO / thu_muc))
+    mod = importlib.import_module(ten)
+
+    def chay(dong: str) -> tuple[tuple[str, int] | None, str | None]:
+        out = io.StringIO()
+        cu = sys.stdin
+        sys.stdin = io.StringIO(dong)
+        try:
+            with contextlib.redirect_stdout(out):
+                ma = mod.main(["--input", "-", "--format", "text"])
+        except Exception as e:  # Python sập
+            return None, type(e).__name__
+        finally:
+            sys.stdin = cu
+        return (out.getvalue(), ma), None
+
+    return chay
+
+
+_LOI_THU_VIEN = "Lỗi INVALID_INPUT: "
+
+
+def _chu_khop(py: tuple[str, int], rs: tuple[str, int]) -> bool:
+    """Khớp từng byte; riêng lời báo của thư viện JSON / Python trong lỗi INVALID_INPUT được phép khác."""
+    if py == rs:
+        return True
+    return py[1] == rs[1] == 2 and py[0].startswith(_LOI_THU_VIEN) and rs[0].startswith(_LOI_THU_VIEN) \
+        and "input phải là JSON object" not in py[0] + rs[0]
+
+
+def _chay_chu(a: argparse.Namespace, mon: str) -> int:
+    dong = [c if isinstance(c, str) else json.dumps(c, ensure_ascii=False) for c in CA_MAU[a.mon]()]
+    chay_py = _py_runner_chu(mon)
+    so_khop = so_sap = so_da_biet = 0
+    bao_cao: list[str] = []
+    for i, vao in enumerate(dong):
+        p, sap = chay_py(vao)
+        r = subprocess.run([a.khk, mon, "--input", "-", "--format", "text"], input=vao.encode("utf-8"),
+                           capture_output=True, check=False)
+        rs = (r.stdout.decode("utf-8"), r.returncode)
+        if sap is not None:
+            so_sap += 1
+            if rs[1] == 2 and rs[0].startswith("Lỗi INPUT_INVALID: "):
+                so_khop += 1
+            else:
+                bao_cao.append(f"ca {i}: Python sập ({sap}), Rust trả {rs!r:.200}\n  vào: {vao}")
+            continue
+        assert p is not None
+        if p == rs:
+            so_khop += 1
+        elif _chu_khop(p, rs):
+            so_khop += 1  # chỉ lời báo của thư viện khác (KHAC_BIET.md mục 3)
+        elif not _json_chuan(vao) and rs[1] == 2 and rs[0].startswith(("Lỗi INVALID_INPUT: ", "Lỗi INPUT_INVALID: ")):
+            so_da_biet += 1
+        else:
+            bao_cao.append(f"ca {i}: chữ khác\n  vào: {vao}\n  Python: {p!r:.300}\n  Rust:   {rs!r:.300}")
+    tong = len(dong)
+    print(f"golden {a.mon}: {so_khop}/{tong} khớp, {so_da_biet} khác biệt đã biết, {len(bao_cao)} ca khác"
+          f" (trong đó {so_sap} ca bản Python sập, Rust phải trả INPUT_INVALID)")
+    for b in bao_cao[:5]:
+        print(b)
+    if a.report:
+        Path(a.report).write_text("\n".join(bao_cao) + "\n", encoding="utf-8")
+    return 1 if bao_cao else 0
+
+
 def _cung_kieu(a: object, b: object, duong: str, khac: list[str]) -> None:
     if type(a) is not type(b):
         khac.append(f"{duong}: kiểu {type(a).__name__} ≠ {type(b).__name__} ({a!r} ≠ {b!r})")
@@ -161,6 +230,8 @@ def main() -> int:
         print(f"không thấy {a.khk}; chạy `cargo build --release` trong rust/", file=sys.stderr)
         return 2
 
+    if a.mon.endswith("-text"):
+        return _chay_chu(a, a.mon.removesuffix("-text"))
     dong = [c if isinstance(c, str) else json.dumps(c, ensure_ascii=False) for c in CA_MAU[a.mon]()]
     rs = subprocess.run([a.khk, a.mon, "--jsonl"], input="\n".join(dong) + "\n", capture_output=True,
                         text=True, check=False)
