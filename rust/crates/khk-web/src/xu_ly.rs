@@ -14,9 +14,10 @@ use axum::response::Response;
 use serde_json::{Value, json};
 use tokio::sync::Semaphore;
 
-use crate::api::{self, ApiError, CLI_FAILED_MESSAGE, MAX_INPUT_BYTES};
+use crate::api::{self, ApiError, CLI_FAILED_MESSAGE, Loi, MAX_INPUT_BYTES};
 use crate::bo_dem::BoDem;
-use crate::cau_hinh::{CauHinh, strip_py};
+use crate::cau_hinh::{CauHinh, doc_gio_thu, strip_py};
+use crate::ghep::{self, Chay, hom_nay, lich_ngay};
 use crate::ket_noi::KetNoi;
 use crate::phong_ve::{GioiHan, KhoaChung, KhoaSaiMa, ip_key};
 use crate::tinh::{self, TepTinh};
@@ -41,6 +42,8 @@ pub struct May {
     gioi_han_chung: GioiHan,
     bo_dem: BoDem,
     tep: TepTinh,
+    ghep: ghep::BoNho,
+    hom_nay: hom_nay::BoNho,
 }
 
 impl May {
@@ -58,6 +61,8 @@ impl May {
             gioi_han_chung: GioiHan::new(cfg.phep_tinh_chung_moi_phut),
             bo_dem: BoDem::new(cfg.bo_dem, cfg.bo_dem_giay),
             tep: TepTinh::default(),
+            ghep: ghep::BoNho::default(),
+            hom_nay: hom_nay::BoNho::new(cfg.tep_hom_nay.clone()),
             cfg,
         }
     }
@@ -154,20 +159,42 @@ fn bang_nhau(a: &[u8], b: &[u8]) -> bool {
     khac == 0
 }
 
-/// Lỗi trong lúc xử lý: lỗi API có mã, hoặc lỗi nội bộ (chỉ ghi tên vào log).
-enum Loi {
-    Api(ApiError),
-    NoiBo(&'static str),
+/// Micro giây UTC kể từ 1970 của đồng hồ máy.
+fn gio_he_thong() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| i64::try_from(d.as_micros()).unwrap_or(i64::MAX))
 }
 
-impl From<ApiError> for Loi {
-    fn from(e: ApiError) -> Self {
-        Self::Api(e)
-    }
+/// Chạy một phép tính chặn (đọc bảng, tính lịch) trên luồng riêng.
+async fn chan<T: Send + 'static>(
+    f: impl FnOnce() -> Result<T, Loi> + Send + 'static,
+) -> Result<T, Loi> {
+    tokio::task::spawn_blocking(f)
+        .await
+        .map_err(|_| Loi::NoiBo("RuntimeError"))?
 }
+
+/// Phép tính của một yêu cầu `POST`: một môn hoặc một API ghép.
+enum PhepTinh {
+    Mon {
+        key: &'static str,
+        fmt: String,
+        payload: Value,
+        van_ban: String,
+    },
+    Ghep {
+        key: String,
+        payload: Value,
+        hom_nay: khk_lich::thoi_gian::Ngay,
+    },
+}
+
+const US_PER_HOUR: i64 = 3_600_000_000;
 
 struct YeuCau<'a> {
     may: &'a May,
+    may_arc: Arc<May>,
     method: Method,
     duong_dan: String,
     query: String,
@@ -213,7 +240,7 @@ fn hv(s: &str) -> HeaderValue {
 }
 
 impl<'a> YeuCau<'a> {
-    fn new(may: &'a May, parts: &'a Parts, ket_noi: &'a KetNoi) -> Self {
+    fn new(may: &'a Arc<May>, parts: &'a Parts, ket_noi: &'a KetNoi) -> Self {
         let mut duong_dan = parts.uri.path().to_owned();
         // gh-87389 của Python: đường dẫn bắt đầu bằng `//` được rút về một `/`.
         if parts.uri.scheme().is_none() && duong_dan.starts_with("//") {
@@ -221,6 +248,7 @@ impl<'a> YeuCau<'a> {
         }
         Self {
             may,
+            may_arc: Arc::clone(may),
             method: parts.method.clone(),
             duong_dan,
             query: parts.uri.query().unwrap_or("").to_owned(),
@@ -237,6 +265,24 @@ impl<'a> YeuCau<'a> {
 
     fn cfg(&self) -> &CauHinh {
         &self.may.cfg
+    }
+
+    /// "Bây giờ" (micro giây UTC): đồng hồ máy, hoặc đồng hồ thử khi `KHK_DEBUG_CLOCK=1`.
+    fn bay_gio(&self) -> i64 {
+        if let Some(d) = &self.cfg().dong_ho_thu {
+            if let Some(t) = self.header("x-khk-test-now").and_then(|s| doc_gio_thu(&s)) {
+                return t;
+            }
+            if let Some(t) = d.mac_dinh {
+                return t;
+            }
+        }
+        gio_he_thong()
+    }
+
+    /// Ngày hiện tại theo giờ Việt Nam.
+    fn hom_nay(&self) -> khk_lich::thoi_gian::Ngay {
+        khk_lich::thoi_gian::Moc::tu_micro(self.bay_gio() + 7 * US_PER_HOUR).ngay()
     }
 
     // ---------- tiện ích ----------
@@ -567,7 +613,7 @@ impl<'a> YeuCau<'a> {
         (204, Self::tao(204, h, Bytes::new()))
     }
 
-    fn get(&self) -> (u16, Response) {
+    async fn get(&self) -> (u16, Response) {
         let Some(duong_dan) = self.duong_dan_noi() else {
             let mut loc = format!("{}/", self.cfg().base_path);
             if !self.query.is_empty() {
@@ -583,33 +629,76 @@ impl<'a> YeuCau<'a> {
                 ),
             );
         };
-        let kq = self
-            .gioi_han(GioiHanLoai::YeuCau)
-            .map_err(Loi::from)
-            .and_then(|()| {
-                if duong_dan.starts_with("/api/") {
-                    self.api_get(&duong_dan)
-                } else {
-                    self.tinh(&duong_dan)
-                }
-            });
+        let kq = match self.gioi_han(GioiHanLoai::YeuCau) {
+            Err(e) => Err(Loi::from(e)),
+            Ok(()) if duong_dan.starts_with("/api/") => self.api_get(&duong_dan).await,
+            Ok(()) => self.tinh(&duong_dan),
+        };
         kq.unwrap_or_else(|e| self.loi(e))
     }
 
-    fn api_get(&self, duong_dan: &str) -> Result<(u16, Response), Loi> {
+    /// `GET /api/hom-nay`: canh giờ hiện tại (giờ Việt Nam), không cần mã.
+    async fn hom_nay_api(&self) -> Result<(u16, Response), Loi> {
+        let us = self.bay_gio() + 7 * US_PER_HOUR;
+        let t = khk_lich::thoi_gian::Moc::tu_micro(us - us.rem_euclid(60_000_000));
+        let may = Arc::clone(&self.may_arc);
+        let v = chan(move || may.hom_nay.lay(t, Chay)).await?;
+        Ok((200, self.gui_json(200, &v)))
+    }
+
+    /// `GET /api/lich-ngay`: lịch hôm nay, có `ETag`, trình duyệt giữ tối đa 5 phút nhưng không quá
+    /// nửa đêm.
+    async fn lich_ngay_api(&self) -> Result<(u16, Response), Loi> {
+        let now = self.bay_gio();
+        let d = self.hom_nay();
+        let may = Arc::clone(&self.may_arc);
+        let v = chan(move || lich_ngay::lay(d, Chay, &may.ghep.lich_ngay, &may.ghep.lich_thang))
+            .await?;
+        let than = lich_ngay::dumps(&v);
+        let etag = tinh::etag_cua(than.as_bytes());
+        let them = [
+            (
+                "cache-control",
+                format!(
+                    "public, max-age={}",
+                    lich_ngay::seconds_to_midnight(now).min(300)
+                ),
+            ),
+            ("etag", etag.clone()),
+        ];
+        if tinh::etag_khop(self.header("if-none-match").as_deref(), &etag) {
+            return Ok((304, self.khong_doi(&them)));
+        }
+        Ok((200, self.gui(200, Bytes::from(than), JSON_CTYPE, &them)))
+    }
+
+    async fn api_get(&self, duong_dan: &str) -> Result<(u16, Response), Loi> {
         if duong_dan == "/api/health" {
             let v = json!({"ok": true, "api_version": API_VERSION, "release": RELEASE.trim(),
                            "auth_required": self.cfg().token.is_some()});
             return Ok((200, self.gui_json(200, &v)));
         }
-        // Điểm mở rộng: `/api/hom-nay` và `/api/lich-ngay` (không cần mã) chưa có bản Rust; tới lúc
-        // đó đi tiếp như đường dẫn lạ.
+        if duong_dan == "/api/hom-nay" {
+            return self.hom_nay_api().await;
+        }
+        if duong_dan == "/api/lich-ngay" {
+            return self.lich_ngay_api().await;
+        }
         self.can_ma()?;
         if duong_dan == "/api/mon" {
             let mon: Vec<Value> = api::MON.iter().map(api::Mon::public).collect();
             return Ok((200, self.gui_json(200, &json!({"ok": true, "mon": mon}))));
         }
-        // Điểm mở rộng: `/api/trach-nhat/actions`, `/api/xem-ngay/roles` chưa có bản Rust.
+        if duong_dan == "/api/trach-nhat/actions" {
+            let actions = chan(|| api::trach_nhat_actions().map_err(Loi::Api)).await?;
+            return Ok((
+                200,
+                self.gui_json(200, &json!({"ok": true, "actions": actions})),
+            ));
+        }
+        if duong_dan == "/api/xem-ngay/roles" {
+            return Ok((200, self.gui_json(200, &ghep::xem_ngay::roles_api())));
+        }
         if api::tim_mon(&duong_dan["/api/".len()..]).is_some() {
             return Err(ApiError::new(405, "METHOD_NOT_ALLOWED", "dùng POST với thân JSON").into());
         }
@@ -660,11 +749,10 @@ impl<'a> YeuCau<'a> {
         }
         self.can_ma()?;
         let key = duong_dan["/api/".len()..].trim_matches('/').to_owned();
-        // Điểm mở rộng: môn chưa có bản Rust (Trạch Nhật, Sổ vận mệnh) và các API ghép
-        // (xem-ngay, lich-thang, bat-trach, xuat-md, van-khan, phong-thuy) trả như môn lạ.
-        let Some(mon) = api::tim_mon(&key).filter(|m| m.da_port) else {
+        let mon = api::tim_mon(&key);
+        if mon.is_none() && !ghep::la_ghep(&key) {
             return Err(ApiError::khong_co_mon(&key).into());
-        };
+        }
         self.gioi_han(GioiHanLoai::PhepTinh)?;
         let raw = self.doc_than(than).await?;
         let json_hong =
@@ -684,7 +772,20 @@ impl<'a> YeuCau<'a> {
             Self::bao_an_ninh("RATE_LIMIT_GLOBAL", &self.ip());
             return Err(ApiError::new(503, "BUSY", "máy chủ đang bận, thử lại sau ít phút").into());
         }
-        let (status, than) = self.tinh_mon(mon, &fmt, &payload, van_ban).await?;
+        let phep = match mon {
+            Some(m) => PhepTinh::Mon {
+                key: m.key,
+                fmt,
+                payload,
+                van_ban: van_ban.to_owned(),
+            },
+            None => PhepTinh::Ghep {
+                key,
+                payload,
+                hom_nay: self.hom_nay(),
+            },
+        };
+        let (status, than) = self.tinh_mon(phep).await?;
         if let Some(k) = &khoa {
             may.bo_dem.dat(k, status, than.clone(), may.now());
         }
@@ -729,14 +830,9 @@ impl<'a> YeuCau<'a> {
         Ok(raw)
     }
 
-    /// Chờ chỗ tính, kiểm đầu vào như `run_mon` rồi tính trong tiến trình (luồng riêng).
-    async fn tinh_mon(
-        &self,
-        mon: &'static api::Mon,
-        fmt: &str,
-        payload: &Value,
-        van_ban: &str,
-    ) -> Result<(u16, Bytes), Loi> {
+    /// Chờ chỗ tính rồi tính trong tiến trình (luồng riêng): một môn như `run_mon`, hoặc một API
+    /// ghép như `COMPOSITE[key](payload, run)`.
+    async fn tinh_mon(&self, phep: PhepTinh) -> Result<(u16, Bytes), Loi> {
         // Bản Python không đọc socket trong lúc chờ chỗ tính và tính: thời gian chờ đọc tạm ngưng.
         let _ban = self.ket_noi.bat_dau();
         let cho = thoi_gian(self.cfg().thoi_gian_tinh);
@@ -749,12 +845,24 @@ impl<'a> YeuCau<'a> {
             None => cong.await.ok(),
         }
         .ok_or_else(|| ApiError::new(503, "BUSY", "máy chủ đang bận, thử lại sau"))?;
-        api::kiem_dau_vao(mon, fmt, payload)?;
-        let ten = mon.key;
-        let dau_vao = van_ban.to_owned();
+        let may = Arc::clone(&self.may_arc);
         // Giấy phép đi cùng phép tính: nếu quá giờ, chỗ tính chỉ được trả khi phép tính xong.
         let viec = tokio::task::spawn_blocking(move || {
-            let kq = khk_cli::chay_mon(ten, &dau_vao);
+            let kq = match phep {
+                PhepTinh::Mon {
+                    key,
+                    fmt,
+                    payload,
+                    van_ban,
+                } => api::run_mon(key, &payload, &fmt, Some(&van_ban))
+                    .map(Value::Object)
+                    .map_err(Loi::Api),
+                PhepTinh::Ghep {
+                    key,
+                    payload,
+                    hom_nay,
+                } => ghep::build(&key, &payload, hom_nay, &may.ghep, RELEASE.trim()),
+            };
             drop(giay_phep);
             kq
         });
@@ -768,11 +876,11 @@ impl<'a> YeuCau<'a> {
             })?,
             None => viec.await,
         };
-        let Ok(Some((kq, ma))) = xong else {
+        let Ok(kq) = xong else {
             log("khk_api: CLI lỗi: phép tính dừng bất thường");
             return Err(ApiError::new(500, "CLI_FAILED", CLI_FAILED_MESSAGE).into());
         };
-        let kq = api::ket_qua_mon(kq, ma)?;
+        let kq = kq?;
         let status = if api::dung_py(kq.get("ok")) { 200 } else { 422 };
         Ok((
             status,
@@ -836,7 +944,7 @@ pub(crate) async fn xu_ly(
     let (parts, than) = req.into_parts();
     let mut yc = YeuCau::new(&may, &parts, &kn);
     let (status, r) = match yc.method {
-        Method::GET | Method::HEAD => yc.get(),
+        Method::GET | Method::HEAD => yc.get().await,
         Method::POST => yc.post(than).await,
         Method::OPTIONS => yc.options(),
         _ => return yc.khong_ho_tro(),

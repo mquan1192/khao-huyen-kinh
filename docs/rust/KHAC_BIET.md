@@ -24,12 +24,12 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 
 ## Máy chủ web
 
-So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu cầu, so mã trạng thái, thân (JSON theo giá trị) và các header bảo mật, bộ đệm, CORS. Các khác biệt dưới đây là cố ý; `golden_web.py` tính riêng thành "khác biệt đã biết".
+So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu cầu, so mã trạng thái, thân (JSON theo giá trị) và các header bảo mật, bộ đệm, CORS. Các khác biệt dưới đây là cố ý; `golden_web.py` tính riêng thành "khác biệt đã biết". Các đường dẫn theo giờ (`/api/hom-nay`, `/api/lich-ngay`, Văn khấn không kèm ngày) so bằng đồng hồ thử: bản Python chạy qua `rust/tools/may_chu_gio_thu.py`, bản Rust đặt `KHK_DEBUG_CLOCK=1`; cả hai lấy "bây giờ" từ header `X-KHK-Test-Now` rồi từ `KHK_TEST_NOW`. Khi chạy thật không đặt `KHK_DEBUG_CLOCK` thì bản Rust bỏ qua cả hai.
 
 | # | Trường hợp | Python | Rust | Lý do |
 |---|---|---|---|---|
 | 18 | Thân yêu cầu là JSON ngoài chuẩn: `NaN`, `Infinity`, số tràn (`1e400`), surrogate lẻ (`"\ud800"`), lồng sâu hơn 128 tầng | Đọc được rồi tính tiếp (422, hoặc 500 khi không gửi được sang CLI) | 400 `JSON_INVALID` | `serde_json` theo RFC 8259 và giới hạn 128 tầng; trình duyệt không gửi JSON như vậy. Cùng hướng với mục 1 |
-| 19 | CLI Python sập trên một đầu vào (lỗi không bắt) | 500 `CLI_FAILED` | 422 `INPUT_INVALID` | Phép tính chạy trong tiến trình và báo lỗi có mã, như quy tắc "Python sập" của `golden.py` |
+| 19 | CLI Python sập trên một đầu vào (lỗi không bắt), kể cả khi in bản chữ (`format=md` của Sổ vận mệnh) hoặc khi API ghép (`xuat-md`, `xem-ngay`, `lich-thang`) gọi môn đó | 500 `CLI_FAILED` | 422 `INPUT_INVALID` | Phép tính chạy trong tiến trình và báo lỗi có mã, như quy tắc "Python sập" của `golden.py` |
 | 20 | `Content-Length` không phải dãy chữ số (`abc`, `-1`, `+5`, `1_0`) | 400 `BAD_LENGTH`, thân JSON | 400, không có thân JSON | Thư viện HTTP (hyper) từ chối yêu cầu trước khi tới phần xử lý; cùng mã 400 |
 | 21 | `Content-Length` của câu trả lời không có thân: 204 (`OPTIONS`) và 304 cho `HEAD` | 204 có `Content-Length: 0`; 304 cho `HEAD` không có `Content-Length` | 204 không có `Content-Length`; 304 cho `HEAD` có `Content-Length: 0` | hyper bỏ `Content-Length` ở 204 theo RFC 9110 § 8.6; axum tự đặt độ dài 0. Trình duyệt không đọc trường này ở 204, 304 |
 | 22 | `Authorization: Bearer` (không có dấu cách sau `Bearer`) kèm `?token=` đúng | Lấy mã từ `?token=`, trả 200 | Coi như mã rỗng, trả 401 | hyper bỏ khoảng trắng cuối giá trị header nên `Bearer ` (mã rỗng) và `Bearer` thành một; Rust theo cách đọc `Bearer ` của Python |
@@ -37,3 +37,4 @@ So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu
 | 24 | Giờ trong log (`19/Dec/2026 08:30:00 GET /api/health 200 0ms`) | Giờ địa phương của máy | Giờ UTC | Không thêm thư viện múi giờ; trên máy chủ đặt `TZ=UTC` thì hai bên như nhau |
 | 25 | Header: tên viết thường, `Server: KHK` không có dấu cách cuối, `Date` đứng cuối | `Content-Type`, `Server: KHK ` | `content-type`, `Server: KHK` | Tên header không phân biệt hoa thường (RFC 9110 § 5.1); nội dung giống nhau |
 | 26 | Phép tính quá `KHK_TIMEOUT_S` | Dừng tiến trình con, trả chỗ tính ngay, 504 `TIMEOUT` | 504 `TIMEOUT`; chỗ tính chỉ được trả khi phép tính chạy xong | Không dừng được một luồng đang tính; giữ chỗ để trần `KHK_MAX_CONCURRENCY` vẫn đúng |
+| 27 | Văn khấn (`/api/van-khan`) không kèm `ngay`: "hôm nay" để gợi ý ngày cúng | `date.today()`: ngày theo múi giờ của máy | Ngày theo giờ Việt Nam (UTC+7), như `/api/hom-nay` và `/api/lich-ngay` | Không thêm thư viện múi giờ. Trên máy đặt `TZ=Asia/Ho_Chi_Minh` hai bên như nhau; máy để UTC thì từ 0 giờ đến 7 giờ sáng (giờ Việt Nam) bản Python còn lấy ngày hôm trước |

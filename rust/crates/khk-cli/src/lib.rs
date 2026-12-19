@@ -205,6 +205,53 @@ pub fn chay_mon(ten: &str, dau_vao: &str) -> Option<(Value, u8)> {
     chay_dau_vao(ten, Ok(dau_vao))
 }
 
+/// Stdout và mã thoát của `khk <ten> --input - --format <dinh_dang>` với stdin là `dau_vao`
+/// (bản chữ `text` của Lục Hào, Mai Hoa, Trạch Nhật; `md` của Sổ vận mệnh), như `run_mon` của
+/// `web/khk_api.py` đọc từ tiến trình con. Trả `None` khi môn không có định dạng đó.
+pub fn chay_dinh_dang(ten: &str, dau_vao: &str, dinh_dang: &str) -> Option<BanChu> {
+    let (text, ma, loi) = match (ten, dinh_dang) {
+        ("trach-nhat", "text" | "json") => {
+            let args: Vec<String> = ["--input", "-", "--format", dinh_dang]
+                .iter()
+                .map(|s| (*s).to_owned())
+                .collect();
+            let (text, ma) = trach_nhat::lenh(&args, || Ok(dau_vao.to_owned()));
+            (text, ma, None)
+        }
+        ("van-menh", "md") => {
+            let (mut text, ma, loi) = van_menh::md_web(dau_vao);
+            text.push('\n');
+            (text, ma, loi)
+        }
+        ("luc-hao" | "mai-hoa", "text") => {
+            let ve = ban_chu(ten)?;
+            let (v, ma) = chay_mon(ten, dau_vao)?;
+            let mut text = ve(&v);
+            text.push('\n');
+            (text, ma, None)
+        }
+        _ => return None,
+    };
+    Some(BanChu { text, ma, loi })
+}
+
+/// Kết quả của [`chay_dinh_dang`].
+#[derive(Debug, Clone, PartialEq)]
+pub struct BanChu {
+    /// Stdout của lệnh.
+    pub text: String,
+    /// Mã thoát.
+    pub ma: u8,
+    /// Kết quả JSON có `error` khi bản chữ báo lỗi mà lần chạy JSON không thấy (bản Python sập lúc
+    /// in chữ; phía Rust báo `INPUT_INVALID`). `None`: lấy lỗi bằng lần chạy JSON như `run_mon`.
+    pub loi: Option<Value>,
+}
+
+/// Danh sách việc của Trạch Nhật, đúng stdout của `khk trach-nhat --list-actions`.
+pub fn trach_nhat_list_actions() -> String {
+    trach_nhat::lenh(&["--list-actions".to_owned()], || Ok(String::new())).0
+}
+
 /// Có môn `ten` trong lệnh `khk` hay không.
 pub fn co_mon(ten: &str) -> bool {
     mon(ten).is_some() || mon_tho(ten).is_some()

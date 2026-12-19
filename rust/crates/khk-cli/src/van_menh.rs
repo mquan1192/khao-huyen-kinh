@@ -104,6 +104,30 @@ pub(crate) fn run_md_tho(dau_vao: Result<&str, String>) -> Value {
     Value::Object(v)
 }
 
+/// Bản Markdown cho máy chủ web: chữ in ra (chưa có dòng trống `print` thêm), mã thoát, và kết quả
+/// lỗi `INPUT_INVALID` khi bản Python sập lúc in Markdown (bản JSON của hồ sơ đó vẫn `ok`).
+pub(crate) fn md_web(dau_vao: &str) -> (String, u8, Option<Value>) {
+    let r = lap(Ok(dau_vao));
+    if r["ok"] == true
+        && let Err(e) = markdown(&r)
+    {
+        let loi = ket_qua(Err(e));
+        return (so_markdown(&loi), 2, Some(loi));
+    }
+    (so_markdown(&r), if r["ok"] == true { 0 } else { 2 }, None)
+}
+
+/// Chữ in ra (chưa có dòng trống `print` thêm) và mã thoát của `--format md|json` cho một hồ sơ.
+pub(crate) fn in_ra(dau_vao: Result<&str, String>, dang: &str) -> (String, u8) {
+    let r = lap(dau_vao);
+    let text = if dang == "json" {
+        serde_json::to_string_pretty(&r).unwrap_or_default()
+    } else {
+        so_markdown(&r)
+    };
+    (text, if r["ok"] == true { 0 } else { 2 })
+}
+
 fn sai_lenh(loi: &str) -> ExitCode {
     let _ = writeln!(
         io::stderr().lock(),
@@ -137,13 +161,7 @@ pub(crate) fn lenh(args: &[String]) -> ExitCode {
     } else {
         std::fs::read_to_string(nguon)
     };
-    let r = lap(dau_vao.as_deref().map_err(ToString::to_string));
-    let mut text = if dang == "json" {
-        serde_json::to_string_pretty(&r).unwrap_or_default()
-    } else {
-        so_markdown(&r)
-    };
-    let ma = if r["ok"] == true { 0 } else { 2 };
+    let (mut text, ma) = in_ra(dau_vao.as_deref().map_err(ToString::to_string), dang);
     let ghi = match dich {
         Some(dich) => {
             let p = Path::new(dich);
