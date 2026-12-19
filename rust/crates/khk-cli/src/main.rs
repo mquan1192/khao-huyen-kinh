@@ -15,8 +15,8 @@ mod luc_hao;
 mod mai_hoa;
 mod py;
 mod tam_thuc;
-mod tri_thuc;
 mod trach_nhat;
+mod tri_thuc;
 mod tu_vi;
 mod van_menh;
 
