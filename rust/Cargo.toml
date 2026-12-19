@@ -3,7 +3,7 @@
 # (rust/tools/golden.py) trước khi bản Python bị gỡ.
 [workspace]
 resolver = "3"
-members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc"]
+members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-web"]
 
 [workspace.package]
 version = "0.1.0"
@@ -25,6 +25,10 @@ serde_json = "1.0.157"
 sha2 = "0.11.3"
 khk-tam-thuc = { path = "crates/khk-tam-thuc" }
 flate2 = "1.1.11"
+khk-cli = { path = "crates/khk-cli" }
+# Máy chủ web (khk-web): cùng bản và bộ tính năng với qdash (Cargo.toml của qdash, commit 1b1e819).
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "original-uri", "query", "tokio"] }
+tokio = { version = "1.54.2", default-features = false, features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
 
 # Theo rust/lints-beautifulrust/lints.toml (BeautifulRust, MIT), bỏ `as_conversions`
 # vì mã lịch đổi kiểu số nhiều; các phép ép có thể mất dữ liệu vẫn bị cảnh báo.

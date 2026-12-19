@@ -54,6 +54,11 @@ jobs:
           for mon in lich am-lich luc-hao mai-hoa bat-tu tu-vi tam-thuc; do
             python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
           done
+      - name: Golden web (khk-web so với web/server.py)
+        working-directory: .
+        run: |
+          cargo build --release --locked -p khk-web --manifest-path rust/Cargo.toml
+          python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web
       - name: artifact/ không bị ghi
         working-directory: .
         run: git status --short artifact | (! grep .)

@@ -16,3 +16,19 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 | 10 | JSON hỏng, không đọc được (ví dụ `{`), ở môn mà bản Python trả lỗi có vỏ (`bat-tu`) | `INVALID_INPUT` kèm `schema`, `ask_user: []`, lời của thư viện `json` | `INPUT_INVALID` của `khk` | Lời báo của thư viện `json` Python không chép lại được; mã thoát giống nhau (2). JSON đọc được nhưng không phải object thì Rust trả đúng như Python |
 | 11 | Tử Vi (`tu-vi`): JSON đầu vào hỏng (ví dụ `{`, chuỗi rỗng, dấu phẩy thừa) | `INVALID_INPUT`, lời là nguyên văn lỗi của thư viện `json` | `INVALID_INPUT`, lời của Rust | Cùng mã lỗi và cùng các trường `schema`, `ask_user`; lời chỉ để người đọc, như mục 3 và 9 |
 | 12 | Tam Thức, Thái Ất: `year` hoặc `accumulated_years` là số nguyên ngoài khoảng số nguyên 64 bit (từ 2^64 trở lên, dưới -2^63), hoặc kết quả `year`, `accumulated_years` vượt 2^64 - 1 | Lập lá số như mọi năm khác | `YEAR_INVALID`, `ACCUMULATED_YEARS_INVALID` hoặc `INPUT_INVALID` | `serde_json` đọc số nguyên ngoài 64 bit thành số thực và không ghi được số nguyên lớn hơn; năm như vậy không có nghĩa lịch |
+
+## Máy chủ web
+
+So `khk-web` với `web/server.py` bằng `rust/tools/golden_web.py`: cùng yêu cầu, so mã trạng thái, thân (JSON theo giá trị) và các header bảo mật, bộ đệm, CORS. Các khác biệt dưới đây là cố ý; `golden_web.py` tính riêng thành "khác biệt đã biết".
+
+| # | Trường hợp | Python | Rust | Lý do |
+|---|---|---|---|---|
+| 13 | Thân yêu cầu là JSON ngoài chuẩn: `NaN`, `Infinity`, số tràn (`1e400`), surrogate lẻ (`"\ud800"`), lồng sâu hơn 128 tầng | Đọc được rồi tính tiếp (422, hoặc 500 khi không gửi được sang CLI) | 400 `JSON_INVALID` | `serde_json` theo RFC 8259 và giới hạn 128 tầng; trình duyệt không gửi JSON như vậy. Cùng hướng với mục 1 |
+| 14 | CLI Python sập trên một đầu vào (lỗi không bắt) | 500 `CLI_FAILED` | 422 `INPUT_INVALID` | Phép tính chạy trong tiến trình và báo lỗi có mã, như quy tắc "Python sập" của `golden.py` |
+| 15 | `Content-Length` không phải dãy chữ số (`abc`, `-1`, `+5`, `1_0`) | 400 `BAD_LENGTH`, thân JSON | 400, không có thân JSON | Thư viện HTTP (hyper) từ chối yêu cầu trước khi tới phần xử lý; cùng mã 400 |
+| 16 | `Content-Length` của câu trả lời không có thân: 204 (`OPTIONS`) và 304 cho `HEAD` | 204 có `Content-Length: 0`; 304 cho `HEAD` không có `Content-Length` | 204 không có `Content-Length`; 304 cho `HEAD` có `Content-Length: 0` | hyper bỏ `Content-Length` ở 204 theo RFC 9110 § 8.6; axum tự đặt độ dài 0. Trình duyệt không đọc trường này ở 204, 304 |
+| 17 | `Authorization: Bearer` (không có dấu cách sau `Bearer`) kèm `?token=` đúng | Lấy mã từ `?token=`, trả 200 | Coi như mã rỗng, trả 401 | hyper bỏ khoảng trắng cuối giá trị header nên `Bearer ` (mã rỗng) và `Bearer` thành một; Rust theo cách đọc `Bearer ` của Python |
+| 18 | Kiểu nội dung tệp tĩnh (`Content-Type`) | `mimetypes` của Python, có đọc thêm `/etc/mime.types` của máy | Bảng mặc định của Python 3.13 cộng 3 kiểu `web/server.py` thêm | Kết quả không phụ thuộc máy chạy; với mọi tệp trong `web/static` hai bên như nhau (`golden_web.py`) |
+| 19 | Giờ trong log (`19/Dec/2026 08:30:00 GET /api/health 200 0ms`) | Giờ địa phương của máy | Giờ UTC | Không thêm thư viện múi giờ; trên máy chủ đặt `TZ=UTC` thì hai bên như nhau |
+| 20 | Header: tên viết thường, `Server: KHK` không có dấu cách cuối, `Date` đứng cuối | `Content-Type`, `Server: KHK ` | `content-type`, `Server: KHK` | Tên header không phân biệt hoa thường (RFC 9110 § 5.1); nội dung giống nhau |
+| 21 | Phép tính quá `KHK_TIMEOUT_S` | Dừng tiến trình con, trả chỗ tính ngay, 504 `TIMEOUT` | 504 `TIMEOUT`; chỗ tính chỉ được trả khi phép tính chạy xong | Không dừng được một luồng đang tính; giữ chỗ để trần `KHK_MAX_CONCURRENCY` vẫn đúng |
