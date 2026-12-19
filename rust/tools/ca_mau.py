@@ -911,3 +911,228 @@ def _co_thang_nhuan(vn_lunar, y: int, m: int) -> bool:
 
 CA_MAU["tu-vi"] = tu_vi
 CA_MAU["tam-thuc"] = tam_thuc
+
+
+# --- Trạch Nhật ----------------------------------------------------------------------------------
+
+def _viec_trach_nhat() -> dict[str, str]:
+    sys.path.insert(0, str(REPO / "skills/khk-trach-nhat/scripts"))
+    import trach_nhat_cli  # noqa: PLC0415
+
+    return dict(trach_nhat_cli.ACTION_VI)
+
+
+def _tn_khoang(rng: random.Random, dau: datetime, so_ngay: int) -> dict:
+    cuoi = min(dau + timedelta(days=so_ngay), datetime(2100, 12, 31))
+    return {"start_date": dau.strftime("%Y-%m-%d"), "end_date": cuoi.strftime("%Y-%m-%d")}
+
+
+def _tn_nguoi(rng: random.Random) -> list[dict]:
+    ra = []
+    for i in range(rng.choice([1, 1, 2, 3])):
+        p: dict = {"year_ganzhi": rng.choice(_NGAY_60)}
+        if rng.random() < 0.7:
+            p["name"] = rng.choice(["Anh", "Chị", "Bố", f"Người {i}"])
+        if rng.random() < 0.3:
+            p["from_bat_tu"] = True
+        ra.append(p)
+    return ra
+
+
+def _tn_tuy_chon(rng: random.Random, viec: str) -> dict:
+    """Các tùy chọn ngẫu nhiên hợp lệ: người, tọa nhà, ràng buộc, top_n, múi giờ."""
+    r: dict = {}
+    if rng.random() < 0.4:
+        r["people"] = _tn_nguoi(rng)
+    if viec in ("修造動土", "興造動土", "安牀", "移徙") and rng.random() < 0.6 or rng.random() < 0.1:
+        toa = rng.choice(_BRANCHES)
+        r["site"] = {"sitting_branch": toa}
+        if rng.random() < 0.5:
+            r["site"]["facing_branch"] = _BRANCHES[(_BRANCHES.index(toa) + 6) % 12]
+    if rng.random() < 0.15:
+        r["allowed_weekdays"] = rng.sample(range(1, 8), rng.randint(1, 6))
+    if rng.random() < 0.15:
+        r["require_verified_hour_table"] = True
+    if rng.random() < 0.4:
+        r["top_n"] = rng.choice([0, 1, 3, 100, 400, -1, -3, "5", 2.9, True])
+    if rng.random() < 0.4:
+        r["include_rejected_rows"] = True
+    if rng.random() < 0.05:
+        r["timezone"] = rng.choice(["UTC", "Etc/GMT-8", "Asia/Ho_Chi_Minh", "Etc/GMT+5"])
+    return r
+
+
+def trach_nhat() -> list[dict | str]:
+    """Trạch Nhật: mọi việc, 1901-2100, sát giao tiết, Tết, tháng nhuận, khoảng dài, mọi tùy chọn, đầu vào sai."""
+    rng = random.Random(HAT_GIONG)
+    viec = _viec_trach_nhat()
+    han = list(viec)
+    ca: list[dict | str] = []
+    dau, cuoi = datetime(1901, 1, 1), datetime(2100, 12, 31)
+
+    # Mọi việc, khoảng ngắn rải 1901-2100; một phần gọi bằng tên tiếng Việt.
+    for a in han:
+        for _ in range(10):
+            t = dau + timedelta(days=rng.randrange((cuoi - dau).days + 1))
+            ten = a
+            if rng.random() < 0.2:
+                ten = rng.choice([viec[a], viec[a].lower(), viec[a].upper(), f"  {viec[a]} "])
+            ca.append({"action": ten, **_tn_khoang(rng, t, rng.randrange(15)), **_tn_tuy_chon(rng, a)})
+
+    # Sát giao tiết (tháng tiết lúc 12:00 trưa đổi theo tiết, cả các tiết mốc 春分 夏至 秋分 của 伏, 社).
+    with open(REPO / "skills/khk-lich/data/tiet_khi_utc.csv", encoding="utf-8") as f:
+        bang = [datetime.strptime(d["utc"], "%Y-%m-%dT%H:%M:%SZ") for d in csv.DictReader(f)]
+    bang = [u for u in bang if 1901 <= u.year <= 2100]
+    for utc in rng.sample(bang, 520):
+        d = (utc + timedelta(hours=7)).replace(hour=0, minute=0, second=0) - timedelta(days=1)
+        if d.year < 1901:
+            continue
+        r = {"action": rng.choice(han), **_tn_khoang(rng, d, 2), "top_n": 10}
+        if rng.random() < 0.15:
+            r["timezone"] = rng.choice(["UTC", "Etc/GMT-8", "Etc/GMT-9", "Etc/GMT+12", "Etc/GMT-14"])
+        ca.append(r)
+
+    # Âm lịch: Tết, mùng 1 các tháng, tháng nhuận (1968-2100), và trước 1968 (không có âm lịch).
+    sys.path.insert(0, str(REPO / "skills/khk-tu-vi/scripts"))
+    import vn_lunar  # noqa: PLC0415
+
+    for y in rng.sample(range(1968, 2101), 60):
+        dd, mm, yy = vn_lunar.lunar_to_solar(1, 1, y)
+        ca.append({"action": rng.choice(han), **_tn_khoang(rng, datetime(yy, mm, dd) - timedelta(days=2), 4)})
+    for y in rng.sample(range(1968, 2100), 40):
+        m = rng.randint(2, 12)
+        dd, mm, yy = vn_lunar.lunar_to_solar(1, m, y)
+        ca.append({"action": rng.choice(han), **_tn_khoang(rng, datetime(yy, mm, dd) - timedelta(days=1), 2)})
+    for d in rng.sample(_ngay_nhuan(), 60):
+        ca.append({"action": rng.choice(han), **_tn_khoang(rng, d - timedelta(days=rng.randrange(5)), 6),
+                   "top_n": 20})
+    for y in (1901, 1920, 1945, 1954, 1967):
+        ca.append({"action": rng.choice(han), "start_date": f"{y}-01-28", "end_date": f"{y}-02-08"})
+
+    # Khoảng dài (một năm và tối đa 400 ngày), đầu và cuối phạm vi.
+    for s, e in [("1901-01-01", "1902-02-05"), ("2099-11-26", "2100-12-31"), ("2026-01-01", "2027-02-05"),
+                 ("1944-06-01", "1945-07-06"), ("1975-01-01", "1975-12-31"), ("2026-12-01", "2026-12-31"),
+                 ("2024-01-01", "2024-12-31")]:
+        ca.append({"action": rng.choice(han), "start_date": s, "end_date": e, "top_n": rng.choice([5, 400]),
+                   "include_rejected_rows": True, **({"people": _tn_nguoi(rng)} if rng.random() < 0.5 else {})})
+    ca.append({"action": "嫁娶", "start_date": "2026-01-01", "end_date": "2027-02-05", "require_verified_hour_table": 1,
+               "top_n": 400})
+
+    base = {"action": "嫁娶", "start_date": "2026-12-01", "end_date": "2026-12-10"}
+    # Phạm vi ngày.
+    for s, e in [("1900-12-31", "1901-01-02"), ("1901-01-01", "1901-01-01"), ("2100-12-31", "2100-12-31"),
+                 ("2100-12-30", "2101-01-01"), ("2026-12-10", "2026-12-01"), ("2026-01-01", "2027-02-06"),
+                 ("2026-01-01", "2027-02-05"), ("1800-01-01", "1800-01-02"), ("9999-12-31", "9999-12-31")]:
+        ca.append({**base, "start_date": s, "end_date": e})
+    # Dạng ngày mà date.fromisoformat của Python 3.13 nhận hoặc không.
+    for v in ["20261201", 20261201, 20261201.0, "2026120199", "2026-W49", "2026-W49-3", "2026W493", "2026W49",
+              "2026-W53", "2025-W53", "2026-W00", "2026-W49-8", "2026-13-01", "2026-02-30", "26-12-01",
+              "2026/12/01", "2026-12-1", " 2026-12-01", "2026-12-01 ", "2026-12-01T00:00", 2026.5, True, None,
+              "", "２０２６-12-01", "0000-01-01", "2026-W491"]:
+        ca.append({**base, "start_date": v, "end_date": "2026-12-12"})
+        ca.append({**base, "start_date": "2026-11-25", "end_date": v})
+    ca.append({"action": "嫁娶", "end_date": "2026-12-12"})
+    ca.append({"action": "嫁娶", "start_date": "2026-12-12"})
+    # Việc.
+    for a in [None, "", "  ", 0, False, 123, ["嫁娶"], {"a": 1}, True, "cưới gả", "CƯỚI GẢ", " Cưới gả ",
+              "Cưới  gả", "đi chơi", "嫁", " 嫁娶\n", "\x1c嫁娶\x1f", "Cúng Tế", "nhậm chức", "入宅", "Xuất hành"]:
+        ca.append({**base, "action": a})
+    ca.append({k: v for k, v in base.items() if k != "action"})
+    # Người.
+    for p in ["abc", {"a": 1}, [1], 5, True, {}, "", [], [{"name": "A"}], [{"year_ganzhi": "庚"}],
+              [{"year_ganzhi": " 庚午 "}], [{"benming_ganzhi": "庚午"}], [{"year_ganzhi": None, "benming_ganzhi": "庚午"}],
+              [{"year_ganzhi": 12}], [{"year_ganzhi": "X子"}], [{"year_ganzhi": "子X"}], [{"year_ganzhi": "XX"}],
+              [{"year_ganzhi": "甲子"}, {"year_ganzhi": "乙"}], [{"year_ganzhi": "甲子"}, "x"], ["x", {"year_ganzhi": "乙"}],
+              [{"name": 5, "year_ganzhi": "甲子"}], [{"name": "", "year_ganzhi": "丙午"}],
+              [{"name": ["x"], "year_ganzhi": "丙午"}], [{"name": None, "year_ganzhi": "庚子", "from_bat_tu": 1}],
+              [{"year_ganzhi": "庚午庚"}], [{"year_ganzhi": ["庚", "午"]}], [{"year_ganzhi": "甲\u3000"}]]:
+        ca.append({**base, "people": p})
+    for gz in _NGAY_60:
+        ca.append({**base, "start_date": "2026-11-01", "end_date": "2026-12-31", "top_n": 100,
+                   "people": [{"name": "A", "year_ganzhi": gz}]})
+    for gz in ["X午", "甲Y"]:
+        ca.append({**base, "start_date": "2026-12-01", "end_date": "2026-12-01", "people": [{"year_ganzhi": gz}]})
+    # Tọa nhà.
+    for a in ["修造動土", "安牀", "移徙", "興造動土", "嫁娶", "開市", "祭祀", "出行"]:
+        for s in [None, {"sitting_branch": "子"}, {"sitting_branch": "子", "facing_branch": "午"},
+                  {"sitting_branch": "子", "facing_branch": "X"}, {"sitting_branch": "X"}, {"facing_branch": "午"},
+                  {"sitting_branch": "子", "orientation_provenance": None},
+                  {"sitting_branch": "子", "orientation_provenance": ""},
+                  {"sitting_branch": "子", "orientation_provenance": "X"}, {}, [], 0, "", "abc", [1],
+                  {"sitting_branch": ["子"]}, {"sitting_branch": "子", "facing_branch": ["午"]},
+                  {"sitting_branch": "X", "facing_branch": ["午"]}, {"sitting_branch": 1},
+                  {"sitting_branch": "子", "facing_branch": None}]:
+            r = {**base, "action": a}
+            if s is not None or rng.random() < 0.5:
+                r["site"] = s
+            ca.append(r)
+    # Ràng buộc của người dùng.
+    for f in [["2026-12-03", "2026-12-04"], "2026-12-03", {"2026-12-05": 1}, None, 5, [["x"]], [1, "2026-12-03"],
+              [], [{"a": 1}], [True, None, 2.5, "2026-12-07"]]:
+        ca.append({**base, "top_n": 20, "forbidden_dates": f})
+    for w in [[1, 7], ["6", "7"], "67", "6x", [1.9], [True], [None], None, 5, {"3": 1}, [], [" 3 "], ["3.0"],
+              [0, 8, -1], ["1_0"], [[1]], "", [6, "x", None], [None, "x"]]:
+        ca.append({**base, "top_n": 20, "allowed_weekdays": w})
+    for v in [True, 1, "x", 0, "", [], [0], None, False]:
+        ca.append({**base, "start_date": "2026-11-01", "end_date": "2026-12-31", "require_verified_hour_table": v,
+                   "top_n": 50})
+    for v in ["abc", None, [1], "1_0", " 7 ", -100, 1e3, 0.5, "", "3.5", "+2", "-2", False, {}, 10**30]:
+        ca.append({**base, "top_n": v})
+    for v in [True, 1, "x", 0, "", None, [], {"a": 1}]:
+        ca.append({**base, "include_rejected_rows": v})
+    # Múi giờ.
+    for tz in ["UTC", "GMT", "Etc/UTC", "Etc/GMT", "Etc/GMT0", "Etc/GMT+0", "Etc/GMT-0", "Etc/Zulu", "Etc/UCT",
+               "Etc/Universal", "Etc/Greenwich", "Etc/GMT-7", "Etc/GMT-8", "Etc/GMT+12", "Etc/GMT-14", "Etc/GMT+13",
+               "Etc/GMT-15", "Etc/GMT+07", "", "/etc/x", "../x", "a//b", "a/./b", "a/", ".", "..", "Foo/Bar",
+               "asia/ho_chi_minh", "Asia/Ho_Chi_Minh ", None, 7, ["UTC"], {"a": 1}]:
+        ca.append({**base, "start_date": "1945-02-01", "end_date": "1945-02-07", "timezone": tz})
+        ca.append({**base, "start_date": "2026-02-01", "end_date": "2026-02-06", "timezone": tz,
+                   "people": [{"year_ganzhi": "X子"}]})
+    # Lịch sử múi giờ Asia/Ho_Chi_Minh: quanh các mốc 1906, 1911, 1942, 1945, 1947, 1955, 1959, 1975.
+    for s in ["1906-06-25", "1911-04-25", "1942-12-26", "1945-03-10", "1945-08-28", "1947-03-28", "1955-06-26",
+              "1959-12-27", "1975-06-08"]:
+        ca.append({"action": rng.choice(han), "start_date": s, "end_date": (datetime.strptime(s, "%Y-%m-%d")
+                   + timedelta(days=10)).strftime("%Y-%m-%d"), "top_n": 20})
+    # Đầu vào không phải object, JSON hỏng.
+    ca += ["{", "", "null", "[]", "1", '"x"', "true", "{}", "[1, 2", '{"action":',
+           '{"action": "嫁娶", "start_date": "2026-12-01", "end_date": "2026-12-03", "top_n": NaN}']
+    return ca
+
+
+CA_MAU["trach-nhat"] = trach_nhat
+
+
+def trach_nhat_text() -> list[dict | str]:
+    """Bản chữ (`--format text`) và `--list-actions` của Trạch Nhật: stdout phải giống từng byte."""
+    import json  # noqa: PLC0415
+
+    rng = random.Random(HAT_GIONG + 1)
+    han = list(_viec_trach_nhat())
+    ca: list[dict | str] = [{"argv": ["--list-actions"], "stdin": ""}, {"argv": [], "stdin": ""},
+                            {"argv": ["--input", "-", "--format", "xml"], "stdin": "{}"}]
+    text = ["--input", "-", "--format", "text"]
+    vao: list[dict | str] = []
+    for a in han:
+        t = datetime(1901, 1, 1) + timedelta(days=rng.randrange(73000))
+        vao.append({"action": a, **_tn_khoang(rng, t, rng.randrange(40)), **_tn_tuy_chon(rng, a)})
+    for s, e in [("2026-12-01", "2026-12-31"), ("1960-02-01", "1960-03-15"), ("2025-07-20", "2025-08-31"),
+                 ("2023-03-15", "2023-04-30")]:
+        vao.append({"action": "嫁娶", "start_date": s, "end_date": e, "top_n": 100,
+                    "people": [{"name": "A", "year_ganzhi": "庚午"}, {"year_ganzhi": "甲子"}]})
+        vao.append({"action": "祭祀", "start_date": s, "end_date": e, "require_verified_hour_table": True,
+                    "top_n": 100})
+        vao.append({"action": "修造動土", "start_date": s, "end_date": e, "allowed_weekdays": [6, 7],
+                    "forbidden_dates": [s]})
+    vao += [{"action": "", "start_date": "2026-12-01", "end_date": "2026-12-31"},
+            {"action": "đi chơi", "start_date": "2026-12-01", "end_date": "2026-12-31"},
+            {"action": "嫁娶", "start_date": "x", "end_date": "2026-12-31"},
+            {"action": "嫁娶", "start_date": "2026-12-31", "end_date": "2026-12-01"},
+            {"action": "嫁娶", "start_date": "1900-12-31", "end_date": "1901-01-02"},
+            {"action": "嫁娶", "start_date": "2026-12-01", "end_date": "2026-12-31", "people": [{"name": "A"}]},
+            "[]", "null"]
+    for v in vao:
+        ca.append({"argv": text, "stdin": v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)})
+    return ca
+
+
+CA_MAU["trach-nhat-text"] = trach_nhat_text

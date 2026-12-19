@@ -15,6 +15,7 @@ mod luc_hao;
 mod mai_hoa;
 mod py;
 mod tam_thuc;
+mod trach_nhat;
 mod tu_vi;
 
 use std::io::{self, BufRead, Read, Write};
@@ -80,6 +81,8 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "mai-hoa" => Some(mai_hoa::run_tho),
         "tu-vi" => Some(tu_vi_tho),
         "tam-thuc" => Some(tam_thuc::chay),
+        "trach-nhat" => Some(trach_nhat::chay),
+        "trach-nhat-text" => Some(trach_nhat::do_ban_chu),
         _ => None,
     }
 }
@@ -150,6 +153,16 @@ fn main() -> ExitCode {
         return huong_dan();
     };
     let mut out = io::stdout().lock();
+    if args[0] == "trach-nhat" && trach_nhat::can_lenh_rieng(&args[1..]) {
+        let (text, ma) = trach_nhat::lenh(&args[1..], || {
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).map(|_| s)
+        });
+        if out.write_all(text.as_bytes()).is_err() {
+            return ExitCode::from(1);
+        }
+        return ExitCode::from(ma);
+    }
     match args.get(1).map(String::as_str) {
         Some("--jsonl") => {
             for dong in io::stdin().lock().lines() {
