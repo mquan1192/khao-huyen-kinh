@@ -6,6 +6,7 @@ dùng cho JSON hỏng). Đầu ra mong đợi không lưu trong repo: golden.py 
 from __future__ import annotations
 
 import csv
+import sys
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -125,3 +126,316 @@ def am_lich() -> list[dict | str]:
 
 
 CA_MAU = {"lich": lich, "am-lich": am_lich}
+
+
+# --- Lục Hào, Mai Hoa Dịch Số ------------------------------------------------------------------
+
+_BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
+_STEMS = "甲乙丙丁戊己庚辛壬癸"
+_NGAY_60 = [_STEMS[i % 10] + _BRANCHES[i % 12] for i in range(60)]
+
+
+def _gio_gieo(rng: random.Random, dau: datetime, cuoi: datetime) -> tuple[str, dict]:
+    """Giờ gieo ngẫu nhiên kèm các trường múi giờ, quy tắc giờ Tý hợp lệ cho năm đó."""
+    t = _ngau_nhien_gio(rng, dau, cuoi)
+    if rng.random() < 0.08:
+        t = t.replace(hour=23)
+    thêm: dict = {}
+    if t.year < 1976 or rng.random() < 0.1:
+        thêm["utc_offset"] = rng.choice([7, 8, 7.0, 7.5, 0, -5, True] if t.year >= 1976 else [7, 8, 7.0, 6])
+    if t.hour == 23 and rng.random() < 0.85:
+        thêm["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+    return _fmt(t), thêm
+
+
+def _moc_giao_tiet(rng: random.Random, n: int, dau_nam: int = 1900, cuoi_nam: int = 2101) -> list[datetime]:
+    """Các mốc giờ địa phương (UTC+7) sát giờ giao tiết: phút trước, đúng phút, phút sau."""
+    with open(REPO / "skills/khk-lich/data/tiet_khi_utc.csv", encoding="utf-8") as f:
+        bang = [datetime.strptime(d["utc"], "%Y-%m-%dT%H:%M:%SZ") for d in csv.DictReader(f)]
+    bang = [u for u in bang if dau_nam <= u.year <= cuoi_nam]
+    ra = []
+    for utc in rng.sample(bang, n):
+        dia_phuong = (utc + timedelta(hours=7)).replace(second=0)
+        ra += [dia_phuong + timedelta(minutes=d) for d in (-1, 0, 1)]
+    return ra
+
+
+def luc_hao() -> list[dict | str]:
+    rng = random.Random(HAT_GIONG)
+    ca: list[dict | str] = []
+    dung_than = ["父母", "兄弟", "官鬼", "妻財", "子孫", "世", "phụ mẫu", "Huynh Đệ", "QUAN QUỶ", "thê tài", "tử tôn",
+                 "thế", " 妻財 ", "sai", "", None, 0, ["妻財"], "妻财", "Thê  tài"]
+    loai_viec = ["PARENT", "ELDER", "DOCUMENT", "HOUSE", "VEHICLE", "CAREER", "OFFICIAL", "HUSBAND", "THIEF",
+                 "SIBLING", "PEER", "WEALTH", "WIFE", "SERVANT", "PROPERTY_VALUE", "CHILD", "MEDICINE", "STUDENT",
+                 "ANIMAL", "wealth", "Child", "x", "", None, 5, "WEALTH "]
+    dau, cuoi = datetime(1900, 3, 1), datetime(2101, 10, 30)
+
+    # Toàn bộ 4^6 tổ hợp hào 6/7/8/9, mỗi tổ hợp một giờ gieo và một lựa chọn dụng thần.
+    for i in range(4096):
+        hao = [(6, 7, 8, 9)[(i >> (2 * k)) & 3] for k in range(6)]
+        gio, them = _gio_gieo(rng, dau, cuoi)
+        r: dict = {"question": "Hỏi việc", "cast_time": gio, "lines": hao, **them}
+        if rng.random() < 0.9:
+            r["useful"] = rng.choice(dung_than[:13])
+        elif rng.random() < 0.7:
+            r["question_category"] = rng.choice(loai_viec)
+        ca.append(r)
+
+    # Mỗi quẻ 64 × dụng thần: đủ các nhánh lục thân lộ, phục thần, nhiều hào cùng lục thân.
+    for i in range(64):
+        hao = [(7, 8)[(i >> k) & 1] for k in range(6)]
+        for u in ["父母", "兄弟", "官鬼", "妻財", "子孫", "世"]:
+            gio, them = _gio_gieo(rng, datetime(1980, 1, 1), datetime(2100, 1, 1))
+            ca.append({"question": "Q", "cast_time": gio, "lines": hao, "useful": u, **them})
+
+    for u in dung_than:
+        for loai in (None, "WEALTH"):
+            r = {"question": "Hỏi", "cast_time": "2026-11-22 09:30", "lines": [7, 8, 9, 7, 6, 8]}
+            if u is not None:
+                r["useful"] = u
+            if loai:
+                r["question_category"] = loai
+            ca.append(r)
+    for loai in loai_viec:
+        ca.append({"question": "Hỏi", "cast_time": "2026-11-22 09:30", "lines": [9, 8, 8, 7, 7, 6], "question_category": loai})
+        ca.append({"question": "Hỏi", "cast_time": "2026-11-22 09:30", "lines": [9, 8, 8, 7, 7, 6], "question_category": loai,
+                   "useful": "官鬼"})
+
+    # Mọi cách viết giá trị hào.
+    cach_viet = ["6", "7", "8", "9", "老陰", "少陽", "少陰", "老陽", "ㄨ", "x", "X", "⚊", "⚋", "○", "o", "O", " 7 ", "0", "1",
+                 "", "abc", 7.0, 6.5, True, False, None, [7], {"a": 1}, "x ", "老陽 ", "Ｘ", "10", 10, -7, "７", "'7'"]
+    for v in cach_viet:
+        for vi_tri in range(6):
+            hao = [7, 8, 9, 7, 6, 8]
+            hao[vi_tri] = v
+            ca.append({"question": "Hỏi", "cast_time": "2026-11-22 09:30", "lines": hao})
+    for hao in [[], [7] * 5, [7] * 7, "789766", {"a": 1}, None, 6, True, "", ["7", "8", "9", "7", "6", "8"],
+                ["老陽", "少陰", "少陽", "老陰", "○", "ㄨ"], ["⚊", "⚋", "⚊", "⚋", "o", "x"]]:
+        ca.append({"question": "Hỏi", "cast_time": "2026-11-22 09:30", "lines": hao})
+    ca.append({"question": "Hỏi", "cast_time": "2026-11-22 09:30"})
+
+    # Câu hỏi.
+    for q in ["", "  ", "\u3000", "\x1f", None, 0, False, 5, 1.5, [], ["a"], {}, {"a": 1}, "x" * 5, " việc  ", "Ca\u00a0y", True,
+              ["it's"], 1e16, [1.0, None, True, "a'b"]]:
+        ca.append({"question": q, "cast_time": "2026-11-22 09:30", "lines": [7, 8, 9, 7, 6, 8]})
+    ca.append({"cast_time": "2026-11-22 09:30", "lines": [7, 8, 9, 7, 6, 8]})
+
+    # Thời điểm gieo: sát giờ giao tiết (nguyệt kiến đổi), 23:xx, ranh giới bảng, định dạng sai.
+    for t in _moc_giao_tiet(rng, 250):
+        r = {"question": "Hỏi", "cast_time": _fmt(t), "lines": [rng.choice((6, 7, 8, 9)) for _ in range(6)],
+             "useful": rng.choice(["父母", "兄弟", "官鬼", "妻財", "子孫", "世"])}
+        if t.year < 1976:
+            r["utc_offset"] = 7
+        if t.hour == 23:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        ca.append(r)
+    lech = [None, 7, 8, 7.0, 7.5, -5, 14, -12, 14.01, -12.01, 99, -99, 1000.5, "7", "abc", [7], {}, True, False, 0, 0.0,
+            "inf", 1e-5, 3, 5.75, 6.999999999, -0.5]
+    for gio in ["1899-12-31 12:00", "1900-02-20 06:59", "1900-02-20 07:00", "1900-03-01 12:00", "1975-12-31 23:59",
+                "1976-01-01 00:00", "2000-01-01 23:00", "2026-11-22 23:30", "2101-11-30 12:00", "2101-12-01 07:00",
+                "2101-12-01 07:01", "2102-01-01 00:00", "0001-01-01 00:00", "9999-12-31 23:59", "1976-06-15 12:00"]:
+        for l in lech:
+            r = {"question": "Hỏi", "cast_time": gio, "lines": [7, 8, 9, 7, 6, 8]}
+            if l is not None:
+                r["utc_offset"] = l
+            ca.append(r)
+    for quy_tac in [None, "next_day", "same_day", "sai", 1, "", ["next_day"]]:
+        for gio in ["2026-11-22 22:59", "2026-11-22 23:00", "2026-11-22 23:59", "2026-11-23 00:00"]:
+            r = {"question": "Hỏi", "cast_time": gio, "lines": [7, 8, 9, 7, 6, 8]}
+            if quy_tac is not None:
+                r["late_zi_rule"] = quy_tac
+            ca.append(r)
+    for gio in ["2026-11-22 09:30:00", "2026-11-22T09:30", "2026/11/22 09:30", "22/11/2026 09:30", "2026-11-22", "09:30", "",
+                "abc", " 2026-11-22 09:30", "2026-02-30 09:30", "2026-11-22 24:00", "2026-11-22 9:5", "2026-1-2 3:4",
+                None, 0, False, 20261122, 2026.5, [], ["2026-11-22 09:30"], {}, True, "2026-11-22 09:30\n"]:
+        ca.append({"question": "Hỏi", "cast_time": gio, "lines": [7, 8, 9, 7, 6, 8]})
+
+    # Nguyệt kiến và nhật thần tự khai.
+    for _ in range(300):
+        r = {"question": "Hỏi", "lines": [rng.choice((6, 7, 8, 9)) for _ in range(6)],
+             "month_branch": rng.choice(_BRANCHES), "day_ganzhi": rng.choice(_NGAY_60)}
+        if rng.random() < 0.8:
+            r["useful"] = rng.choice(["父母", "兄弟", "官鬼", "妻財", "子孫", "世"])
+        if rng.random() < 0.3:
+            r["cast_time"] = "bad"
+        ca.append(r)
+    for mb in ["子", "亥", "", "子丑", "丑寅卯", "x", "None", None, 5, "甲", " 子", "子 ", "巳午未申酉戌亥子丑寅卯辰", True, ["子"]]:
+        for dg in ["甲子", "乙卯", "癸亥", "甲丑", "", "abc", None, 12, "乙卯 ", "甲子甲子", True, "子甲"]:
+            r = {"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "useful": "官鬼"}
+            if mb is not None:
+                r["month_branch"] = mb
+            if dg is not None:
+                r["day_ganzhi"] = dg
+            ca.append(r)
+    ca += [{"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "month_branch": "子"},
+           {"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "day_ganzhi": "乙卯"},
+           {"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "month_branch": "", "day_ganzhi": "乙卯"},
+           {"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "month_branch": None, "day_ganzhi": "乙卯"},
+           {"question": "Hỏi", "lines": [7, 8, 9, 7, 6, 8], "month_branch": "子", "day_ganzhi": None}]
+
+    # Đầu vào không phải object, JSON hỏng.
+    ca += ["{", "", "   ", "null", "[]", "1", '"x"', "true", "{}", '{"question": "Hỏi"}', "[1, 2]", '{"question":',
+           '{"question": "Hỏi", "lines": [7,8,9,7,6,8], "cast_time": "2026-11-22 09:30", "useful": NaN}',
+           '{"question": "Hỏi", "lines": [7,8,9,7,6,8], "cast_time": "2026-11-22 09:30", "utc_offset": Infinity}']
+    return ca
+
+
+def _ngay_nhuan() -> list[datetime]:
+    """Một ngày dương trong mỗi tháng nhuận âm lịch 1968-2100 (quét 5 ngày một lần, đủ bắt mọi tháng nhuận)."""
+    sys.path.insert(0, str(REPO / "skills/khk-tu-vi/scripts"))
+    import vn_lunar  # noqa: PLC0415
+
+    ra: list[datetime] = []
+    d = datetime(1968, 1, 1)
+    while d.year <= 2100:
+        if vn_lunar.solar_to_lunar(d.day, d.month, d.year).is_leap:
+            ra.append(d)
+        d += timedelta(days=3)
+    return ra
+
+
+def mai_hoa() -> list[dict | str]:
+    rng = random.Random(HAT_GIONG)
+    ca: list[dict | str] = []
+    dau, cuoi = datetime(1968, 1, 1), datetime(2100, 12, 31, 23, 59)
+    nhuan = _ngay_nhuan()
+
+    # Khởi quẻ theo thời gian: ngày ngẫu nhiên khắp 1968-2100, đủ 24 giờ, kể cả 23:xx.
+    for _ in range(1600):
+        t = _ngau_nhien_gio(rng, dau, cuoi)
+        if rng.random() < 0.1:
+            t = t.replace(hour=23)
+        r: dict = {"question": "Hỏi việc", "method": "time", "cast_time": _fmt(t)}
+        if t.hour == 23 and rng.random() < 0.85:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        if rng.random() < 0.1:
+            r["utc_offset"] = rng.choice([7, 8, 7.0, 7.5, 0, -5, True])
+        if rng.random() < 0.05:
+            r["leap_month_number"] = rng.choice([1, 4, 12, "5", 0, 13, -1, 3.9, True, "0"])
+        ca.append(r)
+
+    # Tháng nhuận: không khai, khai số tháng đủ kiểu.
+    cach_khai = [None, 1, 4, 5, 12, "4", " 5 ", 0, "0", -3, 99, 3.9, True, False, "abc", "", "4.5", [], {}, [4], "1_2"]
+    for t in nhuan:
+        t = t.replace(hour=rng.randrange(24), minute=rng.randrange(60))
+        r = {"question": "Hỏi", "method": "time", "cast_time": _fmt(t)}
+        if t.hour == 23:
+            r["late_zi_rule"] = rng.choice(["next_day", "same_day"])
+        k = rng.choice(cach_khai)
+        if k is not None:
+            r["leap_month_number"] = k
+        ca.append(r)
+    for k in cach_khai:
+        for gio in ["2026-11-22 09:30", "2023-03-30 12:00", "2025-08-01 12:00"]:
+            r = {"question": "Hỏi", "method": "time", "cast_time": gio}
+            if k is not None:
+                r["leap_month_number"] = k
+            ca.append(r)
+
+    # Sát giờ giao tiết (mùa và nguyệt kiến đổi), trong khoảng âm lịch hỗ trợ.
+    for t in _moc_giao_tiet(rng, 200, 1968, 2100):
+        r = {"question": "Hỏi", "method": rng.choice(["time", "numbers"]), "cast_time": _fmt(t)}
+        if r["method"] == "numbers":
+            r["numbers"] = [rng.randint(1, 100)]
+        if t.hour == 23:
+            r["late_zi_rule"] = "next_day"
+        ca.append(r)
+
+    # Đủ 64 quẻ qua số quẻ: ghép hai số, ghép với giờ.
+    for a in range(1, 9):
+        for b in range(1, 13):
+            ca.append({"question": "Hỏi", "method": "numbers", "numbers": [a, b]})
+    for _ in range(300):
+        r = {"question": "Hỏi", "method": "numbers",
+             "numbers": [rng.choice([rng.randint(1, 50), rng.randint(1, 10**6), 10**15])
+                         for _ in range(rng.choice([1, 2]))]}
+        if rng.random() < 0.7:
+            r["cast_time"] = _fmt(_ngau_nhien_gio(rng, dau, cuoi))
+        ca.append(r)
+    for nums in [[], [1, 2, 3], [0], [-1], [1, 0], [1.5], [3.0], ["3"], [True], [False], [True, True], [None], "3", 3, None,
+                  {"a": 1}, [1, [2]], [8, 8], [16, 16], [6, 6], [7, 7], [2**62], [2**63 - 1]]:
+        for cast in (None, "2026-11-22 09:30", "2026-11-22 23:30"):
+            r = {"question": "Hỏi", "method": "numbers", "numbers": nums}
+            if cast:
+                r["cast_time"] = cast
+                if cast.endswith("23:30"):
+                    r["late_zi_rule"] = "same_day"
+            ca.append(r)
+    ca.append({"question": "Hỏi", "method": "numbers"})
+
+    # Âm lịch tự khai.
+    for _ in range(400):
+        r = {"question": "Hỏi", "method": "time",
+             "lunar_declared": {"year_branch": rng.choice(_BRANCHES), "month": rng.randint(1, 12),
+                                "day": rng.randint(1, 30), "hour_branch": rng.choice(_BRANCHES)}}
+        if rng.random() < 0.2:
+            r["cast_time"] = _fmt(_ngau_nhien_gio(rng, dau, cuoi))
+        ca.append(r)
+    for d in [{}, None, "abc", [], [1], 5, True, 0, "", {"year_branch": "子"}, {"year_branch": "子", "month": 1, "day": 1},
+              {"year_branch": "子", "month": 0, "day": 1, "hour_branch": "子"},
+              {"year_branch": "子", "month": 13, "day": 1, "hour_branch": "子"},
+              {"year_branch": "子", "month": 1, "day": 31, "hour_branch": "子"},
+              {"year_branch": "子", "month": 1, "day": 0, "hour_branch": "子"},
+              {"year_branch": "x", "month": 1, "day": 1, "hour_branch": "子"},
+              {"year_branch": "子", "month": 1, "day": 1, "hour_branch": "x"},
+              {"year_branch": "", "month": 1, "day": 1, "hour_branch": ""},
+              {"year_branch": "子丑", "month": 1, "day": 1, "hour_branch": "丑寅"},
+              {"year_branch": "亥子", "month": 1, "day": 1, "hour_branch": "子"},
+              {"year_branch": "子", "month": "3", "day": "4", "hour_branch": "午"},
+              {"year_branch": "子", "month": 3.9, "day": 4.1, "hour_branch": "午"},
+              {"year_branch": "子", "month": True, "day": True, "hour_branch": "午"},
+              {"year_branch": "子", "month": None, "day": 1, "hour_branch": "午"},
+              {"year_branch": "子", "month": "x", "day": 1, "hour_branch": "午"},
+              {"year_branch": 1, "month": 1, "day": 1, "hour_branch": "午"},
+              {"year_branch": "亥", "month": 12, "day": 30, "hour_branch": "亥"}]:
+        r = {"question": "Hỏi", "method": "time", "lunar_declared": d}
+        ca.append(r)
+        ca.append({**r, "cast_time": "2026-11-22 09:30"})
+        ca.append({**r, "method": "numbers", "numbers": [3, 4]})
+    ca.append({"question": "Hỏi", "method": "time", "lunar_declared": {"year_branch": "子", "month": 1, "day": 1,
+                                                                        "hour_branch": "子"}, "cast_time": "bad"})
+
+    # Biên giới, định dạng sai, thiếu trường.
+    lech = [None, 7, 8, 7.0, 7.5, -5, 14, -12, 14.01, 99, "7", "abc", [7], True, 0]
+    for gio in ["1899-12-31 12:00", "1900-03-01 12:00", "1967-12-31 12:00", "1968-01-01 00:00", "1968-01-01 06:59",
+                "1975-12-31 23:59", "1976-01-01 00:00", "2100-12-31 12:00", "2100-12-31 23:30", "2101-01-01 12:00",
+                "2101-12-01 07:01", "2102-01-01 00:00", "0001-01-01 00:00", "9999-12-31 23:59"]:
+        for l in lech:
+            for method in ("time", "numbers"):
+                r = {"question": "Hỏi", "method": method, "cast_time": gio}
+                if method == "numbers":
+                    r["numbers"] = [5]
+                if l is not None:
+                    r["utc_offset"] = l
+                if gio.endswith("23:30") or gio.endswith("23:59"):
+                    r["late_zi_rule"] = "next_day"
+                ca.append(r)
+    for gio in ["2026-11-22 09:30:00", "2026-11-22T09:30", "2026/11/22 09:30", "2026-11-22", "", "abc", None, 0, False, 20261122,
+                [], {}, True, "2026-02-30 09:30", "2026-11-22 24:00", "2026-11-22 9:5", " 2026-11-22 09:30"]:
+        for method in ("time", "numbers"):
+            r = {"question": "Hỏi", "method": method, "cast_time": gio}
+            if method == "numbers":
+                r["numbers"] = [3]
+            ca.append(r)
+    for q in ["", "  ", None, 0, 5, [], ["a"], {}, True, "việc"]:
+        ca.append({"question": q, "method": "time", "cast_time": "2026-11-22 09:30"})
+    for m in [None, "", "Time", "TIME", "numbers ", "x", 0, [], ["time"], True, "time"]:
+        r = {"question": "Hỏi", "cast_time": "2026-11-22 09:30"}
+        if m is not None:
+            r["method"] = m
+        ca.append(r)
+    ca.append({"method": "time", "cast_time": "2026-11-22 09:30"})
+    ca.append({"question": "Hỏi", "method": "time"})
+    for quy_tac in [None, "next_day", "same_day", "sai", 1, ""]:
+        for gio in ["2026-11-22 22:59", "2026-11-22 23:00", "2026-11-22 23:59", "2024-02-29 23:30", "2100-12-30 23:30"]:
+            r = {"question": "Hỏi", "method": "time", "cast_time": gio}
+            if quy_tac is not None:
+                r["late_zi_rule"] = quy_tac
+            ca.append(r)
+    ca += ["{", "", "null", "[]", "1", '"x"', "{}", '{"question": "Hỏi"}', '{"question":',
+           '{"question": "Hỏi", "method": "time", "cast_time": "2026-11-22 09:30", "utc_offset": NaN}']
+    return ca
+
+
+CA_MAU["luc-hao"] = luc_hao
+CA_MAU["mai-hoa"] = mai_hoa
