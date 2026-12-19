@@ -27,7 +27,7 @@ OUT = ROOT / "web" / "static" / "nguon.json"
 
 # Thứ tự và tên môn trên trang (môn hay dùng đứng trước).
 MON = [("tu_vi", "Tử Vi"), ("bat_tu", "Bát Tự"), ("trach_nhat", "Chọn ngày và lịch"), ("phong_thuy", "Phong thủy, hướng nhà"),
-       ("mai_hoa", "Mai Hoa"), ("luc_hao", "Lục Hào"), ("ky_mon", "Kỳ Môn"), ("thai_at", "Thái Ất"),
+       ("mai_hoa", "Mai Hoa"), ("luc_hao", "Lục Hào"), ("ky_mon", "Kỳ Môn"), ("luc_nham", "Lục Nhâm"), ("thai_at", "Thái Ất"),
        ("that_chinh", "Thất Chính, thiên văn"), ("nen_tang", "Dịch học, tượng số"),
        ("kinh_su", "Kinh sử, loại thư, bút ký")]
 WIKI = {"ws": "https://zh.wikisource.org/wiki/", "wp": "https://zh.wikipedia.org/wiki/"}
@@ -56,7 +56,8 @@ def build() -> dict:
         eds = [e["url"] for e in w.get("editions") or [] if e.get("url")]
         sach.append({"han": w["han"], "vi": w["vi"], "mon": w["mon"], "soan": w["attribution"]["text"],
                      "lop": "trich" if w["id"] in dung else "so", "ban": BAN[w["status"]],
-                     "url": eds[0] if eds else None, "noi": "ws" if eds else None})
+                     "url": eds[0] if eds else None,
+                     "noi": None if not eds else "ws" if eds[0].startswith("https://zh.wikisource") else "khac"})
     seen = {s["han"] for s in sach}
     thu_muc = yaml.safe_load(THU_MUC.read_text(encoding="utf-8"))
     for w in thu_muc["works"]:

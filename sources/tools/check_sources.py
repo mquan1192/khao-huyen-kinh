@@ -23,7 +23,7 @@ ENGINE = ROOT / "artifact" / "ENGINE"
 SCAN_SUFFIXES = {".yaml", ".yml", ".json", ".md", ".py"}
 STATUSES = {"PUBLIC_TRANSCRIPTION_LOCATED", "PUBLIC_TRANSCRIPTION_PARTIAL", "PUBLIC_FACSIMILE_LOCATED",
             "SOURCE_LOCATED_ACCESS_RESTRICTED", "SOURCE_NOT_LOCATED_PUBLIC"}
-MON = {"bat_tu", "tu_vi", "luc_hao", "mai_hoa", "trach_nhat", "phong_thuy", "ky_mon", "thai_at", "that_chinh"}
+MON = {"bat_tu", "tu_vi", "luc_hao", "mai_hoa", "trach_nhat", "phong_thuy", "ky_mon", "luc_nham", "thai_at", "that_chinh"}
 CONFIDENCE = {"established", "traditional", "uncertain"}
 ROADMAP = {"GD1", "GD2", "GD3", "GD5", "GD6"}
 KINDS = {"transcription", "facsimile"}

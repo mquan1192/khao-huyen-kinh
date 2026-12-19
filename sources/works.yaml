@@ -159,8 +159,9 @@ works:
     match: [卜筮正宗]
     editions:
       - {kind: transcription, site: zh.wikisource, title: "卜筮正宗（河潞武子龄校本）", url: "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）", note: "mới có phần đầu"}
+      - {kind: facsimile, site: archive.org, title: "卜筮正宗全書 (1787), 6 tập", url: "https://archive.org/details/20260507_20260507_0428", note: "ảnh bản khắc gỗ đủ 14 quyển, chia 6 mục trên archive.org (quyển 1–2 ở mục này; 3–4, 5–6, 7–9, 10–12, 13–14 ở 2_20260507_202605, 3_20260507, 4_20260507, 5_20260507_202605, 6_20260507); chưa đọc"}
     status: PUBLIC_TRANSCRIPTION_PARTIAL
-    note: "Kiểm lại 2026-11-26: trang mục lục liệt kê 14 quyển nhưng mới chỉ có trang 卷前 (bài tựa); chưa quyển nào có chữ, nên chưa đối chiếu được quy tắc nào."
+    note: "Kiểm lại 2026-12-19: Wikisource vẫn chỉ có trang 卷前 (các trang 卷01–卷14 chưa tạo). Bản ảnh đủ 14 quyển có trên archive.org (tìm được 2026-12-19), chưa đọc nên chưa đối chiếu được quy tắc nào."
   - id: huozhulin
     han: 火珠林
     vi: Hỏa Châu Lâm
@@ -276,8 +277,10 @@ works:
     attribution: {text: "Đề Nhược Quán đạo nhân (箬冠道人)", confidence: traditional}
     roadmap: GD6
     match: [八宅明鏡]
-    editions: []
-    status: SOURCE_NOT_LOCATED_PUBLIC
+    editions:
+      - {kind: facsimile, site: archive.org, title: "乾坤法竅. 八宅明鏡 (掃葉山房刊本, 1760)", url: "https://archive.org/details/20260507_20260507_0702", note: "ảnh bản khắc gỗ, in chung với 乾坤法竅; chữ máy đọc (OCR) của archive.org hỏng, phải đọc trên ảnh"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Tìm được 2026-12-19. Đã đọc trên ảnh tờ 282 (論男女生命) và tờ 288 (遊年歌, 排山掌上起三元甲子訣), kết quả ở sources/doi_chieu.yaml (pt_dai_du_nien, pt_menh_quai). Phần còn lại chưa đọc."
   # ---------------- Sách đưa từ thư mục sách nền vào đối chiếu chéo (2026-11-26) ----------------
   - id: wuxing_jingji
     han: 五行精紀
@@ -430,3 +433,48 @@ works:
       - {kind: transcription, site: zh.wikisource, title: "元史", url: "https://zh.wikisource.org/wiki/元史"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
     note: "Dùng 卷五十四 (授時曆經上): 黃道宿度 và 黃道十二次宿度, gốc của bảng ranh mười hai cung. Có phiếu trong sources/doi_chieu.yaml."
+  # ---------------- Sách tìm thêm ngày 2026-12-19 (thread "Tìm và đối chiếu thêm sách") ----------------
+  - id: liuren_daquan
+    han: 六壬大全
+    vi: Lục Nhâm Đại Toàn
+    mon: luc_nham
+    attribution: {text: "Không ghi người soạn; bản Minh do Quách Tái Lai (郭載騋) hiệu, chép vào Tứ khố toàn thư", confidence: traditional}
+    roadmap: GD6
+    match: [六壬大全]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "六壬大全 (四庫全書本)", url: "https://zh.wikisource.org/wiki/六壬大全_(四庫全書本)"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách Lục Nhâm (thức thứ ba của Tam thức); KHK chưa tính Lục Nhâm. Quyển 1 có bảng thần sát theo can, theo chi, theo tháng (bảng chép dồn cột nên chỉ trích những dòng đọc được trọn). Bản chép Tứ khố hay viết 巳 thành 己. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xuanze_jiyao
+    han: 選擇紀要
+    vi: Tuyển Trạch Kỷ Yếu (Triều Tiên)
+    mon: trach_nhat
+    attribution: {text: "Triều Tiên Nam Bính Cát (南秉吉), năm 1867", confidence: established}
+    roadmap: GD3
+    match: [選擇紀要]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "選擇紀要", url: "https://zh.wikisource.org/wiki/選擇紀要"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách chọn ngày của Quan Tượng Giám Triều Tiên, tổng hợp từ 協紀辨方書 và sách Trung Hoa. Là một truyền thống ngoài Trung Quốc (như Việt Nam), nên có ích để xem các bảng có được giữ nguyên khi truyền ra ngoài không. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xuanze_yaolue
+    han: 選擇要略
+    vi: Tuyển Trạch Yếu Lược (Triều Tiên)
+    mon: trach_nhat
+    attribution: {text: "Triều Tiên Lý Thuần Chi (李純之), thời Thế Tông (thế kỷ 15)", confidence: traditional}
+    roadmap: GD3
+    match: [選擇要略]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "選擇要略", url: "https://zh.wikisource.org/wiki/選擇要略"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách chọn ngày Triều Tiên thế kỷ 15, trước 協紀辨方書 khoảng ba trăm năm. Bảng thần sát chép theo hàng 12 tháng; câu trích bỏ ký hiệu bảng (|). Có phiếu trong sources/doi_chieu.yaml."
+  - id: donggong_xuanze
+    han: 董公選擇日要覽
+    vi: Đổng Công Tuyển Trạch Nhật Yếu Lãm
+    mon: trach_nhat
+    attribution: {text: "Đề Đổng Đức Chương (董德彰, hiệu Ngân Phong); không rõ đời", confidence: uncertain}
+    roadmap: GD3
+    match: [董公選擇]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "董公選擇日要覽", url: "https://zh.wikisource.org/wiki/董公選擇日要覽"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Gốc của lối xem ngày theo Đổng Công còn dùng ở Việt Nam. Sách đi theo từng tháng, từng ngày trực (建除), không chép bảng thần sát riêng. Bản chép không ghi bản gốc. Có phiếu trong sources/doi_chieu.yaml."

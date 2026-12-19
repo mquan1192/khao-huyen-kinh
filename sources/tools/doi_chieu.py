@@ -23,7 +23,8 @@ WORKS = ROOT / "sources" / "works.yaml"
 THU_MUC = ROOT / "sources" / "thu_muc.yaml"
 OUT = ROOT / "docs" / "DOI_CHIEU_SACH.md"
 MON = [("bat_tu", "Bát Tự"), ("tu_vi", "Tử Vi"), ("luc_hao", "Lục Hào"), ("mai_hoa", "Mai Hoa"), ("trach_nhat", "Chọn ngày"),
-       ("ky_mon", "Kỳ Môn"), ("thai_at", "Thái Ất"), ("that_chinh", "Thất Chính Tứ Dư"), ("phong_thuy", "Hướng nhà")]
+       ("ky_mon", "Kỳ Môn"), ("luc_nham", "Lục Nhâm"), ("thai_at", "Thái Ất"), ("that_chinh", "Thất Chính Tứ Dư"), ("phong_thuy", "Hướng nhà")]
+ANH = "archive.org/"  # trang của phiếu đọc trên ảnh bản khắc (archive.org/<mã mục>, tờ ...)
 CHANGE = {"none": "Giữ nguyên", "note": "Giữ phép tính, thêm ghi chú trong kết quả", "added": "Thêm mới vào phép tính",
           "changed": "Đổi phép tính", "open": "Chưa làm, chờ thêm nguồn"}
 
@@ -74,6 +75,8 @@ def validate(doc: dict) -> list[str]:
                     errs.append(f"{iid}/{r.get('key')}: {v['source_id']} chưa có bản công khai, không được tính phiếu")
                 if not v.get("page") or not v.get("quote"):
                     errs.append(f"{iid}/{r.get('key')}: phiếu thiếu page hoặc quote")
+                elif str(v["page"]).startswith(ANH) and not v.get("note"):
+                    errs.append(f"{iid}/{r.get('key')}: phiếu đọc trên ảnh ({v['page']}) phải có note nói tờ nào, chép thế nào")
     for row in doc.get("not_used", []) + doc.get("single_source", []):
         if row.get("source_id") not in known or not row.get("ly_do"):
             errs.append(f"not_used/single_source: {row.get('source_id')} không có trong works.yaml hoặc thiếu ly_do")
@@ -106,7 +109,9 @@ def render(doc: dict) -> str:
     out = ["# Đối chiếu chéo giữa các sách", "",
            "File này sinh tự động từ `sources/doi_chieu.yaml` bằng `python sources/tools/doi_chieu.py --write`. Đừng sửa tay.", "",
            f"Ngày đọc các bản chép: {doc['access_date']}. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, "
-           "kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`.", "",
+           "kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của "
+           "Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc "
+           "(không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.", "",
            "**Cách chọn.** " + " ".join(doc["rule"].split()), "",
            f"Đã đối chiếu {len(items)} điểm trên {len(books)} bộ sách. "
            f"{sum(len(tally(it)) > 1 for it in items)} điểm có sách chép khác nhau; "
@@ -169,9 +174,22 @@ def _raw(page: str) -> str:
     for attempt in range(5):
         text = subprocess.run(args, capture_output=True, text=True).stdout
         if text and not text.lstrip().startswith("<!DOCTYPE"):
-            return text
+            m = re.match(r"\s*#(?:REDIRECT|重定向)\s*\[\[([^\]|]+)", text, re.I)
+            return _raw(m.group(1).strip()) if m else text
         time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"không tải được {page}")
+
+
+def _wiki(text: str) -> str:
+    """Đưa mã wiki về dạng câu trích: chú nhỏ {{SKnotes|x}}, {{YL|x}} thành 〔x〕, bỏ -{x}- và dấu thụt dòng."""
+    text = re.sub(r"\{\{\s*(?:SK\s*notes?|SK\s*comment|YL)\s*\|\s*([^{}|]*)\}\}", r"〔\1〕", text)
+    text = re.sub(r"-\{([^{}]*)\}-", r"\1", text)
+    return re.sub(r"^[:;]+", "", text, flags=re.M)
+
+
+def _flat(text: str) -> str:
+    """Bỏ khoảng trắng và ký hiệu bảng wiki (|) để so câu trích."""
+    return re.sub(r"[\s|]+", "", text)
 
 
 def verify_online(doc: dict) -> list[str]:
@@ -180,10 +198,12 @@ def verify_online(doc: dict) -> list[str]:
     for it in doc["items"]:
         for r in it["readings"]:
             for v in r["votes"]:
+                if str(v["page"]).startswith(ANH):
+                    continue  # chép tay từ ảnh bản khắc, không có bản chữ để tải về so
                 if v["page"] not in pages:
-                    pages[v["page"]] = re.sub(r"\s+", "", _raw(v["page"]))
+                    pages[v["page"]] = _flat(_wiki(_raw(v["page"])))
                     time.sleep(1.5)
-                if re.sub(r"\s+", "", v["quote"]) not in pages[v["page"]]:
+                if _flat(v["quote"]) not in pages[v["page"]]:
                     errs.append(f"{it['id']}/{r['key']}: không thấy nguyên văn trong {v['page']}: {v['quote'][:30]}")
     return errs
 

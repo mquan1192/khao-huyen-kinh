@@ -33,6 +33,6 @@
 |---|---|---|
 | Địa Lý Biện Chính | 地理辨正 | PUBLIC_TRANSCRIPTION_PARTIAL |
 | Dương Trạch Thập Thư | 陽宅十書 | PUBLIC_TRANSCRIPTION_LOCATED |
-| Bát Trạch Minh Kính | 八宅明鏡 | SOURCE_NOT_LOCATED_PUBLIC |
+| Bát Trạch Minh Kính | 八宅明鏡 | PUBLIC_FACSIMILE_LOCATED |
 
 Sách nền trong `sources/thu_muc.yaml`: 23 bộ.
