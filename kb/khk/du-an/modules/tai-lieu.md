@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 17 · Dấu nguồn: `93ab89201883` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 18 · Dấu nguồn: `661baa804efe` · State: current
 
 ## README (`README.md`)
 
@@ -99,6 +99,18 @@
 - 3. Thủy khẩu (水口) (`docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md:114`)
 - 4. Thủy pháp (水法) (`docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md:162`)
 - 5. Điểm lệch sau khi đọc trọn đoạn gốc (`docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md:207`)
+
+## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
+
+- 1. Mục đích và phạm vi (`docs/rust/KE_HOACH.md:7`)
+- 2. Hiện trạng (số đo ngày 19/12/2026) (`docs/rust/KE_HOACH.md:21`)
+- 3. Kiến trúc đề xuất (`docs/rust/KE_HOACH.md:42`)
+- 4. Cách kiểm tương đương (`docs/rust/KE_HOACH.md:70`)
+- 5. Thiết kế lại giao diện (`docs/rust/KE_HOACH.md:79`)
+- 6. Triển khai (`docs/rust/KE_HOACH.md:91`)
+- 7. Lộ trình (`docs/rust/KE_HOACH.md:98`)
+- 8. Rủi ro (`docs/rust/KE_HOACH.md:111`)
+- 9. Điểm cần anh quyết (`docs/rust/KE_HOACH.md:121`)
 
 ## Kiểm trước khi merge
 
