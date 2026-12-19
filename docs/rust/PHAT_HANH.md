@@ -1,0 +1,121 @@
+# Phát hành và cài đặt `khk-web`
+
+Chặng R5a của kế hoạch Rust (`KE_HOACH.md`, mục 6) dựng đường phát hành cho `khk-web` và lệnh `khk`, theo cách repo qdash đang làm. Bản phát hành chỉ do GitHub Actions build, ký và đẩy lên, từ một tag `vX.Y.Z` trên `main`; không ai build hay ký tay. Máy chủ cài bằng `release/install.sh`: kiểm chữ ký, đổi symlink, khởi động lại dịch vụ, lỗi thì tự quay về bản trước.
+
+Tài liệu này chỉ ghi đường dẫn chung (`/opt/khk`, `/etc/khk`). Địa chỉ máy chủ, tên máy, mã truy cập và cấu hình proxy không ghi vào repo công khai này.
+
+## 1. Một bản phát hành gồm gì
+
+Workflow `.github/workflows/release.yml` tạo các tệp sau:
+
+| Tệp | Nội dung |
+|---|---|
+| `khk-x86_64-linux.tar.gz` | Thư mục `khk-vX.Y.Z/`: `khk-web`, `khk` (tệp chạy tĩnh x86_64 musl), `LICENSE`, `NOTICE`, `licenses/` (giấy phép phông), `release/` (`install.sh`, `verify-release.sh`, `prune-releases.sh`, `khk-web.service`, `khk.env.example`) |
+| `….tar.gz.sha256` | Mã SHA-256 cho `sha256sum -c` |
+| `….tar.gz.minisig` | Chữ ký minisign; lời chú tin cậy `khk vX.Y.Z commit=<commit> file=khk-x86_64-linux.tar.gz sha256=<hex>` |
+| `….tar.gz.sigstore.json` | Bằng chứng build của GitHub (attestation), không bắt buộc, có thể thiếu |
+| `khk.json`, `khk.json.minisig` | Tệp kênh `stable` trỏ tới bản mới nhất, có chữ ký |
+
+Trong bucket R2: bốn tệp đầu nằm ở `khk/vX.Y.Z/`, tệp kênh ở `channels/khk.json` (cùng cách đặt với `channels/qdash.json` của qdash). GitHub release của tag giữ đủ sáu tệp và không bị dọn.
+
+`khk-web` chạy được khi không có thư mục repo: trang tĩnh `web/static` được nhúng vào tệp chạy lúc build (`rust/crates/khk-web/build.rs`), cùng byte, cùng `ETag` với bản đọc từ đĩa. `KHK_STATIC_DIR` vẫn đè được khi sửa giao diện. `/api/health` báo `release` bằng nội dung `skills/khao-huyen-kinh/VERSION` lúc build, như `release()` của `web/khk_api.py`.
+
+## 2. Ba job của workflow
+
+| Lần chạy | `build` | `dry-run` | `publish` |
+|---|---|---|---|
+| Đẩy tag `vX.Y.Z` lên `mquan1192/khao-huyen-kinh` | Có | Có | Có, trong Environment `release` |
+| Pull request sửa `release/**`, workflow hoặc `build.rs` của `khk-web` | Có | Có | Không |
+| Chạy tay (`workflow_dispatch`) | Có | Có | Không |
+
+- `build` không có secret, token chỉ đọc. Với tag, job kiểm tag đúng dạng `vX.Y.Z`, bằng `v` + nội dung `VERSION`, và commit nằm trên `main`. Sau đó job chạy test, build `khk-web` và `khk` cho `x86_64-unknown-linux-musl`, kiểm tệp chạy không phụ thuộc thư viện động và không chứa đồng hồ thử, chạy thử `khk-web` khi đã cất `web/static` đi, chạy `golden.py` cho mọi môn của `rust.yml` và `golden_web.py` trên bản musl, rồi đóng gói hai lần để chứng minh gói tái lập được (cùng byte).
+- `dry-run` chạy đúng các lệnh của `publish` với một khóa minisign tạo trong job và một thư mục trên runner thay cho bucket: không đẩy gì lên R2 hay GitHub. Job còn cài thử gói vừa build bằng `install.sh` vào thư mục tạm, chạy các test script dưới `dash` và `bash --posix`, và ShellCheck.
+- `publish` theo thứ tự: đủ secret, đọc và kiểm tệp kênh hiện tại, ký rồi kiểm bằng khóa công khai đã commit (secret không khớp khóa này dừng ở đây, trước mọi lần đẩy), attestation, đẩy tệp phiên bản (ghi một lần, đọc lại so), GitHub release, đổi kênh, dọn bản cũ trong R2 (giữ 5 bản mới nhất, bản của kênh và bản trước nó; dừng nếu phải xóa quá 3 bản). Chạy lại một `publish` lỗi là an toàn: tệp đã có cùng byte thì qua, khác byte thì dừng.
+
+Đồng hồ thử của `golden_web.py` (`KHK_DEBUG_CLOCK`, `KHK_TEST_NOW`, header `X-KHK-Test-Now`) chỉ có khi build với tính năng cargo `test-hooks`. Gói phát hành không có tính năng này; bước "No test hooks" dừng job nếu tệp chạy chứa các chuỗi trên. Vì vậy `golden_web.py` chạy trên một bản musl thứ hai của cùng mã nguồn, build thêm `test-hooks`, và bản đó không được đóng gói.
+
+## 3. Việc chủ dự án cần làm một lần
+
+Chỉ ghi tên; giá trị không bao giờ vào repo hay log.
+
+1. Environment `release` (Settings, Environments): chỉ cho tag `v*`; nên bật người duyệt là chủ dự án, khi đó mỗi bản phát hành chờ một lần duyệt trước khi ký.
+2. Sáu secret trong Environment đó, cùng tên với qdash: `MINISIGN_SECRET_KEY` (cả tệp khóa bí mật, hai dòng), `MINISIGN_PASSWORD`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (giá trị `qplat-releases`). Token R2 loại "Object Read & Write", giới hạn trong bucket phát hành.
+3. Ruleset cho tag `v*`: hạn chế người tạo, không cho sửa, không cho xóa, để tag phát hành không bị dời.
+4. Khóa minisign: `release/minisign.pub` hiện là khóa phát hành của qdash (key ID `74ED188D99090F5E`). Dùng chung khóa thì hai secret minisign lấy cùng giá trị với qdash. Muốn khóa riêng cho KHK: tạo bằng `minisign -G -E`, commit `release/minisign.pub` mới và đặt hai secret theo khóa đó. Lời chú tin cậy có tên dự án (`khk v…`, `khk channel=…`), nên chữ ký của bản qdash không qua được bước kiểm của KHK và ngược lại.
+5. Quy tắc vòng đời R2 hủy lượt tải nhiều phần dở dang sau 1 ngày (nếu bucket chưa có, vì qdash cũng cần). Không thêm quy tắc xóa theo tuổi cho `khk/` hay `channels/`.
+
+Khi chưa có mục 1 và 2, tag vẫn build và qua `dry-run`; `publish` dừng ngay bước đầu với lời báo "environment release has no …", trước khi đẩy bất cứ gì.
+
+## 4. Cắt một bản phát hành
+
+1. Trong một PR, đặt `skills/khao-huyen-kinh/VERSION` thành `X.Y.Z` (hiện là `1.0.0-candidate`; tag chỉ nhận ba số). Merge vào `main` khi `rust.yml` và `release.yml` đạt.
+2. Tạo tag trên commit đó của `main` và đẩy lên: `git tag vX.Y.Z <commit>`, `git push origin vX.Y.Z`.
+3. Duyệt job `publish` trong tab Actions (nếu Environment có người duyệt).
+4. Kiểm kết quả: GitHub release `vX.Y.Z` có đủ tệp; trang tóm tắt của `dry-run` liệt kê bucket giả sau khi chạy.
+
+Bản có số thấp hơn bản kênh đang giữ (bản vá cho nhánh cũ) vẫn được đẩy lên `khk/vX.Y.Z/` nhưng không đổi kênh.
+
+## 5. Cài trên máy chủ
+
+Chuẩn bị một lần (với quyền root):
+
+```sh
+useradd --system --no-create-home --shell /usr/sbin/nologin khk
+install -d -m 0750 -o root -g khk /etc/khk
+install -m 0640 -o root -g khk release/khk.env.example /etc/khk/khk.env   # rồi sửa
+install -m 0644 release/khk-web.service /etc/systemd/system/khk-web.service
+systemctl daemon-reload && systemctl enable khk-web
+```
+
+Máy cần `sh`, GNU coreutils, `tar`, `sha256sum`, `curl`, `systemctl` và `minisign` 0.11 trở lên. Khóa công khai lấy một lần từ `release/minisign.pub` của repo và giữ trong cấu hình máy chủ; không lấy khóa từ bucket hay từ gói.
+
+Mỗi lần cài một bản (`install.sh` lấy từ repo, hoặc từ `/opt/khk/current/release/` của bản đang chạy):
+
+```sh
+PUB='<dòng thứ hai của release/minisign.pub>'
+sh install.sh --pubkey "$PUB" X.Y.Z <thư mục chứa gói | https://…/khk/vX.Y.Z/>
+```
+
+`install.sh` làm lần lượt:
+
+1. Tải hoặc chép gói, tệp `.sha256` và `.minisig`.
+2. Kiểm SHA-256, rồi chữ ký và lời chú tin cậy bằng `verify-release.sh` (đúng phiên bản, đúng tên tệp, đúng mã băm). Sai thì dừng, chưa giải nén gì.
+3. Giải nén vào `/opt/khk/releases/vX.Y.Z`. Thư mục đã có thì chỉ dùng lại khi giống hệt gói.
+4. Trỏ `/opt/khk/current` sang bản mới (đổi tên một lần, symlink tương đối), `systemctl restart khk-web`.
+5. Chờ `GET http://127.0.0.1:8787/api/health` trả 200 với `"release": "X.Y.Z"`, tối đa 30 giây.
+6. Đạt thì xóa bản cũ bằng `prune-releases.sh`: giữ bản đang chạy, 2 bản ngay dưới nó và mọi bản cao hơn nó.
+
+Các tùy chọn `--root`, `--unit`, `--health`, `--wait`, `--keep-previous` đổi các giá trị mặc định trên (`install.sh --help`). Mã thoát: 0 đã cài, 1 lỗi (đã quay về bản trước nếu có), 2 sai cách gọi hoặc bị từ chối (ví dụ đang có một lượt cài khác).
+
+Mẫu `khk-web.service` có các dòng hộp cát của systemd. Trong LXC không đặc quyền và không bật nesting, systemd có thể báo lỗi `226/NAMESPACE`; khi đó bỏ dần các dòng hộp cát trong mẫu rồi `systemctl daemon-reload`.
+
+## 6. Quay về bản trước
+
+Tự động: ở bước 5, nếu `systemctl restart` lỗi hoặc health không đạt, `install.sh` trỏ `current` về bản trước, khởi động lại dịch vụ, kiểm health một lần nữa rồi thoát 1. Thư mục bản lỗi được giữ lại để xem.
+
+Bằng tay, khi bản mới chạy được nhưng có lỗi nghiệp vụ:
+
+```sh
+cd /opt/khk
+ls releases/                                   # các bản còn giữ
+ln -sfn releases/vA.B.C .current.new && mv -T -f .current.new current
+systemctl restart khk-web
+curl -fsS http://127.0.0.1:8787/api/health
+```
+
+Bản `vX.Y.Z` lỗi cao hơn bản đang chạy nên `prune-releases.sh` không xóa nó; xóa tay khi không cần xem nữa.
+
+## 7. Kiểm thử đã chạy (19/12/2026)
+
+Chạy trong container, toolchain 1.100.1, musl 1.2.4:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `golden.py`, 16 môn của `rust.yml`, trên `khk` musl | Cùng số khớp và cùng khác biệt đã biết như bản glibc ở `TRANG_THAI.md`, 0 ca khác; ví dụ `am-lich` 94.607/94.607, `tam-thuc` 4.970/4.971 |
+| `golden_web.py`, 7 hồ sơ, `khk-web` có `test-hooks` | 2.068 yêu cầu: 2.044 khớp, 24 khác biệt đã biết, 0 khác (bản glibc và bản musl) |
+| Test script `release/tests/` | 109 ca mỗi shell, đạt dưới `dash` và `bash --posix` |
+| Chạy thử chuỗi `dry-run` tại chỗ | Gói đóng hai lần cùng byte; ký, đẩy lên bucket giả, đổi kênh, dọn, cài thử đều đạt |
+
+Nhận xét: musl libm không làm đổi chữ số nào trong kết quả của bộ ca mẫu hiện có.
+
+Chưa kiểm: lần chạy thật trên GitHub Actions, bước `publish` với R2 thật, và mẫu systemd trên máy chủ thật.
