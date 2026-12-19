@@ -34,7 +34,8 @@ CLI_PYTHON = {"lich": ("skills/khk-lich/scripts", "lich_cli"),
               "bat-tu": ("skills/khk-bat-tu/scripts", "bat_tu_cli"),
               "tu-vi": ("skills/khk-tu-vi/scripts", "tuvi_cli"),
               "tam-thuc": ("skills/khk-tam-thuc/scripts", "tam_thuc_cli"),
-              "van-menh": ("skills/khk-van-menh/scripts", "so_van_menh")}
+              "van-menh": ("skills/khk-van-menh/scripts", "so_van_menh"),
+              "trach-nhat": ("skills/khk-trach-nhat/scripts", "trach_nhat_cli")}
 # Tham số thêm khi gọi `main()` (Sổ vận mệnh mặc định in Markdown; bộ ca mẫu JSON cần `--format json`).
 CLI_THAM_SO = {"van-menh": ["--format", "json"]}
 
@@ -217,9 +218,56 @@ PY_ADAPTER["van-khan"] = _van_khan_py
 PY_ADAPTER["the-co-thu"] = _the_co_thu_py
 
 
+def _nho_yaml() -> None:
+    """Engine Trạch Nhật đọc lại các tệp YAML ở mỗi lần tìm (~0,1 s); nhớ kết quả đọc theo nội dung tệp
+    và trả bản sao sâu, để bộ ca mẫu chạy nhanh mà kết quả không đổi."""
+    import copy  # noqa: PLC0415
+    import functools  # noqa: PLC0415
+
+    import yaml  # noqa: PLC0415
+
+    goc = yaml.safe_load
+    doc = functools.lru_cache(maxsize=None)(goc)
+
+    def safe_load(stream):
+        return copy.deepcopy(doc(stream)) if isinstance(stream, str) else goc(stream)
+
+    yaml.safe_load = safe_load
+
+
+def _trach_nhat_text_py():
+    """Hàm nối cho `khk trach-nhat-text`: chạy `main(argv)` của trach_nhat_cli.py, lấy stdout và mã thoát."""
+    _nho_yaml()
+    sys.path.insert(0, str(REPO / "skills/khk-trach-nhat/scripts"))
+    mod = importlib.import_module("trach_nhat_cli")
+
+    def chay(dong: str) -> tuple[object, str | None]:
+        r = json.loads(dong)
+        out, cu = io.StringIO(), sys.stdin
+        sys.stdin = io.StringIO(r["stdin"])
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    ma = mod.main(r["argv"])
+                except SystemExit as e:
+                    ma = e.code
+        except Exception as e:  # Python sập
+            return None, type(e).__name__
+        finally:
+            sys.stdin = cu
+        return {"stdout": out.getvalue(), "exit": ma}, None
+
+    return chay
+
+
+PY_ADAPTER["trach-nhat-text"] = _trach_nhat_text_py
+
+
 def _py_runner(mon: str):
     if mon in PY_ADAPTER:
         return PY_ADAPTER[mon]()
+    if mon == "trach-nhat":
+        _nho_yaml()
     thu_muc, ten = CLI_PYTHON[mon]
     sys.path.insert(0, str(REPO / thu_muc))
     mod = importlib.import_module(ten)

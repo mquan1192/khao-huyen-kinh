@@ -16,6 +16,7 @@ mod mai_hoa;
 mod py;
 mod tam_thuc;
 mod tri_thuc;
+mod trach_nhat;
 mod tu_vi;
 mod van_menh;
 
@@ -87,6 +88,8 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "phong-thuy" => Some(tri_thuc::phong_thuy),
         "van-khan" => Some(tri_thuc::van_khan),
         "the-co-thu" => Some(tri_thuc::the_co_thu),
+        "trach-nhat" => Some(trach_nhat::chay),
+        "trach-nhat-text" => Some(trach_nhat::do_ban_chu),
         _ => None,
     }
 }
@@ -166,7 +169,7 @@ fn huong_dan() -> ExitCode {
     // Không ghi được ra stderr thì cũng không còn cách báo nào khác.
     let _ = writeln!(
         err,
-        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, bat-tu, luc-hao, mai-hoa"
+        "cách dùng: khk <môn> --input <tệp|-> | khk <môn> --jsonl\nmôn: lich, am-lich, bat-tu, tu-vi, luc-hao, mai-hoa, tam-thuc, trach-nhat, van-menh, phong-thuy, van-khan, the-co-thu"
     );
     ExitCode::from(64)
 }
@@ -177,6 +180,17 @@ fn main() -> ExitCode {
     if args.first().is_some_and(|m| m == "van-menh") && args.get(1).is_some_and(|a| a != "--jsonl")
     {
         return van_menh::lenh(&args[1..]);
+    }
+    // Trạch Nhật có thêm `--format text`, `--list-actions`, `--output`, `--engine-dir`, như bản Python.
+    if args.first().is_some_and(|m| m == "trach-nhat") && trach_nhat::can_lenh_rieng(&args[1..]) {
+        let (text, ma) = trach_nhat::lenh(&args[1..], || {
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).map(|_| s)
+        });
+        if io::stdout().lock().write_all(text.as_bytes()).is_err() {
+            return ExitCode::from(1);
+        }
+        return ExitCode::from(ma);
     }
     let Some(f) = args
         .first()
