@@ -16,6 +16,7 @@ mod mai_hoa;
 mod py;
 mod tam_thuc;
 mod tu_vi;
+mod van_menh;
 
 use std::io::{self, BufRead, Read, Write};
 use std::process::ExitCode;
@@ -80,6 +81,8 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "mai-hoa" => Some(mai_hoa::run_tho),
         "tu-vi" => Some(tu_vi_tho),
         "tam-thuc" => Some(tam_thuc::chay),
+        "van-menh" => Some(van_menh::run_tho),
+        "van-menh-md" => Some(van_menh::run_md_tho),
         _ => None,
     }
 }
@@ -143,6 +146,11 @@ fn huong_dan() -> ExitCode {
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    // Sổ vận mệnh có thêm `--format md|json` (mặc định Markdown) và `--output`, như bản Python.
+    if args.first().is_some_and(|m| m == "van-menh") && args.get(1).is_some_and(|a| a != "--jsonl")
+    {
+        return van_menh::lenh(&args[1..]);
+    }
     let Some(f) = args
         .first()
         .and_then(|m| mon(m).map(Chay::Doi).or_else(|| mon_tho(m).map(Chay::Tho)))
