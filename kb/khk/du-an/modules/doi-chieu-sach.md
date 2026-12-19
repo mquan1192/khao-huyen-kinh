@@ -2,13 +2,13 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `872b83cf3055` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `7d080ccbb5ec` · State: current
 
 ## Quy tắc chọn
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 45 điểm đối chiếu
+## 47 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -49,6 +49,8 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `ta_thien_muc` | Thái Ất | Thiên Mục, chủ toán, khách toán (天目, 主算, 客算) | Thiên Mục đi mười sáu thần thế nào ở dương độn và âm độn? | A |  | skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, TIANMU_YIN, RING16, count_suan, ju_chart) |
 | `pt_menh_quai` | Phong thủy | Mệnh quái Bát Trạch (命卦) | Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5 gửi cung nào? | A |  | web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan) |
 | `pt_24_son` | Phong thủy | Hai mươi bốn sơn (二十四山) | Mỗi quẻ quản ba sơn nào? | A |  | artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI_DIRECTIONAL_PROFILES_V1.yaml (XIEJI_24SHAN_V1.groups) |
+| `pt_tam_nguyen` | Phong thủy | Tam nguyên và năm mốc (三元) | Một vòng tam nguyên bao nhiêu năm, năm Giáp Tý nào vào thượng nguyên? | A |  | web/bat_trach.py (YUAN_EPOCH); knowledge/tools/phong_thuy.py (NIEN_EPOCH, VAN_YEARS) |
+| `pt_sao_nam` | Phong thủy | Sao năm và đường bay (年家九星) | Sao năm khởi từ sao nào, đổi mỗi năm ra sao, bay ra tám phương theo đường nào? | A |  | knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH) |
 | `lh_luc_thu` | Lục Hào | Lục thú (六獸) | Lục thú khởi từ con nào theo can ngày? | A |  | artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (SPIRITS, START; gọi từ skills/khk-luc-hao/scripts/luc_hao_cli.py:161) |
 | `tv_menh_chu` | Tử Vi | Mệnh chủ, Thân chủ (命主, 身主) | Sao Mệnh chủ và Thân chủ theo chi nào? | A |  | skills/khk-tu-vi/scripts/sao_phu.py (MENH_CHU, THAN_CHU; 子午 Thân chủ xử lý riêng ở dòng ~126 là 火星/鈴星) |
 | `bt_tieu_van` | Bát Tự | Tiểu vận (小運) | Tiểu vận khởi từ đâu cho nam và nữ? | none |  | KHK chưa có (không thấy 小運/tieu_van trong repo) |
