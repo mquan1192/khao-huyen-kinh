@@ -15,6 +15,7 @@ mod luc_hao;
 mod mai_hoa;
 mod py;
 mod tam_thuc;
+mod tri_thuc;
 mod tu_vi;
 mod van_menh;
 
@@ -83,6 +84,9 @@ fn mon_tho(ten: &str) -> Option<MonTho> {
         "tam-thuc" => Some(tam_thuc::chay),
         "van-menh" => Some(van_menh::run_tho),
         "van-menh-md" => Some(van_menh::run_md_tho),
+        "phong-thuy" => Some(tri_thuc::phong_thuy),
+        "van-khan" => Some(tri_thuc::van_khan),
+        "the-co-thu" => Some(tri_thuc::the_co_thu),
         _ => None,
     }
 }

@@ -109,6 +109,7 @@ dependencies = [
  "khk-dich",
  "khk-lich",
  "khk-tam-thuc",
+ "khk-tri-thuc",
  "khk-tu-vi",
  "khk-van-menh",
  "serde",
@@ -138,6 +139,14 @@ dependencies = [
  "khk-lich",
  "serde",
  "sha2",
+]
+
+[[package]]
+name = "khk-tri-thuc"
+version = "0.1.0"
+dependencies = [
+ "khk-lich",
+ "serde_json",
 ]
 
 [[package]]

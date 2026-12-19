@@ -1,0 +1,1746 @@
+{
+ "nguon": {
+  "version": 1,
+  "ngay_xem": "2026-11-27",
+  "nguon": [
+   {
+    "id": "vnpt",
+    "ten": "Việt Nam phong tục",
+    "tac_gia": "Phan Kế Bính",
+    "nam": 1915,
+    "loai": "co_thu",
+    "url": "https://vi.wikisource.org/wiki/Việt_Nam_phong_tục",
+    "ghi": "Thiên I, mục XI Kỵ nhật và XII Tứ thời tiết lạp. Tả tục miền Bắc đầu thế kỷ 20. Bản Wikisource, PD-old-80."
+   },
+   {
+    "id": "vkct",
+    "ten": "Văn khấn cổ truyền Việt Nam",
+    "tac_gia": "Nhiều tác giả",
+    "nhxb": "NXB Văn hóa Thông tin",
+    "loai": "sach_in",
+    "ghi": "Sách được báo trích lại nhiều nhất. KHK chưa có bản in trong tay; câu nào ghi theo sách này là theo các trang trích lại."
+   },
+   {
+    "id": "plo_tao",
+    "ten": "Lễ vật và bài cúng ông Táo như thế nào",
+    "noi": "Báo Pháp Luật TP.HCM",
+    "loai": "bao",
+    "url": "https://plo.vn/le-vat-va-bai-cung-ong-tao-nhu-the-nao-post321932.html",
+    "ghi": "Trích bài khấn ông Táo, ghi theo Văn khấn cổ truyền Việt Nam."
+   },
+   {
+    "id": "vnn_tao",
+    "ten": "Bài cúng Táo quân theo Văn khấn cổ truyền Việt Nam",
+    "noi": "VietNamNet",
+    "loai": "bao",
+    "url": "https://vietnamnet.vn/bai-cung-tao-quan-theo-van-khan-co-truyen-viet-nam-352631.html"
+   },
+   {
+    "id": "vne_tao",
+    "ten": "Nghi thức cúng ông Táo 2025",
+    "noi": "VnExpress (nhà nghiên cứu Phạm Đình Hải)",
+    "loai": "bao",
+    "url": "https://vnexpress.net/nghi-thuc-cung-ong-tao-2025-4840466.html",
+    "ghi": "Bài khấn Nôm khác lời nhưng cùng khung; dặn hóa mã chậm, không đổ tro xuống ao hồ."
+   },
+   {
+    "id": "tcct_tao",
+    "ten": "Sự khác biệt về lễ cúng ông Công ông Táo của miền Bắc, Trung, Nam",
+    "noi": "Tạp chí Công Thương",
+    "loai": "bao",
+    "url": "https://tapchicongthuong.vn/su-khac-biet-thu-vi-ve-le-cung-ong-cong-ong-tao-cua-mien-bac--trung--nam-67896.htm",
+    "ghi": "Nam Bộ cúng đêm 23 từ 20 đến 23 giờ, dùng bộ cò bay ngựa chạy bằng giấy, thêm đậu phộng và kẹo thèo lèo."
+   },
+   {
+    "id": "hatinh_gt",
+    "ten": "Văn khấn đêm giao thừa trong nhà và ngoài trời",
+    "noi": "Cổng thông tin tỉnh Hà Tĩnh (dẫn báo Lao Động)",
+    "loai": "bao",
+    "url": "https://hatinh.gov.vn/vi/bai-viet/van-khan-dem-giao-thua-trong-nha-va-ngoai-troi-tet-giap-thin-2024-chi-tiet",
+    "ghi": "Hai bài ngoài trời và trong nhà, ghi theo Văn khấn cổ truyền Việt Nam."
+   },
+   {
+    "id": "vne_gt",
+    "ten": "Nghi thức cúng giao thừa",
+    "noi": "VnExpress",
+    "loai": "bao",
+    "url": "https://vnexpress.net/nghi-thuc-cung-giao-thua-4708905.html",
+    "ghi": "Khấn tên Hành khiển, Hành binh, Phán quan năm cũ và năm mới (2023, 2024)."
+   },
+   {
+    "id": "vietbao_gt",
+    "ten": "Văn khấn giao thừa Tết Bính Ngọ 2026",
+    "noi": "Việt Báo",
+    "loai": "bao",
+    "url": "https://vietbao.vn/van-khan-giao-thua-tet-binh-ngo-2026-trong-nha-ngoai-troi-chuan-theo-sach-581570.html"
+   },
+   {
+    "id": "dinh_dukhanh",
+    "ten": "Thập nhị hành khiển Vương hiệu",
+    "noi": "Đình Dư Khánh, Ninh Thuận",
+    "loai": "dia_phuong",
+    "url": "http://dinhdukhanh.ninhthuan.org.vn/index.php/news/Nghi-thuc-te-le/Thap-nhi-hanh-khien-Vuong-hieu-330/",
+    "ghi": "Bảng 12 năm dùng khi viết văn tế ở đình, có thêm tên Quỷ vương."
+   },
+   {
+    "id": "adnh_hk",
+    "ten": "Vương hiệu 12 quan hành khiển",
+    "noi": "amduongnguhanh.vn",
+    "loai": "bao",
+    "url": "https://amduongnguhanh.vn/article/vuong-hieu-12-quan-hanh-khien"
+   },
+   {
+    "id": "ph_hk",
+    "ten": "Lưu niên hành khiển",
+    "noi": "Blog Paulus Huang",
+    "loai": "bao",
+    "url": "https://www.paulushuang.com/2015/01/luu-nien-hanh-khien.html"
+   },
+   {
+    "id": "vl_hk",
+    "ten": "12 vị thần Hành binh, Hành khiển và Phán quan",
+    "noi": "vietlac.net",
+    "loai": "bao",
+    "url": "https://vietlac.net/12-vi-than-hanh-binh-hanh-khien-va-phan-quan-la-ai"
+   },
+   {
+    "id": "hld_hk",
+    "ten": "Lưu niên Hành khiển",
+    "noi": "Blog họ Lương Đức ở Lào Cai",
+    "loai": "dia_phuong",
+    "url": "http://holuongduclaocai.blogspot.com/2011/02/luu-nien-hanh-khien.html",
+    "ghi": "Lệch các bản khác ở năm Mão, Tỵ, Ngọ (xem hanh_khien.yaml)."
+   },
+   {
+    "id": "bqt_ram",
+    "ten": "Văn khấn mùng 1, ngày rằm hàng tháng",
+    "noi": "Báo Quốc tế",
+    "loai": "bao",
+    "url": "https://baoquocte.vn/van-khan-mung-1-ngay-ram-hang-thang-nam-nham-dan-ngan-gon-de-nho-chuan-nhat-175475.html",
+    "ghi": "Hai bài Thần Tài và Thổ công, các thần."
+   },
+   {
+    "id": "voh_ram",
+    "ten": "Văn khấn mùng 1 Thần Tài, Thổ Địa, gia tiên",
+    "noi": "Đài Tiếng nói Nhân dân TP.HCM (VOH)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/song-dep/van-khan-mung-1-520717.html"
+   },
+   {
+    "id": "mytour_ram",
+    "ten": "Phong tục cúng thần linh và tổ tiên mỗi ngày và mỗi tháng",
+    "noi": "mytour.vn",
+    "loai": "bao",
+    "url": "https://mytour.vn/vi/blog/bai-viet/phong-tuc-cung-than-linh-va-to-tien-moi-ngay-va-moi-thang.html",
+    "ghi": "Có bài mùng 1 gồm cả thần linh và gia tiên, bài giỗ đầu."
+   },
+   {
+    "id": "vts_gio",
+    "ten": "Văn khấn ngày giỗ",
+    "noi": "viettelstore.vn",
+    "loai": "bao",
+    "url": "https://viettelstore.vn/tin-tuc/van-khan-ngay-gio",
+    "ghi": "Giỗ đầu, giỗ hết, giỗ thường dùng chung khung; khấn thần linh, Thổ công trước rồi mới mời gia tiên."
+   },
+   {
+    "id": "dmcl_tn",
+    "ten": "Cúng tất niên",
+    "noi": "dienmaycholon.com",
+    "loai": "bao",
+    "url": "https://dienmaycholon.com/kinh-nghiem-mua-sam/cung-tat-nien",
+    "ghi": "Hai bài tất niên (một bài ghi theo sách \"Văn khấn nôm truyền thống\"); mâm cúng miền Nam có bánh tét, canh khổ qua, thịt kho, củ kiệu."
+   },
+   {
+    "id": "vj_dt",
+    "ten": "Văn khấn lễ động thổ",
+    "noi": "VietJack (mẫu văn bản)",
+    "loai": "bao",
+    "url": "https://vietjack.com/mau-van-ban/van-khan-le-dong-tho.jsp",
+    "ghi": "Bài khấn động thổ theo khung Văn khấn cổ truyền; mời vong linh quanh đất; gia chủ cuốc nhát đầu, đặt viên gạch đầu; tục mượn tuổi."
+   },
+   {
+    "id": "tvnd_dt",
+    "ten": "Văn khấn cúng động thổ xây nhà",
+    "noi": "thuviennhadat.vn",
+    "loai": "bao",
+    "url": "https://thuviennhadat.vn/phap-luat/van-khan-cung-dong-tho-xay-nha-nam-2025-641381.html",
+    "ghi": "Lễ vật (ngũ quả, xôi gà, gạo muối, tam sên nếu có); khấn Hoàng thiên Hậu thổ, Đương niên, Đương cảnh, Thổ công; mượn tuổi."
+   },
+   {
+    "id": "tvnd_nt",
+    "ten": "Văn khấn nhập trạch nhà mới chi tiết nhất",
+    "noi": "thuviennhadat.vn",
+    "loai": "bao",
+    "url": "https://thuviennhadat.vn/bat-dong-san-360/van-khan-nhap-trach-nha-moi-chi-tiet-nhat-654124.html",
+    "ghi": "Hai bài, khấn thần linh trước, gia tiên sau; mâm lễ mặn có xôi, gà, heo quay, bánh chưng hoặc bánh tét."
+   },
+   {
+    "id": "bds_nt",
+    "ten": "Thủ tục về nhà mới",
+    "noi": "Batdongsan.com.vn Wiki",
+    "loai": "bao",
+    "url": "https://wiki.batdongsan.com.vn/wiki/thu-tuc-ve-nha-moi-762329",
+    "ghi": "Chọn ngày giờ, xông nhà, mang bếp và chiếu vào trước, nổi lửa bếp; lễ vật ba phần (thức ăn, hương hoa, ngũ quả); xong trước 15 giờ."
+   },
+   {
+    "id": "bqt_kt",
+    "ten": "Văn khấn khai trương giúp làm ăn phát đạt",
+    "noi": "Báo Thế giới và Việt Nam",
+    "loai": "bao",
+    "url": "https://baoquocte.vn/van-khan-khai-truong-giup-lam-an-phat-dat-chuan-nhat-2026-355045.html",
+    "ghi": "Hai bài khai trương; lễ có bộ tam sên; mời Tiền chủ, Hậu chủ, hương linh trong khu vực."
+   },
+   {
+    "id": "vtc_kt",
+    "ten": "Cách cúng mở hàng đầu năm mới",
+    "noi": "VTC News",
+    "loai": "bao",
+    "url": "https://vtcnews.vn/cach-cung-mo-hang-dau-nam-moi-ar919568.html",
+    "ghi": "Bày lễ trước cửa hàng; kính lạy Đương niên Hành khiển, Thành hoàng, Ngũ phương, Long mạch, Tài thần, Táo quân."
+   },
+   {
+    "id": "qtm_td",
+    "ten": "Văn khấn tạ đất, cúng tạ đất đai cuối năm",
+    "noi": "Quantrimang.com",
+    "loai": "bao",
+    "url": "https://quantrimang.com/cuoc-song/van-khan-ta-dat-cung-ta-dat-dai-cuoi-nam-179086",
+    "ghi": "Lễ vật kiểu miền Bắc (gà, xôi, ngựa giấy năm màu); lời tạ ơn Thổ địa che chở đất ở."
+   },
+   {
+    "id": "voh_td",
+    "ten": "Lễ tạ đất cuối năm là gì",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/thuong-thuc/le-ta-dat-cuoi-nam-574293.html",
+    "ghi": "Cúng ngoài sân hoặc trong nhà; lễ chung có xôi gà, bánh tét, bánh chưng, trái cây, trầu cau; hai bài thần linh và gia tiên."
+   },
+   {
+    "id": "voh_m1",
+    "ten": "Văn khấn mùng 1 Tết",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/thuong-thuc/van-khan-mung-1-tet-512232.html",
+    "ghi": "Bài gia tiên, bài thần linh và bài chung; mời Thành hoàng, Thổ địa, Tài thần, Táo quân trước, gia tiên sau."
+   },
+   {
+    "id": "plo_m1",
+    "ten": "Mùng 1 Tết phải cúng sao cho đúng",
+    "noi": "Báo Pháp Luật TP.HCM",
+    "loai": "bao",
+    "url": "https://plo.vn/mung-1-tet-phai-cung-sao-cho-dung-post422688.html",
+    "ghi": "Bài khấn gia tiên và Thiên địa mùng 1; bàn thờ chung thì khấn gia thần trước, gia tiên sau; mỗi bát hương một nén."
+   },
+   {
+    "id": "bdt_m1",
+    "ten": "Bài văn khấn cúng gia tiên ngày mùng 1 Tết",
+    "noi": "Báo Đầu tư",
+    "loai": "bao",
+    "url": "https://baodautu.vn/bai-van-khan-cung-gia-tien-ngay-mung-1-tet-d58178.html",
+    "ghi": "Bốn bài khấn mùng 1 Tết, cùng khung với plo_m1."
+   },
+   {
+    "id": "voh_hv",
+    "ten": "Văn khấn tiễn ông bà sau Tết trong lễ hóa vàng",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/thuong-thuc/van-khan-tien-ong-ba-to-tien-sau-tet-575727.html",
+    "ghi": "Theo Tập văn cúng gia tiên; kính lạy Hoàng thiên Hậu thổ, Đương niên, Thành hoàng, Thổ địa, Táo quân, rồi gia tiên; đồ cúng Tết đợi hóa vàng xong mới hạ."
+   },
+   {
+    "id": "hatinh_hv",
+    "ten": "Văn khấn mùng 3 Tết, bài hóa vàng",
+    "noi": "Báo Hà Tĩnh",
+    "loai": "bao",
+    "url": "https://baohatinh.vn/tv/van-khan-mung-3-tet-binh-ngo-2026-bai-van-khan-hoa-vang-cung-gia-tien-than-tai-ong-vai-30778.html",
+    "ghi": "Bài hóa vàng theo Văn khấn cổ truyền; cúng sáng sớm hoặc trước trưa mùng 3."
+   },
+   {
+    "id": "vne_rg",
+    "ten": "Nghi lễ cúng rằm tháng Giêng",
+    "noi": "VnExpress",
+    "loai": "bao",
+    "url": "https://vnexpress.net/nghi-le-cung-ram-thang-gieng-4427946.html",
+    "ghi": "Tết Nguyên tiêu, Thượng nguyên; nhiều chùa giải sao; bài khấn gia tiên ngắn."
+   },
+   {
+    "id": "vtc_rg",
+    "ten": "Văn khấn rằm tháng Giêng tại nhà",
+    "noi": "VTC News",
+    "loai": "bao",
+    "url": "https://vtcnews.vn/van-khan-ram-thang-gieng-tai-nha-day-du-va-hay-nhat-d302747.html",
+    "ghi": "Bài khấn rằm Giêng \"gặp tiết Nguyên tiêu\"; mời thần linh, gia tiên, Tiền chủ Hậu chủ."
+   },
+   {
+    "id": "vov_rg",
+    "ten": "Nguồn gốc Tết Nguyên tiêu và văn khấn rằm tháng Giêng",
+    "noi": "VOV",
+    "loai": "bao",
+    "url": "https://vov.vn/doi-song/nguon-goc-tet-nguyen-tieu-va-van-khan-ram-thang-gieng-732130.vov",
+    "ghi": "Cùng khung bài với vtc_rg."
+   },
+   {
+    "id": "vietbao_tt",
+    "ten": "Bài văn khấn ngày vía Thần Tài theo văn khấn cổ truyền",
+    "noi": "Việt Báo",
+    "loai": "bao",
+    "url": "https://vietbao.vn/bai-van-khan-ngay-via-than-tai-nam-binh-ngo-theo-van-khan-co-truyen-582622.html",
+    "ghi": "Bài theo Văn khấn cổ truyền; kính lạy Hoàng thiên Hậu thổ, Táo quân, Thần Tài vị tiền, Thổ địa."
+   },
+   {
+    "id": "voh_tt",
+    "ten": "Văn khấn ngày vía Thần Tài",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/song-dep/van-khan-ngay-via-than-tai-515897.html",
+    "ghi": "Mâm cúng có tam sên, năm loại trái cây, gạo, muối, nước, giấy tiền."
+   },
+   {
+    "id": "hatinh_tm",
+    "ten": "Văn khấn Thanh minh tại nhà, nghĩa trang",
+    "noi": "Báo Hà Tĩnh",
+    "loai": "bao",
+    "url": "https://baohatinh.vn/tv/van-khan-thanh-minh-2026-bai-cung-tai-nha-nghia-trang-day-du-36358.html",
+    "ghi": "Bài khấn thần linh xin sửa sang mộ, bài tại mộ, bài tại nhà."
+   },
+   {
+    "id": "voh_tm",
+    "ten": "Văn khấn Tết Thanh minh",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/song-dep/van-khan-tet-thanh-minh-520975.html",
+    "ghi": "Khấn thần linh nơi có mộ trước; bài cho nhà ở xa không ra mộ được; xong vái ba vái, chờ tuần hương rồi hóa vàng."
+   },
+   {
+    "id": "sggp_tm",
+    "ten": "Tảo mộ ngày giáp tết",
+    "noi": "Báo Sài Gòn Giải Phóng",
+    "loai": "bao",
+    "url": "https://www.sggp.org.vn/tao-mo-ngay-giap-tet-post725624.html",
+    "ghi": "Ở Hóc Môn (TP.HCM) tảo mộ ngày 25 tháng Chạp; nay ngày nào trước hoặc sau rằm Chạp, cận Tết cũng được."
+   },
+   {
+    "id": "vnn_r7",
+    "ten": "Bài cúng rằm tháng Bảy theo Văn khấn cổ truyền Việt Nam",
+    "noi": "VietNamNet",
+    "loai": "bao",
+    "url": "https://vietnamnet.vn/bai-cung-ram-thang-bay-theo-van-khan-co-truyen-viet-nam-667829.html",
+    "ghi": "Ba bài, Phật (Địa Tạng, Mục Kiền Liên), gia tiên tiết Vu Lan, chúng sinh (văn vần)."
+   },
+   {
+    "id": "ld_r7",
+    "ten": "Văn khấn rằm tháng 7 cúng gia tiên, lễ Vu Lan",
+    "noi": "Báo Lâm Đồng",
+    "loai": "bao",
+    "url": "https://baolamdong.vn/van-khan-ram-thang-7-am-lich-cung-gia-tien-cung-le-vu-lan-225884.html",
+    "ghi": "Cúng từ mùng 2 đến trước trưa 15 tháng Bảy; lễ chúng sinh bày ngoài sân, trước thềm."
+   },
+   {
+    "id": "vnpt_tang",
+    "ten": "Việt Nam phong tục, IX Tang ma và X Cải táng",
+    "tac_gia": "Phan Kế Bính",
+    "nam": 1915,
+    "loai": "co_thu",
+    "url": "https://vi.wikisource.org/wiki/Việt_Nam_phong_tục/I.9",
+    "ghi": "Chung thất (49 ngày), tốt khốc (100 ngày), tiểu tường (giỗ đầu), đại tường (giỗ hết), đàm tế; cải táng sau ba năm, cáo từ đường, khấn Thổ công chỗ mả mới. Tả tục miền Bắc đầu thế kỷ 20."
+   },
+   {
+    "id": "scov_cuoi",
+    "ten": "Lễ tục tiêu biểu của đám cưới Việt Nam",
+    "noi": "Cổng thông tin Ủy ban Nhà nước về người Việt Nam ở nước ngoài",
+    "loai": "bao",
+    "url": "https://scov.gov.vn/ban-sac-van-hoa/tu-dien-van-hoa/le-tuc-tieu-bieu-cua-dam-cuoi-viet-nam.html",
+    "ghi": "Chạm ngõ, ăn hỏi, xin dâu, rước dâu; về nhà trai cô dâu chú rể thắp hương yết tổ (lễ gia tiên) rồi chào họ hàng."
+   },
+   {
+    "id": "voh_hoi",
+    "ten": "Văn khấn lễ ăn hỏi",
+    "noi": "VOH (Đài TP.HCM)",
+    "loai": "bao",
+    "url": "https://voh.com.vn/thuong-thuc/van-khan-le-an-hoi-641245.html",
+    "ghi": "Nhà gái dâng trầu cau, nến lên bàn thờ; bố hoặc ông cô dâu thắp hương khấn gia tiên báo việc nhận lễ."
+   },
+   {
+    "id": "hbs_mu",
+    "ten": "Bài văn khấn cúng đầy tháng cho bé trai, bé gái",
+    "noi": "Hello Bác sĩ",
+    "loai": "bao",
+    "url": "https://hellobacsi.com/community/nuoi-day-con/bai-van-khan-cung-day-thang-cho-be-trai-be-gai/",
+    "ghi": "Khấn Đệ nhất, Đệ nhị, Đệ tam Thiên tiên chúa, Tam thập lục cung Tiên nương; sau lễ có tục khai hoa (bắt miếng)."
+   },
+   {
+    "id": "mytour_mu",
+    "ten": "Hướng dẫn lễ cúng, văn khấn đầy tháng",
+    "noi": "Mytour",
+    "loai": "bao",
+    "url": "https://mytour.vn/vi/blog/bai-viet/huong-dan-to-chuc-le-cung-van-khan-day-thang-cho-be-trai-be-gai-chuan.html",
+    "ghi": "Cúng 12 bà Mụ và Đức Ông; 12 chén chè nhỏ, 12 đĩa xôi nhỏ cùng phần lớn cho bà Chúa."
+   },
+   {
+    "id": "dmcl_tnoi",
+    "ten": "Mâm cúng thôi nôi bé trai",
+    "noi": "dienmaycholon.com",
+    "loai": "bao",
+    "url": "https://dienmaycholon.com/kinh-nghiem-mua-sam/mam-cung-thoi-noi-be-trai",
+    "ghi": "Ba mâm (12 bà Mụ và Đức Ông, gia tiên, Thần Tài Ông Địa); xôi gấc, chè đậu, ngũ quả, hài và áo giấy, 12 miếng trầu cánh phượng."
+   },
+   {
+    "id": "plo_boc",
+    "ten": "Bốc mộ, hành trình cuối về cõi vĩnh hằng",
+    "noi": "Báo Pháp Luật TP.HCM",
+    "loai": "bao",
+    "url": "https://plo.vn/boc-mo-hanh-trinh-cuoi-ve-coi-vinh-hang-post316198.html",
+    "ghi": "Theo tục sau ba năm mới bốc mộ; thường làm ban đêm; xếp xương vào tiểu theo trình tự rồi gia quyến làm lễ."
+   },
+   {
+    "id": "vtc_dn",
+    "ten": "Văn khấn Tết Đoan ngọ theo Văn khấn cổ truyền",
+    "noi": "VTC News",
+    "loai": "bao",
+    "url": "https://vtcnews.vn/van-khan-tet-doan-ngo-2026-theo-van-khan-co-truyen-ar1024282.html",
+    "ghi": "Giờ Ngọ (11 đến 13 giờ) được xem là đẹp nhất; bài khấn thần linh và gia tiên chung một lượt."
+   },
+   {
+    "id": "bqt_dn",
+    "ten": "Văn khấn mùng 5 tháng 5, bài cúng Tết Đoan Ngọ",
+    "noi": "Báo Thế giới và Việt Nam",
+    "loai": "bao",
+    "url": "https://baoquocte.vn/van-khan-mung-5-thang-5-bai-cung-tet-doan-ngo-moi-nhat-day-du-nhat-nam-2025-315791.html",
+    "ghi": "Mâm có rượu nếp, cơm rượu, bánh tro, trái cây mùa (vải, mận, xoài), thịt vịt, chè kê."
+   }
+  ]
+ },
+ "hanh_khien": {
+  "version": 1,
+  "nguon_doi_chieu": [
+   "dinh_dukhanh",
+   "adnh_hk",
+   "ph_hk",
+   "vl_hk",
+   "hld_hk"
+  ],
+  "nam": {
+   "Tý": {
+    "hanh_khien": "Chu Vương",
+    "hanh_binh": "Thiên Ôn",
+    "phan_quan": "Lý Tào"
+   },
+   "Sửu": {
+    "hanh_khien": "Triệu Vương",
+    "hanh_binh": "Tam Thập Lục Thương",
+    "phan_quan": "Khúc Tào"
+   },
+   "Dần": {
+    "hanh_khien": "Ngụy Vương",
+    "hanh_binh": "Mộc Tinh",
+    "phan_quan": "Tiêu Tào"
+   },
+   "Mão": {
+    "hanh_khien": "Trịnh Vương",
+    "hanh_binh": "Thạch Tinh",
+    "phan_quan": "Liễu Tào"
+   },
+   "Thìn": {
+    "hanh_khien": "Sở Vương",
+    "hanh_binh": "Hỏa Tinh",
+    "phan_quan": "Biểu Tào"
+   },
+   "Tỵ": {
+    "hanh_khien": "Ngô Vương",
+    "hanh_binh": "Thiên Hao",
+    "phan_quan": "Hứa Tào"
+   },
+   "Ngọ": {
+    "hanh_khien": "Tần Vương",
+    "hanh_binh": "Thiên Mao",
+    "phan_quan": "Ngọc Tào"
+   },
+   "Mùi": {
+    "hanh_khien": "Tống Vương",
+    "hanh_binh": "Ngũ Đạo",
+    "phan_quan": "Lâm Tào"
+   },
+   "Thân": {
+    "hanh_khien": "Tề Vương",
+    "hanh_binh": "Ngũ Miếu",
+    "phan_quan": "Tống Tào"
+   },
+   "Dậu": {
+    "hanh_khien": "Lỗ Vương",
+    "hanh_binh": "Ngũ Nhạc",
+    "phan_quan": "Cự Tào"
+   },
+   "Tuất": {
+    "hanh_khien": "Việt Vương",
+    "hanh_binh": "Thiên Bá",
+    "phan_quan": "Thành Tào"
+   },
+   "Hợi": {
+    "hanh_khien": "Lưu Vương",
+    "hanh_binh": "Ngũ Ôn",
+    "phan_quan": "Nguyễn Tào"
+   }
+  },
+  "di_ban": [
+   {
+    "nam": "Sửu",
+    "muc": "hanh_binh",
+    "chon": "Tam Thập Lục Thương",
+    "phieu": {
+     "Tam Thập Lục Thương": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "vl_hk"
+     ],
+     "Tam Thập Lục Phương": [
+      "ph_hk",
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Ba bản trên năm bản."
+   },
+   {
+    "nam": "Dần",
+    "muc": "hanh_khien",
+    "chon": "Ngụy Vương",
+    "phieu": {
+     "Ngụy Vương": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "hld_hk"
+     ],
+     "Nguy Vương": [
+      "vl_hk"
+     ]
+    },
+    "ly_do": "Bốn bản trên năm. \"Nguy\" có lẽ là mất dấu khi chép."
+   },
+   {
+    "nam": "Mão",
+    "muc": "phan_quan",
+    "chon": "Liễu Tào",
+    "phieu": {
+     "Liễu Tào": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "vl_hk",
+      "vne_gt"
+     ],
+     "Liêu Tào": [
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Năm bản trên sáu, có cả bài khấn năm 2023 trên VnExpress."
+   },
+   {
+    "nam": "Tỵ",
+    "muc": "hanh_binh",
+    "chon": "Thiên Hao",
+    "phieu": {
+     "Thiên Hao": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "vl_hk"
+     ],
+     "Thiên Hải": [
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Bốn bản trên năm."
+   },
+   {
+    "nam": "Ngọ",
+    "muc": "hanh_khien",
+    "chon": "Tần Vương",
+    "phieu": {
+     "Tần Vương": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "vl_hk"
+     ],
+     "Tấn Vương": [
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Bốn bản trên năm. Bản hld_hk ghi năm Ngọ là Tấn Vương, Thiên Hao, Nhân Tào, lệch cả ba tên."
+   },
+   {
+    "nam": "Ngọ",
+    "muc": "hanh_binh",
+    "chon": "Thiên Mao",
+    "phieu": {
+     "Thiên Mao": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "vl_hk"
+     ],
+     "Thiên Hao": [
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Bốn bản trên năm."
+   },
+   {
+    "nam": "Ngọ",
+    "muc": "phan_quan",
+    "chon": "Ngọc Tào",
+    "phieu": {
+     "Ngọc Tào": [
+      "dinh_dukhanh",
+      "adnh_hk",
+      "ph_hk",
+      "vl_hk"
+     ],
+     "Nhân Tào": [
+      "hld_hk"
+     ]
+    },
+    "ly_do": "Bốn bản trên năm."
+   }
+  ]
+ },
+ "bai": [
+  {
+   "id": "cai_tang",
+   "ten": "Cải táng, bốc mộ, sang cát",
+   "nhom": "vong_doi",
+   "thu_tu": 30,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Theo tục sau ba năm trở lên (vnpt_tang, plo_boc). Ngày giờ chọn theo tuổi; xem mục Chọn ngày, việc An táng hoặc nhóm Mồ mả.",
+   "y_nghia": "Dời hài cốt từ mộ cũ sang nơi mới; báo với gia tiên và thần đất chỗ mộ cũ, mộ mới.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn, trầu cau, rượu, nước, trái cây",
+     "Xôi, gà luộc hoặc mâm chay tùy nhà",
+     "Tiền vàng",
+     "Tiểu sành hoặc quách mới, vải đỏ, nước vang (hoặc rượu) để rửa xương (vnpt_tang)"
+    ]
+   },
+   "trinh_tu": [
+    "Hôm trước làm lễ cáo gia tiên ở nhà thờ họ hoặc bàn thờ nhà (vnpt_tang).",
+    "Ở mộ cũ khấn thần đất xin khai mộ.",
+    "Nhặt xương xếp vào tiểu, che kín không để nắng rọi (vnpt_tang). Nhiều nơi làm ban đêm (plo_boc).",
+    "Đến chỗ mộ mới khấn Thổ công nơi đó rồi mới táng (vnpt_tang).",
+    "Xong việc thắp hương ở mộ mới, về nhà cáo gia tiên."
+   ],
+   "bai_khan": [
+    {
+     "id": "mo_cu",
+     "ten": "Khấn ở mộ cũ, xin khai mộ",
+     "noi_khan": "Trước mộ cũ",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Sơn thần, Thổ địa, Long mạch cai quản khu mộ này.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nGia đình con có mộ của {nguoi_mat} táng tại đây. Nay chọn được ngày lành, gia đình xin cải táng, rước hài cốt sang nơi mới.\nCúi xin chư vị Tôn thần chứng giám, cho phép khai mộ, phù hộ mọi việc thuận lợi, người làm bình an.\nKính mời hương linh {nguoi_mat} chứng giám lòng thành của con cháu, yên lòng theo về nơi mới.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "mo_moi",
+     "ten": "Khấn Thổ công chỗ mộ mới",
+     "noi_khan": "Trước chỗ mộ mới, trước khi táng",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Thổ công, Thổ địa, Long mạch cai quản nơi đây.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, rước hài cốt {nguoi_mat} về an táng tại đây.\nCúi xin chư vị Tôn thần cho hương linh được nương nhờ đất này, che chở yên ổn, phù hộ con cháu bình an.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "KHK không chấm huyệt, không chọn thế đất mộ; phần này nhà nhờ người có nghề.",
+    "Phan Kế Bính ghi các cớ cải táng (ván xấu, đất mối, nước, mộ phạm đường) và tục khi đào gặp điềm lạ thì không bốc (vnpt_tang)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Giờ làm",
+     "ghi": "plo_boc tả bốc mộ ban đêm; vnpt_tang chỉ dặn che kín không để nắng rọi. Theo lệ nhà."
+    }
+   ],
+   "nguon": [
+    "vnpt_tang",
+    "plo_boc"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "cung_mu",
+   "ten": "Cúng mụ, đầy tháng và thôi nôi",
+   "nhom": "vong_doi",
+   "thu_tu": 50,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Đầy tháng khi bé tròn một tháng tuổi; thôi nôi khi bé tròn một tuổi, tính theo ngày âm.",
+   "y_nghia": "Tạ ơn 12 bà Mụ, bà Chúa và Đức Ông đã nặn hình, che chở cho mẹ tròn con vuông, cầu bé hay ăn chóng lớn (mytour_mu).",
+   "sam_le": {
+    "chung": [
+     "Mâm cúng bà Mụ gồm 12 chén chè, 12 đĩa xôi nhỏ và phần lớn hơn cho bà Chúa (mytour_mu, dmcl_tnoi)",
+     "Hương, đèn, hoa, ngũ quả, rượu, nước",
+     "12 miếng trầu cánh phượng kèm một lá trầu, quả cau nguyên; hài và áo giấy (dmcl_tnoi)",
+     "Bộ tam sên (thịt ba chỉ luộc, trứng vịt luộc, tôm luộc)"
+    ],
+    "nam": [
+     "Xôi gấc, chè đậu trắng hoặc chè trôi nước (mytour_mu, dmcl_tnoi)",
+     "Thôi nôi thường bày ba mâm cho bà Mụ và Đức Ông, gia tiên, Thần Tài Ông Địa (dmcl_tnoi)"
+    ]
+   },
+   "trinh_tu": [
+    "Cúng gia tiên, báo tin bé đầy tháng hoặc tròn tuổi.",
+    "Bày mâm bà Mụ, bố mẹ bế bé đứng trước mâm khấn.",
+    "Khấn xong vái ba vái, cắm hương lên các bát hương trên mâm.",
+    "Đầy tháng có tục khai hoa (bắt miếng); thôi nôi có tục cho bé bốc đồ vật (hbs_mu).",
+    "Hương tàn hóa vàng, hài áo giấy."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn bà Mụ",
+     "noi_khan": "Trước mâm cúng bà Mụ, bố mẹ bế bé",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nChúng con kính lạy Đệ nhất Thiên tỷ đại tiên chúa.\nChúng con kính lạy Đệ nhị Thiên đế đại tiên chúa.\nChúng con kính lạy Đệ tam Thiên Mụ đại tiên chúa.\nChúng con kính lạy mười hai bà Mụ, Đức Ông và Tam thập lục cung chư vị Tiên nương.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, là ngày lành.\nVợ chồng chúng con là {tin_chu}, ngụ tại {dia_chi}, sinh được con đặt tên là {ten_be}.\nNhân ngày (đầy tháng hoặc thôi nôi) của cháu, chúng con thành tâm sắm sửa hương hoa lễ vật, bày lên trước án.\nNhờ ơn chư vị Tiên bà, các đấng thần linh, tổ tiên nội ngoại, mẹ tròn con vuông. Chúng con cúi xin chư vị giáng lâm chứng giám, thụ hưởng lễ vật, phù hộ cho cháu hay ăn chóng lớn, ngủ ngoan, mạnh khỏe, mẹ cháu được bình an.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Trong câu \"Nhân ngày\", đọc \"đầy tháng\" hoặc \"thôi nôi\" cho đúng."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lễ vật",
+     "ghi": "mytour_mu ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; dmcl_tnoi không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). KHK để cháo là tùy nhà."
+    }
+   ],
+   "nguon": [
+    "hbs_mu",
+    "mytour_mu",
+    "dmcl_tnoi"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "cuoi_hoi",
+   "ten": "Lễ gia tiên ăn hỏi, cưới",
+   "nhom": "vong_doi",
+   "thu_tu": 40,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Ngày ăn hỏi, ngày cưới đã chọn. Chọn ngày ở mục Chọn ngày, việc Cưới gả hoặc Dạm hỏi.",
+   "y_nghia": "Báo với tổ tiên việc hôn nhân của con cháu; cô dâu chú rể thắp hương yết tổ (scov_cuoi).",
+   "sam_le": {
+    "chung": [
+     "Trầu cau, rượu, đôi nến hoặc đèn, hương, hoa",
+     "Lễ vật nhà trai mang sang (bánh, trà, trái cây), nhà gái đặt lên bàn thờ (voh_hoi)"
+    ]
+   },
+   "trinh_tu": [
+    "Ngày ăn hỏi, nhà trai trình lễ, nhà gái dâng lễ lên bàn thờ, bố hoặc ông cô dâu thắp hương khấn (voh_hoi).",
+    "Ngày cưới, trước giờ đón dâu, mẹ chú rể mang trầu rượu sang xin dâu (scov_cuoi).",
+    "Ở nhà gái, cô dâu chú rể thắp hương lạy gia tiên rồi xin phép cha mẹ đi.",
+    "Về nhà trai, cha mẹ dẫn cô dâu chú rể thắp hương yết tổ, rồi chào họ hàng (scov_cuoi)."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn gia tiên ngày ăn hỏi, ngày cưới",
+     "noi_khan": "Trước bàn thờ gia tiên, người khấn là bố hoặc ông",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy chư vị thần linh, Thổ công, Thổ địa, Táo quân.\nCon kính lạy các cụ tổ tiên nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nCon là {tin_chu}, ngụ tại {dia_chi}.\nCó duyên sự: hôm nay con cháu trong nhà làm lễ (ăn hỏi hoặc thành hôn), kết duyên với nhà thông gia. Gia đình thành tâm sắm lễ, trầu cau, rượu, hương hoa, kính dâng trước án.\nCúi xin tổ tiên chứng giám, phù hộ cho đôi trẻ trăm năm hạnh phúc, thuận vợ thuận chồng, con cháu đầy nhà, hai họ êm ấm.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Trong câu \"làm lễ\", đọc đúng lễ ăn hỏi hoặc thành hôn, nói tên cô dâu, chú rể nếu muốn."
+   ],
+   "di_ban": [
+    {
+     "muc": "Người khấn",
+     "ghi": "voh_hoi ghi bố hoặc ông cô dâu khấn ở nhà gái ngày ăn hỏi; scov_cuoi ghi cha mẹ dẫn đôi trẻ yết tổ ở nhà trai. Hai bên đều khấn, mỗi nhà một lượt."
+    }
+   ],
+   "nguon": [
+    "scov_cuoi",
+    "voh_hoi"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "doan_ngo",
+   "ten": "Tết Đoan Ngọ (mùng 5 tháng 5)",
+   "nhom": "tet",
+   "thu_tu": 85,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 5,
+    "ngay": 5
+   },
+   "khi_cung": "Ngày mùng 5 tháng 5 âm lịch; nhiều nhà cúng giờ Ngọ, 11 đến 13 giờ (vtc_dn).",
+   "y_nghia": "Tết \"giết sâu bọ\" giữa năm; dâng lễ thần linh và gia tiên.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn, trà, rượu",
+     "Rượu nếp (cơm rượu), bánh tro, trái cây mùa như vải, mận, xoài (bqt_dn)",
+     "Mâm mặn tùy nhà, có nơi cúng thịt vịt, chè kê (bqt_dn)"
+    ]
+   },
+   "trinh_tu": [
+    "Thắp hương thần linh trước, gia tiên sau, khấn chung một bài.",
+    "Hương tàn hóa vàng; sáng sớm cả nhà ăn rượu nếp, trái cây."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn Tết Đoan Ngọ",
+     "noi_khan": "Trước bàn thờ gia tiên, sau khi thắp hương thần linh",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.\nCon kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày Tết Đoan Ngọ.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTín chủ con thành tâm sửa sang hương đăng, sắm sanh lễ vật, hoa trà quả dâng lên trước án.\nKính mời ngài Bản cảnh Thành hoàng, ngài Thổ địa, ngài Táo quân, Ngũ phương, Long mạch, Tài thần giáng lâm chứng giám, thụ hưởng lễ vật.\nKính mời các cụ Tổ khảo, Tổ tỷ, chư vị hương linh gia tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu mạnh khỏe, bình an.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Giờ Ngọ là giờ phần đông các bản nhắc, không bắt buộc (vtc_dn)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lễ vật",
+     "ghi": "bqt_dn kể thêm thịt vịt, chè kê; vtc_dn chỉ ghi lễ chung. Tùy nhà."
+    }
+   ],
+   "nguon": [
+    "vtc_dn",
+    "bqt_dn",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "dong_tho",
+   "ten": "Động thổ làm nhà",
+   "nhom": "nha_dat",
+   "thu_tu": 10,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Ngày giờ tốt đã chọn theo tuổi chủ nhà, làm trước khi đào móng. Chọn ngày ở mục Chọn ngày, việc Động thổ.",
+   "y_nghia": "Trình với thần linh cai quản đất xin phép khởi công, mời vong linh quanh đất nhận lễ để việc xây yên ổn.",
+   "sam_le": {
+    "chung": [
+     "Hương, đèn hoặc nến, hoa tươi, ngũ quả",
+     "Trầu cau, trà, rượu, nước, mỗi thứ một chén nhỏ",
+     "Xôi và gà trống luộc nguyên con",
+     "Một đĩa gạo, một đĩa muối để rải quanh đất sau khi cúng",
+     "Tiền vàng, giấy tiền; bánh kẹo tùy nhà"
+    ],
+    "nam": [
+     "Bộ tam sên (thịt luộc, trứng luộc, tôm hoặc cua luộc) nếu có (tvnd_dt)"
+    ]
+   },
+   "trinh_tu": [
+    "Bày mâm lễ ở giữa khu đất hoặc trước chỗ sẽ đào móng, quay vào trong đất.",
+    "Chủ nhà quần áo chỉnh tề, thắp hương vái bốn phương tám hướng rồi quay vào mâm lễ khấn (vj_dt).",
+    "Hương gần tàn thì hóa tiền vàng, rải gạo muối quanh khu đất.",
+    "Chủ nhà cầm cuốc bổ mấy nhát đầu, trình xin động thổ, rồi thợ mới đào; chính tay chủ nhà đặt viên gạch đầu tiên (vj_dt).",
+    "Chủ nhà phạm tuổi thì nhờ người hợp tuổi đứng lễ thay; lúc làm lễ chủ nhà lánh đi chỗ khác (vj_dt, tvnd_dt)."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn động thổ",
+     "noi_khan": "Trước mâm lễ đặt trên khu đất",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy quan Đương niên Hành khiển, quan Đương cảnh Thành hoàng, ngài Thổ công, Thổ địa, Long mạch cai quản xứ này.\nCon kính lạy các ngài Ngũ phương, Ngũ thổ, Phúc đức chính thần.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTín chủ con thành tâm sắm sửa hương hoa lễ vật, bày ra trước án, kính cáo các ngài: nay chọn được ngày lành, tín chủ con khởi công động thổ, dựng ngôi nhà trên mảnh đất này.\nCúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, cho phép tín chủ con được động thổ, phù hộ việc xây cất thuận lợi, thợ thầy bình an, công việc chóng thành.\nTín chủ con lại kính mời các vị Tiền chủ, Hậu chủ và các vong linh còn quanh quất nơi đây cùng về thụ hưởng lễ vật, đừng quấy quả, phù trì cho mọi việc yên lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Thợ cả nhiều nơi khấn thêm tổ nghề trước khi làm (chưa đối chiếu nguồn).",
+    "Lễ cất nóc, đổ mái dùng được bài này, đổi chữ \"động thổ\" thành \"cất nóc\" (vj_dt)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Số nén hương",
+     "ghi": "Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). KHK không bắt buộc số nén."
+    },
+    {
+     "muc": "Mượn tuổi",
+     "ghi": "Có bản dặn làm giấy bán tượng trưng đất cho người mượn tuổi, lúc nhập trạch mua lại (vj_dt, tvnd_dt). Đây là tục, theo lệ nhà."
+    }
+   ],
+   "nguon": [
+    "vj_dt",
+    "tvnd_dt",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "giao_thua",
+   "ten": "Cúng giao thừa",
+   "nhom": "tet",
+   "thu_tu": 30,
+   "ngay": {
+    "kieu": "giao_thua"
+   },
+   "khi_cung": "Nửa đêm 30 tháng Chạp sang mùng 1 Tết, lúc hết giờ Hợi sang giờ Tý. Cúng ngoài trời trước, trong nhà sau.",
+   "y_nghia": "Tiễn vị Hành khiển năm cũ, đón vị Hành khiển năm mới; rồi cúng thần linh và gia tiên trong nhà.",
+   "sam_le": {
+    "chung": [
+     "Ngoài trời bày hương án trước sân hoặc trước cửa chính",
+     "Hương, hoa, đèn hoặc nến, trầu cau, rượu, nước, mâm ngũ quả, giấy tiền vàng bạc",
+     "Mâm lễ mặn (gà luộc, xôi) hoặc chay tùy nhà"
+    ],
+    "nam": [
+     "Nhà có bàn Ông Thiên dựng sẵn trước sân thì bày lễ ngoài trời ở đó (chưa đối chiếu đủ nguồn)",
+     "Mâm ngũ quả hay chọn mãng cầu, dừa, đu đủ, xoài, sung hoặc thơm; thêm đèn cầy, hoa vạn thọ (chưa đối chiếu đủ nguồn)"
+    ],
+    "bac": [
+     "Mâm ngoài trời thường có gà luộc, xôi gấc hoặc bánh chưng"
+    ]
+   },
+   "trinh_tu": [
+    "Bày hương án ngoài trời trước giờ Tý.",
+    "Đúng giao thừa thắp hương, khấn bài ngoài trời.",
+    "Vào trong nhà thắp hương bàn thờ thần linh, gia tiên, khấn bài trong nhà.",
+    "Hết tuần hương thì vái tạ, hóa tiền vàng của lễ ngoài trời."
+   ],
+   "bai_khan": [
+    {
+     "id": "ngoai_troi",
+     "ten": "Bài khấn ngoài trời",
+     "noi_khan": "Hương án ngoài sân hoặc trước cửa chính",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.\nCon kính lạy ngài Cựu niên Hành khiển {hk_cu}, Hành binh chi thần {hb_cu}, Phán quan {pq_cu}.\nCon kính lạy ngài Tân niên Hành khiển {hk_moi}, Hành binh chi thần {hb_moi}, Phán quan {pq_moi}.\nCon kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Táo quân, chư vị tôn thần.\nNay là phút giao thừa năm {nam_cu} sang năm {nam_moi}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nPhút giao thừa vừa tới, năm cũ qua đi, đón mừng năm mới. Quan cũ về triều lưu phúc lưu ân, quan mới xuống thay ban tài tiếp lộc.\nTín chủ con thành tâm sửa biện hương hoa phẩm vật, dâng lên trước án, đốt nén tâm hương, dốc lòng bái thỉnh.\nCúi xin chư vị tôn thần giáng lâm trước án, thụ hưởng lễ vật, phù hộ cho tín chủ năm mới bình an khang thái, gia đạo hưng long, vạn sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "trong_nha",
+     "ten": "Bài khấn trong nhà",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên, Hậu thổ, Long mạch, Táo quân, chư vị tôn thần.\nCon kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.\nNay là phút giao thừa năm {nam_cu} sang năm {nam_moi}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nGiờ Tý đầu xuân, tiễn năm cũ đón năm mới, tín chủ con thành tâm sửa biện hương hoa phẩm vật, dâng hiến tôn thần, tiến cúng tổ tiên.\nKính mời các ngài Bản cảnh Thành hoàng, Bản xứ Thổ địa, Ngũ phương Ngũ thổ, Long mạch Tài thần, Bản gia Táo quân giáng lâm trước án, thụ hưởng lễ vật.\nKính mời các cụ tiên linh nội ngoại về chứng giám, thụ hưởng lễ vật.\nNguyện cho toàn gia năm mới mạnh khỏe bình an, gia đạo hưng long, vạn sự cát tường.\nChúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Tên Hành khiển, Hành binh, Phán quan theo chi của năm, xem hanh_khien.yaml. Không chắc tên thì khấn chung \"ngài đương niên Hành khiển\".",
+    "Phan Kế Bính chép \"nửa đêm hôm ba mươi rạng ngày mồng một … bày hương án ra giữa sân để cúng giao thừa … tiễn đưa ông cũ mà đón ông mới\" (vnpt)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lời khấn ngoài trời",
+     "ghi": "Bản hatinh_gt và vietbao_gt (cùng ghi theo Văn khấn cổ truyền Việt Nam) khấn \"cựu niên Hành khiển, đương niên Hành khiển\" không kèm tên. Bản vne_gt khấn cả tên từng vị. KHK điền tên, ai muốn khấn chung thì bỏ tên."
+    },
+    {
+     "muc": "Câu Phật giáo mở đầu",
+     "ghi": "Bản hatinh_gt mở đầu bằng Phật Di Lặc và Quán Thế Âm; bản vne_gt không có câu Phật. KHK để câu Phật là tùy chọn."
+    }
+   ],
+   "nguon": [
+    "vnpt",
+    "vkct",
+    "hatinh_gt",
+    "vne_gt",
+    "vietbao_gt"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "gio_thuong",
+   "ten": "Giỗ thường (cát kỵ)",
+   "nhom": "vong_doi",
+   "thu_tu": 10,
+   "ngay": {
+    "kieu": "ngay_mat"
+   },
+   "khi_cung": "Ngày mất theo âm lịch, từ năm thứ ba trở đi. Chiều hôm trước có lễ tiên thường, hôm sau là chính kỵ.",
+   "y_nghia": "Tưởng nhớ người đã khuất vào ngày mất.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, trầu cau, rượu, trà, mâm ngũ quả",
+     "Mâm cơm cúng, ưu tiên món người mất lúc sống ưa thích",
+     "Giấy tiền vàng bạc tùy nhà"
+    ]
+   },
+   "trinh_tu": [
+    "Chiều hôm trước (tiên thường) khấn thần linh, Thổ công xin phép, rồi khấn mời gia tiên.",
+    "Ngày chính kỵ khấn thần linh trước, gia tiên sau.",
+    "Hết tuần hương thì vái tạ, hóa tiền vàng, rồi con cháu dùng cơm."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh, Thổ công",
+     "noi_khan": "Bàn thờ thần linh hoặc trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.\nCon kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.\nCon kính lạy ngài Bản gia Thổ công, Thổ địa, Long mạch tôn thần và các vị thần linh cai quản trong xứ này.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nNhân ngày giỗ của {nguoi_mat}, chúng con thành tâm sắm sửa hương hoa lễ vật, kính cáo chư vị tôn thần.\nCúi xin chư vị chứng giám lòng thành, cho phép gia quyến làm lễ, cho hương linh {nguoi_mat} về hưởng lễ.\nChúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày giỗ của {nguoi_mat}.\nTín chủ con là {tin_chu} cùng toàn gia, ngụ tại {dia_chi}.\nNăm qua tháng lại, ngày giỗ lại về. Nhớ công ơn sinh thành dưỡng dục, chúng con thành tâm sửa biện hương hoa, cơm canh lễ vật, dâng lên trước án.\nKính mời hương linh {nguoi_mat} về trước án, chứng giám lòng thành, thụ hưởng lễ vật.\nKính mời các cụ tiên linh nội ngoại cùng về hưởng lễ.\nCúi xin phù hộ con cháu bình an mạnh khỏe, gia đạo hòa thuận, công việc hanh thông.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Phan Kế Bính chép tục miền Bắc đầu thế kỷ 20, mâm giỗ \"phải có một bát cơm úp vào một quả trứng luộc làm đầu\" (vnpt).",
+    "Chỗ {nguoi_mat} ghi cách xưng và tên, ví dụ: Hiển khảo (cha) Nguyễn Văn A, Hiển tỷ (mẹ) Trần Thị B.",
+    "Giỗ đầu và giỗ hết dùng chung khung này, chỉ nói rõ là giỗ đầu hay giỗ hết (vts_gio). Hai bài đó làm ở đợt sau."
+   ],
+   "di_ban": [
+    {
+     "muc": "Ngày làm giỗ",
+     "ghi": "Phan Kế Bính chép \"chiều hôm trước là cúng tiên thường, hôm sau mới là ngày chính kỵ\" (vnpt). Nhà nào làm cỗ mời khách ngày nào là theo lệ nhà."
+    },
+    {
+     "muc": "Lời khấn",
+     "ghi": "Bản vts_gio và mytour_ram cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh KHK viết gọn theo phần chung của hai bản."
+    }
+   ],
+   "nguon": [
+    "vnpt",
+    "vkct",
+    "vts_gio",
+    "mytour_ram"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "hoa_vang",
+   "ten": "Hóa vàng, tiễn ông bà sau Tết",
+   "nhom": "tet",
+   "thu_tu": 50,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 1,
+    "ngay": 3
+   },
+   "khi_cung": "Thường sáng mùng 3 Tết, trước trưa; nhà bận có thể cúng mùng 4 đến mùng 10.",
+   "y_nghia": "Tạ thần linh, tiễn gia tiên về sau mấy ngày Tết, hóa vàng mã đã dâng.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau",
+     "Rượu, trà, nước",
+     "Mâm cỗ mặn cuối của dịp Tết, thường có gà luộc, bánh chưng hoặc bánh tét (hatinh_hv)",
+     "Tiền vàng, đồ mã"
+    ]
+   },
+   "trinh_tu": [
+    "Thắp hương khấn thần linh trước, rồi khấn tiễn gia tiên (voh_hv, hatinh_hv).",
+    "Chờ hương tàn gần hết mới hạ lễ.",
+    "Hóa vàng từng ít một ở chỗ an toàn, xong dập tro bằng nước."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn hóa vàng",
+     "noi_khan": "Trước bàn thờ gia tiên, sau khi thắp hương thần linh",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Đương niên Hành khiển, ngài Bản cảnh Thành hoàng, các ngài Thổ địa, Táo quân, Long mạch Tôn thần.\nCon kính lạy các cụ Tổ khảo, Tổ tỷ, nội ngoại tiên linh họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nNhân dịp năm mới, con cháu được đón tổ tiên về ăn Tết. Nay Tết đã qua, con cháu thành tâm sắm lễ, hương hoa trà quả, kính dâng trước án, tạ ơn chư vị Tôn thần và kính tiễn tổ tiên.\nMấy ngày Tết con cháu có điều gì sơ suất, cúi xin tổ tiên lượng thứ.\nCúi xin chư vị Tôn thần, tổ tiên chứng giám, phù hộ con cháu cả năm mạnh khỏe, bình an, làm ăn thuận lợi.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Lời khấn nên đủ ba ý, tạ ơn tổ tiên đã về ăn Tết, xin phù hộ, xin lượng thứ chỗ thiếu sót (voh_hv)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Ngày làm lễ",
+     "ghi": "Phần đông các bản lấy mùng 3 (voh_hv, hatinh_hv); nhiều nhà làm mùng 4 đến mùng 10, theo lệ nhà."
+    }
+   ],
+   "nguon": [
+    "voh_hv",
+    "hatinh_hv",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "khai_truong",
+   "ten": "Khai trương, mở hàng",
+   "nhom": "nha_dat",
+   "thu_tu": 30,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Giờ tốt ngày khai trương, hoặc ngày mở hàng đầu năm. Chọn ngày ở mục Chọn ngày, việc Khai trương.",
+   "y_nghia": "Cáo với thần linh nơi đặt cửa hàng, công ty việc mở đầu làm ăn, cầu buôn bán hanh thông.",
+   "sam_le": {
+    "chung": [
+     "Hương, đèn, hoa tươi, ngũ quả, trầu cau",
+     "Rượu, trà, nước, bánh kẹo",
+     "Xôi, gà luộc hoặc heo quay",
+     "Tiền vàng, giấy tiền"
+    ],
+    "nam": [
+     "Bộ tam sên (thịt heo luộc, trứng luộc, tôm luộc) (bqt_kt)"
+    ]
+   },
+   "trinh_tu": [
+    "Bày lễ lên bàn lớn đặt trước cửa hàng hoặc cửa chính công ty (vtc_kt).",
+    "Đến giờ tốt thì thắp đèn, thắp hương, vái ba vái rồi khấn (vtc_kt).",
+    "Hương tàn hóa vàng, mở cửa đón khách đầu."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn khai trương",
+     "noi_khan": "Trước bàn lễ ở cửa hàng, công ty",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy quan Đương niên Hành khiển Thái tuế chí đức Tôn thần.\nCon kính lạy các ngài Bản cảnh Thành hoàng chư vị Đại vương.\nCon kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Tài thần, Định phúc Táo quân, chư vị Tôn thần.\nCon kính lạy các thần linh cai quản trong khu vực này.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, mở cửa hàng (công ty) tại {dia_chi}.\nTín chủ con thành tâm sắm sửa hương hoa lễ vật, trầu cau trà quả, bày ra trước án. Nay chọn được ngày lành, tín chủ con khai trương, khởi đầu việc làm ăn.\nKính mời các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cho buôn bán hanh thông, làm ăn thuận lợi, lộc tài vượng tiến, người làm bình an.\nTín chủ con lại kính mời các vị Tiền chủ, Hậu chủ và hương linh trong khu vực này cùng về thụ hưởng lễ vật, phù trì cho tín chủ.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Công ty, cơ quan thì người đứng đầu khấn, xưng chức vụ và tên công ty (bqt_kt, vtc_kt).",
+    "Nơi có bàn thờ Thần Tài, Ông Địa thì thắp hương bàn thờ đó trước rồi mới khấn lễ khai trương (chưa đối chiếu nguồn)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Kết bài",
+     "ghi": "bqt_kt có bản kết bằng \"Cẩn cáo!\"; vtc_kt kết bằng lời cầu phù trì. KHK kết theo lối chung."
+    }
+   ],
+   "nguon": [
+    "bqt_kt",
+    "vtc_kt",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "mung_mot_ram",
+   "ten": "Mùng 1 và ngày rằm",
+   "nhom": "thuong_ky",
+   "thu_tu": 10,
+   "ngay": {
+    "kieu": "hang_thang",
+    "ngay": [
+     1,
+     15
+    ]
+   },
+   "khi_cung": "Sáng mùng 1 và ngày rằm (15) âm lịch mỗi tháng, hoặc tối hôm trước.",
+   "y_nghia": "Thắp hương thần linh, Thổ công (miền Nam là Ông Địa, Thần Tài) và gia tiên đầu tháng, giữa tháng.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, nước, trà, trái cây; thường là lễ chay"
+    ],
+    "nam": [
+     "Bàn thờ Ông Địa, Thần Tài đặt dưới đất gần cửa; thắp hương, thay nước, đĩa trái cây"
+    ],
+    "bac": [
+     "Thắp hương bàn thờ Thổ công và gia tiên"
+    ]
+   },
+   "trinh_tu": [
+    "Thay nước, lau bàn thờ, thắp hương thần linh hoặc Ông Địa Thần Tài trước.",
+    "Rồi thắp hương gia tiên."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh, Thổ công, Thần Tài",
+     "noi_khan": "Bàn thờ thần linh, hoặc bàn Ông Địa Thần Tài",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.\nCon kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.\nCon kính lạy ngài Bản gia Thổ địa Long mạch tôn thần, ngài Thần Tài vị tiền, Ngũ phương Ngũ thổ Phúc đức chính thần và các vị thần linh cai quản trong xứ này.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con thành tâm sửa biện hương hoa lễ vật, trà quả, bày ra trước án.\nCúi xin chư vị tôn thần giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ toàn gia vạn sự tốt lành, gia đạo hưng long, làm ăn thuận lợi.\nChúng con lễ bạc tâm thành, cúi xin phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nChúng con thành tâm sửa biện hương hoa lễ vật, dâng lên trước án.\nKính mời các cụ tiên linh nội ngoại về chứng giám lòng thành, thụ hưởng lễ vật, phù hộ con cháu bình an mạnh khỏe, mọi sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Văn khấn mùng 1 và rằm dùng chung một bài, chỉ khác dòng ngày.",
+    "Nhà không theo đạo Phật có thể bỏ các câu Nam mô."
+   ],
+   "di_ban": [
+    {
+     "muc": "Đối tượng khấn",
+     "ghi": "Bản bqt_ram và voh_ram tách riêng bài Thần Tài và bài Thổ công, các thần; bản mytour_ram gộp thần linh và gia tiên một bài. KHK gộp thần linh và Thần Tài một bài, gia tiên một bài, như cách thắp hương hai bàn thờ."
+    },
+    {
+     "muc": "Ông Địa Thần Tài",
+     "ghi": "Miền Nam thờ Ông Địa và Thần Tài chung một bàn dưới đất; bài trên đã gọi cả Thổ địa và Thần Tài."
+    }
+   ],
+   "nguon": [
+    "vkct",
+    "bqt_ram",
+    "voh_ram",
+    "mytour_ram"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "mung_mot_tet",
+   "ten": "Cúng sáng mùng 1 Tết",
+   "nhom": "tet",
+   "thu_tu": 40,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 1,
+    "ngay": 1
+   },
+   "khi_cung": "Sáng mùng 1 Tết, thường trước trưa, sau lễ giao thừa.",
+   "y_nghia": "Dâng lễ đầu năm lên thần linh và gia tiên, cầu một năm bình an.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau",
+     "Rượu, trà, nước",
+     "Mâm cỗ mặn hoặc chay tùy nhà"
+    ],
+    "nam": [
+     {
+      "Mâm cỗ như mâm tất niên": "thịt kho trứng, canh khổ qua, củ kiệu, bánh tét (dmcl_tn)"
+     }
+    ]
+   },
+   "trinh_tu": [
+    "Thắp hương bàn thờ thần linh trước, gia tiên sau (plo_m1).",
+    "Bàn thờ chung cho thần và gia tiên thì khấn thần trước rồi khấn gia tiên một lượt (plo_m1).",
+    "Mỗi bát hương thắp một nén là đủ, không cần thắp quá nhiều trong mấy ngày Tết (plo_m1).",
+    "Đèn hương ngày Tết giữ đến lễ hóa vàng; đồ cúng để đến khi hóa vàng mới hạ (voh_hv)."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh",
+     "noi_khan": "Trước bàn thờ thần linh, Thổ công",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Tài thần, Ngũ phương, Long mạch cùng chư vị Tôn thần.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, Tết Nguyên đán đầu xuân.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nNhân tiết đầu năm, tín chủ con thành tâm sắm sửa hương hoa, lễ vật, bày ra trước án, dâng cúng chư vị Tôn thần.\nCúi xin các ngài giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cả nhà năm mới mạnh khỏe bình an, làm ăn thuận lợi.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy các cụ Tổ khảo, Tổ tỷ, bá thúc huynh đệ, đường thượng tiên linh, nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nChúng con là {tin_chu}, ngụ tại {dia_chi}.\nNăm cũ đã qua, năm mới đã đến. Con cháu nhớ ơn tổ tiên sinh thành, gây dựng, nay cùng toàn thể con cháu sửa sang lễ vật, hương hoa trà quả, kính dâng trước án.\nKính mời tổ tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu năm mới bình an, mạnh khỏe, mọi việc hanh thông.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Có bản mở đầu bằng câu lạy Đức Đương Lai Hạ Sanh Di Lặc Tôn Phật, vì ngày mùng 1 Tết là vía Phật Di Lặc (voh_m1, plo_m1, bdt_m1). Nhà theo Phật thêm câu này ở đầu.",
+    "Bài này dùng được cho sáng mùng 2, mùng 3, đổi ngày cho đúng."
+   ],
+   "di_ban": [
+    {
+     "muc": "Thứ tự khấn",
+     "ghi": "Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). KHK theo thứ tự đó."
+    }
+   ],
+   "nguon": [
+    "voh_m1",
+    "plo_m1",
+    "bdt_m1",
+    "voh_hv",
+    "dmcl_tn"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "nhap_trach",
+   "ten": "Nhập trạch về nhà mới",
+   "nhom": "nha_dat",
+   "thu_tu": 20,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Ngày giờ tốt đã chọn, nên xong trước buổi chiều, không làm ban đêm. Chọn ngày ở mục Chọn ngày, việc Chuyển nhà.",
+   "y_nghia": "Xin phép thần linh nơi ở mới cho cả nhà vào ở, rồi mời gia tiên về ngự ở nhà mới.",
+   "sam_le": {
+    "chung": [
+     "Hương, nến, hoa tươi, ngũ quả, trầu cau",
+     "Rượu, trà, nước",
+     "Mâm mặn hoặc chay tùy nhà; mâm mặn thường có xôi, gà luộc, trứng",
+     "Gạo, muối, tiền vàng",
+     "Bếp (hoặc bếp than nhỏ) mang vào trước để nổi lửa (bds_nt)"
+    ],
+    "nam": [
+     "Heo quay và bánh tét thay bánh chưng (tvnd_nt)"
+    ]
+   },
+   "trinh_tu": [
+    "Mang vào nhà trước tiên bếp, chiếu, gạo, nước (bds_nt).",
+    "Mở các cửa, xông nhà cho thoáng.",
+    "Bày lễ, thắp hương khấn thần linh trước, rồi khấn gia tiên ở bàn thờ mới (tvnd_nt).",
+    "Nổi lửa bếp, đun nước pha trà cúng.",
+    "Hương tàn hóa vàng, cả nhà cùng ăn bữa đầu ở nhà mới."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh",
+     "noi_khan": "Trước mâm lễ giữa nhà, hoặc trước bàn thờ Thổ công",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Đương niên Hành khiển, ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.\nCon kính lạy các vị thần linh cai quản trong khu vực này.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, cùng gia đình chuyển đến ở tại {dia_chi}.\nTín chủ con thành tâm sắm lễ, hương hoa trà quả, bày lên trước án, kính cáo chư vị Tôn thần, cúi xin cho phép gia đình con được nhập trạch vào nhà mới, an cư lạc nghiệp.\nCúi xin các ngài giáng lâm chứng giám, phù hộ toàn gia mạnh khỏe bình an, làm ăn thuận lợi, trong nhà êm ấm.\nTín chủ con lại kính mời các vị Tiền chủ, Hậu chủ nơi đây cùng về thụ hưởng lễ vật.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên",
+     "noi_khan": "Trước bàn thờ gia tiên ở nhà mới",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nCon là {tin_chu}, cùng gia đình về ở nhà mới tại {dia_chi}.\nNhân ngày lành, con cháu thành tâm sắm lễ, thắp nén tâm hương, kính mời tổ tiên về ngự ở ngôi nhà mới này.\nCúi xin tổ tiên chứng giám, phù hộ con cháu bình an, hạnh phúc, mọi việc hanh thông.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Nếu chuyển bàn thờ từ nhà cũ thì ở nhà cũ thắp hương xin rước gia tiên đi trước (chưa đối chiếu nguồn).",
+    "Nhà chung cư, nhà thuê dùng cùng bài, bày lễ gọn hơn."
+   ],
+   "di_ban": [
+    {
+     "muc": "Giờ làm lễ",
+     "ghi": "bds_nt khuyên xong trước 15 giờ, không làm ban đêm; tvnd_nt chỉ dặn chọn giờ tốt."
+    }
+   ],
+   "nguon": [
+    "tvnd_nt",
+    "bds_nt"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "ong_tao",
+   "ten": "Tiễn ông Công ông Táo về trời",
+   "nhom": "tet",
+   "thu_tu": 10,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 12,
+    "ngay": 23
+   },
+   "khi_cung": "Ngày 23 tháng Chạp. Miền Nam thường cúng buổi tối, khoảng 20 đến 23 giờ, khi cả nhà đã ăn tối và thôi nấu bếp.",
+   "y_nghia": "Tiễn Táo quân về trời tâu việc trong nhà một năm qua.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến",
+     "Trầu cau, rượu, nước, trà",
+     "Mâm cỗ mặn hoặc chay tùy nhà, mâm ngũ quả",
+     "Bộ mũ áo ông Táo (hai mũ ông, một mũ bà), giấy tiền vàng bạc"
+    ],
+    "nam": [
+     "Bộ \"cò bay ngựa chạy\" bằng giấy thay cho cá chép sống",
+     "Đĩa đậu phộng, kẹo mè đen, kẹo thèo lèo"
+    ],
+    "bac": [
+     "Một hoặc ba con cá chép sống thả trong chậu nước, cúng xong đem phóng sinh"
+    ]
+   },
+   "trinh_tu": [
+    "Lau dọn bàn thờ ông Táo và bếp trước khi cúng.",
+    "Bày lễ, thắp hương, người chủ nhà đứng trước án khấn.",
+    "Khấn xong chờ hương tàn chừng hai phần ba thì vái tạ.",
+    "Hóa mũ áo, cò ngựa giấy và tiền vàng. Hóa chậm từng thứ, tro để nguội rồi gói bỏ thùng rác, không đổ xuống ao hồ.",
+    "Nhà ở miền Bắc thả cá chép ra ao hồ sau khi cúng."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn tiễn Táo quân",
+     "noi_khan": "Trước bàn thờ ông Táo, hoặc bàn thờ thần linh trong nhà",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.\nCon kính lạy các ngài bản gia Thổ địa, Long mạch, Ngũ phương Ngũ thổ, Phúc đức chính thần.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày ngài Đông trù Tư mệnh Táo phủ Thần quân về trời chầu Ngọc đế.\nTín chủ con thành tâm sắm sửa hương hoa phẩm vật, xiêm hài áo mũ, kính dâng tôn thần. Thắp nén tâm hương, thành tâm kính bái.\nKính mời ngài Đông trù Tư mệnh Táo phủ Thần quân giáng lâm trước án, thụ hưởng lễ vật.\nTrong năm qua gia đình con có điều gì sai phạm, cúi xin tôn thần gia ân xá lỗi.\nNgài về trời tâu xin Ngọc đế ban phước lộc, phù hộ toàn gia con trai gái già trẻ mạnh khỏe bình an, làm ăn thuận lợi, vạn sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin tôn thần chứng giám, phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Táo quân là thần trong nhà nên chủ nhà tự khấn bằng lời Nôm, không cần thầy cúng hay sớ (vne_tao).",
+    "Chỗ \"trong năm qua có điều gì sai phạm\" là chỗ chủ nhà có thể nói thêm việc tốt, việc chưa phải của nhà mình (vne_tao)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Ngày giờ cúng",
+     "ghi": "Miền Bắc thường cúng từ 21 đến trước trưa 23 tháng Chạp; miền Nam cúng tối 23 (tcct_tao). Có bài khuyên chọn giờ tốt trong các ngày 18 đến 23 (vne_tao)."
+    },
+    {
+     "muc": "Phương tiện tiễn ông Táo",
+     "ghi": "Miền Bắc dùng cá chép sống (\"mua con cá chép để làm ngựa cho Táo quân lên chầu trời\", vnpt); miền Nam đốt cò ngựa giấy (tcct_tao)."
+    },
+    {
+     "muc": "Ngày rước ông Táo về",
+     "ghi": "Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). KHK ghi cả hai, theo lệ nhà."
+    },
+    {
+     "muc": "Lời khấn",
+     "ghi": "Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của vne_tao mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng \"Cẩn cáo, thượng hưởng\"."
+    }
+   ],
+   "nguon": [
+    "vnpt",
+    "vkct",
+    "plo_tao",
+    "vnn_tao",
+    "vne_tao",
+    "tcct_tao"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "ram_thang_bay",
+   "ten": "Rằm tháng Bảy (Vu Lan, xá tội vong nhân)",
+   "nhom": "tet",
+   "thu_tu": 90,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 7,
+    "ngay": 15
+   },
+   "khi_cung": "Từ mùng 2 đến trước trưa ngày 15 tháng Bảy âm lịch (ld_r7).",
+   "y_nghia": "Lễ Vu Lan báo hiếu cha mẹ, tổ tiên, và ngày xá tội vong nhân, cúng thí cho cô hồn (vnn_r7).",
+   "sam_le": {
+    "chung": [
+     "Lễ Phật (nếu nhà thờ Phật) là lễ chay, hoa quả",
+     "Mâm cúng gia tiên mặn hoặc chay",
+     "Mâm cúng chúng sinh bày ngoài sân, trước thềm (ld_r7)",
+     "Đồ cúng chúng sinh có cháo, gạo, muối, bỏng, bánh kẹo, nước, nhang đèn (vnn_r7)"
+    ]
+   },
+   "trinh_tu": [
+    "Cúng Phật và gia tiên trong nhà trước, cúng chúng sinh ngoài trời sau.",
+    "Bày mâm chúng sinh ngoài sân, trước cửa, khấn bài cúng chúng sinh.",
+    "Cúng xong rải gạo muối ra đường, hóa vàng mã."
+   ],
+   "bai_khan": [
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên tiết Vu Lan",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.\nCon kính lạy tổ tiên nội ngoại họ {ho} và chư vị hương linh.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, gặp tiết Vu Lan, dịp Trung nguyên.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nChúng con nhớ đến tổ tiên, ông bà, cha mẹ đã sinh thành, gây dựng cơ nghiệp. Ơn đức cù lao khôn báo, nên con cháu sửa sang lễ vật, hương hoa trà quả, thắp nén tâm hương kính dâng trước án.\nCúi xin tổ tiên thương xót con cháu, linh thiêng về chứng giám, thụ hưởng lễ vật, phù hộ con cháu mạnh khỏe bình an, vạn sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "chung_sinh",
+     "ten": "Khấn cúng chúng sinh",
+     "noi_khan": "Ngoài sân, trước thềm nhà",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày xá tội vong nhân.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTín chủ con thành tâm sắm lễ cháo, gạo, muối, bánh trái, nước, hương đèn, bày ra trước sân, cúng thí các vong linh không nơi nương tựa quanh đây.\nKính mời các vong linh cô hồn bốn phương về đây thụ hưởng lễ vật, no lòng rồi đi, sớm được siêu thoát, đừng quấy nhiễu người trong nhà, ngoài ngõ.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Bài cúng chúng sinh trong sách cổ truyền là bài văn vần dài; KHK soạn bản văn xuôi ngắn cùng ý (vnn_r7).",
+    "Nhà thờ Phật có bài lạy Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn giả (vnn_r7, ld_r7)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Ngày cúng",
+     "ghi": "ld_r7 ghi từ mùng 2 đến trước trưa rằm; vnn_r7 lấy ngày rằm. Cúng chúng sinh phần đông làm buổi chiều (chưa đối chiếu nguồn)."
+    }
+   ],
+   "nguon": [
+    "vnn_r7",
+    "ld_r7",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "ram_thang_gieng",
+   "ten": "Rằm tháng Giêng (Tết Nguyên tiêu)",
+   "nhom": "tet",
+   "thu_tu": 60,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 1,
+    "ngay": 15
+   },
+   "khi_cung": "Ngày 15 tháng Giêng, hoặc tối 14. Có câu \"cúng cả năm không bằng rằm tháng Giêng\".",
+   "y_nghia": "Rằm lớn đầu năm, còn gọi Tết Nguyên tiêu, Thượng nguyên. Nhiều nhà lên chùa cầu an, nhiều chùa làm lễ dâng sao giải hạn (vne_rg).",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, ngũ quả, trầu cau",
+     "Rượu, trà, nước",
+     "Mâm cỗ mặn hoặc chay; nhiều nhà cúng chay ngày này (vne_rg)"
+    ]
+   },
+   "trinh_tu": [
+    "Thắp hương bàn thờ thần linh trước, gia tiên sau.",
+    "Khấn bài dưới; nhà có bàn thờ Phật thì lễ Phật trước.",
+    "Hương tàn thì hóa vàng, hạ lễ."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn rằm tháng Giêng",
+     "noi_khan": "Trước bàn thờ gia tiên, sau khi thắp hương thần linh",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.\nCon kính lạy Cao tằng Tổ khảo, Cao tằng Tổ tỷ, thúc bá đệ huynh, cô di tỷ muội nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, gặp tiết Nguyên tiêu.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTín chủ con lòng thành sửa sang hương đăng, sắm sanh lễ vật, dâng lên trước án.\nKính mời ngài Bản cảnh Thành hoàng, ngài Thổ địa, ngài Táo quân, Ngũ phương, Long mạch, Tài thần giáng lâm chứng giám, thụ hưởng lễ vật.\nKính mời các cụ Tổ khảo, Tổ tỷ, chư vị hương linh gia tiên nội ngoại về chứng giám tâm thành, thụ hưởng lễ vật.\nTín chủ con lại kính mời ông bà Tiền chủ, Hậu chủ về hưởng lễ, phù hộ gia đạo năm mới vạn sự an lành, bốn mùa không hạn ách.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Lễ dâng sao giải hạn đầu năm làm ở chùa theo lệ chùa; KHK không có bài này (vne_rg)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lời khấn",
+     "ghi": "vtc_rg và vov_rg cùng một khung bài \"gặp tiết Nguyên tiêu\"; vne_rg có bản ngắn chỉ khấn Thổ địa và gia tiên. KHK theo khung dài."
+    }
+   ],
+   "nguon": [
+    "vtc_rg",
+    "vov_rg",
+    "vne_rg",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "ta_dat",
+   "ten": "Tạ đất cuối năm",
+   "nhom": "nha_dat",
+   "thu_tu": 40,
+   "ngay": {
+    "kieu": "tu_chon"
+   },
+   "khi_cung": "Một ngày tốt trong khoảng rằm đến cuối tháng Chạp, trước khi rước ông bà về ăn Tết.",
+   "y_nghia": "Tạ ơn thần linh Thổ địa đã che chở đất ở, nơi làm ăn trong năm.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, trầu cau",
+     "Xôi và gà luộc",
+     "Rượu, nước, trà, trái cây",
+     "Bánh chưng hoặc bánh tét",
+     "Giấy tiền vàng mã"
+    ],
+    "nam": [
+     "Bánh tét, heo quay hoặc gà luộc, xôi (voh_td)"
+    ],
+    "bac": [
+     "Thêm bộ ngựa giấy năm màu có mũ áo, cờ, kiếm cho quan Thổ địa (qtm_td)"
+    ]
+   },
+   "trinh_tu": [
+    "Bày lễ ngoài sân hoặc trong nhà, trước bàn thờ Thổ công (voh_td).",
+    "Thắp hương, dâng lễ rồi mới đọc văn khấn (qtm_td).",
+    "Khấn thần linh trước, gia tiên sau (voh_td).",
+    "Hương tàn hóa vàng."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn tạ thần linh, Thổ địa",
+     "noi_khan": "Ngoài sân hoặc trước bàn thờ Thổ công",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân, Long mạch Tôn thần.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nGia đình chúng con có duyên lành đến ở nơi này. Đội ơn thần linh Thổ địa che chở một năm qua, đất được yên lành, trong ngoài êm ấm, cả nhà mạnh khỏe.\nNay cuối năm, chúng con sắm sửa hương hoa, lễ vật, rượu trà, bánh trái, thắp nén tâm hương dâng lên trước án, tạ ơn các ngài.\nCúi xin chư vị Tôn thần giáng lâm chứng giám, thụ hưởng lễ vật, tiếp tục phù hộ độ trì cho năm mới.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "gia_tien",
+     "ten": "Khấn gia tiên",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy tổ tiên nội ngoại họ {ho}, chư vị hương linh.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nCon là {tin_chu}, ngụ tại {dia_chi}.\nNhân lễ tạ đất cuối năm, con cháu thành tâm sắm lễ, kính mời tổ tiên về chứng giám, thụ hưởng lễ vật, phù hộ con cháu bình an.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Có nhà làm lễ tạ đất đầu năm thay cho cuối năm (chưa đối chiếu nguồn)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lễ vật",
+     "ghi": "Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của voh_td chỉ có lễ chung. KHK để ngựa giấy ở phần miền Bắc."
+    }
+   ],
+   "nguon": [
+    "qtm_td",
+    "voh_td"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "tat_nien",
+   "ten": "Cúng tất niên, rước ông bà về ăn Tết",
+   "nhom": "tet",
+   "thu_tu": 20,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 12,
+    "ngay": 30
+   },
+   "khi_cung": "Chiều 30 tháng Chạp (tháng thiếu thì chiều 29), trước giao thừa. Có nhà cúng sớm hơn vài ngày khi con cháu về đủ.",
+   "y_nghia": "Tạ thần linh và tổ tiên một năm, mời ông bà về ăn Tết với con cháu.",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, trầu cau, rượu, trà",
+     "Mâm cơm tất niên, mâm ngũ quả, giấy tiền vàng bạc"
+    ],
+    "nam": [
+     "Mâm cơm thường có bánh tét, thịt kho hột vịt, canh khổ qua nhồi thịt, chả giò, gỏi, củ kiệu, nhiều món nguội",
+     "Mâm ngũ quả hay chọn mãng cầu, dừa, đu đủ, xoài, sung hoặc thơm (ý \"cầu vừa đủ xài\"; chưa đối chiếu đủ nguồn)"
+    ],
+    "bac": [
+     "Mâm cỗ có bánh chưng, giò, chả, dưa hành; có nhà dựng hai cây mía cạnh bàn thờ làm gậy cho ông bà (vnpt)"
+    ]
+   },
+   "trinh_tu": [
+    "Dọn dẹp, lau bàn thờ gia tiên, thay nước, cắm hoa mới.",
+    "Bày mâm cơm, thắp hương, khấn thần linh và gia tiên.",
+    "Hết tuần hương thì vái tạ, rồi cả nhà dùng bữa tất niên.",
+    "Tiền vàng để lại, hóa vào ngày đưa ông bà (mùng 3, mùng 4 hoặc mùng 7 tùy nhà)."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn tất niên",
+     "noi_khan": "Trước bàn thờ gia tiên",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\n[phat]Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.\nCon kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.\nCon kính lạy ngài Kim niên Đương cai Thái tuế chí đức tôn thần.\nCon kính lạy các ngài Bản cảnh Thành hoàng, Bản xứ Thổ địa, Ngũ phương Ngũ thổ, Long mạch Tài thần, Bản gia Táo quân cùng các vị thần linh cai quản trong xứ này.\nCon kính lạy các cụ Cao tằng Tổ khảo, Cao tằng Tổ tỷ, tiên linh nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTrước án kính cẩn thưa trình: năm cũ sắp qua, xuân mới gần kề.\nChúng con cùng toàn gia sắm sửa hương hoa phẩm vật, cơm canh tất niên, dâng cúng tôn thần, phụng hiến tổ tiên.\nCúi xin chư vị tôn thần, liệt vị gia tiên giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật.\nKính mời ông bà tổ tiên về ăn Tết cùng con cháu, phù hộ toàn gia lớn bé bình an, mạnh khỏe, gia đạo hòa thuận, năm mới vạn sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Miền Nam gọi lễ chiều 30 là cúng rước ông bà; ông bà ở lại ăn Tết tới lễ đưa ông bà."
+   ],
+   "di_ban": [
+    {
+     "muc": "Ngày đưa ông bà, hóa vàng",
+     "ghi": "Phan Kế Bính chép mùng 4 hóa vàng, có nhà để tới mùng 7 (vnpt). Nhiều nhà miền Nam đưa ông bà chiều mùng 3 (chưa đối chiếu nguồn). KHK để chủ nhà theo lệ nhà."
+    },
+    {
+     "muc": "Lời khấn",
+     "ghi": "Hai bản của dmcl_tn cùng khung, khác ở lời thưa trình (\"Đông tàn sắp hết, năm kiệt tháng cùng…\"). KHK giữ phần chung, viết lời thưa trình gọn. Mới đối chiếu hai bản lời văn; sẽ so thêm ở đợt sau."
+    }
+   ],
+   "nguon": [
+    "vnpt",
+    "vkct",
+    "dmcl_tn"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "thanh_minh",
+   "ten": "Thanh minh, tảo mộ",
+   "nhom": "tet",
+   "thu_tu": 80,
+   "ngay": {
+    "kieu": "tiet_khi",
+    "kinh_do": 15
+   },
+   "khi_cung": "Tiết Thanh minh, khoảng 4 đến 5 tháng 4 dương lịch. Miền Nam nhiều nhà tảo mộ cuối năm, quanh 25 tháng Chạp, thay cho Thanh minh (sggp_tm).",
+   "y_nghia": "Con cháu ra mộ dọn cỏ, đắp đất, thắp hương, nhớ ơn ông bà.",
+   "sam_le": {
+    "chung": [
+     "Hương, đèn, hoa, trầu cau, trái cây",
+     "Rượu, nước; xôi, gà luộc hoặc giò tùy nhà",
+     "Tiền vàng",
+     "Dao, cuốc, chổi để dọn mộ"
+    ],
+    "nam": [
+     "Tảo mộ cuối năm dâng đồ nhà trồng, bánh, thịt luộc, heo quay tùy nhà (sggp_tm)"
+    ]
+   },
+   "trinh_tu": [
+    "Đến nghĩa trang, thắp hương khấn thần linh nơi có mộ trước, xin phép sửa sang mộ (hatinh_tm, voh_tm).",
+    "Dọn cỏ, đắp đất, lau bia, cắm hoa.",
+    "Bày lễ trước mộ, khấn gia tiên.",
+    "Vái ba vái, chờ tuần hương rồi hóa vàng (voh_tm).",
+    "Nhà ở xa không ra mộ được thì khấn ở bàn thờ gia tiên, vái về hướng có mộ (voh_tm)."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh nơi có mộ",
+     "noi_khan": "Ở nghĩa trang, trước khi dọn mộ",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy các ngài thần linh bản xứ cai quản nơi đây.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nNhân tiết Thanh minh, chúng con thành tâm sắm lễ, thắp nén tâm hương kính dâng trước án.\nKính mời chư vị Tôn thần lai lâm chứng giám, cho phép gia đình chúng con được sửa sang mộ phần tổ tiên, phù hộ cho vong linh dưới mộ được yên ổn.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "tai_mo",
+     "ten": "Khấn tại mộ",
+     "noi_khan": "Trước mộ, sau khi dọn xong",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy hương linh {nguoi_mat}, cùng tổ tiên nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nCon là {tin_chu}, cùng con cháu đến sửa sang mộ phần, sắm lễ, hương hoa, thắp nén tâm hương dâng trước mộ.\nCúi xin hương linh về chứng giám lòng thành, thụ hưởng lễ vật, phù hộ con cháu bình an, mạnh khỏe.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Tảo mộ cuối năm còn có ý mời ông bà về ăn Tết (sggp_tm)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Thời điểm",
+     "ghi": "Thanh minh theo lối miền Bắc (hatinh_tm, voh_tm); ở Hóc Môn (TP.HCM) tảo mộ ngày 25 tháng Chạp, nay ngày nào cận Tết cũng được (sggp_tm). Web gợi ngày Thanh minh; nhà làm cuối năm thì đổi ngày."
+    }
+   ],
+   "nguon": [
+    "hatinh_tm",
+    "voh_tm",
+    "sggp_tm"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "via_than_tai",
+   "ten": "Vía Thần Tài mùng 10 tháng Giêng",
+   "nhom": "tet",
+   "thu_tu": 70,
+   "ngay": {
+    "kieu": "am_co_dinh",
+    "thang": 1,
+    "ngay": 10
+   },
+   "khi_cung": "Ngày mùng 10 tháng Giêng, thường buổi sáng. Mùng 10 các tháng khác cũng thắp hương Thần Tài.",
+   "y_nghia": "Tạ ơn Thần Tài, Ông Địa một năm qua và cầu tài lộc năm mới; nhà buôn bán coi trọng lễ này (vietbao_tt).",
+   "sam_le": {
+    "chung": [
+     "Hương, đèn cầy, hoa tươi, năm loại trái cây",
+     "Rượu, nước, gạo, muối",
+     "Giấy tiền vàng mã"
+    ],
+    "nam": [
+     "Bộ tam sên (một miếng thịt ba rọi, một quả trứng vịt, một con tôm hoặc cua) (voh_tt)",
+     "Bàn thờ Thần Tài, Ông Địa đặt dưới đất, nhìn ra cửa"
+    ]
+   },
+   "trinh_tu": [
+    "Lau bàn thờ Thần Tài, Ông Địa, thay nước, thay gạo muối.",
+    "Bày lễ, thắp hương, khấn bài dưới.",
+    "Hương tàn hóa vàng, hạ lễ."
+   ],
+   "bai_khan": [
+    {
+     "id": "chinh",
+     "ten": "Bài khấn vía Thần Tài",
+     "noi_khan": "Trước bàn thờ Thần Tài, Ông Địa",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.\nCon kính lạy Thần Tài vị tiền.\nCon kính lạy các ngài thần linh, Thổ địa cai quản trong xứ này.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}, ngày vía Thần Tài.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nTín chủ con thành tâm sửa biện hương hoa, lễ vật, kim ngân, trà quả, bày ra trước án, kính mời ngài Thần Tài vị tiền.\nCúi xin Thần Tài thương xót tín chủ, giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù trì cả nhà an ninh khang thái, buôn bán hanh thông, tài lộc dồi dào, vạn sự tốt lành.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Tục mua vàng ngày vía Thần Tài là tục mới, không thuộc nghi lễ (chưa đối chiếu nguồn)."
+   ],
+   "di_ban": [
+    {
+     "muc": "Lễ vật",
+     "ghi": "Bản của voh_tt kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); vietbao_tt chỉ ghi lễ chung. KHK không bắt buộc số lượng."
+    }
+   ],
+   "nguon": [
+    "vietbao_tt",
+    "voh_tt",
+    "vkct"
+   ],
+   "tin_cay": "tuc_le"
+  },
+  {
+   "id": "vong_tang",
+   "ten": "Cúng 49 ngày, 100 ngày, giỗ đầu, giỗ hết",
+   "nhom": "vong_doi",
+   "thu_tu": 20,
+   "ngay": {
+    "kieu": "ngay_mat"
+   },
+   "khi_cung": "49 ngày (chung thất) và 100 ngày (tốt khốc) tính từ ngày mất, ngày mất là ngày thứ nhất. Giỗ đầu (tiểu tường) tròn một năm, giỗ hết (đại tường) tròn hai năm, theo ngày âm (vnpt_tang).",
+   "y_nghia": "Các mốc trong thời gian để tang. Tốt khốc là thôi khóc; tiểu tường bỏ đồ tang nặng; sau đại tường làm lễ trừ phục (đàm tế) thì hết tang (vnpt_tang).",
+   "sam_le": {
+    "chung": [
+     "Hương, hoa, đèn hoặc nến, trái cây, trầu cau",
+     "Rượu, trà, nước",
+     "Mâm cơm cúng; trong 49 ngày đầu nhiều nhà cúng chay (chưa đối chiếu nguồn)",
+     "Tiền vàng; giỗ đầu, giỗ hết có nhà đốt mã (vnpt_tang)"
+    ]
+   },
+   "trinh_tu": [
+    "Thắp hương thần linh, Thổ công trước, xin cho hương linh về hưởng lễ (vts_gio).",
+    "Khấn trước linh vị người mất.",
+    "Lễ 49 ngày có nhà mời sư tụng kinh ở chùa hoặc tại gia (vnpt_tang).",
+    "Hương tàn hóa vàng; giỗ hết xong thì chọn ngày làm lễ trừ phục (vnpt_tang)."
+   ],
+   "bai_khan": [
+    {
+     "id": "than_linh",
+     "ten": "Khấn thần linh, Thổ công",
+     "noi_khan": "Trước bàn thờ thần linh hoặc Thổ công",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.\nCon kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị Tôn thần.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nTín chủ con là {tin_chu}, ngụ tại {dia_chi}.\nNhân ngày cúng {nguoi_mat}, tín chủ con thành tâm sắm lễ, hương hoa trà quả, kính dâng trước án.\nCúi xin chư vị Tôn thần chứng giám, cho phép hương linh được về hưởng lễ, phù hộ cả nhà bình an.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    },
+    {
+     "id": "huong_linh",
+     "ten": "Khấn hương linh người mất",
+     "noi_khan": "Trước linh vị, bàn thờ người mất",
+     "loi": "[phat]Nam mô A Di Đà Phật! (ba lần)\nCon kính lạy hương linh {nguoi_mat}, cùng tổ tiên nội ngoại họ {ho}.\nHôm nay là ngày {ngay_am} tháng {thang_am} năm {nam_am}.\nCon là {tin_chu}, ngụ tại {dia_chi}, cùng toàn gia con cháu.\nNgày tháng thoi đưa, nay đã đến kỳ cúng (bốn mươi chín ngày, một trăm ngày, giỗ đầu hoặc giỗ hết). Con cháu nhớ công ơn sinh thành, lòng thương nhớ khôn nguôi.\nCon cháu thành tâm sắm lễ, hương hoa trà quả, cơm canh, kính dâng trước linh vị.\nKính mời hương linh về chứng giám, thụ hưởng lễ vật, sớm được siêu thoát, phù hộ con cháu bình an.\nKính mời tổ tiên nội ngoại cùng về hưởng lễ.\nChúng con lễ bạc tâm thành, cúi xin chứng giám.\n[phat]Nam mô A Di Đà Phật! (ba lần)\n"
+    }
+   ],
+   "ghi_chu": [
+    "Trong câu \"kỳ cúng\", đọc đúng kỳ của nhà mình và bỏ các kỳ còn lại.",
+    "Sau giỗ hết, từ năm thứ ba trở đi là giỗ thường; xem lễ Giỗ thường."
+   ],
+   "di_ban": [
+    {
+     "muc": "Giỗ hết",
+     "ghi": "Phan Kế Bính ghi đại tường tròn hai năm, đàm tế sau đó hai tháng (vnpt_tang). Nhiều nhà nay gộp đàm tế vào giỗ hết (chưa đối chiếu nguồn)."
+    },
+    {
+     "muc": "Nguồn bài khấn",
+     "ghi": "Khung bài theo bài khấn ngày giỗ (vts_gio), đổi câu nói kỳ cúng."
+    }
+   ],
+   "nguon": [
+    "vnpt_tang",
+    "vts_gio"
+   ],
+   "tin_cay": "tuc_le"
+  }
+ ]
+}
