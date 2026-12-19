@@ -41,9 +41,13 @@ jobs:
       - name: cargo fmt
         run: cargo fmt --all --check
       - name: cargo clippy
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: |
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo clippy -p khk-web --all-targets --locked --features test-hooks -- -D warnings
       - name: cargo test
-        run: cargo test --workspace --locked
+        run: |
+          cargo test --workspace --locked
+          cargo test -p khk-web --locked --features test-hooks
       - name: Build release
         run: cargo build --release --locked -p khk-cli
       - name: Golden (Rust so với Python)
@@ -60,7 +64,8 @@ jobs:
       - name: Golden web (khk-web so với web/server.py)
         working-directory: .
         run: |
-          cargo build --release --locked -p khk-web --manifest-path rust/Cargo.toml
+          # Đồng hồ thử chỉ có trong bản build với tính năng test-hooks (bản phát hành không có).
+          cargo build --release --locked -p khk-web --features test-hooks --manifest-path rust/Cargo.toml
           python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web
       - name: artifact/ không bị ghi
         working-directory: .

@@ -1,5 +1,9 @@
 //! Tệp tĩnh từ `web/static`: kiểu nội dung như `mimetypes` của Python, `ETag` theo SHA-256 nội
-//! dung (giữ trong RAM, đọc lại khi tệp đổi), `If-None-Match` theo RFC 9110.
+//! dung, `If-None-Match` theo RFC 9110.
+//!
+//! Mặc định phục vụ bản nhúng lúc build (`build.rs`, bảng [`TEP_NHUNG`]); `KHK_STATIC_DIR` đặt thì
+//! đọc từ đĩa ([`tim_tep`], [`TepTinh`]: giữ trong RAM, đọc lại khi tệp đổi). Hai cách trả cùng byte,
+//! cùng `ETag`, cùng `Content-Type`.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -253,6 +257,50 @@ pub(crate) fn tim_tep(goc: &Path, duong_dan: &str) -> Option<PathBuf> {
     (dich != goc && dich.starts_with(&goc) && dich.is_file()).then_some(dich)
 }
 
+/// Một tệp của `web/static` nhúng lúc build.
+#[derive(Debug)]
+pub(crate) struct TepNhung {
+    /// Đường dẫn tương đối, nối bằng `/` (ví dụ `assets/brand/qn-home.svg`).
+    pub(crate) ten: &'static str,
+    /// Nội dung.
+    pub(crate) than: &'static [u8],
+    /// `ETag` tính sẵn, như [`etag_cua`].
+    pub(crate) etag: &'static str,
+}
+
+include!(concat!(env!("OUT_DIR"), "/tinh_nhung.rs"));
+
+/// Vị trí của thư mục tĩnh trong repo (`STATIC` của `web/server.py`).
+const GOC_NHUNG: [&str; 2] = ["web", "static"];
+
+/// Tìm tệp nhúng cho đường dẫn yêu cầu, cùng cách hiểu với [`tim_tep`] khi thư mục là `web/static`
+/// của repo: `.` và phần rỗng bỏ qua, `..` lùi một bậc (kể cả ra ngoài thư mục tĩnh rồi vào lại,
+/// như `/../static/index.html`), không giải mã `%`. Lên quá thư mục repo thì không vào lại được (tên
+/// thư mục repo không biết lúc chạy); bản nhúng không có liên kết mềm.
+pub(crate) fn tim_nhung(duong_dan: &str) -> Option<&'static TepNhung> {
+    let mut tren_repo = false;
+    let mut vi_tri: Vec<&str> = GOC_NHUNG.to_vec();
+    for phan in duong_dan.split('/') {
+        match phan {
+            "" | "." => {}
+            ".." => {
+                if vi_tri.pop().is_none() {
+                    tren_repo = true;
+                }
+            }
+            _ => vi_tri.push(phan),
+        }
+    }
+    if tren_repo || vi_tri.len() <= GOC_NHUNG.len() || vi_tri[..GOC_NHUNG.len()] != GOC_NHUNG {
+        return None;
+    }
+    let ten = vi_tri[GOC_NHUNG.len()..].join("/");
+    TEP_NHUNG
+        .binary_search_by(|t| t.ten.cmp(ten.as_str()))
+        .ok()
+        .map(|i| &TEP_NHUNG[i])
+}
+
 /// Nội dung và `ETag` của tệp tĩnh, giữ trong RAM và đọc lại khi thời điểm sửa hoặc cỡ tệp đổi.
 #[derive(Debug, Default)]
 pub(crate) struct TepTinh {
@@ -344,5 +392,85 @@ mod tests {
     #[test]
     fn bang_da_sap() {
         assert!(KIEU.windows(2).all(|w| w[0].0 < w[1].0));
+        assert!(TEP_NHUNG.windows(2).all(|w| w[0].ten < w[1].ten));
+    }
+
+    fn thu_muc_repo() -> PathBuf {
+        PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../web/static"))
+    }
+
+    /// Bản nhúng giống hệt `web/static` trên đĩa: cùng danh sách tệp, cùng byte, cùng `ETag`.
+    #[test]
+    fn nhung_giong_dia() {
+        let goc = thu_muc_repo();
+        let mut tren_dia = Vec::new();
+        let mut cho = vec![goc.clone()];
+        while let Some(d) = cho.pop() {
+            for m in std::fs::read_dir(&d).unwrap() {
+                let p = m.unwrap().path();
+                if p.is_dir() {
+                    cho.push(p);
+                } else {
+                    let ten = p
+                        .strip_prefix(&goc)
+                        .unwrap()
+                        .to_string_lossy()
+                        .replace('\\', "/");
+                    tren_dia.push((ten, p));
+                }
+            }
+        }
+        tren_dia.sort();
+        assert_eq!(tren_dia.len(), TEP_NHUNG.len());
+        let dia = TepTinh::default();
+        for ((ten, p), t) in tren_dia.iter().zip(TEP_NHUNG) {
+            assert_eq!(ten, t.ten);
+            let (than, etag) = dia.lay(p).unwrap();
+            assert_eq!(&than[..], t.than, "{ten}");
+            assert_eq!(etag, t.etag, "{ten}");
+            assert_eq!(etag_cua(t.than), t.etag, "{ten}");
+        }
+    }
+
+    /// Cùng đường dẫn yêu cầu, bản nhúng và bản đĩa (thư mục `web/static` của repo) chọn cùng tệp.
+    #[test]
+    fn tim_nhung_nhu_tim_tep() {
+        let goc = thu_muc_repo();
+        let goc_that = goc.canonicalize().unwrap();
+        for duong_dan in [
+            "/index.html",
+            "/app.js",
+            "/khong-co",
+            "/../server.py",
+            "/%2e%2e/server.py",
+            "/assets/../index.html",
+            "/assets",
+            "/assets/",
+            "/assets/..",
+            "/fonts",
+            "/APP.JS",
+            "/app%2Ejs",
+            "/index.html/",
+            "/index.html/x/..",
+            "/khong-co/../app.js",
+            "/./fonts/./OFL-Lexend.txt",
+            "/fonts//OFL-Lexend.txt",
+            "//app.js",
+            "/../static/index.html",
+            "/../../web/static/app.js",
+            "/../../../web/static/app.js",
+            "/assets/brand/qn-home.svg",
+            "/",
+            "",
+        ] {
+            let dia = tim_tep(&goc, duong_dan).map(|p| {
+                p.strip_prefix(&goc_that)
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned()
+            });
+            let nhung = tim_nhung(duong_dan).map(|t| t.ten.to_owned());
+            assert_eq!(dia, nhung, "{duong_dan}");
+        }
     }
 }

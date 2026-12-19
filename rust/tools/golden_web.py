@@ -1,12 +1,14 @@
 """So máy chủ Rust `khk-web` với `web/server.py` qua HTTP: cùng danh sách yêu cầu, cùng biến môi trường.
 
+    cargo build --release -p khk-web --features test-hooks   # trong rust/: cần đồng hồ thử
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web [--profile ten] [--so-ca 30]
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web --nhanh  # bộ ca nhỏ
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web --do     # đo độ trễ
 
 Mỗi hồ sơ (profile) chạy hai máy chủ trên hai cổng loopback trống với cùng biến KHK_*, gửi cùng các yêu
 cầu theo cùng thứ tự rồi so: mã trạng thái, thân (JSON so theo giá trị, như golden.py), và các header
-bảo mật, bộ đệm, CORS. Bản Python chạy qua rust/tools/may_chu_gio_thu.py, bản Rust với KHK_DEBUG_CLOCK=1:
+bảo mật, bộ đệm, CORS. Bản Python chạy qua rust/tools/may_chu_gio_thu.py, bản Rust (build với tính năng
+`test-hooks`; bản phát hành không có đồng hồ thử) với KHK_DEBUG_CLOCK=1:
 cả hai lấy "bây giờ" từ header X-KHK-Test-Now rồi từ KHK_TEST_NOW, nên các đường dẫn theo giờ
 (/api/hom-nay, /api/lich-ngay, Văn khấn không kèm ngày) so được. Các API ghép (xem-ngay, lich-thang,
 bat-trach, xuat-md, van-khan, phong-thuy) dùng ca sinh sẵn (seed cố định) và bộ ca mẫu của ca_mau.py.
@@ -80,7 +82,9 @@ HO_SO: dict[str, dict[str, str]] = {
     "bao-ve": {"KHK_TOKEN": MA, "KHK_BASE_PATH": "/khk/", "KHK_CORS_ORIGINS": "https://a.example, https://b.example/",
                "KHK_TRUST_PROXY": "1", "KHK_CLIENT_IP_HEADER": "CF-Connecting-IP",
                "KHK_FRAME_ANCESTORS": "'self' https://a.example", "KHK_AUTH_MAX_FAILS": "3",
-               "KHK_AUTH_GLOBAL_MAX_FAILS": "8", "KHK_COMPUTE_PER_MIN": "1000", "KHK_COMPUTE_GLOBAL_PER_MIN": "1000"},
+               "KHK_AUTH_GLOBAL_MAX_FAILS": "8", "KHK_COMPUTE_PER_MIN": "1000", "KHK_COMPUTE_GLOBAL_PER_MIN": "1000",
+               # Rust đọc trang tĩnh từ đĩa thay cho bản nhúng (Python không dùng biến này).
+               "KHK_STATIC_DIR": str(STATIC)},
     # Giới hạn nhỏ để thấy 429 / 503 theo đúng thứ tự.
     "gioi-han": {"KHK_TRUST_PROXY": "1", "KHK_RATE_PER_MIN": "6", "KHK_COMPUTE_PER_MIN": "3",
                  "KHK_COMPUTE_GLOBAL_PER_MIN": "5"},
@@ -718,6 +722,17 @@ def kiem_ket_noi(py: MayChu, rs: MayChu) -> list[str]:
     return [] if p == r else [f"trần kết nối / chờ socket khác: {p} ≠ {r}"]
 
 
+def co_dong_ho_thu(khk_web: str) -> bool:
+    """Bản khk-web có đồng hồ thử (build với `--features test-hooks`): header X-KHK-Test-Now có tác dụng."""
+    mc = MayChu("rust", [khk_web], {})
+    try:
+        tl = gui(mc.port, YeuCau("hom-nay", "GET", "/api/hom-nay", {"X-KHK-Test-Now": "2001-02-03 10:30"}))
+    finally:
+        mc.dung()
+    j = _json(tl.body)
+    return isinstance(j, dict) and isinstance(j.get("slot"), dict) and j["slot"].get("date") == "2001-02-03"
+
+
 def chay_ho_so(ten: str, khk_web: str, so_ca: int, nhanh: bool, bao_cao: list[str]) -> bool:
     env = dict(HO_SO[ten])
     tam = tempfile.TemporaryDirectory(prefix="golden-web-")
@@ -823,11 +838,15 @@ def main() -> int:
     ap.add_argument("--so-lan", type=int, default=200)
     a = ap.parse_args()
     if not Path(a.khk_web).is_file():
-        print(f"không thấy {a.khk_web}; chạy `cargo build --release -p khk-web` trong rust/", file=sys.stderr)
+        print(f"không thấy {a.khk_web}; chạy `cargo build --release -p khk-web --features test-hooks` trong rust/",
+              file=sys.stderr)
         return 2
     if a.do:
         do(a.khk_web, a.so_lan)
         return 0
+    if not co_dong_ho_thu(a.khk_web):
+        print(f"{a.khk_web} không có đồng hồ thử; build lại với `--features test-hooks`", file=sys.stderr)
+        return 2
     bao_cao: list[str] = []
     dat = True
     so_ca = a.so_ca or (8 if a.nhanh else 40)

@@ -22,5 +22,14 @@ tokio.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 
+[features]
+# Đồng hồ thử cho rust/tools/golden_web.py (KHK_DEBUG_CLOCK, KHK_TEST_NOW, header X-KHK-Test-Now).
+# Tắt mặc định; bản phát hành không bao giờ bật (.github/workflows/release.yml kiểm).
+test-hooks = []
+
+[build-dependencies]
+# build.rs nhúng web/static và tính sẵn ETag (SHA-256) của từng tệp.
+sha2.workspace = true
+
 [lints]
 workspace = true

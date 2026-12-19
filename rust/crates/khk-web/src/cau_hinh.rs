@@ -53,17 +53,21 @@ pub struct CauHinh {
     pub ket_noi_toi_da: usize,
     /// `KHK_IO_TIMEOUT_S`, ít nhất 1 giây.
     pub cho_doc_ghi: f64,
-    /// `KHK_STATIC_DIR`: thư mục trang tĩnh, mặc định `web/static` của repo lúc build.
-    pub thu_muc_tinh: PathBuf,
+    /// `KHK_STATIC_DIR`: thư mục trang tĩnh đọc từ đĩa (để sửa giao diện không cần build lại).
+    /// `None` khi không đặt: dùng bản `web/static` nhúng trong tệp chạy lúc build.
+    pub thu_muc_tinh: Option<PathBuf>,
     /// `KHK_HOM_NAY_FILE`: tệp JSON tính sẵn của thẻ "Hôm nay", nếu có.
     pub tep_hom_nay: Option<PathBuf>,
     /// Đồng hồ thử, chỉ để so với bản Python (`rust/tools/golden_web.py`): bật khi
     /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
-    /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`.
+    /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`. Chỉ có khi build với tính năng
+    /// `test-hooks`; bản phát hành không đọc các biến và header này.
+    #[cfg(feature = "test-hooks")]
     pub dong_ho_thu: Option<DongHoThu>,
 }
 
 /// Đồng hồ thử (xem [`CauHinh::dong_ho_thu`]).
+#[cfg(feature = "test-hooks")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DongHoThu {
     /// Giờ mặc định (micro giây UTC kể từ 1970), từ `KHK_TEST_NOW`.
@@ -71,6 +75,7 @@ pub struct DongHoThu {
 }
 
 /// Đọc giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]` thành micro giây UTC kể từ 1970.
+#[cfg(feature = "test-hooks")]
 pub(crate) fn doc_gio_thu(s: &str) -> Option<i64> {
     let s = strip_py(s);
     let so = |a: usize, b: usize| s.get(a..b)?.parse::<u32>().ok();
@@ -222,10 +227,6 @@ impl Doc<'_> {
     }
 }
 
-fn thu_muc_tinh_mac_dinh() -> PathBuf {
-    PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../web/static"))
-}
-
 impl CauHinh {
     /// Đọc cấu hình từ một bảng biến môi trường (thường là `std::env::vars()`).
     ///
@@ -284,11 +285,12 @@ impl CauHinh {
             thu_muc_tinh: env
                 .get("KHK_STATIC_DIR")
                 .filter(|s| !s.is_empty())
-                .map_or_else(thu_muc_tinh_mac_dinh, PathBuf::from),
+                .map(PathBuf::from),
             tep_hom_nay: env
                 .get("KHK_HOM_NAY_FILE")
                 .filter(|s| !s.is_empty())
                 .map(PathBuf::from),
+            #[cfg(feature = "test-hooks")]
             dong_ho_thu: (env.get("KHK_DEBUG_CLOCK").map(String::as_str) == Some("1")).then(|| {
                 DongHoThu {
                     mac_dinh: env.get("KHK_TEST_NOW").and_then(|s| doc_gio_thu(s)),
@@ -378,6 +380,41 @@ mod tests {
         assert_eq!(c.yeu_cau_moi_phut, 1000);
         assert!(CauHinh::tu_env(&env(&[("KHK_PORT", "x")])).is_err());
         assert!(CauHinh::tu_env(&env(&[("KHK_PORT", "1__0")])).is_err());
+    }
+
+    #[test]
+    fn dong_ho_thu_chi_khi_co_tinh_nang() {
+        let c = CauHinh::tu_env(&env(&[
+            ("KHK_DEBUG_CLOCK", "1"),
+            ("KHK_TEST_NOW", "2001-02-03 10:00"),
+        ]))
+        .unwrap();
+        #[cfg(feature = "test-hooks")]
+        assert_eq!(
+            c.dong_ho_thu,
+            Some(DongHoThu {
+                mac_dinh: doc_gio_thu("2001-02-03 10:00")
+            })
+        );
+        // Bản không có `test-hooks` không có trường này; xem thêm tests/dong_ho.rs.
+        let _ = c;
+    }
+
+    #[test]
+    fn thu_muc_tinh() {
+        assert_eq!(CauHinh::tu_env(&env(&[])).unwrap().thu_muc_tinh, None);
+        assert_eq!(
+            CauHinh::tu_env(&env(&[("KHK_STATIC_DIR", "")]))
+                .unwrap()
+                .thu_muc_tinh,
+            None
+        );
+        assert_eq!(
+            CauHinh::tu_env(&env(&[("KHK_STATIC_DIR", "/tmp/x")]))
+                .unwrap()
+                .thu_muc_tinh,
+            Some(PathBuf::from("/tmp/x"))
+        );
     }
 
     #[test]

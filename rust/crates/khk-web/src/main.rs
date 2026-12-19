@@ -6,7 +6,8 @@
 //! ```
 //!
 //! Biến môi trường như `web/server.py` (`KHK_HOST`, `KHK_PORT`, `KHK_TOKEN`, ...), thêm
-//! `KHK_STATIC_DIR` (thư mục trang tĩnh, mặc định `web/static` của repo).
+//! `KHK_STATIC_DIR` (đọc trang tĩnh từ thư mục này thay cho bản `web/static` nhúng lúc build, để
+//! sửa giao diện không cần build lại). Tệp chạy không cần thư mục repo.
 
 use std::collections::HashMap;
 use std::io::Write as _;
@@ -68,6 +69,12 @@ fn main() -> ExitCode {
         bao(&format!(
             "KHK web/API đang chạy: http://{host}:{port}  (Ctrl+C để dừng){can_ma}"
         ));
+        #[cfg(feature = "test-hooks")]
+        if cfg.dong_ho_thu.is_some() {
+            bao(
+                "CẢNH BÁO: đồng hồ thử đang bật (bản build có test-hooks, không dùng để phát hành)",
+            );
+        }
         match khk_web::chay(cong, Arc::new(May::new(cfg))).await {
             Ok(()) => ExitCode::SUCCESS,
             Err(e) => {
