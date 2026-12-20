@@ -115,6 +115,25 @@ pub fn lookup(keys: &[&str]) -> Vec<Value> {
         .collect()
 }
 
+/// Khóa của mọi thẻ: cặp (môn, khóa), mỗi cặp một lần, theo thứ tự trong tệp (cho ô chọn của web).
+pub fn cac_khoa() -> Vec<(String, String)> {
+    let mut v: Vec<(String, String)> = Vec::new();
+    for c in cards() {
+        let mon = c["mon"].as_str().unwrap_or_default();
+        for k in c["keys"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+        {
+            if !v.iter().any(|(m, x)| m == mon && x == k) {
+                v.push((mon.to_owned(), k.to_owned()));
+            }
+        }
+    }
+    v
+}
+
 /// Kết quả `cards.py --key …`: bản dịch (trạng thái hiệu đính) và các thẻ khớp.
 pub fn tra(keys: &[&str]) -> Value {
     json!({"translation": doc()["translation"], "cards": lookup(keys)})

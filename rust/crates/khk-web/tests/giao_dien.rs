@@ -205,7 +205,7 @@ async fn lien_ket_theo_khk_base_path() {
             .chain(gia_tri(&html, "src"))
         {
             assert!(
-                gt.starts_with("/khk/") || gt.starts_with('#'),
+                gt.starts_with("/khk/") || gt.starts_with('#') || gt.starts_with("https://"),
                 "{url}: {gt}"
             );
         }

@@ -1,0 +1,245 @@
+//! Bốn trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Công cụ khác, Về `QMystic`.
+//!
+//! - `GET` dựng trang (không có dữ liệu cá nhân): Từ điển và Về `QMystic` tĩnh; Hỏi một việc và Công cụ
+//!   khác dựng biểu mẫu từ bảng môn của `GET /api/mon`.
+//! - `POST /phan/{mai-hoa,luc-hao,tam-thuc,lich,the-co-thu}`: đổi các ô biểu mẫu thành đúng thân
+//!   yêu cầu của `POST /api/<môn>` (như `collect()` của `app-main.js`), tính bằng cùng hàm
+//!   `api::run_mon` rồi dựng kết quả bằng `khk-giao-dien`.
+
+use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
+use khk_giao_dien::cong_cu::{self, DauVao};
+use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tu_dien, ve};
+use khk_lich::thoi_gian::Ngay;
+use serde_json::{Map, Value};
+
+use super::{BieuMau, Phan, YeuCau};
+use crate::api::{self, ApiError, Loi};
+
+/// Các đoạn của bốn trang tra cứu.
+pub(super) const PHAN_TRA_CUU: &[Phan] = &[
+    Phan {
+        ten: "mai-hoa",
+        man: Man::Hoi,
+        tinh: phan_mai_hoa,
+    },
+    Phan {
+        ten: "luc-hao",
+        man: Man::Hoi,
+        tinh: phan_luc_hao,
+    },
+    Phan {
+        ten: "tam-thuc",
+        man: Man::CongCu,
+        tinh: phan_tam_thuc,
+    },
+    Phan {
+        ten: "lich",
+        man: Man::CongCu,
+        tinh: phan_lich,
+    },
+    Phan {
+        ten: "the-co-thu",
+        man: Man::CongCu,
+        tinh: phan_the_co_thu,
+    },
+];
+
+/// Giá trị đã cắt khoảng trắng của một ô (rỗng khi không có).
+fn o<'a>(f: &'a BieuMau, ten: &str) -> &'a str {
+    f.iter()
+        .find(|(k, _)| k == ten)
+        .map_or("", |(_, v)| v.trim())
+}
+
+fn sai(thong_bao: &str) -> Loi {
+    ApiError::new(422, "INPUT_INVALID", thong_bao).into()
+}
+
+/// Ngày giờ của `datetime-local` (`2026-11-22T09:30`) về dạng của API (`2026-11-22 09:30`).
+fn gio(s: &str) -> String {
+    s.replacen('T', " ", 1)
+}
+
+/// Số của một ô (số nguyên nếu viết là số nguyên).
+fn so(s: &str, nhan: &str) -> Result<Value, Loi> {
+    if let Ok(i) = s.parse::<i64>() {
+        return Ok(Value::from(i));
+    }
+    s.parse::<f64>()
+        .ok()
+        .filter(|x| x.is_finite())
+        .map(Value::from)
+        .ok_or_else(|| sai(&format!("{nhan} phải là một số")))
+}
+
+fn dat(m: &mut Map<String, Value>, ten: &str, gt: &str) {
+    if !gt.is_empty() {
+        m.insert(ten.to_owned(), Value::from(gt));
+    }
+}
+
+fn dat_so(m: &mut Map<String, Value>, f: &BieuMau, ten: &str, nhan: &str) -> Result<(), Loi> {
+    let v = o(f, ten);
+    if !v.is_empty() {
+        m.insert(ten.to_owned(), so(v, nhan)?);
+    }
+    Ok(())
+}
+
+fn tach_so(s: &str) -> Vec<&str> {
+    s.split(|c: char| c.is_whitespace() || c == ',')
+        .filter(|x| !x.is_empty())
+        .collect()
+}
+
+/// Chạy một môn, lấy kết quả `ok`; lỗi của môn thành lời thường (như `showError` của bản cũ).
+fn chay(key: &str, payload: &Value, dinh_dang: &str) -> Result<Map<String, Value>, Loi> {
+    let kq = api::run_mon(key, payload, dinh_dang, None)?;
+    if api::dung_py(kq.get("ok")) {
+        return Ok(kq);
+    }
+    let e = kq.get("error").cloned().unwrap_or(Value::Null);
+    let ma = e
+        .get("code")
+        .and_then(Value::as_str)
+        .unwrap_or("INPUT_INVALID");
+    let tb = e
+        .get("message")
+        .and_then(Value::as_str)
+        .unwrap_or("lỗi không rõ");
+    let mut chu = format!("Chưa tính được. {}", viet_hoa(&loi_than_thien(ma, tb)));
+    for q in kq
+        .get("ask_user")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+    {
+        chu.push(' ');
+        chu.push_str(q);
+    }
+    Err(ApiError::new(422, ma, chu).into())
+}
+
+fn phan_mai_hoa(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let mut m = Map::new();
+    dat(&mut m, "question", o(f, "question"));
+    dat(&mut m, "method", o(f, "method"));
+    dat(&mut m, "cast_time", &gio(o(f, "cast_time")));
+    let so_dem = tach_so(o(f, "numbers"));
+    if !so_dem.is_empty() {
+        let v: Result<Vec<Value>, Loi> = so_dem.iter().map(|x| so(x, "Số đếm")).collect();
+        m.insert("numbers".to_owned(), Value::Array(v?));
+    }
+    dat_so(&mut m, f, "utc_offset", "Múi giờ")?;
+    let dau_vao = Value::Object(m);
+    let r = Value::Object(chay("mai-hoa", &dau_vao, "json")?);
+    let chu = chay("mai-hoa", &dau_vao, "text")?;
+    Ok(que::mai_hoa(
+        &r,
+        chu.get("text").and_then(Value::as_str).unwrap_or_default(),
+        &dau_vao.to_string(),
+    ))
+}
+
+fn phan_luc_hao(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let mut m = Map::new();
+    dat(&mut m, "question", o(f, "question"));
+    dat(&mut m, "cast_time", &gio(o(f, "cast_time")));
+    let hao = tach_so(o(f, "lines"));
+    if !hao.is_empty() {
+        let v = hao
+            .iter()
+            .map(|x| match x.parse::<i64>() {
+                Ok(i) if x.len() == 1 => Value::from(i),
+                _ => Value::from(*x),
+            })
+            .collect();
+        m.insert("lines".to_owned(), Value::Array(v));
+    }
+    dat(&mut m, "useful", o(f, "useful"));
+    dat_so(&mut m, f, "utc_offset", "Múi giờ")?;
+    let dau_vao = Value::Object(m);
+    let r = Value::Object(chay("luc-hao", &dau_vao, "json")?);
+    let chu = chay("luc-hao", &dau_vao, "text")?;
+    Ok(que::luc_hao(
+        &r,
+        chu.get("text").and_then(Value::as_str).unwrap_or_default(),
+        &dau_vao.to_string(),
+    ))
+}
+
+fn phan_tam_thuc(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let mut m = Map::new();
+    let he = o(f, "system");
+    dat(&mut m, "system", he);
+    if he == "taiyi" {
+        dat_so(&mut m, f, "year", "Năm")?;
+    } else {
+        dat(&mut m, "time", &gio(o(f, "time")));
+    }
+    dat_so(&mut m, f, "utc_offset", "Múi giờ")?;
+    let r = Value::Object(chay("tam-thuc", &Value::Object(m), "json")?);
+    Ok(tam_thuc::tam_thuc(&r))
+}
+
+fn phan_lich(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let mut m = Map::new();
+    dat(&mut m, "action", o(f, "action"));
+    dat(&mut m, "birth_time", &gio(o(f, "birth_time")));
+    dat(&mut m, "sex", o(f, "sex"));
+    dat_so(&mut m, f, "year", "Năm")?;
+    dat(&mut m, "late_zi_rule", o(f, "late_zi_rule"));
+    dat_so(&mut m, f, "utc_offset", "Múi giờ")?;
+    let r = Value::Object(chay("lich", &Value::Object(m), "json")?);
+    Ok(cong_cu::lich(&r))
+}
+
+fn phan_the_co_thu(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let khoa = o(f, "key");
+    if khoa.is_empty() {
+        return Err(sai("chọn một khóa để tra"));
+    }
+    Ok(cong_cu::the_co_thu(&khk_tri_thuc::the_co_thu::tra(&[khoa])))
+}
+
+/// Công cụ mở sẵn của Công cụ khác theo tên đoạn vừa gửi.
+fn tab_cu(ten_phan: &str) -> &str {
+    match ten_phan {
+        "tam-thuc" | "lich" | "the-co-thu" | "luc-hao" | "mai-hoa" => ten_phan,
+        _ => "luc-hao",
+    }
+}
+
+impl YeuCau<'_> {
+    /// Trang của Từ điển, Hỏi một việc, Công cụ khác, Về `QMystic` (`None` cho trang khác). `ten_phan` và
+    /// `ket_qua` chỉ có khi biểu mẫu gửi thẳng không có JavaScript.
+    pub(super) fn trang_tra_cuu(
+        &self,
+        man: Man,
+        ten_phan: &str,
+        ket_qua: Option<&str>,
+    ) -> Option<String> {
+        let bc = self.boi_canh();
+        let mon = || -> Vec<Value> { api::MON.iter().map(api::Mon::public).collect() };
+        Some(match man {
+            Man::TuDien => tu_dien::trang(&bc),
+            Man::Ve => ve::trang(&bc),
+            Man::Hoi => hoi::trang(&bc, &mon(), tab_cu(ten_phan), ket_qua),
+            Man::CongCu => {
+                let khoa = khk_tri_thuc::the_co_thu::cac_khoa();
+                let mon = mon();
+                cong_cu::trang(
+                    &bc,
+                    &DauVao {
+                        mon: &mon,
+                        khoa_the: &khoa,
+                    },
+                    tab_cu(ten_phan),
+                    ket_qua,
+                )
+            }
+            _ => return None,
+        })
+    }
+}
