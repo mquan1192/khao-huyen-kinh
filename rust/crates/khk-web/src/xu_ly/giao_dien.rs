@@ -318,7 +318,12 @@ impl YeuCau<'_> {
             if let Some(p) = duong_dan.strip_prefix("/phan/").and_then(tim_phan) {
                 return Ok(self.chuyen(303, p.man.duong_dan()));
             }
-            return Err(khong_co());
+            // Trang cũ `/index.html` → Trang chủ mới. Các tệp khác của `web/static` vẫn phục vụ như ở `cu`:
+            // `/assets/*` (font, logo, dữ liệu cho dashboard qhome.cloud, có CORS) và `/hom-nay.html` (thẻ nhúng).
+            if duong_dan == "/index.html" {
+                return Ok(self.chuyen(308, Man::TrangChu.duong_dan()));
+            }
+            return self.tinh(duong_dan).map_err(|_| khong_co());
         };
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
