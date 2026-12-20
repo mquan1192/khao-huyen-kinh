@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `99b527627151` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `28b311a1528f` · State: current
 
 ## README (`README.md`)
 
@@ -102,13 +102,13 @@
 
 ## QMystic: giao diện mới trên máy chủ Rust (chặng R4) (`docs/rust/GIAO_DIEN.md`)
 
-- 1. Mục tiêu và phạm vi (`docs/rust/GIAO_DIEN.md:5`)
-- 2. Bố cục năm mục (`docs/rust/GIAO_DIEN.md:12`)
-- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:26`)
-- 4. Hệ thiết kế (theo bản D) (`docs/rust/GIAO_DIEN.md:53`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:64`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:79`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:87`)
+- 1. Mục tiêu và phạm vi (`docs/rust/GIAO_DIEN.md:7`)
+- 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
+- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:40`)
+- 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:67`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:81`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:96`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:104`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 
