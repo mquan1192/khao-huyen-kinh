@@ -7,7 +7,7 @@ use serde_json::Value;
 use super::chung::{b, ds, f, ghi_chu, goi_y, han, n, nhan, s, so1};
 use super::vao::Thuoc;
 use crate::html::Html;
-use crate::phan::{LoaiLoi, loi};
+use crate::phan::loi;
 
 fn khoang(x: &Value, vao: Thuoc) -> String {
     if !x.is_object() {
@@ -42,7 +42,7 @@ pub fn doan(vao: Thuoc, kq: Option<Result<&Value, &str>>) -> String {
                 "Nhập độ dài một thước thợ (20–40 cm). Sách không ghi số này, nên trang không chọn hộ.",
             ),
             (_, Some(Err(e))) => {
-                h.chen_html_khong_thoat(&loi(e, LoaiLoi::Thuong));
+                h.chen_html_khong_thoat(&loi(e));
             }
             (vao, Some(Ok(r))) => ket_qua(h, r, vao),
         }

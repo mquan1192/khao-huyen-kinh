@@ -22,16 +22,14 @@ axum.workspace = true
 tokio.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+# Nén trang và đoạn HTML lúc gửi theo Accept-Encoding (cùng hai thư viện build.rs dùng để nén sẵn tài sản).
+flate2.workspace = true
+brotli.workspace = true
 
 [features]
 # Đồng hồ thử cho rust/tools/golden_web.py (KHK_DEBUG_CLOCK, KHK_TEST_NOW, header X-KHK-Test-Now).
 # Tắt mặc định; bản phát hành không bao giờ bật (.github/workflows/release.yml kiểm).
 test-hooks = []
-
-[dev-dependencies]
-# tests/giao_dien.rs giải nén tài sản nén sẵn để so với bản gốc.
-flate2.workspace = true
-brotli.workspace = true
 
 [build-dependencies]
 # build.rs nhúng web/static và tính sẵn ETag (SHA-256) của từng tệp; nhúng web/giao-dien với tên

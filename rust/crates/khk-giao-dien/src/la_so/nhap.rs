@@ -194,7 +194,9 @@ impl Nhap {
         Value::Object(o)
     }
 
-    /// Dữ liệu cho `POST /api/bat-tu`: Bát Tự cần ngày dương mà Tử Vi đã đổi (`solar_date_used`).
+    /// Dữ liệu cho `POST /api/bat-tu`: `ngay_duong` là ngày sinh thật theo dương lịch (`YYYY-MM-DD`,
+    /// trước khi tính sang ngày hôm sau), cùng giờ sinh và cách tính giờ Tý muộn như người nhập; Bát Tự
+    /// tự áp quy tắc giờ Tý muộn, như `/api/bat-tu` với cùng ngày giờ sinh.
     pub fn bat_tu(&self, ngay_duong: &str) -> Value {
         let mut o = Map::new();
         o.insert("sex".into(), json!(self.gioi()));

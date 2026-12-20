@@ -342,11 +342,15 @@ fn dau_ngay(h: &mut Html, d: &TrangChu<'_>, ngay: Option<NgayDuong>) {
             );
             h.chu(" ");
             thuat_ngu(h, "Âm lịch", "âm lịch");
-            h.chu(&format!(
-                " · {} · ngày {}",
-                s(lunar, "year_vi"),
-                s(&gz["day"], "vi")
-            ));
+            // Mỗi cụm giữ trên một dòng ("ngày Mậu Thìn" không tách đôi).
+            h.chu(" · ");
+            h.the_chu("span", &[("class", "nw")], s(lunar, "year_vi"));
+            h.chu(" · ");
+            h.the_chu(
+                "span",
+                &[("class", "nw")],
+                &format!("ngày {}", s(&gz["day"], "vi")),
+            );
         });
         if let Some(l) = d.lich {
             let than = &l["than"];

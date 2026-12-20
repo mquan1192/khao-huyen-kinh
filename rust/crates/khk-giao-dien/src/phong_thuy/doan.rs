@@ -16,7 +16,7 @@ use super::chung::{
 use super::vao::Vao;
 use super::xuat;
 use crate::html::{Html, ThuocTinh};
-use crate::phan::{LoaiLoi, loi};
+use crate::phan::loi;
 
 /// Ngày lập (giờ Việt Nam), in ở đầu tệp tải về.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +36,8 @@ pub struct KetQua<'a> {
     pub vao: &'a Vao,
     /// `POST /api/bat-trach` của từng người trong `vao.nguoi` (`None`: chưa có năm sinh hoặc lỗi).
     pub nguoi: Vec<Option<Value>>,
+    /// Lời báo của `POST /api/bat-trach` cho người có năm sinh mà không tính được.
+    pub loi_nguoi: Vec<String>,
     /// `ngu_hanh` của cung chủ nhà.
     pub ngu_hanh: Option<Value>,
     /// `toa_huong` của căn đang điền (lỗi: lời báo).
@@ -51,6 +53,15 @@ pub struct KetQua<'a> {
 }
 
 impl KetQua<'_> {
+    /// Có phép tính nào báo lỗi không (đoạn khi đó trả mã 422 như `/api/*`).
+    pub fn co_loi(&self) -> bool {
+        !self.loi_nguoi.is_empty()
+            || self.toa.is_err()
+            || matches!(self.van, Some(Err(_)))
+            || matches!(self.phi, Some(Err(_)))
+            || matches!(self.xem, Some(Err(_)))
+    }
+
     fn chu(&self) -> Option<&Value> {
         self.nguoi.first().and_then(Option::as_ref)
     }
@@ -113,7 +124,7 @@ fn phan(h: &mut Html, cho: &str, ten: &str, than: impl FnOnce(&mut Html)) {
 }
 
 fn bao_loi(h: &mut Html, thong_bao: &str) {
-    h.chen_html_khong_thoat(&loi(thong_bao, LoaiLoi::Thuong));
+    h.chen_html_khong_thoat(&loi(thong_bao));
 }
 
 // ---------- Dòng tóm tắt ----------
@@ -468,6 +479,9 @@ fn lop_hanh(vi: &str) -> &'static str {
 }
 
 fn buoc1(h: &mut Html, kq: &KetQua<'_>) {
+    for e in &kq.loi_nguoi {
+        bao_loi(h, e);
+    }
     let Some(chu) = kq.chu() else {
         goi_y(h, "Gõ năm sinh âm lịch của chủ nhà, đủ 4 số.");
         return;

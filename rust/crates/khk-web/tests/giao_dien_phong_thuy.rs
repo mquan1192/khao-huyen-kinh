@@ -496,3 +496,53 @@ async fn chu_la_khong_lot_ra_html() {
     .await;
     assert!(!html.contains("<img"));
 }
+
+/// Phép tính báo lỗi (năm ngoài khoảng của sách, số đo quá lớn): 422 như `/api/*`, các phần khác vẫn có,
+/// lần gửi sau cũng 422 (không giữ trong bộ đệm).
+#[tokio::test(flavor = "multi_thread")]
+async fn loi_phep_tinh_tra_422() {
+    let port = mo();
+    let (ma, _) = post(
+        port,
+        "/api/bat-trach",
+        "application/json",
+        &json!({"year": 1850, "gender": "nam"}).to_string(),
+        &[],
+    )
+    .await;
+    assert_eq!(ma, 422);
+    let mut nam_sinh: Vec<(&str, &str)> = NHA.to_vec();
+    nam_sinh[1] = ("nam1", "1850");
+    let mut nam_xem: Vec<(&str, &str)> = NHA.to_vec();
+    nam_xem[15] = ("nam_xem", "3000");
+    for (ten, cap, phan_loi) in [("năm sinh", nam_sinh, "s1"), ("năm xem", nam_xem, "van")] {
+        for _ in 0..2 {
+            let (ma, html) = post(
+                port,
+                "/phan/phong-thuy",
+                "application/x-www-form-urlencoded",
+                &bieu_mau(&cap),
+                &["X-KHK-Phan: 1"],
+            )
+            .await;
+            assert_eq!(ma, 422, "{ten}");
+            assert!(
+                phan(&html, phan_loi).contains("class=\"loi\""),
+                "{ten}: lời báo ở phần {phan_loi}"
+            );
+            for cho in ["kl", "s1", "s2", "van", "nien", "hk", "s5"] {
+                phan(&html, cho);
+            }
+        }
+    }
+    let (ma, html) = post(
+        port,
+        "/phan/phong-thuy-thuoc",
+        "application/x-www-form-urlencoded",
+        "don=tac&so=99999",
+        &["X-KHK-Phan: 1"],
+    )
+    .await;
+    assert_eq!(ma, 422);
+    assert!(html.contains("data-o=\"tlb\"") && html.contains("class=\"loi\""));
+}

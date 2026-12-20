@@ -4,6 +4,8 @@
 //! - mặc định (`cu`) không mở trang mới;
 //! - `KHK_BASE_PATH` áp cho mọi liên kết;
 //! - tài sản `/a/*`: brotli, gzip hoặc bản gốc theo `Accept-Encoding`, `Vary`, `immutable`, 304;
+//! - trang và đoạn `/phan/*` nén lúc gửi theo `Accept-Encoding`; `/` cuối, trang không có, 429 và
+//!   `GET /phan/<ten>` khi trình duyệt xin HTML; mã truy cập không có JavaScript gửi bằng POST;
 //! - (`--features test-hooks`) Trang chủ khớp `/api/hom-nay` và `/api/lich-ngay` ở một giờ thử cố định;
 //!   mọi thuật ngữ trên trang có trong từ điển.
 
@@ -44,11 +46,32 @@ fn mo(bien: &[(&str, &str)]) -> u16 {
 
 /// Một yêu cầu GET; trả (mã, header viết thường, thân).
 async fn get(port: u16, duong_dan: &str, them: &[(&str, &str)]) -> (u16, String, Vec<u8>) {
-    let mut yc = format!("GET {duong_dan} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n");
+    gui(port, &format!("GET {duong_dan}"), them, "").await
+}
+
+/// `POST` biểu mẫu (không có JS: không có header `X-KHK-Phan`, trừ khi `them` có).
+async fn post(
+    port: u16,
+    duong_dan: &str,
+    them: &[(&str, &str)],
+    than: &str,
+) -> (u16, String, Vec<u8>) {
+    let mut h = vec![("Content-Type", "application/x-www-form-urlencoded")];
+    h.extend_from_slice(them);
+    gui(port, &format!("POST {duong_dan}"), &h, than).await
+}
+
+/// Một yêu cầu HTTP; trả (mã, header viết thường, thân).
+async fn gui(port: u16, dong: &str, them: &[(&str, &str)], than: &str) -> (u16, String, Vec<u8>) {
+    let mut yc = format!("{dong} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n");
     for (k, v) in them {
         let _ = write!(yc, "{k}: {v}\r\n");
     }
+    if dong.starts_with("POST") {
+        let _ = write!(yc, "Content-Length: {}\r\n", than.len());
+    }
     yc.push_str("\r\n");
+    yc.push_str(than);
     tokio::task::spawn_blocking(move || {
         let mut s = TcpStream::connect(("127.0.0.1", port)).expect("kết nối");
         s.write_all(yc.as_bytes()).expect("gửi");
@@ -175,8 +198,16 @@ async fn du_trang_moi() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn mac_dinh_giao_dien_cu() {
-    let port = mo(&[]);
+async fn giao_dien_cu_khi_dat_cu() {
+    // Mặc định là giao diện mới; KHK_GIAO_DIEN=cu phục vụ web/static như trước.
+    let mac_dinh = mo(&[]);
+    assert!(
+        trang(mac_dinh, "/", &[])
+            .await
+            .contains("class=\"tile fx-spot\"")
+    );
+    assert_eq!(get(mac_dinh, "/la-so", &[]).await.0, 200);
+    let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
     let tc = trang(port, "/", &[]).await;
     assert!(!tc.contains("class=\"tile fx-spot\""));
     assert_eq!(get(port, "/la-so", &[]).await.0, 404);
@@ -388,4 +419,237 @@ async fn trang_chu_khop_api() {
             "thuật ngữ không có trong từ điển: {t}"
         );
     }
+}
+
+const HTML: (&str, &str) = ("Accept", "text/html,application/xhtml+xml,*/*;q=0.8");
+
+#[tokio::test(flavor = "multi_thread")]
+async fn trang_va_doan_nen_luc_gui() {
+    let port = mo(&[("KHK_GIAO_DIEN", "moi")]);
+    for duong_dan in ["/", "/lich", "/tu-dien"] {
+        let goc = get(port, duong_dan, &[]).await;
+        assert_eq!(goc.0, 200);
+        assert!(header(&goc.1, "content-encoding").is_none(), "{duong_dan}");
+        assert_eq!(header(&goc.1, "vary"), Some("accept-encoding"));
+        for (nhan, ma, giai) in [
+            ("gzip, deflate, br", "br", giai_br as fn(&[u8]) -> Vec<u8>),
+            ("gzip", "gzip", giai_gz),
+        ] {
+            let (st, dau, than) = get(port, duong_dan, &[("Accept-Encoding", nhan)]).await;
+            assert_eq!(st, 200, "{duong_dan} {nhan}");
+            assert_eq!(header(&dau, "content-encoding"), Some(ma), "{duong_dan}");
+            assert_eq!(header(&dau, "vary"), Some("accept-encoding"));
+            assert_eq!(header(&dau, "cache-control"), Some("no-cache"));
+            assert!(than.len() * 3 < goc.2.len(), "{duong_dan} {ma}: chưa nén");
+            assert_eq!(giai(&than), goc.2, "{duong_dan} {ma}");
+            // ETag riêng cho từng bản mã hóa; bản nào cũng cho 304.
+            let etag = header(&dau, "etag").expect("etag").to_owned();
+            assert_ne!(Some(etag.as_str()), header(&goc.1, "etag"));
+            let (st, dau304, _) = get(
+                port,
+                duong_dan,
+                &[("Accept-Encoding", nhan), ("If-None-Match", &etag)],
+            )
+            .await;
+            assert_eq!(st, 304, "{duong_dan} {ma}");
+            assert_eq!(header(&dau304, "etag"), Some(etag.as_str()));
+        }
+    }
+    // Đoạn /phan/*: nén, vẫn no-store; đoạn nhỏ gửi nguyên.
+    let bm = "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=nam&qy=2026";
+    let doan = [("X-KHK-Phan", "1")];
+    let (_, _, goc) = post(port, "/phan/la-so", &doan, bm).await;
+    let (st, dau, than) = post(
+        port,
+        "/phan/la-so",
+        &[("X-KHK-Phan", "1"), ("Accept-Encoding", "gzip")],
+        bm,
+    )
+    .await;
+    assert_eq!(st, 200);
+    assert_eq!(header(&dau, "content-encoding"), Some("gzip"));
+    assert_eq!(header(&dau, "cache-control"), Some("no-store"));
+    assert_eq!(header(&dau, "vary"), Some("accept-encoding"));
+    assert_eq!(giai_gz(&than), goc);
+    let (st, dau, _) = post(
+        port,
+        "/phan/la-so",
+        &[("X-KHK-Phan", "1"), ("Accept-Encoding", "br")],
+        "d=1",
+    )
+    .await;
+    assert_eq!(st, 422);
+    assert!(header(&dau, "content-encoding").is_none(), "đoạn lỗi nhỏ");
+    // Trang có kết quả (không JS): nén, no-store.
+    let (st, dau, than) = post(port, "/phan/la-so", &[("Accept-Encoding", "br")], bm).await;
+    assert_eq!(st, 200);
+    assert_eq!(header(&dau, "content-encoding"), Some("br"));
+    assert_eq!(header(&dau, "cache-control"), Some("no-store"));
+    assert!(
+        String::from_utf8(giai_br(&than))
+            .expect("UTF-8")
+            .starts_with("<!doctype html>")
+    );
+    // /api/* không đổi.
+    let (_, dau, _) = get(port, "/api/health", &[("Accept-Encoding", "br")]).await;
+    assert!(header(&dau, "content-encoding").is_none());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn duong_dan_la_va_loi_html() {
+    let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_BASE_PATH", "/khk/")]);
+    // `/` cuối: 308 sang đường dẫn chuẩn, giữ query string.
+    let (st, dau, _) = get(port, "/khk/la-so/", &[]).await;
+    assert_eq!(st, 308);
+    assert_eq!(header(&dau, "location"), Some("/khk/la-so"));
+    let (st, dau, _) = get(port, "/khk/lich/?thang=2027-01", &[]).await;
+    assert_eq!(st, 308);
+    assert_eq!(header(&dau, "location"), Some("/khk/lich?thang=2027-01"));
+    assert_eq!(get(port, "/khk/", &[]).await.0, 200);
+    // Địa chỉ của kết quả gửi không JS, mở lại bằng GET: về trang của màn.
+    let (st, dau, _) = get(port, "/khk/phan/la-so", &[HTML]).await;
+    assert_eq!(st, 303);
+    assert_eq!(header(&dau, "location"), Some("/khk/la-so"));
+    // Trang không có: trang HTML trong khung chung khi trình duyệt xin HTML, JSON khi không.
+    let (st, dau, than) = get(port, "/khk/khong-co", &[HTML]).await;
+    assert_eq!(st, 404);
+    assert!(dau.contains("content-type: text/html; charset=utf-8"));
+    assert_eq!(header(&dau, "cache-control"), Some("no-store"));
+    let html = String::from_utf8(than).expect("UTF-8");
+    assert!(html.starts_with("<!doctype html>"));
+    assert!(html.contains("<h1 id=\"h-man\">Không có trang này</h1>"));
+    assert!(html.contains("href=\"/khk/\""));
+    khong_noi_tuyen(&html, "404");
+    let (st, dau, _) = get(port, "/khk/khong-co", &[]).await;
+    assert_eq!(st, 404);
+    assert!(dau.contains("content-type: application/json"));
+    let (st, dau, _) = get(port, "/khk/api/khong-co", &[HTML]).await;
+    assert_eq!(st, 404);
+    assert!(
+        dau.contains("content-type: application/json"),
+        "/api/* giữ JSON"
+    );
+    // Tên đoạn lạ gửi không JS: trang báo lỗi; có JS: đoạn lỗi.
+    let (st, dau, than) = post(port, "/khk/phan/khong-co", &[HTML], "x=1").await;
+    assert_eq!(st, 404);
+    assert!(dau.contains("content-type: text/html"));
+    assert!(String::from_utf8_lossy(&than).contains("Không có trang này"));
+    let (st, _, than) = post(port, "/khk/phan/khong-co", &[("X-KHK-Phan", "1")], "x=1").await;
+    assert_eq!(st, 404);
+    assert!(String::from_utf8_lossy(&than).starts_with("<div class=\"loi\""));
+
+    // Chế độ cũ giữ nguyên: JSON 404 cho cả hai.
+    let cu = mo(&[("KHK_GIAO_DIEN", "cu")]);
+    for duong_dan in ["/la-so/", "/khong-co"] {
+        let (st, dau, _) = get(cu, duong_dan, &[HTML]).await;
+        assert_eq!(st, 404, "{duong_dan}");
+        assert!(
+            dau.contains("content-type: application/json"),
+            "{duong_dan}"
+        );
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn qua_nhieu_yeu_cau_la_trang_html() {
+    let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_RATE_PER_MIN", "2")]);
+    assert_eq!(get(port, "/ve", &[HTML]).await.0, 200);
+    assert_eq!(get(port, "/ve", &[HTML]).await.0, 200);
+    let (st, dau, than) = get(port, "/ve", &[HTML]).await;
+    assert_eq!(st, 429);
+    assert!(dau.contains("content-type: text/html"));
+    assert!(String::from_utf8_lossy(&than).contains("Gửi quá nhiều yêu cầu"));
+    // Đoạn có JS: đoạn lỗi HTML; không JS: cả trang.
+    let (st, dau, than) = post(port, "/phan/la-so", &[("X-KHK-Phan", "1")], "d=1").await;
+    assert_eq!(st, 429);
+    assert!(dau.contains("content-type: text/html"));
+    assert!(String::from_utf8_lossy(&than).starts_with("<div class=\"loi\""));
+    let (st, _, than) = post(port, "/phan/la-so", &[HTML], "d=1").await;
+    assert_eq!(st, 429);
+    assert!(String::from_utf8_lossy(&than).starts_with("<!doctype html>"));
+    // /api/* giữ JSON.
+    let (st, dau, _) = get(port, "/api/health", &[HTML]).await;
+    assert_eq!(st, 429);
+    assert!(dau.contains("content-type: application/json"));
+}
+
+/// Các ô ẩn `(tên, giá trị)` của biểu mẫu nhập mã.
+fn o_an(html: &str) -> Vec<(String, String)> {
+    let dau = html.find("<form class=\"ma-form\"").expect("biểu mẫu mã");
+    let cuoi = dau + html[dau..].find("</form>").expect("hết biểu mẫu");
+    html[dau..cuoi]
+        .match_indices("<input type=\"hidden\" name=\"")
+        .map(|(i, m)| {
+            let x = &html[dau + i + m.len()..];
+            let (ten, x) = x.split_once('"').expect("tên");
+            let gt = x
+                .strip_prefix(" value=\"")
+                .and_then(|v| v.split_once('"'))
+                .expect("giá trị")
+                .0;
+            (
+                ten.to_owned(),
+                gt.replace("&#39;", "'")
+                    .replace("&quot;", "\"")
+                    .replace("&lt;", "<")
+                    .replace("&gt;", ">")
+                    .replace("&amp;", "&"),
+            )
+        })
+        .collect()
+}
+
+fn ma_hoa_url(s: &str) -> String {
+    s.bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) {
+                char::from(b).to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
+        .collect()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn ma_truy_cap_khong_js() {
+    let port = mo(&[
+        ("KHK_GIAO_DIEN", "moi"),
+        ("KHK_BASE_PATH", "/khk/"),
+        ("KHK_TOKEN", "246810"),
+    ]);
+    let bm = "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=n%E1%BB%AF&qy=2026";
+    // Không JS, chưa có mã: 401, cả trang, ô mã nằm trong biểu mẫu POST về đúng đoạn, mang lại các ô đã nhập.
+    let (st, _, than) = post(port, "/khk/phan/la-so", &[HTML], bm).await;
+    assert_eq!(st, 401);
+    let html = String::from_utf8(than).expect("UTF-8");
+    assert!(html.starts_with("<!doctype html>"));
+    assert!(html.contains(
+        "<form class=\"ma-form\" data-ma=\"1\" method=\"post\" action=\"/khk/phan/la-so\">"
+    ));
+    let o = o_an(&html);
+    assert!(o.contains(&("g".to_owned(), "nữ".to_owned())), "{o:?}");
+    assert!(o.contains(&("t".to_owned(), "14:00".to_owned())), "{o:?}");
+    assert!(o.iter().all(|(k, _)| k != "ma"));
+    // Gửi lại đúng biểu mẫu đó với mã: có kết quả, mã không nằm trong URL.
+    let mut lai: Vec<String> = o
+        .iter()
+        .map(|(k, v)| format!("{}={}", ma_hoa_url(k), ma_hoa_url(v)))
+        .collect();
+    lai.push("ma=246810".to_owned());
+    let (st, _, than) = post(port, "/khk/phan/la-so", &[HTML], &lai.join("&")).await;
+    assert_eq!(st, 200);
+    let html = String::from_utf8(than).expect("UTF-8");
+    assert!(html.contains("<div class=\"ls-kq\""), "có kết quả");
+    assert!(!html.contains("ma-form"));
+    // Sai mã: lại 401 với biểu mẫu mã.
+    let (st, _, than) = post(port, "/khk/phan/la-so", &[HTML], &format!("{bm}&ma=111111")).await;
+    assert_eq!(st, 401);
+    assert!(String::from_utf8_lossy(&than).contains("method=\"post\" action=\"/khk/phan/la-so\""));
+    // Có JS: đoạn mã không mang các ô (core.js gửi lại biểu mẫu cũ).
+    let (st, _, than) = post(port, "/khk/phan/la-so", &[("X-KHK-Phan", "1")], bm).await;
+    assert_eq!(st, 401);
+    let doan = String::from_utf8(than).expect("UTF-8");
+    assert!(doan.contains("method=\"post\" action=\"/khk/phan/la-so\""));
+    assert!(!doan.contains("type=\"hidden\""));
 }

@@ -16,6 +16,12 @@
   const emit = (name, detail) => document.dispatchEvent(new CustomEvent("qm:" + name, { detail }));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const QM = (window.QM = { reduce, $, $$, emit, el, store });
+  // Mã truy cập đã nhập: khóa "qm-ma"; bản cũ (web/static) giữ ở "khk.token", chép sang một lần.
+  QM.ma = () => {
+    let v = store.get("qm-ma");
+    if (!v) { v = store.get("khk.token"); if (v) store.set("qm-ma", v); }
+    return v || "";
+  };
 
   // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút ----
   function setTheme(choice, ev) {
@@ -145,12 +151,15 @@
 
   // ---- Biểu mẫu gửi đoạn: form[data-phan] POST tới /phan/<tên>, nhận đoạn HTML rồi chèn vào chỗ kết quả.
   //      Không có JS thì biểu mẫu POST thẳng và máy chủ trả cả trang. Dữ liệu nằm trong thân yêu cầu, không trong URL.
+  //      Trình đọc màn hình đọc dòng trạng thái #qm-tt ("Đã có kết quả" hoặc lời báo lỗi), không đọc cả phần kết quả.
   let lastForm = null;
+  const tt = $("#qm-tt");
+  const baoTT = (t) => { if (tt) { tt.textContent = ""; setTimeout(() => { tt.textContent = t; }, 50); } };
   async function sendForm(form) {
     lastForm = form;
     const dest = $(form.dataset.dich || "#ket-qua") || form;
     const headers = { "Content-Type": "application/x-www-form-urlencoded", "X-KHK-Phan": "1" };
-    const ma = store.get("qm-ma");
+    const ma = QM.ma();
     if (ma) headers.Authorization = "Bearer " + ma;
     dest.setAttribute("aria-busy", "true");
     form.classList.add("dang-gui");
@@ -162,9 +171,12 @@
       // Đoạn do chính máy chủ dựng (khk-giao-dien thoát mọi chữ); CSP chặn mọi script nội tuyến.
       tpl.innerHTML = html;
       dest.replaceChildren(tpl.content);
+      const loi = res.ok ? null : $(".loi p", dest);
+      baoTT(res.ok ? "Đã có kết quả." : (loi ? loi.textContent : "Chưa có kết quả."));
       emit("phan", { form, dest, status: res.status });
     } catch (err) {
       dest.replaceChildren(el("p", "loi", "Chưa gửi được, thử lại sau."));
+      baoTT("Chưa gửi được, thử lại sau.");
     } finally {
       dest.removeAttribute("aria-busy");
       form.classList.remove("dang-gui");
@@ -174,10 +186,11 @@
   document.addEventListener("submit", (e) => {
     const f = e.target;
     if (f.matches("form[data-ma]")) {
-      e.preventDefault();
       const v = new FormData(f).get("ma");
       if (v) store.set("qm-ma", String(v).trim());
-      if (lastForm) sendForm(lastForm);
+      // Không có biểu mẫu nào vừa gửi bằng fetch (trang mở từ một lần gửi không JS): để biểu mẫu mã
+      // POST thẳng, nó mang sẵn các ô đã nhập.
+      if (lastForm) { e.preventDefault(); sendForm(lastForm); }
       return;
     }
     if (f.matches("form[data-phan]")) { e.preventDefault(); sendForm(f); }

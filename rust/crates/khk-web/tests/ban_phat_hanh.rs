@@ -92,7 +92,8 @@ async fn trang_tinh_nhung_va_ghi_de() {
     );
     let goc = std::fs::read(tep).expect("web/static/index.html");
 
-    let port = mo(&[]);
+    // Giao diện cũ (web/static) chỉ phục vụ ở KHK_GIAO_DIEN=cu; mặc định là giao diện mới.
+    let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
     let (ma, dau, than) = get(port, "/", &[]).await;
     assert_eq!(ma, 200);
     assert_eq!(than, goc);
@@ -113,7 +114,10 @@ async fn trang_tinh_nhung_va_ghi_de() {
     let thu_muc = std::env::temp_dir().join(format!("khk-web-tinh-{}", std::process::id()));
     std::fs::create_dir_all(&thu_muc).expect("thư mục tạm");
     std::fs::write(thu_muc.join("index.html"), b"<p>thu</p>").expect("ghi");
-    let port = mo(&[("KHK_STATIC_DIR", thu_muc.to_str().expect("UTF-8"))]);
+    let port = mo(&[
+        ("KHK_GIAO_DIEN", "cu"),
+        ("KHK_STATIC_DIR", thu_muc.to_str().expect("UTF-8")),
+    ]);
     let (ma, _, than) = get(port, "/", &[]).await;
     assert_eq!(ma, 200);
     assert_eq!(than, b"<p>thu</p>");

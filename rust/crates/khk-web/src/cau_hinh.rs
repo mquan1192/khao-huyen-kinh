@@ -58,7 +58,7 @@ pub struct CauHinh {
     pub thu_muc_tinh: Option<PathBuf>,
     /// `KHK_HOM_NAY_FILE`: tệp JSON tính sẵn của thẻ "Hôm nay", nếu có.
     pub tep_hom_nay: Option<PathBuf>,
-    /// `KHK_GIAO_DIEN=moi|cu`: giao diện phục vụ ngoài `/api/*` (mặc định `cu`).
+    /// `KHK_GIAO_DIEN=moi|cu`: giao diện phục vụ ngoài `/api/*` (mặc định `moi`).
     pub giao_dien: GiaoDien,
     /// Đồng hồ thử, chỉ để so với bản Python (`rust/tools/golden_web.py`): bật khi
     /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
@@ -273,8 +273,8 @@ impl CauHinh {
         let base_path = if base == "/" { String::new() } else { base };
         let bo_dem = d.so_nguyen("KHK_RESULT_CACHE", "256")?.max(0);
         let giao_dien = match strip_py(&d.chuoi("KHK_GIAO_DIEN", "")) {
-            "" | "cu" => GiaoDien::Cu,
-            "moi" => GiaoDien::Moi,
+            "cu" => GiaoDien::Cu,
+            "" | "moi" => GiaoDien::Moi,
             v => {
                 return Err(LoiCauHinh(format!(
                     "KHK_GIAO_DIEN: chỉ nhận moi hoặc cu: {v:?}"
@@ -378,7 +378,7 @@ mod tests {
         assert_eq!(c.base_path, "");
         assert_eq!(c.bo_dem, 256);
         assert_eq!(c.ket_noi_toi_da, 64);
-        assert_eq!(c.giao_dien, GiaoDien::Cu);
+        assert_eq!(c.giao_dien, GiaoDien::Moi);
         assert!(c.kiem().is_ok());
     }
 
@@ -430,7 +430,7 @@ mod tests {
         let doc = |v: &str| CauHinh::tu_env(&env(&[("KHK_GIAO_DIEN", v)])).map(|c| c.giao_dien);
         assert_eq!(doc("moi"), Ok(GiaoDien::Moi));
         assert_eq!(doc(" cu "), Ok(GiaoDien::Cu));
-        assert_eq!(doc(""), Ok(GiaoDien::Cu));
+        assert_eq!(doc(""), Ok(GiaoDien::Moi));
         assert!(doc("new").is_err());
     }
 

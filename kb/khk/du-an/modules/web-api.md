@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 141 · Dấu nguồn: `8c43cd50ea80` · State: current
+- Nguồn: `web/` · Số file: 141 · Dấu nguồn: `741e65d45737` · State: current
 
 ## Các mục của web/README.md
 
@@ -54,6 +54,6 @@
 | `web/tools/logo_qmystic.py` | 163 | Sinh logo QMystic (bát quái + âm dương, nét kim loại QHome, vòng chữ Q) ra web/static. |
 | `web/van_khan_api.py` | 57 | API Văn khấn: POST /api/van-khan. |
 | `web/xem_ngay.py` | 396 | Xem ngày theo việc, dạng lịch tháng/năm: ghép Trạch Nhật (Hiệp Kỷ Biện Phương Thư) với tuổi người làm việc, |
-| `web/xuat_md.py` | 420 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
+| `web/xuat_md.py` | 426 | Xuất kết quả KHK thành một file Markdown để đọc và lưu trữ. |
 
-File tĩnh trong `web/static/`: 68. Test: 195 hàm `test_` trong `web/tests/`.
+File tĩnh trong `web/static/`: 68. Test: 196 hàm `test_` trong `web/tests/`.

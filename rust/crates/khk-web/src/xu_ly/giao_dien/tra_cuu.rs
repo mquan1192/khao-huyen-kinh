@@ -12,7 +12,7 @@ use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tu_dien, ve};
 use khk_lich::thoi_gian::Ngay;
 use serde_json::{Map, Value};
 
-use super::{BieuMau, Phan, YeuCau};
+use super::{BieuMau, Doan, Phan, YeuCau};
 use crate::api::{self, ApiError, Loi};
 
 /// Các đoạn của bốn trang tra cứu.
@@ -20,27 +20,27 @@ pub(super) const PHAN_TRA_CUU: &[Phan] = &[
     Phan {
         ten: "mai-hoa",
         man: Man::Hoi,
-        tinh: phan_mai_hoa,
+        tinh: |f, bc, n| phan_mai_hoa(f, bc, n).map(Doan::ok),
     },
     Phan {
         ten: "luc-hao",
         man: Man::Hoi,
-        tinh: phan_luc_hao,
+        tinh: |f, bc, n| phan_luc_hao(f, bc, n).map(Doan::ok),
     },
     Phan {
         ten: "tam-thuc",
         man: Man::CongCu,
-        tinh: phan_tam_thuc,
+        tinh: |f, bc, n| phan_tam_thuc(f, bc, n).map(Doan::ok),
     },
     Phan {
         ten: "lich",
         man: Man::CongCu,
-        tinh: phan_lich,
+        tinh: |f, bc, n| phan_lich(f, bc, n).map(Doan::ok),
     },
     Phan {
         ten: "the-co-thu",
         man: Man::CongCu,
-        tinh: phan_the_co_thu,
+        tinh: |f, bc, n| phan_the_co_thu(f, bc, n).map(Doan::ok),
     },
 ];
 

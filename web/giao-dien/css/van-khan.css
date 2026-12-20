@@ -51,7 +51,7 @@
 .vk-truong input{width:100%}
 .vk-truong small{grid-column:1/-1;font-size:.78rem}
 .vk-phat{align-self:flex-start}
-.sub .sub-a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;color:var(--mu);font-size:.86rem;font-weight:500}
+.sub .sub-a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:var(--mu);font-size:.86rem;font-weight:500}
 .sub .sub-a[aria-current]{background:var(--tint);color:var(--tx);box-shadow:var(--rim),0 4px 12px -6px rgb(0 0 0/.3)}
 [data-js] .vk-phan[hidden]{display:none}
 .vk-phan{display:grid;gap:var(--gap)}

@@ -155,3 +155,19 @@ def test_am_nhan_reference_line_only_when_it_hits_a_pillar():
     assert "Nhận can âm" not in hit.split("### Thần sát rơi vào bốn trụ")[1].split("###")[0]
     yang = M.build({"kind": "la-so", "input": {**LA_SO, "birth_time": "1990-05-15 14:30"}}, RUN)["text"]  # ngày Canh (dương)
     assert "Nhận can âm" not in yang
+
+
+def test_gio_ty_muon_sang_ngay_hom_sau_dung_ngay_sinh_that():
+    """Sinh 23:00–23:59, chọn tính sang ngày hôm sau: Bát Tự nhận ngày giờ thật (không lệch trụ ngày hai lần)."""
+    inp = {"calendar_type": "solar", "birth_time": "2000-02-29 23:59", "gender": "nữ", "query_year": 2026,
+           "utc_offset": 7, "late_zi_rule": "next_day"}
+    out = M.build({"kind": "la-so", "input": inp}, RUN)
+    assert out["ok"], out
+    bt = A.run_mon("bat-tu", {"sex": "nữ", "birth_time": "2000-02-29 23:59", "query_year": 2026,
+                              "utc_offset": 7, "late_zi_rule": "next_day"}, "json")
+    ngay = bt["pillars"]["day"]
+    assert ngay["stem"] + ngay["branch"] == "戊午"
+    hang_can = next(line for line in out["text"].split("\n") if line.startswith("| **Can** |"))
+    assert hang_can.split("|")[4].strip().startswith("**戊**")
+    assert out["filename"] == "khk-la-so-2000-02-29-nu.md"
+    assert "| Dương lịch | 29/02/2000, 23:59 |" in out["text"]

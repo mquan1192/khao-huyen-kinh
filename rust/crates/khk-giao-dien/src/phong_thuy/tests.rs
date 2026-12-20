@@ -57,16 +57,19 @@ fn o_bieu_mau_la_khong_lot_ra() {
     // Mã lạ của thế đất, trong nhà, sông rạch không được nhận.
     let c = vao.can_dang();
     assert!(c.the_dat.is_empty() && c.noi_hinh.is_empty() && c.the_nuoc.is_empty());
-    let html = doan(&KetQua {
+    let kq = KetQua {
         vao: &vao,
         nguoi: vec![None, None],
+        loi_nguoi: vec![AC.to_owned()],
         ngu_hanh: None,
         toa: Err(AC.to_owned()),
         van: Some(Err(AC.to_owned())),
         phi: Some(Err(AC.to_owned())),
         xem: Some(Err(AC.to_owned())),
         ngay: NGAY,
-    });
+    };
+    assert!(kq.co_loi());
+    let html = doan(&kq);
     sach(&html);
     assert!(
         html.contains("&lt;img src=x onerror=alert(1)&gt;"),
@@ -131,9 +134,10 @@ fn chu_trong_ket_qua_da_thoat() {
         "doi_chieu": {"la": "cua", "phuong": AC, "sao": {"vi": AC, "tot": false}},
         "ghi_chu": [AC],
     });
-    let html = doan(&KetQua {
+    let kq = KetQua {
         vao: &vao,
         nguoi: vec![Some(bat_trach)],
+        loi_nguoi: Vec::new(),
         ngu_hanh: Some(
             json!({"phuong": [{"cung": "離", "sao": {"vi": AC, "tot": true},
                                           "phuong": AC, "hanh": AC, "ghi": AC}]}),
@@ -143,7 +147,9 @@ fn chu_trong_ket_qua_da_thoat() {
         phi: Some(Ok(phi)),
         xem: Some(Ok(vec![xem])),
         ngay: NGAY,
-    });
+    };
+    assert!(!kq.co_loi());
+    let html = doan(&kq);
     sach(&html);
     assert!(html.contains("&lt;img"), "chữ thử có hiện ra, đã thoát");
 }

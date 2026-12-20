@@ -419,19 +419,11 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
                 bieu_mau(h, bc, nam_nay);
                 the_huong_dan(h, &huong_dan::CACH_DUNG, |_| {});
             });
-            h.the(
-                "div",
-                &[
-                    ("id", "ket-qua"),
-                    ("class", "ket-qua"),
-                    ("aria-live", "polite"),
-                ],
-                |h| {
-                    if let Some(html) = ket_qua {
-                        h.chen_html_khong_thoat(html);
-                    }
-                },
-            );
+            h.the("div", &[("id", "ket-qua"), ("class", "ket-qua")], |h| {
+                if let Some(html) = ket_qua {
+                    h.chen_html_khong_thoat(html);
+                }
+            });
         },
     );
 }
@@ -527,11 +519,7 @@ pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value) -> String 
                     );
                 },
             );
-            h.the(
-                "div",
-                &[("id", "ls-so-nd"), ("aria-live", "polite")],
-                |_| {},
-            );
+            h.the("div", &[("id", "ls-so-nd")], |_| {});
         });
         xuat_md(&mut *h, nhap, &bc.lien_ket("api/xuat-md"));
     });

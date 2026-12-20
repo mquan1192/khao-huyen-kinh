@@ -117,11 +117,7 @@ fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, dm: &DanhMuc<'_>, ket_qua: Option<&s
             );
             h.the(
                 "div",
-                &[
-                    ("id", "pt-kq"),
-                    ("class", "ket-qua pt-kq"),
-                    ("aria-live", "polite"),
-                ],
+                &[("id", "pt-kq"), ("class", "ket-qua pt-kq")],
                 |h| {
                     if let Some(html) = ket_qua {
                         h.chen_html_khong_thoat(html);
@@ -229,17 +225,9 @@ fn bieu_mau(h: &mut Html, dm: &DanhMuc<'_>) {
                     &[("class", "lg__lens"), ("aria-hidden", "true")],
                     |_| {},
                 );
-                h.the(
-                    "div",
-                    &[
-                        ("id", "pt-o-kl"),
-                        ("class", "pt-slot"),
-                        ("aria-live", "polite"),
-                    ],
-                    |h| {
-                        kl_trong(h);
-                    },
-                );
+                h.the("div", &[("id", "pt-o-kl"), ("class", "pt-slot")], |h| {
+                    kl_trong(h);
+                });
             },
         );
         h.the("ol", &[("class", "pt-buoc-l")], |h| {

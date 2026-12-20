@@ -23,7 +23,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R4c | Chọn ngày, Lịch, Văn khấn | Xong | Ngân sách gzip HTML/JS/CSS: Chọn ngày 7,2/15,4/9,6 KB, Lịch 13,4/12,5/9,6 KB, Văn khấn 4,0/13,9/7,4 KB. Ghi chú: GIAO_DIEN.md § 9 | #166 |
 | R4d | Phong thủy (năm bước, Bát Trạch, Huyền Không, Thước Lỗ Ban) | Xong | Ngân sách gzip HTML/JS/CSS: 27,9/18,8/11,5 KB, 3 lớp kính; có kết quả thêm khoảng 13,5 KB. Ghi chú: GIAO_DIEN.md § 12 | #166 |
 | R4e | Từ điển, Hỏi một việc, Công cụ khác, Về QMystic | Xong | Ngân sách gzip HTML/JS/CSS: Từ điển 33,6/12,8/6,5 KB, Hỏi 4,1/15,1/8,2 KB, Công cụ 7,8/15,1/8,2 KB, Về 16,7/12,1/6,9 KB. Ghi chú: GIAO_DIEN.md § 10 | #166 |
-| R4f | Rà soát độc lập, đổi mặc định sang `moi` | Chưa | | |
+| R4f | Rà soát độc lập (ngữ cảnh mới), sửa theo rà soát, đổi mặc định sang `moi` | Xong | Rà soát: 0 lỗi chặn, 6 điểm nên sửa, 10 điểm nhỏ, đã sửa hết (GIAO_DIEN.md § 13). Sửa thêm lỗi trụ ngày Bát Tự giờ Tý muộn trong `/api/xuat-md` ở cả Python và Rust; golden_web ghep 340/340 | #167 |
 | R5 | Pipeline phát hành: build musl tĩnh, nhúng `web/static`, ký minisign, R2, script cài và quay về bản trước (`docs/rust/PHAT_HANH.md`) | Xong | `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ chạy trên bản musl: khớp như bản glibc | #164 |
 | R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |
 

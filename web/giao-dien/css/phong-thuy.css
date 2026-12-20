@@ -18,7 +18,7 @@
 .pt [hidden]{display:none!important}
 
 /* nút chọn một bằng ô radio (chạy cả khi không có JavaScript) */
-.pt .sub label{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;color:var(--mu);font-size:.86rem;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s}
+.pt .sub label{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;color:var(--mu);font-size:.86rem;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s}
 .pt .sub input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .pt .sub label:has(input:checked){background:var(--tint);color:var(--tx);box-shadow:var(--rim),0 4px 12px -6px rgb(0 0 0/.3)}
 .pt .sub label:has(input:focus-visible){outline:2.5px solid var(--focus);outline-offset:2px}

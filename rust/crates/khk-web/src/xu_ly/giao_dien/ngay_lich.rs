@@ -13,7 +13,7 @@ use khk_giao_dien::{BoiCanh, Man, chon_ngay, lich, man_cho, van_khan};
 use khk_lich::thoi_gian::Ngay;
 use serde_json::{Value, json};
 
-use super::{BieuMau, Phan, YeuCau};
+use super::{BieuMau, Doan, Phan, YeuCau};
 use crate::api::{self, ApiError, Loi};
 use crate::ghep::{self, Chay, lich_thang, xem_ngay};
 use crate::xu_ly::{GioiHanLoai, RELEASE, chan, qs_dau};
@@ -22,7 +22,7 @@ use crate::xu_ly::{GioiHanLoai, RELEASE, chan, qs_dau};
 pub(super) const PHAN: &[Phan] = &[Phan {
     ten: "chon-ngay",
     man: Man::ChonNgay,
-    tinh: tinh_chon_ngay,
+    tinh: |f, bc, n| tinh_chon_ngay(f, bc, n).map(Doan::ok),
 }];
 
 /// Việc làm nhà: cần hướng lưng nhà.

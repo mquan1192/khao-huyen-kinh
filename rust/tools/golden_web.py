@@ -172,6 +172,8 @@ class MayChu:
         if ten == "rust":
             e["KHK_DEBUG_CLOCK"] = "1"
         e.update(env)
+        # So với web/server.py, nên máy chủ Rust chạy giao diện cũ (mặc định của khk-web là giao diện mới).
+        e.setdefault("KHK_GIAO_DIEN", "cu")
         e.update({"KHK_PORT": str(self.port), "KHK_HOST": "127.0.0.1", "PYTHONDONTWRITEBYTECODE": "1"})
         self.proc = subprocess.Popen(lenh, cwd=REPO, env=e, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         han = time.monotonic() + 20
@@ -598,7 +600,13 @@ def _ca_xuat_md(rng: random.Random, n: int) -> list[object]:
                                           "cast_time": "2026-11-22 09:30"}, "mermaid": 0},
            {"kind": "la-so", "input": {"calendar_type": "lunar", "birth_time": "1990-04-21 23:30", "gender": "nữ",
                                         "is_leap_month": False, "query_year": 2026, "utc_offset": 7,
-                                        "late_zi_rule": "same_day"}}]
+                                        "late_zi_rule": "same_day"}},
+           # Giờ Tý muộn, "tính sang ngày hôm sau": Bát Tự phải nhận ngày sinh thật, không phải ngày đã cộng.
+           {"kind": "la-so", "input": {"calendar_type": "solar", "birth_time": "2000-02-29 23:59", "gender": "nữ",
+                                        "query_year": 2026, "utc_offset": 7, "late_zi_rule": "next_day"}},
+           {"kind": "la-so", "input": {"calendar_type": "lunar", "birth_time": "1995-08-15 23:15", "gender": "nam",
+                                        "is_leap_month": False, "query_year": 2026, "utc_offset": 7,
+                                        "late_zi_rule": "next_day"}}]
     return ca
 
 

@@ -38,19 +38,11 @@ pub fn noi_dung(h: &mut Html, man: Man, ket_qua: Option<&str>) {
                 h.the_chu("h1", &[("id", "h-man")], man.ten());
                 h.the_chu("p", &[("class", "mu")], mo_ta(man));
             });
-            h.the(
-                "div",
-                &[
-                    ("id", "ket-qua"),
-                    ("class", "ket-qua"),
-                    ("aria-live", "polite"),
-                ],
-                |h| {
-                    if let Some(html) = ket_qua {
-                        h.chen_html_khong_thoat(html);
-                    }
-                },
-            );
+            h.the("div", &[("id", "ket-qua"), ("class", "ket-qua")], |h| {
+                if let Some(html) = ket_qua {
+                    h.chen_html_khong_thoat(html);
+                }
+            });
         },
     );
 }

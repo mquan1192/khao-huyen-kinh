@@ -5,7 +5,9 @@
 .hn-top{display:grid;gap:var(--gap)}
 .hn-date{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:6px 4px 0}
 .so-lon{font-size:5.6rem;font-weight:200;line-height:.9;letter-spacing:-.05em}
-.hn-date>p:first-of-type{display:grid}
+.hn-date>p:first-of-type{display:grid;min-width:0}
+.hn-date>p:first-of-type>*{white-space:nowrap}
+.am-l .nw{white-space:nowrap}
 .hn-date>p:first-of-type b{font-size:1.2rem;font-weight:600}
 .hn-date>p:first-of-type span{color:var(--mu)}
 .am-l{grid-column:1/-1;margin-top:10px;color:var(--mu);font-size:.92rem}
@@ -99,7 +101,7 @@
 @keyframes em-core-turn{from{transform:rotate(540deg)}to{transform:rotate(900deg)}}
 @keyframes em-twinkle{0%,55%,100%{opacity:0;transform:scale(0) rotate(0)}28%{opacity:1;transform:scale(1) rotate(60deg)}}
 @keyframes d2-tile-in{from{opacity:0;transform:translateY(14px)}}
-.home-hero.fx-paused,.home-hero.fx-paused *{animation-play-state:paused!important}
+.home-hero.fx-paused,.home-hero.fx-paused *,.home-hero.fx-paused *::before,.home-hero.fx-paused *::after{animation-play-state:paused!important}
 
 .hk-name{display:flex;justify-content:center;gap:clamp(16px,6vw,40px);margin-top:22px}
 button.hk-ch{all:unset;box-sizing:border-box;display:grid;justify-items:center;gap:6px;padding:4px 8px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -240,15 +242,17 @@ button.hk-ch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .wg-grid>.wg:first-child .tru li{grid-template-columns:2.6em auto 1fr;justify-items:start;text-align:left;gap:6px}
   .wg-grid>.wg:first-child .tru .han{font-size:1rem}
 }
+/* Từ 1024 px thẻ Hôm nay nằm ở cột phải, hẹp hơn: số ngày và vòng giờ nhỏ lại để thứ, tháng không xuống dòng. */
 @media (min-width:1024px){
-  .dial{--ds:270px}
-  .so-lon{font-size:7.5rem}
-  .hn-date>p:first-of-type b{font-size:1.5rem}
+  .dial{--ds:240px}
+  .so-lon{font-size:5.6rem}
+  .hn-date{column-gap:12px}
+  .hn-date>p:first-of-type b{font-size:1.4rem}
 }
 @media (min-width:1360px){
-  .dial{--ds:300px}
-  .so-lon{font-size:8.5rem}
-  .hn-date{padding-left:12px}
+  .dial{--ds:280px}
+  .so-lon{font-size:7rem}
+  .hn-date{padding-left:8px}
 }
 @media (forced-colors:active){.seg-g.hd{fill:Highlight}.seg-g{fill:GrayText}.thumb{stroke:CanvasText}.hao{background:CanvasText}}
 /* khung màn hình: điện thoại, tablet (768), 1080, 1440 */
