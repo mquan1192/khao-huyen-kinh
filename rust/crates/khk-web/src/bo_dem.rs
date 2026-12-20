@@ -8,8 +8,9 @@ use std::sync::{Mutex, PoisonError};
 use axum::body::Bytes;
 use sha2::{Digest, Sha256};
 
-/// Môn không đi qua bộ đệm (Sổ vận mệnh có nhật ký riêng, xuất Markdown).
-const BO_QUA: [&str; 2] = ["van-menh", "xuat-md"];
+/// Môn không đi qua bộ đệm (Sổ vận mệnh có nhật ký riêng, xuất Markdown); `phan/so` là Sổ vận mệnh của
+/// giao diện mới.
+const BO_QUA: [&str; 3] = ["van-menh", "xuat-md", "phan/so"];
 /// Kết quả lớn hơn mức này không giữ.
 const TOI_DA_MOI_MUC: usize = 2 * 1024 * 1024;
 
@@ -148,6 +149,8 @@ mod tests {
             "b623c1ea55b41266dfaec7760a7f9b875256135eb783161f405904bc5f2183c9"
         );
         assert!(BoDem::khoa("van-menh", "json", b"{}").is_none());
+        assert!(BoDem::khoa("phan/so", "html", b"{}").is_none());
+        assert!(BoDem::khoa("phan/la-so", "html", b"{}").is_some());
     }
 
     #[test]

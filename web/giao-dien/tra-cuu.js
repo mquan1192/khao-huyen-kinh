@@ -81,7 +81,8 @@
     const say = (t) => { tb.textContent = t; };
     say("Đang soạn file…");
     const headers = { "Content-Type": "application/json", Accept: "application/json" };
-    try { const ma = localStorage.getItem("qm-ma"); if (ma) headers.Authorization = "Bearer " + ma; } catch (x) { /* chế độ riêng tư */ }
+    const ma = window.QM.ma();
+    if (ma) headers.Authorization = "Bearer " + ma;
     try {
       const res = await fetch(document.documentElement.dataset.goc + "api/xuat-md", { method: "POST", headers, credentials: "same-origin",
         body: JSON.stringify({ kind: box.dataset.xuat, input: JSON.parse(box.dataset.dauVao), mermaid: $("[data-xuat-hinh]", box).checked }) });

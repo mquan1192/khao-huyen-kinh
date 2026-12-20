@@ -346,14 +346,14 @@ impl Thanh {
     }
 
     /// Một mục: liên kết tới `m`; mục đang mở có `aria-current` và giọt kính.
-    fn muc(self, h: &mut Html, bc: &BoiCanh<'_>, m: Man, dang_mo: Man) {
+    fn muc(self, h: &mut Html, bc: &BoiCanh<'_>, m: Man, dang_mo: Option<Man>) {
         let href = bc.lien_ket(m.duong_dan());
         let mut tt: Vec<ThuocTinh<'_>> = vec![("href", &href), ("class", self.lop_muc())];
-        if m == dang_mo {
+        if Some(m) == dang_mo {
             tt.push(("aria-current", "page"));
         }
         h.the("a", &tt, |h| {
-            if m == dang_mo {
+            if Some(m) == dang_mo {
                 self.giot_vao(h);
             }
             match self {
@@ -369,14 +369,14 @@ impl Thanh {
     }
 
     /// Nút "Thêm" (mở bảng `#them`); sáng lên và mang giọt kính khi trang đang mở nằm trong bảng.
-    fn nut_them(self, h: &mut Html, dang_mo: Man) {
+    fn nut_them(self, h: &mut Html, dang_mo: Option<Man>) {
         let (sang, lop) = match self {
             Self::Tren => (
-                dang_mo.trong_them_tren(),
+                dang_mo.is_some_and(Man::trong_them_tren),
                 ["nt nt-them", "nt nt-them is-on"],
             ),
             Self::Duoi => (
-                dang_mo.trong_them_duoi(),
+                dang_mo.is_some_and(Man::trong_them_duoi),
                 ["nv nv-them", "nv nv-them is-on"],
             ),
         };
@@ -407,7 +407,7 @@ impl Thanh {
     }
 }
 
-fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the("header", &[("class", "top")], |h| {
         let ve_dau = bc.lien_ket("");
         h.the("a", &[("class", "brand"), ("href", &ve_dau)], |h| {
@@ -449,7 +449,7 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
     });
 }
 
-fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the(
         "nav",
         &[("class", "lg dock"), ("aria-label", "Mục chính")],
@@ -465,7 +465,7 @@ fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
 
 /// Bảng "Thêm": sáu trang còn lại, lưới 3 cột (icon và tên). Ba trang đầu đã có trên thanh trên nên
 /// ẩn từ 1024 px (lớp `o-duoi`).
-fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the(
         "div",
         &[
@@ -486,7 +486,7 @@ fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
                     h.the("li", tt, |h| {
                         let href = bc.lien_ket(m.duong_dan());
                         let mut tt: Vec<ThuocTinh<'_>> = vec![("href", &href)];
-                        if m == man {
+                        if Some(m) == man {
                             tt.push(("aria-current", "page"));
                         }
                         h.the("a", &tt, |h| {
@@ -502,14 +502,52 @@ fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
 
 /// Dựng cả trang của màn `man`: khung chung bọc `noi_dung` (nội dung của `<main>`).
 pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> String {
+    let tieu_de = match man {
+        Man::TrangChu => "QMystic · Khảo Huyền Kinh".to_owned(),
+        m => format!("{} · QMystic", m.ten()),
+    };
+    dung_trang(bc, Some(man), &tieu_de, noi_dung)
+}
+
+/// Trang báo lỗi trong khung chung (không mục nào đang mở): trang không có (404), gửi quá nhiều yêu cầu
+/// (429)... `tieu_de` là dòng tiêu đề, `thong_bao` là lời giải thích; kèm liên kết về Trang chủ.
+pub fn trang_loi(bc: &BoiCanh<'_>, tieu_de: &str, thong_bao: &str) -> String {
+    dung_trang(bc, None, &format!("{tieu_de} · QMystic"), |h| {
+        h.the(
+            "section",
+            &[
+                ("class", "scr man-cho man-loi"),
+                ("aria-labelledby", "h-man"),
+            ],
+            |h| {
+                h.the("div", &[("class", "tieu")], |h| {
+                    h.the_chu("h1", &[("id", "h-man")], tieu_de);
+                    h.the_chu("p", &[("class", "mu")], thong_bao);
+                });
+                let ve = bc.lien_ket("");
+                h.the_chu("a", &[("class", "nut"), ("href", &ve)], "Về Trang chủ");
+            },
+        );
+    })
+}
+
+/// Khung chung; `man` là mục đang mở (`None`: trang lỗi, dùng `css/man.css`, không JS riêng).
+fn dung_trang(
+    bc: &BoiCanh<'_>,
+    man: Option<Man>,
+    tieu_de: &str,
+    noi_dung: impl FnOnce(&mut Html),
+) -> String {
     let mut h = Html::new();
     h.chen_html_khong_thoat("<!doctype html>");
     let goc = format!("{}/", bc.goc());
     let du_lieu: Vec<(&'static str, String)> =
         DU_LIEU.iter().map(|(k, t)| (*k, bc.tai_san(t))).collect();
-    let thu_tu = man.thu_tu().to_string();
-    let mut tt_html: Vec<ThuocTinh<'_>> =
-        vec![("lang", "vi"), ("data-goc", &goc), ("data-tt", &thu_tu)];
+    let thu_tu = man.map(|m| m.thu_tu().to_string());
+    let mut tt_html: Vec<ThuocTinh<'_>> = vec![("lang", "vi"), ("data-goc", &goc)];
+    if let Some(tt) = &thu_tu {
+        tt_html.push(("data-tt", tt));
+    }
     tt_html.extend(du_lieu.iter().map(|(k, v)| (*k, v.as_str())));
     h.the("html", &tt_html, |h| {
         h.the("head", &[], |h| {
@@ -519,14 +557,10 @@ pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> St
                 &[("name", "viewport"), ("content", "width=device-width, initial-scale=1, viewport-fit=cover")],
             );
             h.the_rong("meta", &[("name", "color-scheme"), ("content", "light dark")]);
-            let tieu_de = match man {
-                Man::TrangChu => "QMystic · Khảo Huyền Kinh".to_owned(),
-                m => format!("{} · QMystic", m.ten()),
-            };
-            h.the_chu("title", &[], &tieu_de);
+            h.the_chu("title", &[], tieu_de);
             let logo = bc.tai_san("logo.svg");
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
-            for css in ["css/nen.css", man.css()] {
+            for css in ["css/nen.css", man.map_or("css/man.css", Man::css)] {
                 let href = bc.tai_san(css);
                 h.the_rong("link", &[("rel", "stylesheet"), ("href", &href)]);
             }
@@ -534,13 +568,13 @@ pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> St
             h.chen_html_khong_thoat("<script src=\"");
             h.chu(&boot);
             h.chen_html_khong_thoat("\"></script>");
-            for js in JS.into_iter().chain(man.js()) {
+            for js in JS.into_iter().chain(man.and_then(Man::js)) {
                 h.chen_html_khong_thoat("<script src=\"");
                 h.chu(&bc.tai_san(js));
                 h.chen_html_khong_thoat("\" defer></script>");
             }
         });
-        h.the("body", &[("data-man", man.ma())], |h| {
+        h.the("body", &[("data-man", man.map_or("loi", Man::ma))], |h| {
             h.chen_html_khong_thoat(SPRITE);
             h.chen_html_khong_thoat(
                 "<canvas id=\"troi\" aria-hidden=\"true\"></canvas>\
@@ -549,6 +583,18 @@ pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> St
             h.the_chu("a", &[("class", "skip"), ("href", "#noi-dung")], "Vào nội dung");
             thanh_tren(h, bc, man);
             h.the("main", &[("id", "noi-dung")], noi_dung);
+            // Lời báo ngắn sau khi gửi biểu mẫu ("Đã có kết quả" hoặc lời báo lỗi), do `core.js` ghi;
+            // trình đọc màn hình đọc dòng này thay vì đọc cả phần kết quả.
+            h.the(
+                "p",
+                &[
+                    ("id", "qm-tt"),
+                    ("class", "vh"),
+                    ("role", "status"),
+                    ("aria-live", "polite"),
+                ],
+                |_| {},
+            );
             dock(h, bc, man);
             bang_them(h, bc, man);
             h.the("div", &[("id", "cai-dat"), ("class", "pop-set lg"), ("popover", "auto")], |h| {
@@ -721,6 +767,18 @@ mod tests {
                 assert!(!html.contains(&format!(" {ten}=")), "{man:?}: {ten}");
             }
         }
+    }
+
+    #[test]
+    fn trang_loi_trong_khung() {
+        let html = super::trang_loi(&BoiCanh::new("/khk/", &BANG), "Không có trang này", "<x>");
+        assert!(html.starts_with("<!doctype html>"));
+        assert!(html.contains("<title>Không có trang này · QMystic</title>"));
+        assert!(html.contains("&lt;x&gt;"));
+        assert!(!html.contains("aria-current"), "không mục nào đang mở");
+        assert!(!html.contains("data-tt="));
+        assert!(html.contains("<a class=\"nut\" href=\"/khk/\">Về Trang chủ</a>"));
+        assert!(html.contains("id=\"qm-tt\""));
     }
 
     #[test]

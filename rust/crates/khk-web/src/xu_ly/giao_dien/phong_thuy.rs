@@ -11,7 +11,7 @@ use khk_lich::thoi_gian::Ngay;
 use khk_tri_thuc::api::{self as tri_thuc, ApiLoi};
 use serde_json::{Value, json};
 
-use super::BieuMau;
+use super::{BieuMau, Doan};
 use crate::api::Loi;
 use crate::ghep::bat_trach;
 
@@ -59,11 +59,20 @@ pub(super) fn trang(bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&str>) -> Re
     ))
 }
 
-/// `POST /phan/phong-thuy`.
-pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> String {
+/// `POST /phan/phong-thuy`: 422 khi một phép tính báo lỗi (các phần khác vẫn hiện).
+pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> Doan {
     let vao = Vao::doc(f, hom_nay.nam);
+    let mut loi_nguoi = Vec::new();
     let nguoi: Vec<Option<Value>> = (0..vao.nguoi.len())
-        .map(|i| vao.bat_trach(i).and_then(|p| bat_trach::build(&p).ok()))
+        .map(|i| {
+            vao.bat_trach(i).and_then(|p| match bat_trach::build(&p) {
+                Ok(r) => Some(r),
+                Err(e) => {
+                    loi_nguoi.push(e.message);
+                    None
+                }
+            })
+        })
         .collect();
     let gua = |r: &Value| r["menh"]["gua"].as_str().unwrap_or_default().to_owned();
     let ngu_hanh = nguoi
@@ -81,9 +90,10 @@ pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> String {
             .map(|c| goi(&Vao::xem_nha(c, &cung)))
             .collect::<Result<Vec<_>, _>>()
     });
-    pt::doan(&KetQua {
+    let kq = KetQua {
         vao: &vao,
         nguoi,
+        loi_nguoi,
         ngu_hanh,
         toa,
         van,
@@ -94,12 +104,23 @@ pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> String {
             thang: hom_nay.thang,
             nam: hom_nay.nam,
         },
-    })
+    };
+    let html = pt::doan(&kq);
+    if kq.co_loi() {
+        Doan::loi(html)
+    } else {
+        Doan::ok(html)
+    }
 }
 
-/// `POST /phan/phong-thuy-thuoc`.
-pub(super) fn tinh_thuoc(f: &BieuMau, _bc: &BoiCanh<'_>, _hom_nay: Ngay) -> String {
+/// `POST /phan/phong-thuy-thuoc`: 422 khi số đo không tính được.
+pub(super) fn tinh_thuoc(f: &BieuMau, _bc: &BoiCanh<'_>, _hom_nay: Ngay) -> Doan {
     let vao = Thuoc::doc(f);
     let kq = vao.yeu_cau().map(|p| goi(&p));
-    pt::doan_thuoc(vao, kq.as_ref().map(|r| r.as_ref().map_err(String::as_str)))
+    let html = pt::doan_thuoc(vao, kq.as_ref().map(|r| r.as_ref().map_err(String::as_str)));
+    if matches!(kq, Some(Err(_))) {
+        Doan::loi(html)
+    } else {
+        Doan::ok(html)
+    }
 }

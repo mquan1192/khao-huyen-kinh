@@ -10,7 +10,7 @@
 .td-chip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px}
 .td-chip::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:var(--tint);box-shadow:var(--rim);color:var(--mu);font-size:.84rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .25s,color .25s}
-.chip small{font-size:.74rem;opacity:.7}
+.chip small{font-size:.74rem}
 .chip[aria-pressed=true]{background:var(--tx);color:var(--bg)}
 .td-wrap{display:grid;gap:var(--gap)}
 .td-list{display:grid;gap:6px;align-content:start}

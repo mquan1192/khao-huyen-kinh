@@ -61,7 +61,7 @@ impl MaHoa {
     }
 
     /// Hậu tố thêm vào `ETag` để mỗi bản mã hóa có thẻ riêng.
-    fn hau_to(self) -> &'static str {
+    pub(crate) fn hau_to(self) -> &'static str {
         match self {
             Self::Brotli => "-br",
             Self::Gzip => "-gz",
@@ -71,7 +71,7 @@ impl MaHoa {
 }
 
 /// `Accept-Encoding` có nhận `ma` không (tên khớp hoặc `*`, `q` khác 0).
-fn nhan(accept: &str, ma: &str) -> bool {
+pub(crate) fn nhan(accept: &str, ma: &str) -> bool {
     let mut ket_qua = None;
     for phan in accept.split(',') {
         let mut cac = phan.split(';');
@@ -124,9 +124,82 @@ impl TaiSanNhung {
     }
 }
 
+/// Thân nhỏ hơn mức này gửi nguyên: nén không lợi bao nhiêu.
+const NEN_TU: usize = 1024;
+/// Mức brotli khi nén lúc gửi: nhanh (khoảng vài ms cho 1 MB HTML), nhỏ gần bằng gzip mức 9.
+const BROTLI_MUC: i32 = 5;
+/// Mức gzip khi nén lúc gửi.
+const GZIP_MUC: u32 = 6;
+
+/// Chọn mã hóa cho một thân `dai` byte tạo lúc chạy (trang, đoạn HTML) theo `Accept-Encoding`.
+pub(crate) fn chon_dong(accept: Option<&str>, dai: usize) -> MaHoa {
+    let a = accept.unwrap_or("");
+    if dai < NEN_TU {
+        MaHoa::Goc
+    } else if nhan(a, "br") {
+        MaHoa::Brotli
+    } else if nhan(a, "gzip") {
+        MaHoa::Gzip
+    } else {
+        MaHoa::Goc
+    }
+}
+
+/// Nén `than` theo `ma` (đã chọn bằng [`chon_dong`]); nén lỗi thì trả bản gốc.
+pub(crate) fn nen(ma: MaHoa, than: Vec<u8>) -> (MaHoa, Vec<u8>) {
+    use std::io::Write as _;
+    let kq = match ma {
+        MaHoa::Goc => return (ma, than),
+        MaHoa::Brotli => {
+            let mut ra = Vec::with_capacity(than.len() / 6);
+            let tham_so = brotli::enc::BrotliEncoderParams {
+                quality: BROTLI_MUC,
+                lgwin: 22,
+                ..Default::default()
+            };
+            brotli::BrotliCompress(&mut than.as_slice(), &mut ra, &tham_so).map(|_| ra)
+        }
+        MaHoa::Gzip => {
+            let mut e = flate2::write::GzEncoder::new(
+                Vec::with_capacity(than.len() / 5),
+                flate2::Compression::new(GZIP_MUC),
+            );
+            e.write_all(&than).and_then(|()| e.finish())
+        }
+    };
+    match kq {
+        Ok(nen) => (ma, nen),
+        Err(_) => (MaHoa::Goc, than),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{MaHoa, TAI_SAN, nhan, tim};
+    use super::{MaHoa, TAI_SAN, chon_dong, nen, nhan, tim};
+
+    #[test]
+    fn nen_luc_gui() {
+        use std::io::Read as _;
+        let goc = "<p>Lá số Tử Vi</p>".repeat(200).into_bytes();
+        assert_eq!(chon_dong(Some("gzip, br"), 10), MaHoa::Goc);
+        assert_eq!(chon_dong(None, goc.len()), MaHoa::Goc);
+        assert_eq!(chon_dong(Some("gzip, deflate"), goc.len()), MaHoa::Gzip);
+        let (ma, br) = nen(chon_dong(Some("gzip, br"), goc.len()), goc.clone());
+        assert_eq!(ma, MaHoa::Brotli);
+        assert!(br.len() < goc.len() / 10);
+        let mut ra = Vec::new();
+        brotli::Decompressor::new(br.as_slice(), 4096)
+            .read_to_end(&mut ra)
+            .unwrap();
+        assert_eq!(ra, goc);
+        let (ma, gz) = nen(MaHoa::Gzip, goc.clone());
+        assert_eq!(ma, MaHoa::Gzip);
+        let mut ra = Vec::new();
+        flate2::read::GzDecoder::new(gz.as_slice())
+            .read_to_end(&mut ra)
+            .unwrap();
+        assert_eq!(ra, goc);
+    }
 
     #[test]
     fn doc_accept_encoding() {

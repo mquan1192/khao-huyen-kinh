@@ -121,7 +121,7 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Mục "Trong ngày" có thêm ô Ngày (hoàng đạo hay hắc đạo, trực, nên làm, kiêng, hướng xuất hành, nạp âm) lấy từ `/api/lich-ngay`; thẻ Hôm nay có thêm dòng hoàng đạo và trực. Lý do: dữ liệu đã có sẵn ở máy chủ, ô này lấp hàng thứ hai của lưới 4 cột thay cho khoảng trống bên phải mục Sắp tới.
 - Giọt kính nằm sẵn trong mục đang mở (máy chủ dựng), không đo bằng JavaScript. Khi chuyển trang, View Transitions trượt giọt từ mục cũ sang mục mới. Hướng trượt do `boot.js` đặt: lúc rời trang (`pageswap`) ghi thứ tự mục vào `sessionStorage`, lúc mở trang (`pagereveal`) so với `data-tt` của trang mới.
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
-- `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
+- `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu nhập mã trên trang báo 401 (cách làm ở mục 13).
 - `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
 
 ## 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn)
@@ -160,3 +160,19 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Ô chọn tháng của sao tháng nằm trong biểu mẫu (bước 4, tấm Huyền Không), phía trên bàn phi tinh, vì tháng là một ô gửi lên máy chủ.
 - Thuật ngữ nhiều chữ có trong từ điển (nhóm Phong thủy được ưu tiên) được gạch chấm ngay ở máy chủ, lần xuất hiện đầu trong mỗi đoạn. Bản cũ làm việc này ở trình duyệt.
 - Dưới 560 px, cụm nút chọn tấm xuống dòng thay vì cuộn ngang để thấy đủ các tấm.
+
+## 13. Ghi chú khi làm R4f
+
+Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiểm:
+
+- Bát Tự trên Lá số: sinh 23:00–23:59 và chọn "tính sang ngày hôm sau" thì trụ ngày trước đây lệch một ngày, vì đoạn gửi cho Bát Tự ngày Tử Vi đã cộng (`solar_date_used`) kèm quy tắc giờ Tý muộn. Nay đoạn gửi ngày dương thật (trừ lại một ngày khi `late_zi_applied`), nên tứ trụ khớp `/api/bat-tu` với cùng ngày giờ sinh. Test so hai ca: 29/02/2000 23:59 dương lịch (ngày Mậu Ngọ, giờ Nhâm Tý) và 15/8/1995 23:15 âm lịch. `POST /api/xuat-md` (tải .md) vẫn tính như `web/server.py` nên còn lệch ở ca này; sửa ở đó phải sửa cùng bản Python.
+- Mã truy cập không có JavaScript: trang báo 401 có biểu mẫu nhập mã `POST` về đúng `/phan/<ten>`, mang lại các ô vừa gửi dưới dạng ô ẩn và ô `ma`. Gõ mã xong là có kết quả, mã không vào URL. Cách này thay cho việc thêm ô `ma` vào mọi biểu mẫu của các trang: ô chỉ hiện khi máy chủ cần mã, không phải sửa từng trang. Có JavaScript thì `core.js` giữ mã ở `qm-ma` rồi gửi lại biểu mẫu cũ; khóa cũ `khk.token` của `web/static` được chép sang một lần.
+- Trang và đoạn `/phan/*` nén lúc gửi theo `Accept-Encoding`: brotli mức 5 hoặc gzip mức 6, thân từ 1 KB, kèm `Vary: Accept-Encoding`; `ETag` có hậu tố theo mã hóa như tài sản. Kết quả Chọn ngày một năm khoảng 920 KB còn khoảng 23 KB (brotli), thời gian trả khoảng 10 ms. `flate2` và `brotli` chuyển từ phụ thuộc lúc build sang phụ thuộc thường của `khk-web`, không thêm thư viện mới.
+- Lỗi của phép tính trả 422 như `/api/*` và không vào bộ đệm kết quả: `/phan/la-so` (năm ngoài lịch đã kiểm, ví dụ 01/01/1950), `/phan/phong-thuy` (vẫn trả đủ các phần, lời báo nằm ở phần có lỗi; năm sinh mà Bát Trạch không nhận nay có lời báo ở bước 1), `/phan/phong-thuy-thuoc`, `/phan/so`. Kiểu `Doan` (HTML và mã trạng thái) thay `String` làm kết quả của `Phan::tinh`. `/phan/so` không đi qua bộ đệm, như `van-menh` của `/api`.
+- Ở `KHK_GIAO_DIEN=moi`: đường dẫn trang có `/` cuối chuyển 308 sang đường dẫn chuẩn; `GET /phan/<ten>` chuyển 303 về trang của màn; trang không có, lỗi 429 và 503 khi trình duyệt xin HTML là trang báo lỗi trong khung chung (`khung::trang_loi`, không mục nào sáng). `/api/*` giữ JSON. Chế độ `cu` không đổi.
+- Trình đọc màn hình: bỏ `aria-live` trên các vùng kết quả lớn; `core.js` ghi "Đã có kết quả." hoặc lời báo lỗi vào dòng trạng thái ẩn `#qm-tt` (`role="status"`) của khung trang.
+- Lịch dưới 520 px: hai nút tháng trước, tháng sau và các liên kết ở hàng trên, ô tháng, năm và nút Xem ở hàng dưới; kiểm ở 390 và 360 px, không còn nút đè nhau. Liên kết `rel="prev"` trượt sang trái, `rel="next"` sang phải (`boot.js`).
+- Lá số Tử Vi trên điện thoại: chữ nhỏ nhất trong ô từ 10,5 px (trừ chỉ số `sup`); ô ngoài tam phương tứ chính đổi từ mờ 0,72 sang mờ 0,9 cùng nền trong hơn và sao chính màu phụ; màu Hóa Lộc, Hóa Khoa đậm hơn. Ở 390 px, chữ trong lưới đạt 4,5:1 ở cả sáng và tối (đo bằng màu tính ra).
+- Vùng chạm tối thiểu 40 px: nút thẻ `.sub`, Nam/Nữ của Phong thủy, liên kết GitHub ở Về QMystic; tên QMystic ở thanh trên cao 44 px.
+- Trang chủ từ 1024 px: số ngày và vòng giờ nhỏ lại để thứ và tháng không xuống dòng; "ngày Mậu Thìn", năm can chi không tách đôi. Quầng sáng `.emblem::before` dừng cùng huy hiệu khi cuộn khỏi màn.
+- Tương phản ở chế độ sáng: "Đang trích" trên Về QMystic đậm hơn; số đếm trong nút lọc của Từ điển và Về QMystic bỏ độ mờ 0,7, theo màu chữ của nút. Cả hai nay trên 4,5:1.

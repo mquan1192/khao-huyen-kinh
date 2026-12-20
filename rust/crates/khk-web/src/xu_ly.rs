@@ -658,7 +658,17 @@ impl<'a> YeuCau<'a> {
             Ok(()) if self.cfg().giao_dien == GiaoDien::Moi => self.giao_dien_get(&duong_dan).await,
             Ok(()) => self.tinh(&duong_dan),
         };
-        kq.unwrap_or_else(|e| self.loi(e))
+        // Giao diện mới: trình duyệt xin trang (không phải /api/*) thì lỗi cũng là trang HTML.
+        let trang = self.cfg().giao_dien == GiaoDien::Moi
+            && !duong_dan.starts_with("/api/")
+            && self.xin_html();
+        kq.unwrap_or_else(|e| {
+            if trang {
+                self.trang_loi(e)
+            } else {
+                self.loi(e)
+            }
+        })
     }
 
     /// `GET /api/hom-nay`: canh giờ hiện tại (giờ Việt Nam), không cần mã.
@@ -770,9 +780,7 @@ impl<'a> YeuCau<'a> {
                 .duong_dan_noi()
                 .and_then(|d| d.strip_prefix("/phan/").map(str::to_owned))
         {
-            if let Err(e) = self.gioi_han(GioiHanLoai::YeuCau) {
-                return self.loi(e.into());
-            }
+            // Giới hạn yêu cầu chung kiểm trong `phan_post`, để lỗi 429 cũng là đoạn hoặc trang HTML.
             return self.phan_post(&ten, than).await;
         }
         match self.api_post(than).await {

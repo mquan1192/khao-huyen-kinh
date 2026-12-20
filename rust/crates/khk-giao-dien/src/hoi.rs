@@ -163,7 +163,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                 });
                 h.the(
                     "div",
-                    &[("id", "ket-qua"), ("class", "ket-qua hq-kq"), ("aria-live", "polite")],
+                    &[("id", "ket-qua"), ("class", "ket-qua hq-kq")],
                     |h| {
                         if let Some(html) = ket_qua {
                             h.chen_html_khong_thoat(html);

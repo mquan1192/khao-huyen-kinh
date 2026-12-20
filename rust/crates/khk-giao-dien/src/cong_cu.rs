@@ -298,7 +298,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &DauVao<'_>, tab: &str, ket_q
                         let id = format!("kq-{}", c.ma);
                         h.the(
                             "div",
-                            &[("id", &id), ("class", "ket-qua hq-kq"), ("aria-live", "polite")],
+                            &[("id", &id), ("class", "ket-qua hq-kq")],
                             |h| {
                                 if c.ma == tab && let Some(html) = ket_qua {
                                     h.chen_html_khong_thoat(html);

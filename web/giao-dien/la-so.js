@@ -152,7 +152,7 @@
       if (luu && luuKhoa === k) return luu;
       noi("Đang soạn file…");
       const headers = { "Content-Type": "application/json", "Accept": "application/json" };
-      const ma = store.get("qm-ma");
+      const ma = window.QM.ma();
       if (ma) headers.Authorization = "Bearer " + ma;
       let r;
       try {

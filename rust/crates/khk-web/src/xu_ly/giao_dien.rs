@@ -8,6 +8,11 @@
 //!   `POST /api/*` (mã truy cập, giới hạn theo IP và trần chung, giới hạn thân, thời gian chờ, bộ đệm
 //!   kết quả). Có header `X-KHK-Phan: 1` (biểu mẫu gửi bằng `fetch`) thì trả đoạn HTML; không có
 //!   (biểu mẫu gửi thẳng, không JavaScript) thì trả cả trang của màn có đoạn đó ở chỗ kết quả.
+//!   Phép tính báo lỗi thì trả 422 như `/api/*` và không giữ trong bộ đệm.
+//! - Trang và đoạn HTML nén lúc gửi theo `Accept-Encoding` (brotli mức 5 hoặc gzip mức 6, thân từ
+//!   1 KB), kèm `Vary: Accept-Encoding`.
+//! - Đường dẫn của trang có `/` cuối: 308 sang đường dẫn chuẩn. `GET /phan/<ten>`: 303 về trang của
+//!   màn. Trang không có và lỗi (429...) khi trình duyệt xin HTML: trang báo lỗi trong khung chung.
 
 mod ngay_lich;
 
@@ -15,16 +20,16 @@ use std::sync::Arc;
 
 use axum::body::{Body, Bytes};
 use axum::response::Response;
-use khk_giao_dien::phan::{self as doan, LoaiLoi};
+use khk_giao_dien::phan as doan;
 use khk_giao_dien::trang_chu::{self, TrangChu};
-use khk_giao_dien::{BoiCanh, Man, man_cho};
+use khk_giao_dien::{BoiCanh, Man, khung, man_cho};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use serde_json::Value;
 
 use super::{ASSET_CACHE, BoDem, GioiHanLoai, US_PER_HOUR, YeuCau, chan, log, unquote};
 use crate::api::{ApiError, Loi};
 use crate::ghep::{Chay, lich_ngay, xem_ngay};
-use crate::tai_san::{self, BangTaiSan};
+use crate::tai_san::{self, BangTaiSan, MaHoa};
 use crate::tinh;
 
 mod tra_cuu;
@@ -37,6 +42,27 @@ const SAP_TOI_NGAY: i64 = 45;
 /// Một biểu mẫu đã đọc: các cặp (tên, giá trị) theo thứ tự gửi.
 pub(crate) type BieuMau = Vec<(String, String)>;
 
+/// Đoạn đã tính: HTML và mã trạng thái.
+#[derive(Debug)]
+pub(crate) struct Doan {
+    /// 200, hoặc 422 khi phép tính báo lỗi mà đoạn vẫn có phần để hiện (lời báo lỗi dựng riêng của
+    /// màn, các phần khác của Phong thủy). Chỉ đoạn 200 vào bộ đệm.
+    pub(crate) ma: u16,
+    pub(crate) html: String,
+}
+
+impl Doan {
+    /// Đoạn tính xong.
+    pub(crate) fn ok(html: String) -> Self {
+        Self { ma: 200, html }
+    }
+
+    /// Đoạn có lời báo lỗi của phép tính (422 như `/api/*`).
+    pub(crate) fn loi(html: String) -> Self {
+        Self { ma: 422, html }
+    }
+}
+
 /// Một đoạn HTML trả cho `POST /phan/<ten>`.
 #[derive(Debug)]
 pub(crate) struct Phan {
@@ -45,7 +71,7 @@ pub(crate) struct Phan {
     /// Màn chứa đoạn (trang trả về khi biểu mẫu gửi không có JavaScript).
     pub(crate) man: Man,
     /// Phép tính: biểu mẫu, bối cảnh dựng trang, ngày hiện tại (giờ Việt Nam) → đoạn HTML.
-    pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<String, Loi>,
+    pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<Doan, Loi>,
 }
 
 mod la_so;
@@ -83,7 +109,7 @@ const PHAN_THU: &[Phan] = &[Phan {
         }
         let mut h = khk_giao_dien::Html::new();
         h.the_chu("p", &[("class", "thu")], x);
-        Ok(h.xong())
+        Ok(Doan::ok(h.xong()))
     },
 }];
 #[cfg(not(test))]
@@ -149,36 +175,126 @@ fn dung_trang_chu(may: &super::May, t: Moc, goc: &str) -> Result<String, Loi> {
     ))
 }
 
+/// Lời của trang báo lỗi: 404 có lời riêng (lời của `ApiError` trùng tiêu đề); mã khác dùng lời báo.
+fn loi_trang(ma: u16, thong_bao: &str) -> String {
+    if ma == 404 {
+        "Địa chỉ này không có trên QMystic. Chọn một mục ở thanh điều hướng.".to_owned()
+    } else {
+        thanh_cau(thong_bao)
+    }
+}
+
+/// Tiêu đề trang báo lỗi theo mã trạng thái.
+fn tieu_de_loi(ma: u16) -> &'static str {
+    match ma {
+        404 => "Không có trang này",
+        429 => "Gửi quá nhiều yêu cầu",
+        503 => "Máy chủ đang bận",
+        _ => "Chưa mở được trang",
+    }
+}
+
+/// Chữ đầu viết hoa, thêm dấu chấm cuối (lời báo của `ApiError` viết thường, không chấm).
+fn thanh_cau(s: &str) -> String {
+    let mut c = s.chars();
+    let mut ra: String = c
+        .next()
+        .map_or_else(String::new, |d| d.to_uppercase().chain(c).collect());
+    if !ra.ends_with('.') {
+        ra.push('.');
+    }
+    ra
+}
+
 impl YeuCau<'_> {
     fn boi_canh(&self) -> BoiCanh<'static> {
         BoiCanh::new(&self.cfg().base_path, &BangTaiSan)
     }
 
-    /// Trang HTML: `ETag` theo nội dung, `If-None-Match` khớp thì 304.
-    fn gui_trang(&self, status: u16, html: String) -> (u16, Response) {
-        let etag = tinh::etag_cua(html.as_bytes());
-        let them = [
-            ("cache-control", "no-cache".to_owned()),
-            ("etag", etag.clone()),
+    /// Trình duyệt xin HTML (điều hướng thường, không phải `fetch` lấy JSON).
+    pub(super) fn xin_html(&self) -> bool {
+        self.header("accept")
+            .is_some_and(|a| a.to_ascii_lowercase().contains("text/html"))
+    }
+
+    /// Gửi HTML dựng lúc chạy: nén theo `Accept-Encoding`, `Vary: Accept-Encoding`. `etag` (của bản
+    /// gốc) có thì thêm hậu tố theo mã hóa như tài sản, và `If-None-Match` khớp bản nào cũng trả 304.
+    fn gui_html(
+        &self,
+        status: u16,
+        html: String,
+        cache: &'static str,
+        etag: Option<String>,
+    ) -> (u16, Response) {
+        let ma = tai_san::chon_dong(self.header("accept-encoding").as_deref(), html.len());
+        let mut them = vec![
+            ("cache-control", cache.to_owned()),
+            ("vary", "Accept-Encoding".to_owned()),
         ];
-        if status == 200 && tinh::etag_khop(self.header("if-none-match").as_deref(), &etag) {
-            return (304, self.khong_doi(&them));
+        if let Some(etag) = etag {
+            let goc = etag.trim_matches('"');
+            let the = |m: MaHoa| format!("\"{goc}{}\"", m.hau_to());
+            let inm = self.header("if-none-match");
+            them.push(("etag", the(ma)));
+            if status == 200
+                && [MaHoa::Goc, MaHoa::Gzip, MaHoa::Brotli]
+                    .into_iter()
+                    .any(|m| tinh::etag_khop(inm.as_deref(), &the(m)))
+            {
+                return (304, self.khong_doi(&them));
+            }
+        }
+        let (ma, than) = tai_san::nen(ma, html.into_bytes());
+        if let Some(enc) = ma.ten() {
+            them.push(("content-encoding", enc.to_owned()));
         }
         (
             status,
-            self.gui(status, Bytes::from(html), HTML_CTYPE, &them),
+            self.gui(status, Bytes::from(than), HTML_CTYPE, &them),
         )
     }
 
-    /// Đoạn HTML cho `fetch`: không giữ ở trình duyệt.
+    /// Trang HTML: `ETag` theo nội dung, `If-None-Match` khớp thì 304.
+    fn gui_trang(&self, status: u16, html: String) -> (u16, Response) {
+        let etag = tinh::etag_cua(html.as_bytes());
+        self.gui_html(status, html, "no-cache", Some(etag))
+    }
+
+    /// Đoạn HTML cho `fetch` và trang có kết quả: không giữ ở trình duyệt.
     fn gui_doan(&self, status: u16, html: String) -> (u16, Response) {
+        self.gui_html(status, html, "no-store", None)
+    }
+
+    /// Trang báo lỗi (404, 429...) cho trình duyệt xin HTML ở giao diện mới.
+    pub(super) fn trang_loi(&self, e: Loi) -> (u16, Response) {
+        let (status, thong_bao) = match e {
+            Loi::Api(a) => (a.status, a.message),
+            Loi::NoiBo(ten) => {
+                log(&format!("ERROR {} {} {ten}", self.method, self.duong_dan));
+                (500, "máy chủ gặp lỗi, thử lại sau".to_owned())
+            }
+        };
+        let html = khung::trang_loi(
+            &self.boi_canh(),
+            tieu_de_loi(status),
+            &loi_trang(status, &thong_bao),
+        );
+        self.gui_doan(status, html)
+    }
+
+    /// Chuyển hướng tới `duong_dan` (đã bỏ tiền tố), giữ query string.
+    fn chuyen(&self, status: u16, duong_dan: &str) -> (u16, Response) {
+        let mut loc = self.boi_canh().lien_ket(duong_dan);
+        if !self.query.is_empty() {
+            loc = format!("{loc}?{}", self.query);
+        }
         (
             status,
             self.gui(
                 status,
-                Bytes::from(html),
-                HTML_CTYPE,
-                &[("cache-control", "no-store".to_owned())],
+                Bytes::new(),
+                "text/plain; charset=utf-8",
+                &[("location", loc)],
             ),
         )
     }
@@ -189,7 +305,21 @@ impl YeuCau<'_> {
         if let Some(ten) = duong_dan.strip_prefix("/a/") {
             return self.tai_san(ten).ok_or_else(khong_co);
         }
-        let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
+        let Some(man) = Man::tu_duong_dan(duong_dan) else {
+            // `/la-so/` → `/la-so` (308 giữ phương thức); `/` cuối của Trang chủ đã là đường dẫn chuẩn.
+            if let Some(m) = duong_dan
+                .strip_suffix('/')
+                .filter(|d| d.len() > 1)
+                .and_then(Man::tu_duong_dan)
+            {
+                return Ok(self.chuyen(308, m.duong_dan()));
+            }
+            // Địa chỉ của kết quả vừa gửi không có JavaScript (tải lại, quay lại): về trang của màn.
+            if let Some(p) = duong_dan.strip_prefix("/phan/").and_then(tim_phan) {
+                return Ok(self.chuyen(303, p.man.duong_dan()));
+            }
+            return Err(khong_co());
+        };
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
             Man::PhongThuy => phong_thuy::trang(&self.boi_canh(), self.hom_nay().nam, None)?,
@@ -246,35 +376,39 @@ impl YeuCau<'_> {
         Some((200, self.gui(200, Bytes::from_static(than), &ctype, &them)))
     }
 
-    /// `POST /phan/<ten>` (đã qua giới hạn yêu cầu chung).
+    /// `POST /phan/<ten>`.
     pub(super) async fn phan_post(&mut self, ten: &str, than: Body) -> (u16, Response) {
         let la_doan = self.header("x-khk-phan").as_deref() == Some("1");
         let man = tim_phan(ten).map(|p| p.man);
-        let (status, html) = match self.phan_tinh(ten, than).await {
-            Ok(html) => (200, html),
+        // Biểu mẫu vừa gửi, giữ lại khi thiếu mã để ô nhập mã gửi lại đủ các ô (không có JS).
+        let mut giu: Option<BieuMau> = None;
+        let mut thong_bao_loi = None;
+        let (status, html) = match self.phan_tinh(ten, than, &mut giu).await {
+            Ok(Doan { ma, html }) => (ma, html),
             Err(e) => {
-                let (status, thong_bao, loai) = match e {
-                    Loi::Api(a) => {
-                        let loai = if a.status == 401 {
-                            LoaiLoi::CanMa
-                        } else {
-                            LoaiLoi::Thuong
-                        };
-                        (a.status, a.message, loai)
-                    }
+                let (status, thong_bao) = match e {
+                    Loi::Api(a) => (a.status, a.message),
                     Loi::NoiBo(ten_loi) => {
                         log(&format!(
                             "ERROR {} {} {ten_loi}",
                             self.method, self.duong_dan
                         ));
-                        (
-                            500,
-                            "máy chủ gặp lỗi, thử lại sau".to_owned(),
-                            LoaiLoi::Thuong,
-                        )
+                        (500, "máy chủ gặp lỗi, thử lại sau".to_owned())
                     }
                 };
-                (status, doan::loi(&thong_bao, loai))
+                let html = if status == 401 {
+                    let action = self.boi_canh().lien_ket(&format!("phan/{ten}"));
+                    let o_an = if la_doan {
+                        Vec::new()
+                    } else {
+                        giu.unwrap_or_default()
+                    };
+                    doan::can_ma(&thong_bao, &action, &o_an)
+                } else {
+                    doan::loi(&thong_bao)
+                };
+                thong_bao_loi = Some(thong_bao);
+                (status, html)
             }
         };
         match man {
@@ -283,21 +417,29 @@ impl YeuCau<'_> {
                 let trang = ngay_lich::trang_voi_ket_qua(&bc, m, &html, self.hom_nay().nam)
                     .or_else(|| self.trang_tra_cuu(m, ten, Some(&html)))
                     .unwrap_or_else(|| self.trang_man(m, Some(&html)));
-                (
-                    status,
-                    self.gui(
-                        status,
-                        Bytes::from(trang),
-                        HTML_CTYPE,
-                        &[("cache-control", "no-store".to_owned())],
-                    ),
-                )
+                self.gui_doan(status, trang)
+            }
+            // Tên lạ, gửi không có JS: trang báo lỗi thay vì một đoạn rời.
+            None if !la_doan && self.xin_html() => {
+                let thong_bao = thong_bao_loi.unwrap_or_default();
+                let html = khung::trang_loi(
+                    &self.boi_canh(),
+                    tieu_de_loi(status),
+                    &loi_trang(status, &thong_bao),
+                );
+                self.gui_doan(status, html)
             }
             _ => self.gui_doan(status, html),
         }
     }
 
-    async fn phan_tinh(&mut self, ten: &str, than: Body) -> Result<String, Loi> {
+    async fn phan_tinh(
+        &mut self,
+        ten: &str,
+        than: Body,
+        giu: &mut Option<BieuMau>,
+    ) -> Result<Doan, Loi> {
+        self.gioi_han(GioiHanLoai::YeuCau)?;
         let phan = tim_phan(ten)
             .ok_or_else(|| ApiError::new(404, "NOT_FOUND", "không có đường dẫn này"))?;
         let raw = self
@@ -320,6 +462,7 @@ impl YeuCau<'_> {
             ma
         };
         if !self.duoc_phep_ma(&ma)? {
+            *giu = Some(bieu_mau);
             return Err(ApiError::new(401, "UNAUTHORIZED", "cần mã truy cập").into());
         }
         self.gioi_han(GioiHanLoai::PhepTinh)?;
@@ -338,7 +481,7 @@ impl YeuCau<'_> {
         if let Some(k) = &khoa
             && let Some((200, than)) = may.bo_dem.lay(k, may.now())
         {
-            return Ok(String::from_utf8_lossy(&than).into_owned());
+            return Ok(Doan::ok(String::from_utf8_lossy(&than).into_owned()));
         }
         if !may.gioi_han_chung.cho("*", may.now()) {
             Self::bao_an_ninh("RATE_LIMIT_GLOBAL", &self.ip());
@@ -346,16 +489,20 @@ impl YeuCau<'_> {
         }
         let goc = self.cfg().base_path.clone();
         let tinh = phan.tinh;
-        let html = self
+        let doan = self
             .tinh_gioi_han(move || {
                 let bc = BoiCanh::new(&goc, &BangTaiSan);
                 tinh(&bieu_mau, &bc, hom_nay)
             })
             .await?;
-        if let Some(k) = &khoa {
-            may.bo_dem.dat(k, 200, Bytes::from(html.clone()), may.now());
+        // Chỉ giữ kết quả tính xong; đoạn có lời báo lỗi (422) tính lại mỗi lần như `/api/*`.
+        if let Some(k) = &khoa
+            && doan.ma == 200
+        {
+            may.bo_dem
+                .dat(k, 200, Bytes::from(doan.html.clone()), may.now());
         }
-        Ok(html)
+        Ok(doan)
     }
 }
 

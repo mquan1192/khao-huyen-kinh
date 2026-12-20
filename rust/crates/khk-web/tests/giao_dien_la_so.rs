@@ -3,6 +3,9 @@
 //! - `POST /phan/la-so` với vài bộ nhập cố định (dương lịch, âm lịch tháng nhuận, giờ Tý muộn) cho đúng
 //!   các trường chính của `/api/tu-vi` và `/api/bat-tu` cùng dữ liệu;
 //! - `POST /phan/so` cho đủ các mục của `/api/van-menh?format=md`;
+//! - sinh 23:00–23:59 tính sang hôm sau: tứ trụ của đoạn khớp `/api/bat-tu` với ngày giờ sinh thật
+//!   (dương lịch và âm lịch);
+//! - lỗi của phép tính (năm ngoài lịch đã kiểm) trả 422 như `/api/tu-vi`, không giữ trong bộ đệm;
 //! - nhập sai trả 422 và lời dễ đọc; không có JS thì nhận cả trang; không mã nội tuyến; mọi thuật ngữ
 //!   có gạch chấm có trong từ điển; dữ liệu sinh không nằm trong URL.
 
@@ -231,10 +234,15 @@ fn khop_bat_tu(html: &str, bt: &Value) {
             &format!("<span class=\"vi\">{}</span>", s(&tr["vi"])),
             k,
         );
-        co(
-            html,
-            &format!("<span class=\"na\">{}</span>", s(&tr["nap_am"]["vi"])),
-            k,
+        // Nạp âm có thể mang `title` (cách đọc chữ Hán khác).
+        let na = s(&tr["nap_am"]["vi"]);
+        assert!(
+            html.match_indices("<span class=\"na\"").any(|(i, _)| {
+                let x = &html[i..];
+                x.find('>')
+                    .is_some_and(|j| x[j + 1..].starts_with(&format!("{na}</span>")))
+            }),
+            "{k}: thiếu nạp âm {na:?}"
         );
         co(html, &format!("data-h=\"{}\"", s(&tr["stem"])), k);
         co(html, &format!("data-h=\"{}\"", s(&tr["branch"])), k);
@@ -305,8 +313,18 @@ async fn la_so_khop_api() {
         let tv = api(port, "/api/tu-vi", &tv_vao).await;
         assert_eq!(tv["ok"], json!(true), "{tv}");
         khop_tu_vi(&html, &tv);
+        // Bát Tự nhận ngày giờ sinh thật theo dương lịch (bộ giờ Tý muộn ở đây là dương lịch).
+        let ngay_that = if muon.is_some() {
+            s(&tv_vao["birth_time"]).to_owned()
+        } else {
+            format!(
+                "{} {}",
+                s(&tv["calendar"]["solar_date_used"]),
+                &s(&tv_vao["birth_time"])[11..]
+            )
+        };
         let mut bt_vao = json!({"sex": tv_vao["gender"], "query_year": 2026, "utc_offset": 7,
-            "birth_time": format!("{} {}", s(&tv["calendar"]["solar_date_used"]), &s(&tv_vao["birth_time"])[11..])});
+            "birth_time": ngay_that});
         if let Some(m) = muon {
             bt_vao["late_zi_rule"] = json!(m);
         }
@@ -405,7 +423,7 @@ async fn nhap_sai_va_khong_js() {
     assert!(html.starts_with("<!doctype html>"));
     co(
         &html,
-        "<div id=\"ket-qua\" class=\"ket-qua\" aria-live=\"polite\"><div class=\"ls-kq\">",
+        "<div id=\"ket-qua\" class=\"ket-qua\"><div class=\"ls-kq\">",
         "trang",
     );
     co(
@@ -422,8 +440,105 @@ async fn nhap_sai_va_khong_js() {
     co(&trang, "<select name=\"late\">", "GET");
     co(
         &trang,
-        "<div id=\"ket-qua\" class=\"ket-qua\" aria-live=\"polite\"></div>",
+        "<div id=\"ket-qua\" class=\"ket-qua\"></div>",
         "GET",
     );
     thuat_ngu_co_trong_tu_dien(&trang);
+}
+
+/// Bốn trụ (`Can Chi` tiếng Việt) theo thứ tự năm, tháng, ngày, giờ trong đoạn.
+fn tru(html: &str) -> Vec<String> {
+    ["year", "month", "day", "hour"]
+        .iter()
+        .map(|k| {
+            let dau = html
+                .find(&format!("<div class=\"pillar {k}\">"))
+                .unwrap_or_else(|| panic!("thiếu trụ {k}"));
+            let x = &html[dau..];
+            let mau = "<span class=\"vi\">";
+            let i = x.find(mau).expect("tên trụ") + mau.len();
+            x[i..i + x[i..].find('<').expect("hết tên")].to_owned()
+        })
+        .collect()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn bat_tu_gio_ty_muon_khop_api() {
+    let port = mo();
+    // (biểu mẫu, dữ liệu Tử Vi để tìm ngày dương thật, giới tính)
+    let bo = [
+        (
+            "cal=solar&d=29&m=2&y=2000&t=23%3A59&g=n%E1%BB%AF&late=next_day&qy=2026",
+            nhap_tu_vi("solar", "2000-02-29 23:59", "nữ"),
+        ),
+        (
+            "cal=lunar&d=15&m=8&y=1995&t=23%3A15&g=nam&late=next_day&qy=2026",
+            json!({"gender": "nam", "query_year": 2026, "utc_offset": 7, "calendar_type": "lunar",
+                "birth_time": "1995-08-15 23:15", "is_leap_month": false,
+                "secondary_aux_profiles": true, "vn_stars": true}),
+        ),
+    ];
+    for (bm, mut tv_vao) in bo {
+        let (ma, html) = phan(port, "la-so", bm).await;
+        assert_eq!(ma, 200, "{bm}: {html}");
+        // Ngày dương thật: Tử Vi giữ ngày cũ thì `solar_date_used` là ngày sinh thật.
+        tv_vao["late_zi_rule"] = json!("same_day");
+        let tv = api(port, "/api/tu-vi", &tv_vao).await;
+        assert_eq!(tv["calendar"]["late_zi_applied"], json!(false));
+        let gio = &s(&tv_vao["birth_time"])[11..];
+        let that = format!("{} {gio}", s(&tv["calendar"]["solar_date_used"]));
+        let bt = api(
+            port,
+            "/api/bat-tu",
+            &json!({"sex": tv_vao["gender"], "query_year": 2026, "utc_offset": 7,
+                "birth_time": that, "late_zi_rule": "next_day"}),
+        )
+        .await;
+        khop_bat_tu(&html, &bt);
+        let mong: Vec<String> = ["year", "month", "day", "hour"]
+            .iter()
+            .map(|k| s(&bt["pillars"][*k]["vi"]).to_owned())
+            .collect();
+        assert_eq!(tru(&html), mong, "{bm}");
+    }
+    // Ca trong báo cáo rà soát: 29/02/2000 23:59, nữ, tính sang hôm sau.
+    let (_, html) = phan(
+        port,
+        "la-so",
+        "cal=solar&d=29&m=2&y=2000&t=23%3A59&g=n%E1%BB%AF&late=next_day&qy=2026",
+    )
+    .await;
+    let t = tru(&html);
+    assert_eq!((t[2].as_str(), t[3].as_str()), ("Mậu Ngọ", "Nhâm Tý"));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn loi_phep_tinh_tra_422() {
+    let port = mo();
+    let vao = nhap_tu_vi("solar", "1950-01-01 08:00", "nam");
+    let (ma, _, than) = gui(
+        port,
+        "POST /api/tu-vi",
+        &[("Content-Type", "application/json")],
+        &vao.to_string(),
+    )
+    .await;
+    assert_eq!(ma, 422, "{than}");
+    let api_loi: Value = serde_json::from_str(&than).expect("JSON");
+    assert_eq!(
+        api_loi["error"]["code"],
+        json!("CALENDAR_HISTORICAL_BLOCKED")
+    );
+    for bm in [
+        "cal=solar&d=1&m=1&y=1950&t=08%3A00&g=nam&qy=2026",
+        "cal=lunar&d=1&m=1&y=1901&t=23%3A10&g=nam&late=next_day&qy=2026",
+    ] {
+        // Hai lần: lần sau cũng 422 (đoạn lỗi không vào bộ đệm).
+        for _ in 0..2 {
+            let (ma, html) = phan(port, "la-so", bm).await;
+            assert_eq!(ma, 422, "{bm}: {html}");
+            co(&html, "class=\"loi", bm);
+            assert!(!html.contains("class=\"ls-kq\""), "{bm}");
+        }
+    }
 }
