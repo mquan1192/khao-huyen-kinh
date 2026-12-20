@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `28b311a1528f` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `159a39415d77` · State: current
 
 ## README (`README.md`)
 
@@ -109,6 +109,7 @@
 - 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:81`)
 - 6. Kiểm (`docs/rust/GIAO_DIEN.md:96`)
 - 7. Chia việc (`docs/rust/GIAO_DIEN.md:104`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:117`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 
@@ -138,9 +139,9 @@
 
 ## Tiến độ chuyển KHK sang Rust (`docs/rust/TRANG_THAI.md`)
 
-- Số đo (`docs/rust/TRANG_THAI.md:24`)
-- Cách chạy (`docs/rust/TRANG_THAI.md:41`)
-- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:53`)
+- Số đo (`docs/rust/TRANG_THAI.md:27`)
+- Cách chạy (`docs/rust/TRANG_THAI.md:44`)
+- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:56`)
 
 ## Kiểm trước khi merge
 
