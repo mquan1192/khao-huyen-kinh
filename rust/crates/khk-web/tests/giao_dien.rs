@@ -668,3 +668,24 @@ async fn ma_truy_cap_khong_js() {
     assert!(doan.contains("method=\"post\" action=\"/khk/phan/la-so\""));
     assert!(!doan.contains("type=\"hidden\""));
 }
+
+/// Hợp đồng trang của LXC web: `GET /healthz` trả 200 ở gốc `/` (cả hai giao diện), không tính
+/// vào giới hạn yêu cầu; có `KHK_BASE_PATH` thì nằm dưới tiền tố như mọi đường dẫn khác.
+#[tokio::test(flavor = "multi_thread")]
+async fn healthz_o_goc_khong_tinh_gioi_han() {
+    for gd in ["moi", "cu"] {
+        let port = mo(&[("KHK_GIAO_DIEN", gd), ("KHK_RATE_PER_MIN", "1")]);
+        for _ in 0..5 {
+            let (ma, dau, than) = get(port, "/healthz", &[]).await;
+            assert_eq!(ma, 200, "{gd}");
+            assert_eq!(than, b"ok\n", "{gd}");
+            assert!(dau.contains("cache-control: no-store"), "{gd}: {dau}");
+            assert!(
+                dau.contains("x-content-type-options: nosniff"),
+                "{gd}: {dau}"
+            );
+        }
+    }
+    let port = mo(&[("KHK_BASE_PATH", "/khk")]);
+    assert_eq!(get(port, "/khk/healthz", &[]).await.0, 200);
+}
