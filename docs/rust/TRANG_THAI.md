@@ -19,7 +19,10 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R3 | Máy chủ `khk-web` (axum, mọi đường dẫn của `web/server.py`, phòng vệ, bộ đệm) | Xong | `golden_web.py`, 7 hồ sơ: 2.068 yêu cầu, 2.044 khớp, 24 khác biệt đã biết (KHAC_BIET mục 18–27) | #163 |
 | R4 | Mockup: 3 hướng A, B, C; anh chọn C + trời sao A (bản D), góp ý rồi duyệt mẫu D2 ngày 20/12/2026 | Xong | Đặc tả `docs/rust/GIAO_DIEN.md` theo D2 | |
 | R4a | Nền giao diện mới (crate `khk-giao-dien`, tài sản băm tên nén sẵn, `KHK_GIAO_DIEN`, `/phan/*`, công cụ đo và chụp) và Trang chủ đầy đủ | Xong | Trang chủ: HTML 7,2 KB, JS 12,8 KB, CSS 10,7 KB (gzip), 3 lớp kính; golden_web chế độ `cu` vẫn khớp | #165 |
-| R4b–e | Lá số; Chọn ngày, Lịch, Văn khấn; Phong thủy; Từ điển, Hỏi một việc, Công cụ khác, Về QMystic | Chưa | | |
+| R4b | Lá số | Đang làm | | |
+| R4c | Chọn ngày, Lịch, Văn khấn | Xong | Ngân sách gzip HTML/JS/CSS: Chọn ngày 7,2/15,4/9,6 KB, Lịch 13,4/12,5/9,6 KB, Văn khấn 4,0/13,9/7,4 KB. Ghi chú: GIAO_DIEN.md § 9 | #166 |
+| R4d | Phong thủy | Đang làm | | |
+| R4e | Từ điển, Hỏi một việc, Công cụ khác, Về QMystic | Xong | Ngân sách gzip HTML/JS/CSS: Từ điển 33,6/12,8/6,5 KB, Hỏi 4,1/15,1/8,2 KB, Công cụ 7,8/15,1/8,2 KB, Về 16,7/12,1/6,9 KB. Ghi chú: GIAO_DIEN.md § 10 | #166 |
 | R4f | Rà soát độc lập, đổi mặc định sang `moi` | Chưa | | |
 | R5 | Pipeline phát hành: build musl tĩnh, nhúng `web/static`, ký minisign, R2, script cài và quay về bản trước (`docs/rust/PHAT_HANH.md`) | Xong | `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ chạy trên bản musl: khớp như bản glibc | #164 |
 | R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |

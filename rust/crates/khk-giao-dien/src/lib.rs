@@ -10,10 +10,13 @@
 //! - [`man_cho`]: khung chờ của các trang chưa dựng.
 //! - [`phan`]: đoạn HTML trả cho `POST /phan/<ten>` (thông báo lỗi, khung chèn kết quả).
 
+pub mod chon_ngay;
 pub mod cong_cu;
+mod dung_chung;
 pub mod hoi;
 pub mod html;
 pub mod khung;
+pub mod lich;
 pub mod man_cho;
 pub mod ngay;
 pub mod phan;
@@ -25,6 +28,7 @@ pub mod bieu_mau;
 mod huong_dan;
 pub mod que;
 pub mod tam_thuc;
+pub mod van_khan;
 
 pub use html::Html;
 pub use khung::{BoiCanh, Man, TaiSan};

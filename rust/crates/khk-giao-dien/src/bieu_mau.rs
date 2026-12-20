@@ -374,6 +374,19 @@ pub fn viet_hoa(s: &str) -> String {
     })
 }
 
+/// Ô chờ kết quả khi chưa tính: trên màn rộng cột phải không để trống; dưới 1024 px ẩn (xem `tra-cuu.css`).
+/// `core.js` thay cả nội dung ô kết quả nên ô chờ tự mất khi có kết quả.
+pub(crate) fn kq_cho(h: &mut Html, ma_icon: &str) {
+    h.the("div", &[("class", "wg kq-cho")], |h| {
+        crate::khung::bieu_tuong(h, ma_icon);
+        h.the_chu(
+            "p",
+            &[("class", "mu")],
+            "Kết quả hiện ở đây sau khi bấm Tính.",
+        );
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::{Kieu, Truong, bieu_mau, chu_ghi_chu, loi_than_thien};
@@ -424,13 +437,4 @@ mod tests {
         assert!(s.contains("data-vi-du=\"{&quot;question&quot;:&quot;&lt;x&gt;&quot;}\""));
         assert!(!s.contains("style="));
     }
-}
-
-/// Ô chờ kết quả khi chưa tính: trên màn rộng cột phải không để trống; dưới 1024 px ẩn (xem `tra-cuu.css`).
-/// `core.js` thay cả nội dung ô kết quả nên ô chờ tự mất khi có kết quả.
-pub(crate) fn kq_cho(h: &mut Html, ma_icon: &str) {
-    h.the("div", &[("class", "wg kq-cho")], |h| {
-        crate::khung::bieu_tuong(h, ma_icon);
-        h.the_chu("p", &[("class", "mu")], "Kết quả hiện ở đây sau khi bấm Tính.");
-    });
 }

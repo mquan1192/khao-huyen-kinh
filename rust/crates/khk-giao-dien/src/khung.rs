@@ -218,6 +218,8 @@ impl Man {
             Self::TuDien => "css/tu-dien.css",
             Self::Hoi | Self::CongCu => "css/tra-cuu.css",
             Self::Ve => "css/ve.css",
+            Self::ChonNgay | Self::Lich => "css/lich.css",
+            Self::VanKhan => "css/van-khan.css",
             _ => "css/man.css",
         }
     }
@@ -229,6 +231,9 @@ impl Man {
             Self::TuDien => Some("tu-dien.js"),
             Self::Hoi | Self::CongCu => Some("tra-cuu.js"),
             Self::Ve => Some("ve.js"),
+            Self::ChonNgay => Some("chon-ngay.js"),
+            Self::Lich => Some("lich.js"),
+            Self::VanKhan => Some("van-khan.js"),
             _ => None,
         }
     }
