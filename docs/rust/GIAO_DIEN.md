@@ -56,7 +56,7 @@ Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080 
 
 ### 3.3. Bật giao diện mới
 
-Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc định là `moi`; `KHK_GIAO_DIEN=cu` phục vụ giao diện `web/static` như cũ. `rust/tools/golden_web.py` tự đặt `cu` cho máy chủ Rust để vẫn so khớp với `web/server.py`. Ở chế độ `moi`, đường dẫn tệp cũ (`/index.html`, `/app.js`...) trả 404, `/api/*` giữ nguyên. `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang mới: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
+Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc định là `moi`; `KHK_GIAO_DIEN=cu` phục vụ giao diện `web/static` như cũ. `rust/tools/golden_web.py` tự đặt `cu` cho máy chủ Rust để vẫn so khớp với `web/server.py`. Ở chế độ `moi`, `/index.html` chuyển 308 về Trang chủ mới; các tệp khác của `web/static` vẫn phục vụ như ở `cu`, vì dashboard qhome.cloud dùng `/assets/*` (font, logo, có CORS) và thẻ nhúng `/hom-nay.html`. `/api/*` giữ nguyên. `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang mới: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
 
 ### 3.4. Bảo mật
 

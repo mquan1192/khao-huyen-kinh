@@ -181,16 +181,31 @@ async fn du_trang_moi() {
     assert!(tc.contains("class=\"tile fx-spot\""));
     assert_eq!(tc.matches("class=\"tile fx-spot\"").count(), 6);
     assert!(tc.contains("Trong ngày"));
-    for cu in [
-        "/index.html",
+    // Tệp của web/static vẫn phục vụ (dashboard qhome.cloud dùng /assets/*, thẻ nhúng /hom-nay.html);
+    // /index.html chuyển về Trang chủ mới.
+    for tep in [
         "/app.js",
         "/hom-nay.html",
         "/glossary-data.js",
+        "/assets/brand/pwa-192.png",
+    ] {
+        assert_eq!(get(port, tep, &[]).await.0, 200, "{tep}");
+    }
+    let (ma, dau, _) = get(port, "/index.html", &[]).await;
+    assert_eq!(ma, 308);
+    assert!(
+        dau.contains("location: /\r\n") || dau.contains("location: /\n"),
+        "{dau}"
+    );
+    let (_, dau, _) = get(port, "/assets/brand/pwa-192.png", &[]).await;
+    assert!(dau.contains("access-control-allow-origin: *"));
+    for khong in [
         "/nha-cua",
         "/tra-cuu",
         "/a/khong-co.0123456789.css",
+        "/../server.py",
     ] {
-        assert_eq!(get(port, cu, &[]).await.0, 404, "{cu}");
+        assert_eq!(get(port, khong, &[]).await.0, 404, "{khong}");
     }
     let (ma, _, than) = get(port, "/api/health", &[]).await;
     assert_eq!(ma, 200);

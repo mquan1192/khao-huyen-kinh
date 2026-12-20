@@ -22,7 +22,7 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
-| `docs/rust/GIAO_DIEN.md` | 23912 | `025b540bc86f` | `modules/tai-lieu.md` | current |
+| `docs/rust/GIAO_DIEN.md` | 24066 | `fd33f13f3cd1` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 9903 | `80db2d76372b` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 10883 | `0fb77167dd2c` | `modules/tai-lieu.md` | current |
