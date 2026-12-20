@@ -167,6 +167,8 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                     |h| {
                         if let Some(html) = ket_qua {
                             h.chen_html_khong_thoat(html);
+                        } else {
+                            crate::bieu_mau::kq_cho(h, "i-hoi");
                         }
                     },
                 );
