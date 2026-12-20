@@ -26,6 +26,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R4f | Rà soát độc lập (ngữ cảnh mới), sửa theo rà soát, đổi mặc định sang `moi` | Xong | Rà soát: 0 lỗi chặn, 6 điểm nên sửa, 10 điểm nhỏ, đã sửa hết (GIAO_DIEN.md § 13). Sửa thêm lỗi trụ ngày Bát Tự giờ Tý muộn trong `/api/xuat-md` ở cả Python và Rust; golden_web ghep 340/340 | #167 |
 | R5 | Pipeline phát hành: build musl tĩnh, nhúng `web/static`, ký minisign, R2, script cài và quay về bản trước (`docs/rust/PHAT_HANH.md`) | Xong | `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ chạy trên bản musl: khớp như bản glibc | #164 |
 | R5b | Đạt hợp đồng trang của LXC `web` (khk.qhome.cloud): `GET /healthz`, chạy ở gốc `/`, nghe 127.0.0.1:8090, `/var/lib/khk`, `/etc/qhome/sites.env` (PHAT_HANH.md § 7) | Xong | RSS 16 MB khi rảnh, đỉnh 27 MB khi 16 yêu cầu cùng lúc (136 lượt, mọi môn); đề xuất `ram_mb: 128` | |
+| R5c | Bản phát hành Rust đầu tiên `v2.0.0` (Environment `release` và 6 secret do chủ dự án đặt 20/12/2026) | Đang làm | Chỉ phát hành lên R2 `qplat-releases/khk/`, chưa deploy | |
 | R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |
 
 ## Số đo

@@ -25,8 +25,8 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/rust/GIAO_DIEN.md` | 24066 | `fd33f13f3cd1` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 10551 | `2e5188e0b5da` | `modules/tai-lieu.md` | current |
-| `docs/rust/PHAT_HANH.md` | 14360 | `2d91bd2c8a69` | `modules/tai-lieu.md` | current |
-| `docs/rust/TRANG_THAI.md` | 6726 | `c7e36b5b7840` | `modules/tai-lieu.md` | current |
+| `docs/rust/PHAT_HANH.md` | 14404 | `aa4e4190eb15` | `modules/tai-lieu.md` | current |
+| `docs/rust/TRANG_THAI.md` | 6933 | `3bcf7103bf05` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 10067 | `f0c72f023cb9` | `modules/phong-thuy.md` | current |
@@ -70,7 +70,7 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `knowledge/van_khan/nguon.yaml` | 17390 | `969c68526e46` | `modules/van-khan.md` | current |
 | `migration_tools/verify_source.py` | 2191 | `f84ee18aca71` | `modules/tai-lieu.md` | current |
 | `skills/khao-huyen-kinh/SKILL.md` | 2092 | `6625445bdcfa` | `modules/khao-huyen-kinh.md` | current |
-| `skills/khao-huyen-kinh/VERSION` | 16 | `b6698dc9b87b` | `modules/khao-huyen-kinh.md` | current |
+| `skills/khao-huyen-kinh/VERSION` | 6 | `c28fcca53637` | `modules/khao-huyen-kinh.md` | current |
 | `skills/khk-bat-tu/SKILL.md` | 3575 | `56762d065416` | `modules/khk-bat-tu.md` | current |
 | `skills/khk-bat-tu/references/boundaries.md` | 3062 | `dc31db239c9d` | `modules/khk-bat-tu.md` | current |
 | `skills/khk-bat-tu/references/intake.md` | 1240 | `0a80db62780a` | `modules/khk-bat-tu.md` | current |

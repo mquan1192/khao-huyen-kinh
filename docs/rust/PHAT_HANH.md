@@ -48,7 +48,7 @@ Khi chưa có mục 1 và 2, tag vẫn build và qua `dry-run`; `publish` dừng
 
 ## 4. Cắt một bản phát hành
 
-1. Trong một PR, đặt `skills/khao-huyen-kinh/VERSION` thành `X.Y.Z` (hiện là `1.0.0-candidate`; tag chỉ nhận ba số). Merge vào `main` khi `rust.yml` và `release.yml` đạt.
+1. Trong một PR, đặt `skills/khao-huyen-kinh/VERSION` thành `X.Y.Z` (tag chỉ nhận ba số; bản Rust đầu tiên là `2.0.0`, trước đó là `1.0.0-candidate`). Merge vào `main` khi `rust.yml` và `release.yml` đạt.
 2. Tạo tag trên commit đó của `main` và đẩy lên: `git tag vX.Y.Z <commit>`, `git push origin vX.Y.Z`.
 3. Duyệt job `publish` trong tab Actions (nếu Environment có người duyệt).
 4. Kiểm kết quả: GitHub release `vX.Y.Z` có đủ tệp; trang tóm tắt của `dry-run` liệt kê bucket giả sau khi chạy.
