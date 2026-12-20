@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khao-huyen-kinh/` · Số file: 2 · Dấu nguồn: `80fbee60f984` · State: current
+- Nguồn: `skills/khao-huyen-kinh/` · Số file: 2 · Dấu nguồn: `e31e61e27281` · State: current
 
 ## Dùng khi nào
 
