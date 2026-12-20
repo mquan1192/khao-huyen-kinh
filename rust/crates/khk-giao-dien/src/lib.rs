@@ -22,6 +22,7 @@ pub mod lich;
 pub mod man_cho;
 pub mod ngay;
 pub mod phan;
+pub mod phong_thuy;
 pub mod trang_chu;
 pub mod tu_dien;
 pub mod ve;

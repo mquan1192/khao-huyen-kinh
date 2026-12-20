@@ -49,12 +49,24 @@ pub(crate) struct Phan {
 }
 
 mod la_so;
+mod phong_thuy;
 
 /// Các đoạn của giao diện mới. R4b–R4e thêm đoạn của màn mình vào đây.
 const PHAN: &[Phan] = &[
     // R4b: Lá số.
     la_so::LA_SO,
     la_so::SO,
+    // R4d: Phong thủy.
+    Phan {
+        ten: "phong-thuy",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh(f, bc, ngay)),
+    },
+    Phan {
+        ten: "phong-thuy-thuoc",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh_thuoc(f, bc, ngay)),
+    },
 ];
 
 #[cfg(test)]
@@ -180,6 +192,7 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
+            Man::PhongThuy => phong_thuy::trang(&self.boi_canh(), self.hom_nay().nam, None)?,
             Man::ChonNgay | Man::Lich | Man::VanKhan => {
                 let (ma, html) = self.trang_ngay_lich(man).await?;
                 return Ok(self.gui_trang(ma, html));
@@ -197,6 +210,8 @@ impl YeuCau<'_> {
         let bc = self.boi_canh();
         match man {
             Man::LaSo => khk_giao_dien::la_so::trang(&bc, self.hom_nay().nam, ket_qua),
+            Man::PhongThuy => phong_thuy::trang(&bc, self.hom_nay().nam, ket_qua)
+                .unwrap_or_else(|_| man_cho::trang(&bc, man, ket_qua)),
             m => man_cho::trang(&bc, m, ket_qua),
         }
     }

@@ -221,7 +221,7 @@ impl Man {
             Self::Ve => "css/ve.css",
             Self::ChonNgay | Self::Lich => "css/lich.css",
             Self::VanKhan => "css/van-khan.css",
-            Self::PhongThuy => "css/man.css",
+            Self::PhongThuy => "css/phong-thuy.css",
         }
     }
 
@@ -236,7 +236,7 @@ impl Man {
             Self::ChonNgay => Some("chon-ngay.js"),
             Self::Lich => Some("lich.js"),
             Self::VanKhan => Some("van-khan.js"),
-            Self::PhongThuy => None,
+            Self::PhongThuy => Some("phong-thuy.js"),
         }
     }
 }

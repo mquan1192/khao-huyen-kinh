@@ -151,3 +151,12 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Thẻ "Hướng nhà" của trang Lá số bản cũ (Bát Trạch) không nằm trong ba thẻ của D2; phần này thuộc màn Phong thủy (R4d).
 - Ba chế độ Gọn, Đủ sao, Đọc từng ô đổi bằng CSS (`:has()` trên ô chọn); chế độ nhớ ở khóa `khk-laso-full` như bản cũ. Ô Mệnh được chọn sẵn ở máy chủ (`is-sel`, `data-doi`, `data-hop`) để `sky.js` vẽ tam phương tứ chính ngay khi mở.
 - `xu_ly/giao_dien.rs` có thêm `trang_man()` chọn hàm dựng trang theo `Man` (Lá số dùng `la_so::trang`, các màn khác vẫn dùng `man_cho`); R4c, R4d thêm nhánh của mình vào đây.
+
+## 12. Ghi chú khi làm R4d (Phong thủy)
+
+- Trang giữ năm bước gập và thứ tự của bản cũ. Thẻ Kết luận là tấm kính duy nhất trong `<main>`, dính bên trái từ 1080 px; hiệu ứng sáng lặp vô hạn của thẻ cũ bị bỏ vì ngân sách ở mục 5 không cho phép.
+- Biểu mẫu chính gửi `POST /phan/phong-thuy`; Thước Lỗ Ban có biểu mẫu riêng `#pt-thuoc` gửi `POST /phan/phong-thuy-thuoc`, các ô đo gắn vào nó bằng thuộc tính `form`. Đoạn trả về chia thành các phần `data-o`, `phong-thuy.js` chuyển từng phần vào chỗ của nó trong năm bước.
+- Không có JavaScript thì biểu mẫu vẫn gửi được, nhưng trang trả về không điền lại các ô đã nhập, kết quả nằm dưới biểu mẫu và chỉ xét một căn; so nhiều căn cần JavaScript.
+- Ô chọn tháng của sao tháng nằm trong biểu mẫu (bước 4, tấm Huyền Không), phía trên bàn phi tinh, vì tháng là một ô gửi lên máy chủ.
+- Thuật ngữ nhiều chữ có trong từ điển (nhóm Phong thủy được ưu tiên) được gạch chấm ngay ở máy chủ, lần xuất hiện đầu trong mỗi đoạn. Bản cũ làm việc này ở trình duyệt.
+- Dưới 560 px, cụm nút chọn tấm xuống dòng thay vì cuộn ngang để thấy đủ các tấm.

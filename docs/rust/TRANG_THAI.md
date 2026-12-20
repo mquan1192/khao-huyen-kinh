@@ -21,7 +21,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R4a | Nền giao diện mới (crate `khk-giao-dien`, tài sản băm tên nén sẵn, `KHK_GIAO_DIEN`, `/phan/*`, công cụ đo và chụp) và Trang chủ đầy đủ | Xong | Trang chủ: HTML 7,2 KB, JS 12,8 KB, CSS 10,7 KB (gzip), 3 lớp kính; golden_web chế độ `cu` vẫn khớp | #165 |
 | R4b | Lá số (Tử Vi, Bát Tự, Sổ) | Xong | Ngân sách gzip HTML/JS/CSS: 3,7/16,5/11,1 KB, 2 lớp kính; có kết quả thêm khoảng 14,3 KB. Ghi chú: GIAO_DIEN.md § 11 | #166 |
 | R4c | Chọn ngày, Lịch, Văn khấn | Xong | Ngân sách gzip HTML/JS/CSS: Chọn ngày 7,2/15,4/9,6 KB, Lịch 13,4/12,5/9,6 KB, Văn khấn 4,0/13,9/7,4 KB. Ghi chú: GIAO_DIEN.md § 9 | #166 |
-| R4d | Phong thủy | Đang làm | | |
+| R4d | Phong thủy (năm bước, Bát Trạch, Huyền Không, Thước Lỗ Ban) | Xong | Ngân sách gzip HTML/JS/CSS: 27,9/18,8/11,5 KB, 3 lớp kính; có kết quả thêm khoảng 13,5 KB. Ghi chú: GIAO_DIEN.md § 12 | #166 |
 | R4e | Từ điển, Hỏi một việc, Công cụ khác, Về QMystic | Xong | Ngân sách gzip HTML/JS/CSS: Từ điển 33,6/12,8/6,5 KB, Hỏi 4,1/15,1/8,2 KB, Công cụ 7,8/15,1/8,2 KB, Về 16,7/12,1/6,9 KB. Ghi chú: GIAO_DIEN.md § 10 | #166 |
 | R4f | Rà soát độc lập, đổi mặc định sang `moi` | Chưa | | |
 | R5 | Pipeline phát hành: build musl tĩnh, nhúng `web/static`, ký minisign, R2, script cài và quay về bản trước (`docs/rust/PHAT_HANH.md`) | Xong | `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ chạy trên bản musl: khớp như bản glibc | #164 |
