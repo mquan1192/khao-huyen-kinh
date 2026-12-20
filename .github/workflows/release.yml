@@ -136,18 +136,22 @@ jobs:
           done
           echo "no test hook strings in $WEB"
 
-      # Chạy không cần repo: web/static tạm cất đi, khk-web vẫn phục vụ đúng byte nhúng.
-      - name: Smoke (no checkout needed, GET /api/health and /)
+      # Chạy không cần repo: web/static và web/giao-dien tạm cất đi, khk-web vẫn phục vụ đúng byte nhúng.
+      # Mặc định là giao diện mới (KHK_GIAO_DIEN=moi); KHK_GIAO_DIEN=cu vẫn trả đúng web/static/index.html.
+      - name: Smoke (no checkout needed, GET /api/health, / and one asset)
         env:
           RELEASE: ${{ steps.version.outputs.release }}
         run: |
           tmp=$(mktemp -d)
           cp web/static/index.html "$tmp/index.html"
           mv web/static "$tmp/static-hidden"
-          trap 'mv "$tmp/static-hidden" web/static; kill "$pid" 2>/dev/null || true' EXIT
+          mv web/giao-dien "$tmp/giao-dien-hidden"
+          trap 'mv "$tmp/static-hidden" web/static; mv "$tmp/giao-dien-hidden" web/giao-dien; kill "$pid" "$pid2" 2>/dev/null || true' EXIT
           cd "$tmp"
           env -i KHK_HOST=127.0.0.1 KHK_PORT=18787 "$WEB" >"$tmp/log" 2>&1 &
           pid=$!
+          env -i KHK_HOST=127.0.0.1 KHK_PORT=18788 KHK_GIAO_DIEN=cu "$WEB" >"$tmp/log2" 2>&1 &
+          pid2=$!
           cd "$GITHUB_WORKSPACE"
           up=0
           for _ in $(seq 1 50); do
@@ -157,8 +161,14 @@ jobs:
           if [ "$up" -ne 1 ]; then cat "$tmp/log"; echo "::error::/api/health did not answer 200"; exit 1; fi
           cat "$tmp/health"; echo
           [ "$(jq -r .release "$tmp/health")" = "$RELEASE" ] || { echo "::error::/api/health: release is not $RELEASE"; exit 1; }
-          curl -fsS -o "$tmp/index.got" http://127.0.0.1:18787/
-          cmp "$tmp/index.html" "$tmp/index.got" || { echo "::error::/ differs from web/static/index.html"; exit 1; }
+          curl -fsS -o "$tmp/home.got" http://127.0.0.1:18787/
+          grep -qF 'class="tile fx-spot"' "$tmp/home.got" || { echo "::error::/ is not the new home page"; exit 1; }
+          css=$(grep -o 'href="/a/[^"]*\.css"' "$tmp/home.got" | head -n1 | cut -d'"' -f2)
+          [ -n "$css" ] || { echo "::error::no hashed CSS asset on /"; exit 1; }
+          curl -fsS -o /dev/null "http://127.0.0.1:18787$css" || { echo "::error::$css did not answer 200"; exit 1; }
+          for _ in $(seq 1 50); do curl -fsS -o /dev/null http://127.0.0.1:18788/api/health && break; sleep 0.2; done
+          curl -fsS -o "$tmp/index.got" http://127.0.0.1:18788/
+          cmp "$tmp/index.html" "$tmp/index.got" || { echo "::error::KHK_GIAO_DIEN=cu: / differs from web/static/index.html"; exit 1; }
           echo '{"action": "pillars", "birth_time": "1990-05-15 14:30", "utc_offset": 7}' | "$CLI" lich --input - | jq -c .ok
 
       # golden.py: mọi môn trong rust.yml, trên tệp khk musl sẽ phát hành. musl libm có thể

@@ -648,7 +648,7 @@ mod tests_phan {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn chi_co_o_giao_dien_moi() {
-        let port = mo(&[]);
+        let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
         assert_eq!(post(port, "/phan/thu", "x=1", &[DOAN]).await.0, 404);
     }
 }

@@ -17,6 +17,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import re
+from datetime import date, timedelta
 from typing import Any, Callable
 
 import bat_trach as B
@@ -300,7 +301,12 @@ def la_so(inp: dict, run: Run, use_mermaid: bool) -> dict[str, Any]:
     cal, ni = tv["calendar"], tv.get("normalized_input") or {}
     gender = inp.get("gender") or "nam"
     hhmm = str(inp.get("birth_time") or "")[-5:]
-    bat_in = {"sex": gender, "birth_time": f"{cal['solar_date_used']} {hhmm}"}
+    # Ngày sinh thật: sinh 23:00–23:59 và chọn "tính sang ngày hôm sau" thì solar_date_used đã cộng một ngày;
+    # Bát Tự tự áp late_zi_rule với ngày giờ thật, gửi ngày đã cộng thì trụ ngày lệch hai lần.
+    sinh = cal["solar_date_used"]
+    if cal.get("late_zi_applied"):
+        sinh = (date.fromisoformat(sinh) - timedelta(days=1)).isoformat()
+    bat_in = {"sex": gender, "birth_time": f"{sinh} {hhmm}"}
     for k in ("query_year", "utc_offset", "late_zi_rule"):
         if inp.get(k) not in (None, ""):
             bat_in[k] = inp[k]
@@ -319,7 +325,7 @@ def la_so(inp: dict, run: Run, use_mermaid: bool) -> dict[str, Any]:
     lunar_txt = (f"{lunar['day']} tháng {lunar['month']}{' nhuận' if lunar.get('is_leap_month') else ''} "
                  f"năm {lunar['year_can_chi_vi']} ({lunar['year']}), giờ {cal['hour_branch_vi']}")
     lines = [title, "", f"> {DISCLAIMER}", ""]
-    lines += table([["Dương lịch", f"{dmy(cal['solar_date_used'])}, {hhmm}"],
+    lines += table([["Dương lịch", f"{dmy(sinh)}, {hhmm}"],
                     ["Âm lịch", lunar_txt],
                     ["Giới tính", "Nam" if gender == "nam" else "Nữ"],
                     ["Năm xem", str(ni.get("query_year") or inp.get("query_year") or "")],
@@ -341,7 +347,7 @@ def la_so(inp: dict, run: Run, use_mermaid: bool) -> dict[str, Any]:
         if start is not None:
             lines += ["", "---", "", "# Sổ vận mệnh (phần chữ chi tiết)", "", *body[start:]]
     lines += _footer(tv.get("release") or A.release())
-    slug = f"{cal['solar_date_used']}-{'nam' if gender == 'nam' else 'nu'}"
+    slug = f"{sinh}-{'nam' if gender == 'nam' else 'nu'}"
     return {"ok": True, "schema": SCHEMA, "kind": "la-so", "mermaid": use_mermaid,
             "filename": f"khk-la-so-{slug}.md", "text": "\n".join(lines).rstrip() + "\n"}
 

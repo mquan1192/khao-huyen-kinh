@@ -198,8 +198,16 @@ async fn du_trang_moi() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn mac_dinh_giao_dien_cu() {
-    let port = mo(&[]);
+async fn giao_dien_cu_khi_dat_cu() {
+    // Mặc định là giao diện mới; KHK_GIAO_DIEN=cu phục vụ web/static như trước.
+    let mac_dinh = mo(&[]);
+    assert!(
+        trang(mac_dinh, "/", &[])
+            .await
+            .contains("class=\"tile fx-spot\"")
+    );
+    assert_eq!(get(mac_dinh, "/la-so", &[]).await.0, 200);
+    let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
     let tc = trang(port, "/", &[]).await;
     assert!(!tc.contains("class=\"tile fx-spot\""));
     assert_eq!(get(port, "/la-so", &[]).await.0, 404);
@@ -531,7 +539,7 @@ async fn duong_dan_la_va_loi_html() {
     assert!(String::from_utf8_lossy(&than).starts_with("<div class=\"loi\""));
 
     // Chế độ cũ giữ nguyên: JSON 404 cho cả hai.
-    let cu = mo(&[]);
+    let cu = mo(&[("KHK_GIAO_DIEN", "cu")]);
     for duong_dan in ["/la-so/", "/khong-co"] {
         let (st, dau, _) = get(cu, duong_dan, &[HTML]).await;
         assert_eq!(st, 404, "{duong_dan}");

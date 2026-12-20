@@ -159,6 +159,25 @@ fn mermaid(lines: Vec<String>) -> Vec<String> {
 }
 
 /// `dmy(iso)`: `YYYY-MM-DD…` thành `DD/MM/YYYY`.
+/// Ngày sinh dương lịch thật (`YYYY-MM-DD`): `solar_date_used` lùi một ngày khi `late_zi_applied`.
+fn ngay_sinh_that(cal: &Value) -> String {
+    let dung = f(&cal["solar_date_used"]);
+    if cal["late_zi_applied"].as_bool() != Some(true) {
+        return dung;
+    }
+    let so = |a: usize, b: usize| dung.get(a..b).and_then(|x| x.parse::<u32>().ok());
+    match (so(0, 4), so(5, 7), so(8, 10)) {
+        (Some(nam), Some(thang), Some(ngay)) if dung.len() == 10 => {
+            let Ok(nam) = i32::try_from(nam) else {
+                return dung;
+            };
+            let d = khk_lich::thoi_gian::Ngay { nam, thang, ngay }.cong(-1);
+            format!("{:04}-{:02}-{:02}", d.nam, d.thang, d.ngay)
+        }
+        _ => dung,
+    }
+}
+
 fn dmy(v: Option<&Value>) -> String {
     let s = hoac_rong(v);
     let cs: Vec<char> = s.chars().collect();
@@ -986,12 +1005,12 @@ fn la_so(inp: &Map<String, Value>, run: Chay, ve: Mermaid, release: &str) -> Res
         let cs: Vec<char> = bt_raw.chars().collect();
         cs[cs.len().saturating_sub(5)..].iter().collect()
     };
+    // Ngày sinh thật: sinh 23:00–23:59 và chọn "tính sang ngày hôm sau" thì `solar_date_used` đã cộng
+    // một ngày; Bát Tự tự áp `late_zi_rule` với ngày giờ thật, gửi ngày đã cộng thì trụ ngày lệch hai lần.
+    let sinh = ngay_sinh_that(&cal);
     let mut bat_in = Map::new();
     bat_in.insert("sex".into(), gender.clone());
-    bat_in.insert(
-        "birth_time".into(),
-        json!(format!("{} {hhmm}", f(&cal["solar_date_used"]))),
-    );
+    bat_in.insert("birth_time".into(), json!(format!("{sinh} {hhmm}")));
     for k in ["query_year", "utc_offset", "late_zi_rule"] {
         if !la_none_hay_rong(inp.get(k)) {
             bat_in.insert(k.into(), inp[k].clone());
@@ -1066,7 +1085,7 @@ fn la_so(inp: &Map<String, Value>, run: Chay, ve: Mermaid, release: &str) -> Res
         &[
             vec![
                 "Dương lịch".to_owned(),
-                format!("{}, {hhmm}", dmy(cal.get("solar_date_used"))),
+                format!("{}, {hhmm}", dmy(Some(&json!(sinh)))),
             ],
             vec!["Âm lịch".to_owned(), lunar_txt],
             vec![
@@ -1122,11 +1141,7 @@ fn la_so(inp: &Map<String, Value>, run: Chay, ve: Mermaid, release: &str) -> Res
         _ => release.to_owned(),
     };
     lines.extend(footer(&rel));
-    let slug = format!(
-        "{}-{}",
-        f(&cal["solar_date_used"]),
-        if la_nam { "nam" } else { "nu" }
-    );
+    let slug = format!("{}-{}", sinh, if la_nam { "nam" } else { "nu" });
     Ok(
         json!({"ok": true, "schema": SCHEMA, "kind": "la-so", "mermaid": use_mermaid,
               "filename": format!("khk-la-so-{slug}.md"), "text": ket_thuc(&lines)}),
