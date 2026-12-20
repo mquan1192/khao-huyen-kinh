@@ -254,8 +254,11 @@ impl CauHinh {
         let port = u16::try_from(port)
             .map_err(|_| LoiCauHinh(format!("KHK_PORT: port must be 0-65535: {port}")))?;
         let token = Some(d.chuoi("KHK_TOKEN", "")).filter(|t| !t.is_empty());
+        // Chưa đặt `KHK_CORS_ORIGINS` thì cho trang nhà (`QHOME_URL_DASHBOARD` trong
+        // `/etc/qhome/sites.env` của LXC web) gọi `/api/lich-ngay`.
+        let cors_mac_dinh = d.chuoi("QHOME_URL_DASHBOARD", "");
         let cors = d
-            .chuoi("KHK_CORS_ORIGINS", "")
+            .chuoi("KHK_CORS_ORIGINS", &cors_mac_dinh)
             .split(',')
             .filter(|o| !strip_py(o).is_empty())
             .map(|o| strip_py(o).trim_end_matches('/').to_owned())
@@ -475,5 +478,27 @@ mod tests {
         assert_eq!(float_py(".5"), Some(0.5));
         assert_eq!(float_py("--1"), None);
         assert_eq!(float_py("0x10"), None);
+    }
+
+    #[test]
+    fn cors_mac_dinh_la_trang_nha() {
+        let c = CauHinh::tu_env(&env(&[("QHOME_URL_DASHBOARD", "https://qhome.cloud/")])).unwrap();
+        assert_eq!(c.cors, vec!["https://qhome.cloud"]);
+        let c = CauHinh::tu_env(&env(&[
+            ("QHOME_URL_DASHBOARD", "https://qhome.cloud/"),
+            ("KHK_CORS_ORIGINS", ""),
+        ]))
+        .unwrap();
+        assert_eq!(c.cors, Vec::<String>::new());
+        let c = CauHinh::tu_env(&env(&[
+            ("QHOME_URL_DASHBOARD", "https://qhome.cloud/"),
+            ("KHK_CORS_ORIGINS", "https://a.vn"),
+        ]))
+        .unwrap();
+        assert_eq!(c.cors, vec!["https://a.vn"]);
+        assert_eq!(
+            CauHinh::tu_env(&env(&[])).unwrap().cors,
+            Vec::<String>::new()
+        );
     }
 }

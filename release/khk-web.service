@@ -9,6 +9,12 @@
 # release/install.sh then unpacks each release under /opt/khk/releases/,
 # points /opt/khk/current at it and restarts this unit.
 #
+# On the QHome LXC `web` (khk.qhome.cloud, qhome-network contracts/site.md) the
+# generated drop-in /etc/systemd/system/khk-web.service.d/qhome.conf adds
+# MemoryMax, CPUWeight, /etc/qhome/sites.env and /etc/qhome/khk.env; put the
+# KHK_* settings in /etc/qhome/khk.env (owner root, group khk, mode 0640) and
+# leave /etc/khk/khk.env out. Caddy checks GET /healthz.
+#
 # Inside an unprivileged container (LXC) without nesting, systemd may refuse
 # the sandbox lines below (status 226/NAMESPACE). Remove them one by one, then
 # `systemctl daemon-reload`.
@@ -23,7 +29,7 @@ Wants=network-online.target
 Type=simple
 User=khk
 Group=khk
-EnvironmentFile=/etc/khk/khk.env
+EnvironmentFile=-/etc/khk/khk.env
 ExecStart=/opt/khk/current/khk-web
 Restart=on-failure
 RestartSec=2
@@ -31,8 +37,13 @@ RestartSec=2
 KillSignal=SIGTERM
 TimeoutStopSec=20
 UMask=0077
+# The only writable place (contracts/site.md): /var/lib/khk. khk-web writes
+# nothing today; the folder is there for a later cache.
+StateDirectory=khk
+StateDirectoryMode=0750
 
-# Sandbox: khk-web only reads its own binary and listens on TCP.
+# Sandbox: khk-web reads its own binary, listens on TCP and may write only
+# /var/lib/khk (StateDirectory above).
 NoNewPrivileges=yes
 CapabilityBoundingSet=
 AmbientCapabilities=

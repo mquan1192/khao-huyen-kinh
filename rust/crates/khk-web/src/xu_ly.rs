@@ -652,6 +652,19 @@ impl<'a> YeuCau<'a> {
                 ),
             );
         };
+        // `GET /healthz` (hợp đồng trang của LXC web): Caddy hỏi mỗi 30 giây, không tính vào giới
+        // hạn yêu cầu. Máy chủ đã nạp xong dữ liệu trước khi mở cổng nên có trả lời là sẵn sàng.
+        if duong_dan == "/healthz" {
+            return (
+                200,
+                self.gui(
+                    200,
+                    Bytes::from_static(b"ok\n"),
+                    "text/plain; charset=utf-8",
+                    &[("cache-control", "no-store".to_owned())],
+                ),
+            );
+        }
         let kq = match self.gioi_han(GioiHanLoai::YeuCau) {
             Err(e) => Err(Loi::from(e)),
             Ok(()) if duong_dan.starts_with("/api/") => self.api_get(&duong_dan).await,
@@ -1018,7 +1031,11 @@ pub(crate) async fn xu_ly(
         Method::OPTIONS => yc.options(),
         _ => return yc.khong_ho_tro(),
     };
-    // Log không có query string (có thể chứa mã) và không có thân yêu cầu.
+    // Log không có query string (có thể chứa mã) và không có thân yêu cầu. `/healthz` trả 200 thì
+    // không ghi: Caddy hỏi mỗi 30 giây, ghi sẽ lấp journald.
+    if status == 200 && yc.duong_dan.ends_with("/healthz") {
+        return r;
+    }
     log(&format!(
         "{} {} {status} {:.0}ms",
         yc.method,
