@@ -123,3 +123,13 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
 - `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
 - `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
+
+## 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn)
+
+- Chọn ngày: kết quả trả cả 365 bảng chi tiết ngày (ẩn) trong một mảnh HTML (khoảng 960 KB, 33 KB gzip). Bấm ngày thì JavaScript mở bảng; không có JavaScript thì liên kết `#n-<ngày>` mở bảng bằng `:target`.
+- Khoảng xem là năm kèm "từ tháng, đến tháng", thay ô chọn một năm của bản cũ. Biểu mẫu không JavaScript hiện sẵn vai cưới (cô dâu, chú rể).
+- Danh sách "Việc khác" là ô chọn có nhóm, kèm nhóm "Đủ N việc theo sách"; bản cũ nạp lười.
+- Chọn ngày và Lịch dùng chung `css/lich.css`. Biểu tượng việc là bộ ký hiệu nằm riêng trong trang Chọn ngày (`SPRITE_VIEC`), không sửa `sprite.svg` dùng chung.
+- Lịch: chuyển tháng và năm bằng liên kết GET (`/lich?thang=YYYY-MM`, `/lich?nam=YYYY`, `&ngay=`); ô chọn tháng/năm là biểu mẫu GET `?m=&y=`. Dữ liệu cá nhân không nằm trong địa chỉ.
+- Văn khấn: bản đọc, tải .md và in dựng từ DOM đang hiện, không dựng từ dữ liệu như bản cũ. Văn bản `/api/trach-nhat` dạng chữ chưa hiện riêng.
+- `chup_giao_dien.js`: thử chạm giải nghĩa lấy phần tử đầu tiên đang hiện (trên Lịch, phần tử đầu theo DOM nằm trong bảng ẩn).

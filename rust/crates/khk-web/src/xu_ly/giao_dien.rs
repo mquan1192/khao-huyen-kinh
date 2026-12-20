@@ -9,6 +9,8 @@
 //!   kết quả). Có header `X-KHK-Phan: 1` (biểu mẫu gửi bằng `fetch`) thì trả đoạn HTML; không có
 //!   (biểu mẫu gửi thẳng, không JavaScript) thì trả cả trang của màn có đoạn đó ở chỗ kết quả.
 
+mod ngay_lich;
+
 use std::sync::Arc;
 
 use axum::body::{Body, Bytes};
@@ -68,7 +70,10 @@ const PHAN_THU: &[Phan] = &[Phan {
 const PHAN_THU: &[Phan] = &[];
 
 fn tim_phan(ten: &str) -> Option<&'static Phan> {
-    PHAN.iter().chain(PHAN_THU).find(|p| p.ten == ten)
+    PHAN.iter()
+        .chain(ngay_lich::PHAN)
+        .chain(PHAN_THU)
+        .find(|p| p.ten == ten)
 }
 
 /// Đọc thân `application/x-www-form-urlencoded`.
@@ -166,6 +171,10 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
+            Man::ChonNgay | Man::Lich | Man::VanKhan => {
+                let (ma, html) = self.trang_ngay_lich(man).await?;
+                return Ok(self.gui_trang(ma, html));
+            }
             m => man_cho::trang(&self.boi_canh(), m, None),
         };
         Ok(self.gui_trang(200, html))
@@ -234,7 +243,9 @@ impl YeuCau<'_> {
         };
         match man {
             Some(m) if !la_doan => {
-                let trang = man_cho::trang(&self.boi_canh(), m, Some(&html));
+                let bc = self.boi_canh();
+                let trang = ngay_lich::trang_voi_ket_qua(&bc, m, &html, self.hom_nay().nam)
+                    .unwrap_or_else(|| man_cho::trang(&bc, m, Some(&html)));
                 (
                     status,
                     self.gui(
