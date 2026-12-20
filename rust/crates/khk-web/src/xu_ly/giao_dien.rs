@@ -44,8 +44,14 @@ pub(crate) struct Phan {
     pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<String, Loi>,
 }
 
+mod la_so;
+
 /// Các đoạn của giao diện mới. R4b–R4e thêm đoạn của màn mình vào đây.
-const PHAN: &[Phan] = &[];
+const PHAN: &[Phan] = &[
+    // R4b: Lá số.
+    la_so::LA_SO,
+    la_so::SO,
+];
 
 #[cfg(test)]
 const PHAN_THU: &[Phan] = &[Phan {
@@ -166,9 +172,19 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
-            m => man_cho::trang(&self.boi_canh(), m, None),
+            m => self.trang_man(m, None),
         };
         Ok(self.gui_trang(200, html))
+    }
+
+    /// Trang của một màn (trừ Trang chủ); `ket_qua` là đoạn chèn vào chỗ kết quả (biểu mẫu gửi không có
+    /// JavaScript).
+    fn trang_man(&self, man: Man, ket_qua: Option<&str>) -> String {
+        let bc = self.boi_canh();
+        match man {
+            Man::LaSo => khk_giao_dien::la_so::trang(&bc, self.hom_nay().nam, ket_qua),
+            m => man_cho::trang(&bc, m, ket_qua),
+        }
     }
 
     async fn trang_chu(&self) -> Result<String, Loi> {
@@ -234,7 +250,7 @@ impl YeuCau<'_> {
         };
         match man {
             Some(m) if !la_doan => {
-                let trang = man_cho::trang(&self.boi_canh(), m, Some(&html));
+                let trang = self.trang_man(m, Some(&html));
                 (
                     status,
                     self.gui(

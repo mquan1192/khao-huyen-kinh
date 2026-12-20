@@ -123,3 +123,11 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
 - `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
 - `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
+
+### Ghi chú khi làm R4b (Lá số)
+
+- Hai đoạn: `/phan/la-so` (Tử Vi, Bát Tự, chỗ tải Sổ, thanh xuất Markdown) và `/phan/so` (Sổ vận mệnh). Sổ chỉ soạn khi mở thẻ Sổ lần đầu: `la-so.js` gửi biểu mẫu ẩn `.ls-so-form` (ngày giờ sinh nằm trong trường ẩn, gửi bằng POST). Không có JS thì ba phần xếp liền nhau và Sổ mở bằng nút.
+- Nút "Tải file .md", "Chép nội dung" gọi `POST /api/xuat-md` như bản cũ (`xuat-md.js`); không có JS thì thanh này ẩn.
+- Thẻ "Hướng nhà" của trang Lá số bản cũ (Bát Trạch) không nằm trong ba thẻ của D2; phần này thuộc màn Phong thủy (R4d).
+- Ba chế độ Gọn, Đủ sao, Đọc từng ô đổi bằng CSS (`:has()` trên ô chọn); chế độ nhớ ở khóa `khk-laso-full` như bản cũ. Ô Mệnh được chọn sẵn ở máy chủ (`is-sel`, `data-doi`, `data-hop`) để `sky.js` vẽ tam phương tứ chính ngay khi mở.
+- `xu_ly/giao_dien.rs` có thêm `trang_man()` chọn hàm dựng trang theo `Man` (Lá số dùng `la_so::trang`, các màn khác vẫn dùng `man_cho`); R4c, R4d thêm nhánh của mình vào đây.
