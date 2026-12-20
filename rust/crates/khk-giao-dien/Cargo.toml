@@ -1,0 +1,15 @@
+[package]
+name = "khk-giao-dien"
+description = "Dựng HTML của giao diện mới QMystic (bản D): bộ dựng HTML thoát chữ mặc định, khung trang, các màn"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

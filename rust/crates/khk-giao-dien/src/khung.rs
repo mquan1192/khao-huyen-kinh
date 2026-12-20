@@ -1,0 +1,724 @@
+//! Khung trang dùng chung cho mọi trang (bản D2): `<head>` (chỉ liên kết tệp, hợp CSP), thanh trên (logo,
+//! `QMystic`, thanh điều hướng kính lỏng hiện từ 1024 px, nút tròn mở bảng giao diện và cỡ chữ), trời
+//! sao, cực quang, `<main>`, thanh dưới kính lỏng (dưới 1024 px, bốn mục và "Thêm"), bảng "Thêm", bảng
+//! cài đặt và popover giải nghĩa. Giọt kính nằm trong mục đang mở; chuyển trang trượt nó sang mục mới.
+
+use crate::html::{Html, ThuocTinh};
+
+/// Bảng tên tài sản: tên logic (đường dẫn trong `web/giao-dien`, ví dụ `css/nen.css`) → tên băm
+/// mà máy chủ phục vụ dưới `/a/` (ví dụ `nen.3f9c0a1b2d.css`).
+pub trait TaiSan {
+    /// Tên băm của tài sản `ten`, `None` khi không có.
+    fn ten_bam(&self, ten: &str) -> Option<&str>;
+}
+
+/// Bảng tài sản cố định (dùng trong test hoặc khi đã có sẵn danh sách).
+impl<const N: usize> TaiSan for [(&str, &str); N] {
+    fn ten_bam(&self, ten: &str) -> Option<&str> {
+        self.iter().find(|(t, _)| *t == ten).map(|(_, b)| *b)
+    }
+}
+
+/// Bối cảnh dựng trang: tiền tố đường dẫn (`KHK_BASE_PATH`) và bảng tài sản.
+pub struct BoiCanh<'a> {
+    goc: String,
+    tai_san: &'a dyn TaiSan,
+}
+
+impl std::fmt::Debug for BoiCanh<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BoiCanh")
+            .field("goc", &self.goc)
+            .finish_non_exhaustive()
+    }
+}
+
+impl<'a> BoiCanh<'a> {
+    /// `goc` là `KHK_BASE_PATH` (`""`, `"/khk"`, `"/khk/"` đều được; dấu `/` thừa bị bỏ).
+    pub fn new(goc: &str, tai_san: &'a dyn TaiSan) -> Self {
+        let goc = goc.trim_matches('/');
+        let goc = if goc.is_empty() {
+            String::new()
+        } else {
+            format!("/{goc}")
+        };
+        Self { goc, tai_san }
+    }
+
+    /// Tiền tố đường dẫn, không có `/` cuối (`""` hoặc `"/khk"`).
+    pub fn goc(&self) -> &str {
+        &self.goc
+    }
+
+    /// Liên kết tới một đường dẫn trong ứng dụng (`""` là trang đầu, `"la-so"`, `"phan/x"`).
+    pub fn lien_ket(&self, duong_dan: &str) -> String {
+        format!("{}/{}", self.goc, duong_dan.trim_start_matches('/'))
+    }
+
+    /// URL của một tài sản (`css/nen.css` → `/khk/a/nen.3f9c0a1b2d.css`). Tài sản không có trong
+    /// bảng thì trả đường dẫn chưa băm (máy chủ trả 404, công cụ chụp ảnh báo lỗi).
+    pub fn tai_san(&self, ten: &str) -> String {
+        let bam = self.tai_san.ten_bam(ten).map_or_else(
+            || ten.rsplit('/').next().unwrap_or(ten).to_owned(),
+            str::to_owned,
+        );
+        format!("{}/a/{bam}", self.goc)
+    }
+}
+
+/// Các trang của giao diện mới, theo thứ tự mục từ trái sang phải (hướng chuyển cảnh theo thứ tự này).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Man {
+    /// `/`: Trang chủ (huy hiệu, thẻ Hôm nay, sáu ô, Trong ngày).
+    TrangChu,
+    /// `/la-so`: Tử Vi, Bát Tự, Sổ vận mệnh.
+    LaSo,
+    /// `/chon-ngay`: chọn ngày theo việc.
+    ChonNgay,
+    /// `/lich`: lịch tháng, lịch năm.
+    Lich,
+    /// `/van-khan`: văn khấn, sắm lễ.
+    VanKhan,
+    /// `/phong-thuy`: phong thủy.
+    PhongThuy,
+    /// `/tu-dien`: từ điển thuật ngữ, chữ Hán.
+    TuDien,
+    /// `/hoi`: Hỏi một việc.
+    Hoi,
+    /// `/cong-cu`: Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư, các môn khác.
+    CongCu,
+    /// `/ve`: Về `QMystic`.
+    Ve,
+}
+
+impl Man {
+    /// Mọi trang, theo thứ tự mục từ trái sang phải.
+    pub const TAT_CA: [Self; 10] = [
+        Self::TrangChu,
+        Self::LaSo,
+        Self::ChonNgay,
+        Self::Lich,
+        Self::VanKhan,
+        Self::PhongThuy,
+        Self::TuDien,
+        Self::Hoi,
+        Self::CongCu,
+        Self::Ve,
+    ];
+
+    /// Bốn mục đầu của thanh dưới (dưới 1024 px); mục thứ năm là "Thêm".
+    pub const DOCK: [Self; 4] = [Self::TrangChu, Self::LaSo, Self::ChonNgay, Self::Lich];
+
+    /// Bảy mục của thanh trên (từ 1024 px); mục cuối là "Thêm".
+    pub const TREN: [Self; 7] = [
+        Self::TrangChu,
+        Self::LaSo,
+        Self::ChonNgay,
+        Self::Lich,
+        Self::VanKhan,
+        Self::PhongThuy,
+        Self::TuDien,
+    ];
+
+    /// Sáu trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
+    /// thanh trên.
+    pub const THEM: [Self; 6] = [
+        Self::VanKhan,
+        Self::PhongThuy,
+        Self::TuDien,
+        Self::Hoi,
+        Self::CongCu,
+        Self::Ve,
+    ];
+
+    /// Vị trí trong thứ tự mục (0–9).
+    pub fn thu_tu(self) -> usize {
+        Self::TAT_CA
+            .iter()
+            .position(|m| *m == self)
+            .unwrap_or_default()
+    }
+
+    /// Đường dẫn trong ứng dụng, không có `/` đầu (`""` cho Trang chủ).
+    pub fn duong_dan(self) -> &'static str {
+        match self {
+            Self::TrangChu => "",
+            Self::LaSo => "la-so",
+            Self::ChonNgay => "chon-ngay",
+            Self::Lich => "lich",
+            Self::VanKhan => "van-khan",
+            Self::PhongThuy => "phong-thuy",
+            Self::TuDien => "tu-dien",
+            Self::Hoi => "hoi",
+            Self::CongCu => "cong-cu",
+            Self::Ve => "ve",
+        }
+    }
+
+    /// Trang ứng với đường dẫn (đã bỏ tiền tố, có `/` đầu): `/`, `/la-so`...
+    pub fn tu_duong_dan(duong_dan: &str) -> Option<Self> {
+        let d = duong_dan.strip_prefix('/')?;
+        Self::TAT_CA.into_iter().find(|m| m.duong_dan() == d)
+    }
+
+    /// Mã ngắn (thuộc tính `data-man`).
+    pub fn ma(self) -> &'static str {
+        match self {
+            Self::TrangChu => "trang-chu",
+            other => other.duong_dan(),
+        }
+    }
+
+    /// Tên trên thanh điều hướng và trong tiêu đề.
+    pub fn ten(self) -> &'static str {
+        match self {
+            Self::TrangChu => "Trang chủ",
+            Self::LaSo => "Lá số",
+            Self::ChonNgay => "Chọn ngày",
+            Self::Lich => "Lịch",
+            Self::VanKhan => "Văn khấn",
+            Self::PhongThuy => "Phong thủy",
+            Self::TuDien => "Từ điển",
+            Self::Hoi => "Hỏi một việc",
+            Self::CongCu => "Công cụ khác",
+            Self::Ve => "Về QMystic",
+        }
+    }
+
+    /// Mã biểu tượng nét trong sprite (không dùng chữ Hán làm icon).
+    pub fn bieu_tuong(self) -> &'static str {
+        match self {
+            Self::TrangChu => "i-trangchu",
+            Self::LaSo => "i-laso",
+            Self::ChonNgay => "i-chonngay",
+            Self::Lich => "i-lich",
+            Self::VanKhan => "i-khan",
+            Self::PhongThuy => "i-laban",
+            Self::TuDien => "i-tracuu",
+            Self::Hoi => "i-hoi",
+            Self::CongCu => "i-congcu",
+            Self::Ve => "i-ve",
+        }
+    }
+
+    /// Trang nằm trong bảng "Thêm" của thanh dưới.
+    pub fn trong_them_duoi(self) -> bool {
+        !Self::DOCK.contains(&self)
+    }
+
+    /// Trang nằm trong mục "Thêm" của thanh trên.
+    pub fn trong_them_tren(self) -> bool {
+        !Self::TREN.contains(&self)
+    }
+
+    /// Tệp CSS riêng của trang (ngoài `css/nen.css`).
+    pub fn css(self) -> &'static str {
+        match self {
+            Self::TrangChu => "css/trang-chu.css",
+            _ => "css/man.css",
+        }
+    }
+
+    /// Tệp JavaScript riêng của trang (ngoài [`JS`]), nếu có.
+    pub fn js(self) -> Option<&'static str> {
+        match self {
+            Self::TrangChu => Some("trang-chu.js"),
+            _ => None,
+        }
+    }
+}
+
+/// Sprite SVG (logo và biểu tượng nét), lấy từ bản mẫu D2.
+const SPRITE: &str = include_str!("sprite.svg");
+
+/// Tệp JavaScript của mọi trang, theo thứ tự chạy (`defer`). `boot.js` chạy riêng trong `<head>`.
+pub const JS: [&str; 4] = ["lg.js", "core.js", "fx.js", "sky.js"];
+/// Dữ liệu giải nghĩa tải khi người dùng chạm thuật ngữ hoặc chữ Hán đầu tiên.
+pub const DU_LIEU: [(&str, &str); 2] = [
+    ("data-tu-dien", "du-lieu/tu-dien.json"),
+    ("data-chu-han", "du-lieu/chu-han.json"),
+];
+
+/// Biểu tượng từ sprite.
+pub fn bieu_tuong(h: &mut Html, ma: &str) {
+    // `href` của `<use>` là tham chiếu trong trang, mã viết sẵn.
+    h.the(
+        "svg",
+        &[
+            ("class", "ic"),
+            ("aria-hidden", "true"),
+            ("focusable", "false"),
+        ],
+        |h| {
+            let href = format!("#{ma}");
+            h.the("use", &[("href", &href)], |_| {});
+        },
+    );
+}
+
+/// Nhóm nút chọn một (giao diện hoặc cỡ chữ).
+fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &str, &str)]) {
+    let lop = if thuoc_tinh == "data-set-fs" {
+        "seg seg-fs"
+    } else {
+        "seg"
+    };
+    h.the(
+        "div",
+        &[("class", lop), ("role", "group"), ("aria-label", nhan)],
+        |h| {
+            for (gia_tri, chu, lop_nut) in nut {
+                let mut tt: Vec<ThuocTinh<'_>> = vec![
+                    ("type", "button"),
+                    (thuoc_tinh, gia_tri),
+                    ("aria-pressed", "false"),
+                ];
+                if !lop_nut.is_empty() {
+                    tt.push(("class", lop_nut));
+                }
+                h.the_chu("button", &tt, chu);
+            }
+        },
+    );
+}
+
+const GIAO_DIEN: [(&str, &str, &str); 3] = [
+    ("light", "Sáng", ""),
+    ("dark", "Tối", ""),
+    ("auto", "Tự động", ""),
+];
+const CO_CHU: [(&str, &str, &str); 3] = [
+    ("s", "Nhỏ", "fs-s"),
+    ("m", "Vừa", "fs-m"),
+    ("l", "Lớn", "fs-l"),
+];
+
+/// Lớp kính của thanh điều hướng (thấu kính rỗng cho `lg.js`).
+fn than_kinh(h: &mut Html) {
+    h.the(
+        "span",
+        &[("class", "lg__lens"), ("aria-hidden", "true")],
+        |_| {},
+    );
+}
+
+/// Thanh điều hướng: thanh trên (từ 1024 px, chỉ chữ) hoặc thanh dưới (dưới 1024 px, icon và chữ).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Thanh {
+    Tren,
+    Duoi,
+}
+
+impl Thanh {
+    fn lop_muc(self) -> &'static str {
+        match self {
+            Self::Tren => "nt",
+            Self::Duoi => "nv",
+        }
+    }
+
+    fn giot(self) -> &'static str {
+        match self {
+            Self::Tren => "giot-tren",
+            Self::Duoi => "giot",
+        }
+    }
+
+    fn giot_vao(self, h: &mut Html) {
+        h.the(
+            "span",
+            &[("class", self.giot()), ("aria-hidden", "true")],
+            |_| {},
+        );
+    }
+
+    /// Một mục: liên kết tới `m`; mục đang mở có `aria-current` và giọt kính.
+    fn muc(self, h: &mut Html, bc: &BoiCanh<'_>, m: Man, dang_mo: Man) {
+        let href = bc.lien_ket(m.duong_dan());
+        let mut tt: Vec<ThuocTinh<'_>> = vec![("href", &href), ("class", self.lop_muc())];
+        if m == dang_mo {
+            tt.push(("aria-current", "page"));
+        }
+        h.the("a", &tt, |h| {
+            if m == dang_mo {
+                self.giot_vao(h);
+            }
+            match self {
+                Self::Tren => {
+                    h.chu(m.ten());
+                }
+                Self::Duoi => {
+                    bieu_tuong(h, m.bieu_tuong());
+                    h.the_chu("span", &[], m.ten());
+                }
+            }
+        });
+    }
+
+    /// Nút "Thêm" (mở bảng `#them`); sáng lên và mang giọt kính khi trang đang mở nằm trong bảng.
+    fn nut_them(self, h: &mut Html, dang_mo: Man) {
+        let (sang, lop) = match self {
+            Self::Tren => (
+                dang_mo.trong_them_tren(),
+                ["nt nt-them", "nt nt-them is-on"],
+            ),
+            Self::Duoi => (
+                dang_mo.trong_them_duoi(),
+                ["nv nv-them", "nv nv-them is-on"],
+            ),
+        };
+        let lop = lop[usize::from(sang)];
+        h.the(
+            "button",
+            &[
+                ("type", "button"),
+                ("class", lop),
+                ("popovertarget", "them"),
+            ],
+            |h| {
+                if sang {
+                    self.giot_vao(h);
+                }
+                match self {
+                    Self::Tren => {
+                        h.chu("Thêm");
+                        bieu_tuong(h, "i-xuong");
+                    }
+                    Self::Duoi => {
+                        bieu_tuong(h, "i-them");
+                        h.the_chu("span", &[], "Thêm");
+                    }
+                }
+            },
+        );
+    }
+}
+
+fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+    h.the("header", &[("class", "top")], |h| {
+        let ve_dau = bc.lien_ket("");
+        h.the("a", &[("class", "brand"), ("href", &ve_dau)], |h| {
+            h.the(
+                "svg",
+                &[
+                    ("class", "logo"),
+                    ("viewBox", "0 0 128 128"),
+                    ("aria-hidden", "true"),
+                    ("focusable", "false"),
+                ],
+                |h| {
+                    h.the("use", &[("href", "#logo")], |_| {});
+                },
+            );
+            h.the_chu("span", &[], "QMystic");
+        });
+        h.the(
+            "nav",
+            &[("class", "lg nav-tren"), ("aria-label", "Mục chính")],
+            |h| {
+                than_kinh(h);
+                for m in Man::TREN {
+                    Thanh::Tren.muc(h, bc, m, man);
+                }
+                Thanh::Tren.nut_them(h, man);
+            },
+        );
+        h.the(
+            "button",
+            &[
+                ("type", "button"),
+                ("class", "nut-tron nut-set"),
+                ("popovertarget", "cai-dat"),
+                ("aria-label", "Giao diện và cỡ chữ"),
+            ],
+            |h| bieu_tuong(h, "i-caidat"),
+        );
+    });
+}
+
+fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+    h.the(
+        "nav",
+        &[("class", "lg dock"), ("aria-label", "Mục chính")],
+        |h| {
+            than_kinh(h);
+            for m in Man::DOCK {
+                Thanh::Duoi.muc(h, bc, m, man);
+            }
+            Thanh::Duoi.nut_them(h, man);
+        },
+    );
+}
+
+/// Bảng "Thêm": sáu trang còn lại, lưới 3 cột (icon và tên). Ba trang đầu đã có trên thanh trên nên
+/// ẩn từ 1024 px (lớp `o-duoi`).
+fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Man) {
+    h.the(
+        "div",
+        &[
+            ("id", "them"),
+            ("class", "lg pop-them"),
+            ("popover", "auto"),
+        ],
+        |h| {
+            than_kinh(h);
+            h.the_chu("p", &[("class", "lb")], "Các trang khác");
+            h.the("ul", &[("class", "them-l")], |h| {
+                for m in Man::THEM {
+                    let tt: &[ThuocTinh<'_>] = if m.trong_them_tren() {
+                        &[]
+                    } else {
+                        &[("class", "o-duoi")]
+                    };
+                    h.the("li", tt, |h| {
+                        let href = bc.lien_ket(m.duong_dan());
+                        let mut tt: Vec<ThuocTinh<'_>> = vec![("href", &href)];
+                        if m == man {
+                            tt.push(("aria-current", "page"));
+                        }
+                        h.the("a", &tt, |h| {
+                            bieu_tuong(h, m.bieu_tuong());
+                            h.the_chu("span", &[], m.ten());
+                        });
+                    });
+                }
+            });
+        },
+    );
+}
+
+/// Dựng cả trang của màn `man`: khung chung bọc `noi_dung` (nội dung của `<main>`).
+pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> String {
+    let mut h = Html::new();
+    h.chen_html_khong_thoat("<!doctype html>");
+    let goc = format!("{}/", bc.goc());
+    let du_lieu: Vec<(&'static str, String)> =
+        DU_LIEU.iter().map(|(k, t)| (*k, bc.tai_san(t))).collect();
+    let thu_tu = man.thu_tu().to_string();
+    let mut tt_html: Vec<ThuocTinh<'_>> =
+        vec![("lang", "vi"), ("data-goc", &goc), ("data-tt", &thu_tu)];
+    tt_html.extend(du_lieu.iter().map(|(k, v)| (*k, v.as_str())));
+    h.the("html", &tt_html, |h| {
+        h.the("head", &[], |h| {
+            h.the_rong("meta", &[("charset", "utf-8")]);
+            h.the_rong(
+                "meta",
+                &[("name", "viewport"), ("content", "width=device-width, initial-scale=1, viewport-fit=cover")],
+            );
+            h.the_rong("meta", &[("name", "color-scheme"), ("content", "light dark")]);
+            let tieu_de = match man {
+                Man::TrangChu => "QMystic · Khảo Huyền Kinh".to_owned(),
+                m => format!("{} · QMystic", m.ten()),
+            };
+            h.the_chu("title", &[], &tieu_de);
+            let logo = bc.tai_san("logo.svg");
+            h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
+            for css in ["css/nen.css", man.css()] {
+                let href = bc.tai_san(css);
+                h.the_rong("link", &[("rel", "stylesheet"), ("href", &href)]);
+            }
+            let boot = bc.tai_san("boot.js");
+            h.chen_html_khong_thoat("<script src=\"");
+            h.chu(&boot);
+            h.chen_html_khong_thoat("\"></script>");
+            for js in JS.into_iter().chain(man.js()) {
+                h.chen_html_khong_thoat("<script src=\"");
+                h.chu(&bc.tai_san(js));
+                h.chen_html_khong_thoat("\" defer></script>");
+            }
+        });
+        h.the("body", &[("data-man", man.ma())], |h| {
+            h.chen_html_khong_thoat(SPRITE);
+            h.chen_html_khong_thoat(
+                "<canvas id=\"troi\" aria-hidden=\"true\"></canvas>\
+                 <div class=\"cuc-quang\" aria-hidden=\"true\"><i class=\"o1\"></i><i class=\"o2\"></i><i class=\"o3\"></i></div>",
+            );
+            h.the_chu("a", &[("class", "skip"), ("href", "#noi-dung")], "Vào nội dung");
+            thanh_tren(h, bc, man);
+            h.the("main", &[("id", "noi-dung")], noi_dung);
+            dock(h, bc, man);
+            bang_them(h, bc, man);
+            h.the("div", &[("id", "cai-dat"), ("class", "pop-set lg"), ("popover", "auto")], |h| {
+                h.the("span", &[("class", "lg__lens"), ("aria-hidden", "true")], |_| {});
+                h.the_chu("p", &[("class", "lb")], "Giao diện");
+                nhom_nut(h, "Giao diện", "data-set-theme", &GIAO_DIEN);
+                h.the_chu("p", &[("class", "lb")], "Cỡ chữ");
+                nhom_nut(h, "Cỡ chữ", "data-set-fs", &CO_CHU);
+            });
+            h.the(
+                "div",
+                &[("id", "giai"), ("class", "giai"), ("popover", "auto"), ("role", "dialog"), ("aria-label", "Giải nghĩa")],
+                |_| {},
+            );
+        });
+    });
+    h.xong()
+}
+
+/// Nút thuật ngữ có gạch chấm: chạm để xem giải nghĩa (`data-t` là tên trong từ điển).
+pub(crate) fn thuat_ngu(h: &mut Html, ten: &str, chu: &str) {
+    h.the_chu(
+        "button",
+        &[("type", "button"), ("class", "term"), ("data-t", ten)],
+        chu,
+    );
+}
+
+/// Nút chữ Hán: chạm để xem âm Hán Việt và nghĩa.
+pub(crate) fn chu_han(h: &mut Html, han: &str, lop: &'static str) {
+    h.the_chu(
+        "button",
+        &[
+            ("type", "button"),
+            ("class", lop),
+            ("data-h", han),
+            ("lang", "zh-Hant"),
+        ],
+        han,
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BoiCanh, Man};
+    use crate::man_cho;
+
+    const BANG: [(&str, &str); 3] = [
+        ("css/nen.css", "nen.0123456789.css"),
+        ("core.js", "core.0123456789.js"),
+        ("logo.svg", "logo.0123456789.svg"),
+    ];
+
+    fn dung(goc: &str, man: Man) -> String {
+        man_cho::trang(&BoiCanh::new(goc, &BANG), man, None)
+    }
+
+    /// Giá trị của mọi thuộc tính `ten="..."` trong trang.
+    fn gia_tri<'a>(html: &'a str, ten: &str) -> Vec<&'a str> {
+        let mau = format!(" {ten}=\"");
+        html.match_indices(&mau)
+            .filter_map(|(i, _)| {
+                let dau = i + mau.len();
+                html[dau..].find('"').map(|j| &html[dau..dau + j])
+            })
+            .collect()
+    }
+
+    #[test]
+    fn du_muc_dieu_huong() {
+        for man in Man::TAT_CA {
+            let html = dung("", man);
+            let href = gia_tri(&html, "href");
+            for m in Man::TAT_CA {
+                let dich = format!("/{}", m.duong_dan());
+                let so = href.iter().filter(|h| **h == dich).count();
+                // Trang chủ: thanh trên, thanh dưới (và logo); ba trang đầu của bảng Thêm ở cả thanh trên.
+                let can = match m {
+                    Man::TrangChu => 3,
+                    Man::LaSo
+                    | Man::ChonNgay
+                    | Man::Lich
+                    | Man::VanKhan
+                    | Man::PhongThuy
+                    | Man::TuDien => 2,
+                    Man::Hoi | Man::CongCu | Man::Ve => 1,
+                };
+                assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
+            }
+            assert_eq!(
+                html.matches("popovertarget=\"them\"").count(),
+                2,
+                "{man:?}: hai nút Thêm"
+            );
+            for ten in [
+                "Trang chủ",
+                "Lá số",
+                "Chọn ngày",
+                "Lịch",
+                "Thêm",
+                "Văn khấn",
+                "Hỏi một việc",
+                "Về QMystic",
+            ] {
+                assert!(html.contains(&format!(">{ten}<")), "{man:?}: thiếu {ten}");
+            }
+            // Mục đang mở: aria-current ở mọi chỗ có liên kết tới trang (thanh trên, thanh dưới, bảng Thêm).
+            let hien_tai = html.matches("aria-current=\"page\"").count();
+            let can = match man {
+                Man::TrangChu
+                | Man::LaSo
+                | Man::ChonNgay
+                | Man::Lich
+                | Man::VanKhan
+                | Man::PhongThuy
+                | Man::TuDien => 2,
+                Man::Hoi | Man::CongCu | Man::Ve => 1,
+            };
+            assert_eq!(hien_tai, can, "{man:?}: aria-current");
+            // Một giọt kính trên mỗi thanh.
+            assert_eq!(html.matches("class=\"giot\"").count(), 1, "{man:?}");
+            assert_eq!(html.matches("class=\"giot-tren\"").count(), 1, "{man:?}");
+            assert!(html.contains(&format!("data-tt=\"{}\"", man.thu_tu())));
+        }
+        assert!(dung("", Man::Hoi).contains("class=\"nv nv-them is-on\""));
+        assert!(dung("", Man::Hoi).contains("class=\"nt nt-them is-on\""));
+        assert!(dung("", Man::VanKhan).contains("class=\"nv nv-them is-on\""));
+        assert!(!dung("", Man::VanKhan).contains("nt-them is-on"));
+        assert!(!dung("", Man::Lich).contains("is-on"));
+    }
+
+    #[test]
+    fn lien_ket_theo_tien_to() {
+        for goc in ["/khk/", "/khk", "khk"] {
+            for man in Man::TAT_CA {
+                let html = dung(goc, man);
+                for gt in gia_tri(&html, "href")
+                    .into_iter()
+                    .chain(gia_tri(&html, "src"))
+                {
+                    assert!(
+                        gt.starts_with("/khk/") || gt.starts_with('#'),
+                        "{man:?} {goc}: {gt}"
+                    );
+                }
+                assert!(html.contains("data-goc=\"/khk/\""));
+                assert!(html.contains("href=\"/khk/a/nen.0123456789.css\""));
+                assert!(html.contains("src=\"/khk/a/core.0123456789.js\""));
+            }
+        }
+        let html = dung("", Man::LaSo);
+        assert!(html.contains("href=\"/\""));
+        assert!(html.contains("href=\"/a/nen.0123456789.css\""));
+    }
+
+    #[test]
+    fn khong_co_ma_noi_tuyen() {
+        for man in Man::TAT_CA {
+            let html = dung("/khk/", man);
+            assert!(!html.contains("<style"), "{man:?}");
+            assert!(!html.contains(" style="), "{man:?}");
+            assert!(!html.contains("javascript:"), "{man:?}");
+            for (i, _) in html.match_indices("<script") {
+                assert!(
+                    html[i..].starts_with("<script src=\""),
+                    "{man:?}: script không có src"
+                );
+            }
+            for ten in ["onclick", "onload", "onerror", "oninput", "onsubmit"] {
+                assert!(!html.contains(&format!(" {ten}=")), "{man:?}: {ten}");
+            }
+        }
+    }
+
+    #[test]
+    fn duong_dan_va_thu_tu() {
+        for (i, m) in Man::TAT_CA.into_iter().enumerate() {
+            assert_eq!(m.thu_tu(), i);
+            assert_eq!(Man::tu_duong_dan(&format!("/{}", m.duong_dan())), Some(m));
+        }
+        assert_eq!(Man::tu_duong_dan("/nha-cua"), None);
+        assert_eq!(Man::tu_duong_dan("la-so"), None);
+        assert!(Man::THEM.iter().all(|m| m.trong_them_duoi()));
+        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 3);
+    }
+}

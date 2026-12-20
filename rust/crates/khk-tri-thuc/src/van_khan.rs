@@ -424,6 +424,52 @@ pub fn listing() -> Vec<Value> {
         .collect()
 }
 
+/// Các lễ có ngày định sẵn (âm lịch cố định, giao thừa, theo tiết khí, mùng 1 và rằm) rơi trong
+/// `so_ngay` ngày kể từ `today` (kể cả hôm nay), xếp theo ngày rồi theo thứ tự của [`listing`].
+/// Lễ tự chọn ngày (cưới, động thổ, giỗ...) không có ở đây. Dùng cho mục "Sắp tới" của giao diện.
+///
+/// Mỗi dòng: `{"id", "ten", "nhom", "duong": "YYYY-MM-DD", "am": {"day", "month", "is_leap",
+/// "year", "year_vi"}}`.
+///
+/// # Errors
+/// `DATE_OUT_OF_RANGE` khi `today` ngoài 1968–2100; lỗi đổi lịch như [`fill`].
+pub fn sap_toi(today: Ngay, so_ngay: i64) -> Result<Vec<Value>, Loi> {
+    const CO_NGAY: [&str; 4] = ["am_co_dinh", "giao_thua", "tiet_khi", "hang_thang"];
+    let het = cong(today, so_ngay);
+    let mut out: Vec<(Ngay, usize, Value)> = Vec::new();
+    for (i, row) in listing().iter().enumerate() {
+        let Some(bai) = row["id"].as_str().and_then(bai_theo_id) else {
+            continue;
+        };
+        if !CO_NGAY.contains(&bai["ngay"]["kieu"].as_str().unwrap_or_default()) {
+            continue;
+        }
+        // Lễ hằng tháng (mùng 1, rằm) có thể rơi nhiều lần trong khoảng: tìm tiếp từ hôm sau.
+        let mut tu = today;
+        while tu < het {
+            let d = suggest_date(bai, tu)?;
+            if d < tu || d >= het {
+                break;
+            }
+            let lt = lunar_of(d)?;
+            out.push((
+                d,
+                i,
+                json!({"id": bai["id"], "ten": bai["ten"], "nhom": bai["nhom"],
+                       "duong": format!("{:04}-{:02}-{:02}", d.nam, d.thang, d.ngay),
+                       "am": {"day": lt.day, "month": lt.month, "is_leap": lt.is_leap, "year": lt.year,
+                              "year_vi": year_ganzhi(lt.year)}}),
+            ));
+            if bai["ngay"]["kieu"] != "hang_thang" {
+                break;
+            }
+            tu = cong(d, 1);
+        }
+    }
+    out.sort_by_key(|(d, i, _)| (*d, *i));
+    Ok(out.into_iter().map(|(_, _, v)| v).collect())
+}
+
 /// `date.fromisoformat(s)` của Python 3.13 cho chuỗi 10 ký tự (`YYYY-MM-DD`, `YYYYMMDD…`,
 /// `YYYY-Www-D`, `YYYYWwwD…`); `None` khi Python báo `ValueError`.
 pub fn fromisoformat(s: &str) -> Option<Ngay> {
@@ -517,10 +563,27 @@ mod tests {
     use khk_lich::thoi_gian::Ngay;
     use serde_json::Map;
 
-    use super::{ChoTrong, Phat, day_ganzhi, fill, fromisoformat, listing};
+    use super::{ChoTrong, Phat, day_ganzhi, fill, fromisoformat, listing, sap_toi};
 
     fn ngay(nam: i32, thang: u32, ngay: u32) -> Ngay {
         Ngay { nam, thang, ngay }
+    }
+
+    #[test]
+    fn le_sap_toi() {
+        // 19/12/2026 là 11/11 âm: rằm tháng 11 ngày 23/12, mùng 1 tháng Chạp ngày 8/1/2027.
+        let ds = sap_toi(ngay(2026, 12, 19), 60).unwrap();
+        let cap: Vec<(&str, &str)> = ds
+            .iter()
+            .map(|v| (v["id"].as_str().unwrap(), v["duong"].as_str().unwrap()))
+            .collect();
+        assert_eq!(cap[0], ("mung_mot_ram", "2026-12-23"));
+        assert_eq!(ds[0]["am"]["day"], 15);
+        assert!(cap.contains(&("ong_tao", "2027-01-30")));
+        assert!(cap.contains(&("mung_mot_ram", "2027-01-08")));
+        assert!(cap.windows(2).all(|w| w[0].1 <= w[1].1));
+        assert!(cap.iter().all(|(id, _)| *id != "cuoi_hoi"));
+        assert_eq!(sap_toi(ngay(2026, 12, 19), 0).unwrap().len(), 0);
     }
 
     #[test]

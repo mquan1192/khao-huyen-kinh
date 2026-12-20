@@ -1,0 +1,205 @@
+/* QMystic, phần tương tác dùng chung: giao diện Sáng / Tối / Tự động, cỡ chữ, giải nghĩa khi chạm
+   (thuật ngữ .term và chữ Hán [data-h], dữ liệu tải lần chạm đầu), vòng 12 giờ, biểu mẫu gửi đoạn
+   (/phan/*), tự tải lại khi hết canh giờ. Trang đã dựng sẵn ở máy chủ; không có JS vẫn đọc được.
+   Không có vòng lặp chạy mãi. */
+"use strict";
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
+  };
+  const emit = (name, detail) => document.dispatchEvent(new CustomEvent("qm:" + name, { detail }));
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const QM = (window.QM = { reduce, $, $$, emit, el, store });
+
+  // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút ----
+  function setTheme(choice, ev) {
+    const apply = () => {
+      root.dataset.theme = choice;
+      root.dataset.mode = choice === "auto" ? (dark.matches ? "dark" : "light") : choice;
+      $$("[data-set-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === choice)));
+      emit("theme", root.dataset.mode);
+    };
+    const after = choice === "auto" ? (dark.matches ? "dark" : "light") : choice;
+    if (ev && root.dataset.mode !== after && document.startViewTransition && !reduce.matches) {
+      root.style.setProperty("--vx", ev.clientX + "px");
+      root.style.setProperty("--vy", ev.clientY + "px");
+      try { document.startViewTransition({ update: apply, types: ["theme"] }); } catch (e) { apply(); }
+    } else apply();
+  }
+  dark.addEventListener("change", () => root.dataset.theme === "auto" && setTheme("auto"));
+  $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); }));
+  setTheme(root.dataset.theme || "auto");
+
+  // ---- Cỡ chữ: Nhỏ / Vừa / Lớn ----
+  function setFs(v) {
+    root.dataset.fs = v;
+    $$("[data-set-fs]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setFs === v)));
+    emit("fs", v);
+  }
+  $$("[data-set-fs]").forEach((b) => b.addEventListener("click", () => { setFs(b.dataset.setFs); store.set("qm-fs", b.dataset.setFs); }));
+  setFs(root.dataset.fs || "m");
+
+  // ---- Giải nghĩa khi chạm: dữ liệu JSON tải ở lần chạm đầu ----
+  const cache = {};
+  function load(attr) {
+    if (!cache[attr]) {
+      const url = root.getAttribute(attr);
+      cache[attr] = url ? fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
+    }
+    return cache[attr];
+  }
+  let gloss = null;
+  async function glossary() {
+    if (gloss) return gloss;
+    const d = await load("data-tu-dien");
+    gloss = new Map();
+    for (const [, t, plain, def, src, aka] of (d && d.muc) || []) {
+      const x = { t, plain, def, src };
+      gloss.set(t.toLowerCase(), x);
+      for (const a of aka) if (!gloss.has(a.toLowerCase())) gloss.set(a.toLowerCase(), x);
+    }
+    return gloss;
+  }
+  async function hanLines(str) {
+    const d = (await load("data-chu-han")) || { chu: {}, cum: {} };
+    const maxw = Math.max(1, ...Object.keys(d.cum).map((w) => w.length));
+    const out = [];
+    const cs = [...str];
+    for (let i = 0; i < cs.length;) {
+      let hit = null;
+      for (let n = Math.min(maxw, cs.length - i); n > 1 && !hit; n--) {
+        const w = cs.slice(i, i + n).join("");
+        if (d.cum[w]) hit = [w, ...d.cum[w]];
+      }
+      if (!hit && d.chu[cs[i]]) hit = [cs[i], ...d.chu[cs[i]]];
+      if (hit) { out.push(hit); i += [...hit[0]].length; } else i++;
+    }
+    return out;
+  }
+  const pop = $("#giai");
+  function openPop(anchor, nodes) {
+    if (!pop) return;
+    pop.replaceChildren(...nodes);
+    if (pop.showPopover) { try { pop.showPopover(); } catch (e) { /* đã mở */ } } else pop.hidden = false;
+    const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+    const x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
+    let y = r.bottom + 10;
+    if (y + h > vh - 90) y = Math.max(12, r.top - h - 10);
+    pop.style.left = x + "px";
+    pop.style.top = y + "px";
+    emit("pop", anchor);
+  }
+  QM.openPop = openPop;
+  document.addEventListener("click", async (e) => {
+    const t = e.target.closest(".term");
+    if (t) {
+      const x = (await glossary()).get(String(t.dataset.t || t.textContent).toLowerCase());
+      if (!x) return;
+      const nodes = [el("b", "p-t", x.t), el("p", null, x.plain)];
+      if (x.def && x.def !== x.plain) nodes.push(el("p", "p-x", x.def));
+      nodes.push(el("small", null, x.src));
+      openPop(t, nodes);
+      return;
+    }
+    const h = e.target.closest("[data-h]");
+    if (h) {
+      const lines = await hanLines(h.dataset.h);
+      if (!lines.length) return;
+      const nodes = lines.map(([c, r, m]) => {
+        const p = el("p", "p-h");
+        const b = el("b", null, c); b.lang = "zh-Hant";
+        p.append(b, " ", el("em", null, r), " " + m);
+        return p;
+      });
+      nodes.push(el("small", null, "Âm Hán Việt, nghĩa chữ"));
+      openPop(h, nodes);
+    }
+  });
+
+  // ---- Vòng 12 giờ: chạm một giờ để xem giờ hoàng đạo ----
+  const ctGio = $("#gio-ct");
+  function selGio(b) {
+    const g = $(`.gio[data-b="${b}"]`);
+    if (!g) return;
+    $$(".gio[data-b]").forEach((x) => x.setAttribute("aria-pressed", String(x === g)));
+    if (ctGio) {
+      const head = el("b", null, "Giờ " + g.dataset.vi);
+      ctGio.replaceChildren(head, ` ${g.dataset.w} giờ`, el("span", null, g.dataset.than ? "Hoàng đạo · " + g.dataset.than : "Hắc đạo"));
+    }
+    emit("gio", { b });
+  }
+  QM.selGio = selGio;
+  document.addEventListener("click", (e) => { const g = e.target.closest(".gio[data-b]"); if (g) selGio(g.dataset.b); });
+
+  // ---- Nhóm nút chọn một ----
+  $$("[data-tabs]").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) $$("button", g).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+
+  // ---- Biểu mẫu gửi đoạn: form[data-phan] POST tới /phan/<tên>, nhận đoạn HTML rồi chèn vào chỗ kết quả.
+  //      Không có JS thì biểu mẫu POST thẳng và máy chủ trả cả trang. Dữ liệu nằm trong thân yêu cầu, không trong URL.
+  let lastForm = null;
+  async function sendForm(form) {
+    lastForm = form;
+    const dest = $(form.dataset.dich || "#ket-qua") || form;
+    const headers = { "Content-Type": "application/x-www-form-urlencoded", "X-KHK-Phan": "1" };
+    const ma = store.get("qm-ma");
+    if (ma) headers.Authorization = "Bearer " + ma;
+    dest.setAttribute("aria-busy", "true");
+    form.classList.add("dang-gui");
+    try {
+      const res = await fetch(form.action, { method: "POST", headers, body: new URLSearchParams(new FormData(form)), credentials: "same-origin" });
+      if (!(res.headers.get("content-type") || "").startsWith("text/html")) throw new Error("không phải đoạn HTML");
+      const html = await res.text();
+      const tpl = document.createElement("template");
+      // Đoạn do chính máy chủ dựng (khk-giao-dien thoát mọi chữ); CSP chặn mọi script nội tuyến.
+      tpl.innerHTML = html;
+      dest.replaceChildren(tpl.content);
+      emit("phan", { form, dest, status: res.status });
+    } catch (err) {
+      dest.replaceChildren(el("p", "loi", "Chưa gửi được, thử lại sau."));
+    } finally {
+      dest.removeAttribute("aria-busy");
+      form.classList.remove("dang-gui");
+    }
+  }
+  QM.sendForm = sendForm;
+  document.addEventListener("submit", (e) => {
+    const f = e.target;
+    if (f.matches("form[data-ma]")) {
+      e.preventDefault();
+      const v = new FormData(f).get("ma");
+      if (v) store.set("qm-ma", String(v).trim());
+      if (lastForm) sendForm(lastForm);
+      return;
+    }
+    if (f.matches("form[data-phan]")) { e.preventDefault(); sendForm(f); }
+  });
+
+  // ---- Vùng sáng theo con trỏ trên bề mặt .fx-spot: chỉ với chuột, không theo ngón tay ----
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const s = e.target.closest && e.target.closest(".fx-spot");
+    if (!s) return;
+    const r = s.getBoundingClientRect();
+    s.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    s.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  }, { passive: true });
+
+  // ---- Hôm nay: hết canh giờ thì tải lại trang (chỉ khi trang đang được xem). Máy chủ ghi số giây còn lại
+  //      (data-con) theo đồng hồ của nó; đếm bằng performance.now() nên đồng hồ máy lệch cũng không sao.
+  const con = $("[data-con]");
+  if (con) {
+    const het = performance.now() + (Number(con.dataset.con) + 30) * 1000;
+    const check = () => { if (!document.hidden && performance.now() >= het) location.reload(); };
+    setTimeout(check, Math.min(Math.max(het - performance.now(), 30000), 2 ** 31 - 1));
+    document.addEventListener("visibilitychange", check);
+  }
+})();

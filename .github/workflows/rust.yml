@@ -58,6 +58,7 @@ jobs:
           python3 -I -B rust/tools/sinh_the_sach.py --check
           python3 -I -B rust/tools/sinh_tri_thuc.py --check
           python3 -I -B rust/tools/sinh_trach_nhat.py --check
+          python3 -I -B rust/tools/sinh_du_lieu_giao_dien.py --check
           for mon in lich am-lich luc-hao mai-hoa bat-tu tu-vi luc-hao-text mai-hoa-text tam-thuc van-menh van-menh-md phong-thuy van-khan the-co-thu trach-nhat trach-nhat-text; do
             python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
           done
@@ -67,6 +68,10 @@ jobs:
           # Đồng hồ thử chỉ có trong bản build với tính năng test-hooks (bản phát hành không có).
           (cd rust && cargo build --release --locked -p khk-web --features test-hooks)
           python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web
+      - name: Ngân sách giao diện mới (docs/rust/GIAO_DIEN.md mục 5)
+        working-directory: .
+        # Mở khk-web với KHK_GIAO_DIEN=moi trên một cổng trống; vượt ngưỡng thì mã thoát 1.
+        run: python3 -I -B rust/tools/ngan_sach.py --khk-web rust/target/release/khk-web
       - name: artifact/ không bị ghi
         working-directory: .
         run: git status --short artifact | (! grep .)

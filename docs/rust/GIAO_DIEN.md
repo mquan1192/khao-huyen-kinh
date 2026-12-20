@@ -113,3 +113,13 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Trong chặng R4 mặc định là `cu` (giao di�
 | R4f | Rà soát độc lập (ngữ cảnh mới), sửa, đổi mặc định sang `moi` |
 
 R4b đến R4e chạy song song sau khi R4a merge. Mỗi PR tự merge khi kiểm đạt (anh chọn ngày 19/12/2026). Deploy một lượt sau R5.
+
+## 8. Ghi chú khi làm R4a
+
+Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
+
+- Mục "Trong ngày" có thêm ô Ngày (hoàng đạo hay hắc đạo, trực, nên làm, kiêng, hướng xuất hành, nạp âm) lấy từ `/api/lich-ngay`; thẻ Hôm nay có thêm dòng hoàng đạo và trực. Lý do: dữ liệu đã có sẵn ở máy chủ, ô này lấp hàng thứ hai của lưới 4 cột thay cho khoảng trống bên phải mục Sắp tới.
+- Giọt kính nằm sẵn trong mục đang mở (máy chủ dựng), không đo bằng JavaScript. Khi chuyển trang, View Transitions trượt giọt từ mục cũ sang mục mới. Hướng trượt do `boot.js` đặt: lúc rời trang (`pageswap`) ghi thứ tự mục vào `sessionStorage`, lúc mở trang (`pagereveal`) so với `data-tt` của trang mới.
+- Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
+- `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
+- `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).

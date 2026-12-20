@@ -408,6 +408,18 @@ fn hoang_dao_hours(day_branch: &str) -> Value {
     )
 }
 
+/// Đủ 12 giờ của một ngày có chi `day_branch` (Tý → Hợi), mỗi giờ kèm thần trực giờ và hoàng đạo hay
+/// không; cho vòng 12 giờ của màn Hôm nay (giao diện mới).
+pub(crate) fn gio_trong_ngay(day_branch: &str) -> Vec<Value> {
+    let gods = hour_gods(day_branch);
+    (0..12)
+        .map(|i| {
+            json!({"branch": CHI[i], "branch_vi": CHI_VI[i], "window": WINDOWS[i],
+                   "than": gods[i], "than_vi": v::read(gods[i]), "hoang_dao": hoang_dao_tot(gods[i])})
+        })
+        .collect()
+}
+
 /// `{b: hoang_dao_hours(b) for b in CHI}`.
 pub(crate) fn hoang_dao_all() -> Value {
     Value::Object(
