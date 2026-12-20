@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 272 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -22,11 +22,11 @@ Tổng 272 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
-| `docs/rust/GIAO_DIEN.md` | 14094 | `d368babb6264` | `modules/tai-lieu.md` | current |
+| `docs/rust/GIAO_DIEN.md` | 19308 | `467a0864385c` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 9903 | `80db2d76372b` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 10883 | `0fb77167dd2c` | `modules/tai-lieu.md` | current |
-| `docs/rust/TRANG_THAI.md` | 5388 | `06be4e80b537` | `modules/tai-lieu.md` | current |
+| `docs/rust/TRANG_THAI.md` | 6125 | `70e546db5891` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 10067 | `f0c72f023cb9` | `modules/phong-thuy.md` | current |
@@ -161,17 +161,33 @@ Tổng 272 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/anh/am-duong.svg` | 892 | `9318a22db870` | `modules/web-api.md` | current |
 | `web/giao-dien/anh/yinyang.svg` | 5535 | `eb37cbfec577` | `modules/web-api.md` | current |
 | `web/giao-dien/boot.js` | 1708 | `fa9bdc7c5e33` | `modules/web-api.md` | current |
+| `web/giao-dien/chon-ngay.js` | 10731 | `3475b8fac1f6` | `modules/web-api.md` | current |
 | `web/giao-dien/core.js` | 9747 | `d760cdc80692` | `modules/web-api.md` | current |
+| `web/giao-dien/css/la-so.css` | 23080 | `ab7ec6274d48` | `modules/web-api.md` | current |
+| `web/giao-dien/css/lich.css` | 17690 | `57b1e0241550` | `modules/web-api.md` | current |
 | `web/giao-dien/css/man.css` | 281 | `9633ae3854e1` | `modules/web-api.md` | current |
 | `web/giao-dien/css/nen.css` | 16435 | `3a55af251c27` | `modules/web-api.md` | current |
+| `web/giao-dien/css/phong-thuy.css` | 27937 | `d84ee6c6a8d2` | `modules/web-api.md` | current |
+| `web/giao-dien/css/tra-cuu.css` | 10247 | `867ccbcd5ca9` | `modules/web-api.md` | current |
 | `web/giao-dien/css/trang-chu.css` | 18658 | `c366ecf42d84` | `modules/web-api.md` | current |
+| `web/giao-dien/css/tu-dien.css` | 3388 | `513994761a5a` | `modules/web-api.md` | current |
+| `web/giao-dien/css/van-khan.css` | 6459 | `8b60636fd2b6` | `modules/web-api.md` | current |
+| `web/giao-dien/css/ve.css` | 5493 | `12565da2f410` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/chu-han.json` | 18668 | `2e286e9c0c02` | `modules/web-api.md` | current |
+| `web/giao-dien/du-lieu/nguon.json` | 54501 | `92f0bac9e749` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/tu-dien.json` | 87123 | `a81b542d3f4f` | `modules/web-api.md` | current |
 | `web/giao-dien/fx.js` | 2027 | `e06cc07b0592` | `modules/web-api.md` | current |
+| `web/giao-dien/la-so.js` | 13555 | `77e29318a965` | `modules/web-api.md` | current |
 | `web/giao-dien/lg.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
+| `web/giao-dien/lich.js` | 1820 | `d2071e6692d4` | `modules/web-api.md` | current |
 | `web/giao-dien/logo.svg` | 2906 | `8bbc22b2074b` | `modules/web-api.md` | current |
+| `web/giao-dien/phong-thuy.js` | 21362 | `197b5d42d9e4` | `modules/web-api.md` | current |
 | `web/giao-dien/sky.js` | 8222 | `6c84d58ae7c1` | `modules/web-api.md` | current |
+| `web/giao-dien/tra-cuu.js` | 8938 | `b8abf777c3d0` | `modules/web-api.md` | current |
 | `web/giao-dien/trang-chu.js` | 2598 | `f1d3dd943d74` | `modules/web-api.md` | current |
+| `web/giao-dien/tu-dien.js` | 2530 | `bbbbe05cc6fd` | `modules/web-api.md` | current |
+| `web/giao-dien/van-khan.js` | 5740 | `f8404d7efbc2` | `modules/web-api.md` | current |
+| `web/giao-dien/ve.js` | 954 | `e6cd59da06c3` | `modules/web-api.md` | current |
 | `web/han_viet.py` | 4352 | `9d8d0719f12f` | `modules/web-api.md` | current |
 | `web/hom_nay.py` | 8949 | `5d08dba0dca4` | `modules/web-api.md` | current |
 | `web/khk_api.py` | 8496 | `4165ffc0eb23` | `modules/web-api.md` | current |

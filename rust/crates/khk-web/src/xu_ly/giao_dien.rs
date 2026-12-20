@@ -9,6 +9,8 @@
 //!   kết quả). Có header `X-KHK-Phan: 1` (biểu mẫu gửi bằng `fetch`) thì trả đoạn HTML; không có
 //!   (biểu mẫu gửi thẳng, không JavaScript) thì trả cả trang của màn có đoạn đó ở chỗ kết quả.
 
+mod ngay_lich;
+
 use std::sync::Arc;
 
 use axum::body::{Body, Bytes};
@@ -24,6 +26,8 @@ use crate::api::{ApiError, Loi};
 use crate::ghep::{Chay, lich_ngay, xem_ngay};
 use crate::tai_san::{self, BangTaiSan};
 use crate::tinh;
+
+mod tra_cuu;
 
 const HTML_CTYPE: &str = "text/html; charset=utf-8";
 const FORM_CTYPE: &str = "application/x-www-form-urlencoded";
@@ -44,8 +48,26 @@ pub(crate) struct Phan {
     pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<String, Loi>,
 }
 
+mod la_so;
+mod phong_thuy;
+
 /// Các đoạn của giao diện mới. R4b–R4e thêm đoạn của màn mình vào đây.
-const PHAN: &[Phan] = &[];
+const PHAN: &[Phan] = &[
+    // R4b: Lá số.
+    la_so::LA_SO,
+    la_so::SO,
+    // R4d: Phong thủy.
+    Phan {
+        ten: "phong-thuy",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh(f, bc, ngay)),
+    },
+    Phan {
+        ten: "phong-thuy-thuoc",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh_thuoc(f, bc, ngay)),
+    },
+];
 
 #[cfg(test)]
 const PHAN_THU: &[Phan] = &[Phan {
@@ -68,7 +90,11 @@ const PHAN_THU: &[Phan] = &[Phan {
 const PHAN_THU: &[Phan] = &[];
 
 fn tim_phan(ten: &str) -> Option<&'static Phan> {
-    PHAN.iter().chain(PHAN_THU).find(|p| p.ten == ten)
+    PHAN.iter()
+        .chain(ngay_lich::PHAN)
+        .chain(PHAN_THU)
+        .chain(tra_cuu::PHAN_TRA_CUU)
+        .find(|p| p.ten == ten)
 }
 
 /// Đọc thân `application/x-www-form-urlencoded`.
@@ -166,9 +192,28 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
-            m => man_cho::trang(&self.boi_canh(), m, None),
+            Man::PhongThuy => phong_thuy::trang(&self.boi_canh(), self.hom_nay().nam, None)?,
+            Man::ChonNgay | Man::Lich | Man::VanKhan => {
+                let (ma, html) = self.trang_ngay_lich(man).await?;
+                return Ok(self.gui_trang(ma, html));
+            }
+            m => self
+                .trang_tra_cuu(m, "", None)
+                .unwrap_or_else(|| self.trang_man(m, None)),
         };
         Ok(self.gui_trang(200, html))
+    }
+
+    /// Trang của một màn (trừ Trang chủ); `ket_qua` là đoạn chèn vào chỗ kết quả (biểu mẫu gửi không có
+    /// JavaScript).
+    fn trang_man(&self, man: Man, ket_qua: Option<&str>) -> String {
+        let bc = self.boi_canh();
+        match man {
+            Man::LaSo => khk_giao_dien::la_so::trang(&bc, self.hom_nay().nam, ket_qua),
+            Man::PhongThuy => phong_thuy::trang(&bc, self.hom_nay().nam, ket_qua)
+                .unwrap_or_else(|_| man_cho::trang(&bc, man, ket_qua)),
+            m => man_cho::trang(&bc, m, ket_qua),
+        }
     }
 
     async fn trang_chu(&self) -> Result<String, Loi> {
@@ -234,7 +279,10 @@ impl YeuCau<'_> {
         };
         match man {
             Some(m) if !la_doan => {
-                let trang = man_cho::trang(&self.boi_canh(), m, Some(&html));
+                let bc = self.boi_canh();
+                let trang = ngay_lich::trang_voi_ket_qua(&bc, m, &html, self.hom_nay().nam)
+                    .or_else(|| self.trang_tra_cuu(m, ten, Some(&html)))
+                    .unwrap_or_else(|| self.trang_man(m, Some(&html)));
                 (
                     status,
                     self.gui(

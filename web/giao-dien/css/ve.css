@@ -1,0 +1,66 @@
+/* Về QMystic (bản D2): giới thiệu, bốn con số, cách làm (icon nét, chữ Hán chỉ hiện khi rê chuột), cách
+   dùng, thư tịch chia theo môn có nút lọc, nhóm nguồn khác, liên kết GitHub nhỏ. */
+[hidden]{display:none!important}
+.ve{gap:var(--gap)}
+.ve .tieu{max-width:44rem}
+.ve-gt{margin-top:6px;font-size:.95rem;line-height:1.6}
+.ve-so{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ve-stat{display:grid;gap:3px;text-align:center;padding:18px 12px}
+.ve-stat b{font-size:1.9rem;font-weight:300;letter-spacing:-.02em;line-height:1.1;color:var(--gold)}
+.ve-stat span{font-size:.86rem;color:var(--mu)}
+.ve-stat small{font-size:.74rem}
+.ve-cach{display:grid;gap:18px 32px}
+.ve-cach-o{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.ve-bt{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 28%,transparent)}
+.ve-bt .ic{width:22px;height:22px}
+.ve-bt em{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;font-style:normal;font-family:var(--han);font-size:1.5rem;color:var(--gold);background:var(--lg-solid);opacity:0;transition:opacity .25s;pointer-events:none}
+@media (hover:hover){.ve-cach-o:hover .ve-bt em{opacity:1}}
+.ve-cach-o:focus-within .ve-bt em{opacity:1}
+.ve-cach-o strong{font-size:1.02rem}
+.ve-cach-o p{margin-top:2px;font-size:.9rem}
+.ve-dung ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:.92rem}
+.ve-h2{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:1.25rem;color:var(--tx);font-weight:600}
+.ve-h2 small{font-size:.8rem;font-weight:400;color:var(--mu)}
+.ve-dung .ve-h2{font-size:1.05rem}
+.ve-muc{margin-top:18px}
+.ve-chu{max-width:70ch;margin:0 0 14px;font-size:.88rem;line-height:1.9}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:var(--tint);box-shadow:var(--rim);color:var(--mu);font-size:.84rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .25s,color .25s}
+.chip small{font-size:.74rem;opacity:.7}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.ve-mon h3{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--edge);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ve-mon h3 small{font-weight:400;letter-spacing:0;color:var(--mu);font-size:.78rem}
+.ve-ds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0 32px}
+.ve-hang{border-bottom:1px solid var(--edge);min-width:0}
+.ve-hang>a,.ve-hang>div{display:grid;gap:3px;height:100%;align-content:start;padding:12px 0 12px 12px;border-left:2px solid transparent;color:inherit}
+.ve-hang>a{transition:background-color .2s}
+@media (hover:hover){.ve-hang>a:hover{background:color-mix(in srgb,var(--gold) 8%,transparent)}.ve-hang>a:hover .ve-nguon{text-decoration:underline}}
+.ve-hang.lop-trich>*{border-left-color:var(--gold)}
+.ve-hang.lop-so>*{border-left-color:color-mix(in srgb,var(--teal) 60%,transparent)}
+.ve-ten{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.ve-ten b{font-weight:600}
+.ve-han{font-family:var(--han);font-size:1.1rem}
+.ve-hang.lop-trich .ve-han{color:var(--gold)}
+.ve-ten span{color:var(--mu);font-size:.9rem}
+.ve-soan{color:var(--mu);font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
+.ve-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:2px;font-size:.82rem}
+.ve-the{display:inline-block;font-size:.78rem;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.ve-the.trich{color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.ve-the.so{color:var(--teal);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal) 45%,transparent);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.ve-doc{margin-left:8px;display:inline-block;font-size:.78rem;padding:0 8px;border-radius:999px;white-space:nowrap;color:var(--mu);border:1px dashed color-mix(in srgb,var(--mu) 60%,transparent)}
+.ve-doc.toan_bo{color:var(--gold);border-style:solid;border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.ve-chu .ve-doc{margin-left:0}
+.ve-nguon{color:var(--vi);white-space:nowrap}
+.ve-nguon.khong{color:var(--mu)}
+.ve-cuoi{margin-top:30px;text-align:center;font-size:.82rem}
+.ve-gh{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px;color:var(--mu)}
+.ve-github{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;margin-left:6px;border-radius:50%;opacity:.7;transition:opacity .2s,color .2s}
+.ve-github:hover,.ve-github:focus-visible{opacity:1;color:var(--gold)}
+@media (min-width:720px){
+  .ve-so{grid-template-columns:repeat(4,1fr)}
+  .ve-cach{grid-template-columns:repeat(2,1fr)}
+  .ve-ds{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){.ve-ds{grid-template-columns:repeat(3,1fr)}.ve-cach{grid-template-columns:repeat(3,1fr)}.ve-stat b{font-size:2.3rem}}
+@media (prefers-reduced-motion:reduce){.ve-bt em,.chip,.ve-hang>a{transition:none}}

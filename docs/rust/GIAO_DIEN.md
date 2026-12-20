@@ -123,3 +123,40 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
 - `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
 - `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
+
+## 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn)
+
+- Chọn ngày: kết quả trả cả 365 bảng chi tiết ngày (ẩn) trong một mảnh HTML (khoảng 960 KB, 33 KB gzip). Bấm ngày thì JavaScript mở bảng; không có JavaScript thì liên kết `#n-<ngày>` mở bảng bằng `:target`.
+- Khoảng xem là năm kèm "từ tháng, đến tháng", thay ô chọn một năm của bản cũ. Biểu mẫu không JavaScript hiện sẵn vai cưới (cô dâu, chú rể).
+- Danh sách "Việc khác" là ô chọn có nhóm, kèm nhóm "Đủ N việc theo sách"; bản cũ nạp lười.
+- Chọn ngày và Lịch dùng chung `css/lich.css`. Biểu tượng việc là bộ ký hiệu nằm riêng trong trang Chọn ngày (`SPRITE_VIEC`), không sửa `sprite.svg` dùng chung.
+- Lịch: chuyển tháng và năm bằng liên kết GET (`/lich?thang=YYYY-MM`, `/lich?nam=YYYY`, `&ngay=`); ô chọn tháng/năm là biểu mẫu GET `?m=&y=`. Dữ liệu cá nhân không nằm trong địa chỉ.
+- Văn khấn: bản đọc, tải .md và in dựng từ DOM đang hiện, không dựng từ dữ liệu như bản cũ. Văn bản `/api/trach-nhat` dạng chữ chưa hiện riêng.
+- `chup_giao_dien.js`: thử chạm giải nghĩa lấy phần tử đầu tiên đang hiện (trên Lịch, phần tử đầu theo DOM nằm trong bảng ẩn).
+
+## 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic)
+
+- Hỏi một việc có hai bảng Mai Hoa và Lục Hào; Công cụ khác có Lục Hào, Mai Hoa, Tam Thức, Lịch tiết khí và Thẻ cổ thư. Biểu mẫu Lục Hào và Mai Hoa có ở cả hai trang, cùng gửi tới một mảnh `/phan`.
+- Thêm so với bản cũ: công cụ Thẻ cổ thư và nút gieo ba đồng xu cho Lục Hào.
+- Tử Vi, Bát Tự, Sổ vận mệnh và Trạch Nhật chỉ hiện ở Công cụ khác dưới dạng thẻ dẫn sang Lá số và Chọn ngày.
+- Ô ngày giờ dùng `datetime-local` của trình duyệt, thay `dateBox` của bản cũ; cách hiện ngày theo ngôn ngữ của trình duyệt.
+- Trên màn từ 1024 px, cột kết quả có ô chờ "Kết quả hiện ở đây sau khi bấm Tính" để cột phải không trống; dưới 1024 px ô chờ ẩn.
+- Về QMystic có liên kết `https://` ra trang nguồn của sách, nên kiểm đường dẫn gốc chấp nhận liên kết ngoài.
+- Chưa thử trên trình duyệt: luồng tìm kiếm của Từ điển, gửi biểu mẫu, chuyến xem Kỳ Môn, tải Markdown. Mảnh `/phan` đã có test so với `/api`.
+
+## 11. Ghi chú khi làm R4b (Lá số)
+
+- Hai đoạn: `/phan/la-so` (Tử Vi, Bát Tự, chỗ tải Sổ, thanh xuất Markdown) và `/phan/so` (Sổ vận mệnh). Sổ chỉ soạn khi mở thẻ Sổ lần đầu: `la-so.js` gửi biểu mẫu ẩn `.ls-so-form` (ngày giờ sinh nằm trong trường ẩn, gửi bằng POST). Không có JS thì ba phần xếp liền nhau và Sổ mở bằng nút.
+- Nút "Tải file .md", "Chép nội dung" gọi `POST /api/xuat-md` như bản cũ (`xuat-md.js`); không có JS thì thanh này ẩn.
+- Thẻ "Hướng nhà" của trang Lá số bản cũ (Bát Trạch) không nằm trong ba thẻ của D2; phần này thuộc màn Phong thủy (R4d).
+- Ba chế độ Gọn, Đủ sao, Đọc từng ô đổi bằng CSS (`:has()` trên ô chọn); chế độ nhớ ở khóa `khk-laso-full` như bản cũ. Ô Mệnh được chọn sẵn ở máy chủ (`is-sel`, `data-doi`, `data-hop`) để `sky.js` vẽ tam phương tứ chính ngay khi mở.
+- `xu_ly/giao_dien.rs` có thêm `trang_man()` chọn hàm dựng trang theo `Man` (Lá số dùng `la_so::trang`, các màn khác vẫn dùng `man_cho`); R4c, R4d thêm nhánh của mình vào đây.
+
+## 12. Ghi chú khi làm R4d (Phong thủy)
+
+- Trang giữ năm bước gập và thứ tự của bản cũ. Thẻ Kết luận là tấm kính duy nhất trong `<main>`, dính bên trái từ 1080 px; hiệu ứng sáng lặp vô hạn của thẻ cũ bị bỏ vì ngân sách ở mục 5 không cho phép.
+- Biểu mẫu chính gửi `POST /phan/phong-thuy`; Thước Lỗ Ban có biểu mẫu riêng `#pt-thuoc` gửi `POST /phan/phong-thuy-thuoc`, các ô đo gắn vào nó bằng thuộc tính `form`. Đoạn trả về chia thành các phần `data-o`, `phong-thuy.js` chuyển từng phần vào chỗ của nó trong năm bước.
+- Không có JavaScript thì biểu mẫu vẫn gửi được, nhưng trang trả về không điền lại các ô đã nhập, kết quả nằm dưới biểu mẫu và chỉ xét một căn; so nhiều căn cần JavaScript.
+- Ô chọn tháng của sao tháng nằm trong biểu mẫu (bước 4, tấm Huyền Không), phía trên bàn phi tinh, vì tháng là một ô gửi lên máy chủ.
+- Thuật ngữ nhiều chữ có trong từ điển (nhóm Phong thủy được ưu tiên) được gạch chấm ngay ở máy chủ, lần xuất hiện đầu trong mỗi đoạn. Bản cũ làm việc này ở trình duyệt.
+- Dưới 560 px, cụm nút chọn tấm xuống dòng thay vì cuộn ngang để thấy đủ các tấm.

@@ -179,7 +179,9 @@ def noi_dung() -> dict[str, str]:
     def dump(v: object) -> str:
         return json.dumps(v, ensure_ascii=False, separators=(",", ":")) + "\n"
 
-    return {"tu-dien.json": dump(tu_dien()), "chu-han.json": dump(chu_han())}
+    # nguon.json (trang Về QMystic): bản sao nguyên văn của web/static/nguon.json, để R5 gỡ web/static được.
+    nguon = (REPO / "web/static/nguon.json").read_text(encoding="utf-8")
+    return {"tu-dien.json": dump(tu_dien()), "chu-han.json": dump(chu_han()), "nguon.json": nguon}
 
 
 def main() -> int:

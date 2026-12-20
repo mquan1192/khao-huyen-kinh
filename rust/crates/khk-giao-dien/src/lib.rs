@@ -7,15 +7,31 @@
 //! - [`khung`]: khung trang chung ([`khung::trang`]), [`BoiCanh`] (tiền tố `KHK_BASE_PATH`, tên tài
 //!   sản đã băm), [`Man`] (mười trang theo thứ tự mục).
 //! - [`trang_chu`]: Trang chủ (gồm thẻ Hôm nay và mục Trong ngày).
+//! - [`la_so`]: Lá số (Tử Vi, Bát Tự, Sổ vận mệnh, hướng dẫn đọc, xuất Markdown).
 //! - [`man_cho`]: khung chờ của các trang chưa dựng.
 //! - [`phan`]: đoạn HTML trả cho `POST /phan/<ten>` (thông báo lỗi, khung chèn kết quả).
 
+pub mod chon_ngay;
+pub mod cong_cu;
+mod dung_chung;
+pub mod hoi;
 pub mod html;
 pub mod khung;
+pub mod la_so;
+pub mod lich;
 pub mod man_cho;
 pub mod ngay;
 pub mod phan;
+pub mod phong_thuy;
 pub mod trang_chu;
+pub mod tu_dien;
+pub mod ve;
+
+pub mod bieu_mau;
+mod huong_dan;
+pub mod que;
+pub mod tam_thuc;
+pub mod van_khan;
 
 pub use html::Html;
 pub use khung::{BoiCanh, Man, TaiSan};
