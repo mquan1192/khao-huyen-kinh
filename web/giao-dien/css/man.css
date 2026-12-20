@@ -1,0 +1,5 @@
+/* Trang chờ (chín trang ngoài Trang chủ) cho tới khi các chặng R4b–R4e dựng trang thật. */
+.man-cho{padding-top:12px;min-height:50vh}
+.man-cho .tieu{max-width:36rem}
+.man-cho .tieu h1{font-size:2rem}
+@media (min-width:1024px){.man-cho .tieu h1{font-size:2.6rem}}

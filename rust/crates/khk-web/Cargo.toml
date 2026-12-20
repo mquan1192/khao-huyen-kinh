@@ -17,6 +17,7 @@ khk-cli.workspace = true
 khk-lich.workspace = true
 khk-bat-tu.workspace = true
 khk-tri-thuc.workspace = true
+khk-giao-dien.workspace = true
 axum.workspace = true
 tokio.workspace = true
 serde_json.workspace = true
@@ -27,9 +28,17 @@ sha2.workspace = true
 # Tắt mặc định; bản phát hành không bao giờ bật (.github/workflows/release.yml kiểm).
 test-hooks = []
 
+[dev-dependencies]
+# tests/giao_dien.rs giải nén tài sản nén sẵn để so với bản gốc.
+flate2.workspace = true
+brotli.workspace = true
+
 [build-dependencies]
-# build.rs nhúng web/static và tính sẵn ETag (SHA-256) của từng tệp.
+# build.rs nhúng web/static và tính sẵn ETag (SHA-256) của từng tệp; nhúng web/giao-dien với tên
+# băm, nén sẵn gzip (flate2) và brotli.
 sha2.workspace = true
+flate2.workspace = true
+brotli.workspace = true
 
 [lints]
 workspace = true

@@ -13,6 +13,7 @@ pub mod cau_hinh;
 mod ghep;
 pub mod ket_noi;
 mod phong_ve;
+mod tai_san;
 mod tinh;
 mod xu_ly;
 
@@ -23,7 +24,7 @@ use std::time::Duration;
 use axum::Router;
 use tokio::net::TcpSocket;
 
-pub use cau_hinh::CauHinh;
+pub use cau_hinh::{CauHinh, GiaoDien};
 pub use ket_noi::{KetNoi, NhanKetNoi};
 pub use xu_ly::May;
 

@@ -1,0 +1,125 @@
+# QMystic: giao diện mới trên máy chủ Rust (chặng R4)
+
+Tài liệu này là đặc tả chặng R4 của `docs/rust/KE_HOACH.md`. Ngày 20/12/2026 anh Quân chọn hướng giao diện: "C đẹp / Nhưng cho thêm thiên văn, chòm sao như A" (bản D: kính lỏng của bản C dưới trời sao của bản A). Cùng ngày anh góp ý thêm: bố cục gần cấu trúc cũ của KHK, tối ưu cho điện thoại, tablet, 1080 và 1440, chế độ sáng không quá sáng, không dùng icon là chữ Hán, vùng sáng theo chuột dịu lại, giữ hiệu ứng trang chủ cũ, chuyển cảnh theo một hướng thống nhất. Anh duyệt bản mẫu D2 theo các góp ý đó.
+
+Bản mẫu chốt là D2 trong `/mnt/project-files/khk-rust/mockup/d2/` (ảnh ở `mockup/anh/d2-*.png`). Mọi màn của giao diện mới bám theo D2 về bố cục, màu, chữ, khoảng cách, kính và hiệu ứng.
+
+## 1. Mục tiêu và phạm vi
+
+- Thay toàn bộ giao diện `web/static` (khoảng 8.700 dòng JavaScript và CSS dựng trang ở trình duyệt) bằng trang dựng sẵn ở `khk-web`. JavaScript chỉ lo phần tương tác.
+- Giữ đủ chức năng của bản hiện tại. Không bỏ môn nào, không đổi kết quả tính. Lời giải, chú giải ⓘ, giải nghĩa chữ Hán, hướng dẫn đọc giữ nguyên nội dung, chỉ đổi cách trình bày.
+- Giữ nguyên mọi đường dẫn `/api/*` (qdash và dashboard qhome đang gọi `/api/lich-ngay`, `/api/hom-nay`).
+- Ngoài phạm vi: đổi kết quả các môn, thêm môn mới, deploy.
+
+## 2. Bố cục (theo D2, gần cấu trúc cũ)
+
+| Trang | Đường dẫn | Nội dung |
+|---|---|---|
+| Trang chủ | `/` | Huy hiệu âm dương (hiệu ứng mở, quầng sáng, lấp lánh như bản cũ), tên 考玄經 chạm để xem nghĩa; thẻ Hôm nay (ngày dương, âm lịch, can chi, vòng 12 giờ); sáu ô Xem lá số, Chọn ngày, Lịch, Hỏi một việc, Văn khấn, Phong thủy có hình động như bản cũ; mục "Trong ngày": tứ trụ, tiết khí, quẻ giờ, Kỳ Môn giờ, sắp tới |
+| Lá số | `/la-so` | Tử Vi, Bát Tự, Sổ vận mệnh, hướng dẫn đọc theo thứ tự, xuất Markdown |
+| Chọn ngày | `/chon-ngay` | Chọn ngày theo việc và vai người, điểm, chú giải, tuổi xung |
+| Lịch | `/lich` | Lịch tháng và lịch năm: âm lịch, can chi, giờ hoàng đạo, nhị thập bát tú |
+| Văn khấn | `/van-khan` | 20 lễ, sắm lễ |
+| Phong thủy | `/phong-thuy` | Toàn bộ phong thủy hiện có: tọa hướng, Bát Trạch, Huyền Không, vận, thủy pháp, Thước Lỗ Ban, trấn mạch, cải tạo, chung cư |
+| Từ điển | `/tu-dien` | Từ điển thuật ngữ, chữ Hán |
+| Hỏi một việc | `/hoi` | Gieo quẻ Mai Hoa hoặc Lục Hào cho một câu hỏi |
+| Công cụ khác | `/cong-cu` | Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư và các môn trong `/api/mon` |
+| Về QMystic | `/ve` | Giới thiệu, nguồn sách, cách dùng |
+
+Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng chuyển cảnh theo thứ tự này.
+
+Điều hướng:
+
+- Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng sáu trang còn lại (lưới 3 cột, icon và tên).
+- Từ 1024 px (tablet ngang, 1080, 1440): thanh trên kính lỏng: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm" (Hỏi một việc, Công cụ khác, Về QMystic). Không có thanh dưới.
+- Nút tròn ở góc phải mở bảng Giao diện (Sáng, Tối, Tự động) và Cỡ chữ (Nhỏ, Vừa, Lớn).
+- Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
+
+Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080 và 1440, sáng và tối.
+
+## 3. Kiến trúc
+
+### 3.1. Dựng trang ở máy chủ
+
+- Trang không chứa dữ liệu cá nhân dựng bằng GET: Trang chủ (gồm Hôm nay), lịch, từ điển, nguồn sách, Về QMystic, các biểu mẫu nhập.
+- Kết quả có dữ liệu cá nhân (ngày giờ sinh, tuổi, hướng nhà) đi bằng POST tới `/phan/<ten>` và trả về một đoạn HTML. JavaScript gửi biểu mẫu bằng `fetch` rồi chèn đoạn đó vào trang. Không có JavaScript thì biểu mẫu POST thẳng và máy chủ trả cả trang. Ngày sinh không nằm trong URL, không vào lịch sử trình duyệt, không vào log.
+- `/phan/*` đi qua cùng các lớp phòng vệ với `/api/*`: mã 6 số khi bật, giới hạn theo IP và trần chung, giới hạn thân yêu cầu, thời gian chờ, bộ đệm kết quả. Phép tính gọi thẳng hàm Rust của các crate môn (như `khk-web` đang làm cho `/api/*`), không gọi tiến trình con.
+- Mã dựng HTML nằm trong crate mới `rust/crates/khk-giao-dien` (thư viện thuần, không phụ thuộc axum): nhận dữ liệu đã tính (`serde_json::Value` hoặc kiểu của các crate môn), trả `String`. `khk-web` chỉ định tuyến và gọi crate này.
+- Viết HTML bằng một bộ dựng nhỏ tự viết trong `khk-giao-dien` (thoát `& < > " '` mặc định, chèn HTML thô phải gọi tên riêng). Không thêm thư viện mẫu trang.
+
+### 3.2. Tài sản (CSS, JS, dữ liệu tra cứu)
+
+- Nguồn ở thư mục mới `web/giao-dien/`. Không sửa `web/static` trong chặng R4; thư mục đó bị gỡ ở R5.
+- `build.rs` của `khk-web` nhúng `web/giao-dien`, đặt tên kèm 10 ký tự hex đầu của SHA-256 (`/a/qm.3f9c0a1b2d.css`), nén sẵn gzip (flate2) và brotli (crate `brotli` 9.1.6, đã có trong danh sách thư viện của qdash). Trả theo `Accept-Encoding`, `Cache-Control: public, max-age=31536000, immutable`, `Vary: Accept-Encoding`.
+- Dữ liệu từ điển (`web/static/glossary-data.js`) và chữ Hán (`web/static/han.js`) chuyển thành JSON trong `web/giao-dien/du-lieu/` bằng một script sinh có `--check` (đặt ở `rust/tools/`, chạy trong CI). Trang tải JSON này khi người dùng chạm thuật ngữ đầu tiên, không tải lúc mở trang.
+- Không phông web: dùng phông hệ thống như bản D (chữ Hán dùng phông Serif CJK của máy).
+
+### 3.3. Bật giao diện mới
+
+Biến `KHK_GIAO_DIEN=moi|cu`. Trong chặng R4 mặc định là `cu` (giao diện `web/static`, để `rust/tools/golden_web.py` vẫn so khớp với `web/server.py`). Khi xong R4 và qua rà soát, đổi mặc định sang `moi`. Ở chế độ `moi`, đường dẫn tệp cũ (`/index.html`, `/app.js`...) trả 404, `/api/*` giữ nguyên. `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang mới: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
+
+### 3.4. Bảo mật
+
+- CSP như hiện tại: `script-src 'self'`, `style-src 'self'`, không mã nội tuyến, không `style=""` trong HTML (đặt biến CSS qua JS hoặc lớp). `form-action 'self'`.
+- Mọi chữ do người dùng nhập được thoát khi in ra. Có test cho thoát HTML.
+- Không lưu ngày sinh ở máy chủ; trình duyệt nhớ ở `localStorage` như bản hiện tại (người dùng xóa được).
+
+## 4. Hệ thiết kế (theo D2)
+
+- Biến màu, bo góc, bóng, khoảng cách lấy từ `mockup/d2/d2.css` (phần D cộng phần "D2" ở cuối tệp). Chế độ sáng dùng nền xám tím `#e7e5ef`, kính đục vừa, cực quang nhạt; không dùng nền gần trắng. Khoảng cách 8 đến 12 / 18 / 24 / 40 px, giữ khoảng thở giữa các mục.
+- Icon là icon nét dễ hiểu (sprite SVG như D2: lá số 12 ô, lịch có ngôi sao, tờ lịch, đồng xu, nén nhang, la bàn, sách, lưới, chữ i). Không dùng chữ Hán làm icon. Chữ Hán của mục (命, 擇, 曆, 卦, 祝, 羅) chỉ hiện ở góc ô khi rê chuột, đưa tiêu điểm hoặc giữ tay.
+- Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
+- Trời sao (`sky.js`): canvas cố định dưới cực quang; chạm vào khoảng trời trống thì Bắc Đẩu hoặc Nam Đẩu sáng rồi tắt; chỉ vẽ khung hình khi đang có hiệu ứng.
+- Vùng sáng theo con trỏ (`.fx-spot`): rất nhẹ (gradient trắng 16% ở sáng, 7% ở tối, bán kính 320 px), chỉ với chuột, tắt trên màn cảm ứng.
+- Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
+- Lá số Tử Vi: chạm cung thì tam phương tứ chính nối như chòm sao (`.ls-lines`).
+- Giao diện Sáng, Tối, Tự động là ba nút riêng; cỡ chữ Nhỏ, Vừa, Lớn là ba nút riêng (gu anh ngày 27/11/2026). `boot.js` đặt giao diện trước khi vẽ để không nháy màu.
+- Chữ có gạch chấm mở giải nghĩa khi chạm (popover). Chữ Hán chạm để xem âm Hán Việt và nghĩa.
+- Giảm chuyển động, giảm trong suốt, tương phản cao, `forced-colors` đều có nhánh riêng.
+- Chữ trên giao diện ngắn, không lời thừa; theo `writing-style-check` và `references/style-guide-vi.md`.
+
+## 5. Ngân sách và cách đo
+
+| Hạng mục | Ngưỡng |
+|---|---|
+| JavaScript tải lúc mở một trang (gzip) | ≤ 60 KB |
+| CSS tải lúc mở một trang (gzip) | ≤ 40 KB |
+| HTML một trang (gzip) | ≤ 60 KB |
+| Lớp kính trên một màn | ≤ 3 |
+| Hiệu ứng lặp vô hạn khi không chạm | 0, trừ huy hiệu trang chủ (mục 4) |
+| LCP, 4G mô phỏng, 390 px | < 1 giây |
+| Tương phản chữ (WCAG 2.2 AA) | ≥ 4,5:1 chữ thường, ≥ 3:1 chữ lớn |
+
+- `rust/tools/ngan_sach.py`: đo kích thước gzip theo từng trang, đếm lớp kính, báo vượt ngưỡng (mã thoát 1).
+- `rust/tools/chup_giao_dien.js` (Playwright có sẵn trong container): chụp mọi trang ở 390, 768, 1080 và 1440 px, sáng và tối, ghi lỗi console. Ảnh không commit; ảnh đưa vào báo cáo PR.
+
+## 6. Kiểm
+
+- `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` (test dựng HTML: thoát chữ, đủ các mục, liên kết theo `KHK_BASE_PATH`, CSP không có nội tuyến).
+- `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ vẫn đạt ở `KHK_GIAO_DIEN=cu`.
+- Kiểm nội dung: với cùng đầu vào, các trường chính trên trang mới (sao từng cung, tứ trụ, điểm ngày, sơn hướng, phi tinh...) khớp JSON của `/api/<mon>`. Mỗi màn có test so vài ca.
+- `ngan_sach.py` đạt; ảnh chụp 390, 768, 1080 và 1440, sáng và tối, không lỗi console.
+- Bốn bước kiểm của README.
+
+## 7. Chia việc
+
+| PR | Nội dung |
+|---|---|
+| R4a | Nền: crate `khk-giao-dien` (bộ dựng HTML, khung trang, thanh dưới, thanh trên, bảng Thêm, trời sao), tài sản băm tên và nén sẵn, `KHK_GIAO_DIEN`, `/phan/*`, công cụ đo và chụp; Trang chủ đầy đủ (gồm thẻ Hôm nay và Trong ngày); các trang còn lại để khung |
+| R4b | Lá số: Tử Vi, Bát Tự, Sổ vận mệnh, hướng dẫn đọc, xuất Markdown |
+| R4c | Chọn ngày, Lịch (tháng, năm), Văn khấn |
+| R4d | Phong thủy |
+| R4e | Từ điển, Hỏi một việc, Công cụ khác, Về QMystic |
+| R4f | Rà soát độc lập (ngữ cảnh mới), sửa, đổi mặc định sang `moi` |
+
+R4b đến R4e chạy song song sau khi R4a merge. Mỗi PR tự merge khi kiểm đạt (anh chọn ngày 19/12/2026). Deploy một lượt sau R5.
+
+## 8. Ghi chú khi làm R4a
+
+Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
+
+- Mục "Trong ngày" có thêm ô Ngày (hoàng đạo hay hắc đạo, trực, nên làm, kiêng, hướng xuất hành, nạp âm) lấy từ `/api/lich-ngay`; thẻ Hôm nay có thêm dòng hoàng đạo và trực. Lý do: dữ liệu đã có sẵn ở máy chủ, ô này lấp hàng thứ hai của lưới 4 cột thay cho khoảng trống bên phải mục Sắp tới.
+- Giọt kính nằm sẵn trong mục đang mở (máy chủ dựng), không đo bằng JavaScript. Khi chuyển trang, View Transitions trượt giọt từ mục cũ sang mục mới. Hướng trượt do `boot.js` đặt: lúc rời trang (`pageswap`) ghi thứ tự mục vào `sessionStorage`, lúc mở trang (`pagereveal`) so với `data-tt` của trang mới.
+- Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
+- `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
+- `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).

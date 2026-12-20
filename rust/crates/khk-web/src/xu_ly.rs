@@ -1,5 +1,8 @@
 //! Xử lý một yêu cầu HTTP như `Handler` của `web/server.py`: định tuyến theo đường dẫn thô (không
 //! giải mã `%`), mã truy cập, giới hạn tần suất, CORS, header bảo mật, tệp tĩnh và API tính.
+//! Giao diện mới (`KHK_GIAO_DIEN=moi`) ở mô-đun con [`giao_dien`].
+
+mod giao_dien;
 
 use std::io::Write as _;
 use std::sync::Arc;
@@ -18,7 +21,7 @@ use crate::api::{self, ApiError, CLI_FAILED_MESSAGE, Loi, MAX_INPUT_BYTES};
 use crate::bo_dem::BoDem;
 #[cfg(feature = "test-hooks")]
 use crate::cau_hinh::doc_gio_thu;
-use crate::cau_hinh::{CauHinh, strip_py};
+use crate::cau_hinh::{CauHinh, GiaoDien, strip_py};
 use crate::ghep::{self, Chay, hom_nay, lich_ngay};
 use crate::ket_noi::KetNoi;
 use crate::phong_ve::{GioiHan, KhoaChung, KhoaSaiMa, ip_key};
@@ -482,7 +485,28 @@ impl<'a> YeuCau<'a> {
         log(&format!("SECURITY {event} ip={ip}"));
     }
 
+    /// Mã truy cập gửi kèm yêu cầu: header `Authorization: Bearer`, hoặc `?token=`.
+    fn ma_gui(&self) -> String {
+        let auth = self
+            .headers
+            .get("authorization")
+            .map_or_else(Vec::new, |v| v.as_bytes().to_vec());
+        if auth.len() >= 7 && auth[..7].eq_ignore_ascii_case(b"bearer ") {
+            strip_py(&latin1(&auth[7..])).to_owned()
+        } else if auth.eq_ignore_ascii_case(b"bearer") {
+            // hyper bỏ khoảng trắng cuối header: `Bearer ` (mã rỗng) đến đây thành `Bearer`.
+            String::new()
+        } else {
+            qs_dau(&self.query, "token").unwrap_or_default()
+        }
+    }
+
     fn duoc_phep(&self) -> Result<bool, ApiError> {
+        self.duoc_phep_ma(&self.ma_gui())
+    }
+
+    /// Kiểm mã `given` (khóa khi dò mã, như `duoc_phep`).
+    fn duoc_phep_ma(&self, given: &str) -> Result<bool, ApiError> {
         let Some(token) = &self.cfg().token else {
             return Ok(true);
         };
@@ -504,18 +528,6 @@ impl<'a> YeuCau<'a> {
                 format!("nhập sai mật mã nhiều lần, thử lại sau {phut} phút"),
             ));
         }
-        let auth = self
-            .headers
-            .get("authorization")
-            .map_or_else(Vec::new, |v| v.as_bytes().to_vec());
-        let given = if auth.len() >= 7 && auth[..7].eq_ignore_ascii_case(b"bearer ") {
-            strip_py(&latin1(&auth[7..])).to_owned()
-        } else if auth.eq_ignore_ascii_case(b"bearer") {
-            // hyper bỏ khoảng trắng cuối header: `Bearer ` (mã rỗng) đến đây thành `Bearer`.
-            String::new()
-        } else {
-            qs_dau(&self.query, "token").unwrap_or_default()
-        };
         if bang_nhau(given.as_bytes(), token.as_bytes()) {
             may.khoa_sai.dung(&ip);
             may.khoa_chung.dung(&ip, may.now());
@@ -643,6 +655,7 @@ impl<'a> YeuCau<'a> {
         let kq = match self.gioi_han(GioiHanLoai::YeuCau) {
             Err(e) => Err(Loi::from(e)),
             Ok(()) if duong_dan.starts_with("/api/") => self.api_get(&duong_dan).await,
+            Ok(()) if self.cfg().giao_dien == GiaoDien::Moi => self.giao_dien_get(&duong_dan).await,
             Ok(()) => self.tinh(&duong_dan),
         };
         kq.unwrap_or_else(|e| self.loi(e))
@@ -752,6 +765,16 @@ impl<'a> YeuCau<'a> {
     }
 
     async fn post(&mut self, than: Body) -> (u16, Response) {
+        if self.cfg().giao_dien == GiaoDien::Moi
+            && let Some(ten) = self
+                .duong_dan_noi()
+                .and_then(|d| d.strip_prefix("/phan/").map(str::to_owned))
+        {
+            if let Err(e) = self.gioi_han(GioiHanLoai::YeuCau) {
+                return self.loi(e.into());
+            }
+            return self.phan_post(&ten, than).await;
+        }
         match self.api_post(than).await {
             Ok(x) => x,
             Err(e) => self.loi(e),
@@ -811,15 +834,25 @@ impl<'a> YeuCau<'a> {
 
     /// Kiểm `Content-Type`, `Content-Length` rồi đọc thân yêu cầu.
     async fn doc_than(&mut self, than: Body) -> Result<Bytes, Loi> {
+        self.doc_than_kieu(
+            than,
+            "application/json",
+            "Content-Type phải là application/json",
+        )
+        .await
+    }
+
+    /// Như [`Self::doc_than`] với kiểu nội dung `kieu`.
+    async fn doc_than_kieu(
+        &mut self,
+        than: Body,
+        kieu: &str,
+        sai_kieu: &str,
+    ) -> Result<Bytes, Loi> {
         let ctype = self.header("content-type").unwrap_or_default();
         let ctype = strip_py(ctype.split(';').next().unwrap_or("")).to_lowercase();
-        if ctype != "application/json" {
-            return Err(ApiError::new(
-                415,
-                "CONTENT_TYPE",
-                "Content-Type phải là application/json",
-            )
-            .into());
+        if ctype != kieu {
+            return Err(ApiError::new(415, "CONTENT_TYPE", sai_kieu).into());
         }
         let sai_do_dai = || ApiError::new(400, "BAD_LENGTH", "Content-Length không hợp lệ");
         let do_dai = match self.header("content-length").filter(|s| !s.is_empty()) {
@@ -850,22 +883,9 @@ impl<'a> YeuCau<'a> {
     /// Chờ chỗ tính rồi tính trong tiến trình (luồng riêng): một môn như `run_mon`, hoặc một API
     /// ghép như `COMPOSITE[key](payload, run)`.
     async fn tinh_mon(&self, phep: PhepTinh) -> Result<(u16, Bytes), Loi> {
-        // Bản Python không đọc socket trong lúc chờ chỗ tính và tính: thời gian chờ đọc tạm ngưng.
-        let _ban = self.ket_noi.bat_dau();
-        let cho = thoi_gian(self.cfg().thoi_gian_tinh);
-        let cong = Arc::clone(&self.may.cong_tinh).acquire_owned();
-        let giay_phep = match cho {
-            Some(d) => tokio::time::timeout(d, cong)
-                .await
-                .ok()
-                .and_then(Result::ok),
-            None => cong.await.ok(),
-        }
-        .ok_or_else(|| ApiError::new(503, "BUSY", "máy chủ đang bận, thử lại sau"))?;
         let may = Arc::clone(&self.may_arc);
-        // Giấy phép đi cùng phép tính: nếu quá giờ, chỗ tính chỉ được trả khi phép tính xong.
-        let viec = tokio::task::spawn_blocking(move || {
-            let kq = match phep {
+        let kq = self
+            .tinh_gioi_han(move || match phep {
                 PhepTinh::Mon {
                     key,
                     fmt,
@@ -879,7 +899,36 @@ impl<'a> YeuCau<'a> {
                     payload,
                     hom_nay,
                 } => ghep::build(&key, &payload, hom_nay, &may.ghep, RELEASE.trim()),
-            };
+            })
+            .await?;
+        let status = if api::dung_py(kq.get("ok")) { 200 } else { 422 };
+        Ok((
+            status,
+            Bytes::from(serde_json::to_vec(&kq).unwrap_or_default()),
+        ))
+    }
+
+    /// Chờ chỗ tính (`KHK_MAX_CONCURRENCY`) rồi chạy `f` trên luồng riêng, dừng chờ sau
+    /// `KHK_TIMEOUT_S`; dùng chung cho `POST /api/*` và `POST /phan/*`.
+    async fn tinh_gioi_han<T: Send + 'static>(
+        &self,
+        f: impl FnOnce() -> Result<T, Loi> + Send + 'static,
+    ) -> Result<T, Loi> {
+        // Bản Python không đọc socket trong lúc chờ chỗ tính và tính: thời gian chờ đọc tạm ngưng.
+        let _ban = self.ket_noi.bat_dau();
+        let cho = thoi_gian(self.cfg().thoi_gian_tinh);
+        let cong = Arc::clone(&self.may.cong_tinh).acquire_owned();
+        let giay_phep = match cho {
+            Some(d) => tokio::time::timeout(d, cong)
+                .await
+                .ok()
+                .and_then(Result::ok),
+            None => cong.await.ok(),
+        }
+        .ok_or_else(|| ApiError::new(503, "BUSY", "máy chủ đang bận, thử lại sau"))?;
+        // Giấy phép đi cùng phép tính: nếu quá giờ, chỗ tính chỉ được trả khi phép tính xong.
+        let viec = tokio::task::spawn_blocking(move || {
+            let kq = f();
             drop(giay_phep);
             kq
         });
@@ -897,12 +946,7 @@ impl<'a> YeuCau<'a> {
             log("khk_api: CLI lỗi: phép tính dừng bất thường");
             return Err(ApiError::new(500, "CLI_FAILED", CLI_FAILED_MESSAGE).into());
         };
-        let kq = kq?;
-        let status = if api::dung_py(kq.get("ok")) { 200 } else { 422 };
-        Ok((
-            status,
-            Bytes::from(serde_json::to_vec(&kq).unwrap_or_default()),
-        ))
+        kq
     }
 
     /// Phương thức không có `do_<METHOD>`: trang lỗi 501 của `http.server` (`send_error`).
