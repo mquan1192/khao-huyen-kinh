@@ -15,6 +15,7 @@ pub mod khung;
 pub mod man_cho;
 pub mod ngay;
 pub mod phan;
+pub mod phong_thuy;
 pub mod trang_chu;
 
 pub use html::Html;

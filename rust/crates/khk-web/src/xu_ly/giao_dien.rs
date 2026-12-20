@@ -44,8 +44,21 @@ pub(crate) struct Phan {
     pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<String, Loi>,
 }
 
+mod phong_thuy;
+
 /// Các đoạn của giao diện mới. R4b–R4e thêm đoạn của màn mình vào đây.
-const PHAN: &[Phan] = &[];
+const PHAN: &[Phan] = &[
+    Phan {
+        ten: "phong-thuy",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh(f, bc, ngay)),
+    },
+    Phan {
+        ten: "phong-thuy-thuoc",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh_thuoc(f, bc, ngay)),
+    },
+];
 
 #[cfg(test)]
 const PHAN_THU: &[Phan] = &[Phan {
@@ -166,6 +179,7 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
+            Man::PhongThuy => phong_thuy::trang(&self.boi_canh(), self.hom_nay().nam, None)?,
             m => man_cho::trang(&self.boi_canh(), m, None),
         };
         Ok(self.gui_trang(200, html))
@@ -234,7 +248,13 @@ impl YeuCau<'_> {
         };
         match man {
             Some(m) if !la_doan => {
-                let trang = man_cho::trang(&self.boi_canh(), m, Some(&html));
+                let trang = match m {
+                    Man::PhongThuy => {
+                        phong_thuy::trang(&self.boi_canh(), self.hom_nay().nam, Some(&html))
+                            .unwrap_or_else(|_| man_cho::trang(&self.boi_canh(), m, Some(&html)))
+                    }
+                    _ => man_cho::trang(&self.boi_canh(), m, Some(&html)),
+                };
                 (
                     status,
                     self.gui(

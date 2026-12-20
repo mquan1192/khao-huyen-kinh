@@ -123,3 +123,12 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
 - `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu.
 - `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
+
+Ghi chú khi làm R4d (Phong thủy):
+
+- Trang giữ năm bước gập và thứ tự của bản cũ. Thẻ Kết luận là tấm kính duy nhất trong `<main>`, dính bên trái từ 1080 px; hiệu ứng sáng lặp vô hạn của thẻ cũ bị bỏ vì ngân sách ở mục 5 không cho phép.
+- Biểu mẫu chính gửi `POST /phan/phong-thuy`; Thước Lỗ Ban có biểu mẫu riêng `#pt-thuoc` gửi `POST /phan/phong-thuy-thuoc`, các ô đo gắn vào nó bằng thuộc tính `form`. Đoạn trả về chia thành các phần `data-o`, `phong-thuy.js` chuyển từng phần vào chỗ của nó trong năm bước.
+- Không có JavaScript thì biểu mẫu vẫn gửi được, nhưng trang trả về không điền lại các ô đã nhập, kết quả nằm dưới biểu mẫu và chỉ xét một căn; so nhiều căn cần JavaScript.
+- Ô chọn tháng của sao tháng nằm trong biểu mẫu (bước 4, tấm Huyền Không), phía trên bàn phi tinh, vì tháng là một ô gửi lên máy chủ.
+- Thuật ngữ nhiều chữ có trong từ điển (nhóm Phong thủy được ưu tiên) được gạch chấm ngay ở máy chủ, lần xuất hiện đầu trong mỗi đoạn. Bản cũ làm việc này ở trình duyệt.
+- Dưới 560 px, cụm nút chọn tấm xuống dòng thay vì cuộn ngang để thấy đủ các tấm.
