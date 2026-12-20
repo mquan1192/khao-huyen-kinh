@@ -25,6 +25,8 @@ use crate::ghep::{Chay, lich_ngay, xem_ngay};
 use crate::tai_san::{self, BangTaiSan};
 use crate::tinh;
 
+mod tra_cuu;
+
 const HTML_CTYPE: &str = "text/html; charset=utf-8";
 const FORM_CTYPE: &str = "application/x-www-form-urlencoded";
 /// Số ngày tính trước cho mục "Sắp tới" của Hôm nay.
@@ -68,7 +70,10 @@ const PHAN_THU: &[Phan] = &[Phan {
 const PHAN_THU: &[Phan] = &[];
 
 fn tim_phan(ten: &str) -> Option<&'static Phan> {
-    PHAN.iter().chain(PHAN_THU).find(|p| p.ten == ten)
+    PHAN.iter()
+        .chain(PHAN_THU)
+        .chain(tra_cuu::PHAN_TRA_CUU)
+        .find(|p| p.ten == ten)
 }
 
 /// Đọc thân `application/x-www-form-urlencoded`.
@@ -166,7 +171,9 @@ impl YeuCau<'_> {
         let man = Man::tu_duong_dan(duong_dan).ok_or_else(khong_co)?;
         let html = match man {
             Man::TrangChu => self.trang_chu().await?,
-            m => man_cho::trang(&self.boi_canh(), m, None),
+            m => self
+                .trang_tra_cuu(m, "", None)
+                .unwrap_or_else(|| man_cho::trang(&self.boi_canh(), m, None)),
         };
         Ok(self.gui_trang(200, html))
     }
@@ -234,7 +241,9 @@ impl YeuCau<'_> {
         };
         match man {
             Some(m) if !la_doan => {
-                let trang = man_cho::trang(&self.boi_canh(), m, Some(&html));
+                let trang = self
+                    .trang_tra_cuu(m, ten, Some(&html))
+                    .unwrap_or_else(|| man_cho::trang(&self.boi_canh(), m, Some(&html)));
                 (
                     status,
                     self.gui(

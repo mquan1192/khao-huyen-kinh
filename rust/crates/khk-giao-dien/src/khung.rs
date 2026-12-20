@@ -215,6 +215,9 @@ impl Man {
     pub fn css(self) -> &'static str {
         match self {
             Self::TrangChu => "css/trang-chu.css",
+            Self::TuDien => "css/tu-dien.css",
+            Self::Hoi | Self::CongCu => "css/tra-cuu.css",
+            Self::Ve => "css/ve.css",
             _ => "css/man.css",
         }
     }
@@ -223,6 +226,9 @@ impl Man {
     pub fn js(self) -> Option<&'static str> {
         match self {
             Self::TrangChu => Some("trang-chu.js"),
+            Self::TuDien => Some("tu-dien.js"),
+            Self::Hoi | Self::CongCu => Some("tra-cuu.js"),
+            Self::Ve => Some("ve.js"),
             _ => None,
         }
     }
