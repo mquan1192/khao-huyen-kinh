@@ -1,0 +1,595 @@
+{
+  "ghi": "Lời thường người dùng hay gõ, gắn vào thuật ngữ của Từ điển để ô tìm ra đúng mục. Khóa là tên thuật ngữ đúng như cột 2 của tu-dien.json. Chỉ thêm cụm có nghĩa rõ ràng với mục đó; không thêm lời luận tốt xấu.",
+  "muc": {
+    "Tài Bạch": [
+      "tiền bạc",
+      "tiền tài",
+      "tài lộc",
+      "cung tài lộc",
+      "cung tiền",
+      "thu nhập",
+      "của cải"
+    ],
+    "Quan Lộc": [
+      "công việc",
+      "sự nghiệp",
+      "nghề nghiệp",
+      "công danh",
+      "cung sự nghiệp",
+      "thăng chức"
+    ],
+    "Phu Thê": [
+      "vợ chồng",
+      "hôn nhân",
+      "người yêu",
+      "cung vợ chồng",
+      "cung hôn nhân"
+    ],
+    "Tử Tức": [
+      "con cái",
+      "sinh con",
+      "cung con cái"
+    ],
+    "Phụ Mẫu": [
+      "cha mẹ",
+      "bố mẹ",
+      "ba má",
+      "cung cha mẹ"
+    ],
+    "Huynh Đệ": [
+      "anh chị em",
+      "anh em",
+      "cung anh em"
+    ],
+    "Điền Trạch": [
+      "nhà cửa",
+      "đất đai",
+      "nhà đất",
+      "cung nhà đất",
+      "mua nhà"
+    ],
+    "Tật Ách": [
+      "sức khỏe",
+      "bệnh tật",
+      "ốm đau",
+      "cung sức khỏe"
+    ],
+    "Thiên Di": [
+      "đi xa",
+      "xuất ngoại",
+      "đi nước ngoài",
+      "ra ngoài",
+      "cung di chuyển"
+    ],
+    "Nô Bộc": [
+      "bạn bè",
+      "cấp dưới",
+      "nhân viên",
+      "người giúp việc",
+      "giao du"
+    ],
+    "Phúc Đức": [
+      "phúc phần",
+      "phước đức",
+      "ông bà tổ tiên",
+      "dòng họ"
+    ],
+    "Mệnh": [
+      "cung mệnh tử vi",
+      "bản mệnh",
+      "tính cách"
+    ],
+    "Đại hạn": [
+      "vận 10 năm",
+      "hạn 10 năm",
+      "mười năm"
+    ],
+    "Tiểu hạn": [
+      "hạn năm",
+      "năm hạn",
+      "vận năm"
+    ],
+    "Lưu niên": [
+      "năm nay",
+      "vận năm nay",
+      "xem năm nay"
+    ],
+    "Tứ hóa lưu niên": [
+      "tứ hóa năm nay"
+    ],
+    "Hồng Loan": [
+      "cưới hỏi",
+      "lấy vợ",
+      "lấy chồng",
+      "nhân duyên",
+      "duyên"
+    ],
+    "Thiên Hỷ (sao)": [
+      "tin vui",
+      "việc vui",
+      "cưới hỏi"
+    ],
+    "Đào Hoa": [
+      "tình duyên",
+      "tình cảm",
+      "hấp dẫn",
+      "đào hoa"
+    ],
+    "Thiên Mã": [
+      "di chuyển",
+      "đổi chỗ",
+      "đi lại"
+    ],
+    "Hóa Kỵ": [
+      "xui xẻo",
+      "trắc trở",
+      "vướng mắc"
+    ],
+    "Đại vận": [
+      "vận 10 năm bát tự",
+      "mười năm bát tự"
+    ],
+    "Lưu niên (Bát Tự)": [
+      "năm nay bát tự"
+    ],
+    "Nhật chủ": [
+      "bản thân",
+      "mệnh chủ bát tự"
+    ],
+    "Thập thần": [
+      "mười thần"
+    ],
+    "Chính Tài": [
+      "tiền lương",
+      "thu nhập đều"
+    ],
+    "Chính Quan": [
+      "chức vụ",
+      "danh tiếng"
+    ],
+    "Nạp âm": [
+      "mệnh theo năm sinh",
+      "mệnh gì",
+      "mệnh kim",
+      "mệnh mộc",
+      "mệnh thủy",
+      "mệnh hỏa",
+      "mệnh thổ",
+      "tuổi mệnh gì"
+    ],
+    "Ngũ hành": [
+      "kim mộc thủy hỏa thổ",
+      "năm hành",
+      "màu hợp",
+      "màu hợp mệnh",
+      "hành"
+    ],
+    "Tương sinh": [
+      "hành sinh",
+      "hợp mệnh",
+      "hợp màu"
+    ],
+    "Tương khắc": [
+      "hành khắc",
+      "khắc mệnh",
+      "kỵ màu"
+    ],
+    "Can chi": [
+      "năm con gì",
+      "tuổi con gì",
+      "con giáp",
+      "12 con giáp"
+    ],
+    "Âm lịch": [
+      "ngày âm",
+      "lịch âm",
+      "tháng âm",
+      "đổi ngày âm",
+      "rằm",
+      "mùng một"
+    ],
+    "Lịch vạn niên": [
+      "xem lịch",
+      "lịch năm",
+      "tra lịch"
+    ],
+    "Tuổi mụ": [
+      "tuổi âm",
+      "tuổi ta"
+    ],
+    "Canh giờ": [
+      "giờ sinh",
+      "giờ âm",
+      "12 giờ"
+    ],
+    "Tiết khí": [
+      "24 tiết",
+      "đầu tiết"
+    ],
+    "Lập Xuân": [
+      "đổi năm tuổi",
+      "đầu năm bát tự"
+    ],
+    "Nhị thập bát tú": [
+      "28 sao",
+      "sao ngày"
+    ],
+    "Trạch Nhật": [
+      "chọn ngày",
+      "xem ngày",
+      "ngày tốt",
+      "coi ngày",
+      "ngày đẹp",
+      "chuyển nhà",
+      "nhập trạch",
+      "về nhà mới",
+      "dọn nhà",
+      "động thổ",
+      "mua xe",
+      "cưới hỏi"
+    ],
+    "Giờ hoàng đạo": [
+      "giờ tốt",
+      "giờ đẹp"
+    ],
+    "Ngày hoàng đạo": [
+      "ngày tốt",
+      "ngày đẹp"
+    ],
+    "Hoàng đạo": [
+      "ngày tốt",
+      "giờ tốt"
+    ],
+    "Xung mệnh": [
+      "xung tuổi",
+      "khắc tuổi",
+      "kỵ tuổi",
+      "tuổi kỵ"
+    ],
+    "Tam hợp": [
+      "hợp tuổi",
+      "tuổi hợp",
+      "tuổi nào hợp"
+    ],
+    "Lục hợp": [
+      "hợp tuổi",
+      "tuổi hợp"
+    ],
+    "Kim Lâu": [
+      "cưới năm nào",
+      "năm cưới",
+      "tuổi cưới",
+      "làm nhà năm nào",
+      "tuổi làm nhà"
+    ],
+    "Hoang Ốc": [
+      "làm nhà",
+      "xây nhà",
+      "tuổi làm nhà",
+      "năm làm nhà",
+      "động thổ"
+    ],
+    "Tam Tai": [
+      "hạn tam tai",
+      "năm xui"
+    ],
+    "Tháng đại lợi": [
+      "tháng cưới",
+      "cưới tháng nào",
+      "tháng tốt cưới",
+      "cưới hỏi"
+    ],
+    "Mượn tuổi": [
+      "mượn tuổi làm nhà",
+      "nhờ người đứng tên"
+    ],
+    "Tam Nương": [
+      "ngày kỵ",
+      "ngày xấu"
+    ],
+    "Nguyệt Kỵ": [
+      "mùng 5 14 23",
+      "ngày kỵ",
+      "ngày xấu"
+    ],
+    "Thập nhị trực": [
+      "12 trực"
+    ],
+    "Tọa nhà": [
+      "lưng nhà",
+      "hướng nhà ngồi"
+    ],
+    "Tục lệ Việt": [
+      "kiêng kỵ",
+      "tục lệ",
+      "phong tục"
+    ],
+    "Bát Trạch": [
+      "hướng nhà",
+      "hướng nhà hợp tuổi",
+      "xem hướng nhà",
+      "hướng hợp tuổi",
+      "hướng cửa",
+      "hướng bếp",
+      "hướng giường",
+      "hướng bàn làm việc"
+    ],
+    "Đông tứ mệnh": [
+      "đông tứ trạch",
+      "tây tứ trạch",
+      "nhóm đông tây"
+    ],
+    "Cung mệnh": [
+      "cung phi",
+      "quái số",
+      "mệnh quái bát trạch",
+      "hướng hợp"
+    ],
+    "Sinh Khí": [
+      "hướng tốt nhất",
+      "hướng tài lộc"
+    ],
+    "Tuyệt Mệnh": [
+      "hướng xấu nhất"
+    ],
+    "Tọa hướng": [
+      "hướng nhà",
+      "đo hướng",
+      "xem hướng"
+    ],
+    "La bàn": [
+      "la bàn điện thoại",
+      "đo hướng"
+    ],
+    "Chính châm": [
+      "độ la bàn",
+      "hướng bắc thật"
+    ],
+    "Xuyên tâm sát": [
+      "cửa đối cửa",
+      "cửa thông cửa",
+      "nhìn xuyên nhà"
+    ],
+    "Loan đầu": [
+      "thế đất",
+      "địa hình",
+      "xung quanh nhà",
+      "đường đâm",
+      "nhà bị đâm",
+      "ngã ba"
+    ],
+    "Sa thủy": [
+      "núi sông",
+      "đồi nước"
+    ],
+    "Thủy khẩu": [
+      "dòng nước chảy ra",
+      "cửa nước"
+    ],
+    "Nội hình": [
+      "bố trí trong nhà",
+      "bàn thờ",
+      "phòng ngủ",
+      "nhà bếp",
+      "nhà vệ sinh",
+      "cầu thang"
+    ],
+    "Minh đường (nhà)": [
+      "sân trước",
+      "trước nhà"
+    ],
+    "Cửa Quỷ": [
+      "cửa đông bắc",
+      "hướng đông bắc"
+    ],
+    "Vật trấn": [
+      "đồ trấn",
+      "bùa trấn",
+      "gương bát quái",
+      "hóa giải"
+    ],
+    "Tài thành": [
+      "cải tạo",
+      "hóa giải",
+      "bồi bổ nhà"
+    ],
+    "Thạch Cảm Đương": [
+      "đá trấn",
+      "đá thái sơn"
+    ],
+    "Trấn yểm": [
+      "trấn yểm long mạch",
+      "yểm bùa"
+    ],
+    "Long mạch": [
+      "mạch đất",
+      "đất có mạch"
+    ],
+    "Dương trạch": [
+      "nhà ở",
+      "nhà người sống",
+      "mộ phần"
+    ],
+    "Vận": [
+      "vận 8",
+      "vận 9",
+      "vận 1",
+      "chu kỳ 20 năm",
+      "20 năm"
+    ],
+    "Tam nguyên": [
+      "chu kỳ 180 năm",
+      "180 năm"
+    ],
+    "Sao năm": [
+      "sao bay năm nay",
+      "phi tinh năm",
+      "cửu tinh năm"
+    ],
+    "Phi tinh": [
+      "huyền không",
+      "sao bay",
+      "tinh bàn"
+    ],
+    "Thước Lỗ Ban": [
+      "thước lỗ ban",
+      "đo cửa",
+      "kích thước cửa",
+      "kích thước bàn thờ",
+      "số đo đẹp"
+    ],
+    "Phong thủy": [
+      "xem nhà",
+      "coi nhà"
+    ],
+    "Văn Xương": [
+      "học hành",
+      "thi cử",
+      "văn chương",
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ],
+    "Văn Khúc": [
+      "học hành",
+      "tài năng",
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ],
+    "Lộc Tồn": [
+      "tiền bạc",
+      "giữ tiền",
+      "tích lũy"
+    ],
+    "Lộc": [
+      "tài lộc",
+      "tiền bạc"
+    ],
+    "Thiên Hình": [
+      "kiện tụng",
+      "pháp luật",
+      "phẫu thuật"
+    ],
+    "Địa Không": [
+      "mất mát",
+      "hao tán",
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Địa Kiếp": [
+      "mất mát",
+      "hao tán",
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Tang Môn": [
+      "tang chế",
+      "đám tang"
+    ],
+    "Bạch Hổ (sao)": [
+      "tang chế",
+      "tai nạn"
+    ],
+    "Bệnh Phù": [
+      "bệnh tật",
+      "ốm đau"
+    ],
+    "Thiên Y": [
+      "thầy thuốc",
+      "chữa bệnh"
+    ],
+    "Lục Hào": [
+      "gieo quẻ",
+      "xin quẻ",
+      "bói quẻ",
+      "gieo xu",
+      "đồng xu"
+    ],
+    "Mai Hoa Dịch Số": [
+      "gieo quẻ",
+      "xin quẻ",
+      "bói quẻ",
+      "quẻ theo giờ"
+    ],
+    "Kỳ Môn Độn Giáp": [
+      "xem giờ",
+      "hướng xuất hành",
+      "xuất hành"
+    ],
+    "Tử Vi Đẩu Số": [
+      "lá số tử vi",
+      "xem tử vi",
+      "coi tử vi"
+    ],
+    "Bát Tự": [
+      "tứ trụ",
+      "lá số bát tự",
+      "xem bát tự",
+      "tám chữ"
+    ],
+    "Sổ vận mệnh": [
+      "xuất file",
+      "lưu kết quả",
+      "sổ tay"
+    ],
+    "Chữ Hán": [
+      "chữ nho",
+      "chữ tàu",
+      "tra chữ"
+    ],
+    "Quẻ biến": [
+      "quẻ đổi",
+      "kết quả quẻ"
+    ],
+    "Hào động": [
+      "hào đổi"
+    ],
+    "Dụng thần": [
+      "việc mình hỏi",
+      "điều cần xem"
+    ],
+    "Kình Dương": [
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Đà La": [
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Hỏa Tinh (sao)": [
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Linh Tinh (sao)": [
+      "sao xấu",
+      "hung tinh",
+      "lục sát tinh"
+    ],
+    "Tả Phù": [
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ],
+    "Hữu Bật": [
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ],
+    "Thiên Khôi (sao)": [
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ],
+    "Thiên Việt (sao)": [
+      "sao tốt",
+      "cát tinh",
+      "lục cát tinh"
+    ]
+  }
+}
