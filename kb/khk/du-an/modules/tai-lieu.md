@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `0adcd4fc1240` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `3eca7fb027ee` · State: current
 
 ## README (`README.md`)
 
@@ -140,14 +140,14 @@
 - 4. Cắt một bản phát hành (`docs/rust/PHAT_HANH.md:49`)
 - 5. Cài trên máy chủ (`docs/rust/PHAT_HANH.md:58`)
 - 6. Quay về bản trước (`docs/rust/PHAT_HANH.md:92`)
-- 7. Trên LXC `web` (khk.qhome.cloud) (`docs/rust/PHAT_HANH.md:108`)
+- 7. Trên LXC `web` (qmystic.qhome.cloud) (`docs/rust/PHAT_HANH.md:108`)
 - 8. Kiểm thử đã chạy (19/12/2026) (`docs/rust/PHAT_HANH.md:142`)
 
 ## Tiến độ chuyển KHK sang Rust (`docs/rust/TRANG_THAI.md`)
 
-- Số đo (`docs/rust/TRANG_THAI.md:32`)
-- Cách chạy (`docs/rust/TRANG_THAI.md:49`)
-- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:61`)
+- Số đo (`docs/rust/TRANG_THAI.md:33`)
+- Cách chạy (`docs/rust/TRANG_THAI.md:50`)
+- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:62`)
 
 ## Kiểm trước khi merge
 

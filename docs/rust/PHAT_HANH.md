@@ -105,9 +105,9 @@ curl -fsS http://127.0.0.1:8787/api/health
 
 Bản `vX.Y.Z` lỗi cao hơn bản đang chạy nên `prune-releases.sh` không xóa nó; xóa tay khi không cần xem nữa.
 
-## 7. Trên LXC `web` (khk.qhome.cloud)
+## 7. Trên LXC `web` (qmystic.qhome.cloud)
 
-Từ đợt deploy dashboard mới, KHK chạy ở gốc `/` của `https://khk.qhome.cloud/` trên LXC `web`, sau Caddy, theo hợp đồng `contracts/site.md` của repo qhome-network. Khai báo của trang nằm ở `sites/khk.yaml` trong repo đó. Phần này ghi cách `khk-web` đáp ứng từng điều của hợp đồng.
+Từ 21/12/2026 KHK chạy thử ở gốc `/` của `https://qmystic.qhome.cloud/` (trước định là `khk.qhome.cloud`) trên LXC `web`, sau Caddy, theo hợp đồng `contracts/site.md` của repo qhome-network. Khai báo của trang nằm ở `sites/khk.yaml` trong repo đó. Phần này ghi cách `khk-web` đáp ứng từng điều của hợp đồng.
 
 | Điều | Cách đáp ứng |
 |---|---|
@@ -115,7 +115,7 @@ Từ đợt deploy dashboard mới, KHK chạy ở gốc `/` của `https://khk.
 | Chỉ nghe `127.0.0.1:8090` | `KHK_HOST=127.0.0.1` (mặc định), `KHK_PORT=8090` trong `/etc/qhome/khk.env` |
 | `MemoryMax`, `CPUWeight` | Drop-in `khk-web.service.d/qhome.conf` sinh từ `sites/khk.yaml` (`gen/systemd.md`); drop-in này cũng nạp `/etc/qhome/sites.env` và `/etc/qhome/khk.env` |
 | `GET /healthz` trả 200 khi sẵn sàng | Có, thân `ok`; dữ liệu nạp xong trước khi mở cổng. Không tính vào giới hạn yêu cầu, không ghi log khi đạt |
-| Gốc `/`, không tiền tố | Để trống `KHK_BASE_PATH`. Mọi liên kết, tài sản `/a/…`, biểu mẫu `/phan/…` dựng từ tiền tố này; trang không có canonical hay sitemap ghi cứng địa chỉ |
+| Gốc `/`, không tiền tố | Để trống `KHK_BASE_PATH`. Mọi liên kết, tài sản `/a/…`, biểu mẫu `/phan/…` dựng từ tiền tố này; không có sitemap. Canonical: từ v2.0.1, trang HTML kèm header `Link: <…>; rel="canonical"` theo `QHOME_URL_KHK` (hoặc `KHK_SITE_URL`) |
 | `/opt/khk/releases/<tag>` + `current`, quay về một lệnh | `release/install.sh` (§ 5, § 6), gọi kèm `--health http://127.0.0.1:8090/api/health` |
 | Chỉ ghi `/var/lib/khk`, log ra journald | `ProtectSystem=strict` và `StateDirectory=khk`; `khk-web` hiện không ghi tệp nào, log ra stderr |
 | Đọc địa chỉ trang khác từ `/etc/qhome/sites.env` | Chưa đặt `KHK_CORS_ORIGINS` thì lấy `QHOME_URL_DASHBOARD` làm nguồn CORS cho `/api/lich-ngay` và `/assets/*` |

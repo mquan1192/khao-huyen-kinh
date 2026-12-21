@@ -9,7 +9,7 @@
 # release/install.sh then unpacks each release under /opt/khk/releases/,
 # points /opt/khk/current at it and restarts this unit.
 #
-# On the QHome LXC `web` (khk.qhome.cloud, qhome-network contracts/site.md) the
+# On the QHome LXC `web` (qmystic.qhome.cloud, qhome-network contracts/site.md) the
 # generated drop-in /etc/systemd/system/khk-web.service.d/qhome.conf adds
 # MemoryMax, CPUWeight, /etc/qhome/sites.env and /etc/qhome/khk.env; put the
 # KHK_* settings in /etc/qhome/khk.env (owner root, group khk, mode 0640) and

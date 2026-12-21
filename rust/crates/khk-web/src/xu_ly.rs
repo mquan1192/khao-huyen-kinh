@@ -675,13 +675,51 @@ impl<'a> YeuCau<'a> {
         let trang = self.cfg().giao_dien == GiaoDien::Moi
             && !duong_dan.starts_with("/api/")
             && self.xin_html();
-        kq.unwrap_or_else(|e| {
+        let (status, mut r) = kq.unwrap_or_else(|e| {
             if trang {
                 self.trang_loi(e)
             } else {
                 self.loi(e)
             }
-        })
+        });
+        if status == 200 {
+            self.them_canonical(&duong_dan, &mut r);
+        }
+        (status, r)
+    }
+
+    /// Trang HTML trả 200 kèm `Link: <địa chỉ công khai>; rel="canonical"` khi đã biết địa chỉ trang
+    /// (`KHK_SITE_URL` hoặc `QHOME_URL_KHK`), để công cụ tìm kiếm chọn địa chỉ mới thay cho bản cũ
+    /// `qhome.cloud/khk/`. Query giữ nguyên trừ `token=`.
+    fn them_canonical(&self, duong_dan: &str, r: &mut Response) {
+        let Some(goc) = &self.cfg().dia_chi_trang else {
+            return;
+        };
+        let la_html = r
+            .headers()
+            .get("content-type")
+            .and_then(|v| v.to_str().ok())
+            .is_some_and(|v| v.starts_with("text/html"));
+        if !la_html {
+            return;
+        }
+        let duong_dan = if duong_dan == "/index.html" {
+            "/"
+        } else {
+            duong_dan
+        };
+        let mut url = format!("{goc}{}", duong_dan.trim_start_matches('/'));
+        let q: Vec<&str> = self
+            .query
+            .split('&')
+            .filter(|p| !p.is_empty() && *p != "token" && !p.starts_with("token="))
+            .collect();
+        if !q.is_empty() {
+            url = format!("{url}?{}", q.join("&"));
+        }
+        if let Ok(v) = HeaderValue::from_str(&format!("<{url}>; rel=\"canonical\"")) {
+            r.headers_mut().insert(HeaderName::from_static("link"), v);
+        }
     }
 
     /// `GET /api/hom-nay`: canh giờ hiện tại (giờ Việt Nam), không cần mã.
