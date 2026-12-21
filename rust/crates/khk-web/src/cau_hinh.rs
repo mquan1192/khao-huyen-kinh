@@ -60,6 +60,10 @@ pub struct CauHinh {
     pub tep_hom_nay: Option<PathBuf>,
     /// `KHK_GIAO_DIEN=moi|cu`: giao diện phục vụ ngoài `/api/*` (mặc định `moi`).
     pub giao_dien: GiaoDien,
+    /// Địa chỉ công khai của trang, luôn có `/` cuối: `KHK_SITE_URL`, không đặt thì
+    /// `QHOME_URL_KHK` (`/etc/qhome/sites.env` của LXC web). Có thì trang HTML kèm
+    /// `Link: <…>; rel="canonical"`. Chỉ nhận `https://` hoặc `http://`.
+    pub dia_chi_trang: Option<String>,
     /// Đồng hồ thử, chỉ để so với bản Python (`rust/tools/golden_web.py`): bật khi
     /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
     /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`. Chỉ có khi build với tính năng
@@ -317,6 +321,7 @@ impl CauHinh {
                 .filter(|s| !s.is_empty())
                 .map(PathBuf::from),
             giao_dien,
+            dia_chi_trang: dia_chi_trang(&d.chuoi("KHK_SITE_URL", &d.chuoi("QHOME_URL_KHK", ""))),
             #[cfg(feature = "test-hooks")]
             dong_ho_thu: (env.get("KHK_DEBUG_CLOCK").map(String::as_str) == Some("1")).then(|| {
                 DongHoThu {
@@ -357,6 +362,17 @@ pub(crate) fn la_loopback(host: &str) -> bool {
             .map_or_else(|| v6.is_loopback(), |v4| v4.is_loopback()),
         Err(_) => false,
     }
+}
+
+/// Chuẩn hóa địa chỉ trang: bỏ khoảng trắng, thêm `/` cuối; rỗng, không phải http(s) hoặc có ký tự
+/// ngoài ASCII in được thì bỏ qua.
+fn dia_chi_trang(v: &str) -> Option<String> {
+    let v = v.trim();
+    let hop_le = (v.starts_with("https://") || v.starts_with("http://"))
+        && v.len() > "https://".len()
+        && v.bytes()
+            .all(|b| b.is_ascii_graphic() && !matches!(b, b'<' | b'>' | b'"'));
+    hop_le.then(|| format!("{}/", v.trim_end_matches('/')))
 }
 
 #[cfg(test)]
@@ -500,5 +516,32 @@ mod tests {
             CauHinh::tu_env(&env(&[])).unwrap().cors,
             Vec::<String>::new()
         );
+    }
+
+    #[test]
+    fn dia_chi_trang_tu_env() {
+        let c =
+            CauHinh::tu_env(&env(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud/")])).unwrap();
+        assert_eq!(
+            c.dia_chi_trang.as_deref(),
+            Some("https://qmystic.qhome.cloud/")
+        );
+        let c = CauHinh::tu_env(&env(&[
+            ("QHOME_URL_KHK", "https://qmystic.qhome.cloud/"),
+            ("KHK_SITE_URL", " https://a.vn "),
+        ]))
+        .unwrap();
+        assert_eq!(c.dia_chi_trang.as_deref(), Some("https://a.vn/"));
+        for xau in [
+            "",
+            "ftp://a.vn",
+            "https://",
+            "https://a b",
+            "https://a.vn/<x>",
+        ] {
+            let c = CauHinh::tu_env(&env(&[("KHK_SITE_URL", xau)])).unwrap();
+            assert_eq!(c.dia_chi_trang, None, "{xau}");
+        }
+        assert_eq!(CauHinh::tu_env(&env(&[])).unwrap().dia_chi_trang, None);
     }
 }

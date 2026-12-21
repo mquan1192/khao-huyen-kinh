@@ -689,3 +689,33 @@ async fn healthz_o_goc_khong_tinh_gioi_han() {
     let port = mo(&[("KHK_BASE_PATH", "/khk")]);
     assert_eq!(get(port, "/khk/healthz", &[]).await.0, 200);
 }
+
+/// Có `QHOME_URL_KHK` thì trang HTML trả 200 kèm `Link: rel="canonical"` trỏ địa chỉ công khai;
+/// API, tài sản, lỗi và `/healthz` không kèm; query giữ nguyên trừ `token`.
+#[tokio::test(flavor = "multi_thread")]
+async fn canonical_theo_dia_chi_trang() {
+    let port = mo(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud")]);
+    let (ma, dau, _) = get(port, "/", &[]).await;
+    assert_eq!(ma, 200);
+    assert!(
+        dau.contains("link: <https://qmystic.qhome.cloud/>; rel=\"canonical\""),
+        "{dau}"
+    );
+    let (_, dau, _) = get(port, "/van-khan?bai=ong_tao&token=x", &[]).await;
+    assert!(
+        dau.contains("link: <https://qmystic.qhome.cloud/van-khan?bai=ong_tao>; rel=\"canonical\""),
+        "{dau}"
+    );
+    for khong in [
+        "/healthz",
+        "/api/health",
+        "/assets/brand/pwa-192.png",
+        "/khong-co",
+    ] {
+        let (_, dau, _) = get(port, khong, &[]).await;
+        assert!(!dau.contains("rel=\"canonical\""), "{khong}: {dau}");
+    }
+    let port = mo(&[]);
+    let (_, dau, _) = get(port, "/", &[]).await;
+    assert!(!dau.contains("rel=\"canonical\""), "{dau}");
+}
