@@ -3,7 +3,8 @@
 //! `tu-dien.js` lo; không có JavaScript thì cả danh sách vẫn đọc được.
 //!
 //! Dữ liệu: `web/giao-dien/du-lieu/tu-dien.json` và `chu-han.json`, sinh từ giao diện cũ bằng
-//! `rust/tools/sinh_du_lieu_giao_dien.py`.
+//! `rust/tools/sinh_du_lieu_giao_dien.py`; `tim-loi-thuong.json` (viết tay) gắn lời thường người dùng
+//! hay gõ vào từng thuật ngữ, ra thuộc tính `data-k` để ô tìm khớp được.
 
 use std::sync::OnceLock;
 
@@ -14,6 +15,7 @@ use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 
 const TU_DIEN: &str = include_str!("../../../../web/giao-dien/du-lieu/tu-dien.json");
 const CHU_HAN: &str = include_str!("../../../../web/giao-dien/du-lieu/chu-han.json");
+const LOI_THUONG_TIM: &str = include_str!("../../../../web/giao-dien/du-lieu/tim-loi-thuong.json");
 
 /// Dữ liệu từ điển đã đọc (một lần).
 fn du_lieu_tu_dien() -> &'static Value {
@@ -24,6 +26,22 @@ fn du_lieu_tu_dien() -> &'static Value {
 fn du_lieu_chu_han() -> &'static Value {
     static V: OnceLock<Value> = OnceLock::new();
     V.get_or_init(|| serde_json::from_str(CHU_HAN).unwrap_or(Value::Null))
+}
+
+fn du_lieu_tim() -> &'static Value {
+    static V: OnceLock<Value> = OnceLock::new();
+    V.get_or_init(|| serde_json::from_str(LOI_THUONG_TIM).unwrap_or(Value::Null))
+}
+
+/// Lời thường để tìm của một thuật ngữ (theo tên đúng cột 2), nối bằng ` | `; rỗng nếu chưa có.
+fn loi_tim(ten: &str) -> String {
+    du_lieu_tim()["muc"][ten]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .collect::<Vec<_>>()
+        .join(" | ")
 }
 
 /// Một mục thuật ngữ: [nhóm, tên, lời thường, lời sách, nguồn, [tên khác]].
@@ -131,10 +149,14 @@ fn muc_html(h: &mut Html, m: &Value) {
         .flatten()
         .filter_map(Value::as_str)
         .collect();
-    let khac = khac.join(" ");
+    let khac = khac.join(" | ");
     let mut tt: Vec<(&'static str, &str)> = vec![("class", "muc"), ("data-g", nhom_m)];
     if !khac.is_empty() {
         tt.push(("data-a", &khac));
+    }
+    let tim = loi_tim(ten);
+    if !tim.is_empty() {
+        tt.push(("data-k", &tim));
     }
     h.the("details", &tt, |h| {
         h.the("summary", &[], |h| {
@@ -296,7 +318,7 @@ pub fn trang(bc: &BoiCanh<'_>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{loi_thuong, mo_ta_ten, muc, nhom, so_chu_han, ten_gon, trang};
+    use super::{du_lieu_tim, loi_thuong, mo_ta_ten, muc, nhom, so_chu_han, ten_gon, trang};
     use crate::khung::BoiCanh;
 
     #[test]
@@ -313,6 +335,32 @@ mod tests {
         assert_eq!(ten_gon("Thái Âm (thần)"), "Thái Âm");
         assert!(loi_thuong("quẻ hỗ").is_some());
         assert!(mo_ta_ten().contains(&"hỗ".to_owned()));
+    }
+
+    #[test]
+    fn loi_thuong_tim_tro_dung_thuat_ngu() {
+        let bang = du_lieu_tim()["muc"]
+            .as_object()
+            .expect("tim-loi-thuong.json: muc");
+        assert!(bang.len() >= 100);
+        for (ten, cum) in bang {
+            assert!(
+                muc().iter().any(|m| super::cot(m, 1) == ten),
+                "tim-loi-thuong.json: không có thuật ngữ {ten}"
+            );
+            let cum = cum.as_array().expect("danh sách cụm");
+            assert!(!cum.is_empty(), "{ten}: chưa có cụm nào");
+            for c in cum {
+                let c = c.as_str().expect("cụm là chuỗi");
+                assert!(
+                    !c.trim().is_empty() && !c.contains('|'),
+                    "{ten}: cụm sai {c:?}"
+                );
+            }
+        }
+        let html = trang(&BoiCanh::new("", &[("x", "y")]));
+        assert!(html.contains("data-k=\"tiền bạc | tiền tài"));
+        assert_eq!(html.matches(" data-k=").count(), bang.len());
     }
 
     #[test]

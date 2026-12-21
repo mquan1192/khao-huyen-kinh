@@ -1,0 +1,231 @@
+{
+ "ghi": "Câu thử ô tìm Từ điển (21/12/2026): 33 câu đời thường em tự đặt khi đánh giá tìm theo nghĩa, cộng vài câu không dấu. can = thuật ngữ phải nằm trong 3 kết quả đầu; toi_da = số kết quả tối đa.",
+ "cau": [
+  {
+   "q": "năm hạn",
+   "can": [
+    "Tiểu hạn"
+   ]
+  },
+  {
+   "q": "hạn tam tai",
+   "can": [
+    "Tam Tai"
+   ]
+  },
+  {
+   "q": "tuổi kim lâu",
+   "can": [
+    "Kim Lâu"
+   ]
+  },
+  {
+   "q": "cưới năm nào",
+   "can": [
+    "Kim Lâu",
+    "Hồng Loan"
+   ]
+  },
+  {
+   "q": "hướng nhà hợp tuổi",
+   "can": [
+    "Bát Trạch"
+   ]
+  },
+  {
+   "q": "vận 9",
+   "can": [
+    "Vận"
+   ]
+  },
+  {
+   "q": "sao xấu",
+   "can": [
+    "Kình Dương",
+    "Đà La"
+   ]
+  },
+  {
+   "q": "mệnh hỏa",
+   "can": [
+    "Nạp âm"
+   ]
+  },
+  {
+   "q": "sinh con",
+   "can": [
+    "Tử Tức"
+   ]
+  },
+  {
+   "q": "cung tài lộc",
+   "can": [
+    "Tài Bạch"
+   ]
+  },
+  {
+   "q": "tiền bạc",
+   "can": [
+    "Tài Bạch"
+   ]
+  },
+  {
+   "q": "vợ chồng",
+   "can": [
+    "Phu Thê"
+   ]
+  },
+  {
+   "q": "sức khỏe",
+   "can": [
+    "Tật Ách"
+   ]
+  },
+  {
+   "q": "bệnh tật",
+   "can": [
+    "Tật Ách"
+   ]
+  },
+  {
+   "q": "xung tuổi",
+   "can": [
+    "Xung mệnh"
+   ]
+  },
+  {
+   "q": "ngày tốt",
+   "can": [
+    "Ngày hoàng đạo",
+    "Trạch Nhật"
+   ]
+  },
+  {
+   "q": "giờ tốt",
+   "can": [
+    "Giờ hoàng đạo"
+   ]
+  },
+  {
+   "q": "thái tuế",
+   "can": [
+    "Thái Tuế"
+   ]
+  },
+  {
+   "q": "nhà bị đâm",
+   "can": [
+    "Loan đầu"
+   ]
+  },
+  {
+   "q": "cửa đối cửa",
+   "can": [
+    "Xuyên tâm sát"
+   ]
+  },
+  {
+   "q": "bàn thờ",
+   "can": [
+    "Nội hình"
+   ]
+  },
+  {
+   "q": "phạm thái tuế",
+   "can": [
+    "Thái Tuế (phương)"
+   ]
+  },
+  {
+   "q": "đại vận",
+   "can": [
+    "Đại vận"
+   ]
+  },
+  {
+   "q": "tháng cô hồn",
+   "can": [],
+   "toi_da": 0,
+   "ghi": "Từ điển chưa có mục tháng 7 âm; trả trống là đúng"
+  },
+  {
+   "q": "sao quả tạ",
+   "can": [
+    "Quả Tú"
+   ]
+  },
+  {
+   "q": "hạn sao la hầu",
+   "can": [],
+   "toi_da": 0,
+   "ghi": "KHK chưa tính hạn Cửu Diệu; trả trống là đúng"
+  },
+  {
+   "q": "làm nhà",
+   "can": [
+    "Hoang Ốc",
+    "Kim Lâu"
+   ]
+  },
+  {
+   "q": "động thổ",
+   "can": [
+    "Trạch Nhật",
+    "Hoang Ốc"
+   ]
+  },
+  {
+   "q": "chuyển nhà",
+   "can": [
+    "Trạch Nhật"
+   ]
+  },
+  {
+   "q": "nhập trạch",
+   "can": [
+    "Trạch Nhật"
+   ]
+  },
+  {
+   "q": "mua xe",
+   "can": [
+    "Trạch Nhật"
+   ]
+  },
+  {
+   "q": "khai trương",
+   "can": [
+    "Trạch Nhật"
+   ]
+  },
+  {
+   "q": "đi xa",
+   "can": [
+    "Thiên Di"
+   ]
+  },
+  {
+   "q": "tien bac",
+   "can": [
+    "Tài Bạch"
+   ]
+  },
+  {
+   "q": "vo chong",
+   "can": [
+    "Phu Thê"
+   ]
+  },
+  {
+   "q": "Tham L",
+   "can": [
+    "Tham Lang"
+   ]
+  },
+  {
+   "q": "甲",
+   "can": [],
+   "ghi": "chữ Hán: chỉ kiểm không lỗi"
+  }
+ ]
+}

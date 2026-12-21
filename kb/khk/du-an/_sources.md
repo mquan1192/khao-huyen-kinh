@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -175,6 +175,7 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/css/ve.css` | 5544 | `948f4a898b76` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/chu-han.json` | 18668 | `2e286e9c0c02` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/nguon.json` | 54501 | `92f0bac9e749` | `modules/web-api.md` | current |
+| `web/giao-dien/du-lieu/tim-loi-thuong.json` | 11745 | `61ab79888b49` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/tu-dien.json` | 87123 | `a81b542d3f4f` | `modules/web-api.md` | current |
 | `web/giao-dien/fx.js` | 2027 | `e06cc07b0592` | `modules/web-api.md` | current |
 | `web/giao-dien/la-so.js` | 13551 | `7a601faf64b5` | `modules/web-api.md` | current |
@@ -185,7 +186,7 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/sky.js` | 8222 | `6c84d58ae7c1` | `modules/web-api.md` | current |
 | `web/giao-dien/tra-cuu.js` | 8876 | `af2429304cc3` | `modules/web-api.md` | current |
 | `web/giao-dien/trang-chu.js` | 2598 | `f1d3dd943d74` | `modules/web-api.md` | current |
-| `web/giao-dien/tu-dien.js` | 2530 | `bbbbe05cc6fd` | `modules/web-api.md` | current |
+| `web/giao-dien/tu-dien.js` | 6544 | `90b3bd728ba3` | `modules/web-api.md` | current |
 | `web/giao-dien/van-khan.js` | 5740 | `f8404d7efbc2` | `modules/web-api.md` | current |
 | `web/giao-dien/ve.js` | 954 | `e6cd59da06c3` | `modules/web-api.md` | current |
 | `web/han_viet.py` | 4352 | `9d8d0719f12f` | `modules/web-api.md` | current |
@@ -285,9 +286,12 @@ Tổng 288 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/tests/test_ra_soat_1012.py` | 3201 | `30b1c040fae7` | `modules/web-api.md` | current |
 | `web/tests/test_server.py` | 22225 | `badd99a65bb5` | `modules/web-api.md` | current |
 | `web/tests/test_theme.py` | 1865 | `94a5b215e47d` | `modules/web-api.md` | current |
+| `web/tests/test_tu_dien_tim.py` | 881 | `c793b81ed7a5` | `modules/web-api.md` | current |
 | `web/tests/test_van_khan_web.py` | 5375 | `f5b0363cbc10` | `modules/web-api.md` | current |
 | `web/tests/test_xem_ngay.py` | 16263 | `63d00c51545c` | `modules/web-api.md` | current |
 | `web/tests/test_xuat_md.py` | 8258 | `0bc2ce0b8389` | `modules/web-api.md` | current |
+| `web/tests/tu_dien_tim.cjs` | 1892 | `230d4bedda3c` | `modules/web-api.md` | current |
+| `web/tests/tu_dien_tim_cau.json` | 3072 | `af2fb2a1461c` | `modules/web-api.md` | current |
 | `web/tools/gen_nguon.py` | 6248 | `a02d8dc7b3af` | `modules/web-api.md` | current |
 | `web/tools/logo_png.js` | 2336 | `0769e2746a60` | `modules/web-api.md` | current |
 | `web/tools/logo_qmystic.py` | 9053 | `3c83a90afcc8` | `modules/web-api.md` | current |
