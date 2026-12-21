@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `0adcd4fc1240` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `3ef914b845c8` · State: current
 
 ## README (`README.md`)
 
@@ -145,9 +145,9 @@
 
 ## Tiến độ chuyển KHK sang Rust (`docs/rust/TRANG_THAI.md`)
 
-- Số đo (`docs/rust/TRANG_THAI.md:32`)
-- Cách chạy (`docs/rust/TRANG_THAI.md:49`)
-- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:61`)
+- Số đo (`docs/rust/TRANG_THAI.md:33`)
+- Cách chạy (`docs/rust/TRANG_THAI.md:50`)
+- Số đo máy chủ web (`docs/rust/TRANG_THAI.md:62`)
 
 ## Kiểm trước khi merge
 
