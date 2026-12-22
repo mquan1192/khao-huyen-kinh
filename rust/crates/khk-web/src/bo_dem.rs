@@ -13,6 +13,9 @@ use sha2::{Digest, Sha256};
 const BO_QUA: [&str; 3] = ["van-menh", "xuat-md", "phan/so"];
 /// Kết quả lớn hơn mức này không giữ.
 const TOI_DA_MOI_MUC: usize = 2 * 1024 * 1024;
+/// Tổng cỡ kết quả giữ trong RAM. Trang Lịch đã dịch nặng khoảng 140 KB, nên chỉ đếm số mục
+/// (`KHK_RESULT_CACHE`) thì bộ đệm chiếm tới vài chục MB.
+const TOI_DA_TONG: usize = 16 * 1024 * 1024;
 
 #[derive(Debug)]
 struct Muc {
@@ -27,6 +30,7 @@ struct TrangThai {
     muc: HashMap<String, Muc>,
     theo_thu_tu: BTreeMap<u64, String>,
     dem: u64,
+    tong: usize,
 }
 
 impl TrangThai {
@@ -43,6 +47,7 @@ impl TrangThai {
     fn bo(&mut self, khoa: &str) {
         if let Some(m) = self.muc.remove(khoa) {
             self.theo_thu_tu.remove(&m.thu_tu);
+            self.tong -= m.than.len();
         }
     }
 }
@@ -109,6 +114,7 @@ impl BoDem {
         s.bo(khoa);
         s.dem += 1;
         let thu_tu = s.dem;
+        s.tong += than.len();
         s.muc.insert(
             khoa.to_owned(),
             Muc {
@@ -119,11 +125,11 @@ impl BoDem {
             },
         );
         s.theo_thu_tu.insert(thu_tu, khoa.to_owned());
-        while s.muc.len() > self.co {
-            let Some((_, cu)) = s.theo_thu_tu.pop_first() else {
+        while s.muc.len() > self.co || s.tong > TOI_DA_TONG {
+            let Some(cu) = s.theo_thu_tu.values().next().cloned() else {
                 break;
             };
-            s.muc.remove(&cu);
+            s.bo(&cu);
         }
     }
 }
@@ -167,5 +173,23 @@ mod tests {
         let tat = BoDem::new(0, 10.0);
         tat.dat("a", 200, Bytes::from_static(b"A"), 0.0);
         assert!(tat.lay("a", 0.0).is_none());
+    }
+
+    #[test]
+    fn tran_tong_co() {
+        let c = BoDem::new(256, 10.0);
+        let mot = Bytes::from(vec![0_u8; 1024 * 1024]);
+        for i in 0..40 {
+            c.dat(&i.to_string(), 200, mot.clone(), 0.0);
+        }
+        // Giữ đúng 16 mục 1 MB mới nhất, bỏ mục cũ trước.
+        assert!(c.lay("23", 0.0).is_none());
+        assert!(c.lay("24", 0.0).is_some());
+        assert_eq!(c.trang_thai.lock().unwrap().tong, TOI_DA_TONG);
+        // Ghi đè một mục không đếm hai lần; hết hạn thì trả lại chỗ.
+        c.dat("39", 200, Bytes::from_static(b"A"), 0.0);
+        assert_eq!(c.trang_thai.lock().unwrap().tong, 15 * 1024 * 1024 + 1);
+        assert!(c.lay("39", 11.0).is_none());
+        assert_eq!(c.trang_thai.lock().unwrap().tong, 15 * 1024 * 1024);
     }
 }

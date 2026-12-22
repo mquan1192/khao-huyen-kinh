@@ -17,7 +17,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 
 const MAN = [["trang-chu", ""], ["la-so", "la-so"], ["chon-ngay", "chon-ngay"], ["lich", "lich"], ["van-khan", "van-khan"],
-  ["phong-thuy", "phong-thuy"], ["tu-dien", "tu-dien"], ["hoi", "hoi"], ["hop-tuoi", "hop-tuoi"], ["nhac-ngay", "nhac-ngay"], ["mong-diem", "mong-diem"], ["cong-cu", "cong-cu"], ["ve", "ve"]];
+  ["phong-thuy", "phong-thuy"], ["tu-dien", "tu-dien"], ["hoi", "hoi"], ["hop-tuoi", "hop-tuoi"], ["nhac-ngay", "nhac-ngay"], ["mong-diem", "mong-diem"], ["khuon-mat", "khuon-mat"], ["cong-cu", "cong-cu"], ["ve", "ve"]];
 const CO = [[390, 844], [768, 1024], [1080, 810], [1440, 900]];
 const NEN = ["light", "dark"];
 

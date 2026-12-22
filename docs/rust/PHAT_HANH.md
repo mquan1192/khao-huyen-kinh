@@ -125,7 +125,7 @@ Từ 21/12/2026 KHK chạy thử ở gốc `/` của `https://qmystic.qhome.clou
 
 Lưu ý về IP khách (suy luận, chưa kiểm trên máy thật): `khk-web` lấy phần tử cuối của `X-Forwarded-For`. Theo mã của Caddy, `reverse_proxy` nối địa chỉ của máy vừa gửi tới (cloudflared) vào cuối `X-Forwarded-For`, nên phần tử cuối có thể là địa chỉ cloudflared chứ không phải khách. Vì vậy mẫu cấu hình đọc `CF-Connecting-IP`, header Caddy chuyển nguyên từ cloudflared. Khi thử trong LAN, xem dòng `SECURITY … ip=` trong journald để biết IP ghi đúng chưa.
 
-RAM đo trong container ngày 20/12/2026 (bản build release, glibc): 16 MB sau trang chủ, đỉnh 27 MB khi chạy 136 yêu cầu với 16 luồng cùng lúc (mọi trang và mọi môn). Khai báo `ram_mb: 128` cho dư gần 5 lần.
+RAM đo trong container ngày 20/12/2026 (bản build release, glibc): 16 MB sau trang chủ, đỉnh 27 MB khi chạy 136 yêu cầu với 16 luồng cùng lúc (mọi trang và mọi môn). Đo lại ngày 22/12/2026 với `v2.1.0` (musl): 17 MB sau khi mở mọi trang ở ba ngôn ngữ, đỉnh 70 MB khi 32 người cùng mở Lịch cả năm và cả tháng bằng ba ngôn ngữ. Khai báo `ram_mb: 128` còn dư gần 2 lần.
 
 Cài lần đầu trên LXC `web` (phiên QHome-ALLinONE làm, theo prompt deploy):
 
