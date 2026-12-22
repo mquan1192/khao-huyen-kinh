@@ -186,6 +186,20 @@ pub(crate) fn lien_ket_van_khan(bc: &BoiCanh<'_>, bai: &str, ngay: &str) -> Stri
     bc.lien_ket(&format!("van-khan?bai={bai}&ngay={ngay}"))
 }
 
+/// Mã hóa phần trăm một giá trị của query string.
+pub(crate) fn ma_hoa_query(s: &str) -> String {
+    use std::fmt::Write as _;
+    let mut ra = String::with_capacity(s.len() * 3);
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            ra.push(char::from(b));
+        } else {
+            let _ = write!(ra, "%{b:02X}");
+        }
+    }
+    ra
+}
+
 #[cfg(test)]
 mod tests {
     use super::{bo_ma_nguon, khung_gio, o_trong_dau, so_ngay_thang, tach_ghi_chu};

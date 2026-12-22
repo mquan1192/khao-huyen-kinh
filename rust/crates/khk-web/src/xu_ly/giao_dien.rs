@@ -1,7 +1,7 @@
 //! Giao diện mới (`KHK_GIAO_DIEN=moi`): trang dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở
 //! `/a/*`, đoạn HTML ở `POST /phan/<ten>`.
 //!
-//! - `GET /` và chín trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
+//! - `GET /` và mười một trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
 //!   `Cache-Control: no-cache`. Thẻ Hôm nay của Trang chủ tính như `GET /api/hom-nay` và `GET /api/lich-ngay`.
 //! - `GET /a/<tên băm>`: tài sản nén sẵn (xem [`crate::tai_san`]).
 //! - `POST /phan/<ten>`: thân `application/x-www-form-urlencoded`; đi qua cùng các lớp phòng vệ với
@@ -74,6 +74,7 @@ pub(crate) struct Phan {
     pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<Doan, Loi>,
 }
 
+mod hop_nhac;
 mod la_so;
 mod phong_thuy;
 
@@ -120,6 +121,7 @@ fn tim_phan(ten: &str) -> Option<&'static Phan> {
         .chain(ngay_lich::PHAN)
         .chain(PHAN_THU)
         .chain(tra_cuu::PHAN_TRA_CUU)
+        .chain(hop_nhac::PHAN)
         .find(|p| p.ten == ten)
 }
 
@@ -345,6 +347,8 @@ impl YeuCau<'_> {
         let bc = self.boi_canh();
         match man {
             Man::LaSo => khk_giao_dien::la_so::trang(&bc, self.hom_nay().nam, ket_qua),
+            Man::HopTuoi => khk_giao_dien::hop_tuoi::trang(&bc, ket_qua),
+            Man::NhacNgay => khk_giao_dien::nhac_ngay::trang(&bc, ket_qua),
             Man::PhongThuy => phong_thuy::trang(&bc, self.hom_nay().nam, ket_qua)
                 .unwrap_or_else(|_| man_cho::trang(&bc, man, ket_qua)),
             m => man_cho::trang(&bc, m, ket_qua),
@@ -389,6 +393,23 @@ impl YeuCau<'_> {
         let mut giu: Option<BieuMau> = None;
         let mut thong_bao_loi = None;
         let (status, html) = match self.phan_tinh(ten, than, &mut giu).await {
+            // Tệp lịch tải về: trả thẳng nội dung, không bọc trang.
+            Ok(Doan { ma: 200, html }) if ten == hop_nhac::TEP => {
+                let them = [
+                    ("cache-control", "no-store".to_owned()),
+                    (
+                        "content-disposition",
+                        "inline; filename=\"qmystic-nhac-ngay.ics\"".to_owned(),
+                    ),
+                ];
+                let r = self.gui(
+                    200,
+                    Bytes::from(html),
+                    "text/calendar; charset=utf-8",
+                    &them,
+                );
+                return (200, r);
+            }
             Ok(Doan { ma, html }) => (ma, html),
             Err(e) => {
                 let (status, thong_bao) = match e {
@@ -493,10 +514,11 @@ impl YeuCau<'_> {
             return Err(ApiError::new(503, "BUSY", "máy chủ đang bận, thử lại sau ít phút").into());
         }
         let goc = self.cfg().base_path.clone();
+        let dia_chi = self.cfg().dia_chi_trang.clone();
         let tinh = phan.tinh;
         let doan = self
             .tinh_gioi_han(move || {
-                let bc = BoiCanh::new(&goc, &BangTaiSan);
+                let bc = BoiCanh::new(&goc, &BangTaiSan).voi_dia_chi(dia_chi.as_deref());
                 tinh(&bieu_mau, &bc, hom_nay)
             })
             .await?;

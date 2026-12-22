@@ -1101,6 +1101,7 @@ Các môn dưới đây mới có một sách có bản công khai, nên chưa c
 
 - Tử Vi: chỉ có Tử Vi Đẩu Số Toàn Thư (紫微斗數全書). 紫微斗數全集 và 紫微斗數捷覽 chưa có bản công khai.
 - Mai Hoa: chỉ có Mai Hoa Dịch Số (梅花易數). Sổ nguồn chỉ có một sách cho môn này.
+- Chọn ngày: chỉ có Tú Diệu Kinh (宿曜經). Chỉ Hợp tuổi dùng, cho sao bản mệnh và vòng 三九秘宿; chưa thấy sách khác trong kho chép vòng này.
 
 ## Sách có bản công khai nhưng chưa góp được vào phép tính
 

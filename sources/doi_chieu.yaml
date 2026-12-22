@@ -1116,6 +1116,7 @@ not_used:
 single_source:
   - {mon: tu_vi, source_id: ziwei_quanshu, ly_do: "紫微斗數全集 và 紫微斗數捷覽 chưa có bản công khai."}
   - {mon: mai_hoa, source_id: meihua_yishu, ly_do: "Sổ nguồn chỉ có một sách cho môn này."}
+  - {mon: trach_nhat, source_id: xiuyao_jing, ly_do: "Chỉ Hợp tuổi dùng, cho sao bản mệnh và vòng 三九秘宿; chưa thấy sách khác trong kho chép vòng này."}
 # Sách trong thư mục sách nền (sources/thu_muc.yaml) đã đọc bản chép mà chưa có điểm nào trùng với phép tính của KHK.
 thu_muc_da_doc:
   - {han: "星命溯源", ly_do: "Sách Thất Chính; chép miếu vượng của sao theo độ tú và các bài phú, không chép bảng ranh mười hai cung."}

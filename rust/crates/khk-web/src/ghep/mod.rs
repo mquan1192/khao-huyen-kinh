@@ -8,6 +8,7 @@
 pub(crate) mod bat_trach;
 pub(crate) mod han_viet;
 pub(crate) mod hom_nay;
+pub(crate) mod hop_tuoi;
 pub(crate) mod lich_ngay;
 pub(crate) mod lich_thang;
 pub(crate) mod py;

@@ -120,6 +120,14 @@ pub fn trang_danh_sach(bc: &BoiCanh<'_>, ds: &Value, loi: Option<&str>) -> Strin
                         });
                     });
                 }
+                h.the("p", &[("class", "vk-chan")], |h| {
+                    let href = bc.lien_ket(Man::NhacNgay.duong_dan());
+                    h.the_chu(
+                        "a",
+                        &[("class", "nut-phu"), ("href", &href)],
+                        "Nhắc rằm, lễ, giỗ trên điện thoại",
+                    );
+                });
                 h.the_chu(
                     "p",
                     &[("class", "mu vk-chan")],

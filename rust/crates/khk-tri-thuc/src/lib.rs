@@ -11,6 +11,7 @@
 
 pub mod api;
 mod du_lieu;
+pub mod nhac_ngay;
 pub mod phong_thuy;
 mod py;
 pub mod the_co_thu;

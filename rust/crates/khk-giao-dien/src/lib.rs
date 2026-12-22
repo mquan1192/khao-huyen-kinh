@@ -5,7 +5,7 @@
 //!
 //! - [`html`]: bộ dựng HTML thoát chữ mặc định.
 //! - [`khung`]: khung trang chung ([`khung::trang`]), [`BoiCanh`] (tiền tố `KHK_BASE_PATH`, tên tài
-//!   sản đã băm), [`Man`] (mười trang theo thứ tự mục).
+//!   sản đã băm), [`Man`] (mười hai trang theo thứ tự mục).
 //! - [`trang_chu`]: Trang chủ (gồm thẻ Hôm nay và mục Trong ngày).
 //! - [`la_so`]: Lá số (Tử Vi, Bát Tự, Sổ vận mệnh, hướng dẫn đọc, xuất Markdown).
 //! - [`man_cho`]: khung chờ của các trang chưa dựng.
@@ -15,12 +15,14 @@ pub mod chon_ngay;
 pub mod cong_cu;
 mod dung_chung;
 pub mod hoi;
+pub mod hop_tuoi;
 pub mod html;
 pub mod khung;
 pub mod la_so;
 pub mod lich;
 pub mod man_cho;
 pub mod ngay;
+pub mod nhac_ngay;
 pub mod phan;
 pub mod phong_thuy;
 pub mod trang_chu;
