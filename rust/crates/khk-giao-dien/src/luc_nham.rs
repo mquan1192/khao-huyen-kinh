@@ -235,7 +235,7 @@ fn cac_khoa(h: &mut Html, r: &Value) {
         h.the_chu(
             "p",
             &[("class", "mu ln-ghi")],
-            "Trang chỉ xét những khóa nhìn bàn là biết. Sách còn nhiều khóa cần thêm mùa, tháng hoặc năm sinh.",
+            "Ba khóa Hợp Hoan, Tam Âm, Long Chiến chỉ xét khi có năm sinh và giới tính. Trang chưa xét sáu khóa Phồn Xương, Giải Ly, Nhị Phiền, Thiên Khấu, Truân Phúc, Tai Ách vì sách cần thêm dữ kiện hoặc nói chưa đủ rõ.",
         );
     });
 }

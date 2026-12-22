@@ -2,7 +2,7 @@
 # Nguồn: 六壬大全 quyển 1 đến 4, bản Wikisource chữ giản thể, đọc ngày 22/12/2026.
 # - Sách dạy từng phần ở các mục khác nhau (日辰, 發用, 天將總論, 二字訣). Thứ tự sáu bước là KHK xếp lại theo câu mở của
 #   括囊賦 (lập khóa thể trước, xem thần tướng sau) và theo thứ tự các mục ở quyển 3 (suy luận từ dữ liệu hiện có).
-# - han_van: nguyên văn. dich: nghĩa tiếng Việt, chưa có người hiệu đính.
+# - han_van: nguyên văn. dich: nghĩa tiếng Việt, đã rà lại với nguyên văn ngày 22/12/2026, chưa có người biết chữ Hán hiệu đính.
 version: 1
 thu_tu: {trang: 六壬大全/4, han_van: "先立课体得何象，次观神将之是推。", dich: "Trước hết xem bàn thuộc khóa nào, kế đến xét thần và tướng."}
 buoc:
@@ -17,7 +17,7 @@ buoc:
     hoi: Can ngày là người, chi ngày là nhà hoặc việc, bên kia. Hai bên sinh, khắc hay hao nhau?
     trang: 六壬大全/3
     cau:
-      - {han_van: "日上生日百事吉，昼将人助夜神庇；日上克日百不利，昼将人害夜鬼魅。", dich: "Thần trên can sinh can ngày thì trăm việc tốt; khắc can ngày thì trăm việc không lợi."}
+      - {han_van: "日上生日百事吉，昼将人助夜神庇；日上克日百不利，昼将人害夜鬼魅。", dich: "Thần trên can sinh can ngày thì trăm việc tốt, ban ngày có người giúp, ban đêm có thần che chở; khắc can ngày thì trăm việc không lợi, ban ngày bị người hại, ban đêm bị quấy nhiễu."}
       - {han_van: "日生上神百费出，日克上神事抑塞。", dich: "Can ngày sinh thần trên nó thì tốn hao; can ngày khắc thần trên nó thì việc tắc."}
       - {han_van: "日辰各受上神生，两家顺利有生意。", dich: "Can và chi đều được thần trên sinh thì hai bên cùng thuận."}
       - {han_van: "日辰各受上神克，两家俱伤都不利。", dich: "Can và chi đều bị thần trên khắc thì hai bên cùng thiệt."}
@@ -28,8 +28,8 @@ buoc:
     trang: 六壬大全/3
     cau:
       - {han_van: "日主外兮辰主内，四课各就日辰推", dich: "Can chủ bên ngoài, chi chủ bên trong; bốn khóa theo đó mà xét."}
-      - {han_van: "用上克下事外来，利男利先卑小灾。用下克上事起内，利女利后尊长悲。", dich: "Sơ truyền trên khắc dưới: việc từ ngoài tới, lợi nam, lợi người đi trước. Dưới khắc trên: việc từ trong ra, lợi nữ, lợi người đi sau."}
-      - {han_van: "用起长生凡谋遂，长生临墓发旧事。用败与死事壊毁，用絶事了人信至。", dich: "Sơ truyền ở trường sinh thì mưu việc toại; ở bại, ở tử thì việc hỏng; ở tuyệt thì việc xong, có người hoặc tin tới."}
+      - {han_van: "用上克下事外来，利男利先卑小灾。用下克上事起内，利女利后尊长悲。", dich: "Sơ truyền trên khắc dưới: việc từ ngoài tới, lợi nam, lợi người đi trước, người dưới gặp nạn nhỏ. Dưới khắc trên: việc từ trong ra, lợi nữ, lợi người đi sau, bề trên buồn."}
+      - {han_van: "用起长生凡谋遂，长生临墓发旧事。用败与死事壊毁，用絶事了人信至。", dich: "Sơ truyền ở trường sinh thì mưu việc toại; trường sinh đứng trên mộ thì chuyện cũ khơi lại; ở bại, ở tử thì việc hỏng; ở tuyệt thì việc xong, có người hoặc tin tới."}
       - {han_van: "刑冲破害事阻隔，用空忧喜无实遮。", dich: "Gặp hình, xung, phá, hại thì việc cách trở; sơ truyền rơi vào không vong thì lo hay mừng đều không thật."}
   - id: tam_truyen
     ten: Việc đi tới đâu (trung truyền, mạt truyền)
@@ -47,7 +47,7 @@ buoc:
       - {trang: 六壬大全/3, han_van: "天将入庙喜愈喜，凶将归家亦不虑", dich: "Tướng về đúng cung nhà: tướng tốt càng tốt, tướng xấu cũng không đáng lo."}
   - id: nien_menh
     ten: Soát theo năm mệnh người hỏi
-    hoi: Cần năm sinh của người hỏi. Thiếu thì bỏ qua bước này.
+    hoi: Cần năm sinh của người hỏi; thêm giới tính thì tính được hành niên. Thiếu thì bỏ qua bước này.
     trang: 六壬大全/3
     cau:
-      - {han_van: "卜人十件莫移时，三传日辰并来期，行年太岁合本命，见其二字决凶疑", dich: "Xem cho người thì đủ mười thứ: ba truyền, thần trên can, thần trên chi, phương người tới, giờ hỏi, hành niên, thái tuế, bản mệnh."}
+      - {han_van: "卜人十件莫移时，三传日辰并来期，行年太岁合本命，见其二字决凶疑", dich: "Xem cho người thì đủ mười thứ: ba truyền, thần trên can, thần trên chi, phương người tới, giờ hỏi, hành niên, thái tuế, bản mệnh; xem hai chữ nào gặp nhau trong đó mà đoán."}
