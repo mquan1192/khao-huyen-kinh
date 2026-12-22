@@ -456,7 +456,8 @@ impl Bo {
                 tu + con[tu..].find(ke)?
             };
             let o_nay = &con[..den];
-            let dich = if o_nay.is_empty() {
+            // Dấu chấm cuối câu không thuộc con số: để lượt tra đã bỏ dấu hai đầu lo.
+            let dich = if o_nay.is_empty() || la_so(o_nay) && o_nay.ends_with(['.', ',']) {
                 None
             } else if m.o[i] == Loai::Go {
                 Some(self.chu_go(o_nay))

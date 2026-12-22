@@ -3511,7 +3511,6 @@ Thủy Kính Tập	Shui Jing Ji	水鏡集
 Thần Tướng Toàn Biên	Shen Xiang Quan Bian	神相全編
 Mộng Giải Toàn Thư	Meng Jie Quan Shu	夢解全書
 gioi:Nam	Male	男
-gioi:Nam · {x}	Male · {1}	男 · {1}
 mat:{n} tuổi	Age {1}	{1}歳
 mat:Tử Khí	Zi Qi	紫気
 mat:{n} tuổi: Tử Khí	Age {1}: Zi Qi	{1}歳：紫気
@@ -3521,3 +3520,41 @@ mat:Phúc	Fortune	福
 mat:Đức	palace	徳
 mat:Nô Bộc	Friends	奴僕
 tu:Mão	Mao	昴
+gioi:Nam · {n} · {n}	Male · {1} · {2}	男 · {1} · {2}
+gioi:Nam · {n} âm · {n}	Male · {1} (lunar) · {2}	男 · 旧暦{1} · {2}
+gioi:Nam · {n} âm, nhuận · {n}	Male · {1} (lunar, leap month) · {2}	男 · 旧暦{1}（閏月） · {2}
+năm âm lịch {n} không nhuận tháng {n}	lunar year {1} has no leap month {2}	旧暦{1}年に閏{2}月はありません
+năm âm lịch {n} không có tháng nhuận	lunar year {1} has no leap month	旧暦{1}年に閏月はありません
+ngày âm lịch {n} không tồn tại	the lunar date {1} does not exist	旧暦{1}という日付はありません
+tháng âm lịch phải từ {n} đến {n}, ngày từ {n} đến {n}	the lunar month must be from {1} to {2}, the day from {3} to {4}	旧暦の月は{1}から{2}、日は{3}から{4}までです
+Ngày âm lịch này không tồn tại (hoặc năm đó không có tháng nhuận đó)	This lunar date does not exist (or that year does not have that leap month)	この旧暦の日付はありません（またはその年にその閏月がありません）
+Ngày âm lịch này không tồn tại (hoặc năm đó không có tháng nhuận đó). Anh/chị kiểm tra lại giúp em?	This lunar date does not exist (or that year does not have that leap month). Please check it again	この旧暦の日付はありません（またはその年にその閏月がありません）。もう一度ご確認ください
+Anh/chị kiểm tra lại giúp em	Please check it again	もう一度ご確認ください
+Anh/chị có ngày dương lịch của ngày sinh không	Do you have the solar calendar date of birth	生年月日の新暦の日付は分かりますか
+Thất Chính chỉ có bảng {n}–{n} (bỏ ngày đầu/cuối)	The Seven Governors table covers only {1}–{2} (without the first and last day)	七政の表は{1}–{2}年のみです（最初と最後の日を除く）
+năm {n} nằm ngoài phạm vi {n}..{n} của lịch {x}	year {1} is outside the range {2}–{3} of the {4} calendar	{1}年は{4}の暦の範囲{2}～{3}の外です
+năm xem phải từ {n} đến {n}	the year viewed must be from {1} to {2}	見る年は{1}から{2}までです
+giờ từ {n} tới {n}: cần chọn tính sang hôm sau (next_day) hoặc giữ ngày cũ (same_day)	between {1} and {2}: choose to count it as the next day (next_day) or keep the same day (same_day)	{1}から{2}の間は、翌日として数える（next_day）か、当日のままにする（same_day）かを選んでください
+sinh trước {n}: múi giờ Việt Nam từng khác UTC{n}, cần khai rõ	born before {1}: the time zone of Vietnam was once different from UTC{2}, so it must be stated	{1}より前の生まれ：ベトナムの時間帯はUTC{2}と異なっていたため、明記が必要です
+sinh sau {n} giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng	a birth after {1}:00 counted as the next day needs one more day, and this year is outside the verified calendar range	{1}時以降の生まれを翌日と数えるには日を加える必要がありますが、この年は検証済みの暦の範囲外です
+năm xem (query_year) trước năm sinh	the year viewed is before the year of birth	見る年が生まれた年より前です
+không có tiết bao quanh thời điểm này trong bảng	the table has no solar terms around this moment	表にこの時刻を挟む節気がありません
+chỉ hỗ trợ khoảng {n} tới {n}	supported only from {1} to {2}	{1}から{2}までの範囲のみ対応
+Số đo không hợp lệ	Invalid measurement	寸法が正しくありません
+Số đo phải lớn hơn {n} và không quá {n} thước thợ ({n} cm)	The measurement must be more than {1} and at most {2} carpenter's feet ({3} cm)	寸法は{1}より大きく、曲尺{2}尺（{3} cm）以下にしてください
+Độ dài thước thợ phải trong khoảng {n} cm	The carpenter's foot must be within {1} cm	曲尺一尺の長さは{1} cmの範囲にしてください
+Nhập cm thì cần độ dài một thước thợ (thuoc_tho_cm), vì sách không ghi	Entering cm needs the length of one carpenter's foot (thuoc_tho_cm), because the book does not state it	cmで入力するには曲尺一尺の長さ（thuoc_tho_cm）が必要です。書物に記載がないためです
+dữ liệu vượt {n} KB	the data exceeds {1} KB	データが{1} KBを超えています
+nhập sai mật mã nhiều lần, thử lại sau {n} phút	wrong code entered too many times, try again in {1} minutes	暗証番号を何度も間違えました。{1}分後にもう一度お試しください
+tính quá {n} giây, đã dừng	the calculation took more than {1} seconds and was stopped	計算が{1}秒を超えたため中止しました
+Lập một quẻ cho việc đang hỏi	Cast a hexagram for the matter you are asking about	占う事柄について卦を立てます
+Bản chép có chỗ sai: {x}	The copy has an error: {1}	写本に誤りがあります：{1}
+{x} dài quá {n} ký tự	{1} is longer than {2} characters	{1}が{2}文字を超えています
+Năm âm lịch {n} không nhuận tháng {n}	Lunar year {1} has no leap month {2}	旧暦{1}年に閏{2}月はありません
+Năm âm lịch {n} không có tháng nhuận	Lunar year {1} has no leap month	旧暦{1}年に閏月はありません
+Ngày âm lịch {n} không tồn tại	The lunar date {1} does not exist	旧暦{1}という日付はありません
+Tháng âm lịch phải từ {n} đến {n}, ngày từ {n} đến {n}	The lunar month must be from {1} to {2}, the day from {3} to {4}	旧暦の月は{1}から{2}、日は{3}から{4}までです
+Vùng trên mặt	Areas of the face	顔の部位
+Nguyệt Lệnh	Yue Ling	月令
+左 Phụ	左 Fu	左輔
+âm {n}	lunar {1}	旧暦{1}
