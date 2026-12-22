@@ -1,5 +1,5 @@
 {
-  "_note": "writing-style 2.1 (ai-skills). Hook: .writing-style/engine/hooks/style_remind.py, chạy qua run-hook.sh. Khóa giữ nguyên tên.",
+  "_note": "q-write 4.0.0 (Q Kit). Skill đọc các khóa language, glossary, project_rules; bản 4.0 không còn hook nhắc bằng Python.",
   "schema": 2,
   "language": "vi",
   "approver": "user",

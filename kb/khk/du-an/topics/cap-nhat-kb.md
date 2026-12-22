@@ -7,7 +7,7 @@ Trang viết tay. Áp dụng cho mọi PR của repo.
 | Lớp | Nằm ở | Ai cập nhật | Lúc nào |
 |---|---|---|---|
 | Trang KB | `kb/khk/du-an/` (commit vào git) | `khk-cong-cu -- sinh` | Trong mỗi PR có sửa skill, dữ liệu, web, mã Rust, tài liệu |
-| Chỉ mục tìm kiếm | `.qkb/cache/` (không commit) | hook mở phiên, hoặc `python -E -s -B .qkb/engine/scripts/qkb.py update` | Mỗi lần mở phiên Claude Code |
+| Chỉ mục tìm kiếm | `.qkb/cache/` (không commit) | hook mở phiên, hoặc `q kb update` | Mỗi lần mở phiên Claude Code |
 
 ## Việc phải làm trong mỗi PR
 

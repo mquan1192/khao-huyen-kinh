@@ -1,7 +1,7 @@
 {
   "kb_root": "kb",
   "projects_root": "projects",
-  "qkb_command": "python -E -s -B .qkb/engine/scripts/qkb.py",
+  "qkb_command": "q kb",
   "requests_folder": ".qkb/work/requests",
   "request_prefixes": [
     "REQ-",

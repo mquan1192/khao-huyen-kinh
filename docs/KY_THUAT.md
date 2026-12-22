@@ -56,9 +56,9 @@ Bảng kiểm chứng từng môn (đã kiểm, dị bản, lựa chọn của K
 
 ## KB dự án và bộ skill cho Claude Code
 
-`.claude/` chứa ba gói skill của bộ Q Kit (repo `mquan1192/ai-skills`) bản 3.1.0, cài kiểu thư mục: `q-kb` (tìm toàn văn, engine ở `.qkb/engine/`), `q-write` (văn phong, dịch; hook nhắc ở `.writing-style/engine/`) và `q-design`. Các gói còn lại chỉ có dạng plugin nên không nằm trong repo; cài trên máy bằng `/plugin install q-review@qkit` và tương tự. Engine và hook của Q Kit cần Python trên máy làm việc; bản chạy của KHK thì không.
+`.claude/skills/` chứa skill của bộ Q Kit (repo `mquan1192/ai-skills`) bản 4.0.0, cài kiểu thư mục: `q-kb`, `q-write`, `q-design`, `q-code`, `q-review`, cùng ba skill Rust của BeautifulRust. Bộ này không cần Python: mọi lệnh máy nằm trong chương trình `q`. Chương trình không commit; hook mở phiên chạy `.claude/qkit/boot/q-boot.sh` để tải từ GitHub Release v4.0.0 về `.claude/qkit/bin/` và kiểm SHA-256. Máy bị chặn mạng thì skill vẫn đọc được, chỉ thiếu lệnh `q`.
 
 - `kb/khk/du-an/`: KB của toàn dự án. `INDEX.md` và `modules/*.md` do `khk-cong-cu -- sinh` ghi; `notes.md` và `topics/*.md` viết tay. KB lệch với repo thì `cargo test` đỏ.
-- Tra: `/kb-search <câu hỏi>` trong Claude Code, hoặc `python -E -s -B .qkb/engine/scripts/qkb.py search "<từ khóa>" --top 5`.
+- Tra: `/kb-search <câu hỏi>` trong Claude Code, hoặc `q kb search "<từ khóa>" --top 5`.
 - Chỉ mục tìm kiếm (`.qkb/cache/`) là của từng máy, không commit; hook mở phiên tự cập nhật.
 - Cách làm: `kb/khk/du-an/topics/cap-nhat-kb.md`.

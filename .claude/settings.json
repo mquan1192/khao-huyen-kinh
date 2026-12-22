@@ -6,17 +6,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -B -c \"import os,subprocess,sys;r=os.environ.get('CLAUDE_PROJECT_DIR') or '.';p=os.path.join(r,'.qkb','engine','scripts','qkb.py');k='update' if os.path.isfile(os.path.join(r,'.qkb','cache','index.sqlite3')) else 'build';os.path.isfile(p) and subprocess.run([sys.executable,'-E','-s','-B',p,'--root',r,k],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\"",
-            "timeout": 30
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/qkit/boot/q-boot.sh\" --hook; q=\"$CLAUDE_PROJECT_DIR/.claude/qkit/bin/q\"; [ -x \"$q\" ] || exit 0; k=update; [ -f \"$CLAUDE_PROJECT_DIR/.qkb/cache/index.sqlite3\" ] || k=build; \"$q\" kb --root \"$CLAUDE_PROJECT_DIR\" $k >/dev/null 2>&1; exit 0",
+            "timeout": 60
           }
         ]
       },
       {
-        "matcher": "startup|clear|compact",
+        "matcher": "startup|clear|compact|fork",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.qkb/engine/hooks/run-hook.sh\" kb_session.py",
+            "command": "echo \\' ' <#' >/dev/null; f=\"${CLAUDE_PROJECT_DIR}/.claude/qkit/bin\"; case \"${OSTYPE:-}\" in msys*|cygwin*) f=\"$f/q.exe\" ;; darwin*) exit 0 ;; *) f=\"$f/linux-x64/q\" ;; esac; [ -x \"$f\" ] || exit 0; exec \"$f\" hook kb-session #> | Out-Null; $f = \"$env:CLAUDE_PROJECT_DIR\\.claude\\qkit\\bin\\q.exe\"; if (Test-Path -LiteralPath $f) { & $f hook kb-session }; exit 0",
             "timeout": 10
           }
         ]
@@ -27,16 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.qkb/engine/hooks/run-hook.sh\" kb_route.py",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.writing-style/engine/hooks/run-hook.sh\" style_remind.py",
+            "command": "echo \\' ' <#' >/dev/null; f=\"${CLAUDE_PROJECT_DIR}/.claude/qkit/bin\"; case \"${OSTYPE:-}\" in msys*|cygwin*) f=\"$f/q.exe\" ;; darwin*) exit 0 ;; *) f=\"$f/linux-x64/q\" ;; esac; [ -x \"$f\" ] || exit 0; exec \"$f\" hook kb-route #> | Out-Null; $f = \"$env:CLAUDE_PROJECT_DIR\\.claude\\qkit\\bin\\q.exe\"; if (Test-Path -LiteralPath $f) { & $f hook kb-route }; exit 0",
             "timeout": 10
           }
         ]
@@ -48,17 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.qkb/engine/hooks/run-hook.sh\" kb_guard.py post",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.writing-style/engine/hooks/run-hook.sh\" style_remind.py",
+            "command": "echo \\' ' <#' >/dev/null; f=\"${CLAUDE_PROJECT_DIR}/.claude/qkit/bin\"; case \"${OSTYPE:-}\" in msys*|cygwin*) f=\"$f/q.exe\" ;; darwin*) exit 0 ;; *) f=\"$f/linux-x64/q\" ;; esac; [ -x \"$f\" ] || exit 0; exec \"$f\" hook kb-guard post #> | Out-Null; $f = \"$env:CLAUDE_PROJECT_DIR\\.claude\\qkit\\bin\\q.exe\"; if (Test-Path -LiteralPath $f) { & $f hook kb-guard post }; exit 0",
             "timeout": 10
           }
         ]
@@ -70,8 +51,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.qkb/engine/hooks/run-hook.sh\" kb_guard.py pre",
-            "timeout": 10
+            "command": "echo \\' ' <#' >/dev/null; f=\"${CLAUDE_PROJECT_DIR}/.claude/qkit/bin\"; case \"${OSTYPE:-}\" in msys*|cygwin*) f=\"$f/q.exe\" ;; darwin*) exit 0 ;; *) f=\"$f/linux-x64/q\" ;; esac; [ -x \"$f\" ] || exit 0; exec \"$f\" hook kb-guard pre #> | Out-Null; $f = \"$env:CLAUDE_PROJECT_DIR\\.claude\\qkit\\bin\\q.exe\"; if (Test-Path -LiteralPath $f) { & $f hook kb-guard pre }; exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
           }
         ]
       }
@@ -81,15 +63,15 @@
     "allow": [
       "Bash(cargo run -q -p khk-cong-cu -- kiem)",
       "Bash(cargo run -q -p khk-cong-cu -- sinh)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py status *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py query *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py search *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py read *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py explore *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py related *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py path *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py impact *)",
-      "Bash(python -E -s -B .qkb/engine/scripts/qkb.py verify *)"
+      "Bash(q kb status *)",
+      "Bash(q kb query *)",
+      "Bash(q kb search *)",
+      "Bash(q kb read *)",
+      "Bash(q kb explore *)",
+      "Bash(q kb related *)",
+      "Bash(q kb path *)",
+      "Bash(q kb impact *)",
+      "Bash(q kb verify *)"
     ]
   }
 }
