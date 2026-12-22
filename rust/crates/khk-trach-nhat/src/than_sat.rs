@@ -287,7 +287,7 @@ mod tests {
 
     #[test]
     fn ngay_at_dau_thang_12() {
-        // 2026-01-11 乙酉, tháng 丑 (12): giống bản Python.
+        // 2026-01-11 乙酉, tháng 丑 (12). Khác bản Python ở 天火, nay tháng này ở 卯.
         let f = than_sat(
             12,
             1,
@@ -314,10 +314,37 @@ mod tests {
                 "鳴吠",
                 "除神",
                 "大煞",
-                "天火",
                 "天醫",
                 "天喜"
             ]
         );
+    }
+
+    /// Ba bảng đã sửa theo sách ngày 22/12/2026 (`doi_chieu.yaml`: `tn_cuu_kham`, `tn_thien_hoa`).
+    #[test]
+    fn cuu_kham_thien_hoa_theo_sach() {
+        const CHI: &str = "子丑寅卯辰巳午未申酉戌亥";
+        let bc = BoiCanh {
+            tho_vuong: false,
+            phuc_xa: false,
+        };
+        // Chi của `sao` trong từng tháng, từ tháng Giêng.
+        let bang = |sao: &str| -> String {
+            (1..=12)
+                .flat_map(|thang| {
+                    CHI.chars().enumerate().filter_map(move |(chi, c)| {
+                        // Can cùng chẵn lẻ với chi thì mới thành một ngày.
+                        than_sat(thang, chi % 2, chi, bc)
+                            .contains(&sao)
+                            .then_some(c)
+                    })
+                })
+                .collect()
+        };
+        for sao in ["九坎", "九焦"] {
+            assert_eq!(bang(sao), "辰丑戌未卯子酉午寅亥申巳", "{sao}");
+        }
+        assert_eq!(bang("天火"), "子酉午卯子酉午卯子酉午卯");
+        assert_eq!(bang("天火"), bang("災煞"));
     }
 }

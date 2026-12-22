@@ -500,6 +500,49 @@ items:
       Các sách chép cùng một bảng. Cả ba còn thêm ngày Tỵ, Ngọ sau khi Thổ vượng (mười tám ngày cuối mỗi mùa); phần
       này engine của KHK ghi là tính theo ngữ cảnh.
       Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Yếu Lược, cùng cách đã chọn.
+  - id: tn_cuu_kham
+    mon: trach_nhat
+    ten: Cửu Khảm, Cửu Tiêu (九坎, 九焦)
+    hoi: Cửu Khảm và Cửu Tiêu ở chi nào trong từng tháng?
+    khk_ref: "rust/crates/khk-trach-nhat/data/xjbf.json (九坎, 九焦)"
+    readings:
+      - key: A
+        value: Tháng Giêng tới tháng Chạp lần lượt Thìn, Sửu, Tuất, Mùi, Mão, Tý, Dậu, Ngọ, Dần, Hợi, Thân, Tỵ
+        votes:
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷05", quote: "九坎者正月在辰逆行四季五月在卯逆行四仲九月在寅逆行四孟"}
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷4", quote: "正月在辰逆行四季五月在卯逆行四仲九月在寅逆行四孟", note: "Câu này chép ở cả mục 九坎 và mục 九焦."}
+          - {source_id: xuanze_yaolue, page: "選擇要略/上", quote: "辰丑戌未卯子酉午寅亥申巳", note: "Hàng 九空; hai hàng 九焦 và 九坎 ghi 九空同 (giống Cửu Không)."}
+          - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "辰丑戌未卯子酉午寅亥申巳", note: "Hàng 九焦, chua thêm 九坎."}
+    chon: A
+    khk: A
+    change: changed
+    ly_do: >-
+      Bốn sách chép cùng một bảng. Bảng cũ của KHK (辰子申未卯亥戌午寅丑酉巳) lệch ở các tháng Hai, Ba, Sáu, Bảy, Mười, Mười
+      Một mà không sách nào chép như vậy, nên đã sửa ngày 22/12/2026. Ảnh hưởng các việc 鼓鑄, 補垣塞穴, 取魚, 乘船渡水, 栽種.
+  - id: tn_thien_hoa
+    mon: trach_nhat
+    ten: Thiên Hỏa (天火)
+    hoi: Thiên Hỏa từ tháng Giêng ở Tý rồi đi thuận hay đi nghịch?
+    khk_ref: "rust/crates/khk-trach-nhat/data/xjbf.json (天火)"
+    readings:
+      - key: A
+        value: Đi nghịch. Bốn tháng một vòng Tý, Dậu, Ngọ, Mão, trùng với Tai Sát
+        votes:
+          - {source_id: xieji_bianfang, page: "欽定協紀辨方書 (四庫全書本)/卷06", quote: "是故天火亦應逆行四仲", note: "Sách dẫn câu cũ 天火者正月在子順行四仲 rồi bác, gộp Thiên Hỏa vào Tai Sát; quyển 10 xếp 天火 dưới 災煞, kiêng 苫葢."}
+          - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "天火子酉午卯子酉午卯子酉午卯", note: "Hàng 月災殺 của cùng bảng cũng chua 天火."}
+      - key: B
+        value: Đi thuận. Bốn tháng một vòng Tý, Mão, Ngọ, Dậu
+        votes:
+          - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷4", quote: "天火者正月在子順行四仲"}
+          - {source_id: xuanze_yaolue, page: "選擇要略/上", quote: "天獄同。忌造盖屋，作竈，裁衣。", note: "Hàng 天火; hàng 天獄 chép 子卯午酉 cho mỗi bốn tháng."}
+    chon: A
+    khk: A
+    change: changed
+    suy_luan: true
+    ly_do: >-
+      Hai sách mỗi bên. KHK lấy phép nên kiêng của Hiệp Kỷ Biện Phương Thư, mà sách này bàn riêng việc thuận nghịch rồi
+      kết luận đi nghịch, nên bảng phải theo kết luận đó. Tinh Lịch Khảo Nguyên là sách soạn trước, được Hiệp Kỷ dẫn lại và
+      sửa. Bảng cũ của KHK theo cách B, đã sửa ngày 22/12/2026. Chỉ ảnh hưởng việc 苫蓋 (lợp mái).
   # ------------------------------------------------------------------ Kỳ Môn
   - id: km_cuc_tiet_khi
     mon: ky_mon
@@ -1191,6 +1234,10 @@ not_used:
   - source_id: zhougong_jiemeng
     ly_do: >-
       Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở
+      du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
+  - source_id: mengjie_quanshu
+    ly_do: >-
+      Sách giải mộng, không có bảng tính để bỏ phiếu. Quyển 2 dùng để soát chữ của 周公解夢: khóa doi_chieu trong
       du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
   - source_id: qiongtong_baojian
     ly_do: >-

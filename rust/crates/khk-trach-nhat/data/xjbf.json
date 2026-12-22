@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Bảng cố định, lấy từ engine KHK run 42854 của bản Python (gói lưu trữ v2.0.1-python). Không sửa tay.",
+ "_ghi_chu": "Bảng cố định, lấy từ engine KHK run 42854 của bản Python (gói lưu trữ v2.0.1-python); 九坎, 九焦, 天火 đã sửa theo sách ngày 22/12/2026 (doi_chieu.yaml: tn_cuu_kham, tn_thien_hoa).",
  "nguon": {
   "CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml": "300fa42b7c5068659422293e7c275009b619d7cc92f9052ed92287a2f77398a9",
   "CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml": "2a075296f97e383149a8cf3da4632c8bd68cad83d9e6675be3daa97d793d5438",
@@ -619,16 +619,16 @@
    "rule_type": "MONTH_BRANCH_LOOKUP",
    "rule": [
     "辰",
-    "子",
-    "申",
+    "丑",
+    "戌",
     "未",
     "卯",
-    "亥",
-    "戌",
+    "子",
+    "酉",
     "午",
     "寅",
-    "丑",
-    "酉",
+    "亥",
+    "申",
     "巳"
    ]
   },
@@ -637,16 +637,16 @@
    "rule_type": "MONTH_BRANCH_LOOKUP",
    "rule": [
     "辰",
-    "子",
-    "申",
+    "丑",
+    "戌",
     "未",
     "卯",
-    "亥",
-    "戌",
+    "子",
+    "酉",
     "午",
     "寅",
-    "丑",
-    "酉",
+    "亥",
+    "申",
     "巳"
    ]
   },
@@ -1457,17 +1457,17 @@
    "rule_type": "MONTH_BRANCH_LOOKUP",
    "rule": [
     "子",
-    "卯",
-    "午",
     "酉",
-    "子",
-    "卯",
     "午",
+    "卯",
+    "子",
     "酉",
-    "子",
-    "卯",
     "午",
-    "酉"
+    "卯",
+    "子",
+    "酉",
+    "午",
+    "卯"
    ]
   }
  ],

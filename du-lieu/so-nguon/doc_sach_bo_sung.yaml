@@ -27,3 +27,4 @@ bo:
   - {han: "羅經透解", ngay_doc: 2026-12-22, phan: "Các tờ về địa bàn chính châm và nhân bàn trung châm", chung: [du-lieu/so-nguon/doi_chieu.yaml, "luojing_toujie"]}
   - {han: "周公解夢", ngay_doc: 2026-12-22, phan: "Đọc trọn 27 mục", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "zhougong_jiemeng"]}
   - {han: "宿曜經", ngay_doc: 2026-12-22, phan: "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿", chung: [rust/crates/khk-web/src/ghep/hop_tuoi.rs, "宿曜經"]}
+  - {han: "夢解全書", ngay_doc: 2026-12-22, phan: "Quyển 2, phần điềm mộng và điềm theo giờ (chép tay từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "mengjie_quanshu"]}

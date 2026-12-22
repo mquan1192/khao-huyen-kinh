@@ -526,8 +526,8 @@ mod tests {
     fn du_sach_va_nhom() {
         let html = trang(&BoiCanh::new("/khk", &[("x", "y")]));
         let d = nguon();
-        assert_eq!(mang(d, "sach").len(), 150);
-        assert_eq!(html.matches("class=\"ve-hang lop-").count(), 150);
+        assert_eq!(mang(d, "sach").len(), 151);
+        assert_eq!(html.matches("class=\"ve-hang lop-").count(), 151);
         assert!(html.contains("紫微斗數全書"));
         assert!(html.contains("99,83%"));
         assert!(html.contains("22/12/2026"));
