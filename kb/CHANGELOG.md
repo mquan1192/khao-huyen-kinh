@@ -3,7 +3,12 @@
 One line per project per publish, newest first, each starting with the project tag:
 `[<project>/<sub>] version · date time · files · request IDs · one-line summary`.
 
-- [khk/du-an] 2026.12.22-12 · 2026-12-22 09:51 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-15 · 2026-12-22 10:44 · 2 trang · kb_dong_bo · modules/tai-lieu.md, INDEX.md
+- [khk/du-an] 2026.12.22-14 · 2026-12-22 10:23 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-13 · 2026-12-22 10:08 · 2 trang · kb_dong_bo · modules/tai-lieu.md, INDEX.md
+- [khk/du-an] 2026.12.22-12 · 2026-12-22 09:58 · 3 trang · kb_dong_bo · modules/web-api.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-11 · 2026-12-22 09:54 · 4 trang · kb_dong_bo · modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-12 · 2026-12-22 10:06 · 2 trang · kb_dong_bo · modules/tai-lieu.md, INDEX.md
 - [khk/du-an] 2026.12.22-11 · 2026-12-22 09:50 · 2 trang · kb_dong_bo · modules/tai-lieu.md, INDEX.md
 - [khk/du-an] 2026.12.22-10 · 2026-12-22 09:33 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.22-10 · 2026-12-22 09:28 · 4 trang · kb_dong_bo · modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md

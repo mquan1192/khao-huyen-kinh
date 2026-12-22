@@ -127,12 +127,13 @@ async fn nhac_ngay_va_tep() {
 #[tokio::test(flavor = "multi_thread")]
 async fn luc_nham() {
     let port = mo();
-    let f = "question=%3Cu%3Eviec&cast_time=2026-12-22T09%3A30&noi=hcm&nam_sinh=1992&buoi=&gio_ty=next_day";
+    let f = "question=%3Cu%3Eviec&cast_time=2026-12-22T09%3A30&noi=hcm&nam_sinh=1992&gioi_tinh=nam&buoi=&gio_ty=next_day";
     let (ma, dau, than) = post(port, "/phan/luc-nham", f, DOAN).await;
     assert_eq!(ma, 200, "{than}");
     assert!(dau.contains("cache-control: no-store"));
     assert!(than.contains("&lt;u&gt;viec") && !than.contains("<u>"));
     assert!(than.contains("ngày Canh Ngọ, giờ Tân Tỵ") && than.contains("Nguyệt tướng"));
+    assert!(than.contains("35 tuổi mụ, hành niên ở Tý"));
     assert_eq!(than.matches("id=\"ln-c").count(), 12);
     // Không có JavaScript: cả trang, thẻ Lục Nhâm đang mở.
     let (ma, _, than) = post(port, "/phan/luc-nham", f, "").await;

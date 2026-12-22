@@ -20,11 +20,12 @@ Bản mẫu chốt là D2 trong `/mnt/project-files/khk-rust/mockup/d2/` (ảnh 
 | Chọn ngày | `/chon-ngay` | Chọn ngày theo việc và vai người, điểm, chú giải, tuổi xung |
 | Lịch | `/lich` | Lịch tháng và lịch năm: âm lịch, can chi, giờ hoàng đạo, nhị thập bát tú |
 | Văn khấn | `/van-khan` | 20 lễ, sắm lễ |
-| Phong thủy | `/phong-thuy` | Toàn bộ phong thủy hiện có: tọa hướng, Bát Trạch, Huyền Không, vận, thủy pháp, Thước Lỗ Ban, trấn mạch, cải tạo, chung cư |
+| Phong thủy | `/phong-thuy` | Toàn bộ phong thủy hiện có: tọa hướng, Bát Trạch, cửa phòng bếp, Huyền Không, vận, thủy pháp, Thước Lỗ Ban, trấn mạch, cải tạo, chung cư |
 | Từ điển | `/tu-dien` | Từ điển thuật ngữ, chữ Hán |
-| Hỏi một việc | `/hoi` | Gieo quẻ Mai Hoa, Lục Hào hoặc lập bàn Đại Lục Nhâm cho một câu hỏi |
+| Hỏi một việc | `/hoi` | Gieo quẻ Mai Hoa, Lục Hào, lập bàn Đại Lục Nhâm hoặc bấm nhanh Tiểu Lục Nhâm cho một câu hỏi |
 | Hợp tuổi | `/hop-tuoi` | So tuổi hai người khi cưới hỏi hoặc làm ăn, mỗi cách xem kèm câu sách |
 | Nhắc ngày | `/nhac-ngay` | Rằm, mùng một, lễ, giỗ, ngày tốt đã chọn; tải tệp lịch `.ics` kèm văn khấn |
+| Mộng và điềm | `/mong-diem` | Tra điềm mộng theo từ hoặc theo mục sách; điềm lạ theo giờ (máy mắt, ù tai, hắt hơi...) |
 | Công cụ khác | `/cong-cu` | Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư và các môn trong `/api/mon` |
 | Về QMystic | `/ve` | Giới thiệu, nguồn sách, cách dùng |
 
@@ -32,8 +33,8 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 
 Điều hướng:
 
-- Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng tám trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px (tablet ngang, 1080, 1440): thanh trên kính lỏng: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm" (Hỏi một việc, Hợp tuổi, Nhắc ngày, Công cụ khác, Về QMystic). Không có thanh dưới.
+- Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng chín trang còn lại (lưới 3 cột, icon và tên).
+- Từ 1024 px (tablet ngang, 1080, 1440): thanh trên kính lỏng: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm" (Hỏi một việc, Hợp tuổi, Nhắc ngày, Mộng và điềm, Công cụ khác, Về QMystic). Không có thanh dưới.
 - Nút tròn ở góc phải mở bảng Giao diện (Sáng, Tối, Tự động) và Cỡ chữ (Nhỏ, Vừa, Lớn).
 - Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
 
@@ -196,6 +197,17 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Thẻ thứ ba của Hỏi một việc, chỉ có ở bản Rust. Phép tính: `khk-tam-thuc/src/luc_nham.rs`; ghép lời: `khk-web/src/ghep/luc_nham.rs`; hiển thị: `khk-giao-dien/src/luc_nham.rs`. Lời và câu sách ở `knowledge/luc_nham/`, chép sang `luc_nham.json` bằng `rust/tools/sinh_tri_thuc.py`.
 - Phép tính khớp 720 khóa mẫu và 75 lá số in trong 六壬大全. Phép thiệp hại lấy độ sâu; quyển 9 có một lá số (庚辰日午时辰将) theo cách khác, bản khác của khóa này hiện ở mục ghi chú.
 - Nguyệt tướng đổi đúng giờ trung khí. Quý nhân ngày hay đêm theo giờ mặt trời mọc, lặn ở nơi hỏi; người dùng tự chọn được ở Tùy chọn.
-- Trang chỉ xét các khóa nhận ra được từ bàn. Khóa cần mùa, tháng, năm sinh hoặc sao theo tháng chưa làm.
-- Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách chưa hiệu đính.
+- Trang xét 56 trên 62 khóa: 31 khóa nhận ra từ bàn (`luc_nham.rs`) và 25 khóa xét thêm năm, tháng, mùa, ngày Lập, bản mệnh, hành niên (`luc_nham_hoan_canh.rs`). Cả 25 khóa có test theo ví dụ in dưới định nghĩa trong sách. Ví dụ của 刑傷 chỉ trúng khi lấy sơ truyền theo dị bản của phép thiệp hại. Sáu khóa chưa xét ghi lý do ở trường `chua_xet` của `khoa_the.yaml`; trang nêu tên sáu khóa ấy.
+- Năm hỏi đổi ở Lập Xuân. Hành niên tính theo tuổi mụ: nam khởi Dần đi thuận, nữ khởi Thân đi nghịch; đây là lệ chung, chưa tìm được câu nói rõ trong các quyển đã đọc. Cần năm sinh và ô Giới tính ở Tùy chọn; thiếu thì các khóa cần hành niên không xét.
+- Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách đã rà lại với nguyên văn ngày 22/12/2026, chưa có người biết chữ Hán hiệu đính.
 - Việc hỏi và giờ hỏi gửi bằng POST, máy chủ không lưu.
+
+## 16. Bốn tính năng từ đợt đọc sách 22/12/2026
+
+- Cả bốn chỉ có ở bản Rust. `/api/*` giữ nguyên; phần mới chỉ nằm trong trang và các đoạn `/phan/*`.
+- **Mộng và điềm** (`/mong-diem`, `khk-giao-dien/src/mong_diem.rs`, dữ liệu `knowledge/tap_chiem/`): `phan/giai-mong` tìm trong 988 điềm của Chu Công Giải Mộng, chỉ xét phần nói về thứ thấy trong mơ, khớp đúng dấu trước rồi mới khớp không dấu. Điềm có `nen_an` không hiện. `phan/diem-la` tra 12 loại điềm theo giờ của Ngọc Hạp Ký. Mỗi điềm một sách làm chứng, trang ghi rõ chỉ để tham khảo.
+- **Bấm nhanh** (thẻ thứ tư của Hỏi một việc, `phan/bam-nhanh`): Tiểu Lục Nhâm theo tháng, ngày, giờ âm lịch. Hỏi từ 23 giờ tính sang ngày sau. Tháng nhuận tính như tháng thường; sách không nói tới.
+- **Cửa, phòng, bếp** (tấm trong bước ba của Phong thủy, `phan/phong-thuy-bep`): phép tính ở `khk-tri-thuc/src/phong_thuy/cua_bep.rs`, tên sao khớp 64 cặp cửa và phòng chính của Dương Trạch Tam Yếu. Chỗ đặt gian bếp hai sách khác nhau, trang nêu cả hai.
+- **Lục Hào, xét sâu**: phép xét ở `khk-dich/src/luc_hao_sau.rs`, ghép lời ở `khk-web/src/ghep/luc_hao.rs`. Kết quả thêm tiến thần, thoái thần, phản ngâm, phục ngâm, ám động, nhật phá, quái thân ở hào ẩn, các ngày có thể ứng kèm lý do. Hào tĩnh bị ngày xung ghi theo lệ vượng tướng, lời ghi nêu cả hai tên vì sách không giữ chặt lệ này.
+- `phan/que-mau`: 14 quẻ có kết quả trong Tăng San Bốc Dịch và Bốc Phệ Chính Tông, an bằng cùng phép tính, kèm lời đoán của sách. Test `khk-dich/tests/luc_hao_sach.rs` đối chiếu bảng 64 quẻ, 274 quẻ chép trong sách và 14 quẻ này.
+- Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách chưa hiệu đính.

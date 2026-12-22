@@ -218,6 +218,7 @@ fn danh_muc_va_ket_qua_trong_trang_da_thoat() {
             the_nuoc: &the_nuoc,
             boi_mach: &boi,
             thuoc: &thuoc,
+            the_nha: &json!([{"viec": AC, "han": AC, "ghi": AC}]),
             nam_nay: 2026,
         },
         None,
