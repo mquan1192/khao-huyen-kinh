@@ -1,6 +1,7 @@
 # Sổ phụ: sách KHK đã đọc trực tiếp từ bản chép công khai, chỉ phần dùng tới, KHÔNG qua đợt đọc máy.
 # Các sách này không có phiếu trong du-lieu/so-nguon/doc_sach_tong_hop.json và không cộng vào số câu trích, số chữ đã đọc.
 # Mỗi mục phải có `chung`: [file trong repo, đoạn chữ có trong file đó] cho thấy sách đang được trích (test kiểm).
+# `tron: true`: đã đọc trọn sách; trang "Về KHK" xếp vào nhóm "đọc hết". Không có khóa này là mới đọc phần dùng tới.
 # Trang "Về KHK" gộp sổ này với sổ chính: khk-cong-cu -- sinh
 version: 1
 bo:
@@ -25,16 +26,16 @@ bo:
   - {han: "八宅明鏡", ngay_doc: 2026-12-22, phan: "Quyển thượng và phần luật của quyển hạ (chép tay từ ảnh bản khắc 1760)", chung: [du-lieu/tri-thuc/phong_thuy/bat_trach_minh_canh.yaml, "nguon: btmk"]}
   - {han: "陽宅三要", ngay_doc: 2026-12-22, phan: "Quyển 1, 2, 3 và đầu quyển 4 (chép tay từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/phong_thuy/cua_chu_bep.yaml, "nguon: dttyeu"]}
   - {han: "羅經透解", ngay_doc: 2026-12-22, phan: "Các tờ về địa bàn chính châm và nhân bàn trung châm", chung: [du-lieu/so-nguon/doi_chieu.yaml, "luojing_toujie"]}
-  - {han: "周公解夢", ngay_doc: 2026-12-22, phan: "Đọc trọn 27 mục", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "zhougong_jiemeng"]}
+  - {han: "周公解夢", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn 27 mục", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "zhougong_jiemeng"]}
   - {han: "宿曜經", ngay_doc: 2026-12-22, phan: "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿", chung: [rust/crates/khk-web/src/ghep/hop_tuoi.rs, "宿曜經"]}
   - {han: "夢解全書", ngay_doc: 2026-12-22, phan: "Quyển 2, phần điềm mộng và điềm theo giờ (chép tay từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "mengjie_quanshu"]}
   - {han: "水鏡集", ngay_doc: 2026-12-22, phan: "Quyển 1: đồ hình tuổi trên mặt, mười hai cung (đọc từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml, "shuijing_ji"]}
   - {han: "神相全編", ngay_doc: 2026-12-22, phan: "Quyển 1: bài ca tuổi trên mặt và sáu cung đầu (đọc từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml, "shenxiang_quanbian"]}
-  - {han: "陽宅愛眾篇", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_aizhong"]}
-  - {han: "陽宅大全", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_daquan"]}
-  - {han: "陽宅大成", ngay_doc: 2026-12-22, phan: "Đọc hết 1.721 tờ (chép tay từ ảnh), vài bảng lớn chỉ chép quy luật", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_dacheng"]}
-  - {han: "玉堂通書", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yutang_tongshu"]}
-  - {han: "五要奇書", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "wuyao_qishu"]}
-  - {han: "諏吉寶鏡圖", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/trach_nhat/README.md, "諏吉寶鏡圖"]}
-  - {han: "大六壬秘本", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "liuren_miben"]}
-  - {han: "御定六壬直指", ngay_doc: 2026-12-22, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/luc_nham/README.md, "御定六壬直指"]}
+  - {han: "陽宅愛眾篇", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_aizhong"]}
+  - {han: "陽宅大全", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_daquan"]}
+  - {han: "陽宅大成", ngay_doc: 2026-12-22, tron: true, phan: "Đọc hết 1.721 tờ (chép tay từ ảnh), vài bảng lớn chỉ chép quy luật", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yangzhai_dacheng"]}
+  - {han: "玉堂通書", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "yutang_tongshu"]}
+  - {han: "五要奇書", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "wuyao_qishu"]}
+  - {han: "諏吉寶鏡圖", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/trach_nhat/README.md, "諏吉寶鏡圖"]}
+  - {han: "大六壬秘本", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "liuren_miben"]}
+  - {han: "御定六壬直指", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/luc_nham/README.md, "御定六壬直指"]}

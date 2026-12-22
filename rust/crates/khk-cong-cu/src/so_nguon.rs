@@ -315,8 +315,13 @@ fn gan_da_doc(sach: &mut [Value], so_doc: &Value) -> Result<Vec<String>, Loi> {
         if s.o("doc").co() {
             return Err(Loi(format!("{}: {han} trùng sổ chính", duong::DOC_TAY)));
         }
+        let cach = if b.o("tron").as_bool() == Some(true) {
+            "toan_bo"
+        } else {
+            "tay"
+        };
         let ghi = vat([
-            ("cach", "tay".into()),
+            ("cach", cach.into()),
             ("chu", 0.into()),
             ("phieu", 0.into()),
             ("phan", b.o("phan").clone()),
