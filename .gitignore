@@ -17,3 +17,7 @@ process-log/
 rust/target/
 # Worktree của subagent
 .claude/worktrees/
+
+# Chương trình q của Q Kit: hook mở phiên tải về, kiểm SHA-256 theo .claude/qkit/boot/
+.claude/qkit/bin/
+.qkit-backup/
