@@ -1,2 +1,0 @@
-# Cold Boot — Khảo Huyền Kinh through Run15254
-Read root pointers, ARTIFACT_MANIFEST.json, HANDOFF/COMPACT_CONTEXT_RUN15254.md, Context Guardian/Progress contracts and LONG_RUN_PLAN_RUN14055_15854.md. Verify META/CHECKSUMS_FULL_RUN15254.sha256. Restore Run4304/4354 special runner contracts. Continue only if integrity passes. Next: C29 / Run15255. No hierarchy mutation or empirical/predictive promotion.

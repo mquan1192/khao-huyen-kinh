@@ -1,4 +1,4 @@
-//! Màn Lá số của giao diện mới (`KHK_GIAO_DIEN=moi`) qua HTTP thật trên cổng loopback:
+//! Màn Lá số qua HTTP thật trên cổng loopback:
 //!
 //! - `POST /phan/la-so` với vài bộ nhập cố định (dương lịch, âm lịch tháng nhuận, giờ Tý muộn) cho đúng
 //!   các trường chính của `/api/tu-vi` và `/api/bat-tu` cùng dữ liệu;
@@ -20,7 +20,6 @@ use serde_json::{Value, json};
 
 fn mo() -> u16 {
     let mut env: HashMap<String, String> = HashMap::new();
-    env.insert("KHK_GIAO_DIEN".to_owned(), "moi".to_owned());
     env.insert("KHK_HOST".to_owned(), "127.0.0.1".to_owned());
     env.insert("KHK_PORT".to_owned(), "0".to_owned());
     env.insert("KHK_RATE_PER_MIN".to_owned(), "10000".to_owned());

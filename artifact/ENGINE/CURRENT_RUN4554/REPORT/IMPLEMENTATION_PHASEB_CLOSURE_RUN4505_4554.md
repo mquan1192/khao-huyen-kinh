@@ -1,2 +1,0 @@
-# IMPLEMENTATION REPORT — Phase B Closure Run4505–4554
-End-to-end Ziwei natal construction now serializes with profile IDs and calendar provenance. Leap-month auxiliary uncertainty is actively blocked/partial rather than generalized. Dynamic and natal states are separate. Synthetic sequence benchmark confirms null/permutation evaluation wiring only. Phase B computational candidate gate is closed with known blockers preserved.

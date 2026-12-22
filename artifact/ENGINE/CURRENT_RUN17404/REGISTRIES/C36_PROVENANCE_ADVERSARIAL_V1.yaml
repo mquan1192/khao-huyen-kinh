@@ -1,9 +1,0 @@
-cases:
-- SOURCE_REMOVED
-- TRANSCRIPTION_CORRUPTED
-- PASSAGE_HASH_MISMATCH
-- WRONG_PROFILE
-- INDEX_ONLY_EXECUTABLE_CLAIM
-policy: FAIL_CLOSED
-auto_repair: false
-canonical_promotion: false

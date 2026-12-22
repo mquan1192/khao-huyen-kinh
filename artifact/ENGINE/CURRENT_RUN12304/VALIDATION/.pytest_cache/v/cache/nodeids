@@ -1,6 +1,0 @@
-[
-  "test_run12304.py::test_empirical_gate_preserved",
-  "test_run12304.py::test_expected_calendar_table_block_present",
-  "test_run12304.py::test_no_canonical_promotion_policy",
-  "test_run12304.py::test_six_blocker_classes_present"
-]

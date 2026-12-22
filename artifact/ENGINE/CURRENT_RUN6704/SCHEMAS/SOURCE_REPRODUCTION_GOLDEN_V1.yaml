@@ -1,7 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: SOURCE_REPRODUCTION_GOLDEN_V1
-required: [case_id, witness_profile, input, expected, source_locator, purpose, empirical_truth]
-constraints:
-  purpose: SOURCE_REPRODUCTION
-  empirical_truth: false
-meaning: PASS proves selected source/profile reproduction only.

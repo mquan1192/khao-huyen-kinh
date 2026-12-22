@@ -1,33 +1,30 @@
 # Phong thủy
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` · Số file: 16 · Dấu nguồn: `eacac5c6a557` · State: current
+- Nguồn: `du-lieu/tri-thuc/phong_thuy/` · State: current
 
-## Các mục
+## Các mục của README
 
-- Quy ước (`knowledge/phong_thuy/README.md:43`)
+- Quy ước
 
-## File
+## Tệp
 
-| File | Dòng | Nội dung |
-|---|---|---|
-| `knowledge/phong_thuy/README.md` | 63 | Phong thủy |
-| `knowledge/phong_thuy/bat_trach_minh_canh.yaml` | 49 |  |
-| `knowledge/phong_thuy/bo_tri.yaml` | 166 |  |
-| `knowledge/phong_thuy/boi_mach.yaml` | 388 |  |
-| `knowledge/phong_thuy/cai_tao.yaml` | 135 |  |
-| `knowledge/phong_thuy/cua_chu_bep.yaml` | 96 |  |
-| `knowledge/phong_thuy/huyen_khong.yaml` | 293 |  |
-| `knowledge/phong_thuy/ngu_hanh.yaml` | 52 |  |
-| `knowledge/phong_thuy/nguon.yaml` | 161 |  |
-| `knowledge/phong_thuy/noi_hinh.yaml` | 40 |  |
-| `knowledge/phong_thuy/son24.yaml` | 32 |  |
-| `knowledge/phong_thuy/the_dat.yaml` | 69 |  |
-| `knowledge/phong_thuy/the_nuoc.yaml` | 45 |  |
-| `knowledge/phong_thuy/thuoc_lo_ban.yaml` | 190 |  |
-| `knowledge/phong_thuy/tuc_le.yaml` | 61 |  |
-| `knowledge/tools/phong_thuy.py` | 1350 | Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không. Khung tra cứu, không chấm nhà. |
+- `du-lieu/tri-thuc/phong_thuy/README.md`
+- `du-lieu/tri-thuc/phong_thuy/bat_trach_minh_canh.yaml`
+- `du-lieu/tri-thuc/phong_thuy/bo_tri.yaml`
+- `du-lieu/tri-thuc/phong_thuy/boi_mach.yaml`
+- `du-lieu/tri-thuc/phong_thuy/cai_tao.yaml`
+- `du-lieu/tri-thuc/phong_thuy/cua_chu_bep.yaml`
+- `du-lieu/tri-thuc/phong_thuy/huyen_khong.yaml`
+- `du-lieu/tri-thuc/phong_thuy/ngu_hanh.yaml`
+- `du-lieu/tri-thuc/phong_thuy/nguon.yaml`
+- `du-lieu/tri-thuc/phong_thuy/noi_hinh.yaml`
+- `du-lieu/tri-thuc/phong_thuy/son24.yaml`
+- `du-lieu/tri-thuc/phong_thuy/the_dat.yaml`
+- `du-lieu/tri-thuc/phong_thuy/the_nuoc.yaml`
+- `du-lieu/tri-thuc/phong_thuy/thuoc_lo_ban.yaml`
+- `du-lieu/tri-thuc/phong_thuy/tuc_le.yaml`
 
 ## Sách trong sổ nguồn
 
@@ -38,5 +35,3 @@
 | Bát Trạch Minh Kính | 八宅明鏡 | PUBLIC_FACSIMILE_LOCATED |
 | Dương Trạch Tam Yếu | 陽宅三要 | PUBLIC_FACSIMILE_LOCATED |
 | La Kinh Thấu Giải | 羅經透解 | PUBLIC_FACSIMILE_LOCATED |
-
-Sách nền trong `sources/thu_muc.yaml`: 23 bộ.

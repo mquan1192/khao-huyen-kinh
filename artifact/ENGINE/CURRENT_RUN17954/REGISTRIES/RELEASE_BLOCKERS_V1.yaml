@@ -1,6 +1,0 @@
-source: CURRENT_RUN17754/REGISTRIES/RELEASE_BLOCKERS_V1.yaml
-P0_open: 0
-enabled_P1_open: 0
-disabled_scope_P1_preserved:
-- historical_calendar_page_table_bytes
-- Jielan_direct_facsimile_for_JIELAN_specific_claims

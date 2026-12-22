@@ -15,7 +15,6 @@ fn mo() -> u16 {
     let mut env: HashMap<String, String> = HashMap::new();
     env.insert("KHK_HOST".to_owned(), "127.0.0.1".to_owned());
     env.insert("KHK_PORT".to_owned(), "0".to_owned());
-    env.insert("KHK_GIAO_DIEN".to_owned(), "moi".to_owned());
     let cfg = CauHinh::tu_env(&env).expect("cấu hình");
     let cong = khk_web::mo_cong(khk_web::dia_chi(&cfg).expect("địa chỉ")).expect("mở cổng");
     let port = cong.local_addr().expect("cổng").port();

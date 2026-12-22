@@ -1,8 +1,0 @@
-phase: LR-G/G1
-state: CLOSED_CANDIDATE
-dataset_freeze: EXECUTABLE
-unordered_diagnostics: EXECUTABLE
-serial_diagnostics: EXECUTABLE
-change_point: DIAGNOSTIC_CANDIDATE_ONLY
-dependency_audit: EXECUTABLE
-predictive_claim: NOT_ALLOWED_FROM_DIAGNOSTICS_ALONE

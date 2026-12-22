@@ -1,8 +1,0 @@
-release_package_excludes:
-- __pycache__
-- .pytest_cache
-- '*.pyc'
-- '*.pyo'
-path_traversal: BLOCKED
-runtime_dynamic_eval: FORBIDDEN_IN_RELEASE_RUNTIME
-immutable_checksums: true

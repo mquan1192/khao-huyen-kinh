@@ -66,7 +66,7 @@ pub struct DiemMong<'a> {
 pub struct DauVao<'a> {
     /// 27 mục của sách giải mộng.
     pub muc: &'a [MucMong<'a>],
-    /// 12 loại điềm lạ (`knowledge/tap_chiem/diem_theo_gio.yaml`, khóa `loai`).
+    /// 12 loại điềm lạ (`du-lieu/tri-thuc/tap_chiem/diem_theo_gio.yaml`, khóa `loai`).
     pub loai: &'a [Value],
 }
 

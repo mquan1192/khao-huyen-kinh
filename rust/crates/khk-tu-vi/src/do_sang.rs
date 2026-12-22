@@ -1,6 +1,6 @@
 //! Độ sáng sao (廟旺) theo bảng 7 bậc của Toàn Thư quyển 2, bản Rust của `quanshu_brightness.py`.
 //!
-//! Bảng `skills/khk-tu-vi/data/quanshu_brightness_table.txt` được nhúng nguyên văn và phân tích
+//! Bảng `du-lieu/nguyen-van/quanshu_brightness_table.txt` được nhúng nguyên văn và phân tích
 //! đúng như bản Python; test `bang_khop_sha256` giữ bảng không bị đổi lặng lẽ.
 
 use std::sync::OnceLock;
@@ -12,8 +12,7 @@ pub const PROFILE_ID: &str = "QUANSHU_WIKISOURCE_BRIGHTNESS_7LEVEL_V1";
 /// SHA-256 của bảng (`TABLE_SHA256`).
 pub const TABLE_SHA256: &str = "aec26a894adfc54b4b1243dadddd56de8b39b6f85b2b8ad00701be3cb16cf136";
 /// Bảng nhúng.
-pub const BANG: &str =
-    include_str!("../../../../skills/khk-tu-vi/data/quanshu_brightness_table.txt");
+pub const BANG: &str = include_str!("../../../../du-lieu/nguyen-van/quanshu_brightness_table.txt");
 
 const VIET_TAT: [(char, &str); 21] = [
     ('紫', "紫微"),

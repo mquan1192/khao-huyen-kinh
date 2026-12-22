@@ -1,4 +1,4 @@
-//! `khk luc-hao`: cùng hợp đồng với `skills/khk-luc-hao/scripts/luc_hao_cli.py`.
+//! `khk luc-hao`: cùng hợp đồng với `luc_hao_cli.py`.
 
 use std::fmt::Write as _;
 

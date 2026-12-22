@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-/* Chụp mọi trang của giao diện mới (KHK_GIAO_DIEN=moi) ở 390, 768, 1080 và 1440 px, sáng và tối, ghi lỗi console.
+/* Chụp mọi trang của giao diện ở 390, 768, 1080 và 1440 px, sáng và tối, ghi lỗi console.
 
      node rust/tools/chup_giao_dien.js --khk-web rust/target/release/khk-web [--ra thư-mục]
      node rust/tools/chup_giao_dien.js --url http://127.0.0.1:8787/ [--ra thư-mục]
 
-   Với --khk-web: mở máy chủ trên một cổng trống với KHK_GIAO_DIEN=moi (bản build có test-hooks thì đặt giờ
+   Với --khk-web: mở máy chủ trên một cổng trống (bản build có test-hooks thì đặt giờ
    thử 19/12/2026 08:30 để ảnh lặp lại được). Mỗi trang còn được chạm thử một thuật ngữ và một chữ Hán
    (popover giải nghĩa tải JSON lần đầu). Thêm: ảnh bảng "Thêm" đang mở, ảnh khung đầu của trang chủ, và một
    lần bấm sang trang khác trên thanh điều hướng (chuyển cảnh giữa hai trang). Mã thoát 1 khi có lỗi console, lỗi trang, yêu cầu hỏng hoặc vi
@@ -42,7 +42,7 @@ const congTrong = () => new Promise((ok, loi) => {
 
 async function moMayChu(bin, goc) {
   const port = await congTrong();
-  const env = { ...process.env, KHK_HOST: "127.0.0.1", KHK_PORT: String(port), KHK_GIAO_DIEN: "moi",
+  const env = { ...process.env, KHK_HOST: "127.0.0.1", KHK_PORT: String(port),
     KHK_DEBUG_CLOCK: "1", KHK_TEST_NOW: "2026-12-19 08:30", KHK_RATE_PER_MIN: "10000", KHK_COMPUTE_PER_MIN: "10000" };
   if (goc) env.KHK_BASE_PATH = goc;
   const p = spawn(bin, [], { env, stdio: ["ignore", "ignore", "pipe"] });

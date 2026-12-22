@@ -1,4 +1,4 @@
-//! Màn Phong thủy của giao diện mới (`KHK_GIAO_DIEN=moi`) qua HTTP thật trên cổng loopback:
+//! Màn Phong thủy qua HTTP thật trên cổng loopback:
 //!
 //! - `GET /phong-thuy`: đủ năm bước, vòng 24 sơn, danh mục thế đất / trong nhà / sông rạch / bồi bổ, Thước
 //!   Lỗ Ban; mọi thuật ngữ có trong từ điển;
@@ -21,7 +21,6 @@ fn mo() -> u16 {
     for (k, v) in [
         ("KHK_HOST", "127.0.0.1"),
         ("KHK_PORT", "0"),
-        ("KHK_GIAO_DIEN", "moi"),
         ("KHK_COMPUTE_PER_MIN", "10000"),
         ("KHK_RATE_PER_MIN", "10000"),
     ] {

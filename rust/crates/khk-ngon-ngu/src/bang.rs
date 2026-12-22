@@ -22,13 +22,25 @@ impl Dong {
     }
 }
 
-/// Câu mẫu có chỗ trống `{n}` (số) hoặc `{x}` (một cụm chữ dịch tiếp).
+/// Loại chỗ trống trong câu mẫu.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Loai {
+    /// `{n}`: chỉ nhận số.
+    So,
+    /// `{x}`: một cụm chữ, dịch tiếp bằng bảng.
+    Cum,
+    /// `{t}`: chữ người dùng gõ (tên người, việc muốn hỏi), giữ nguyên; xem
+    /// `Bo::chu_go`.
+    Go,
+}
+
+/// Câu mẫu có chỗ trống.
 #[derive(Debug)]
 pub(crate) struct Mau {
     /// Các đoạn chữ cố định; giữa hai đoạn liền nhau là một chỗ trống.
     pub(crate) khuc: Vec<&'static str>,
-    /// Chỗ trống thứ `i` chỉ nhận số.
-    pub(crate) la_so: Vec<bool>,
+    /// Loại của từng chỗ trống.
+    pub(crate) o: Vec<Loai>,
     pub(crate) dong: Dong,
 }
 
@@ -104,15 +116,19 @@ fn doc(tep: &'static str) -> impl Iterator<Item = Dong> {
 
 fn mau(dong: Dong) -> Mau {
     let mut khuc = Vec::new();
-    let mut la_so = Vec::new();
+    let mut o = Vec::new();
     let mut con = dong.vi;
     while let Some(i) = con.find('{') {
         khuc.push(&con[..i]);
-        la_so.push(con[i..].starts_with("{n}"));
+        o.push(match con.get(i..i + 3) {
+            Some("{n}") => Loai::So,
+            Some("{t}") => Loai::Go,
+            _ => Loai::Cum,
+        });
         con = &con[(i + 3).min(con.len())..];
     }
     khuc.push(con);
-    Mau { khuc, la_so, dong }
+    Mau { khuc, o, dong }
 }
 
 pub(crate) fn bang() -> &'static Bang {
@@ -179,7 +195,7 @@ mod tests {
     #[test]
     fn mau_du_cho_trong() {
         for m in &bang().mau {
-            assert!(!m.la_so.is_empty(), "mẫu lạ: {}", m.dong.vi);
+            assert!(!m.o.is_empty(), "mẫu lạ: {}", m.dong.vi);
             assert_eq!(
                 m.dong.vi.matches("{n}").count() + m.dong.vi.matches("{x}").count(),
                 m.dong.vi.matches('{').count(),
@@ -187,7 +203,7 @@ mod tests {
                 m.dong.vi
             );
             for ngu in [Ngu::En, Ngu::Ja] {
-                for i in 1..=m.la_so.len() {
+                for i in 1..=m.o.len() {
                     assert!(
                         m.dong.theo(ngu).contains(&format!("{{{i}}}")),
                         "bản dịch thiếu {{{i}}}: {}",

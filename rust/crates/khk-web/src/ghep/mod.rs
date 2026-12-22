@@ -1,7 +1,7 @@
-//! Các API ghép nhiều môn của `web/server.py` (`COMPOSITE`): xem-ngay, lich-thang, bat-trach, xuat-md,
+//! Các API ghép nhiều môn của `server.py` (`COMPOSITE`): xem-ngay, lich-thang, bat-trach, xuat-md,
 //! van-khan, phong-thuy; cùng hai thẻ không cần mã `GET /api/hom-nay`, `GET /api/lich-ngay`.
 //!
-//! Mỗi mô-đun là bản Rust của một tệp `web/*.py`; chỗ bản Python gọi `run(key, payload)` (chạy CLI của
+//! Mỗi mô-đun là bản Rust của một tệp `*.py`; chỗ bản Python gọi `run(key, payload)` (chạy CLI của
 //! một môn) thì gọi [`Chay::json`], tức `run_mon` tính ngay trong tiến trình, cùng cách kiểm đầu vào
 //! và cùng lỗi.
 

@@ -1,3 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-stages: [DISCOVERY, FROZEN, HOLDOUT_EVALUATED, PROSPECTIVE_REGISTERED, PROSPECTIVE_EVALUATED]
-policy: no candidate boost from discovery-only or unfrozen rule; holdout pass required before experimental influence.

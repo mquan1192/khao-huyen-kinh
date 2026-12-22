@@ -1,6 +1,6 @@
 //! So API của `khk-web` với bộ mẫu đã đóng băng ở `tests/mau`, không cần Python.
 //!
-//! `rust/tools/golden_web.py --chup` ghi bộ mẫu từ các câu trả lời đã khớp `web/server.py`. Dòng đầu
+//! `golden_web.py --chup` ghi bộ mẫu từ các câu trả lời đã khớp `server.py`. Dòng đầu
 //! của `<hồ sơ>.jsonl.gz` là biến môi trường của máy chủ; mỗi dòng sau là một yêu cầu (`pt`, `dd`,
 //! `h`, `than`; `tep` là nội dung `KHK_HOM_NAY_FILE` trước khi gửi) và câu trả lời (`ma`, `dau` là các
 //! header được so, `bam` là 16 ký tự đầu SHA-256 của thân). Yêu cầu gửi tuần tự, đúng thứ tự: giới hạn
@@ -207,7 +207,7 @@ fn so(port: u16, d: &mut Value, tep: Option<&Path>) -> Vec<String> {
         d["ma"] = json!(tl.ma);
     }
     if d.get("bam").is_none() {
-        return lech; // tệp tĩnh ở hồ sơ gioi-han: chỉ so mã
+        return lech; // hồ sơ gioi-han tải favicon: chỉ so mã
     }
     let dau: Map<String, Value> = HEADER_SO
         .iter()

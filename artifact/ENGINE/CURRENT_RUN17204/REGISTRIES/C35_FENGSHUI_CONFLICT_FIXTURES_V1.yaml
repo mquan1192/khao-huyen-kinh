@@ -1,9 +1,0 @@
-fixtures:
-- ZHAIJING_label_24_vs_literal_26
-- XIEJI_excludes_戊己
-- cross_witness_normalization_blocked
-- unknown_profile_blocked
-- out_of_profile_direction_blocked
-resolution: PROFILE_SPLIT
-silent_reconciliation: false
-canonical_promotion: false

@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-graph_id: ZIWEI_DEPENDENCY_GRAPH_V1
-principle: downstream capability cannot exceed unresolved/blocking upstream dependencies
-nodes: [BIRTH_INPUT, CALENDAR_STATE, MING_SHEN, TWELVE_PALACES, WUXING_JU, ZIWEI_SEED, MAIN_STARS, AUXILIARIES, SIHUA, DYNAMIC]

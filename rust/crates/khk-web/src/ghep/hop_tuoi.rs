@@ -183,7 +183,7 @@ fn tieu_du_nien(a: &str, b: &str) -> Option<(&'static str, &'static str, &'stati
 }
 
 /// Cung hợp hôn của nam theo 選擇要略: thượng nguyên khởi 7, trung nguyên 1, hạ nguyên 4, đi nghịch, cung 5
-/// gửi 坤. KHK theo cách kia (điểm mệnh quái trong `sources/doi_chieu.yaml`), cách này chỉ ghi chú.
+/// gửi 坤. KHK theo cách kia (điểm mệnh quái trong `du-lieu/so-nguon/doi_chieu.yaml`), cách này chỉ ghi chú.
 fn cung_nam_yeu_luoc(nam: i64) -> &'static str {
     const LAC_THU: [&str; 9] = ["離", "坎", "坤", "震", "巽", "坤", "乾", "兌", "艮"];
     // 1864 là Giáp Tý thượng nguyên.

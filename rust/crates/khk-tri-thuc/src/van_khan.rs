@@ -1,6 +1,6 @@
 //! Văn khấn KHK: điền sẵn bài khấn (ngày âm, can chi, Hành khiển) và liệt kê các lễ.
 //!
-//! Bản Rust của `knowledge/tools/van_khan.py`. Ngày âm lịch lấy từ [`khk_lich::am_lich`]
+//! Bản Rust của `van_khan.py`. Ngày âm lịch lấy từ [`khk_lich::am_lich`]
 //! (bản Rust của `vn_lunar.py`, UTC+7); lễ theo tiết khí lấy từ bảng tiết khí của `khk-lich`.
 
 use khk_lich::am_lich::{self, LunarDate};

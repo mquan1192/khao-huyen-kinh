@@ -1,7 +1,7 @@
 //! Lịch của engine: kinh độ Mặt Trời từ bảng tiết khí JPL (shim thay `swisseph`), tháng tiết lúc trưa,
 //! và thời điểm giao các tiết mốc trong năm.
 //!
-//! Bản Rust của `skills/khk-trach-nhat/scripts/swisseph_kh_shim.py`, `CURRENT_RUN4204/CALENDAR/
+//! Bản Rust của `swisseph_kh_shim.py`, `CURRENT_RUN4204/CALENDAR/
 //! modern_solar_terms.py`, `modern_calendar_state.py` và `CURRENT_RUN21954/CALENDAR/future_term_context_d3.py`.
 //! Mọi phép số thực đi đúng thứ tự của Python (kể cả đổi qua lại số ngày Julius, làm tròn micro giây
 //! nửa về chẵn), để tháng tiết và ngày giao tiết trùng từng micro giây với bản Python.

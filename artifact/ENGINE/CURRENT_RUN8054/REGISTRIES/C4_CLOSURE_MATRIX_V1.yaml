@@ -1,6 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-through_run: 8054
-closed_batches: [7804,7854,7904,7954,8004,8054]
-capabilities: [dataset_intelligence_v2, mathematical_pattern_miner_v2, cycle_engine_v2, symbolic_feature_fusion_v2, candidate_generator_v2, frozen_forecast_artifact_v2]
-empirical_status: NO_REAL_DATASET_NO_PREDICTIVE_QUALIFICATION
-next_cycle: C5_RUN8055_8354_EMPIRICAL_QUALIFICATION_ANTI_OVERFIT

@@ -1,6 +1,6 @@
-//! Thẻ tri thức cổ thư (`knowledge/cards.yaml`): tra theo sao, thập thần; kiểm cấu trúc.
+//! Thẻ tri thức cổ thư (`du-lieu/tri-thuc/cards.yaml`): tra theo sao, thập thần; kiểm cấu trúc.
 //!
-//! Bản Rust của `knowledge/tools/cards.py` (trừ `--verify-online`, cần mạng).
+//! Bản Rust của `cards.py` (trừ `--verify-online`, cần mạng).
 
 use std::collections::BTreeSet;
 
@@ -70,7 +70,7 @@ pub fn validate() -> Vec<String> {
             .is_some_and(|x| works.contains(&x))
         {
             errs.push(format!(
-                "{cid}: source_id không có trong sources/works.yaml"
+                "{cid}: source_id không có trong du-lieu/so-nguon/works.yaml"
             ));
         }
         if !matches!(

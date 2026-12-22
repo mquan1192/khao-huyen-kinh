@@ -4,8 +4,8 @@ name: release
 # mquan1192/qdash (Apache-2.0).
 #
 # - build: không có secret, token chỉ đọc. Test, hai tệp chạy tĩnh x86_64 musl,
-#   golden.py và golden_web.py trên chính bản musl, gói tar.gz tái lập được
-#   kèm SHA-256.
+#   bộ mẫu kết quả (tests/mau) trên bản musl, gói tar.gz tái lập được kèm
+#   SHA-256.
 # - dry-run: mọi lần chạy. Cả chuỗi phát hành với khóa minisign dùng một lần
 #   tạo trong job và một thư mục trên runner đóng vai bucket: không đẩy gì lên
 #   R2 hay GitHub, không xóa gì ở đó. Sau đó test các script và ShellCheck.
@@ -15,7 +15,7 @@ name: release
 
 on:
   push:
-    tags: ["v*", "!v*-python"] # v*-python: luu-tru.yml
+    tags: ["v*", "!v*-python"] # v*-python: gói lưu trữ, PHAT_HANH.md § 9
   pull_request:
     paths:
       - "release/**"
@@ -34,7 +34,6 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
-  PYTHONDONTWRITEBYTECODE: "1"
   TARGET: x86_64-unknown-linux-musl
   ARCHIVE: khk-x86_64-linux.tar.gz
 
@@ -137,21 +136,19 @@ jobs:
           echo "no test hook strings in $WEB"
 
       # Chạy không cần repo: web/static và web/giao-dien tạm cất đi, khk-web vẫn phục vụ đúng byte nhúng.
-      # Mặc định là giao diện mới (KHK_GIAO_DIEN=moi); KHK_GIAO_DIEN=cu vẫn trả đúng web/static/index.html.
-      - name: Smoke (no checkout needed, GET /api/health, / and one asset)
+      - name: Smoke (no checkout needed, GET /api/health, / and assets)
         env:
           RELEASE: ${{ steps.version.outputs.release }}
         run: |
           tmp=$(mktemp -d)
-          cp web/static/index.html "$tmp/index.html"
+          logo=assets/brand/qn-home.svg
+          cp "web/static/$logo" "$tmp/logo"
           mv web/static "$tmp/static-hidden"
           mv web/giao-dien "$tmp/giao-dien-hidden"
-          trap 'mv "$tmp/static-hidden" web/static; mv "$tmp/giao-dien-hidden" web/giao-dien; kill "$pid" "$pid2" 2>/dev/null || true' EXIT
+          trap 'mv "$tmp/static-hidden" web/static; mv "$tmp/giao-dien-hidden" web/giao-dien; kill "$pid" 2>/dev/null || true' EXIT
           cd "$tmp"
           env -i KHK_HOST=127.0.0.1 KHK_PORT=18787 "$WEB" >"$tmp/log" 2>&1 &
           pid=$!
-          env -i KHK_HOST=127.0.0.1 KHK_PORT=18788 KHK_GIAO_DIEN=cu "$WEB" >"$tmp/log2" 2>&1 &
-          pid2=$!
           cd "$GITHUB_WORKSPACE"
           up=0
           for _ in $(seq 1 50); do
@@ -162,35 +159,21 @@ jobs:
           cat "$tmp/health"; echo
           [ "$(jq -r .release "$tmp/health")" = "$RELEASE" ] || { echo "::error::/api/health: release is not $RELEASE"; exit 1; }
           curl -fsS -o "$tmp/home.got" http://127.0.0.1:18787/
-          grep -qF 'data-man="trang-chu"' "$tmp/home.got" || { echo "::error::/ is not the new home page"; exit 1; }
+          grep -qF 'data-man="trang-chu"' "$tmp/home.got" || { echo "::error::/ is not the home page"; exit 1; }
           css=$(grep -o 'href="/a/[^"]*\.css"' "$tmp/home.got" | head -n1 | cut -d'"' -f2)
           [ -n "$css" ] || { echo "::error::no hashed CSS asset on /"; exit 1; }
           curl -fsS -o /dev/null "http://127.0.0.1:18787$css" || { echo "::error::$css did not answer 200"; exit 1; }
-          for _ in $(seq 1 50); do curl -fsS -o /dev/null http://127.0.0.1:18788/api/health && break; sleep 0.2; done
-          curl -fsS -o "$tmp/index.got" http://127.0.0.1:18788/
-          cmp "$tmp/index.html" "$tmp/index.got" || { echo "::error::KHK_GIAO_DIEN=cu: / differs from web/static/index.html"; exit 1; }
-          echo '{"action": "pillars", "birth_time": "1990-05-15 14:30", "utc_offset": 7}' | "$CLI" lich --input - | jq -c .ok
+          curl -fsS -o "$tmp/logo.got" "http://127.0.0.1:18787/$logo"
+          cmp "$tmp/logo" "$tmp/logo.got" || { echo "::error::/$logo differs from web/static"; exit 1; }
+          echo '{"action": "pillars", "birth_time": "1990-05-15 14:30", "utc_offset": 7}' | "$CLI" lich --input - | jq -e .ok
 
-      # golden.py: mọi môn trong rust.yml, trên tệp khk musl sẽ phát hành. musl libm có thể
-      # khác glibc ở chữ số cuối: mọi khác biệt làm job đỏ, không che.
-      - name: Golden (musl khk vs Python)
+      # Bộ mẫu của mọi môn và của web, build cho đích musl như bản phát hành. musl libm có thể khác
+      # glibc ở chữ số cuối: mọi khác biệt làm job đỏ, không che.
+      - name: Samples on musl
+        working-directory: rust
         run: |
-          pip install --quiet pyyaml
-          for mon in lich am-lich luc-hao mai-hoa bat-tu tu-vi luc-hao-text mai-hoa-text tam-thuc van-menh van-menh-md phong-thuy van-khan the-co-thu trach-nhat trach-nhat-text; do
-            python3 -I -B rust/tools/golden.py "$mon" --khk "$CLI"
-          done
-
-      # golden_web.py cần đồng hồ thử, nên chạy trên một bản musl khác của cùng mã nguồn, build
-      # thêm tính năng test-hooks. Bản này không được đóng gói.
-      - name: Golden web (musl khk-web with test-hooks vs web/server.py)
-        run: |
-          # Chạy trong rust/ để rustup đọc rust/rust-toolchain.toml (1.100.1 có đích musl);
-          # --manifest-path từ gốc repo sẽ dùng toolchain mặc định của runner, không có musl.
-          (cd rust && cargo build --release --locked --target "$TARGET" -p khk-web --features test-hooks)
-          python3 -I -B rust/tools/golden_web.py --khk-web "rust/target/$TARGET/release/khk-web"
-
-      - name: artifact/ untouched
-        run: git status --short artifact | (! grep .)
+          cargo test --release --locked --target "$TARGET" -p khk-cli --test doi_chieu_mau
+          cargo test --release --locked --target "$TARGET" -p khk-web --features test-hooks --test doi_chieu_mau
 
       - name: Pack (twice, must be identical)
         env:

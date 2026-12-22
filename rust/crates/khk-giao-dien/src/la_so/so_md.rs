@@ -1,4 +1,4 @@
-//! Markdown tối giản cho Sổ vận mệnh (như `renderMd` của `web/static/app-render.js`): tiêu đề, danh
+//! Markdown tối giản cho Sổ vận mệnh (như `renderMd` của `app-render.js`): tiêu đề, danh
 //! sách, bảng, chữ đậm, mã, trích dẫn. Mọi chữ được thoát; không chèn HTML thô. `gap`: mỗi mục lớn
 //! (tiêu đề cấp 2) thành một khối gập được, đóng sẵn.
 

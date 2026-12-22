@@ -1,4 +1,4 @@
-//! Xem ngày theo việc (`POST /api/xem-ngay`), như `web/xem_ngay.py`: ghép Trạch Nhật với tuổi người
+//! Xem ngày theo việc (`POST /api/xem-ngay`), như `xem_ngay.py`: ghép Trạch Nhật với tuổi người
 //! làm việc theo vai, gắn thang điểm hiển thị và lớp tục lệ Việt (Kim Lâu, Hoang Ốc, Tam Tai, Tam
 //! Nương, Nguyệt Kỵ) tách riêng. Chọn ngày, thần sát, giờ lấy hoàn toàn từ Trạch Nhật.
 
@@ -846,7 +846,7 @@ fn trong_chi(v: Option<&Value>) -> Result<Option<String>, Loi> {
     }
 }
 
-/// `build(payload, run)` của `web/xem_ngay.py`.
+/// `build(payload, run)` của `xem_ngay.py`.
 ///
 /// # Errors
 ///

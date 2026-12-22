@@ -1,4 +1,4 @@
-//! Màn Phong thủy (`/phong-thuy`, bản D2): toàn bộ phần phong thủy của bản cũ (`web/static/phong-thuy.js`)
+//! Màn Phong thủy (`/phong-thuy`, bản D2): toàn bộ phần phong thủy của bản cũ (`phong-thuy.js`)
 //! theo thứ tự cũ, năm bước từ trên xuống cho việc mua nhà, xem hướng nhà, sửa nhà:
 //!
 //! 1. Người ở: năm sinh âm lịch, nam nữ, cung mệnh, Bát Trạch tám phương, ngũ hành tám phương.

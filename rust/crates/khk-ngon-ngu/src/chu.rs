@@ -4,7 +4,7 @@ use std::borrow::Cow;
 use std::collections::{BTreeSet, HashMap};
 
 use crate::Ngu;
-use crate::bang::{self, Bang, Mau};
+use crate::bang::{self, Bang, Loai, Mau};
 
 /// Bộ dịch của một lần gửi: nhớ các đoạn đã dịch trong cùng trang.
 #[derive(Debug)]
@@ -219,6 +219,16 @@ impl Bo {
         {
             return if self.ngu == Ngu::Ja { t } else { format!("{t} {han}") };
         }
+        // Câu có chữ người dùng gõ: khớp cả đoạn trước khi tách, vì chữ đó có thể có dấu chấm.
+        if bac == 0 {
+            let bang = self.bang;
+            let gon = s.trim_end_matches('.');
+            for m in bang.mau.iter().filter(|m| m.o.contains(&Loai::Go)) {
+                if let Some(ra) = self.khop(m, gon) {
+                    return format!("{ra}{}", self.dau_cuoi(&s[gon.len()..]));
+                }
+            }
+        }
         if bac < 2 {
             let (phan, dau) = tach(s, TACH[bac]);
             if phan.len() == 1 {
@@ -337,7 +347,7 @@ impl Bo {
             return None;
         }
         let con = s.strip_prefix(m.khuc[0])?;
-        let mut o = Vec::with_capacity(m.la_so.len());
+        let mut o = Vec::with_capacity(m.o.len());
         self.lap(m, 0, con, &mut o)?;
         let mut ra = m.dong.theo(self.ngu).to_owned();
         for (i, x) in o.iter().enumerate() {
@@ -346,13 +356,24 @@ impl Bo {
         Some(ra)
     }
 
+    /// Chữ người dùng gõ giữ nguyên. Nhãn vai ("Cô dâu", "Người thứ nhất") đứng thay tên bỏ trống thì dịch;
+    /// tên một chữ ("Kim", "Bích") và thuật ngữ thì không, vì trùng tên người.
+    fn chu_go(&self, s: &str) -> String {
+        let nhan = s.contains(' ') && !self.bang.ten.contains_key(s);
+        self.bang
+            .cau
+            .get(s)
+            .filter(|_| nhan)
+            .map_or_else(|| s.to_owned(), |d| d.theo(self.ngu).to_owned())
+    }
+
     /// Lấp chỗ trống thứ `i` của mẫu bằng phần đầu của `con`, thử từng vị trí của đoạn chữ kế tiếp.
     fn lap(&mut self, m: &Mau, i: usize, con: &str, o: &mut Vec<String>) -> Option<()> {
-        if i == m.la_so.len() {
+        if i == m.o.len() {
             return con.is_empty().then_some(());
         }
         let ke = m.khuc[i + 1];
-        let cuoi = i + 1 == m.la_so.len();
+        let cuoi = i + 1 == m.o.len();
         let mut tu = 0;
         loop {
             let den = if cuoi {
@@ -363,9 +384,11 @@ impl Bo {
             let o_nay = &con[..den];
             let dich = if o_nay.is_empty() {
                 None
+            } else if m.o[i] == Loai::Go {
+                Some(self.chu_go(o_nay))
             } else if la_so(o_nay) {
                 Some(doi_so(o_nay).into_owned())
-            } else if m.la_so[i] {
+            } else if m.o[i] == Loai::So {
                 None
             } else {
                 self.cau(o_nay)

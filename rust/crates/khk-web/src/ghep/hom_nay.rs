@@ -1,4 +1,4 @@
-//! "Hôm nay theo KHK" (`GET /api/hom-nay`), như `web/hom_nay.py`: can chi, tiết khí, bàn Kỳ Môn và quẻ
+//! "Hôm nay theo KHK" (`GET /api/hom-nay`), như `hom_nay.py`: can chi, tiết khí, bàn Kỳ Môn và quẻ
 //! Mai Hoa của canh giờ hiện tại. Không có dữ liệu cá nhân. Kết quả giữ theo canh giờ; có thể đọc
 //! từ tệp tính sẵn (`KHK_HOM_NAY_FILE`) nếu đúng canh giờ.
 
@@ -132,7 +132,7 @@ fn py_round(x: f64, n: usize) -> f64 {
     khk_bat_tu::py_round(x, n)
 }
 
-/// `build(t)` của `web/hom_nay.py`; `t` là giờ Việt Nam, đã bỏ giây.
+/// `build(t)` của `hom_nay.py`; `t` là giờ Việt Nam, đã bỏ giây.
 ///
 /// # Errors
 ///
@@ -261,7 +261,7 @@ fn khop_slot(s: &Map<String, Value>, khoa: &(String, i64)) -> bool {
     ngay_khop && chi_so_khop
 }
 
-/// Bộ nhớ theo canh giờ (`Cache` của `web/hom_nay.py`).
+/// Bộ nhớ theo canh giờ (`Cache` của `hom_nay.py`).
 #[derive(Debug)]
 pub(crate) struct BoNho {
     tep: Option<PathBuf>,

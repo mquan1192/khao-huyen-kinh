@@ -1,6 +1,6 @@
 [package]
 name = "khk-web"
-description = "Máy chủ `khk-web`: cùng API và trang tĩnh với web/server.py, tính ngay trong tiến trình"
+description = "Máy chủ `khk-web`: cùng API và trang tĩnh với server.py, tính ngay trong tiến trình"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -30,7 +30,7 @@ flate2.workspace = true
 brotli.workspace = true
 
 [features]
-# Đồng hồ thử cho rust/tools/golden_web.py (KHK_DEBUG_CLOCK, KHK_TEST_NOW, header X-KHK-Test-Now).
+# Đồng hồ thử cho golden_web.py (KHK_DEBUG_CLOCK, KHK_TEST_NOW, header X-KHK-Test-Now).
 # Tắt mặc định; bản phát hành không bao giờ bật (.github/workflows/release.yml kiểm).
 test-hooks = []
 

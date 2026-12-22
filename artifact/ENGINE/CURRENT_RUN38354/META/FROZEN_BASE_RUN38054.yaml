@@ -1,5 +1,0 @@
-base_run: 38054
-base_guardian: HANDOFF_VERIFIED_SAFE
-base_regression: 4441/4441 PASS
-base_static: {python: 1070, json: 134, yaml: 823}
-base_checksum: 5581/5581 PASS

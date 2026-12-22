@@ -1,6 +1,0 @@
-[
-  "test_run12604.py::test_bad_size",
-  "test_run12604.py::test_partial_can_have_no_rows",
-  "test_run12604.py::test_valid_12",
-  "test_run12604.py::test_valid_13_one_leap"
-]

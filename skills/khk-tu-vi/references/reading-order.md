@@ -51,4 +51,4 @@ Nói theo dạng "giai đoạn này nổi bật chủ đề X, nên chú ý Y", 
 
 ## Trích lời sách
 
-Khi người dùng hỏi "sách nói gì" về một sao hay thập thần, tra `python knowledge/tools/cards.py --key <chữ Hán>` và trích **nguyên văn Hán + bản dịch + nguồn** của thẻ. Nói rõ bản dịch chưa hiệu đính. Không ghép các thẻ thành lời phán cho lá số.
+Khi người dùng hỏi "sách nói gì" về một sao hay thập thần, tra `echo '{"key":["<chữ Hán>"]}' | khk the-co-thu --input -` và trích **nguyên văn Hán + bản dịch + nguồn** của thẻ. Nói rõ bản dịch chưa hiệu đính. Không ghép các thẻ thành lời phán cho lá số.

@@ -18,7 +18,7 @@ Workflow `.github/workflows/release.yml` tạo các tệp sau:
 
 Trong bucket R2: bốn tệp đầu nằm ở `khk/vX.Y.Z/`, tệp kênh ở `channels/khk.json` (cùng cách đặt với `channels/qdash.json` của qdash). GitHub release của tag giữ đủ sáu tệp và không bị dọn.
 
-`khk-web` chạy được khi không có thư mục repo: trang tĩnh `web/static` được nhúng vào tệp chạy lúc build (`rust/crates/khk-web/build.rs`), cùng byte, cùng `ETag` với bản đọc từ đĩa. `KHK_STATIC_DIR` vẫn đè được khi sửa giao diện. `/api/health` báo `release` bằng nội dung `skills/khao-huyen-kinh/VERSION` lúc build, như `release()` của `web/khk_api.py`.
+`khk-web` chạy được khi không có thư mục repo: trang tĩnh `web/static` được nhúng vào tệp chạy lúc build (`rust/crates/khk-web/build.rs`); `web/giao-dien` cũng vậy. `KHK_STATIC_DIR` vẫn đè được khi sửa giao diện. `/api/health` báo `release` bằng nội dung `skills/khao-huyen-kinh/VERSION` lúc build.
 
 ## 2. Ba job của workflow
 
@@ -28,11 +28,11 @@ Trong bucket R2: bốn tệp đầu nằm ở `khk/vX.Y.Z/`, tệp kênh ở `ch
 | Pull request sửa `release/**`, workflow hoặc `build.rs` của `khk-web` | Có | Có | Không |
 | Chạy tay (`workflow_dispatch`) | Có | Có | Không |
 
-- `build` không có secret, token chỉ đọc. Với tag, job kiểm tag đúng dạng `vX.Y.Z`, bằng `v` + nội dung `VERSION`, và commit nằm trên `main`. Sau đó job chạy test, build `khk-web` và `khk` cho `x86_64-unknown-linux-musl`, kiểm tệp chạy không phụ thuộc thư viện động và không chứa đồng hồ thử, chạy thử `khk-web` khi đã cất `web/static` đi, chạy `golden.py` cho mọi môn của `rust.yml` và `golden_web.py` trên bản musl, rồi đóng gói hai lần để chứng minh gói tái lập được (cùng byte).
+- `build` không có secret, token chỉ đọc. Với tag, job kiểm tag đúng dạng `vX.Y.Z`, bằng `v` + nội dung `VERSION`, và commit nằm trên `main`. Sau đó job chạy test, build `khk-web` và `khk` cho `x86_64-unknown-linux-musl`, kiểm tệp chạy không phụ thuộc thư viện động và không chứa đồng hồ thử, chạy thử `khk-web` khi đã cất `web/static` và `web/giao-dien` đi, chạy bộ mẫu kết quả (`doi_chieu_mau`) trên đích musl, rồi đóng gói hai lần để chứng minh gói tái lập được (cùng byte).
 - `dry-run` chạy đúng các lệnh của `publish` với một khóa minisign tạo trong job và một thư mục trên runner thay cho bucket: không đẩy gì lên R2 hay GitHub. Job còn cài thử gói vừa build bằng `install.sh` vào thư mục tạm, chạy các test script dưới `dash` và `bash --posix`, và ShellCheck.
 - `publish` theo thứ tự: đủ secret, đọc và kiểm tệp kênh hiện tại, ký rồi kiểm bằng khóa công khai đã commit (secret không khớp khóa này dừng ở đây, trước mọi lần đẩy), attestation, đẩy tệp phiên bản (ghi một lần, đọc lại so), GitHub release, đổi kênh, dọn bản cũ trong R2 (giữ 5 bản mới nhất, bản của kênh và bản trước nó; dừng nếu phải xóa quá 3 bản). Chạy lại một `publish` lỗi là an toàn: tệp đã có cùng byte thì qua, khác byte thì dừng.
 
-Đồng hồ thử của `golden_web.py` (`KHK_DEBUG_CLOCK`, `KHK_TEST_NOW`, header `X-KHK-Test-Now`) chỉ có khi build với tính năng cargo `test-hooks`. Gói phát hành không có tính năng này; bước "No test hooks" dừng job nếu tệp chạy chứa các chuỗi trên. Vì vậy `golden_web.py` chạy trên một bản musl thứ hai của cùng mã nguồn, build thêm `test-hooks`, và bản đó không được đóng gói.
+Đồng hồ thử cho test (`KHK_DEBUG_CLOCK`, `KHK_TEST_NOW`, header `X-KHK-Test-Now`) chỉ có khi build với tính năng cargo `test-hooks`. Gói phát hành không có tính năng này; bước "No test hooks" dừng job nếu tệp chạy chứa các chuỗi trên. Bộ mẫu của web chạy trên một bản musl khác của cùng mã nguồn, build thêm `test-hooks`, và bản đó không được đóng gói.
 
 ## 3. Việc chủ dự án cần làm một lần
 
@@ -156,7 +156,7 @@ Chưa kiểm: lần chạy thật trên GitHub Actions, bước `publish` với 
 
 ## 9. Bản Python cất trên R2
 
-Trước khi gỡ bản Python khỏi repo, cả repo ở commit cuối còn bản Python được đóng thành một gói và cất ở `qplat-releases/khk/luu-tru/` (`.github/workflows/luu-tru.yml`, `release/archive-repo.sh`). Lịch sử git không bị viết lại, nên commit đó cũng vẫn lấy được từ git.
+Trước khi gỡ bản Python khỏi repo, cả repo ở commit cuối còn bản Python được đóng thành một gói và cất ở `qplat-releases/khk/luu-tru/` (workflow `luu-tru.yml` ở chính commit đó, script `release/archive-repo.sh`). Lịch sử git không bị viết lại, nên commit đó cũng vẫn lấy được từ git.
 
 Đẩy gói lên: tạo tag `vX.Y.Z-python` trên commit đó của `main` rồi đẩy tag. Workflow `release.yml` bỏ qua các tag dạng này; kênh `channels/khk.json` và các bản `khk/vX.Y.Z/` không bị động tới.
 

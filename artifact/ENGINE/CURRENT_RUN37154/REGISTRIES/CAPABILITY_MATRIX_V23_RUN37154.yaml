@@ -1,9 +1,0 @@
-run: 37154
-active_line: V0.24.x-DEV
-capabilities:
-  dataset_onboarding_gate: {state: ACTIVE, usable: true}
-  deterministic_dataset_freeze: {state: ACTIVE, usable: true}
-  nested_validation_readiness: {state: ACTIVE, usable: true}
-  synthetic_rehearsal: {state: ACTIVE_NON_EMPIRICAL, usable: true}
-  canonical_empirical_forecast: {state: NO_RELIABLE_BASIS_NO_REAL_DATASET, usable: false}
-  predictive_probability_claim: {state: BLOCKED, usable: false}

@@ -1,4 +1,4 @@
-//! Âm lịch Việt Nam (UTC+7), bản Rust của `skills/khk-tu-vi/scripts/vn_lunar.py`.
+//! Âm lịch Việt Nam (UTC+7), bản Rust của `vn_lunar.py`.
 //!
 //! Thuật toán trăng mới và tiết khí xấp xỉ theo Hồ Ngọc Đức (dựa trên Meeus), profile
 //! `VN_AMLICH_UTC7_V1`. Ngoài 1968-2100 thì từ chối thay vì đoán; 1900-1967 có profile riêng

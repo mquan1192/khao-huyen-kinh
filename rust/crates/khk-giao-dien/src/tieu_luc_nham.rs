@@ -23,7 +23,7 @@ pub struct KetQua<'a> {
     pub gio: usize,
     /// Vị trí cung của tháng, ngày, giờ (0..6).
     pub buoc: [usize; 3],
-    /// Sáu cung theo thứ tự đếm (`knowledge/tap_chiem/tieu_luc_nham.yaml`, khóa `cung`).
+    /// Sáu cung theo thứ tự đếm (`du-lieu/tri-thuc/tap_chiem/tieu_luc_nham.yaml`, khóa `cung`).
     pub cung: &'a [Value],
     /// Cách bấm của sách (khóa `cach_tinh`).
     pub cach: &'a Value,
@@ -48,7 +48,7 @@ pub fn ket_qua(r: &KetQua<'_>) -> String {
     h.the("div", &[("class", "kq"), ("data-kq", "bam-nhanh")], |h| {
         h.the("section", &[("class", "wg bn-dau"), ("data-muc", lop)], |h| {
             if !r.viec.is_empty() {
-                h.the_chu("p", &[("class", "mu")], r.viec);
+                h.the_chu("p", &[("class", "mu"), ("translate", "no")], r.viec);
             }
             h.the("h2", &[], |h| {
                 h.chu(s(c, "vi"));

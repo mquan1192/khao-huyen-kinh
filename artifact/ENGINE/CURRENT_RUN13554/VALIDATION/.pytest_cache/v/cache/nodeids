@@ -1,7 +1,0 @@
-[
-  "test_run13554.py::test_apogee_profile_specific",
-  "test_run13554.py::test_empirical_unchanged",
-  "test_run13554.py::test_house_named_profile_required",
-  "test_run13554.py::test_nodes_profile_specific",
-  "test_run13554.py::test_ziqi_not_faked"
-]

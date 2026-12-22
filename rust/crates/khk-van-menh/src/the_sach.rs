@@ -1,4 +1,4 @@
-//! Thẻ lời sách của `knowledge/cards.yaml`, sinh bởi `rust/tools/sinh_the_sach.py`. Không sửa tay.
+//! Thẻ lời sách của `du-lieu/tri-thuc/cards.yaml`, sinh bởi `khk-cong-cu -- sinh`. Không sửa tay.
 
 use crate::the::The;
 

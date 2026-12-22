@@ -1,6 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-registry_id: MEIHUA_PROFILE_REGISTRY_V2
-profiles:
-  MEIHUA_TIME_NUMBER_DIGITAL_WITNESS_V1: {role: TRADITIONAL_RULE_REPRODUCTION, authorship_identity: NOT_ESTABLISHED}
-  MEIHUA_TIME_NUMBER_RESEARCH_NO_YEAR_V1: {role: RESEARCH_TRANSFORM, historical_identity: false}
-policy: computational reproducibility never establishes Shao-Yong authorship or predictive validity.
