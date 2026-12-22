@@ -1,8 +1,0 @@
-base_run: 34754
-base_horizon: RUN32055_34754
-base_state: COMPLETE_VERIFIED
-base_guardian: SAFE
-base_regression: 4111/4111 PASS
-base_checksum: 5347/5347 PASS
-run34755_at_freeze: UNOPENED
-immutable_reference: true

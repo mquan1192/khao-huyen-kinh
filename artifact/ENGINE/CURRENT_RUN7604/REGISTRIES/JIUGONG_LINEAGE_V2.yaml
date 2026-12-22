@@ -1,7 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-registry_id: JIUGONG_LINEAGE_V2
-layers:
-  TEXT_SEQUENCE: {value: 二九四七五三六一八, historical_layer: yes}
-  GRID_PROFILE: {value: [[4,9,2],[3,5,7],[8,1,6]], orientation_profile: explicit}
-  RESEARCH_MOD9_V1: {historical_identity: false, role: numeric_projection}
-policy: formal/mirror equivalence does not prove identical historical orientation or tradition.

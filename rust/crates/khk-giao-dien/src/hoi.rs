@@ -119,7 +119,7 @@ const TRUONG_BAM_NHANH: [Truong; 2] = [
         .mac_dinh(MacDinh::BayGio),
 ];
 
-/// Mười bốn quẻ có kết quả trong sách (mã của `knowledge/luc_hao/que_mau.yaml`).
+/// Mười bốn quẻ có kết quả trong sách (mã của `du-lieu/tri-thuc/luc_hao/que_mau.yaml`).
 pub const QUE_MAU: [(&str, &str); 14] = [
     ("cau_hon_phe_hap", "Hỏi cưới có thành không"),
     ("lui_hon_ly", "Đã từ hôn, có nối lại được không"),

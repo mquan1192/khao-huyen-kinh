@@ -1,4 +1,4 @@
-//! `khk van-menh`: cùng hợp đồng với `skills/khk-van-menh/scripts/so_van_menh.py`.
+//! `khk van-menh`: cùng hợp đồng với `so_van_menh.py`.
 //!
 //! ```text
 //! khk van-menh --input <tệp|-> [--format md|json] [--output <tệp>]   # mặc định Markdown, như bản Python

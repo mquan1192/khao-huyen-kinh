@@ -1,8 +1,0 @@
-phase: LR-F/F2
-state: CLOSED_CANDIDATE
-spatial_input: EXECUTABLE
-orientation_axis_check: EXECUTABLE
-bat_trach_zone_diagnosis: PROFILE_SPECIFIC_EXECUTABLE
-resident_profile: OPTIONAL_ISOLATED_NO_MINGGUA
-form_site_observation: PARTIAL_EVIDENCE_ENVELOPE
-missing_geometry: FAIL_CLOSED

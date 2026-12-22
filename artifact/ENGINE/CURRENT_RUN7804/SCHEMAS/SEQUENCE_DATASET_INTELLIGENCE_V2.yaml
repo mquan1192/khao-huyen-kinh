@@ -1,5 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: SEQUENCE_DATASET_INTELLIGENCE_V2
-process_classes: [DETERMINISTIC, STOCHASTIC, CYCLIC, EVENT_DRIVEN, SYMBOLIC_TRADITIONAL, MIXED, UNKNOWN]
-principle: process class is not inferred from attractive patterns without a declared/gated classifier.
-fields: [n, missing_timestamp, duplicate_sequences, irregular_lengths, length_distribution]

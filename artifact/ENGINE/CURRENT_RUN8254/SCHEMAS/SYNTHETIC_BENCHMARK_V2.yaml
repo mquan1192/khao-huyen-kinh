@@ -1,3 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-fixtures: [KNOWN_NULL_PSEUDOSERIES, KNOWN_INJECTED_CYCLE]
-purpose: software/power sanity check; synthetic detection does not establish real-world predictive validity.

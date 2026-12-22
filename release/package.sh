@@ -12,7 +12,7 @@
 # khk-vVERSION/
 #   khk-web, khk                  the two static binaries (web/static is inside khk-web)
 #   LICENSE, NOTICE               Apache-2.0 and the notice of this repository
-#   licenses/OFL-*.txt            font licences (the fonts are embedded in khk-web)
+#   licenses/OFL-Inter.txt        font licence (the font is embedded in khk-web)
 #   release/install.sh            host install with rollback
 #   release/verify-release.sh     offline signature check
 #   release/prune-releases.sh     old release folders on the host
@@ -39,8 +39,7 @@ mkdir -p "$stage/$top/release" "$stage/$top/licenses"
 cp "$web" "$stage/$top/khk-web"
 cp "$cli" "$stage/$top/khk"
 cp "$root/LICENSE" "$root/NOTICE" "$stage/$top/"
-cp "$root/web/static/assets/fonts/OFL-Inter.txt" "$root/web/static/fonts/OFL-Lexend.txt" \
-  "$root/web/static/fonts/OFL-NotoSerif.txt" "$stage/$top/licenses/"
+cp "$root/web/static/assets/fonts/OFL-Inter.txt" "$stage/$top/licenses/"
 cp "$root/release/install.sh" "$root/release/verify-release.sh" "$root/release/prune-releases.sh" \
   "$root/release/khk-web.service" "$root/release/khk.env.example" "$stage/$top/release/"
 find "$stage/$top" -type d -exec chmod 0755 {} +

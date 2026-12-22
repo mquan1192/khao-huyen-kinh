@@ -1,9 +1,9 @@
 //! Tri thức KHK: phong thủy, văn khấn, thẻ cổ thư.
 //!
-//! Bản Rust của `knowledge/tools/phong_thuy.py`, `knowledge/tools/van_khan.py`,
-//! `knowledge/tools/cards.py` và hai lớp API mỏng `web/phong_thuy_api.py`, `web/van_khan_api.py`.
+//! Bản Rust của `phong_thuy.py`, `van_khan.py`,
+//! `cards.py` và hai lớp API mỏng `phong_thuy_api.py`, `van_khan_api.py`.
 //!
-//! - Dữ liệu YAML trong `knowledge/` được `rust/tools/sinh_tri_thuc.py` đổi sẵn sang JSON
+//! - Dữ liệu YAML trong `du-lieu/tri-thuc/` được `khk-cong-cu -- sinh` đổi sẵn sang JSON
 //!   (`du_lieu/*.json`) và nhúng lúc build; không đọc tệp lúc chạy.
 //! - Kết quả là `serde_json::Value` cùng nội dung với `dict` của bản Python.
 //! - Lỗi có mã giữ nguyên mã và lời của bản Python; chỗ bản Python sập (ngoại lệ không bắt)

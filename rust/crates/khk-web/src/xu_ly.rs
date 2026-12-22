@@ -1,6 +1,6 @@
-//! Xử lý một yêu cầu HTTP như `Handler` của `web/server.py`: định tuyến theo đường dẫn thô (không
+//! Xử lý một yêu cầu HTTP như `Handler` của `server.py`: định tuyến theo đường dẫn thô (không
 //! giải mã `%`), mã truy cập, giới hạn tần suất, CORS, header bảo mật, tệp tĩnh và API tính.
-//! Giao diện mới (`KHK_GIAO_DIEN=moi`) ở mô-đun con [`giao_dien`].
+//! Các trang ở mô-đun con [`giao_dien`].
 
 mod giao_dien;
 
@@ -21,7 +21,7 @@ use crate::api::{self, ApiError, CLI_FAILED_MESSAGE, Loi, MAX_INPUT_BYTES};
 use crate::bo_dem::BoDem;
 #[cfg(feature = "test-hooks")]
 use crate::cau_hinh::doc_gio_thu;
-use crate::cau_hinh::{CauHinh, GiaoDien, strip_py};
+use crate::cau_hinh::{CauHinh, strip_py};
 use crate::ghep::{self, Chay, hom_nay, lich_ngay};
 use crate::ket_noi::KetNoi;
 use crate::phong_ve::{GioiHan, KhoaChung, KhoaSaiMa, ip_key};
@@ -31,7 +31,7 @@ const API_VERSION: &str = "1";
 const ASSETS_PREFIX: &str = "/assets/";
 const ASSET_CACHE: &str = "public, max-age=31536000, immutable";
 const JSON_CTYPE: &str = "application/json; charset=utf-8";
-/// Phiên bản phát hành, như `release()` của `web/khk_api.py` (đọc lúc build).
+/// Phiên bản phát hành, như `release()` của `khk_api.py` (đọc lúc build).
 const RELEASE: &str = include_str!("../../../../skills/khao-huyen-kinh/VERSION");
 
 /// Trạng thái chung của máy chủ.
@@ -668,13 +668,10 @@ impl<'a> YeuCau<'a> {
         let kq = match self.gioi_han(GioiHanLoai::YeuCau) {
             Err(e) => Err(Loi::from(e)),
             Ok(()) if duong_dan.starts_with("/api/") => self.api_get(&duong_dan).await,
-            Ok(()) if self.cfg().giao_dien == GiaoDien::Moi => self.giao_dien_get(&duong_dan).await,
-            Ok(()) => self.tinh(&duong_dan),
+            Ok(()) => self.giao_dien_get(&duong_dan).await,
         };
-        // Giao diện mới: trình duyệt xin trang (không phải /api/*) thì lỗi cũng là trang HTML.
-        let trang = self.cfg().giao_dien == GiaoDien::Moi
-            && !duong_dan.starts_with("/api/")
-            && self.xin_html();
+        // Trình duyệt xin trang (không phải /api/*) thì lỗi cũng là trang HTML.
+        let trang = !duong_dan.starts_with("/api/") && self.xin_html();
         let (status, mut r) = kq.unwrap_or_else(|e| {
             if trang {
                 self.trang_loi(e)
@@ -791,11 +788,6 @@ impl<'a> YeuCau<'a> {
     }
 
     fn tinh(&self, duong_dan: &str) -> Result<(u16, Response), Loi> {
-        let duong_dan = if duong_dan.is_empty() || duong_dan == "/" {
-            "/index.html"
-        } else {
-            duong_dan
-        };
         let khong_co = || Loi::from(ApiError::new(404, "NOT_FOUND", "không có trang này"));
         let (ten, than, etag) = if let Some(thu_muc) = &self.cfg().thu_muc_tinh {
             let tep = tinh::tim_tep(thu_muc, duong_dan).ok_or_else(khong_co)?;
@@ -826,10 +818,9 @@ impl<'a> YeuCau<'a> {
     }
 
     async fn post(&mut self, than: Body) -> (u16, Response) {
-        if self.cfg().giao_dien == GiaoDien::Moi
-            && let Some(ten) = self
-                .duong_dan_noi()
-                .and_then(|d| d.strip_prefix("/phan/").map(str::to_owned))
+        if let Some(ten) = self
+            .duong_dan_noi()
+            .and_then(|d| d.strip_prefix("/phan/").map(str::to_owned))
         {
             // Giới hạn yêu cầu chung kiểm trong `phan_post`, để lỗi 429 cũng là đoạn hoặc trang HTML.
             return self.phan_post(&ten, than).await;

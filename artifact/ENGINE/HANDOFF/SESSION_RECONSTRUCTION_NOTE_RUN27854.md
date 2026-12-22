@@ -1,1 +1,0 @@
-Cold-boot from FULL Run27854. Active V0.17.x-DEV. K1 Ziwei timing profile is verified and bounded; keep Jielan direct-primary blocker and claim firewall. Next Run27855/K2 Bazi Dayun/Liunian. GPT Chat primary; Work fallback only.

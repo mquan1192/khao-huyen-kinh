@@ -1,5 +1,5 @@
 //! Bảng của engine (YAML trong `artifact/ENGINE`), đã đổi sang `data/xjbf.json` bởi
-//! `rust/tools/sinh_trach_nhat.py` và nhúng vào tệp chạy.
+//! `sinh_trach_nhat.py` và nhúng vào tệp chạy.
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;

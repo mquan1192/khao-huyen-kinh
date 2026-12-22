@@ -1,6 +1,6 @@
 //! So mọi môn với bộ mẫu đã đóng băng ở `tests/mau`, không cần Python.
 //!
-//! `rust/tools/golden.py <môn> --chup` ghi bộ mẫu từ kết quả đã khớp bản Python. Mỗi dòng của
+//! `golden.py <môn> --chup` ghi bộ mẫu từ kết quả đã khớp bản Python. Mỗi dòng của
 //! `<môn>.jsonl.gz` là một JSON: `vao` (các đầu vào), `bam` (16 ký tự đầu của SHA-256 trên các kết
 //! quả, mỗi kết quả thêm một dấu xuống dòng) và ở vài dòng có `ra` (kết quả đầy đủ, để đọc khi lệch).
 //!

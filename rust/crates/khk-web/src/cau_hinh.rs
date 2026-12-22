@@ -1,11 +1,11 @@
 //! Cấu hình từ biến môi trường `KHK_*`, cùng mặc định và cùng cách chặn giá trị với `Config`
-//! của `web/server.py`.
+//! của `server.py`.
 
 use std::collections::HashMap;
 use std::net::IpAddr;
 use std::path::PathBuf;
 
-/// Thời gian tính tối đa mặc định (giây), như `DEFAULT_TIMEOUT_S` của `web/khk_api.py`.
+/// Thời gian tính tối đa mặc định (giây), như `DEFAULT_TIMEOUT_S` của `khk_api.py`.
 const TIMEOUT_MAC_DINH: &str = "30";
 
 /// Cấu hình máy chủ.
@@ -58,30 +58,16 @@ pub struct CauHinh {
     pub thu_muc_tinh: Option<PathBuf>,
     /// `KHK_HOM_NAY_FILE`: tệp JSON tính sẵn của thẻ "Hôm nay", nếu có.
     pub tep_hom_nay: Option<PathBuf>,
-    /// `KHK_GIAO_DIEN=moi|cu`: giao diện phục vụ ngoài `/api/*` (mặc định `moi`).
-    pub giao_dien: GiaoDien,
     /// Địa chỉ công khai của trang, luôn có `/` cuối: `KHK_SITE_URL`, không đặt thì
     /// `QHOME_URL_KHK` (`/etc/qhome/sites.env` của LXC web). Có thì trang HTML kèm
     /// `Link: <…>; rel="canonical"`. Chỉ nhận `https://` hoặc `http://`.
     pub dia_chi_trang: Option<String>,
-    /// Đồng hồ thử, chỉ để so với bản Python (`rust/tools/golden_web.py`): bật khi
+    /// Đồng hồ thử, chỉ để so với bản Python (`golden_web.py`): bật khi
     /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
     /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`. Chỉ có khi build với tính năng
     /// `test-hooks`; bản phát hành không đọc các biến và header này.
     #[cfg(feature = "test-hooks")]
     pub dong_ho_thu: Option<DongHoThu>,
-}
-
-/// Giao diện phục vụ (`KHK_GIAO_DIEN`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum GiaoDien {
-    /// `cu`: trang tĩnh `web/static` như `web/server.py` (mặc định trong chặng R4).
-    #[default]
-    Cu,
-    /// `moi`: trang dựng ở máy chủ (`khk-giao-dien`) tại `/`, `/la-so`, `/chon-ngay`, `/nha-cua`,
-    /// `/tra-cuu`, `/hoi`; tài sản băm tên ở `/a/*`; đoạn HTML ở `POST /phan/<ten>`. Đường dẫn tệp cũ
-    /// trả 404.
-    Moi,
 }
 
 /// Đồng hồ thử (xem [`CauHinh::dong_ho_thu`]).
@@ -279,15 +265,6 @@ impl CauHinh {
         );
         let base_path = if base == "/" { String::new() } else { base };
         let bo_dem = d.so_nguyen("KHK_RESULT_CACHE", "256")?.max(0);
-        let giao_dien = match strip_py(&d.chuoi("KHK_GIAO_DIEN", "")) {
-            "cu" => GiaoDien::Cu,
-            "" | "moi" => GiaoDien::Moi,
-            v => {
-                return Err(LoiCauHinh(format!(
-                    "KHK_GIAO_DIEN: chỉ nhận moi hoặc cu: {v:?}"
-                )));
-            }
-        };
         Ok(Self {
             host: d.chuoi("KHK_HOST", "127.0.0.1"),
             port,
@@ -320,7 +297,6 @@ impl CauHinh {
                 .get("KHK_HOM_NAY_FILE")
                 .filter(|s| !s.is_empty())
                 .map(PathBuf::from),
-            giao_dien,
             dia_chi_trang: dia_chi_trang(&d.chuoi("KHK_SITE_URL", &d.chuoi("QHOME_URL_KHK", ""))),
             #[cfg(feature = "test-hooks")]
             dong_ho_thu: (env.get("KHK_DEBUG_CLOCK").map(String::as_str) == Some("1")).then(|| {
@@ -349,7 +325,7 @@ impl CauHinh {
     }
 }
 
-/// `_is_loopback` của `web/server.py`: `localhost`, hoặc địa chỉ IP loopback (kể cả IPv4 ánh xạ
+/// `_is_loopback` của `server.py`: `localhost`, hoặc địa chỉ IP loopback (kể cả IPv4 ánh xạ
 /// trong IPv6, như `ipaddress` của Python 3.13).
 pub(crate) fn la_loopback(host: &str) -> bool {
     if host.is_empty() || host == "localhost" {
@@ -397,7 +373,6 @@ mod tests {
         assert_eq!(c.base_path, "");
         assert_eq!(c.bo_dem, 256);
         assert_eq!(c.ket_noi_toi_da, 64);
-        assert_eq!(c.giao_dien, GiaoDien::Moi);
         assert!(c.kiem().is_ok());
     }
 
@@ -444,13 +419,12 @@ mod tests {
         let _ = c;
     }
 
+    /// `KHK_GIAO_DIEN` (chọn giao diện cũ, bản 2.0) đã bỏ: tệp cấu hình còn dòng này vẫn chạy.
     #[test]
-    fn giao_dien() {
-        let doc = |v: &str| CauHinh::tu_env(&env(&[("KHK_GIAO_DIEN", v)])).map(|c| c.giao_dien);
-        assert_eq!(doc("moi"), Ok(GiaoDien::Moi));
-        assert_eq!(doc(" cu "), Ok(GiaoDien::Cu));
-        assert_eq!(doc(""), Ok(GiaoDien::Moi));
-        assert!(doc("new").is_err());
+    fn bo_qua_khk_giao_dien() {
+        for v in ["moi", "cu", "x"] {
+            assert!(CauHinh::tu_env(&env(&[("KHK_GIAO_DIEN", v)])).is_ok());
+        }
     }
 
     #[test]

@@ -1,3 +1,0 @@
-# Session Reconstruction — Run21554 / V0.10.x-DEV
-
-Boot from root `00_READ_ME_FIRST.md`, `ARTIFACT_MANIFEST.json`, then `DEVELOPMENT/CURRENT_DEV_POINTER.yaml` and `HANDOFF/HORIZON_STATE_RUN21255_26654.yaml`. Historical V1.x release artifacts are archive/audit only and must not become the active line. Restore Context Guardian and special cwd runner contracts for Run4304/Run4354. D1 is closed; next work is LR-D/D2 Run21555. Preserve Bafeng profile split and do not default a witness. Empirical state remains `NO_RELIABLE_BASIS_NO_REAL_DATASET`. Chat is primary; Work is fallback only after verified handoff.

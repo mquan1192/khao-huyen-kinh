@@ -1,6 +1,6 @@
 //! Các toán tử Tử Vi của engine niêm phong, chuyển nguyên logic sang Rust.
 //!
-//! Nguồn: `artifact/ENGINE/CURRENT_RUN4304..4554/ZIWEI/*.py` (`ziwei_core`, `ziwei_natal_core`,
+//! Nguồn: `*.py` (`ziwei_core`, `ziwei_natal_core`,
 //! `ziwei_auxiliary`, `ziwei_dynamic`, `natal_chart_engine`) và `CURRENT_RUN6404/ZIWEI/auxiliary_hardened.py`.
 //! Chỉ giữ phần CLI `tuvi_cli.py` dùng tới; không kiểm checksum lúc chạy.
 

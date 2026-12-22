@@ -1,3 +1,0 @@
-# Compact Context — Khảo Huyền Kinh through Run14654
-
-C25 and C26 are closed under the approved Run14055–15854 horizon. C26 outcomes: XJBF 伏社 has a named profile operator and 129/129 candidate labels now have materialized rule bodies without claiming 129 universal operators; Qizheng 紫氣 has profile-specific relative computation only; DLR has an evidence-to-operator compile gate; Taiyi has an explicit fail-closed stage composer; Ziwei current iztro 台輔/封誥 behavior is version-bound while prior-doc and 1581 Jielan gaps remain preserved. Historical Vietnam Calendar remains BLOCKED_BY_TABLE. Empirical state remains NO_RELIABLE_BASIS_NO_REAL_DATASET. Next: C27 Run14655.

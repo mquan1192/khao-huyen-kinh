@@ -1,7 +1,0 @@
-[
-  "test_run14004.py::test_computational_not_predictive",
-  "test_run14004.py::test_declared_capability_can_qualify",
-  "test_run14004.py::test_formal_not_historical_identity",
-  "test_run14004.py::test_partial_requires_disclosure",
-  "test_run14004.py::test_predictive_claim_blocked_without_evidence"
-]

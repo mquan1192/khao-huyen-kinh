@@ -1,4 +1,4 @@
-//! Bát Trạch (hướng nhà) theo 陽宅十書, như `web/bat_trach.py`: cung mệnh (phúc nguyên), nhóm Đông tứ
+//! Bát Trạch (hướng nhà) theo 陽宅十書, như `bat_trach.py`: cung mệnh (phúc nguyên), nhóm Đông tứ
 //! hay Tây tứ, sao du niên của tám phương. Chỉ an theo sách, không chấm nhà.
 
 use serde_json::{Map, Value, json};
@@ -205,7 +205,7 @@ fn gender(v: Option<&Value>) -> Result<Phai, ApiError> {
     }
 }
 
-/// `build(payload)` của `web/bat_trach.py`.
+/// `build(payload)` của `bat_trach.py`.
 ///
 /// # Errors
 ///

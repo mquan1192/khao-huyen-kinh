@@ -1,7 +1,6 @@
 .venv/
 .env
 dist/
-# Canonical caches under artifact/ are intentionally tracked because checksums seal them.
 
 # Hồ sơ cá nhân của Sổ vận mệnh: dữ liệu riêng, không commit
 profiles/

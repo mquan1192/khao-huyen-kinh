@@ -1,4 +1,4 @@
-//! Bảng chữ của phần bổ sung, sinh từ `skills/khk-bat-tu/scripts/bo_sung.py` (chép đúng từng chữ).
+//! Bảng chữ của phần bổ sung, sinh từ `bo_sung.py` (chép đúng từng chữ).
 
 /// Nguồn trích theo từng mục (`SOURCES` của `bo_sung.py`).
 pub(crate) const NGUON: &[(&str, &[(&str, &str)])] = &[

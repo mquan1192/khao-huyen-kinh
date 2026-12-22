@@ -1,2 +1,0 @@
-# Session Reconstruction — Run33854
-Boot from root continuity files and `HANDOFF/COMPACT_CONTEXT_RUN33854.md`. Restore Context Guardian and Run4304/Run4354 special cwd runner contracts. LR-Q is closed/verified. Next work is LR-R Run33855–34754. Preserve all six external evidence/operator debts and all Q1/Q2/Q3 claim/privacy/profile boundaries. Active line remains 0.x DEV. Do not release or canonically promote. Empirical state remains `NO_RELIABLE_BASIS_NO_REAL_DATASET`.

@@ -1,6 +1,6 @@
 //! Lõi quẻ Dịch dùng chung cho Lục Hào và Mai Hoa (KHK).
 //!
-//! Bản Rust của `skills/khk-luc-hao/scripts/khk_dich.py` và các operator engine nó gọi
+//! Bản Rust của `khk_dich.py` và các operator engine nó gọi
 //! (`najia_six_spirits_k3`, `shi_ying_dynamic_k3`, `six_kin_e3`, `fushen_k3`, `useful_god_e3`,
 //! `temporal_strength_e3`, `meihua_profiles_v2`, `meihua_body_use_e3`).
 //!

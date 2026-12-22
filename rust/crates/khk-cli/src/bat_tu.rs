@@ -1,4 +1,4 @@
-//! `khk bat-tu`: cùng hợp đồng với `skills/khk-bat-tu/scripts/bat_tu_cli.py`.
+//! `khk bat-tu`: cùng hợp đồng với `bat_tu_cli.py`.
 //!
 //! Phần này chỉ đọc đầu vào theo đúng thứ tự kiểm của hàm `normalize` bản Python; phần tính
 //! nằm ở crate `khk-bat-tu`.

@@ -1,6 +1,0 @@
-profile: XJBF_VOL32_HOUR_TABLE_J1
-source_table_subset: CURRENT_RUN26854/REGISTRIES/J1_VERIFIED_HOUR_TABLE_SUBSET.yaml
-fallback_profile: XJBF_VOL34_BASIC_HOUR_RELATION_D3
-fallback_claim: FORMAL_BOUNDED_FALLBACK
-full_60_day_table_executable: false
-fail_closed: true

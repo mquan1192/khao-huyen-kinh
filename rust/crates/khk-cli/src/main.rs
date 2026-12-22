@@ -1,4 +1,4 @@
-//! Lệnh `khk`: bản Rust của các CLI Python trong `skills/*/scripts`.
+//! Lệnh `khk`: mỗi môn của KHK là một lệnh con.
 //!
 //! ```text
 //! khk <môn> --input <tệp|->   # một yêu cầu JSON, in JSON thụt lề như bản Python, mã thoát 0 / 2

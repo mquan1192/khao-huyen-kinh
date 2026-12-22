@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use crate::the_sach::THE;
 use crate::{chuoi, ten_than_vi};
 
-/// Một thẻ của `knowledge/cards.yaml` (chỉ các trường Sổ vận mệnh dùng).
+/// Một thẻ của `du-lieu/tri-thuc/cards.yaml` (chỉ các trường Sổ vận mệnh dùng).
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct The {
     pub(crate) id: &'static str,

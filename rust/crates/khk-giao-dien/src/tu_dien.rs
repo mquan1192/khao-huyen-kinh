@@ -3,7 +3,7 @@
 //! `tu-dien.js` lo; không có JavaScript thì cả danh sách vẫn đọc được.
 //!
 //! Dữ liệu: `web/giao-dien/du-lieu/tu-dien.json` và `chu-han.json`, sinh từ giao diện cũ bằng
-//! `rust/tools/sinh_du_lieu_giao_dien.py`; `tim-loi-thuong.json` (viết tay) gắn lời thường người dùng
+//! `khk-cong-cu -- sinh`; `tim-loi-thuong.json` (viết tay) gắn lời thường người dùng
 //! hay gõ vào từng thuật ngữ, ra thuộc tính `data-k` để ô tìm khớp được.
 
 use std::sync::OnceLock;

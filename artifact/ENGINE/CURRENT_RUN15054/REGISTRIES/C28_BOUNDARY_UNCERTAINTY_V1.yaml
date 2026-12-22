@@ -1,9 +1,0 @@
-status: C28_BOUNDARY_UNCERTAINTY_READY
-through_run: 15054
-examples:
-  R2200_print_window:
-    lower: 1849
-    upper: 1850
-    state: HISTORICAL_INTERVAL_NOT_POINT
-policy: DO_NOT_COLLAPSE_UNCERTAIN_INTERVAL_TO_SINGLE_DATE
-canonical_promotion: false

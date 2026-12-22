@@ -1,54 +1,34 @@
 # khk/du-an: mục lục KB
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Phạm vi: toàn bộ repo Khảo Huyền Kinh (các môn, sổ nguồn, thẻ tri thức, văn khấn, phong thủy, web, tài liệu).
-- Đường dẫn: tính từ gốc repo. Dấu nguồn từng file: `_sources.md`.
+- Phạm vi: toàn bộ repo Khảo Huyền Kinh (các môn, sổ nguồn, kho tri thức, mã Rust, web, tài liệu).
+- Đường dẫn: tính từ gốc repo.
 
 ## Tìm ở đâu
 
-| Câu hỏi về | Trang |
-|---|---|
-| khao-huyen-kinh: Khảo Huyền Kinh | `modules/khao-huyen-kinh.md` |
-| khk-bat-tu: KHK — Bát Tự | `modules/khk-bat-tu.md` |
-| khk-lich: KHK — Lịch tiết khí và tứ trụ | `modules/khk-lich.md` |
-| khk-luc-hao: KHK — Lục Hào | `modules/khk-luc-hao.md` |
-| khk-mai-hoa: KHK — Mai Hoa Dịch Số | `modules/khk-mai-hoa.md` |
-| khk-tam-thuc: KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính) | `modules/khk-tam-thuc.md` |
-| khk-trach-nhat: KHK — Trạch Nhật (chọn ngày) | `modules/khk-trach-nhat.md` |
-| khk-tu-vi: KHK — Tử Vi Đẩu Số | `modules/khk-tu-vi.md` |
-| khk-van-menh: KHK — Sổ vận mệnh cá nhân | `modules/khk-van-menh.md` |
-| Sổ nguồn cổ thư | `modules/so-nguon.md` |
-| Đối chiếu chéo giữa các sách | `modules/doi-chieu-sach.md` |
-| Thẻ tri thức cổ thư | `modules/the-tri-thuc.md` |
-| Văn khấn | `modules/van-khan.md` |
-| Phong thủy | `modules/phong-thuy.md` |
-| Web và API nhúng | `modules/web-api.md` |
-| Tài liệu dự án và cách kiểm | `modules/tai-lieu.md` |
-| khk/du-an: quyết định và điểm còn mở | `notes.md` |
-| Cách giữ KB luôn mới | `topics/cap-nhat-kb.md` |
-| Quy tắc chọn khi các sách chép khác nhau | `topics/quy-tac-chon-di-ban.md` |
-
-## Trang
-
-| File | Nguồn | Dấu nguồn | State | Loại |
-|---|---|---|---|---|
-| `modules/khao-huyen-kinh.md` | `skills/khao-huyen-kinh/` | `dc46a80cd6a2` | current | tự động |
-| `modules/khk-bat-tu.md` | `skills/khk-bat-tu/` | `48412b86a468` | current | tự động |
-| `modules/khk-lich.md` | `skills/khk-lich/` | `4c7ce831a7c7` | current | tự động |
-| `modules/khk-luc-hao.md` | `skills/khk-luc-hao/` | `677f153aca17` | current | tự động |
-| `modules/khk-mai-hoa.md` | `skills/khk-mai-hoa/` | `eeef484a9650` | current | tự động |
-| `modules/khk-tam-thuc.md` | `skills/khk-tam-thuc/` | `6325014355d8` | current | tự động |
-| `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` | `61263230b5eb` | current | tự động |
-| `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `18b781979a8c` | current | tự động |
-| `modules/khk-van-menh.md` | `skills/khk-van-menh/` | `f092b16c0413` | current | tự động |
-| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `448dd19db33e` | current | tự động |
-| `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `6933f1c5ddfb` | current | tự động |
-| `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `e1895ac9ec9d` | current | tự động |
-| `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
-| `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `eacac5c6a557` | current | tự động |
-| `modules/web-api.md` | `web/` | `f91bf7af4122` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `73c8f679d4cc` | current | tự động |
-| `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
-| `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
-| `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
+| Câu hỏi về | Trang | Nguồn |
+|---|---|---|
+| khao-huyen-kinh: Khảo Huyền Kinh | `modules/khao-huyen-kinh.md` | `skills/khao-huyen-kinh/` |
+| khk-bat-tu: KHK — Bát Tự | `modules/khk-bat-tu.md` | `skills/khk-bat-tu/` |
+| khk-lich: KHK — Lịch tiết khí và tứ trụ | `modules/khk-lich.md` | `skills/khk-lich/` |
+| khk-luc-hao: KHK — Lục Hào | `modules/khk-luc-hao.md` | `skills/khk-luc-hao/` |
+| khk-mai-hoa: KHK — Mai Hoa Dịch Số | `modules/khk-mai-hoa.md` | `skills/khk-mai-hoa/` |
+| khk-tam-thuc: KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính) | `modules/khk-tam-thuc.md` | `skills/khk-tam-thuc/` |
+| khk-trach-nhat: KHK — Trạch Nhật (chọn ngày) | `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` |
+| khk-tu-vi: KHK — Tử Vi Đẩu Số | `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` |
+| khk-van-menh: KHK — Sổ vận mệnh cá nhân | `modules/khk-van-menh.md` | `skills/khk-van-menh/` |
+| Sổ nguồn cổ thư | `modules/so-nguon.md` | `du-lieu/so-nguon/works.yaml`, `du-lieu/so-nguon/thu_muc.yaml`, `du-lieu/so-nguon/doc_sach_tong_hop.json`, `du-lieu/so-nguon/nguon_khac.yaml`, `du-lieu/so-nguon/README.md` |
+| Đối chiếu chéo giữa các sách | `modules/doi-chieu-sach.md` | `du-lieu/so-nguon/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md` |
+| Thẻ tri thức cổ thư | `modules/the-tri-thuc.md` | `du-lieu/tri-thuc/cards.yaml`, `du-lieu/tri-thuc/README.md` |
+| Văn khấn | `modules/van-khan.md` | `du-lieu/tri-thuc/van_khan/` |
+| Phong thủy | `modules/phong-thuy.md` | `du-lieu/tri-thuc/phong_thuy/` |
+| Lục Hào: bảng quẻ, luật, quẻ mẫu | `modules/luc-hao.md` | `du-lieu/tri-thuc/luc_hao/` |
+| Đại Lục Nhâm | `modules/luc-nham.md` | `du-lieu/tri-thuc/luc_nham/` |
+| Tạp chiêm | `modules/tap-chiem.md` | `du-lieu/tri-thuc/tap_chiem/` |
+| Mã Rust | `modules/ma-rust.md` | `rust/` |
+| Web và API nhúng | `modules/web-api.md` | `web/`, `rust/crates/khk-web/` |
+| Tài liệu dự án và cách kiểm | `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md` |
+| khk/du-an: quyết định và điểm còn mở | `notes.md` | viết tay |
+| Cách giữ KB luôn mới | `topics/cap-nhat-kb.md` | viết tay |
+| Quy tắc chọn khi các sách chép khác nhau | `topics/quy-tac-chon-di-ban.md` | viết tay |

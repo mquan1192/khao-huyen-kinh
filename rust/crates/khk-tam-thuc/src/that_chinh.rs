@@ -1,6 +1,6 @@
 //! Thất Chính Tứ Dư: vị trí 七政 và 羅 計 孛 trên hoàng đạo, 二十八宿, 十二次 và cung theo sách.
 //!
-//! Bản Rust của `skills/khk-tam-thuc/scripts/khk_qizheng.py`. Bảng hằng ngày
+//! Bản Rust của `khk_qizheng.py`. Bảng hằng ngày
 //! `qizheng_daily_lon.csv.gz` (JPL DE440s, 1920-2080) và bảng 距星 `juxing_lon.csv` nhúng lúc build.
 //! Mọi phép tính số thực giữ đúng thứ tự của bản Python để kết quả trùng từng bit.
 
@@ -13,10 +13,9 @@ use serde::Serialize;
 use crate::so::{py_floordiv, py_mod, py_round};
 
 /// Bảng kinh độ hằng ngày 00:00 UT (nén gzip), nhúng lúc build.
-const DAILY_GZ: &[u8] =
-    include_bytes!("../../../../skills/khk-tam-thuc/data/qizheng_daily_lon.csv.gz");
+const DAILY_GZ: &[u8] = include_bytes!("../../../../du-lieu/thien-van/qizheng_daily_lon.csv.gz");
 /// Bảng kinh độ hoàng đạo của 距星 mỗi 10 năm.
-const JUXING_CSV: &str = include_str!("../../../../skills/khk-tam-thuc/data/juxing_lon.csv");
+const JUXING_CSV: &str = include_str!("../../../../du-lieu/thien-van/juxing_lon.csv");
 
 const BODIES: [&str; 7] = [
     "SUN", "MOON", "MERCURY", "VENUS", "MARS", "JUPITER", "SATURN",

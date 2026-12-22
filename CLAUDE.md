@@ -14,15 +14,15 @@
 ## KB dự án (gói q-kb 3.1.0)
 
 - Hỏi về dự án (môn nào tính gì, sách nào, quyết định nào, file nào): tra KB trước bằng `/kb-search <câu hỏi>` hoặc `python -E -s -B .qkb/engine/scripts/qkb.py search "<từ khóa>" --top 5`. Mục lục: `kb/khk/du-an/INDEX.md`.
-- Mọi PR có sửa `skills/`, `sources/`, `knowledge/`, `web/`, `docs/`, `README.md` hoặc `CLAUDE.md`: chạy `python sources/tools/kb_dong_bo.py --write` rồi commit thư mục `kb/`. Bước pytest của 4 bước kiểm sẽ đỏ nếu KB lệch với repo.
+- Mọi PR có sửa `skills/`, `du-lieu/`, `web/`, `rust/`, `docs/`, `README.md` hoặc `CLAUDE.md`: chạy trong `rust/` lệnh `cargo run -q -p khk-cong-cu -- sinh` rồi commit cả tệp sinh và thư mục `kb/`. `cargo test` đỏ nếu tệp sinh hoặc KB lệch với repo.
 - Quyết định mới của chủ dự án, điểm còn mở: thêm một dòng vào `kb/khk/du-an/notes.md` (trang viết tay) trong cùng PR.
-- Không sửa tay `kb/khk/du-an/INDEX.md`, `_sources.md`, `modules/*.md`; đó là trang sinh tự động.
-- Chỉ mục tìm kiếm ở `.qkb/cache/` không commit; hook mở phiên tự cập nhật. Chỉ mục không đọc `artifact/`.
+- Không sửa tay `kb/khk/du-an/INDEX.md`, `modules/*.md`, `docs/DOI_CHIEU_SACH.md` và các JSON có ghi chú "sinh bởi khk-cong-cu"; sửa YAML trong `du-lieu/` rồi chạy `sinh`.
+- Chỉ mục tìm kiếm ở `.qkb/cache/` không commit; hook mở phiên tự cập nhật.
 - Chi tiết: `kb/khk/du-an/topics/cap-nhat-kb.md`.
 <!-- END khk-kb -->
 
 <!-- BEGIN khk-kiem -->
 ## Kiểm trước khi merge
 
-Bốn bước trong `README.md`, mục "Kiểm tra trước khi merge". Luôn đặt `PYTHONDONTWRITEBYTECODE=1`; không ghi gì vào `artifact/`.
+Các lệnh cargo trong `README.md`, mục "Kiểm tra trước khi merge", chạy trong `rust/`. Thêm thư viện mới phải hỏi chủ dự án. Bản Python đã gỡ khỏi repo ngày 22/12/2026; muốn xem lại thì dùng commit ghi ở `REMOTE_SOURCE_PROFILE.json`, không đưa tệp cũ trở lại `main`.
 <!-- END khk-kiem -->

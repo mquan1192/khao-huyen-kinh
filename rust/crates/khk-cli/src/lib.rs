@@ -1,4 +1,4 @@
-//! Lệnh `khk`: bản Rust của các CLI Python trong `skills/*/scripts`.
+//! Lệnh `khk`: mỗi môn của KHK là một lệnh con.
 //!
 //! ```text
 //! khk <môn> --input <tệp|->   # một yêu cầu JSON, in JSON thụt lề như bản Python, mã thoát 0 / 2
@@ -207,7 +207,7 @@ pub fn chay_mon(ten: &str, dau_vao: &str) -> Option<(Value, u8)> {
 
 /// Stdout và mã thoát của `khk <ten> --input - --format <dinh_dang>` với stdin là `dau_vao`
 /// (bản chữ `text` của Lục Hào, Mai Hoa, Trạch Nhật; `md` của Sổ vận mệnh), như `run_mon` của
-/// `web/khk_api.py` đọc từ tiến trình con. Trả `None` khi môn không có định dạng đó.
+/// `khk_api.py` đọc từ tiến trình con. Trả `None` khi môn không có định dạng đó.
 pub fn chay_dinh_dang(ten: &str, dau_vao: &str, dinh_dang: &str) -> Option<BanChu> {
     let (text, ma, loi) = match (ten, dinh_dang) {
         ("trach-nhat", "text" | "json") => {

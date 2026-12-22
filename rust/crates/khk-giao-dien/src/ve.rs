@@ -1,8 +1,8 @@
 //! Về `QMystic` (`/ve`, bản D2): giới thiệu, cách dùng, con số của sổ đọc sách, cách làm, toàn bộ thư tịch
 //! chia theo môn (lọc bằng nút, `ve.js`) và các nhóm nguồn khác, liên kết GitHub nhỏ ở cuối.
 //!
-//! Dữ liệu: `web/giao-dien/du-lieu/nguon.json` (bản sao của `web/static/nguon.json`, sinh từ sổ nguồn
-//! bằng `web/tools/gen_nguon.py`). Không gõ tay nguồn ở đây.
+//! Dữ liệu: `web/giao-dien/du-lieu/nguon.json` (sinh từ sổ nguồn `du-lieu/so-nguon/`
+//! bằng `khk-cong-cu -- sinh`). Không gõ tay nguồn ở đây.
 
 use std::sync::OnceLock;
 

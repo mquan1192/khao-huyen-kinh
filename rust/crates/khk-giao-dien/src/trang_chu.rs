@@ -161,7 +161,7 @@ struct O {
     am: &'static str,
 }
 
-/// Sáu ô của bản cũ (`web/static/index.html`, `home-fx.css`); icon nét thay chữ Hán.
+/// Sáu ô của bản cũ (`index.html`, `home-fx.css`); icon nét thay chữ Hán.
 const O_TRANG_CHU: [O; 6] = [
     O {
         man: Man::LaSo,

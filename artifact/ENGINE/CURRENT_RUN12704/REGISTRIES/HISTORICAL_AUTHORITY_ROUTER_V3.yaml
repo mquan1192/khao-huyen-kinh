@@ -1,7 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-through_run: 12704
-routing_dimensions: [year, era, jurisdiction, issuing_authority, witness_applicability]
-parallel_authorities: REQUIRE_EXPLICIT_JURISDICTION
-no_silent_fallback: [QING, MODERN_VIETNAM]
-current_executable_profiles: []
-reason: FULL_YEAR_READY_0

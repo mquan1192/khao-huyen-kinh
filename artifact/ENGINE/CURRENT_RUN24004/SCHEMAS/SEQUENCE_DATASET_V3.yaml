@@ -1,4 +1,0 @@
-types: [UNORDERED_NUMBER_SET, ORDERED_NUMBER_SEQUENCE, SCALAR_TIME_SERIES, MULTIVARIATE_TIME_SERIES]
-required: [dataset_type, rows, provenance, sha256]
-immutable_after_freeze: true
-predictive_claim_from_freeze_alone: false

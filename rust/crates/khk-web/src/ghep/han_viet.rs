@@ -1,4 +1,4 @@
-//! Đọc tên thần sát, quan hệ can chi (chữ Hán) ra âm Hán Việt, như `web/han_viet.py`.
+//! Đọc tên thần sát, quan hệ can chi (chữ Hán) ra âm Hán Việt, như `han_viet.py`.
 //!
 //! Chỉ đổi cách đọc, không giải nghĩa và không thêm thần sát. Chữ nào chưa có trong bảng thì giữ
 //! nguyên chữ Hán.

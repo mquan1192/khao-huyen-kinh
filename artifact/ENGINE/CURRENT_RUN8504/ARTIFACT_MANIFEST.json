@@ -1,8 +1,0 @@
-{
-  "run": 8504,
-  "status": "CANDIDATE",
-  "phase": "C6_PRODUCTION_REPRODUCIBILITY_HARDENING",
-  "module": "PRODUCTION/lineage_store.py",
-  "validation_target": 12,
-  "next_run": 8554
-}

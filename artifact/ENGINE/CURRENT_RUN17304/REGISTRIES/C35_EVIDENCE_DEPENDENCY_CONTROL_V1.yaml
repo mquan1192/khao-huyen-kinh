@@ -1,7 +1,0 @@
-controls:
-- source_root_dedup
-- witness_dependency_dedup
-- profile_conflict_stop
-- no_probability_from_vote_count
-majority_vote: PROHIBITED_FOR_DEPENDENT_OR_INCOMPATIBLE_METHODS
-canonical_promotion: false

@@ -1,4 +1,6 @@
-# Trạng thái KHK (web và bản đang chạy)
+# Trạng thái KHK: bản Python ở qhome.cloud/khk/
+
+Tệp này là nhật ký deploy của bản Python, chạy tới khi đường cũ chuyển hẳn sang bản Rust. Mã của bản đó không còn trên `main` từ 22/12/2026 (commit ghi ở `REMOTE_SOURCE_PROFILE.json`), nên các đường dẫn `web/*.py`, `web/static/*.js`, `knowledge/`, `sources/` dưới đây là của commit cũ. Bản Rust: [`rust/TRANG_THAI.md`](rust/TRANG_THAI.md).
 
 Cập nhật 16/12/2026 (giờ Việt Nam). Trước khi làm việc trên máy chủ, kiểm lại bằng lệnh ở mục 5.
 

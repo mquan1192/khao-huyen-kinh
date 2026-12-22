@@ -1,9 +1,0 @@
-profile: DITIANSUI_TONGGUAN_V1
-source: 滴天髓闡微 二十、通關
-supported_pairs:
-  WOOD_EARTH: FIRE
-  FIRE_METAL: EARTH
-  EARTH_WATER: METAL
-blocked_pair:
-  METAL_WOOD: SOURCE_READING_VARIANT_REQUIRES_COLLATION
-note: source transcription around the fourth example is not silently normalized.

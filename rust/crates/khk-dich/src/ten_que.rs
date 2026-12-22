@@ -1,6 +1,6 @@
-//! Tên 64 quẻ theo 八宮, sinh bởi `rust/tools/sinh_ten_que.py`. Không sửa tay.
+//! Tên 64 quẻ theo 八宮. Bảng cố định, đã khớp bản Python (KHK v2.0.1-python).
 //!
-//! Nguồn: `skills/khk-luc-hao/scripts/khk_dich.py` (bảng 增刪卜易/3/八卦各宮全圖, đã sửa lỗi chép).
+//! Nguồn: bảng 增刪卜易/3/八卦各宮全圖, đã sửa lỗi chép.
 
 /// (tên Hán, tên Việt) theo thứ tự cung 乾兌離震巽坎艮坤, mỗi cung 8 quẻ từ 八純 tới 歸魂.
 pub(crate) const TEN_QUE: [(&str, &str); 64] = [

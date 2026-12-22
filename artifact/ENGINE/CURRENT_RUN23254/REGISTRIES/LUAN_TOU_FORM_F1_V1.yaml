@@ -1,4 +1,0 @@
-profile: LUAN_TOU_FORM_F1_V1
-source: 入地眼全書
-components: [龍, 穴, 砂, 水]
-policy: observations_must_be_supplied_or_verified; do_not_infer_from_missing_geometry

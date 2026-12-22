@@ -3,7 +3,7 @@
 //! `s2`, `van`, `nien`, `hk`, `s5`). JavaScript chuyển mỗi phần vào chỗ `#pt-o-<chỗ>` của trang; không có
 //! JavaScript thì các phần hiện liền nhau, mỗi phần có tiêu đề riêng.
 //!
-//! Lời văn, thứ tự và cách chọn cách sửa theo `web/static/phong-thuy.js` của bản cũ.
+//! Lời văn, thứ tự và cách chọn cách sửa theo `phong-thuy.js` của bản cũ.
 
 use std::fmt::Write as _;
 

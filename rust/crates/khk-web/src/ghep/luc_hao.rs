@@ -1,6 +1,6 @@
 //! Phần xét sâu của Lục Hào (`POST /phan/luc-hao`) và 14 quẻ trong sách (`POST /phan/que-mau`).
 //!
-//! Phép xét ở [`khk_dich::luc_hao_sau`]; nghĩa và câu sách lấy từ `knowledge/luc_hao/`. Kết quả chỉ
+//! Phép xét ở [`khk_dich::luc_hao_sau`]; nghĩa và câu sách lấy từ `du-lieu/tri-thuc/luc_hao/`. Kết quả chỉ
 //! dùng cho trang, `POST /api/luc-hao` giữ nguyên. Không kết luận việc thành hay hỏng.
 
 use khk_dich::luc_hao_sau::{

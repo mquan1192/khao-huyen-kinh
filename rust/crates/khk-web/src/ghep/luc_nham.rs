@@ -1,7 +1,7 @@
 //! Hỏi một việc bằng Đại Lục Nhâm (`POST /phan/luc-nham`): lập bàn theo giờ hỏi rồi soạn sáu bước đọc.
 //!
 //! Phép tính ở [`khk_tam_thuc::luc_nham`]; nghĩa của khóa, thần, tướng và câu sách lấy từ
-//! `knowledge/luc_nham/`. Mỗi bước chỉ nói điều sách nói về thứ đang có trên bàn, không kết luận việc
+//! `du-lieu/tri-thuc/luc_nham/`. Mỗi bước chỉ nói điều sách nói về thứ đang có trên bàn, không kết luận việc
 //! thành hay hỏng.
 
 use khk_bat_tu::can_chi::{CAN_VI, CHI_VI};

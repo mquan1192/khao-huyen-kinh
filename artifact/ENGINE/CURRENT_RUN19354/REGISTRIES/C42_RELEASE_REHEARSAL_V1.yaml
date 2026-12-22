@@ -1,5 +1,0 @@
-clean_baseline_build: MANDATORY
-fresh_unzip: MANDATORY
-cold_boot: MANDATORY
-smoke_usage: MANDATORY
-rollback_package: MANDATORY

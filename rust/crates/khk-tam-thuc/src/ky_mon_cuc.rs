@@ -1,6 +1,6 @@
 //! Kỳ Môn: định tiết cho từng khối 15 ngày theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏).
 //!
-//! Bản Rust của `skills/khk-tam-thuc/scripts/khk_qimen_ju.py`. Ngày tính bằng số ngày kể từ
+//! Bản Rust của `khk_qimen_ju.py`. Ngày tính bằng số ngày kể từ
 //! 1970-01-01 (`khk_lich::thoi_gian::so_ngay`).
 
 use khk_lich::SolarTerm;

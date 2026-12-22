@@ -1,2 +1,0 @@
-TERMINAL={'through_run':26654,'next_run':26655,'active_line':'V0.15.x-DEV','state':'DEVELOPMENT_CHECKPOINT_VERIFIED','guardian_target':'HANDOFF_VERIFIED_TO_NEW_CHAT_READY_SAFE','continuation':'REPLAN_REQUIRED_AFTER_APPROVED_HORIZON','run26655_opened':False,'release_action':'NONE','canonical_promotion':False,'primary_environment':'GPT_CHAT','work_policy':'FALLBACK_ONLY'}
-def contract():return dict(TERMINAL)

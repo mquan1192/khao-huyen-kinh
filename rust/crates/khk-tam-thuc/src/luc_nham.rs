@@ -1,7 +1,7 @@
 //! Đại Lục Nhâm (大六壬): bốn khóa, ba truyền, mười hai thiên tướng, nguyệt tướng, ngày và đêm.
 //!
-//! Theo 六壬大全; các điểm sách chép lệch xem mục `ln_*` trong `sources/doi_chieu.yaml`. Kết quả phải khớp
-//! 720 khóa của `knowledge/luc_nham/bo_mau.json` và các lá số in trong sách (`la_so_sach.yaml`).
+//! Theo 六壬大全; các điểm sách chép lệch xem mục `ln_*` trong `du-lieu/so-nguon/doi_chieu.yaml`. Kết quả phải khớp
+//! 720 khóa của `du-lieu/tri-thuc/luc_nham/bo_mau.json` và các lá số in trong sách (`la_so_sach.yaml`).
 //!
 //! Địa chi đánh số Tý = 0 … Hợi = 11. Thần đứng trên cung địa bàn `d` là `(d + lệch) % 12`, với lệch là
 //! nguyệt tướng trừ giờ hỏi.
@@ -370,7 +370,7 @@ pub fn thien_tuong(can: usize, lech: usize, buoi: Buoi) -> ThienTuong {
     }
 }
 
-/// Tên (chữ Hán, như `knowledge/luc_nham/khoa_the.yaml`) các khóa thể mà bàn trúng, chỉ xét những khóa
+/// Tên (chữ Hán, như `du-lieu/tri-thuc/luc_nham/khoa_the.yaml`) các khóa thể mà bàn trúng, chỉ xét những khóa
 /// nhìn bàn là biết: khóa của phép lấy sơ truyền đứng đầu, rồi các khóa khác theo thứ tự trong sách. Khóa cần
 /// mùa, năm, tháng, tuổi hoặc xét thêm quan hệ sinh khắc ở [`crate::luc_nham_hoan_canh`].
 pub fn khoa_the(
@@ -556,9 +556,10 @@ mod tests {
     /// 720 khóa của bộ mẫu đối chiếu (bộ mẫu đã so với các lá số in trong sách).
     #[test]
     fn khop_bo_mau() {
-        let mau: Vec<Value> =
-            serde_json::from_str(include_str!("../../../../knowledge/luc_nham/bo_mau.json"))
-                .unwrap();
+        let mau: Vec<Value> = serde_json::from_str(include_str!(
+            "../../../../du-lieu/tri-thuc/luc_nham/bo_mau.json"
+        ))
+        .unwrap();
         assert_eq!(mau.len(), 720);
         let mut di_ban = 0;
         for m in &mau {
@@ -590,10 +591,10 @@ mod tests {
         assert_eq!(di_ban, 17);
     }
 
-    /// Các lá số in trong sách (`knowledge/luc_nham/la_so_sach.yaml`), đọc thẳng từng dòng của tệp.
+    /// Các lá số in trong sách (`du-lieu/tri-thuc/luc_nham/la_so_sach.yaml`), đọc thẳng từng dòng của tệp.
     #[test]
     fn khop_la_so_sach() {
-        let tep = include_str!("../../../../knowledge/luc_nham/la_so_sach.yaml");
+        let tep = include_str!("../../../../du-lieu/tri-thuc/luc_nham/la_so_sach.yaml");
         let (dung, _) = tep.split_once("in_sai:").unwrap();
         let o = |dong: &str, khoa: &str| -> Option<String> {
             let (_, sau) = dong.split_once(&format!(" {khoa}: "))?;

@@ -1,6 +1,0 @@
-root_suite: MANDATORY
-special_4304: MANDATORY_OWN_CWD
-special_4354: MANDATORY_OWN_CWD
-static: MANDATORY
-clean_environment: MANDATORY
-unrun_tests_count_as_pass: false

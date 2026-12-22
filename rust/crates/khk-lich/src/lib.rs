@@ -1,8 +1,8 @@
 //! Lịch KHK: 24 tiết khí, tháng tiết, tứ trụ (Bát Tự) và khoảng cách tới tiết.
 //!
-//! Bản Rust của `skills/khk-lich/scripts/khk_lich.py` (profile `KHK_LICH_TIET_KHI_JPL_V1`).
+//! Bản Rust của `khk_lich.py` (profile `KHK_LICH_TIET_KHI_JPL_V1`).
 //!
-//! - Tiết khí đọc từ bảng `skills/khk-lich/data/tiet_khi_utc.csv` (JPL DE440s), nhúng lúc build.
+//! - Tiết khí đọc từ bảng `du-lieu/thien-van/tiet_khi_utc.csv` (JPL DE440s), nhúng lúc build.
 //! - Mọi phép so sánh với tiết làm trên giờ UTC tuyệt đối; múi giờ chỉ dùng để đổi giờ sinh.
 //! - Fail-closed: ngoài 1900-2101, thiếu múi giờ cho năm trước 1976, sinh 23:xx mà chưa
 //!   chọn quy tắc giờ Tý muộn, đều trả lỗi chứ không đoán.
@@ -31,7 +31,7 @@ pub const DEFAULT_TZ_FROM_YEAR: i32 = 1976;
 pub const DEFAULT_UTC_OFFSET: f64 = 7.0;
 
 /// Bảng tiết khí nhúng (CSV `longitude_deg,utc`).
-pub const BANG_TIET_KHI: &str = include_str!("../../../../skills/khk-lich/data/tiet_khi_utc.csv");
+pub const BANG_TIET_KHI: &str = include_str!("../../../../du-lieu/thien-van/tiet_khi_utc.csv");
 
 const STEMS: [&str; 10] = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
 const BRANCHES: [&str; 12] = [

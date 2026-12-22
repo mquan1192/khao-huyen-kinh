@@ -1,4 +1,4 @@
-//! Các lớp phòng vệ của `web/server.py`: khóa khi dò mã (`Throttle`, `GlobalThrottle`), giới
+//! Các lớp phòng vệ của `server.py`: khóa khi dò mã (`Throttle`, `GlobalThrottle`), giới
 //! hạn tần suất (`RateLimit`) và khóa đếm theo IP (`ip_key`). Thời gian là giây đơn điệu.
 
 use std::collections::HashMap;

@@ -1,8 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: ZIWEI_OPERATOR_PROFILE_V3
-required_dimensions: [operator, input, start, direction, offset_basis, source, locator, evidence_class, vintage]
-comparison:
-  same_operator_signature: all_required_semantic_dimensions_equal
-  implementation_documentation_drift: same_project_and_operator_but_semantic_signature_differs
-  historical_witness_equivalence: never_inferred_from_modern_implementation
-resolution_states: [RESOLVED, PROFILE_SPLIT, BLOCKED, DOC_CODE_DRIFT]

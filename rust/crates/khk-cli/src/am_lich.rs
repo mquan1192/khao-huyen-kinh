@@ -1,6 +1,6 @@
 //! `khk am-lich`: lệnh dò dùng cho bộ ca mẫu, gọi thẳng các hàm âm lịch.
 //!
-//! Không có CLI Python tương ứng; `rust/tools/golden.py` gọi `vn_lunar.py` qua một hàm nối.
+//! Không có CLI Python tương ứng; `golden.py` gọi `vn_lunar.py` qua một hàm nối.
 //! Đầu vào: `{"op": "s2l" | "s2l_pre1968" | "l2s" | "add", "d", "m", "y", "leap", "n"}`.
 
 use khk_lich::am_lich::{self, AmLichError, LunarDate};

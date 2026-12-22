@@ -1,8 +1,8 @@
 # Thẻ tri thức cổ thư
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` · Số file: 3 · Dấu nguồn: `e1895ac9ec9d` · State: current
+- Nguồn: `du-lieu/tri-thuc/cards.yaml`, `du-lieu/tri-thuc/README.md` · State: current
 
 ## 165 thẻ
 
@@ -28,7 +28,8 @@
 | `ziwei_quanshu` | 32 |
 
 Bản dịch: Claude (KHK), dịch sát nghĩa; đã có người hiệu đính: chưa.
-Tra: `python knowledge/tools/cards.py --key <sao hoặc thập thần>`.
+
+Tra: `khk the-co-thu`, đầu vào `{"key": ["<sao hoặc thập thần>"]}`.
 
 ## Quy ước
 

@@ -1,8 +1,8 @@
 # khk-tam-thuc: KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính)
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-tam-thuc/` · Số file: 26 · Dấu nguồn: `6325014355d8` · State: current
+- Nguồn: `skills/khk-tam-thuc/` · State: current
 
 ## Dùng khi nào
 
@@ -10,35 +10,13 @@
 
 ## Các mục của SKILL.md
 
-- Nguyên tắc cứng (`skills/khk-tam-thuc/SKILL.md:16`)
-- Chạy (`skills/khk-tam-thuc/SKILL.md:23`)
+- Nguyên tắc cứng
+- Chạy
 
-## File
+## Tài liệu kèm
 
-| File | Dòng | Nội dung |
-|---|---|---|
-| `skills/khk-tam-thuc/SKILL.md` | 37 | KHK — Tam Thức (Kỳ Môn, Thái Ất, Thất Chính) |
-| `skills/khk-tam-thuc/data/PROVENANCE.md` | 98 | Nguồn dữ liệu Tam Thức |
-| `skills/khk-tam-thuc/data/dunjia_yanyi_juan1.wikisource.txt` | 68 |  |
-| `skills/khk-tam-thuc/data/dunjia_yanyi_juan2.wikisource.txt` | 135 |  |
-| `skills/khk-tam-thuc/data/dunjia_yanyi_juan3.wikisource.txt` | 276 |  |
-| `skills/khk-tam-thuc/data/juxing_lon.csv` | — | file nhị phân |
-| `skills/khk-tam-thuc/data/qizheng_daily_lon.csv.gz` | — | file nhị phân |
-| `skills/khk-tam-thuc/data/taiyi_jinjing_juan01.wikisource.txt` | 182 |  |
-| `skills/khk-tam-thuc/data/taiyi_jinjing_juan02.wikisource.txt` | 90 |  |
-| `skills/khk-tam-thuc/data/taiyi_jinjing_juan03.wikisource.txt` | 101 |  |
-| `skills/khk-tam-thuc/data/yanbo_diaosou_ge.wikisource.txt` | 136 |  |
-| `skills/khk-tam-thuc/references/boundaries.md` | 35 | Tam Thức — Ranh giới KHK |
-| `skills/khk-tam-thuc/references/reading-order.md` | 34 | Kỳ Môn — Thứ tự đọc một bàn |
-| `skills/khk-tam-thuc/scripts/khk_qimen.py` | 137 | KHK Kỳ Môn: thiên bàn, cửu tinh, bát môn, bát thần (phép 轉盤) dựng trên địa bàn của engine. |
-| `skills/khk-tam-thuc/scripts/khk_qimen_ju.py` | 67 | KHK Kỳ Môn: định tiết cho từng khối 15 ngày theo phép siêu thần, tiếp khí, đặt nhuận (超神接氣置閏). |
-| `skills/khk-tam-thuc/scripts/khk_qizheng.py` | 219 | KHK Thất Chính Tứ Dư: vị trí 七政 và 羅 計 孛 trên hoàng đạo, 二十八宿 và 十二次. |
-| `skills/khk-tam-thuc/scripts/khk_taiyi.py` | 249 | KHK Thái Ất 歲計 theo 太乙金鏡式經 (王希明, bản 四庫全書 trên Wikisource). |
-| `skills/khk-tam-thuc/scripts/tam_thuc_cli.py` | 367 | KHK Tam Thức CLI: phần Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư mà engine KHK đã chạy được. |
-| `skills/khk-tam-thuc/tools/gen_cung_do.py` | 53 | Sinh cột kinh độ của CUNG_SACH trong scripts/khk_qizheng.py và in bảng kiểm (chỉ chạy khi cần tạo lại). |
-| `skills/khk-tam-thuc/tools/gen_qizheng_tables.py` | 71 | Sinh hai bảng cho Thất Chính (chỉ chạy khi cần tạo lại; skill và test KHÔNG cần công cụ này). |
-
-Test: 48 hàm `test_` trong `skills/khk-tam-thuc/`.
+- `skills/khk-tam-thuc/references/boundaries.md`: Tam Thức — Ranh giới KHK
+- `skills/khk-tam-thuc/references/reading-order.md`: Kỳ Môn — Thứ tự đọc một bàn
 
 ## Sách trong sổ nguồn
 
@@ -56,8 +34,15 @@ Test: 48 hàm `test_` trong `skills/khk-tam-thuc/`.
 | Thái Ất Bí Thư | 太乙秘書 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Tinh Mệnh Tổng Quát | 星命總括 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Nguyên Sử (Lịch chí, Thụ Thời lịch kinh) | 元史 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Lục Nhâm Đại Toàn | 六壬大全 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Lục Nhâm Chỉ Nam | 六壬指南 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Nhâm Học Tỏa Ký | 壬學瑣記 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Đại Lục Nhâm Loại Tập | 大六壬類集 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Hoàng Đế Kim Quỹ Ngọc Hành Kinh | 黃帝金匱玉衡經 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh | 黃帝授三子玄女經 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Hổ Kiềm Kinh | 虎鈐經 | PUBLIC_TRANSCRIPTION_LOCATED |
 
-Chi tiết: `sources/works.yaml`.
+Chi tiết: `du-lieu/so-nguon/works.yaml`.
 
 ## Điểm đối chiếu sách
 
@@ -77,5 +62,10 @@ Chi tiết: `sources/works.yaml`.
 | `km_thu_tu_doc` | Thứ tự đọc một bàn Kỳ Môn | A |  |
 | `km_minh_la_can_nao` | Người hỏi ứng với can nào | A | có |
 | `km_ky_mon_hoi_hop` | Cửa và ba kỳ cùng ô | A |  |
+| `ln_thiep_hai` | Phép thiệp hại (涉害) | A |  |
+| `ln_quy_nhan` | Quý nhân ngày và đêm trong Lục Nhâm | A |  |
+| `ln_thuan_nghich` | Chiều xếp mười hai thiên tướng | A |  |
+| `ln_nguyet_tuong` | Ngày đổi nguyệt tướng | A |  |
+| `ln_ngay_dem` | Ranh ngày và đêm khi chọn quý nhân | A |  |
 
-Lý do từng điểm: `docs/DOI_CHIEU_SACH.md`, dữ liệu ở `sources/doi_chieu.yaml`.
+Lý do từng điểm: `docs/DOI_CHIEU_SACH.md`, dữ liệu ở `du-lieu/so-nguon/doi_chieu.yaml`.

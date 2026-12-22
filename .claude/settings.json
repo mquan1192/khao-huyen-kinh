@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -B -c \"import os,runpy,sys;p=os.path.join(os.environ.get('CLAUDE_PROJECT_DIR') or '.','sources','tools','kb_dong_bo.py');sys.argv=[p,'--hook'];os.path.isfile(p) and runpy.run_path(p,run_name='__main__')\"",
+            "command": "python -B -c \"import os,subprocess,sys;r=os.environ.get('CLAUDE_PROJECT_DIR') or '.';p=os.path.join(r,'.qkb','engine','scripts','qkb.py');k='update' if os.path.isfile(os.path.join(r,'.qkb','cache','index.sqlite3')) else 'build';os.path.isfile(p) and subprocess.run([sys.executable,'-E','-s','-B',p,'--root',r,k],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\"",
             "timeout": 30
           }
         ]
@@ -79,8 +79,8 @@
   },
   "permissions": {
     "allow": [
-      "Bash(python sources/tools/kb_dong_bo.py)",
-      "Bash(python sources/tools/kb_dong_bo.py --write)",
+      "Bash(cargo run -q -p khk-cong-cu -- kiem)",
+      "Bash(cargo run -q -p khk-cong-cu -- sinh)",
       "Bash(python -E -s -B .qkb/engine/scripts/qkb.py status *)",
       "Bash(python -E -s -B .qkb/engine/scripts/qkb.py query *)",
       "Bash(python -E -s -B .qkb/engine/scripts/qkb.py search *)",

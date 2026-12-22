@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: SYMBOLIC_FEATURE_BUS_V2
-requirements: method namespace, status, provenance/dependencies, explicit blocked/missing state
-policy: no naive independence assumption; symbolic feature availability is not predictive evidence.

@@ -1,4 +1,4 @@
-//! `khk tu-vi`: cùng hợp đồng với `skills/khk-tu-vi/scripts/tuvi_cli.py`.
+//! `khk tu-vi`: cùng hợp đồng với `tuvi_cli.py`.
 //!
 //! Lỗi của môn này có thêm `schema` và `ask_user`, và JSON hỏng báo mã `INVALID_INPUT` (không phải
 //! `INPUT_INVALID`), nên môn tự đọc chuỗi đầu vào và tự dựng JSON lỗi. Ca bản Python sập (ngoại lệ

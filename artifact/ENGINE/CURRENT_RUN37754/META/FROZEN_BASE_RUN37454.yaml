@@ -1,8 +1,0 @@
-run: 37454
-state: HANDOFF_VERIFIED_SAFE
-active_line: V0.24.x-DEV
-horizon: RUN34755_37454_COMPLETE_VERIFIED
-grand_qualification_viii: PASS
-total_regression: 4381/4381 PASS
-unresolved_debt_count: 6
-run37455_at_base: UNOPENED

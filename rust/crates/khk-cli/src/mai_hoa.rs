@@ -1,4 +1,4 @@
-//! `khk mai-hoa`: cùng hợp đồng với `skills/khk-mai-hoa/scripts/mai_hoa_cli.py`.
+//! `khk mai-hoa`: cùng hợp đồng với `mai_hoa_cli.py`.
 
 use khk_dich::{
     BRANCHES, Hanh, Quai, TIME_PROFILE, Vach, body_use, branch_index, hexagram, meihua_compute,

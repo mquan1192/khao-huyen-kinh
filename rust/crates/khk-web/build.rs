@@ -9,7 +9,7 @@
 //! Sinh `$OUT_DIR/tinh_nhung.rs`: bảng `TEP_NHUNG` xếp theo đường dẫn tương đối (thứ tự byte, để
 //! tìm nhị phân), mỗi dòng một tệp qua `include_bytes!` kèm `ETag` tính sẵn (32 ký tự hex đầu của
 //! SHA-256, trong nháy kép, như `tinh::etag_cua`). Thiếu `web/static`, hoặc gặp liên kết mềm, thì
-//! build dừng: bản nhúng phải giống hệt cây thư mục mà `web/server.py` phục vụ.
+//! build dừng: bản nhúng phải giống hệt cây thư mục trong repo.
 
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};

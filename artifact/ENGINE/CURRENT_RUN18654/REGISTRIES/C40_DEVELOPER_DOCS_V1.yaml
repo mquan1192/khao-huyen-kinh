@@ -1,6 +1,0 @@
-developer_guide: RELEASE/DEVELOPER_GUIDE.md
-rollback_guide: RELEASE/ROLLBACK_GUIDE.md
-evidence_chain: PRESERVED
-special_runner_contracts:
-- CURRENT_RUN4304/VALIDATION
-- CURRENT_RUN4354/VALIDATION
