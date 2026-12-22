@@ -202,23 +202,26 @@ impl YeuCau<'_> {
             .filter(|n| (lich::NAM_MIN..=lich::NAM_MAX).contains(n));
         if let Some(nam) = nam {
             self.gioi_han(GioiHanLoai::PhepTinh)?;
-            return chan(move || {
-                let mut thang: Vec<Arc<Value>> = Vec::with_capacity(12);
-                for m in 1..=12 {
-                    thang.push(lich_thang::thang(nam, m, Chay, &may.ghep.lich_thang)?);
-                }
-                let ds: Vec<&Value> = thang.iter().map(|t| &**t).collect();
-                let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan);
-                Ok(lich::trang_nam(
-                    &bc,
-                    &lich::LichNam {
-                        nam,
-                        thang: &ds,
-                        hom_nay: &hom_nay,
-                    },
-                ))
-            })
-            .await;
+            // Qua chỗ tính: một năm lịch giữ hơn mười MB lúc dựng, chạy tự do thì vài chục người
+            // xem cùng lúc vượt giới hạn bộ nhớ của dịch vụ.
+            return self
+                .tinh_gioi_han(move || {
+                    let mut thang: Vec<Arc<Value>> = Vec::with_capacity(12);
+                    for m in 1..=12 {
+                        thang.push(lich_thang::thang(nam, m, Chay, &may.ghep.lich_thang)?);
+                    }
+                    let ds: Vec<&Value> = thang.iter().map(|t| &**t).collect();
+                    let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan);
+                    Ok(lich::trang_nam(
+                        &bc,
+                        &lich::LichNam {
+                            nam,
+                            thang: &ds,
+                            hom_nay: &hom_nay,
+                        },
+                    ))
+                })
+                .await;
         }
         let (n, t) = qs_dau(&self.query, "thang")
             .and_then(|v| doc_thang(&v))
@@ -247,7 +250,7 @@ impl YeuCau<'_> {
                 format!("{tien_to}01")
             }
         });
-        chan(move || {
+        self.tinh_gioi_han(move || {
             let r = lich_thang::thang(n, t, Chay, &may.ghep.lich_thang)?;
             let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan);
             Ok(lich::trang_thang(

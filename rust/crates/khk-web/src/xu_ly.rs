@@ -959,7 +959,7 @@ impl<'a> YeuCau<'a> {
     }
 
     /// Chờ chỗ tính (`KHK_MAX_CONCURRENCY`) rồi chạy `f` trên luồng riêng, dừng chờ sau
-    /// `KHK_TIMEOUT_S`; dùng chung cho `POST /api/*` và `POST /phan/*`.
+    /// `KHK_TIMEOUT_S`; dùng chung cho `POST /api/*`, `POST /phan/*` và trang Lịch.
     async fn tinh_gioi_han<T: Send + 'static>(
         &self,
         f: impl FnOnce() -> Result<T, Loi> + Send + 'static,

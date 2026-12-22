@@ -42,7 +42,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không gh
 | `KHK_RATE_PER_MIN` | `240` | Số yêu cầu tối đa mỗi IP mỗi phút (mọi đường dẫn). |
 | `KHK_COMPUTE_PER_MIN` | `30` | Số phép tính (`POST /api/*`) tối đa mỗi IP mỗi phút. IPv6 đếm theo dải /64. |
 | `KHK_COMPUTE_GLOBAL_PER_MIN` | `120` | Số phép tính tối đa mỗi phút của cả máy (mọi IP cộng lại); quá thì trả `503 BUSY`. Chặn kiểu dội từ nhiều IP khi trang mở công khai. |
-| `KHK_RESULT_CACHE` | `256` | Số kết quả giữ trong bộ đệm RAM (không ghi đĩa); yêu cầu lặp lại trả ngay, không tính lại, không tốn suất. `0` = tắt. Sổ vận mệnh và xuất `.md` không đi qua bộ đệm. |
+| `KHK_RESULT_CACHE` | `256` | Số kết quả giữ trong bộ đệm RAM (không ghi đĩa); yêu cầu lặp lại trả ngay, không tính lại, không tốn suất. `0` = tắt. Tổng cỡ giữ tối đa 16 MB, vượt thì bỏ kết quả cũ nhất. Sổ vận mệnh và xuất `.md` không đi qua bộ đệm. |
 | `KHK_RESULT_CACHE_S` | `600` | Thời gian giữ mỗi kết quả trong bộ đệm (giây). |
 | `KHK_MAX_CONNECTIONS` | `64` | Số kết nối mở cùng lúc tối đa; quá thì đóng ngay kết nối mới. |
 | `KHK_IO_TIMEOUT_S` | `15` | Thời gian chờ đọc/ghi socket (giây), chống giữ kết nối kiểu slowloris. |

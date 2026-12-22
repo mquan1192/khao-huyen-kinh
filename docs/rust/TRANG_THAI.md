@@ -27,12 +27,13 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R5 | Pipeline phát hành: build musl tĩnh, nhúng `web/static`, ký minisign, R2, script cài và quay về bản trước (`docs/rust/PHAT_HANH.md`) | Xong | `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ chạy trên bản musl: khớp như bản glibc | #164 |
 | R5b | Đạt hợp đồng trang của LXC `web` (khk.qhome.cloud): `GET /healthz`, chạy ở gốc `/`, nghe 127.0.0.1:8090, `/var/lib/khk`, `/etc/qhome/sites.env` (PHAT_HANH.md § 7) | Xong | RSS 16 MB khi rảnh, đỉnh 27 MB khi 16 yêu cầu cùng lúc (136 lượt, mọi môn); đề xuất `ram_mb: 128` | |
 | R5c | Bản phát hành Rust đầu tiên `v2.0.0` (Environment `release` và 6 secret do chủ dự án đặt 20/12/2026) | Xong | Đã lên GitHub và R2 `qplat-releases/khk/v2.0.0/`; kiểm SHA-256 và chữ ký đạt 21/12 | #170 |
-| R5d | `v2.0.1`: ô tìm Từ điển (#171), canonical theo `QHOME_URL_KHK`; bản nâng trên LXC `web` (qmystic.qhome.cloud, v2.0.0 đã chạy thử từ 21/12, đỉnh 39 MB) | Đang làm | | |
+| R5d | `v2.0.1`: ô tìm Từ điển (#171), canonical theo `QHOME_URL_KHK`; bản nâng trên LXC `web` (qmystic.qhome.cloud, v2.0.0 đã chạy thử từ 21/12, đỉnh 39 MB) | Xong | Chủ dự án báo bản v2.0.1 chạy được ngày 22/12/2026; chưa có báo cáo của phiên cài | #172 |
 | R6a | Đóng băng bộ ca mẫu đã khớp Python để test Rust đối chiếu mà không cần Python (mục "Bộ mẫu đóng băng") | Xong | 16 bộ ca của các môn (`khk-cli`), 6 hồ sơ API (`khk-web`), 1,9 MB; `trach-nhat-text` trước đây so nhầm đường, nay so đúng: 116/116 khớp | |
 | R6b | Cất bản Python lên R2 `khk/luu-tru/` bằng tag `vX.Y.Z-python` (PHAT_HANH.md § 9) | Xong | Tag `v2.0.1-python` (commit `aecfdd7`): `khk/luu-tru/khk-python-aecfdd726985.tar.gz`, 6.827 tệp, 31.848.152 byte, SHA-256 `921f6977b031ae37be4125c8223802c46ab39625eff94db1042310f66c81c2d3`. Chữ ký đạt, đọc lại từ R2 khớp, đóng gói lại ở máy khác ra cùng mã băm | #180 |
 | R6c | Công cụ của repo bằng Rust (`khk-cong-cu`): sinh dữ liệu từ YAML, kiểm sổ nguồn, thẻ, phong thủy, văn khấn, và kiểm câu trích với Wikisource | Xong | 9 tệp sinh khớp từng byte với bản Python; `kiem` chạy trong `cargo test` | #183 |
 | R6d | Gỡ bản Python, `artifact/`, giao diện cũ và biến `KHK_GIAO_DIEN`; gom dữ liệu về `du-lieu/`; skill gọi `khk`; CI và các bước kiểm chỉ dùng cargo; trang KB sinh bằng `khk-cong-cu` | Xong | Bộ mẫu của mọi môn và 6 hồ sơ API vẫn khớp | #183 |
-| R7 | Deploy gộp lên LXC `web` cùng các tính năng từ sách mới | Chưa | | |
+| R7a | `v2.1.0`: gộp các tính năng từ sách mới, bản đồ khuôn mặt, tiếng Anh và tiếng Nhật; trang Lịch đi qua chỗ tính (`KHK_MAX_CONCURRENCY`), bộ đệm kết quả có trần tổng 16 MB | Xong | 32 người cùng mở lịch cả năm: đỉnh RAM từ 443 MB xuống 69 MB, mọi yêu cầu trả 200 (PHAT_HANH.md § 7) | #188 |
+| R7b | Deploy gộp `v2.1.0` lên LXC `web` | Chưa | | |
 
 ## Số đo
 
