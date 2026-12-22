@@ -193,7 +193,7 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "欽定協紀辨方書 (四庫全書本)", url: "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
-    note: "Engine Run35054 ghi 2 bất thường ở quyển 32 cần đối chiếu bản ảnh; không tự sửa. Lịch vạn niên trên web trích quyển 7 (黄道黒道: thần hoàng đạo của ngày và giờ) và quyển 4 (建除十二神: trực)."
+    note: "Engine Run35054 ghi 2 bất thường ở quyển 32 cần đối chiếu bản ảnh; không tự sửa. Hợp tuổi trên web dùng quyển 2 (小遊年) và quyển 36 (合婚, kèm lời bác). Lịch vạn niên trên web trích quyển 7 (黄道黒道: thần hoàng đạo của ngày và giờ) và quyển 4 (建除十二神: trực)."
   # ---------------- Nghiên cứu mở rộng — GĐ6 ----------------
   - id: xingxue_dacheng
     han: 星學大成
@@ -357,7 +357,18 @@ works:
     editions:
       - {kind: transcription, site: zh.wikisource, title: "玉匣記", url: "https://zh.wikisource.org/wiki/玉匣記"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
-    note: "Bản chép có nhiều chữ nhầm (醜 thay 丑, 已 thay 己). Có phiếu trong sources/doi_chieu.yaml."
+    note: "Bản chép có nhiều chữ nhầm (醜 thay 丑, 已 thay 己). Hợp tuổi trên web dùng mục 男女配宮合婚法. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xiuyao_jing
+    han: 宿曜經
+    vi: Tú Diệu Kinh
+    mon: trach_nhat
+    attribution: {text: "Đường Bất Không (不空) dịch, Dương Cảnh Phong (楊景風) chú", confidence: traditional}
+    roadmap: GD3
+    match: [宿曜經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "文殊師利菩薩及諸仙所說吉凶時日善惡宿曜經", url: "https://zh.wikisource.org/wiki/文殊師利菩薩及諸仙所說吉凶時日善惡宿曜經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách gốc Ấn Độ, 27 tú không có 牛. Hợp tuổi trên web dùng phép bản mệnh tú theo ngày tháng âm và vòng 三九秘宿."
   - id: huangjin_ce
     han: 黃金策
     vi: Hoàng Kim Sách

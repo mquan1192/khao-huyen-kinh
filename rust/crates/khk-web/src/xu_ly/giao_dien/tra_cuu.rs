@@ -2,18 +2,24 @@
 //!
 //! - `GET` dựng trang (không có dữ liệu cá nhân): Từ điển và Về `QMystic` tĩnh; Hỏi một việc và Công cụ
 //!   khác dựng biểu mẫu từ bảng môn của `GET /api/mon`.
-//! - `POST /phan/{mai-hoa,luc-hao,tam-thuc,lich,the-co-thu}`: đổi các ô biểu mẫu thành đúng thân
+//! - `POST /phan/{mai-hoa,luc-hao,luc-nham,tam-thuc,lich,the-co-thu}`: đổi các ô biểu mẫu thành đúng thân
 //!   yêu cầu của `POST /api/<môn>` (như `collect()` của `app-main.js`), tính bằng cùng hàm
 //!   `api::run_mon` rồi dựng kết quả bằng `khk-giao-dien`.
 
 use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
 use khk_giao_dien::cong_cu::{self, DauVao};
 use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tu_dien, ve};
-use khk_lich::thoi_gian::Ngay;
+use khk_lich::LateZiRule;
+use khk_lich::thoi_gian::{Moc, Ngay};
+use khk_tam_thuc::luc_nham::Buoi;
 use serde_json::{Map, Value};
 
 use super::{BieuMau, Doan, Phan, YeuCau};
 use crate::api::{self, ApiError, Loi};
+use crate::ghep::luc_nham::{self, CauHoi, NOI};
+
+/// Độ dài tối đa của việc đang hỏi (ký tự).
+const VIEC_TOI_DA: usize = 200;
 
 /// Các đoạn của bốn trang tra cứu.
 pub(super) const PHAN_TRA_CUU: &[Phan] = &[
@@ -26,6 +32,11 @@ pub(super) const PHAN_TRA_CUU: &[Phan] = &[
         ten: "luc-hao",
         man: Man::Hoi,
         tinh: |f, bc, n| phan_luc_hao(f, bc, n).map(Doan::ok),
+    },
+    Phan {
+        ten: "luc-nham",
+        man: Man::Hoi,
+        tinh: |f, bc, n| phan_luc_nham(f, bc, n).map(Doan::ok),
     },
     Phan {
         ten: "tam-thuc",
@@ -183,6 +194,46 @@ fn phan_tam_thuc(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
     Ok(tam_thuc::tam_thuc(&r))
 }
 
+/// `2026-12-22T08:30` (hoặc có giây) của ô `datetime-local`.
+fn doc_luc(s: &str) -> Option<Moc> {
+    let (ngay, gio) = s.split_once(['T', ' '])?;
+    let mut n = ngay.splitn(3, '-').map(str::parse::<u32>);
+    let (nam, thang, ngay) = (n.next()?.ok()?, n.next()?.ok()?, n.next()?.ok()?);
+    let mut g = gio.split(':').map(str::parse::<u32>);
+    let (gio, phut) = (g.next()?.ok()?, g.next()?.ok()?);
+    Moc::tu_ngay_gio(i32::try_from(nam).ok()?, thang, ngay, gio, phut, 0)
+}
+
+fn phan_luc_nham(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
+    let viec = o(f, "question");
+    if viec.is_empty() {
+        return Err(sai("Gõ việc muốn xem trước khi tính"));
+    }
+    let nam_sinh = match o(f, "nam_sinh") {
+        "" => None,
+        s => Some(
+            s.parse::<i64>()
+                .ok()
+                .filter(|n| (1900..=2100).contains(n))
+                .ok_or_else(|| sai("Năm sinh gõ đủ 4 số, từ 1900 đến 2100"))?,
+        ),
+    };
+    let ma_noi = o(f, "noi");
+    let r = luc_nham::build(&CauHoi {
+        viec: viec.chars().take(VIEC_TOI_DA).collect(),
+        luc: doc_luc(o(f, "cast_time")).ok_or_else(|| sai("Chọn đủ ngày và giờ hỏi"))?,
+        noi: NOI.into_iter().find(|n| n.ma == ma_noi).unwrap_or(NOI[0]),
+        buoi: match o(f, "buoi") {
+            "ngay" => Some(Buoi::Ngay),
+            "dem" => Some(Buoi::Dem),
+            _ => None,
+        },
+        gio_ty: LateZiRule::parse(o(f, "gio_ty")).unwrap_or(LateZiRule::NextDay),
+        nam_sinh,
+    })?;
+    Ok(khk_giao_dien::luc_nham::ket_qua(&r))
+}
+
 fn phan_lich(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
     let mut m = Map::new();
     dat(&mut m, "action", o(f, "action"));
@@ -206,7 +257,7 @@ fn phan_the_co_thu(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi>
 /// Công cụ mở sẵn của Công cụ khác theo tên đoạn vừa gửi.
 fn tab_cu(ten_phan: &str) -> &str {
     match ten_phan {
-        "tam-thuc" | "lich" | "the-co-thu" | "luc-hao" | "mai-hoa" => ten_phan,
+        "tam-thuc" | "lich" | "the-co-thu" | "luc-hao" | "mai-hoa" | "luc-nham" => ten_phan,
         _ => "luc-hao",
     }
 }

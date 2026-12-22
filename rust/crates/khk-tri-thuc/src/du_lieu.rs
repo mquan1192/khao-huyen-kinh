@@ -6,6 +6,7 @@ use serde_json::Value;
 
 const PHONG_THUY: &str = include_str!("../du_lieu/phong_thuy.json");
 const VAN_KHAN: &str = include_str!("../du_lieu/van_khan.json");
+const LUC_NHAM: &str = include_str!("../du_lieu/luc_nham.json");
 const THE_CO_THU: &str = include_str!("../du_lieu/the_co_thu.json");
 
 fn doc(o: &'static OnceLock<Value>, s: &'static str) -> &'static Value {
@@ -26,6 +27,12 @@ pub(crate) fn van_khan() -> &'static Value {
     doc(&O, VAN_KHAN)
 }
 
+/// `thien_tuong`, `nguyet_tuong`, `khoa_the`, `cach_doc` của `knowledge/luc_nham/`.
+pub fn luc_nham() -> &'static Value {
+    static O: OnceLock<Value> = OnceLock::new();
+    doc(&O, LUC_NHAM)
+}
+
 /// `doc` (`knowledge/cards.yaml`) và `works` (mã sách của `sources/works.yaml`).
 pub(crate) fn the_co_thu() -> &'static Value {
     static O: OnceLock<Value> = OnceLock::new();
@@ -41,6 +48,12 @@ mod tests {
             Some(24)
         );
         assert_eq!(super::van_khan()["bai"].as_array().map(Vec::len), Some(20));
+        assert_eq!(
+            super::luc_nham()["thien_tuong"]["tuong"]
+                .as_array()
+                .map(Vec::len),
+            Some(12)
+        );
         assert!(super::the_co_thu()["doc"]["cards"].is_array());
     }
 }

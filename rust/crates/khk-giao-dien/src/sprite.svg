@@ -10,6 +10,8 @@
 <symbol id="i-hoi" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5.5"/><rect x="7.6" y="12.6" width="2.8" height="2.8"/><circle cx="16.5" cy="8" r="4"/><rect x="15.4" y="6.9" width="2.2" height="2.2"/></symbol>
 <symbol id="i-khan" viewBox="0 0 24 24"><path d="M4.5 17h15a7.5 4 0 0 1-15 0zM10 21h4"/><path d="M9 17V9M12 17V7.5M15 17V9"/><path d="M12 6c-1.2-1.4.8-2 0-3.5"/></symbol>
 <symbol id="i-laban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m14.6 9.4-1.6 3.6-3.6 1.6 1.6-3.6z" class="ic-fill"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></symbol>
+<symbol id="i-hoptuoi" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></symbol>
+<symbol id="i-nhac" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5h4M12 3v2"/></symbol>
 <symbol id="i-congcu" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
 <symbol id="i-ve" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
 <symbol id="i-them" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" class="ic-fill"/><circle cx="12" cy="12" r="1.4" class="ic-fill"/><circle cx="18" cy="12" r="1.4" class="ic-fill"/></symbol>

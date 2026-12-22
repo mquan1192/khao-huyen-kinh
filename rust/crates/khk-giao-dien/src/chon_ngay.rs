@@ -14,8 +14,8 @@ use std::fmt::Write as _;
 use serde_json::Value;
 
 use crate::dung_chung::{
-    TIEU_DE_THU, dung, ghi_chu_nguon, khung_gio, lien_ket_van_khan, mang, ngay_thang, o_trong_dau,
-    s, so, so_ngay_thang, tach_iso, thu_so,
+    TIEU_DE_THU, dung, ghi_chu_nguon, khung_gio, lien_ket_van_khan, ma_hoa_query, mang, ngay_thang,
+    o_trong_dau, s, so, so_ngay_thang, tach_iso, thu_so,
 };
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
@@ -953,6 +953,15 @@ fn chi_tiet(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, x: &Value) {
                     let href = lien_ket_van_khan(bc, bai, ngay);
                     h.the_chu("a", &[("class", "nut-phu"), ("href", &href)], nut);
                 }
+                let href = bc.lien_ket(&format!(
+                    "nhac-ngay?ngay={ngay}&viec={}",
+                    ma_hoa_query(s(r, "action_vi"))
+                ));
+                h.the_chu(
+                    "a",
+                    &[("class", "nut-phu can-js"), ("href", &href)],
+                    "Nhắc ngày này",
+                );
                 h.the_chu(
                     "button",
                     &[

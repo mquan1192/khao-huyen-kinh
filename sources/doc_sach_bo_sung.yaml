@@ -26,3 +26,4 @@ bo:
   - {han: "陽宅三要", ngay_doc: 2026-12-22, phan: "Quyển 1, 2, 3 và đầu quyển 4 (chép tay từ ảnh bản khắc)", chung: [knowledge/phong_thuy/cua_chu_bep.yaml, "nguon: dttyeu"]}
   - {han: "羅經透解", ngay_doc: 2026-12-22, phan: "Các tờ về địa bàn chính châm và nhân bàn trung châm", chung: [sources/doi_chieu.yaml, "luojing_toujie"]}
   - {han: "周公解夢", ngay_doc: 2026-12-22, phan: "Đọc trọn 27 mục", chung: [knowledge/tap_chiem/giai_mong.yaml, "zhougong_jiemeng"]}
+  - {han: "宿曜經", ngay_doc: 2026-12-22, phan: "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿", chung: [rust/crates/khk-web/src/ghep/hop_tuoi.rs, "宿曜經"]}

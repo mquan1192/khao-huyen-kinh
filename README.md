@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:1e1b4b,55:4c2a85,100:c9a227&amp;height=190&amp;section=header&amp;text=QMystic&amp;fontSize=52&amp;fontColor=ffffff&amp;fontAlignY=36&amp;desc=Kh%E1%BA%A3o%20Huy%E1%BB%81n%20Kinh%20%C2%B7%20Tra%20x%C3%A9t%20%C4%91i%E1%BB%81u%20huy%E1%BB%81n%20di%E1%BB%87u%20theo%20s%C3%A1ch%20x%C6%B0a&amp;descSize=18&amp;descAlignY=58&amp;animation=fadeIn" width="100%" alt="QMystic · Khảo Huyền Kinh · Tra xét điều huyền diệu theo sách xưa" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Be+Vietnam+Pro&amp;weight=600&amp;size=21&amp;pause=1300&amp;color=B8892B&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=113+b%E1%BB%99+c%E1%BB%95+th%C6%B0+%C4%91%C3%A3+%C4%91%E1%BB%8Dc%2C+6%2C2+tri%E1%BB%87u+ch%E1%BB%AF+H%C3%A1n;62.381+c%C3%A2u+tr%C3%ADch%2C+99%2C83%25+kh%E1%BB%9Bp+t%E1%BB%ABng+ch%E1%BB%AF+b%E1%BA%A3n+g%E1%BB%91c;M%E1%BB%97i+ph%C3%A9p+t%C3%ADnh+ghi+r%C3%B5+s%C3%A1ch+n%C3%A0o%2C+quy%E1%BB%83n+n%C3%A0o" alt="112 bộ cổ thư đã đọc; 62.381 câu trích khớp bản gốc; mỗi phép tính ghi rõ sách nào, quyển nào" />
+<img src="https://readme-typing-svg.demolab.com?font=Be+Vietnam+Pro&amp;weight=600&amp;size=21&amp;pause=1300&amp;color=B8892B&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=114+b%E1%BB%99+c%E1%BB%95+th%C6%B0+%C4%91%C3%A3+%C4%91%E1%BB%8Dc%2C+6%2C2+tri%E1%BB%87u+ch%E1%BB%AF+H%C3%A1n;62.381+c%C3%A2u+tr%C3%ADch%2C+99%2C83%25+kh%E1%BB%9Bp+t%E1%BB%ABng+ch%E1%BB%AF+b%E1%BA%A3n+g%E1%BB%91c;M%E1%BB%97i+ph%C3%A9p+t%C3%ADnh+ghi+r%C3%B5+s%C3%A1ch+n%C3%A0o%2C+quy%E1%BB%83n+n%C3%A0o" alt="112 bộ cổ thư đã đọc; 62.381 câu trích khớp bản gốc; mỗi phép tính ghi rõ sách nào, quyển nào" />
 
 **QMystic** (tên cũ Khảo Huyền Kinh, KHK) là web tra cứu Tử Vi, Bát Tự, lịch âm, chọn ngày, phong thủy và văn khấn cho người Việt. Mỗi phép tính lấy từ nguyên văn cổ thư và ghi rõ sách nào, quyển nào. Viết bằng Python, chạy trên máy chủ nhà.
 
@@ -25,9 +25,9 @@
 | 🌌 **Xem lá số** | Nhập ngày giờ sinh một lần, xem cả lá số Tử Vi 12 cung (độ sáng sao, tứ hóa năm sinh và lưu niên, đại hạn), tứ trụ Bát Tự (thập thần, tàng can, đại vận, thần sát), hướng nhà hợp tuổi và Sổ vận mệnh. Mỗi lá số có phần "Cách đọc" và "Đọc theo thứ tự" chỉ từng bước. |
 | 📅 **Lịch và chọn ngày** | Lịch vạn niên dạng tháng: âm lịch, can chi, tiết khí, trực, sao, giờ hoàng đạo, tuổi xung, thần sát của từng ngày. Chọn ngày cho 93 việc (cưới hỏi, làm nhà, khai trương...) theo Khâm Định Hiệp Kỷ Biện Phương Thư. Tiết khí tính từ lịch thiên văn JPL DE440s. |
 | 🧭 **Phong thủy** | Năm bước từ người ở tới kết luận: vòng la bàn 24 sơn, Bát Trạch theo Dương Trạch Thập Thư, phi tinh Huyền Không theo Thẩm Thị Huyền Không Học, thế đất và thế nước, Thước Lỗ Ban, cách sửa khi nhà không hợp hướng. So được 2 đến 3 căn khi đang chọn nhà, có cả nhà đất và chung cư. Không chấm điểm nhà. |
-| ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số cho việc đang hỏi; mục Công cụ khác có Lục Hào, Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
+| ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi, bàn Lục Nhâm có sáu bước đọc kèm câu sách; mục Công cụ khác có Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, từ Tết, giỗ tới nhập trạch, khai trương; tự điền ngày âm và can chi, tải ra file .md hoặc in. |
-| 📖 **Tra nghĩa tại chỗ** | Từ điển 513 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
+| 📖 **Tra nghĩa tại chỗ** | Từ điển 518 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
 | 🔍 **Rõ nguồn** | 56 điểm tính đã đối chiếu nhiều sách; chỗ sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào, vì sao. Trang chỉ lập bảng và giải nghĩa, không phán tương lai. |
 | 📱 **Dễ dùng** | Chạy tốt trên điện thoại; nút riêng cho Sáng, Tối, Tự động và ba cỡ chữ. Ngày sinh chỉ nhớ trên máy người dùng, máy chủ không ghi lại. Kết quả xuất được ra Markdown kèm hình Mermaid. |
 
@@ -43,7 +43,7 @@
 <td width="50%"><img src="docs/anh/phong-thuy.jpg" alt="Phong thủy: la bàn 24 sơn và kết luận"><br><sub><b>Phong thủy</b>: kéo la bàn theo độ đo được, thẻ Kết luận tóm tắt căn nhà theo từng sách.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/anh/ve-khk.jpg" alt="Trang Về KHK: số sách đã đọc và thư tịch"><br><sub><b>Về KHK</b>: số sách đã đọc, nguyên tắc làm việc, thư tịch 149 bộ có trạng thái từng bộ.</sub></td>
+<td width="50%"><img src="docs/anh/ve-khk.jpg" alt="Trang Về KHK: số sách đã đọc và thư tịch"><br><sub><b>Về KHK</b>: số sách đã đọc, nguyên tắc làm việc, thư tịch 150 bộ có trạng thái từng bộ.</sub></td>
 <td width="50%" align="center"><img src="docs/anh/dien-thoai.jpg" alt="Trang chủ, lá số và lịch trên điện thoại"><br><sub><b>Trên điện thoại</b>: thanh lối tắt ở đáy màn hình, chữ to, chạm là ra nghĩa.</sub></td>
 </tr>
 </table>
@@ -52,9 +52,9 @@
 
 | Thư tịch | Đã đọc | Chữ Hán đã đọc | Câu trích nguyên văn | Điểm đối chiếu |
 |:---:|:---:|:---:|:---:|:---:|
-| **149 bộ** | **113 bộ** (80 đọc hết, 33 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **56** |
+| **150 bộ** | **114 bộ** (80 đọc hết, 34 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **56** |
 
-Kèm theo: 165 thẻ lời sách có bản dịch Việt, 513 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
+Kèm theo: 165 thẻ lời sách có bản dịch Việt, 518 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
 
 > [!NOTE]
 > Khảo Huyền Kinh là công cụ tra cứu cá nhân, chỉ để tham khảo. Trang kể lại điều sách cổ viết, không thay cho lời khuyên chuyên môn về sức khỏe, pháp lý, tài chính hay kết cấu nhà.

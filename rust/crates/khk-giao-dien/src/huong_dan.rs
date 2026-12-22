@@ -27,6 +27,16 @@ pub(crate) const MAI_HOA: Huong = (
     ],
 );
 
+pub(crate) const LUC_NHAM: Huong = (
+    "Cách dùng",
+    &[
+        "Lục Nhâm xem một việc từ ngày giờ lúc hỏi. Không cần gieo xu hay chọn số.",
+        "Gõ việc muốn xem. Ô Lúc hỏi đã điền sẵn giờ hiện tại, bấm Tính.",
+        "Kết quả có bàn 12 cung và sáu bước đọc. Bước nào cũng kèm câu sách để đối chiếu.",
+        "Trang ghi lại điều sách nói về bàn này, không nói việc thành hay hỏng.",
+    ],
+);
+
 pub(crate) const TAM_THUC: Huong = (
     "Cách dùng",
     &[
