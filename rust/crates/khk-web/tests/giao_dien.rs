@@ -146,6 +146,12 @@ async fn du_trang_moi() {
         );
         let html = String::from_utf8(than).expect("UTF-8");
         khong_noi_tuyen(&html, duong_dan);
+        // Kinh luân ở mọi trang: đúng hai canvas trang trí.
+        assert_eq!(
+            html.matches("<canvas class=\"kinh-luan ").count(),
+            2,
+            "{duong_dan}"
+        );
         for muc in [
             "Trang chủ",
             "Lá số",

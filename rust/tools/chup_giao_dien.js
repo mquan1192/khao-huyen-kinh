@@ -68,6 +68,7 @@ async function main() {
     for (const [w, h] of CO) {
       for (const nen of NEN) {
         const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: nen, locale: "vi-VN" });
+        await ctx.addInitScript((t) => { try { localStorage.setItem("qm-theme", t); } catch {} }, nen); // "Tự động" theo giờ mặt trời nên phải đặt thẳng
         for (const [ten, duong] of MAN) {
           const page = await ctx.newPage();
           const ghi = (kieu, s) => loi.push(`${ten} ${w} ${nen} ${kieu}: ${s}`);

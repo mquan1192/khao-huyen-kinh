@@ -188,3 +188,10 @@ main{padding:10px 16px 128px;max-width:1240px;margin:0 auto}
 :root:not([data-mode=dark]) .cuc-quang i{opacity:.42}
 @media (forced-colors:active){#troi,.cuc-quang{display:none}.seg button[aria-pressed=true],.chip[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-contrast:more){:root{--mu:var(--tx)}.term{text-decoration-style:solid}}
+/* Kinh luân nét vàng mờ ở hai mép (kinh-luan.js), sau nội dung, không nhận chạm. --kl-le: lề trống mỗi bên của khung 1240 px. */
+:root{--kl-w:clamp(124px,calc(50vw - 610px),180px);--kl-mo:.42;--kl-le:calc(50vw - 588px);--kl-x:max(calc(34px - var(--kl-w)),min(calc(var(--kl-le) - var(--kl-w)),calc((var(--kl-le) - var(--kl-w))*.5)))}
+:root[data-mode=dark]{--kl-mo:.44}
+.kinh-luan{position:fixed;top:0;height:100%;width:var(--kl-w);z-index:0;pointer-events:none;color:var(--gold);opacity:var(--kl-mo);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+.kl-t{left:var(--kl-x)}.kl-p{right:var(--kl-x)}
+@media (max-width:1023px){:root{--kl-w:116px;--kl-x:-76px;--kl-mo:.24}:root[data-mode=dark]{--kl-mo:.28}.kl-t{display:none}}
+@media (forced-colors:active),(prefers-contrast:more),print{.kinh-luan{display:none}}

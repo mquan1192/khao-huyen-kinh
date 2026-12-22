@@ -70,6 +70,7 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 - Icon là icon nét dễ hiểu (sprite SVG như D2: lá số 12 ô, lịch có ngôi sao, tờ lịch, đồng xu, nén nhang, la bàn, sách, lưới, chữ i). Không dùng chữ Hán làm icon. Chữ Hán của mục (命, 擇, 曆, 卦, 祝, 羅) chỉ hiện ở góc ô khi rê chuột, đưa tiêu điểm hoặc giữ tay.
 - Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
 - Trời sao (`sky.js`): canvas cố định dưới cực quang, có Bắc Đẩu và Nam Đẩu, đứng yên. Bấm chuột hoặc chạm không sinh vòng sáng, không làm sao và chòm sao sáng lên (anh Quân bỏ hiệu ứng này ngày 22/12/2026).
+- Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026 cho mọi trang): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột, đậm khoảng 43%; dưới 1024 px chỉ ló một cột ở mép phải, đậm khoảng 26%. Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
 - Không có vùng sáng theo con trỏ (anh Quân bỏ ngày 22/12/2026).
 - Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng giữ kính trong. `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
@@ -87,7 +88,7 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 | CSS tải lúc mở một trang (gzip) | ≤ 40 KB |
 | HTML một trang (gzip) | ≤ 60 KB |
 | Lớp kính trên một màn | ≤ 3 |
-| Hiệu ứng lặp vô hạn khi không chạm | 0, trừ huy hiệu trang chủ (mục 4) |
+| Hiệu ứng lặp vô hạn khi không chạm | 0, trừ huy hiệu trang chủ và kinh luân (mục 4) |
 | LCP, 4G mô phỏng, 390 px | < 1 giây |
 | Tương phản chữ (WCAG 2.2 AA) | ≥ 4,5:1 chữ thường, ≥ 3:1 chữ lớn |
 

@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `568e37453738` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `5509ddc0b322` · State: current
 
 ## README (`README.md`)
 
@@ -107,15 +107,15 @@
 - 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
 - 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:40`)
 - 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:67`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:82`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:97`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:105`)
-- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:118`)
-- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:128`)
-- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:138`)
-- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:148`)
-- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:156`)
-- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:165`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:83`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:98`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:106`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:119`)
+- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:129`)
+- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:139`)
+- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:149`)
+- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:157`)
+- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:166`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 
