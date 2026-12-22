@@ -47,6 +47,7 @@ Cấu hình, danh sách endpoint và các lớp phòng vệ: `web/README.md`.
 - `tri-thuc/phong_thuy/`: 24 sơn, Tam nguyên cửu vận, Bát Trạch, phi tinh Huyền Không theo Thẩm Thị Huyền Không Học, thế đất, thế nước, Thước Lỗ Ban, cách cải tạo. Không chấm nhà, không chấm huyệt; trấn yểm và khai mở long mạch ghi riêng là truyền thuyết, chưa có sách.
 - `tri-thuc/luc_hao/`, `luc_nham/`, `tap_chiem/`, `tuong_phap/`: bộ mẫu và lời sách của Lục Hào, Đại Lục Nhâm, giải mộng, điềm lạ, Tiểu Lục Nhâm; bản đồ khuôn mặt.
 - `tu-dien/`: từ điển và bảng chữ Hán của trang.
+- `ngon-ngu/`: bảng dịch tiếng Anh, tiếng Nhật của giao diện, kết quả và từ điển.
 - `nguyen-van/`, `thien-van/`: nguyên văn cổ thư đã tải và bảng thiên văn, kèm nguồn gốc.
 
 Sửa YAML xong, chạy trong `rust/`: `cargo run -q -p khk-cong-cu -- sinh` (ghi lại dữ liệu nhúng, `docs/DOI_CHIEU_SACH.md` và trang KB) rồi `cargo run -q -p khk-cong-cu -- kiem`. `… -- truc-tuyen` tải lại Wikisource để so từng câu trích.

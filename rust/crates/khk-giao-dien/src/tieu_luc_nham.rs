@@ -48,7 +48,7 @@ pub fn ket_qua(r: &KetQua<'_>) -> String {
     h.the("div", &[("class", "kq"), ("data-kq", "bam-nhanh")], |h| {
         h.the("section", &[("class", "wg bn-dau"), ("data-muc", lop)], |h| {
             if !r.viec.is_empty() {
-                h.the_chu("p", &[("class", "mu")], r.viec);
+                h.the_chu("p", &[("class", "mu"), ("translate", "no")], r.viec);
             }
             h.the("h2", &[], |h| {
                 h.chu(s(c, "vi"));

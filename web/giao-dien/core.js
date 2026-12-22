@@ -59,6 +59,17 @@
   $$("[data-set-fs]").forEach((b) => b.addEventListener("click", () => { setFs(b.dataset.setFs); store.set("qm-fs", b.dataset.setFs); }));
   setFs(root.dataset.fs || "m");
 
+  // ---- Ngôn ngữ: máy chủ dịch trang theo cookie qm_lang, nên chọn xong thì tải lại trang ----
+  $$("[data-set-lang]").forEach((b) => {
+    const v = b.dataset.setLang;
+    b.setAttribute("aria-pressed", String(v === root.lang));
+    b.addEventListener("click", () => {
+      if (v === root.lang) return;
+      document.cookie = `qm_lang=${v}; Path=${root.dataset.goc || "/"}; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+      location.reload();
+    });
+  });
+
   // ---- Giải nghĩa khi chạm: dữ liệu JSON tải ở lần chạm đầu ----
   const cache = {};
   function load(attr) {

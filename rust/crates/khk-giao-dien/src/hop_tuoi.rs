@@ -169,7 +169,14 @@ fn nhan(muc: &str) -> &'static str {
 
 fn the_nguoi(h: &mut Html, n: &Value) {
     h.the("div", &[("class", "ht-ng")], |h| {
-        h.the_chu("h2", &[], s(n, "ten"));
+        let ten = s(n, "ten");
+        // Tên người xem gõ thì giữ nguyên ở bản tiếng Anh, tiếng Nhật.
+        let tt: &[ThuocTinh<'_>] = if ten.starts_with("Người thứ ") {
+            &[]
+        } else {
+            &[("translate", "no")]
+        };
+        h.the_chu("h2", tt, ten);
         h.the("p", &[("class", "ht-tuoi")], |h| {
             h.the_chu("b", &[], s(n, "can_chi_vi"));
             h.chu(" ");

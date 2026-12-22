@@ -392,6 +392,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "khk-ngon-ngu"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "khk-tam-thuc"
 version = "0.1.0"
 dependencies = [
@@ -450,6 +457,7 @@ dependencies = [
  "khk-dich",
  "khk-giao-dien",
  "khk-lich",
+ "khk-ngon-ngu",
  "khk-tam-thuc",
  "khk-tri-thuc",
  "serde_json",

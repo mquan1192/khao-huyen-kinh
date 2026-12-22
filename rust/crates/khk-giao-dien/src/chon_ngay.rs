@@ -17,7 +17,7 @@ use crate::dung_chung::{
     TIEU_DE_THU, dung, ghi_chu_nguon, khung_gio, lien_ket_van_khan, ma_hoa_query, mang, ngay_thang,
     o_trong_dau, s, so, so_ngay_thang, tach_iso, thu_so,
 };
-use crate::html::Html;
+use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 
 /// Dữ liệu của biểu mẫu.
@@ -473,10 +473,17 @@ fn tom_tat_the(h: &mut Html, r: &Value, nam: i64) {
                 for p in mang(r, "people") {
                     h.the("li", &[], |h| {
                         let vai = s(p, "role_vi");
-                        if !vai.is_empty() && vai != s(p, "name") {
+                        let ten_rieng = !vai.is_empty() && vai != s(p, "name");
+                        if ten_rieng {
                             h.the_chu("small", &[], vai);
                         }
-                        h.the_chu("b", &[], s(p, "name"));
+                        // Tên người xem gõ thì giữ nguyên ở bản tiếng Anh, tiếng Nhật.
+                        let tt: &[ThuocTinh<'_>] = if ten_rieng {
+                            &[("translate", "no")]
+                        } else {
+                            &[]
+                        };
+                        h.the_chu("b", tt, s(p, "name"));
                         h.chu(&format!(" · {}", s(p, "year_ganzhi_vi")));
                     });
                 }

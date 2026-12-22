@@ -20,6 +20,7 @@ khk-bat-tu.workspace = true
 khk-tam-thuc.workspace = true
 khk-tri-thuc.workspace = true
 khk-giao-dien.workspace = true
+khk-ngon-ngu.workspace = true
 axum.workspace = true
 tokio.workspace = true
 serde_json.workspace = true

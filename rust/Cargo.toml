@@ -2,7 +2,7 @@
 # Kết quả mỗi môn được giữ bằng bộ ca mẫu đã khớp bản Python (tests/mau, `doi_chieu_mau.rs`).
 [workspace]
 resolver = "3"
-members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-van-menh", "crates/khk-tri-thuc", "crates/khk-trach-nhat", "crates/khk-web", "crates/khk-giao-dien", "crates/khk-cong-cu"]
+members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-van-menh", "crates/khk-tri-thuc", "crates/khk-trach-nhat", "crates/khk-web", "crates/khk-giao-dien", "crates/khk-ngon-ngu", "crates/khk-cong-cu"]
 
 [workspace.package]
 version = "0.1.0"
@@ -31,6 +31,7 @@ khk-tri-thuc = { path = "crates/khk-tri-thuc" }
 khk-trach-nhat = { path = "crates/khk-trach-nhat" }
 khk-cli = { path = "crates/khk-cli" }
 khk-giao-dien = { path = "crates/khk-giao-dien" }
+khk-ngon-ngu = { path = "crates/khk-ngon-ngu" }
 # Đọc YAML trong khk-cong-cu (chỉ công cụ của repo, không vào khk và khk-web); qhome-network đang dùng.
 serde_yaml_ng = "0.10.0"
 # Máy chủ web (khk-web): cùng bản và bộ tính năng với qdash (Cargo.toml của qdash, commit 1b1e819).
