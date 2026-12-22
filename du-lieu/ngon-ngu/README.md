@@ -37,4 +37,4 @@ Thêm giao diện mới thì thêm dòng dịch trong cùng PR. Soát câu còn 
 cargo run -q -p khk-ngon-ngu --example thieu -- en cau <tệp hoặc thư mục .html>
 ```
 
-Test `khk-web/tests/ngon_ngu.rs` đỏ khi trang chính còn câu chưa dịch. Phần chưa dịch theo quyết định ngày 22/12/2026: bài văn khấn, thẻ cổ thư và lời sách trích, giải mộng, thư mục sách.
+Test `khk-web/tests/ngon_ngu.rs` (chạy với `--features test-hooks`) đỏ khi trang chính còn câu chưa dịch. Trang chủ đổi theo canh giờ nên được soát bằng đồng hồ thử, đủ mọi quẻ giờ. Phần chưa dịch theo quyết định ngày 22/12/2026: bài văn khấn, thẻ cổ thư và lời sách trích, giải mộng, thư mục sách.
