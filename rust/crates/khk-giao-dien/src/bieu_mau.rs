@@ -379,11 +379,7 @@ pub fn viet_hoa(s: &str) -> String {
 pub(crate) fn kq_cho(h: &mut Html, ma_icon: &str) {
     h.the("div", &[("class", "wg kq-cho")], |h| {
         crate::khung::bieu_tuong(h, ma_icon);
-        h.the_chu(
-            "p",
-            &[("class", "mu")],
-            "Kết quả hiện ở đây sau khi bấm Tính.",
-        );
+        h.the_chu("p", &[("class", "mu")], "Kết quả hiện ở đây.");
     });
 }
 

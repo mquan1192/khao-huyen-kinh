@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `568e37453738` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `1987c02b8835` · State: current
 
 ## README (`README.md`)
 
@@ -29,14 +29,14 @@
 - Chọn ngày (`docs/DOI_CHIEU_SACH.md:511`)
 - Kỳ Môn (`docs/DOI_CHIEU_SACH.md:630`)
 - Lục Nhâm (`docs/DOI_CHIEU_SACH.md:784`)
-- Thái Ất (`docs/DOI_CHIEU_SACH.md:884`)
-- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:928`)
-- Hướng nhà (`docs/DOI_CHIEU_SACH.md:964`)
-- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1052`)
-- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1098`)
-- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1105`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1111`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1124`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:888`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:932`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:968`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1056`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1102`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1110`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1116`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1129`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 
@@ -105,17 +105,19 @@
 
 - 1. Mục tiêu và phạm vi (`docs/rust/GIAO_DIEN.md:7`)
 - 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
-- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:40`)
-- 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:67`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:82`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:97`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:105`)
-- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:118`)
-- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:128`)
-- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:138`)
-- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:148`)
-- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:156`)
-- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:165`)
+- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:42`)
+- 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:69`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:84`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:99`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:107`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:120`)
+- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:130`)
+- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:140`)
+- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:150`)
+- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:158`)
+- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:167`)
+- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:183`)
+- 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:193`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

@@ -31,6 +31,7 @@ Test: 11 hàm `test_` trong `skills/khk-trach-nhat/`.
 | Khâm Định Hiệp Kỷ Biện Phương Thư | 欽定協紀辨方書 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Khâm Định Tinh Lịch Khảo Nguyên | 欽定星曆考原 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Ngọc Hạp Ký | 玉匣記 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Tú Diệu Kinh | 宿曜經 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Tuyển Trạch Kỷ Yếu (Triều Tiên) | 選擇紀要 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Tuyển Trạch Yếu Lược (Triều Tiên) | 選擇要略 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Đổng Công Tuyển Trạch Nhật Yếu Lãm | 董公選擇日要覽 | PUBLIC_TRANSCRIPTION_LOCATED |

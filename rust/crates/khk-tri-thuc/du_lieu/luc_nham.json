@@ -1,0 +1,1486 @@
+{
+ "thien_tuong": {
+  "version": 1,
+  "trang": "六壬大全/2",
+  "nguyen_tac": [
+   {
+    "han_van": "凡壬课吉凶系于天将，五行虽各有所属，而用者专取天盘乘神决之。",
+    "dich": "Tốt xấu của khóa nằm ở thiên tướng. Mỗi tướng có hành riêng, nhưng khi dùng thì lấy hành của thần mà tướng cưỡi trên thiên bàn."
+   },
+   {
+    "han_van": "生日为吉，虽凶将亦为吉，克日为凶，虽吉将亦为凶，紧要不离“生”、“克”二字。",
+    "dich": "Sinh cho can ngày là tốt, dù là tướng xấu; khắc can ngày là xấu, dù là tướng tốt. Cốt yếu ở hai chữ sinh và khắc."
+   },
+   {
+    "han_van": "吉将喜生扶，忌克制；凶将反此。",
+    "dich": "Tướng tốt cần được sinh trợ, kỵ bị khắc; tướng xấu thì ngược lại."
+   }
+  ],
+  "tuong": [
+   {
+    "chu": "貴",
+    "ten": "Quý Nhân",
+    "han": "天乙貴人",
+    "goc": "Kỷ Sửu Thổ",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "贵人专主钱财、喜庆、诏命之事，君子拜命迁官，小人田宅财物。",
+     "dich": "Chủ tiền tài, việc vui, lệnh bổ nhiệm. Người làm quan thì được phong, thăng chức; người thường thì có nhà đất, của cải."
+    },
+    "phu": "天乙居中，后六前五。在子也解息，必嘱事于仆童。在丑也升堂，宜投书于公府。",
+    "cung": {
+     "子": "Nghỉ ngơi, việc phải nhờ người dưới chuyển lời",
+     "丑": "Lên công đường, hợp nộp đơn, gửi thư đến cửa quan",
+     "寅": "Ngồi bên bàn, đến nhà gặp được",
+     "卯": "Lên xe, trình bày việc ở ngoài đường; người ở ghế chức vụ khó tiến thêm",
+     "辰": "Vào ngục, trong lòng giận; gặp quý nhân không lợi",
+     "巳": "Được sinh, trên dưới vui; lợi việc thăng tiến",
+     "午": "Được sinh, trên dưới vui; lợi việc thăng tiến",
+     "未": "Dự tiệc, có ăn uống, lợi nhỏ",
+     "申": "Đang đi đường, hợp việc đi cầu cạnh",
+     "酉": "Vào phòng riêng, không yên; việc cách trở",
+     "戌": "Vào ngục, trong lòng giận; gặp quý nhân không lợi",
+     "亥": "Về cung nghỉ, còn gọi là lên cửa trời; lợi việc tiến thủ"
+    }
+   },
+   {
+    "chu": "蛇",
+    "ten": "Đằng Xà",
+    "han": "螣蛇",
+    "goc": "Đinh Tỵ Hỏa",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "蛇主文字、虚誉、公信、小财、水火之交，其戾主火烛、惊恐、怪梦、火光、釡鸣、官司、口舌、血光事",
+     "dich": "Mặt tốt: giấy tờ, tiếng khen hão, tin công, của nhỏ. Mặt xấu: lửa, sợ hãi, mộng lạ, kiện tụng, cãi vã, chuyện máu me."
+    },
+    "phu": "坠水兮在子，从心无患。卯当门，申衔劔，总是成灾；戌入塜，辰乘龙，并云释难。",
+    "cung": {
+     "子": "Rơi xuống nước, tai họa không thành",
+     "丑": "Cuộn mình ẩn vào hang, lo rồi tự tan",
+     "寅": "Mọc sừng, đang vượng thì lợi việc tiến lên",
+     "卯": "Chắn cửa, trong nhà không yên, hại người",
+     "辰": "Cưỡi rồng, chuyện xấu tiêu",
+     "巳": "Bay lên không, lợi việc tiến lên",
+     "午": "Cưỡi sương mù, lợi việc tiến lên",
+     "未": "Vào rừng, đề phòng kiện cáo, cãi vã",
+     "申": "Ngậm gươm, thành tai họa",
+     "酉": "Nhe răng, người nữ ốm đau, cãi vã, chuyện lạ",
+     "戌": "Vào mộ, lo âu tan",
+     "亥": "Nhắm mắt, không hại được người"
+    }
+   },
+   {
+    "chu": "雀",
+    "ten": "Chu Tước",
+    "han": "朱雀",
+    "goc": "Bính Ngọ Hỏa",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "雀吉，得地主文章、印信、勑命、服色、王庭事；失地则凶，主火烛、焚煌、口舌、生病、公讼、文字、财物、损失马畜、灾伤等事。",
+     "dich": "Đúng chỗ thì chủ văn chương, ấn tín, lệnh bổ nhiệm. Sai chỗ thì chủ lửa, cãi vã, ốm đau, kiện tụng, mất của, mất gia súc."
+    },
+    "phu": "朱雀南方，文书可防。损翼在子，自伤灾难；掩目在丑，用静得昌。",
+    "cung": {
+     "子": "Gãy cánh, tự mình chịu hại",
+     "丑": "Che mắt, giữ yên thì tốt",
+     "寅": "Làm tổ, giấy tờ chậm; có thuyết là tin xa tới",
+     "卯": "Đậu rừng, giấy tờ nằm yên, có ý oán",
+     "辰": "Mắc lưới, giấy tờ thất lạc",
+     "巳": "Bay lượn ban ngày, có thư tin tới",
+     "午": "Ngậm lệnh bài, dính kiện tụng",
+     "未": "Tới mộ, chuyện buồn",
+     "申": "Mài mỏ, chuyện lạ, tin đang trên đường",
+     "酉": "Kêu đêm, dính việc quan, cãi vã, ốm đau",
+     "戌": "Mắc lưới, giấy tờ thất lạc",
+     "亥": "Xuống nước, nên giữ yên, không nên dâng kế, nộp bài"
+    }
+   },
+   {
+    "chu": "合",
+    "ten": "Lục Hợp",
+    "han": "六合",
+    "goc": "Ất Mão Mộc",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "六合主婚姻、喜庆、信息、求望、交易、胎产、媒妁、牙保、阴私、财物、交契、木植、舟车之象。",
+     "dich": "Chủ cưới hỏi, việc vui, tin tức, cầu xin, mua bán, sinh nở, mai mối, bảo lãnh, chuyện kín, tiền của, giao kèo, cây gỗ, xe thuyền."
+    },
+    "phu": "六合之神，婚姻嘉会。在亥为待命平和，在巳则不谐惊悖。",
+    "cung": {
+     "子": "Trở mặt, trong ơn có oán, vợ chồng không hòa",
+     "丑": "Trang điểm, cưới hỏi sắp thành",
+     "寅": "Lên xe, mọi việc thông, cưới hỏi tốt",
+     "卯": "Vào nhà, cưới hỏi thuận",
+     "辰": "Trái lễ, cưới hỏi sinh kiện",
+     "巳": "Không hòa, có điều kinh sợ",
+     "午": "Lên nhà trên, cưới hỏi thuận",
+     "未": "Nhận sính lễ, cưới hỏi sắp thành",
+     "申": "Kết tóc, có mai mối mà thành",
+     "酉": "Lẻn đi, chuyện không rõ ràng",
+     "戌": "Quên thẹn, cưới hỏi sinh kiện",
+     "亥": "Chờ lệnh, yên hòa, cưới hỏi tốt"
+    }
+   },
+   {
+    "chu": "勾",
+    "ten": "Câu Trần",
+    "han": "勾陳",
+    "goc": "Mậu Thìn Thổ",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "勾陈主兵戈、官讼、公事、印信、虎符、留连、皮革，或争田宅、土舎、财帛。占望信息，财帛出行，俱主留滞。",
+     "dich": "Chủ binh khí, kiện tụng, việc công, ấn tín, tranh nhà đất, tiền của. Hỏi tin tức, tiền bạc, đi xa thì đều chậm."
+    },
+    "phu": "或逢勾陈发用，斗讼争官。吏过受钺，暗遭辱害。",
+    "cung": {
+     "子": "Vào nhà tối, bị hại ngầm",
+     "丑": "Nhận rìu, bị làm nhục",
+     "寅": "Bị giam, nên dâng thư trình bày",
+     "卯": "Đứng ở cửa, trong nhà không yên",
+     "辰": "Lên công đường, dính tới quan lại nhà ngục",
+     "巳": "Nâng ấn, có đổi chức, thăng chức",
+     "午": "Trở mặt, bị người khác làm lụy",
+     "未": "Vào trạm, kiện cáo dây dưa",
+     "申": "Ra cửa, việc lật đi lật lại, có thay đổi",
+     "酉": "Bị gươm, bị trách phạt",
+     "戌": "Xuống ngục, kiện cáo dây dưa",
+     "亥": "Vén áo, việc lật đi lật lại, có thay đổi"
+    }
+   },
+   {
+    "chu": "龍",
+    "ten": "Thanh Long",
+    "han": "青龍",
+    "goc": "Giáp Dần Mộc",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "青龙主文字、财帛、舟车、林木、衣服、书契、官府、升迁、僧道、髙人、婚姻、喜庆、媒妁、胎产、宴会、果药之属。",
+     "dich": "Chủ giấy tờ, tiền của, xe thuyền, cây gỗ, áo quần, khế ước, việc quan, thăng chức, cưới hỏi, việc vui, sinh nở, tiệc tùng."
+    },
+    "phu": "午焚身，辰掩目，縁财有不测之忧；子入海，亥逰江，因动有非常之庆。",
+    "cung": {
+     "子": "Vào biển, nhờ đi lại, hoạt động mà có việc vui lớn",
+     "丑": "Cuộn trong bùn, việc tính chưa thành",
+     "寅": "Cưỡi mây, lợi kinh doanh, tiến tới",
+     "卯": "Đuổi sấm, lợi kinh doanh, có tiền của",
+     "辰": "Che mắt, vì tiền mà có điều lo bất ngờ",
+     "巳": "Bay trên trời, người có chức hợp hành động",
+     "午": "Cháy mình, vì tiền mà có điều lo bất ngờ",
+     "未": "Mất vảy, nên ở yên, động thì xấu",
+     "申": "Gãy sừng, nên ở yên, động thì xấu",
+     "酉": "Nằm trên cạn, nên lui về giữ",
+     "戌": "Người dưới tranh của",
+     "亥": "Dạo sông, nhờ đi lại, hoạt động mà có việc vui lớn"
+    }
+   },
+   {
+    "chu": "空",
+    "ten": "Thiên Không",
+    "han": "天空",
+    "goc": "Mậu Tuất Thổ",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "天空主奴婢、公吏、市井、小人、财帛、言约、私契，其戾主奴婢、口舌、脱空、不实、虚伪、巧诈、是非、毁败之事",
+     "dich": "Chủ người giúp việc, nha lại, người chợ búa, tiền của, lời hứa, giấy viết tay. Mặt xấu: chuyện không có thật, dối trá, thị phi, hỏng việc."
+    },
+    "phu": "天空司直，欺情诈弊。伏室在子，患生于妇女；居家在戌，事因于奴婢。",
+    "cung": {
+     "子": "Nấp trong phòng, rắc rối từ phụ nữ",
+     "丑": "Đứng hầu, mạo lời người trên",
+     "寅": "Bị kìm lại, rồi phải trái cũng rõ",
+     "卯": "Bị khinh lấn, có kẻ hung hăng ép",
+     "辰": "Dữ, có kẻ hung hăng ép",
+     "巳": "Chịu nhục, rồi phải trái cũng rõ",
+     "午": "Biết chữ, thật giả khó phân",
+     "未": "Tiến lên, có lợi về tiền hàng",
+     "申": "Khua lưỡi, thật giả khó phân",
+     "酉": "Nói khéo, mắc mưu kẻ gian",
+     "戌": "Ở nhà mình, việc do người giúp việc mà ra",
+     "亥": "Nói vu, mắc mưu kẻ gian"
+    }
+   },
+   {
+    "chu": "虎",
+    "ten": "Bạch Hổ",
+    "han": "白虎",
+    "goc": "Canh Thân Kim",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "白虎主道路、信息、兵戈、动众、威权、财帛、犬马、金银、寳物，其戾主孝服、哭泣、死丧、疾病、怪异、凶恶、杀伐、灾害",
+     "dich": "Chủ đường đi, tin tức, binh khí, huy động nhiều người, uy quyền, tiền của, vàng bạc. Mặt xấu: tang tóc, ốm đau, hung dữ, tai họa."
+    },
+    "phu": "白虎道路，官灾疾病。溺水亥子，望音书不至；焚身巳午，虽灾祸反昌。",
+    "cung": {
+     "子": "Chìm nước, chờ tin không tới",
+     "丑": "Nằm ngoài đồng, mất trâu bò",
+     "寅": "Lên núi, nắm quyền lớn",
+     "卯": "Đứng ở cửa, hại người trong nhà",
+     "辰": "Cắn người, không thấy điều lành",
+     "巳": "Cháy mình, tai họa hóa ra tốt",
+     "午": "Cháy mình, tai họa hóa ra tốt",
+     "未": "Nằm ngoài đồng, mất trâu bò",
+     "申": "Ngậm công văn, sắp có tin vui",
+     "酉": "Đứng ở cửa, hại người trong nhà",
+     "戌": "Sa hố, thoát nạn gông cùm",
+     "亥": "Chìm nước, chờ tin không tới"
+    }
+   },
+   {
+    "chu": "常",
+    "ten": "Thái Thường",
+    "han": "太常",
+    "goc": "Kỷ Mùi Thổ",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "太常主文章、印绶、公裳、服饰、信息、交关、酒食、宴乐、绢帛、田地、五榖之属。",
+     "dich": "Chủ văn chương, ấn và dây ấn, áo mũ, tin tức, giao dịch, ăn uống, tiệc vui, vải lụa, ruộng đất, thóc lúa."
+    },
+    "phu": "太常筵宴，酒食相奉。遭枷在子，必值决罚；侧目在寅，须遭佞谗。",
+    "cung": {
+     "子": "Đeo gông, vì ăn uống mà bị phạt",
+     "丑": "Nhận tước, thăng chức",
+     "寅": "Bị lườm, có kẻ gièm pha",
+     "卯": "Rơi mũ, mất của",
+     "辰": "Đeo ấn, lại được thăng",
+     "巳": "Đúc ấn, được triệu vời, có việc vui",
+     "午": "Lên xe, được đổi chức",
+     "未": "Nâng chén, được triệu vời, có việc vui",
+     "申": "Ngậm chén, thăng chức",
+     "酉": "Lập giấy tờ, trước thuận sau phòng tranh chấp",
+     "戌": "Trái lệnh, trên dưới sinh kiện",
+     "亥": "Nhận chiếu, người trên quý mà phải ngừa kẻ dưới ghét"
+    }
+   },
+   {
+    "chu": "玄",
+    "ten": "Huyền Vũ",
+    "han": "玄武",
+    "goc": "Quý Hợi Thủy",
+    "tinh": "xau",
+    "chu_viec": {
+     "han_van": "玄武主聪明多智、文章巧伎、求望财物、干谒贵人。其戾主失脱、盗贼、奸诈、小人、女子、阴私、不明、走失、疾病、鬼魅、梦想、离别等事。",
+     "dich": "Chủ thông minh nhiều mưu, tài khéo, cầu của, gặp quý nhân. Mặt xấu: mất của, trộm cướp, gian dối, chuyện mờ ám, người bỏ đi, ốm đau, ly biệt."
+    },
+    "phu": "元武遗阴贼走失。散发在子，有捕盗之心。升堂在丑，有干求之意。",
+    "cung": {
+     "子": "Xõa tóc, có ý đi bắt trộm",
+     "丑": "Lên công đường, có ý cầu cạnh",
+     "寅": "Vào rừng, khó tìm",
+     "卯": "Nhòm cửa, nhà có trộm",
+     "辰": "Lạc đường, tự bị kìm lại",
+     "巳": "Ngoảnh lại, sợ hão",
+     "午": "Chặn đường, định hại người mà mình bị thương",
+     "未": "Không phòng bị, hỏng ở chỗ ăn uống",
+     "申": "Gãy chân, mất thế, bắt được",
+     "酉": "Rút gươm, định hại người mà mình bị thương",
+     "戌": "Bị giam, mất thế, bắt được",
+     "亥": "Ẩn kín ở nơi sâu"
+    }
+   },
+   {
+    "chu": "陰",
+    "ten": "Thái Âm",
+    "han": "太陰",
+    "goc": "Tân Dậu Kim",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "太阴主妇女、才帛、金银、钱物、阴私、喜庆、婚姻。其戾为阴私损失、谋事迟滞未成、逺信未至、病疾未痊。",
+     "dich": "Chủ phụ nữ, vải lụa, vàng bạc, tiền của, chuyện kín, việc vui, cưới hỏi. Mặt xấu: mất mát ngầm, việc chậm, tin xa chưa tới, bệnh chưa khỏi."
+    },
+    "phu": "太阴所为蔽匿，其来祸福不寜。垂帘在子，则妾妇相侮；守局在丑，则尊卑相蒙。",
+    "cung": {
+     "子": "Buông rèm, phụ nữ trong nhà lấn nhau",
+     "丑": "Giữ cục, trên dưới che giấu nhau",
+     "寅": "Trượt chân, giấy tờ, tiền của động ngầm",
+     "卯": "Đi kín, hợp người giữ lẽ ngay",
+     "辰": "Bị cuốn vào tranh chấp, kiện tụng",
+     "巳": "Nằm gối, lo cãi vã, trộm cắp",
+     "午": "Bỏ khăn, giấy tờ, tiền của động ngầm",
+     "未": "Đọc sách, hợp người giữ lẽ ngay",
+     "申": "Cầm quyền, hợp người giữ lẽ ngay",
+     "酉": "Đóng cửa, hợp người giữ lẽ ngay",
+     "戌": "Bị dòm ngó, đề phòng gièm pha",
+     "亥": "Để trần, lo cãi vã, trộm cắp"
+    }
+   },
+   {
+    "chu": "后",
+    "ten": "Thiên Hậu",
+    "han": "天后",
+    "goc": "Nhâm Tý Thủy",
+    "tinh": "tot",
+    "chu_viec": {
+     "han_van": "天后主宫庭、阴私、喜庆、妇人、财物、婚姻、胎产与赏赦、庆贺、恩泽。",
+     "dich": "Chủ việc trong cung, chuyện kín, việc vui, phụ nữ, tiền của, cưới hỏi, sinh nở, ban thưởng, ân huệ."
+    },
+    "phu": "天后妇女，敝匿阴私。守闺在子，治事在亥，动止多宜。临门在卯，倚户在酉，奸淫不足。",
+    "cung": {
+     "子": "Ở trong phòng, nên tĩnh",
+     "丑": "Nhìn trộm, lo sợ, chuyện kín",
+     "寅": "Chải tóc, thong thả",
+     "卯": "Đứng ở cửa, tình ý không ngay",
+     "辰": "Hỏng trang điểm, buồn hoặc bị nhục",
+     "巳": "Để trần, buồn hoặc bị nhục",
+     "午": "Nằm gối, than thở, chuyện thai nghén",
+     "未": "Tắm gội, phụ nữ lo sợ",
+     "申": "Sửa dung nhan, thong thả",
+     "酉": "Tựa cửa, tình ý không ngay",
+     "戌": "Vén rèm, than thở, mất đồ, kiện tụng",
+     "亥": "Lo việc, nên động"
+    }
+   }
+  ]
+ },
+ "nguyet_tuong": {
+  "version": 1,
+  "trang": "六壬大全/2",
+  "than": [
+   {
+    "chi": "亥",
+    "han": "登明",
+    "ten": "Đăng Minh",
+    "trung_khi": "Vũ Thủy",
+    "moc": {
+     "han_van": "雨水后日躔娵訾，正月将"
+    },
+    "chu_viec": {
+     "han_van": "所主祯祥、征召、阴私事",
+     "dich": "Điềm lành, việc triệu gọi, chuyện kín"
+    }
+   },
+   {
+    "chi": "戌",
+    "han": "河魁",
+    "ten": "Hà Khôi",
+    "trung_khi": "Xuân Phân",
+    "moc": {
+     "han_van": "春分后日躔降娄，二月将"
+    },
+    "chu_viec": {
+     "han_van": "所主诈欺、印绶及奴婢逃亡；若发用，旧事重新之象",
+     "dich": "Lừa dối, ấn tín, người giúp việc bỏ đi; làm sơ truyền thì việc cũ làm lại"
+    }
+   },
+   {
+    "chi": "酉",
+    "han": "從魁",
+    "ten": "Tòng Khôi",
+    "trung_khi": "Cốc Vũ",
+    "moc": {
+     "han_van": "谷雨后日躔大梁，三月将"
+    },
+    "chu_viec": {
+     "han_van": "所主阴私、解散、赏赐，又主金刀、奴婢、信息",
+     "dich": "Chuyện kín, tan rã, ban thưởng; dao kéo, người giúp việc, tin tức"
+    }
+   },
+   {
+    "chi": "申",
+    "han": "傳送",
+    "ten": "Truyền Tống",
+    "trung_khi": "Tiểu Mãn",
+    "moc": {
+     "han_van": "小满后日躔实沉，四月将"
+    },
+    "chu_viec": {
+     "han_van": "所主道路、疾病、信耗事",
+     "dich": "Đường đi, ốm đau, tin tức"
+    }
+   },
+   {
+    "chi": "未",
+    "han": "小吉",
+    "ten": "Tiểu Cát",
+    "trung_khi": "Hạ Chí",
+    "moc": {
+     "han_van": "夏至后日躔鹑首，五月将"
+    },
+    "chu_viec": {
+     "han_van": "所主酒食、婚姻、祠祀事",
+     "dich": "Ăn uống, cưới hỏi, cúng tế"
+    }
+   },
+   {
+    "chi": "午",
+    "han": "勝光",
+    "ten": "Thắng Quang",
+    "trung_khi": "Đại Thử",
+    "moc": {
+     "han_van": "大暑后日躔鹑火，六月将"
+    },
+    "chu_viec": {
+     "han_van": "所主光怪、丝绵，又主文书、官事",
+     "dich": "Ánh sáng lạ, tơ bông; giấy tờ, việc quan"
+    }
+   },
+   {
+    "chi": "巳",
+    "han": "太乙",
+    "ten": "Thái Ất",
+    "trung_khi": "Xử Thử",
+    "moc": {
+     "han_van": "处暑后日躔鹑首，七月将",
+     "ghi": "Bản chép ghi 鹑首, trùng với Tiểu Cát; cung Tỵ là 鹑尾."
+    },
+    "chu_viec": {
+     "han_van": "所主斗争、口舌、忧惊、怪异事",
+     "dich": "Tranh đấu, cãi vã, lo sợ, chuyện lạ"
+    }
+   },
+   {
+    "chi": "辰",
+    "han": "天罡",
+    "ten": "Thiên Cương",
+    "trung_khi": "Thu Phân",
+    "moc": {
+     "han_van": "秋分后日躔寿星，八月将"
+    },
+    "chu_viec": {
+     "han_van": "所主斗讼、死丧、田宅旧事",
+     "dich": "Đánh nhau, kiện tụng, tang tóc, chuyện cũ về nhà ruộng"
+    }
+   },
+   {
+    "chi": "卯",
+    "han": "太衝",
+    "ten": "Thái Xung",
+    "trung_khi": "Sương Giáng",
+    "moc": {
+     "han_van": "霜降后日躔大火，九月将"
+    },
+    "chu_viec": {
+     "han_van": "所主驿马、船车",
+     "dich": "Đi xa, xe thuyền"
+    }
+   },
+   {
+    "chi": "寅",
+    "han": "功曹",
+    "ten": "Công Tào",
+    "trung_khi": "Tiểu Tuyết",
+    "moc": {
+     "han_van": "日躔析木，十月将"
+    },
+    "chu_viec": {
+     "han_van": "所主木器、文书、婚姻、才帛、官吏之事",
+     "dich": "Đồ gỗ, giấy tờ, cưới hỏi, của cải, việc quan lại"
+    }
+   },
+   {
+    "chi": "丑",
+    "han": "大吉",
+    "ten": "Đại Cát",
+    "trung_khi": "Đông Chí",
+    "moc": {
+     "han_van": "冬至后日躔星纪，十一月将"
+    },
+    "chu_viec": {
+     "han_van": "所主田宅、园圃及闘争事",
+     "dich": "Nhà ruộng, vườn tược, tranh chấp"
+    }
+   },
+   {
+    "chi": "子",
+    "han": "神后",
+    "ten": "Thần Hậu",
+    "trung_khi": "Đại Hàn",
+    "moc": {
+     "han_van": "大寒后日躔元枵，十二月将"
+    },
+    "chu_viec": {
+     "han_van": "所主阴私、暗昧、妇女之事",
+     "dich": "Chuyện kín, chuyện mờ ám, việc của phụ nữ"
+    }
+   }
+  ]
+ },
+ "khoa_the": {
+  "version": 1,
+  "khoa": [
+   {
+    "han": "元首",
+    "ten": "Nguyên Thủ",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Bốn khóa chỉ có một chỗ trên khắc dưới, ngoài ra không khắc.",
+    "y": "Trời đất đúng vị, trên dưới hòa. Tốt cho người đứng ra trước: làm quan, kiện tụng, buôn bán, cưới hỏi đều thuận.",
+    "dinh": {
+     "han_van": "凡一上克下，余课无克，为元首课"
+    },
+    "tuong": {
+     "han_van": "天地得位，品物咸新。事用君子，忧喜俱真。君臣和合，父子慈亲。婚谐鸾凤，孕育麒麟。用兵客胜，论讼先陈。市贾出色，各利"
+    }
+   },
+   {
+    "han": "重審",
+    "ten": "Trùng Thẩm",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Bốn khóa chỉ có một chỗ dưới khắc trên, ngoài ra không khắc.",
+    "y": "Dưới lấn trên nên phải xét kỹ rồi mới làm. Việc nên khởi sau, rắc rối từ trong ra; trước khó sau thành. Quý nhân đi thuận thì tốt, đi nghịch thì loạn.",
+    "dinh": {
+     "han_van": "凡一下贼上，余课无克，为重审课"
+    },
+    "tuong": {
+     "han_van": "顺天厚载，柔顺利贞。一下逆上，岂无忧惊？贵顺福至，贵逆乱兴。事宜后起，祸从内生。用兵主胜，受孕女形。诸般谋望，先难"
+    }
+   },
+   {
+    "han": "知一",
+    "ten": "Tri Nhất",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Có từ hai chỗ khắc trở lên, chọn thần cùng âm dương với can ngày.",
+    "y": "Hai ngả, phải chọn một. Người cùng phe thì vui, khác phe thì lo. Nên hòa giải; người và đồ mất tìm ở gần.",
+    "dinh": {
+     "han_van": "凡课有二上克下，或二下克上，择课之阴阳与今日比者而为用神，曰知一课"
+    },
+    "tuong": {
+     "han_van": "比者为喜，不比为忧。词宜和允，兵利主谋。祸从外起，事向朋谋。寻人失物，近处堪求"
+    }
+   },
+   {
+    "han": "涉害",
+    "ten": "Thiệp Hại",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Các thần bị khắc cùng hợp, hoặc cùng không hợp, với can ngày; chọn thần đi về cung gốc bị khắc nhiều nhất.",
+    "y": "Đường nhiều sóng gió. Danh lợi tốn công, cưới hỏi trắc trở, bệnh khó yên, thai chậm, người đi chưa về; qua gian nan rồi mới được.",
+    "dinh": {
+     "han_van": "凡课有二上克下或二下克上，与今日俱比俱不比，则以涉地盘归本家受克深处为用，为涉害课"
+    },
+    "tuong": {
+     "han_van": "风波险恶，度涉艰难。谋为利名，多费机关。婚姻有阻，疾病难安。胎孕迟滞，行人未还"
+    }
+   },
+   {
+    "han": "遙剋",
+    "ten": "Dao Khắc",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Bốn khóa trên dưới không khắc; lấy thần khắc can ngày từ xa, không có thì lấy thần bị can ngày khắc.",
+    "y": "Ban đầu có vẻ dữ, càng lâu càng dịu. Lo hay mừng đều chưa thật; rắc rối từ ngoài tới; không lợi cầu cạnh người khác.",
+    "dinh": {
+     "han_van": "凡课无克，取日干与四课上神相克者为用，曰遥克课"
+    },
+    "tuong": {
+     "han_van": "始有凶势，愈久愈休。忧喜未实，文书虚谋。外祸干己，有客为仇。兵利为主，不利他求"
+    }
+   },
+   {
+    "han": "昴星",
+    "ten": "Mão Tinh",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Đủ bốn khóa khác nhau mà không khắc gần, không khắc xa; ngày dương lấy thần trên cung Dậu, ngày âm lấy cung mà thần Dậu đang đứng.",
+    "y": "Cửa ải, cầu đò bị chặn, đi lại chậm trễ. Việc kinh sợ; ở yên trong nhà thì khỏi lo.",
+    "dinh": {
+     "han_van": "凡四课上下无相克，又无遥克，取从魁上下神为用，曰昴星课"
+    },
+    "tuong": {
+     "han_van": "关梁闭塞，越度稽留。行人作禁，孕男无忧。事恐惟外，祸起无由。家居守静，方免闲忧"
+    }
+   },
+   {
+    "han": "別責",
+    "ten": "Biệt Trách",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Chỉ có ba khóa khác nhau, không khắc gần, không khắc xa; mượn thần hợp làm sơ truyền.",
+    "y": "Mọi việc thiếu một phần, còn vướng víu. Muốn qua sông phải tìm thuyền; cưới hỏi chuyển sang đám khác; thai kéo dài. Bớt mà lại thêm.",
+    "dinh": {
+     "han_van": "凡三课无克，别取一神为用，曰别责格"
+    },
+    "tuong": {
+     "han_van": "谋为处正，财物不全。临兵选将，欲渡寻船。求婚别娶，胎孕多延。损而能益，事遇神仙"
+    }
+   },
+   {
+    "han": "八專",
+    "ten": "Bát Chuyên",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Can và chi ngày cùng một cung (Giáp Dần, Canh Thân, Đinh Mùi, Kỷ Mùi) và không khắc.",
+    "y": "Hai người cùng lòng thì sắc bén. Nhiều người giúp thì thắng; đồ mất tìm trong nhà. Trong nhà nam nữ, trên dưới dễ lẫn lộn.",
+    "dinh": {
+     "han_van": "凡干支同位无克，取阳顺阴逆三神为用，曰八专课"
+    },
+    "tuong": {
+     "han_van": "二人同心，其利断金。阳进男喜，阴进女淫。兵资众捷，物失内寻。成功异路，显擢士林"
+    }
+   },
+   {
+    "han": "伏吟",
+    "ten": "Phục Ngâm",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Nguyệt tướng trùng giờ hỏi, mười hai thần đứng nguyên chỗ.",
+    "y": "Nên giữ nếp cũ, đợi việc mới; trong tĩnh có động. Thi cử, cầu danh tốt; bệnh do đất; kiện cáo vì nhà ruộng. Giữ mình cẩn thận thì không sao.",
+    "dinh": {
+     "han_van": "凡课月将加时，十二神各居本宫，取神克日为用，曰伏吟。如子加子之类，则以神克日干为初传，取刑为中末传。此六癸日初传丑，中戌，末传未是也。其天地神自居本家，日辰阴阳"
+    },
+    "tuong": {
+     "han_van": "科举高中，求名荣归。病忧土怪，讼争田庐。春冬灾浅，秋夏势危。律身谨慎，动作无虞"
+    }
+   },
+   {
+    "han": "返吟",
+    "ten": "Phản Ngâm",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Nguyệt tướng xung với giờ hỏi, mười hai thần đứng ở cung đối.",
+    "y": "Bờ cao thành vực, vực sâu thành gò. Được rồi lại mất, hỏng rồi lại thành; người ở nghĩ chuyện đi, người đi nghĩ chuyện về. Chỉ lợi làm lại việc cũ.",
+    "dinh": {
+     "han_van": "凡课十二神各居冲位，取相克为用，曰返吟课"
+    },
+    "tuong": {
+     "han_van": "高岸为谷，深谷为陵。得物乃失，败物反成。安营离散，出阵虚惊。得生于外，害人自承"
+    }
+   },
+   {
+    "han": "三光",
+    "ten": "Tam Quang",
+    "trang": "六壬大全/7",
+    "can": "mùa",
+    "dieu_kien": "Can ngày, chi ngày và sơ truyền đều vượng tướng, tướng tốt cưỡi lên.",
+    "y": "Mọi việc sáng sủa, ít tốn sức mà thành. Người bị giam được tha, bệnh yên, buôn bán có lời.",
+    "dinh": {
+     "han_van": "凡课用神、日辰旺相，吉神在中，为三光课"
+    },
+    "tuong": {
+     "han_van": "课入三光，万事吉昌。刑囚释放，疾病安康。市贾得利，谋干俱良。福佑自至，凶祸消亡。"
+    }
+   },
+   {
+    "han": "三陽",
+    "ten": "Tam Dương",
+    "trang": "六壬大全/7",
+    "can": "mùa",
+    "dieu_kien": "Quý nhân đi thuận; can chi ngày đứng trước quý nhân; sơ truyền vượng tướng.",
+    "y": "Khí dương mở ra. Quan chức lên, kiện được gỡ, bệnh không ngại, người đi về, sinh con hiền.",
+    "dinh": {
+     "han_van": "凡课天乙顺行，日辰有气居前，旺相气发用，为三阳课"
+    },
+    "tuong": {
+     "han_van": "课入三阳，官爵翱翔。讼狱得释，疾病无妨。财吉遂意，行人还乡。贼来不战，孕产贤郎。"
+    }
+   },
+   {
+    "han": "三奇",
+    "ten": "Tam Kỳ",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Kỳ của tuần vào sơ truyền hoặc vào tam truyền: tuần Giáp Tý, Giáp Tuất là Sửu; Giáp Thân, Giáp Ngọ là Tý; Giáp Thìn, Giáp Dần là Hợi.",
+    "y": "Tai ương tan. Cưới được người hiền, có dịp may lạ, bệnh gặp thầy giỏi; tướng xấu cưỡi lên cũng bớt xấu.",
+    "dinh": {
+     "han_van": "凡课得旬日之奇发用或入传，为三奇课"
+    },
+    "tuong": {
+     "han_van": "万事和合，千殃解除。婚求淑女，孕育贵儿。士有奇遇，病获良医。纵乘恶将，凶去吉随。"
+    }
+   },
+   {
+    "han": "六儀",
+    "ten": "Lục Nghi",
+    "trang": "六壬大全/7",
+    "can": "",
+    "dieu_kien": "Chi đầu tuần (Giáp Tý là Tý, Giáp Tuất là Tuất…) làm sơ truyền hoặc vào tam truyền.",
+    "y": "Nhiều điềm vui. Có tội gặp tha, bệnh gặp thầy giỏi, gửi thư và gặp quý nhân đều được; buồn hóa vui.",
+    "dinh": {
+     "han_van": "凡课的旬首之仪发用或入传，为六仪课"
+    },
+    "tuong": {
+     "han_van": "兆多喜庆，求旺相宜。罪逢赦宥，病遇良医。投书见喜，干贵逢时。杀神回避，喜转愁眉。"
+    }
+   },
+   {
+    "han": "時泰",
+    "ten": "Thời Thái",
+    "trang": "六壬大全/7",
+    "can": "năm, tháng",
+    "dieu_kien": "Thái tuế, nguyệt kiến làm sơ truyền, có Thanh Long, Lục Hợp, lại là tài hoặc đức của ngày.",
+    "y": "Vận thông. Tai họa ngầm tiêu, tính việc không trở ngại, người bỏ đi quay về, đường tới rộng.",
+    "dinh": {
+     "han_van": "凡课用起太岁、月建，乘青龙、六合，又带财德之神，为时泰课"
+    },
+    "tuong": {
+     "han_van": "课入时泰，皇恩欲拜。灾患潜消，谋为无碍。逃亡必归，盗贼自败。孕育贵儿，前程浩大。"
+    }
+   },
+   {
+    "han": "龍德",
+    "ten": "Long Đức",
+    "trang": "六壬大全/7",
+    "can": "năm",
+    "dieu_kien": "Thái tuế hoặc nguyệt tướng có Quý Nhân cưỡi, làm sơ truyền.",
+    "y": "Ơn trên ban xuống. Của và việc vui tới, tranh kiện dừng, quan chức thăng, gặp được người lớn.",
+    "dinh": {
+     "han_van": "凡太岁月将乘贵人发用，为龙德课"
+    },
+    "tuong": {
+     "han_van": "君恩及下，万姓欢忻。罪囚出狱，财喜临身。利名易萃，争讼休陈。官爵超擢，利见大人。"
+    }
+   },
+   {
+    "han": "官爵",
+    "ten": "Quan Tước",
+    "trang": "六壬大全/8",
+    "can": "năm, tháng, năm sinh",
+    "dieu_kien": "Dịch mã của năm, tháng, ngày, mệnh làm sơ truyền; Tuất và Thái Thường vào tam truyền.",
+    "y": "Ấn tín, chức tước, vinh hoa. Người đi trở về, sinh quý tử, làm quan càng tốt; bệnh và kiện thì đáng lo.",
+    "dinh": {
+     "han_van": "凡课得岁月年命驿马发用，又天魁太常入传，为官爵课"
+    },
+    "tuong": {
+     "han_van": "官爵印绶，得之荣华。财名吉利，病讼堪嗟。访人不在，行者还家。孕生贵子，仕宦尤佳。"
+    }
+   },
+   {
+    "han": "富貴",
+    "ten": "Phú Quý",
+    "trang": "六壬大全/8",
+    "can": "mùa, năm sinh",
+    "dieu_kien": "Quý Nhân cưỡi thần vượng tướng, trên dưới sinh nhau, đứng ở can chi ngày, năm mệnh hoặc làm sơ truyền.",
+    "y": "Trời cho phúc, mọi việc mới mẻ. Của và việc vui cùng tới, cưới hỏi đẹp, kiện được lẽ phải.",
+    "dinh": {
+     "han_van": "凡课得天乙乘旺相气，上下相生，更临日辰年命发用，为富贵课"
+    },
+    "tuong": {
+     "han_van": "天降福德，万事新鲜。财喜双美，富贵两全，孕生贵子，婚配婵娟，狱讼得理，谋望胜前。"
+    }
+   },
+   {
+    "han": "軒蓋",
+    "ten": "Hiên Cái",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Tam truyền là Ngọ, Mão, Tý, sơ truyền là Ngọ.",
+    "y": "Xe ngựa đủ, được gọi ra làm việc. Cầu tài được nhiều, gặp quý nhân vui; bệnh khó dứt.",
+    "dinh": {
+     "han_van": "凡课值胜光为用，遇太冲、神后，为轩盖课"
+    },
+    "tuong": {
+     "han_van": "课遇高轩，车马皆全，朱轮稳上，诏用荣宣，求财大获，疾病难延，干贵欢会，行者必旋。"
+    }
+   },
+   {
+    "han": "鑄印",
+    "ten": "Chú Ấn",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Tam truyền có Tuất đứng trên Tỵ (thường là Tỵ, Tuất, Mão).",
+    "y": "Nung vàng thành ấn. Chức vụ cao lên, lệnh bổ nhiệm tới; sinh nở, gặp người đều tốt. Người thường thì không hợp, dính bệnh và việc quan.",
+    "dinh": {
+     "han_van": "凡课得戌加巳中传，为铸印课"
+    },
+    "tuong": {
+     "han_van": "顽金铸篆，藉火功全，官职高擢，诏命重宣，产孕大吉，干谒良缘，庶人不吉，疾病官愆。"
+    }
+   },
+   {
+    "han": "斫輪",
+    "ten": "Trác Luân",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Mão đứng trên Canh, Tân hoặc Thân, Dậu làm sơ truyền.",
+    "y": "Gỗ phải nhờ rìu đẽo mới thành bánh xe: trước tốn công, sau có chức có của. Thai và bệnh thì hiểm.",
+    "dinh": {
+     "han_van": "凡课卯加庚或加辛为用，曰斫轮课"
+    },
+    "tuong": {
+     "han_van": "木欲成器，须假金斫，孕病凶险，财喜欢跃，禄位加增，官职超擢，戌印常绶，遇之犹乐。"
+    }
+   },
+   {
+    "han": "引從",
+    "ten": "Dẫn Tòng",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Sơ truyền và mạt truyền đứng ngay trước và sau thần trên can (hoặc trên chi) ngày.",
+    "y": "Có người dẫn trước, có người theo sau. Thăng chức, cưới hỏi, đi xa, cầu tài, gặp quý nhân đều vui.",
+    "dinh": {
+     "han_van": "凡课日辰干支前后上神发用为初末传，曰引从课"
+    },
+    "tuong": {
+     "han_van": "拱夹支干，仕人佳兆，官职升迁，名利荣耀，孕生英儿，婚招玉，出行取财，干贵欢笑。"
+    }
+   },
+   {
+    "han": "亨通",
+    "ten": "Hanh Thông",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Tam truyền sinh nối nhau về can ngày, hoặc can chi được thần trên sinh, vượng.",
+    "y": "Người trên tiến cử, thi đỗ, hôn nhân hòa hợp, làm ăn sinh lời.",
+    "dinh": {
+     "han_van": "凡课用神生日，及三传递生日干，或干支俱互生旺，为亨通课"
+    },
+    "tuong": {
+     "han_van": "三传相生，干支有情，官逢荐擢，士获科名，婚姻合和，财利生成，经营诸事，贵人欢迎。"
+    }
+   },
+   {
+    "han": "繁昌",
+    "ten": "Phồn Xương",
+    "trang": "六壬大全/8",
+    "can": "năm sinh hai vợ chồng",
+    "dieu_kien": "Hành niên của vợ và chồng đều gặp thần vượng tướng, can chi hai bên hợp nhau.",
+    "y": "Âm dương hòa, muôn vật sinh. Có thai, nhà hưng lên.",
+    "dinh": {
+     "han_van": "凡夫妻年立德方发用，为繁昌课"
+    },
+    "tuong": {
+     "han_van": "阴阳和合，万物生成，命招贵孕，娠必男形，谋为大利，家道自兴。"
+    }
+   },
+   {
+    "han": "榮華",
+    "ten": "Vinh Hoa",
+    "trang": "六壬大全/8",
+    "can": "mùa, năm sinh",
+    "dieu_kien": "Lộc, mã, quý nhân đứng ở can chi ngày, năm mệnh, cùng khí vượng vào tam truyền, có tướng tốt.",
+    "y": "Vào nhà đều có lợi, làm ăn hanh thông, động hay tĩnh đều đẹp, cưới hỏi bền.",
+    "dinh": {
+     "han_van": "凡禄马贵人临干支年命并旺相气发用入传，更乘吉将为荣华课"
+    },
+    "tuong": {
+     "han_van": "干支吉神，入宅俱利，经营俱亨，动止均美，孕育麟儿，婚成连理，用兵征讨，得地千里。"
+    }
+   },
+   {
+    "han": "德慶",
+    "ten": "Đức Khánh",
+    "trang": "六壬大全/8",
+    "can": "tháng, năm sinh",
+    "dieu_kien": "Đức của can, đức của chi, thiên đức hoặc nguyệt đức làm sơ truyền, đứng ở năm mệnh, có tướng tốt.",
+    "y": "Thần đức có mặt thì các sát ẩn đi. Người bị giam được thả, bệnh nguy không sao, cưới hỏi đẹp.",
+    "dinh": {
+     "han_van": "凡课日辰干支德神，及天月二德发用，并在年命乘吉将，为德庆课"
+    },
+    "tuong": {
+     "han_van": "德神在位，诸杀潜藏，囚禁的释，病危无妨，婚成佳配，孕产贤郎。"
+    }
+   },
+   {
+    "han": "合歡",
+    "ten": "Hợp Hoan",
+    "trang": "六壬大全/8",
+    "can": "năm sinh",
+    "dieu_kien": "Can ngày gặp can hợp, chi ngày gặp tam hợp, lục hợp vào sơ truyền; năm mệnh có tướng tốt.",
+    "y": "Đôi lứa hợp duyên, muôn việc vui. Danh lợi lên; người đi về; thai thì chậm.",
+    "dinh": {
+     "han_van": "凡课日辰遇天干作合，及支三合六合发用，并占人年命俱乘吉将，为合欢课"
+    },
+    "tuong": {
+     "han_van": "乾坤匹配，奇偶交并，占孕迟生，行人荣省，名利乔迁，财喜欢称，婚姻天缘，万事佳庆。"
+    }
+   },
+   {
+    "han": "和美",
+    "ten": "Hòa Mỹ",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Can chi và tam truyền có tam hợp, lục hợp, trên dưới hợp lẫn nhau.",
+    "y": "Trên dưới vui, giao dịch thông, của không dứt, cưới hỏi thành. Bệnh thì đáng ngại.",
+    "dinh": {
+     "han_van": "凡课干支遇三合六合，上下递互相合，取为和美课"
+    },
+    "tuong": {
+     "han_van": "三合六合，上下欢悦，交易大通，财利不绝，婚吉事成，病危势拙，干贵相宜，占敌和决。"
+    }
+   },
+   {
+    "han": "斬關",
+    "ten": "Trảm Quan",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Thìn hoặc Tuất đứng trên can hay chi ngày và làm sơ truyền.",
+    "y": "Phá cửa ải mà đi. Lợi cho ra đi, lánh mình; kẻ trốn khó bắt; bệnh và kiện thì xấu.",
+    "dinh": {
+     "han_van": "凡卦魁罡加日辰发用，为斩关课"
+    },
+    "tuong": {
+     "han_van": "关梁逾越，最利逃亡，捉贼难获，出行自强，病讼凶祸，厌祷吉详，书符合药，方法最良。"
+    }
+   },
+   {
+    "han": "閉口",
+    "ten": "Bế Khẩu",
+    "trang": "六壬大全/8",
+    "can": "",
+    "dieu_kien": "Chi cuối tuần đứng trên chi đầu tuần làm sơ truyền, hoặc chi đầu tuần có Huyền Vũ cưỡi làm sơ truyền.",
+    "y": "Miệng ngậm không nói, việc khó rõ. Tìm người mất bóng, đồ mất giấu kín; xin quý nhân không được, kiện không công bằng.",
+    "dinh": {
+     "han_van": "凡旬尾加旬首，或旬首乘元武，或旬首位上神乘元武发用者，为闭口课"
+    },
+    "tuong": {
+     "han_van": "禁口不语，事迹难明。寻人没影，失物潜形。告贵弗允，论讼不平。孕生哑子，占事终成。"
+    }
+   },
+   {
+    "han": "遊子",
+    "ten": "Du Tử",
+    "trang": "六壬大全/9",
+    "can": "tháng",
+    "dieu_kien": "Tam truyền đều là Thổ (Thìn, Tuất, Sửu, Mùi), gặp chữ Đinh của tuần hoặc thiên mã.",
+    "y": "Chạy đông chạy tây. Đi ra thì tốt, ngồi giữ thì khốn. Bệnh, thai khó; việc quan nhiều điều xấu.",
+    "dinh": {
+     "han_van": "凡课三传皆土，遇旬丁天马为用，曰游子课"
+    },
+    "tuong": {
+     "han_van": "丁马加季，奔走西东。出行吉利，坐守困穷。疾病难产，官讼多凶。天阴不雨，婚事胡从。"
+    }
+   },
+   {
+    "han": "三交",
+    "ten": "Tam Giao",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Ngày Tý, Ngọ, Mão, Dậu; thần trên chi ngày và tam truyền đều là bốn chi ấy, có Thái Âm hoặc Lục Hợp.",
+    "y": "Trong nhà có chuyện giấu. Việc tính không rõ, cầu tài không ích, kiện phạm hình pháp, bệnh nặng.",
+    "dinh": {
+     "han_van": "凡四仲日占，四仲加日辰，三传皆仲将，逢阴合，为三交课"
+    },
+    "tuong": {
+     "han_van": "家隐奸私，或自逃匿。谋事不明，求财无益。讼犯刑名，兵逢战敌。更乘凶将，病患尤极。"
+    }
+   },
+   {
+    "han": "贅婿",
+    "ten": "Chuế Tế",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Can ngày khắc chi ngày, và can đứng lên chi hoặc chi đứng lên can làm sơ truyền.",
+    "y": "Ép mình theo người, việc bị kìm. Của và danh có thể được; thai chậm, người đi còn vướng, bệnh và kiện chưa xong.",
+    "dinh": {
+     "han_van": "凡课日干克辰，又自加临为用，曰赘婿课"
+    },
+    "tuong": {
+     "han_van": "屈意从人，事多牵制。胎孕迟延，行人淹滞。财名可成，病讼未济。兵利为客，先动胜计。"
+    }
+   },
+   {
+    "han": "沖破",
+    "ten": "Xung Phá",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Thần xung với can chi ngày lại gặp phá, làm sơ truyền.",
+    "y": "Lòng người lật lọng, trong nhà không yên. Hôn nhân không toại, thai khó thành; việc xấu thì tan được, tiền của bình thường.",
+    "dinh": {
+     "han_van": "凡课日辰之冲神，加破为用，曰冲破课"
+    },
+    "tuong": {
+     "han_van": "人情反复，门户不宁。婚姻不遂，胎孕难成。疾病凶散，财利事平。"
+    }
+   },
+   {
+    "han": "淫泆",
+    "ten": "Dâm Dật",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Sơ truyền là Mão hoặc Dậu, có Thiên Hậu, Lục Hợp cưỡi.",
+    "y": "Tình riêng khó ngăn. Cưới hỏi không tốt; bỏ đi thì thoát, khó bắt; tìm người thì sai.",
+    "dinh": {
+     "han_van": "凡课初传卯酉为用，将乘后合，为淫泆课"
+    },
+    "tuong": {
+     "han_van": "男子就室，女妇有家。阴私莫禁，淫欲转加。嫁娶不吉，逃亡可嘉。捕捉难获，访人自差。"
+    }
+   },
+   {
+    "han": "蕪淫",
+    "ten": "Vu Dâm",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Bốn khóa có khắc mà thiếu một khóa, can chi ngày lại khắc chéo nhau.",
+    "y": "Âm dương thiếu, vợ chồng trái lòng. Danh lợi tầm thường, kiện và bệnh dây dưa, người đi chưa tới.",
+    "dinh": {
+     "han_van": "凡四课有克，缺一为不备。 及日辰交互相克，为芜淫课"
+    },
+    "tuong": {
+     "han_van": "阴阳不备，交克最嫌。利名碌碌，狱病淹淹。阴微晴久，阳少雨添。行人未至，征战愁眉。占如阳不备，用兵利为主，贼不来。阴"
+    }
+   },
+   {
+    "han": "解離",
+    "ten": "Giải Ly",
+    "trang": "六壬大全/9",
+    "can": "năm sinh hai vợ chồng",
+    "dieu_kien": "Hành niên vợ chồng xung khắc, thần trên dưới khắc lẫn nhau.",
+    "y": "Hai bên hai lòng, dễ trở mặt hoặc chia lìa.",
+    "dinh": {
+     "han_van": "凡夫妻行年冲克，及上下神互相克贼，为解离格"
+    }
+   },
+   {
+    "han": "度厄",
+    "ten": "Độ Ách",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Trong bốn khóa có ba khóa trên khắc dưới, hoặc ba khóa dưới khắc trên.",
+    "y": "Lo cho người già và trẻ nhỏ, bệnh trở lại; ruột thịt trái ý. Thần liên quan vượng tướng thì qua họa tới phúc.",
+    "dinh": {
+     "han_van": "凡四课内三上克下，或三下贼上，为度厄课"
+    },
+    "tuong": {
+     "han_van": "事忧老幼，患病重来。家门不吉，骨肉尤乖。出军失利，行者多灾。类神旺相，祸去福来。"
+    }
+   },
+   {
+    "han": "無祿絕嗣",
+    "ten": "Vô Lộc Tuyệt Tự",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Cả bốn khóa đều trên khắc dưới (vô lộc), hoặc đều dưới khắc trên (tuyệt tự).",
+    "y": "Trên dưới chống nhau, cha con xa cách. Cầu không toại, động thì nhiều nghi; tam truyền có thần cứu mới khỏi nguy.",
+    "dinh": {
+     "han_van": "凡课四上俱克下，为无禄课"
+    },
+    "tuong": {
+     "han_van": "上克无禄，下克绝嗣。君臣悖逆，父子分离。求谋不遂，动作多疑。三传有救，方免灾危。"
+    }
+   },
+   {
+    "han": "迍福",
+    "ten": "Truân Phúc",
+    "trang": "六壬大全/9",
+    "can": "mùa, năm sinh",
+    "dieu_kien": "Có đủ tám điều khốn (tử khí, thần thù, mộ, hình hại…) mà lại gặp năm điều phúc (sau vượng, mẹ con sinh nhau…).",
+    "y": "Tám điều khốn cùng tới thì lo; gặp năm điều phúc thì lo hóa vui. Trước xấu sau tốt.",
+    "dinh": {
+     "han_van": "凡八迍课得五福为迍福课"
+    },
+    "tuong": {
+     "han_van": "八迍并用，忧患将至。得病倾危，遭官坐死。营干不成，动作被累。五福相逢，变忧为喜。"
+    }
+   },
+   {
+    "han": "侵害",
+    "ten": "Xâm Hại",
+    "trang": "六壬大全/9",
+    "can": "năm sinh",
+    "dieu_kien": "Thần lục hại đứng trên can chi ngày, cùng hành niên làm sơ truyền.",
+    "y": "Người thân không nhờ được, ruột thịt sứt mẻ. Của bị gièm hại; cưới hỏi có kẻ phá; giữ thai cẩn thận.",
+    "dinh": {
+     "han_van": "凡课日辰六害相加，并行年为用，为侵害课"
+    },
+    "tuong": {
+     "han_van": "六亲失靠，骨肉刑伤。财利谮害，疾病殴伤。求婚人破，出阵军殃。胎孕防堕，干谒不祥。"
+    }
+   },
+   {
+    "han": "刑傷",
+    "ten": "Hình Thương",
+    "trang": "六壬大全/9",
+    "can": "năm sinh",
+    "dieu_kien": "Tam hình làm sơ truyền, cùng hành niên.",
+    "y": "Lệch và mất chỗ đứng, trong nhà không hưng. Thai, cưới hỏi không tốt; tính việc trái khoáy.",
+    "dinh": {
+     "han_van": "凡课中三刑发用，并行年为刑伤课"
+    },
+    "tuong": {
+     "han_van": "偏欹失位，家门不昌。胎孕欲堕，婚姻不良。征下顺利，斗上刑伤。谋为乖戾，凡事遭殃。"
+    }
+   },
+   {
+    "han": "二煩",
+    "ten": "Nhị Phiền",
+    "trang": "六壬大全/9",
+    "can": "vị trí mặt trăng",
+    "dieu_kien": "Ngày Tý, Ngọ, Mão, Dậu; nhật tú và nguyệt tú đứng ở bốn chi ấy, Thìn đứng trên Sửu hoặc Mùi.",
+    "y": "Nam gặp thiên phiền, nữ gặp địa phiền đều có nạn. Bệnh, kiện, thai đều xấu.",
+    "dinh": {
+     "han_van": "凡四仲月将遇四正及四平日占，得日月宿加四仲，斗罡系丑未，为二烦课"
+    },
+    "tuong": {
+     "han_van": "男遇天烦，命遭刑戮。女犯地烦，身受虫毒。征虎伤亡，疾病号哭。狱讼徒流，胎孕不育。"
+    }
+   },
+   {
+    "han": "天禍",
+    "ten": "Thiên Họa",
+    "trang": "六壬大全/9",
+    "can": "ngày tứ lập",
+    "dieu_kien": "Ngày Lập Xuân, Lập Hạ, Lập Thu, Lập Đông; can chi hôm nay và hôm trước đứng lên nhau.",
+    "y": "Lấy mới thay cũ, trời có tai. Đừng khởi việc, nên giữ mình; đi xa xấu, cầu cạnh về không.",
+    "dinh": {
+     "han_van": "凡四立日占得今日干支临昨日干支，或昨日干支临今日干支，为天祸课"
+    },
+    "tuong": {
+     "han_van": "以新易旧，天有灾祸。咎事莫为，身宜谨守。战斗流血，造死丧偶。出行死亡，干谒空走。"
+    }
+   },
+   {
+    "han": "天獄",
+    "ten": "Thiên Ngục",
+    "trang": "六壬大全/9",
+    "can": "mùa",
+    "dieu_kien": "Sơ truyền là thần tù, tử hoặc mộ; Thìn đứng trên cung trường sinh của can ngày.",
+    "y": "Vướng vòng hình ngục. Phạm luật khó gỡ, bệnh chưa khỏi, đi ra xấu, tính việc uổng công.",
+    "dinh": {
+     "han_van": "凡课囚死墓神发用，斗系日本，为天狱卦"
+    },
+    "tuong": {
+     "han_van": "日用迍邅，刑狱之愆。犯法难解，染病未痊。出行凶也，谋事徒然。兵家大忌，出军不旋。"
+    }
+   },
+   {
+    "han": "天寇",
+    "ten": "Thiên Khấu",
+    "trang": "六壬大全/9",
+    "can": "ngày tứ ly, vị trí mặt trăng",
+    "dieu_kien": "Ngày trước Xuân Phân, Thu Phân, Hạ Chí, Đông Chí; nguyệt tú đứng trên chi ngày ấy.",
+    "y": "Âm dương chia lìa, trộm cướp sinh. Bệnh nặng, đi đường gặp nạn, hôn nhân tan.",
+    "dinh": {
+     "han_van": "凡四离日占得月宿加离辰，为天寇课"
+    },
+    "tuong": {
+     "han_van": "阴阳分离，气不得反。盗贼滋生，军兵惰懒。病者即亡，孕妇当产。出路死伤，婚姻拆散。"
+    }
+   },
+   {
+    "han": "天網",
+    "ten": "Thiên Võng",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Giờ hỏi và sơ truyền cùng khắc can ngày.",
+    "y": "Lưới trời giăng bốn mặt. Thai tổn, trốn thì gặp nạn, bệnh nặng; trước xấu mà có thần cứu thì sau tốt.",
+    "dinh": {
+     "han_van": "凡课占时与用神同克日，为天网课"
+    },
+    "tuong": {
+     "han_van": "天网四张，万物尽伤。产孕损子，逃亡遭殃。战有埋伏，病入膏肓。先凶有救，后获吉祥。"
+    }
+   },
+   {
+    "han": "魄化",
+    "ten": "Phách Hóa",
+    "trang": "六壬大全/9",
+    "can": "tháng, năm sinh",
+    "dieu_kien": "Bạch Hổ mang tử thần, tử khí, đứng ở can chi ngày, hành niên, làm sơ truyền.",
+    "y": "Hồn vía không yên, lo nối lo. Bệnh, kiện, thai đều xấu; mưu tính thì chuốc họa, chớ đi xa.",
+    "dinh": {
+     "han_van": "凡白虎带死神死气临日辰行年发用，为魄化课"
+    },
+    "tuong": {
+     "han_van": "人身丧魄，忧患相仍。病多丧死，讼有忧惊。产孕伤子，征战损兵。谋而招祸，切莫远行。"
+    }
+   },
+   {
+    "han": "三陰",
+    "ten": "Tam Âm",
+    "trang": "六壬大全/9",
+    "can": "mùa, năm sinh",
+    "dieu_kien": "Quý nhân đi nghịch, can chi ngày đứng sau; sơ truyền tù tử có Huyền Vũ, Bạch Hổ; giờ khắc hành niên.",
+    "y": "Động thì khốn, trăm việc chìm. Gặp quan phải nhún, bệnh nhiều trắc trở, cầu tài hao tan.",
+    "dinh": {
+     "han_van": "凡天乙逆行，日辰在后，用其囚死，将乘元虎，时克行年，为三阴卦"
+    },
+    "tuong": {
+     "han_van": "动作困苦，百事沉沦。见官屈伏，占病多迍。仕忧禄位，男忌婚姻。求财破散，孕主女娠。"
+    }
+   },
+   {
+    "han": "龍戰",
+    "ten": "Long Chiến",
+    "trang": "六壬大全/9",
+    "can": "năm sinh",
+    "dieu_kien": "Ngày Mão, Dậu; Mão, Dậu làm sơ truyền; hành niên cũng ở Mão, Dậu.",
+    "y": "Hợp thì sắp lìa, ở thì sắp dời. Muốn đi đừng đi, muốn dừng đừng dừng; cưới hỏi chớ lấy, của không tụ.",
+    "dinh": {
+     "han_van": "凡卯酉日占，卯酉为用，人年立卯酉，为龙战课"
+    },
+    "tuong": {
+     "han_van": "合者将离，居者将徙。欲行莫行，欲止莫止。出路迍邅，求婚莫娶。胎孕不安，财物弗聚。"
+    }
+   },
+   {
+    "han": "死奇",
+    "ten": "Tử Kỳ",
+    "trang": "六壬大全/9",
+    "can": "",
+    "dieu_kien": "Thìn đứng trên can chi ngày hoặc trong bốn khóa và làm sơ truyền.",
+    "y": "Thìn là sao hình ngục. Bệnh, kiện, ra quân, cưới hỏi, đi xa đều dễ chuốc họa.",
+    "dinh": {
+     "han_van": "凡斗罡系日辰阴阳发用，为死奇课"
+    },
+    "tuong": {
+     "han_van": "辰为天罡，刑狱之曜。疾病死期，征战凶兆。论讼被囚，干贵失靠。婚嫁出行，祸患自招。"
+    }
+   },
+   {
+    "han": "災厄",
+    "ten": "Tai Ách",
+    "trang": "六壬大全/9",
+    "can": "năm, tháng",
+    "dieu_kien": "Các sát tang xa, du hồn, phục ương, bệnh phù, tang điếu, khâu mộ, tuế hổ làm sơ truyền.",
+    "y": "Trong nhà gặp ách. Bệnh, của, thai, cưới hỏi đều xấu; người đi không về, tìm người không gặp.",
+    "dinh": {
+     "han_van": "凡丧车、游魂、伏殃、病符、丧吊、丘墓、岁虎发用者，为灾厄课"
+    },
+    "tuong": {
+     "han_van": "家门厄会，妖孽为害。疾病死亡，财喜破坏。婚孕多凶，征战大败。行人不归，访人不在。"
+    }
+   },
+   {
+    "han": "殃咎",
+    "ten": "Ương Cữu",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Tam truyền khắc nối nhau về can ngày, thần và tướng khắc nhau, hoặc can chi đứng trên mộ.",
+    "y": "Năm hành khắc nhau. Bệnh nặng thêm, kiện bị tội ngược, làm quan bị hạch, mưu việc không thành.",
+    "dinh": {
+     "han_van": "凡三传递克日，神将克战，或干支乘墓，为殃咎课"
+    },
+    "tuong": {
+     "han_van": "五行克贼，征战凶祸。疾病增危，论讼反坐。官遭弹劾，人罹罪过。营干不成，出行不乐"
+    }
+   },
+   {
+    "han": "九醜",
+    "ten": "Cửu Xú",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Mười ngày Mậu Tý, Mậu Ngọ, Nhâm Tý, Nhâm Ngọ, Ất Mão, Ất Dậu, Kỷ Mão, Kỷ Dậu, Tân Mão, Tân Dậu; giờ Tý, Ngọ, Mão, Dậu; Sửu đứng trên chi ngày làm sơ truyền.",
+    "y": "Ngày dương xấu cho nam, ngày âm xấu cho nữ. Cưới hỏi, xây cất, mai táng không lợi; tính việc uổng công.",
+    "dinh": {
+     "han_van": "凡戊子、戊午、壬子、壬午、乙卯、乙酉、己卯、己酉、辛卯、辛酉十日，为九丑日。如四仲时占，丑临日加四仲上发用，为九丑课"
+    },
+    "tuong": {
+     "han_van": "刚日男凶，柔日女祸。重阳害父，重阴害母。婚姻有灾，造葬无补。诸事谋为，徒劳辛苦。"
+    }
+   },
+   {
+    "han": "鬼墓",
+    "ten": "Quỷ Mộ",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Mộ của can chi ngày, hoặc thần khắc can ngày, làm sơ truyền.",
+    "y": "Vào đất tử, đất mộ. Người hao, nhà không hưng; việc chậm; kẻ trộm giấu kỹ. Người đi thì có thể tới.",
+    "dinh": {
+     "han_van": "凡日辰墓神及日鬼发用，为鬼墓课"
+    },
+    "tuong": {
+     "han_van": "五行克贼，死墓之乡。人丁多耗，家宅不昌。行人可至，病者如狂。谋为迟滞，捕盗深藏。"
+    }
+   },
+   {
+    "han": "勵德",
+    "ten": "Lệ Đức",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Quý Nhân đứng trên cung Mão hoặc Dậu.",
+    "y": "Người giữ đức thì tốt, kẻ nhỏ nhen thì nguy. Đổi chỗ, lật đi lật lại.",
+    "dinh": {
+     "han_van": "凡天乙立卯酉，为励德课"
+    },
+    "tuong": {
+     "han_van": "阳神前引，阴神后随。君子则吉，小人则危。阴神前立，阳神后居。小人得意，君子失机。"
+    }
+   },
+   {
+    "han": "盤珠",
+    "ten": "Bàn Châu",
+    "trang": "六壬大全/10",
+    "can": "năm, tháng",
+    "dieu_kien": "Năm, tháng, ngày, giờ và tam truyền đều nằm trong bốn khóa.",
+    "y": "Như hạt châu lăn trong mâm. Tốt thì thành phúc, xấu thì thành họa; người đi về, việc kín được gỡ.",
+    "dinh": {
+     "han_van": "凡太岁、月建及日、时并三传皆在四课之中，曰盘珠课"
+    },
+    "tuong": {
+     "han_van": "三传四课，偶合异常。吉则成福，凶则成殃。贼不出境，行人还乡。阴私解释，事反不良。"
+    }
+   },
+   {
+    "han": "全局",
+    "ten": "Toàn Cục",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Tam truyền đủ một bộ tam hợp: Thân Tý Thìn, Dần Ngọ Tuất, Hợi Mão Mùi, Tỵ Dậu Sửu.",
+    "y": "Ba phương họp lại. Việc tốt ắt thành, việc xấu khó bỏ. Lợi cưới hỏi, tính việc lớn.",
+    "dinh": {
+     "han_van": "凡课得三合俱在传者，为全局课"
+    },
+    "tuong": {
+     "han_van": "三方会合，得成秀气。吉事必成，凶事难弃。尊长恩荣，常人财喜。利合婚姻，谋为大利。"
+    }
+   },
+   {
+    "han": "元胎",
+    "ten": "Nguyên Thai",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Tam truyền đều là Dần, Thân, Tỵ, Hợi.",
+    "y": "Trong có thai, việc mang ý mới. Có tin sinh nở, của lợi thêm; bệnh, kiện dây dưa; người đi còn vướng chưa về.",
+    "dinh": {
+     "han_van": "凡孟神发用，传皆四孟，为元胎课"
+    },
+    "tuong": {
+     "han_van": "三传长生，胎孕成形。官加恩爵，婚获娉婷。病讼淹滞，财利叠兴。行人敌贼，恋生不行。"
+    }
+   },
+   {
+    "han": "連珠",
+    "ten": "Liên Châu",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Tam truyền là ba chi liền nhau, thuận hoặc nghịch.",
+    "y": "Việc kéo nhau như xâu chuỗi: xấu thì chồng chất, tốt thì nhiều lần. Trời hạn thì nắng dài, trời âm thì mưa lâu.",
+    "dinh": {
+     "han_van": "凡用神传在一方，相连作中末，为连珠课"
+    },
+    "tuong": {
+     "han_van": "阴阳拱夹，奇偶有主。凶则重重，吉当累累。孕必连胎，事获交举。时旱多晴，天阴久雨。"
+    }
+   },
+   {
+    "han": "間傳",
+    "ten": "Gián Truyền",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Tam truyền cách nhau một chi, thuận hoặc nghịch.",
+    "y": "Việc có quãng ngăn. Đi thuận thì việc thuận, đi nghịch thì việc nghịch.",
+    "dinh": {
+     "han_van": "凡课间位作三传，为间传课"
+    },
+    "tuong": {
+     "han_van": "间位相传，事多间阻。顺有登天，向阳出户。逆有回阳，励明顾祖。占者逢之，皆为吉课。"
+    }
+   },
+   {
+    "han": "六純",
+    "ten": "Lục Thuần",
+    "trang": "六壬大全/10",
+    "can": "",
+    "dieu_kien": "Bốn khóa và tam truyền đều dương, hoặc đều âm.",
+    "y": "Đều dương: việc công tốt, việc riêng xấu, làm quan thăng. Đều âm: mờ mịt như lội vực, việc công xấu, việc riêng lợi, bệnh dây dưa.",
+    "dinh": {
+     "han_van": "凡四课三传俱阳，如三传俱阴，为六纯课"
+    },
+    "tuong": {
+     "han_van": "六阳动达，如登三天。私凶公吉，官遇升迁。六阴朦昧，似涉重渊。公凶私利，病患缠延。"
+    }
+   }
+  ]
+ },
+ "cach_doc": {
+  "version": 1,
+  "thu_tu": {
+   "trang": "六壬大全/4",
+   "han_van": "先立课体得何象，次观神将之是推。",
+   "dich": "Trước hết xem bàn thuộc khóa nào, kế đến xét thần và tướng."
+  },
+  "buoc": [
+   {
+    "id": "khoa_the",
+    "ten": "Bàn này thuộc khóa nào",
+    "hoi": "Khóa thể cho biết dáng chung của việc, tra ở khoa_the.yaml.",
+    "trang": "六壬大全/1",
+    "cau": [
+     {
+      "han_van": "取课先从下贼呼，如无下贼上克初。初传之上名中次，中上加临是末居。",
+      "dich": "Lấy khóa thì tìm chỗ dưới khắc trên trước, không có mới lấy chỗ trên khắc dưới. Thần trên sơ truyền là trung truyền, thần trên trung truyền là mạt truyền."
+     }
+    ]
+   },
+   {
+    "id": "can_chi",
+    "ten": "Mình và việc (thần trên can và thần trên chi)",
+    "hoi": "Can ngày là người, chi ngày là nhà hoặc việc, bên kia. Hai bên sinh, khắc hay hao nhau?",
+    "trang": "六壬大全/3",
+    "cau": [
+     {
+      "han_van": "日上生日百事吉，昼将人助夜神庇；日上克日百不利，昼将人害夜鬼魅。",
+      "dich": "Thần trên can sinh can ngày thì trăm việc tốt; khắc can ngày thì trăm việc không lợi."
+     },
+     {
+      "han_van": "日生上神百费出，日克上神事抑塞。",
+      "dich": "Can ngày sinh thần trên nó thì tốn hao; can ngày khắc thần trên nó thì việc tắc."
+     },
+     {
+      "han_van": "日辰各受上神生，两家顺利有生意。",
+      "dich": "Can và chi đều được thần trên sinh thì hai bên cùng thuận."
+     },
+     {
+      "han_van": "日辰各受上神克，两家俱伤都不利。",
+      "dich": "Can và chi đều bị thần trên khắc thì hai bên cùng thiệt."
+     },
+     {
+      "han_van": "日辰各受上神脱，彼此防脱俱蹉跎。",
+      "dich": "Can và chi đều bị thần trên làm hao thì hai bên đều phải ngừa hao hụt, việc lỡ dở."
+     }
+    ]
+   },
+   {
+    "id": "phat_dung",
+    "ten": "Việc khởi từ đâu (sơ truyền)",
+    "hoi": "Sơ truyền lấy từ khóa một, hai thì việc ở ngoài; từ khóa ba, bốn thì việc trong nhà.",
+    "trang": "六壬大全/3",
+    "cau": [
+     {
+      "han_van": "日主外兮辰主内，四课各就日辰推",
+      "dich": "Can chủ bên ngoài, chi chủ bên trong; bốn khóa theo đó mà xét."
+     },
+     {
+      "han_van": "用上克下事外来，利男利先卑小灾。用下克上事起内，利女利后尊长悲。",
+      "dich": "Sơ truyền trên khắc dưới: việc từ ngoài tới, lợi nam, lợi người đi trước. Dưới khắc trên: việc từ trong ra, lợi nữ, lợi người đi sau."
+     },
+     {
+      "han_van": "用起长生凡谋遂，长生临墓发旧事。用败与死事壊毁，用絶事了人信至。",
+      "dich": "Sơ truyền ở trường sinh thì mưu việc toại; ở bại, ở tử thì việc hỏng; ở tuyệt thì việc xong, có người hoặc tin tới."
+     },
+     {
+      "han_van": "刑冲破害事阻隔，用空忧喜无实遮。",
+      "dich": "Gặp hình, xung, phá, hại thì việc cách trở; sơ truyền rơi vào không vong thì lo hay mừng đều không thật."
+     }
+    ]
+   },
+   {
+    "id": "tam_truyen",
+    "ten": "Việc đi tới đâu (trung truyền, mạt truyền)",
+    "hoi": "Sơ là đầu, trung là giữa, mạt là kết. So từng truyền với can ngày.",
+    "trang": "六壬大全/3",
+    "cau": [
+     {
+      "han_van": "克时心动惊忧起，克末有始必无终。",
+      "dich": "Khắc giờ thì lòng xao động, sinh lo; khắc mạt truyền thì có đầu mà không có cuối."
+     },
+     {
+      "han_van": "用岁中末或月日，移逺就近急速是。",
+      "dich": "Sơ truyền là thái tuế, trung và mạt là tháng, ngày thì việc từ xa thành gần, tới nhanh."
+     }
+    ]
+   },
+   {
+    "id": "thien_tuong",
+    "ten": "Ai, vật gì dính vào (thiên tướng)",
+    "hoi": "Tra tướng cưỡi thần trên can, trên chi và ba truyền ở thien_tuong.yaml; đối chiếu loại việc đang hỏi.",
+    "trang": "六壬大全/2",
+    "cau": [
+     {
+      "han_van": "生日为吉，虽凶将亦为吉，克日为凶，虽吉将亦为凶",
+      "dich": "Tướng xấu mà sinh can ngày thì vẫn tốt; tướng tốt mà khắc can ngày thì vẫn xấu."
+     },
+     {
+      "trang": "六壬大全/3",
+      "han_van": "天将入庙喜愈喜，凶将归家亦不虑",
+      "dich": "Tướng về đúng cung nhà: tướng tốt càng tốt, tướng xấu cũng không đáng lo."
+     }
+    ]
+   },
+   {
+    "id": "nien_menh",
+    "ten": "Soát theo năm mệnh người hỏi",
+    "hoi": "Cần năm sinh của người hỏi. Thiếu thì bỏ qua bước này.",
+    "trang": "六壬大全/3",
+    "cau": [
+     {
+      "han_van": "卜人十件莫移时，三传日辰并来期，行年太岁合本命，见其二字决凶疑",
+      "dich": "Xem cho người thì đủ mười thứ: ba truyền, thần trên can, thần trên chi, phương người tới, giờ hỏi, hành niên, thái tuế, bản mệnh."
+     }
+    ]
+   }
+  ]
+ }
+}

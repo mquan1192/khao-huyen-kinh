@@ -1056,6 +1056,7 @@ items:
     mon: luc_nham
     ten: Ngày đổi nguyệt tướng
     hoi: Nguyệt tướng đổi lúc nào?
+    khk_ref: rust/crates/khk-tam-thuc/src/luc_nham.rs (nguyet_tuong)
     readings:
       - key: A
         value: Đổi ở trung khí, khi mặt trời sang cung mới (sau Vũ Thủy dùng Hợi tướng)
@@ -1073,15 +1074,16 @@ items:
         votes:
           - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "雨水後四日零八時"}
     chon: A
-    khk: none
-    change: open
+    khk: A
+    change: added
     ly_do: >-
       Ba sách theo cách A, hai sách theo cách B, một sách theo cách C. Lịch KHK tính tiết khí theo vị trí thật của mặt trời
-      (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Áp dụng khi dựng trang Đại Lục Nhâm.
+      (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Trang Đại Lục Nhâm đang dùng cách này.
   - id: ln_ngay_dem
     mon: luc_nham
     ten: Ranh ngày và đêm khi chọn quý nhân
     hoi: Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm?
+    khk_ref: rust/crates/khk-tam-thuc/src/luc_nham.rs (mat_troi)
     readings:
       - key: A
         value: Từ lúc mặt trời mọc tới lúc lặn là ngày
@@ -1093,10 +1095,10 @@ items:
         votes:
           - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "常以星沒爲旦，星出爲暮"}
     chon: A
-    khk: none
-    change: open
+    khk: A
+    change: added
     ly_do: >-
-      Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Áp dụng khi dựng trang Đại Lục Nhâm; giờ Mão và giờ Dậu là
+      Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Trang Đại Lục Nhâm đang dùng cách này; giờ Mão và giờ Dậu là
       hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
 # Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
 not_used:
@@ -1116,6 +1118,7 @@ not_used:
 single_source:
   - {mon: tu_vi, source_id: ziwei_quanshu, ly_do: "紫微斗數全集 và 紫微斗數捷覽 chưa có bản công khai."}
   - {mon: mai_hoa, source_id: meihua_yishu, ly_do: "Sổ nguồn chỉ có một sách cho môn này."}
+  - {mon: trach_nhat, source_id: xiuyao_jing, ly_do: "Chỉ Hợp tuổi dùng, cho sao bản mệnh và vòng 三九秘宿; chưa thấy sách khác trong kho chép vòng này."}
 # Sách trong thư mục sách nền (sources/thu_muc.yaml) đã đọc bản chép mà chưa có điểm nào trùng với phép tính của KHK.
 thu_muc_da_doc:
   - {han: "星命溯源", ly_do: "Sách Thất Chính; chép miếu vượng của sao theo độ tú và các bài phú, không chép bảng ranh mười hai cung."}

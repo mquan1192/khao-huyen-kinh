@@ -52,9 +52,9 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 109,
+  "bo": 110,
   "toan_bo": 80,
-  "mot_phan": 29,
+  "mot_phan": 30,
   "chua_doc": 37,
   "chu": 6227876,
   "phieu": 62381,
@@ -378,6 +378,22 @@
     "cach": "toan_bo",
     "chu": 40793,
     "phieu": 659
+   }
+  },
+  {
+   "han": "宿曜經",
+   "vi": "Tú Diệu Kinh",
+   "mon": "trach_nhat",
+   "soan": "Đường Bất Không (不空) dịch, Dương Cảnh Phong (楊景風) chú",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/文殊師利菩薩及諸仙所說吉凶時日善惡宿曜經",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿"
    }
   },
   {

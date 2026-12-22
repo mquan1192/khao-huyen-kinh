@@ -5,7 +5,7 @@
 
 Với --khk-web: mở máy chủ trên một cổng trống với KHK_GIAO_DIEN=moi (bản có test-hooks thì đặt giờ thử
 cố định), đo xong thì tắt. Mỗi trang (/, /la-so, /chon-ngay, /lich, /van-khan, /phong-thuy, /tu-dien,
-/hoi, /cong-cu, /ve) đo:
+/hoi, /hop-tuoi, /nhac-ngay, /cong-cu, /ve) đo:
 
 - HTML: cỡ gzip (mức 9) của trang;
 - JS, CSS tải lúc mở trang: tổng cỡ gzip của mọi <script src> và <link rel=stylesheet> (dữ liệu giải
@@ -34,7 +34,7 @@ from urllib.parse import urljoin
 
 sys.dont_write_bytecode = True
 
-MAN = ["", "la-so", "chon-ngay", "lich", "van-khan", "phong-thuy", "tu-dien", "hoi", "cong-cu", "ve"]
+MAN = ["", "la-so", "chon-ngay", "lich", "van-khan", "phong-thuy", "tu-dien", "hoi", "hop-tuoi", "nhac-ngay", "cong-cu", "ve"]
 NGOAI_LE_LAP = re.compile(r"emblem|\bem-")
 NGUONG = {"html": 60 * 1024, "js": 60 * 1024, "css": 40 * 1024, "kinh": 3, "lap_vo_han": 0}
 

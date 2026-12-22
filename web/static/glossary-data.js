@@ -8,7 +8,7 @@ const TM = "Tam Mệnh Thông Hội";
 const DT = "Dương Trạch Thập Thư";
 const TT = "Thẩm Thị Huyền Không Học";
 const TS = "Tử Vi Đẩu Số Toàn Thư", UH = "Uyên Hải Tử Bình", HK = "Hiệp Kỷ Biện Phương Thư",
-  MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
+  MH = "Mai Hoa Dịch Số", TB = "Tăng San Bốc Dịch", KM = "Kỳ Môn Độn Giáp", LN = "Lục Nhâm Đại Toàn", LI = "Lịch tiết khí", TV = "Tục dân gian Việt";
 
 // [nhóm, thuật ngữ, giải nghĩa, nguồn, (tên khác…)]
 const GLOSS_ROWS = [
@@ -19,7 +19,7 @@ const GLOSS_ROWS = [
   ["Môn", "Lục Hào", "Gieo 6 hào thành quẻ, gắn can chi (nạp giáp), lục thân, lục thần rồi xét theo ngày tháng gieo.", TB, "Dịch bốc"],
   ["Môn", "Mai Hoa Dịch Số", "Khởi quẻ nhanh từ thời điểm hoặc con số, xét quan hệ ngũ hành giữa quẻ Thể và quẻ Dụng.", MH, "Mai Hoa"],
   ["Môn", "Trạch Nhật", "Chọn ngày giờ cho từng việc theo thần sát của ngày, tháng và xung hợp với tuổi người làm.", HK, "Chọn ngày"],
-  ["Môn", "Tam Thức", "Ba phép lớn của thuật số cổ: Kỳ Môn Độn Giáp, Thái Ất, Lục Nhâm (KHK có Kỳ Môn, Thái Ất, Thất Chính).", KM],
+  ["Môn", "Tam Thức", "Ba phép lớn của thuật số cổ: Kỳ Môn Độn Giáp, Thái Ất, Lục Nhâm. Lục Nhâm nằm ở trang Hỏi một việc.", KM],
   ["Môn", "Kỳ Môn Độn Giáp", "Bày 9 cung theo giờ: cửu tinh, bát môn, bát thần, can thiên bàn và địa bàn.", KM, "Kỳ Môn"],
   ["Môn", "Sổ vận mệnh", "Sổ gộp lá số Tử Vi, Bát Tự, lời sách và nhật ký sự kiện của một người để đối chiếu theo thời gian.", "KHK", "Sổ vận mệnh cá nhân"],
   ["Môn", "Lịch tiết khí", "Tra 24 tiết khí, tứ trụ của một thời điểm, số ngày tới tiết để khởi đại vận.", LI],
@@ -206,6 +206,12 @@ const GLOSS_ROWS = [
   ["Bát Tự", "Đại vận", "Vận 10 năm, đi từ trụ tháng thuận hay nghịch theo năm sinh âm dương và giới tính.", UH],
   ["Bát Tự", "Khởi vận", "Tuổi bắt đầu đại vận đầu tiên, tính từ số ngày sinh tới tiết (3 ngày = 1 năm).", UH],
   ["Bát Tự", "Lưu niên (Bát Tự)", "Can chi của năm đang xem, xét cùng đại vận đang đi.", UH],
+  // ----- Lục Nhâm -----
+  ["Lục Nhâm", "Đại Lục Nhâm", "Xem một việc bằng bàn 12 cung lập từ ngày, giờ hỏi và nguyệt tướng (大六壬): tứ khóa, tam truyền, mười hai thiên tướng.", LN, "Lục Nhâm"],
+  ["Lục Nhâm", "Nguyệt tướng", "Chi ứng với cung mặt trời đang đứng (月將), đổi ở trung khí; đặt chi này lên giờ hỏi thì được thiên bàn.", LN],
+  ["Lục Nhâm", "Tứ khóa", "Bốn cặp trên dưới (四課) lấy từ can ngày và chi ngày; xét cặp nào khắc nhau để tìm sơ truyền.", LN],
+  ["Lục Nhâm", "Tam truyền", "Sơ truyền, trung truyền, mạt truyền (三傳): ba thần nối nhau, chỉ lúc khởi, lúc giữa và lúc cuối của việc.", LN, "Sơ truyền", "Trung truyền", "Mạt truyền"],
+  ["Lục Nhâm", "Mười hai thiên tướng", "Mười hai tướng (天將) xếp quanh bàn bắt đầu từ Quý Nhân, thuận hoặc nghịch tùy cung Quý Nhân đứng.", LN],
   // ----- Kỳ Môn -----
   ["Kỳ Môn", "Độn", "Dương độn từ Đông chí tới trước Hạ chí, Âm độn nửa năm còn lại; quyết định chiều bày cung.", KM, "Âm độn", "Dương độn"],
   ["Kỳ Môn", "Cục", "Số 1–9 cho biết Mậu (Giáp ẩn) đứng cung nào ở địa bàn, theo tiết khí và nguyên.", KM],
@@ -353,7 +359,7 @@ const GLOSS_PLAIN = {
   "Lục Hào": "Cách gieo quẻ 6 vạch để hỏi về một việc.",
   "Mai Hoa Dịch Số": "Cách lập quẻ nhanh từ giờ hỏi hoặc từ một con số, để hỏi về một việc.",
   "Trạch Nhật": "Chọn ngày giờ cho một việc như cưới hỏi, làm nhà, khai trương.",
-  "Tam Thức": "Ba phép xem lớn của người xưa. KHK có Kỳ Môn, Thái Ất và Thất Chính.",
+  "Tam Thức": "Ba phép xem lớn của người xưa. Kỳ Môn, Thái Ất và Lục Nhâm.",
   "Kỳ Môn Độn Giáp": "Bày 9 ô theo giờ, mỗi ô có sao, cửa và thần, để xem một thời điểm.",
   "Sổ vận mệnh": "Sổ gộp lá số và những việc đã xảy ra trong đời một người, để so theo thời gian.",
   "Lịch tiết khí": "Tra 24 tiết khí trong năm và can chi của một thời điểm.",
@@ -541,6 +547,12 @@ const GLOSS_PLAIN = {
   "Đại vận": "Vận 10 năm của Bát Tự, nối nhau đi từ cột tháng.",
   "Khởi vận": "Tuổi bắt đầu vận 10 năm đầu tiên.",
   "Lưu niên (Bát Tự)": "Can chi của năm đang xem, xét cùng vận 10 năm đang đi.",
+  // Lục Nhâm
+  "Đại Lục Nhâm": "Cách xem một việc từ ngày giờ lúc hỏi, bằng một bàn 12 ô.",
+  "Nguyệt tướng": "Chữ chi của tháng theo vị trí Mặt Trời, dùng để xoay vòng trên của bàn Lục Nhâm.",
+  "Tứ khóa": "Bốn cặp chữ lấy từ ngày hỏi. Hai cặp đầu nói về người hỏi, hai cặp sau nói về việc.",
+  "Tam truyền": "Ba chữ nối nhau cho biết việc khởi ra sao, đi tới đâu và kết thế nào.",
+  "Mười hai thiên tướng": "Mười hai vị như Quý Nhân, Thanh Long, Bạch Hổ đứng quanh bàn, mỗi vị chỉ một loại người hoặc việc.",
   // Kỳ Môn
   "Độn": "Nửa năm từ Đông chí là Dương độn, nửa năm từ Hạ chí là Âm độn. Định chiều xếp các ô.",
   "Cục": "Số từ 1 tới 9 của bàn Kỳ Môn, định theo tiết khí.",

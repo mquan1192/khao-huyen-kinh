@@ -148,6 +148,21 @@ fn fu_yuan(year: i64, phai: Phai) -> Value {
            "group_vi": if dong { "Đông tứ mệnh" } else { "Tây tứ mệnh" }})
 }
 
+/// Tên Việt của một quẻ.
+pub(crate) fn ten_gua(g: &str) -> &'static str {
+    GUA_VI[vi_tri_gua(g)]
+}
+
+/// Sao đại du niên của quẻ `b` khởi từ cung `a` (dùng cho Hợp tuổi, để so với tiểu du niên).
+pub(crate) fn du_nien(a: &str, b: &str) -> Value {
+    let tu = vi_tri_gua(a);
+    let buoc = (vi_tri_gua(b) + 8 - tu) % 8;
+    let sao = buoc
+        .checked_sub(1)
+        .and_then(|n| YOU_NIAN[tu].chars().nth(n));
+    star(sao.unwrap_or('伏'))
+}
+
 /// Tám phương với sao du niên khởi từ cung `gua`.
 fn directions(gua: &str) -> Value {
     let i = vi_tri_gua(gua);

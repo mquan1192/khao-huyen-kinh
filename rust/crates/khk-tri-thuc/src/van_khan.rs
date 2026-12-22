@@ -424,6 +424,9 @@ pub fn listing() -> Vec<Value> {
         .collect()
 }
 
+/// Các kiểu ngày định sẵn của lễ.
+const CO_NGAY: [&str; 4] = ["am_co_dinh", "giao_thua", "tiet_khi", "hang_thang"];
+
 /// Các lễ có ngày định sẵn (âm lịch cố định, giao thừa, theo tiết khí, mùng 1 và rằm) rơi trong
 /// `so_ngay` ngày kể từ `today` (kể cả hôm nay), xếp theo ngày rồi theo thứ tự của [`listing`].
 /// Lễ tự chọn ngày (cưới, động thổ, giỗ...) không có ở đây. Dùng cho mục "Sắp tới" của giao diện.
@@ -434,7 +437,6 @@ pub fn listing() -> Vec<Value> {
 /// # Errors
 /// `DATE_OUT_OF_RANGE` khi `today` ngoài 1968–2100; lỗi đổi lịch như [`fill`].
 pub fn sap_toi(today: Ngay, so_ngay: i64) -> Result<Vec<Value>, Loi> {
-    const CO_NGAY: [&str; 4] = ["am_co_dinh", "giao_thua", "tiet_khi", "hang_thang"];
     let het = cong(today, so_ngay);
     let mut out: Vec<(Ngay, usize, Value)> = Vec::new();
     for (i, row) in listing().iter().enumerate() {
@@ -468,6 +470,36 @@ pub fn sap_toi(today: Ngay, so_ngay: i64) -> Result<Vec<Value>, Loi> {
     }
     out.sort_by_key(|(d, i, _)| (*d, *i));
     Ok(out.into_iter().map(|(_, _, v)| v).collect())
+}
+
+/// Mọi ngày của lễ `bai_id` trong `[tu, het)`; rỗng khi lễ không có ngày định sẵn (cưới, giỗ...).
+///
+/// # Errors
+/// `BAI_UNKNOWN`; `DATE_OUT_OF_RANGE` khi khoảng vượt 1968–2100; lỗi đổi lịch như [`fill`].
+pub(crate) fn cac_ngay(bai_id: &str, tu: Ngay, het: Ngay) -> Result<Vec<Ngay>, Loi> {
+    let bai = bai_theo_id(bai_id)
+        .ok_or_else(|| Loi::ma("BAI_UNKNOWN", format!("không có lễ {}", repr_str(bai_id))))?;
+    let mut ra = Vec::new();
+    if !CO_NGAY.contains(&bai["ngay"]["kieu"].as_str().unwrap_or_default()) {
+        return Ok(ra);
+    }
+    let mut tu = tu;
+    while tu < het {
+        let d = suggest_date(bai, tu)?;
+        if d < tu || d >= het {
+            break;
+        }
+        ra.push(d);
+        tu = cong(d, 1);
+    }
+    Ok(ra)
+}
+
+/// Tên của lễ (rỗng khi không có).
+pub(crate) fn ten_bai(bai_id: &str) -> &'static str {
+    bai_theo_id(bai_id)
+        .and_then(|b| b["ten"].as_str())
+        .unwrap_or_default()
 }
 
 /// `date.fromisoformat(s)` của Python 3.13 cho chuỗi 10 ký tự (`YYYY-MM-DD`, `YYYYMMDD…`,
