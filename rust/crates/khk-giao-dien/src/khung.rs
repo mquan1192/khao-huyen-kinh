@@ -23,6 +23,7 @@ impl<const N: usize> TaiSan for [(&str, &str); N] {
 pub struct BoiCanh<'a> {
     goc: String,
     tai_san: &'a dyn TaiSan,
+    dia_chi: Option<&'a str>,
 }
 
 impl std::fmt::Debug for BoiCanh<'_> {
@@ -42,7 +43,23 @@ impl<'a> BoiCanh<'a> {
         } else {
             format!("/{goc}")
         };
-        Self { goc, tai_san }
+        Self {
+            goc,
+            tai_san,
+            dia_chi: None,
+        }
+    }
+
+    /// Thêm địa chỉ công khai của trang (có `/` cuối), cho nội dung mở ngoài trang như tệp lịch.
+    #[must_use]
+    pub fn voi_dia_chi(mut self, dia_chi: Option<&'a str>) -> Self {
+        self.dia_chi = dia_chi;
+        self
+    }
+
+    /// Địa chỉ công khai của trang, có `/` cuối; `None` khi máy chủ không khai báo.
+    pub fn dia_chi(&self) -> Option<&str> {
+        self.dia_chi
     }
 
     /// Tiền tố đường dẫn, không có `/` cuối (`""` hoặc `"/khk"`).
@@ -85,6 +102,10 @@ pub enum Man {
     TuDien,
     /// `/hoi`: Hỏi một việc.
     Hoi,
+    /// `/hop-tuoi`: so tuổi hai người.
+    HopTuoi,
+    /// `/nhac-ngay`: nhắc rằm, lễ, giỗ bằng lịch điện thoại.
+    NhacNgay,
     /// `/cong-cu`: Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư, các môn khác.
     CongCu,
     /// `/ve`: Về `QMystic`.
@@ -93,7 +114,7 @@ pub enum Man {
 
 impl Man {
     /// Mọi trang, theo thứ tự mục từ trái sang phải.
-    pub const TAT_CA: [Self; 10] = [
+    pub const TAT_CA: [Self; 12] = [
         Self::TrangChu,
         Self::LaSo,
         Self::ChonNgay,
@@ -102,6 +123,8 @@ impl Man {
         Self::PhongThuy,
         Self::TuDien,
         Self::Hoi,
+        Self::HopTuoi,
+        Self::NhacNgay,
         Self::CongCu,
         Self::Ve,
     ];
@@ -120,18 +143,20 @@ impl Man {
         Self::TuDien,
     ];
 
-    /// Sáu trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
+    /// Tám trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
     /// thanh trên.
-    pub const THEM: [Self; 6] = [
+    pub const THEM: [Self; 8] = [
         Self::VanKhan,
         Self::PhongThuy,
         Self::TuDien,
         Self::Hoi,
+        Self::HopTuoi,
+        Self::NhacNgay,
         Self::CongCu,
         Self::Ve,
     ];
 
-    /// Vị trí trong thứ tự mục (0–9).
+    /// Vị trí trong thứ tự mục (0–11).
     pub fn thu_tu(self) -> usize {
         Self::TAT_CA
             .iter()
@@ -150,6 +175,8 @@ impl Man {
             Self::PhongThuy => "phong-thuy",
             Self::TuDien => "tu-dien",
             Self::Hoi => "hoi",
+            Self::HopTuoi => "hop-tuoi",
+            Self::NhacNgay => "nhac-ngay",
             Self::CongCu => "cong-cu",
             Self::Ve => "ve",
         }
@@ -180,6 +207,8 @@ impl Man {
             Self::PhongThuy => "Phong thủy",
             Self::TuDien => "Từ điển",
             Self::Hoi => "Hỏi một việc",
+            Self::HopTuoi => "Hợp tuổi",
+            Self::NhacNgay => "Nhắc ngày",
             Self::CongCu => "Công cụ khác",
             Self::Ve => "Về QMystic",
         }
@@ -196,6 +225,8 @@ impl Man {
             Self::PhongThuy => "i-laban",
             Self::TuDien => "i-tracuu",
             Self::Hoi => "i-hoi",
+            Self::HopTuoi => "i-hoptuoi",
+            Self::NhacNgay => "i-nhac",
             Self::CongCu => "i-congcu",
             Self::Ve => "i-ve",
         }
@@ -218,6 +249,7 @@ impl Man {
             Self::LaSo => "css/la-so.css",
             Self::TuDien => "css/tu-dien.css",
             Self::Hoi | Self::CongCu => "css/tra-cuu.css",
+            Self::HopTuoi | Self::NhacNgay => "css/hop-nhac.css",
             Self::Ve => "css/ve.css",
             Self::ChonNgay | Self::Lich => "css/lich.css",
             Self::VanKhan => "css/van-khan.css",
@@ -232,6 +264,7 @@ impl Man {
             Self::LaSo => Some("la-so.js"),
             Self::TuDien => Some("tu-dien.js"),
             Self::Hoi | Self::CongCu => Some("tra-cuu.js"),
+            Self::HopTuoi | Self::NhacNgay => Some("hop-nhac.js"),
             Self::Ve => Some("ve.js"),
             Self::ChonNgay => Some("chon-ngay.js"),
             Self::Lich => Some("lich.js"),
@@ -463,7 +496,7 @@ fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     );
 }
 
-/// Bảng "Thêm": sáu trang còn lại, lưới 3 cột (icon và tên). Ba trang đầu đã có trên thanh trên nên
+/// Bảng "Thêm": tám trang còn lại, lưới 3 cột (icon và tên). Ba trang đầu đã có trên thanh trên nên
 /// ẩn từ 1024 px (lớp `o-duoi`).
 fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the(
@@ -681,7 +714,7 @@ mod tests {
                     | Man::VanKhan
                     | Man::PhongThuy
                     | Man::TuDien => 2,
-                    Man::Hoi | Man::CongCu | Man::Ve => 1,
+                    Man::Hoi | Man::HopTuoi | Man::NhacNgay | Man::CongCu | Man::Ve => 1,
                 };
                 assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
             }
@@ -712,7 +745,7 @@ mod tests {
                 | Man::VanKhan
                 | Man::PhongThuy
                 | Man::TuDien => 2,
-                Man::Hoi | Man::CongCu | Man::Ve => 1,
+                Man::Hoi | Man::HopTuoi | Man::NhacNgay | Man::CongCu | Man::Ve => 1,
             };
             assert_eq!(hien_tai, can, "{man:?}: aria-current");
             // Một giọt kính trên mỗi thanh.
@@ -791,6 +824,6 @@ mod tests {
         assert_eq!(Man::tu_duong_dan("/nha-cua"), None);
         assert_eq!(Man::tu_duong_dan("la-so"), None);
         assert!(Man::THEM.iter().all(|m| m.trong_them_duoi()));
-        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 3);
+        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 5);
     }
 }

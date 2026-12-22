@@ -1,6 +1,6 @@
 //! Giao diện mới (`KHK_GIAO_DIEN=moi`) qua HTTP thật trên cổng loopback:
 //!
-//! - đủ mười trang, không mã nội tuyến, `ETag` và 304; đường dẫn tệp cũ trả 404; `/api/*` giữ nguyên;
+//! - đủ mười hai trang, không mã nội tuyến, `ETag` và 304; đường dẫn tệp cũ trả 404; `/api/*` giữ nguyên;
 //! - mặc định (`cu`) không mở trang mới;
 //! - `KHK_BASE_PATH` áp cho mọi liên kết;
 //! - tài sản `/a/*`: brotli, gzip hoặc bản gốc theo `Accept-Encoding`, `Vary`, `immutable`, 304;
@@ -17,7 +17,7 @@ use std::sync::Arc;
 
 use khk_web::{CauHinh, May};
 
-const TRANG: [&str; 10] = [
+const TRANG: [&str; 12] = [
     "/",
     "/la-so",
     "/chon-ngay",
@@ -26,6 +26,8 @@ const TRANG: [&str; 10] = [
     "/phong-thuy",
     "/tu-dien",
     "/hoi",
+    "/hop-tuoi",
+    "/nhac-ngay",
     "/cong-cu",
     "/ve",
 ];

@@ -22,3 +22,4 @@ bo:
   - {han: "黃帝金匱玉衡經", ngay_doc: 2026-12-22, phan: "Kinh thứ tư về thiệp hại", chung: [sources/doi_chieu.yaml, "jinkui_yuheng"]}
   - {han: "黃帝授三子玄女經", ngay_doc: 2026-12-22, phan: "Bảng quý nhân ngày và đêm ở đầu sách", chung: [sources/doi_chieu.yaml, "xuannv_jing"]}
   - {han: "虎鈐經", ngay_doc: 2026-12-22, phan: "Quyển 12, phép Lục Nhâm", chung: [sources/doi_chieu.yaml, "huqian_jing"]}
+  - {han: "宿曜經", ngay_doc: 2026-12-22, phan: "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿", chung: [rust/crates/khk-web/src/ghep/hop_tuoi.rs, "宿曜經"]}

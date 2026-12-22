@@ -16,6 +16,7 @@ path = "src/main.rs"
 khk-cli.workspace = true
 khk-lich.workspace = true
 khk-bat-tu.workspace = true
+khk-tam-thuc.workspace = true
 khk-tri-thuc.workspace = true
 khk-giao-dien.workspace = true
 axum.workspace = true

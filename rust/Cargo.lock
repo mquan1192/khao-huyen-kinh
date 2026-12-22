@@ -368,6 +368,7 @@ dependencies = [
  "flate2",
  "khk-lich",
  "serde",
+ "serde_json",
  "sha2",
 ]
 
@@ -418,6 +419,7 @@ dependencies = [
  "khk-cli",
  "khk-giao-dien",
  "khk-lich",
+ "khk-tam-thuc",
  "khk-tri-thuc",
  "serde_json",
  "sha2",
