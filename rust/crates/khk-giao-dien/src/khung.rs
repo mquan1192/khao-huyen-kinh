@@ -316,9 +316,15 @@ fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &s
     } else {
         "seg"
     };
+    let mut tt_nhom: Vec<ThuocTinh<'_>> =
+        vec![("class", lop), ("role", "group"), ("aria-label", nhan)];
+    let ngon_ngu = thuoc_tinh == "data-set-lang";
+    if ngon_ngu {
+        tt_nhom.push(("translate", "no"));
+    }
     h.the(
         "div",
-        &[("class", lop), ("role", "group"), ("aria-label", nhan)],
+        &tt_nhom,
         |h| {
             for (gia_tri, chu, lop_nut) in nut {
                 let mut tt: Vec<ThuocTinh<'_>> = vec![
@@ -326,6 +332,9 @@ fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &s
                     (thuoc_tinh, gia_tri),
                     ("aria-pressed", "false"),
                 ];
+                if ngon_ngu {
+                    tt.push(("lang", gia_tri));
+                }
                 if !lop_nut.is_empty() {
                     tt.push(("class", lop_nut));
                 }
@@ -344,6 +353,13 @@ const CO_CHU: [(&str, &str, &str); 3] = [
     ("s", "Nhỏ", "fs-s"),
     ("m", "Vừa", "fs-m"),
     ("l", "Lớn", "fs-l"),
+];
+
+/// Tên mỗi ngôn ngữ viết bằng chính ngôn ngữ đó, không dịch.
+const NGON_NGU: [(&str, &str, &str); 3] = [
+    ("vi", "Tiếng Việt", ""),
+    ("en", "English", ""),
+    ("ja", "日本語", ""),
 ];
 
 /// Lớp kính của thanh điều hướng (thấu kính rỗng cho `lg.js`).
@@ -482,7 +498,7 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                 ("type", "button"),
                 ("class", "nut-tron nut-set"),
                 ("popovertarget", "cai-dat"),
-                ("aria-label", "Giao diện và cỡ chữ"),
+                ("aria-label", "Giao diện, cỡ chữ, ngôn ngữ"),
             ],
             |h| bieu_tuong(h, "i-caidat"),
         );
@@ -644,6 +660,8 @@ fn dung_trang(
                 nhom_nut(h, "Giao diện", "data-set-theme", &GIAO_DIEN);
                 h.the_chu("p", &[("class", "lb")], "Cỡ chữ");
                 nhom_nut(h, "Cỡ chữ", "data-set-fs", &CO_CHU);
+                h.the_chu("p", &[("class", "lb")], "Ngôn ngữ");
+                nhom_nut(h, "Ngôn ngữ", "data-set-lang", &NGON_NGU);
             });
             h.the(
                 "div",

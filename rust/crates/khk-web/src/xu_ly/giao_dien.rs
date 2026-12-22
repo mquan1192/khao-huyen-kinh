@@ -24,6 +24,7 @@ use khk_giao_dien::phan as doan;
 use khk_giao_dien::trang_chu::{self, TrangChu};
 use khk_giao_dien::{BoiCanh, Man, khung, man_cho};
 use khk_lich::thoi_gian::{Moc, Ngay};
+use khk_ngon_ngu::Ngu;
 use serde_json::Value;
 
 use super::{ASSET_CACHE, BoDem, GioiHanLoai, US_PER_HOUR, YeuCau, chan, log, unquote};
@@ -224,8 +225,8 @@ impl YeuCau<'_> {
             .is_some_and(|a| a.to_ascii_lowercase().contains("text/html"))
     }
 
-    /// Gửi HTML dựng lúc chạy: nén theo `Accept-Encoding`, `Vary: Accept-Encoding`. `etag` (của bản
-    /// gốc) có thì thêm hậu tố theo mã hóa như tài sản, và `If-None-Match` khớp bản nào cũng trả 304.
+    /// Gửi HTML dựng lúc chạy: nén theo `Accept-Encoding`; `Vary` có `Cookie` vì ngôn ngữ
+    /// chọn bằng cookie. `etag` (của bản gốc) có thì thêm hậu tố theo mã hóa như tài sản, và `If-None-Match` khớp bản nào cũng trả 304.
     fn gui_html(
         &self,
         status: u16,
@@ -236,7 +237,7 @@ impl YeuCau<'_> {
         let ma = tai_san::chon_dong(self.header("accept-encoding").as_deref(), html.len());
         let mut them = vec![
             ("cache-control", cache.to_owned()),
-            ("vary", "Accept-Encoding".to_owned()),
+            ("vary", "Accept-Encoding, Cookie".to_owned()),
         ];
         if let Some(etag) = etag {
             let goc = etag.trim_matches('"');
@@ -261,15 +262,39 @@ impl YeuCau<'_> {
         )
     }
 
+    /// Ngôn ngữ người xem chọn (cookie `qm_lang` do `core.js` ghi); `None` là tiếng Việt.
+    fn ngu(&self) -> Option<Ngu> {
+        self.header("cookie")?
+            .split(';')
+            .find_map(|c| c.trim().strip_prefix("qm_lang="))
+            .and_then(Ngu::tu_ma)
+    }
+
+    /// HTML theo ngôn ngữ người xem chọn. Bản dịch giữ trong bộ đệm kết quả theo nội dung gốc.
+    fn dich(&self, html: String) -> String {
+        let Some(ngu) = self.ngu() else { return html };
+        let dem = &self.may.bo_dem;
+        let khoa = BoDem::khoa("ngon-ngu", ngu.ma(), html.as_bytes());
+        if let Some((_, than)) = khoa.as_ref().and_then(|k| dem.lay(k, self.may.now())) {
+            return String::from_utf8_lossy(&than).into_owned();
+        }
+        let ra = khk_ngon_ngu::dich_html(&html, ngu);
+        if let Some(k) = &khoa {
+            dem.dat(k, 200, Bytes::from(ra.clone()), self.may.now());
+        }
+        ra
+    }
+
     /// Trang HTML: `ETag` theo nội dung, `If-None-Match` khớp thì 304.
     fn gui_trang(&self, status: u16, html: String) -> (u16, Response) {
+        let html = self.dich(html);
         let etag = tinh::etag_cua(html.as_bytes());
         self.gui_html(status, html, "no-cache", Some(etag))
     }
 
     /// Đoạn HTML cho `fetch` và trang có kết quả: không giữ ở trình duyệt.
     fn gui_doan(&self, status: u16, html: String) -> (u16, Response) {
-        self.gui_html(status, html, "no-store", None)
+        self.gui_html(status, self.dich(html), "no-store", None)
     }
 
     /// Trang báo lỗi (404, 429...) cho trình duyệt xin HTML ở giao diện mới.
@@ -370,6 +395,13 @@ impl YeuCau<'_> {
 
     fn tai_san(&self, ten_bam: &str) -> Option<(u16, Response)> {
         let t = tai_san::tim(ten_bam)?;
+        // `?nn=en-<dấu bảng>`: tệp có chữ, trang tiếng Anh và tiếng Nhật gọi bản đã dịch.
+        if let Some(ngu) = super::qs_dau(&self.query, "nn")
+            .and_then(|n| Ngu::tu_ma(n.split('-').next().unwrap_or("")))
+            && let Some(than) = tai_san::da_dich(t, ngu)
+        {
+            return Some(self.tai_san_dich(t, &than));
+        }
         let (ma, than) = t.chon(self.header("accept-encoding").as_deref());
         let mut them = vec![
             ("cache-control", ASSET_CACHE.to_owned()),
@@ -388,6 +420,21 @@ impl YeuCau<'_> {
         }
         let ctype = tinh::content_type(t.ten_bam);
         Some((200, self.gui(200, Bytes::from_static(than), &ctype, &them)))
+    }
+
+    /// Bản đã dịch của một tài sản: nén lúc gửi, giữ một năm như bản gốc (địa chỉ có dấu của bảng dịch).
+    fn tai_san_dich(&self, t: &tai_san::TaiSanNhung, than: &[u8]) -> (u16, Response) {
+        let ma = tai_san::chon_dong(self.header("accept-encoding").as_deref(), than.len());
+        let mut them = vec![
+            ("cache-control", ASSET_CACHE.to_owned()),
+            ("vary", "Accept-Encoding".to_owned()),
+        ];
+        let (ma, than) = tai_san::nen(ma, than.to_vec());
+        if let Some(enc) = ma.ten() {
+            them.push(("content-encoding", enc.to_owned()));
+        }
+        let ctype = tinh::content_type(t.ten_bam);
+        (200, self.gui(200, Bytes::from(than), &ctype, &them))
     }
 
     /// `POST /phan/<ten>`.

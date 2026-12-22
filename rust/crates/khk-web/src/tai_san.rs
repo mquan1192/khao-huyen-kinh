@@ -2,6 +2,12 @@
 //! dưới `/a/<tên>.<10 hex>.<đuôi>`: chọn bản brotli, gzip hay bản gốc theo `Accept-Encoding`, giữ một
 //! năm (`immutable`), `Vary: Accept-Encoding`, `ETag` theo nội dung và mã hóa.
 
+use std::collections::BTreeMap;
+use std::sync::{Mutex, PoisonError};
+
+use axum::body::Bytes;
+use khk_ngon_ngu::Ngu;
+
 /// Một tệp của `web/giao-dien` nhúng lúc build.
 #[derive(Debug)]
 pub(crate) struct TaiSanNhung {
@@ -27,6 +33,28 @@ pub(crate) fn tim(ten_bam: &str) -> Option<&'static TaiSanNhung> {
         .binary_search_by(|t| t.ten_bam.cmp(ten_bam))
         .ok()
         .map(|i| &TAI_SAN[i])
+}
+
+/// Bản đã dịch, giữ theo tên tệp và ngôn ngữ (số tệp cố định nên không cần dọn).
+static DA_DICH: Mutex<BTreeMap<(&'static str, &'static str), Bytes>> = Mutex::new(BTreeMap::new());
+
+/// Nội dung đã dịch của tệp JavaScript hoặc dữ liệu giải nghĩa; `None` với tệp không có chữ để dịch.
+pub(crate) fn da_dich(t: &'static TaiSanNhung, ngu: Ngu) -> Option<Bytes> {
+    let khoa = (t.ten, ngu.ma());
+    let giu = || DA_DICH.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(b) = giu().get(&khoa) {
+        return Some(b.clone());
+    }
+    let goc = std::str::from_utf8(t.than).ok()?;
+    let ra = match t.ten {
+        "du-lieu/tu-dien.json" => khk_ngon_ngu::dich_tu_dien(goc, ngu)?,
+        "du-lieu/chu-han.json" => khk_ngon_ngu::dich_chu_han(goc, ngu)?,
+        ten if ten.rsplit('.').next() == Some("js") => khk_ngon_ngu::dich_js(goc, ngu),
+        _ => return None,
+    };
+    let ra = Bytes::from(ra);
+    giu().insert(khoa, ra.clone());
+    Some(ra)
 }
 
 /// Bảng tên logic → tên băm cho `khk-giao-dien`.

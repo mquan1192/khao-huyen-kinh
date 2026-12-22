@@ -235,6 +235,8 @@ button.chip{min-height:40px;align-items:center;cursor:pointer}
 .md-sec>:first-child{margin-top:0}
 #ls-so-nd{display:flex;flex-direction:column;gap:var(--gap)}
 #ls-so-nd[aria-busy=true]::before{content:"Đang soạn Sổ vận mệnh…";color:var(--mu);font-size:.9rem}
+:root:lang(en) #ls-so-nd[aria-busy=true]::before{content:"Preparing the Life record…"}
+:root:lang(ja) #ls-so-nd[aria-busy=true]::before{content:"運命の記録を作成中…"}
 .xuat-md{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
 .xuat-txt{display:grid;gap:2px}
 .xuat-txt small{font-size:.8rem}
