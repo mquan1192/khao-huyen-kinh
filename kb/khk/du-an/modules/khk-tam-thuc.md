@@ -41,6 +41,8 @@
 | Hoàng Đế Kim Quỹ Ngọc Hành Kinh | 黃帝金匱玉衡經 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh | 黃帝授三子玄女經 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Hổ Kiềm Kinh | 虎鈐經 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Đại Lục Nhâm Bí Bản | 大六壬秘本 | PUBLIC_FACSIMILE_LOCATED |
+| Ngự Định Lục Nhâm Trực Chỉ | 御定六壬直指 | PUBLIC_FACSIMILE_LOCATED |
 
 Chi tiết: `du-lieu/so-nguon/works.yaml`.
 

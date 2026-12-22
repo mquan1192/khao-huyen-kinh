@@ -22,11 +22,12 @@ KHK dùng bản Toàn Thư (Wikisource, quyển 2, mục 「安祿權科忌四�
 |---|---|---|---|
 | Canh | Dương, Vũ, **Âm**, **Đồng** (「庚日武陰同」) | Dương, Vũ, **Đồng**, **Âm** | Sách Việt: Huyền Vi, Thiên Lương, Việt Viêm Tử; phần mềm Nhật Nguyệt (mặc định) |
 | | | Dương, Vũ, **Phủ**, **Đồng** | Trung Châu phái (Vương Đình Chi) |
-| | | Dương, Vũ, **Đồng**, **Tướng** | Một số người theo Phi Tinh; một bản số hóa Toàn Thư bị KHK nghi là chép sai |
+| | | Dương, Vũ, **Đồng**, **Tướng** (「庚日武同相」) | Bản khắc 南陽堂 của Toàn Thư (bài ca tờ 75 và các lá số mẫu tuổi Canh); một số người theo Phi Tinh |
 | Nhâm | Lương, Tử, **Phủ**, Vũ (「壬梁紫府武」) | Lương, Tử, **Tả Phù**, Vũ | iztro, Nhật Nguyệt, phần lớn sách và phần mềm Việt |
 | Tân | Cự, **Dương**, Khúc, Xương | Cự, **Lương**, Khúc, Xương | Chỉ có trong bản số hóa *Tân Biên*, chưa đối chiếu với bản in (theo Nhật Nguyệt) |
 
 Ghi chú:
+- Can Canh: bản khắc và bản chép mạng của Toàn Thư khác nhau (`tv_tu_hoa` trong `du-lieu/so-nguon/doi_chieu.yaml`). Ngày 22/12/2026 anh Quân chốt giữ bảng đang dùng và ghi rõ ba cách trên lá số.
 - Bản Đạo Tạng 1607 không có bảng tứ hóa. Vì vậy chọn bản nào là chọn phái, không phải sửa lỗi.
 - Ở can Canh, bản của KHK cũng là bản của iztro và *Tân Biên*. Điểm KHK khác số đông thực ra nằm ở **can Nhâm**.
 - Khi người dùng sinh năm Canh, Nhâm hoặc Tân, CLI có cảnh báo `TU_HOA_VARIANT`. Model phải nêu rõ phái đang dùng và dòng dị bản.
@@ -34,9 +35,9 @@ Ghi chú:
 
 ### Khác biệt khác giữa các phái (cũng chỉ ghi chú)
 Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho các mục này:
-- **Thiên Khôi, Thiên Việt:** bản chép Toàn Thư (「甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸兔蛇藏，丙丁猪狗位」) chỉ cho **cặp cung**, không nói cung nào là Khôi, cung nào là Việt. CLI mặc định chỉ báo cặp cung (`khoi_viet_hoa_linh`). Dị bản đã gặp khi đối chiếu (cảnh báo `KHOI_VIET_VARIANT`):
-  - Can Bính, Đinh: bản chép Toàn Thư ghi Hợi, Tuất; bài Thiên Ất quý nhân phổ biến và iztro dùng Hợi, Dậu (「丙丁猪鸡」).
-  - Can Tân: đọc bài ca theo thứ tự thì Khôi ở Dần, Việt ở Ngọ; iztro đặt ngược lại.
+- **Thiên Khôi, Thiên Việt:** KHK theo bản khắc Toàn Thư (「甲戊庚牛羊 乙己鼠猴鄉 六辛逢馬虎 壬癸兔蛇藏 丙丁猪鷄位」) từ ngày 22/12/2026. Bài ca chỉ cho **cặp cung**, không nói cung nào là Khôi, cung nào là Việt. CLI mặc định chỉ báo cặp cung (`khoi_viet_hoa_linh`). Dị bản đã gặp khi đối chiếu (cảnh báo `KHOI_VIET_VARIANT`):
+  - Can Bính, Đinh: bản chép mạng ghi Hợi, Tuất (「丙丁猪狗位」); bản khắc, bài Thiên Ất quý nhân phổ biến và iztro dùng Hợi, Dậu.
+  - Can Tân: bản chép mạng ghi 「虎马」 (Khôi ở Dần, Việt ở Ngọ); bản khắc và iztro đặt Khôi ở Ngọ, Việt ở Dần.
   - Can Canh: *Tân Biên* đặt ở Ngọ và Dần; Toàn Thư và *Đẩu Số Tinh Thành* đặt ở Sửu và Mùi.
 - **Chiều vòng Tràng Sinh:** *Tân Biên* theo âm dương năm và giới tính; Toàn Thư chỉ theo giới tính. KHK theo Toàn Thư.
 - **Cung khởi đại hạn đầu tiên:** *Tân Biên* khởi từ cung Mệnh; Toàn Thư khởi từ cung kế bên. KHK đang dùng profile vận hành phổ biến là khởi từ Mệnh (`COMMON_BUREAU_AGE_DECADAL_PROFILE_V1`), và engine có ghi rõ profile này không phải nguyên văn Toàn Thư.
@@ -49,7 +50,7 @@ Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho c�
 ## Độ sáng sao (2026-11-22)
 - Nguồn: bảng 「庙 旺 得地 利益 平和 不得地 落陷」 trong 紫微斗數全書/卷二 (Wikisource), chép nguyên văn vào `du-lieu/nguyen-van/quanshu_brightness_table.txt`. Gồm 14 chính tinh, Xương, Khúc, Lộc Tồn, Kình Dương, Đà La, Hỏa, Linh. Sao khác không có độ sáng.
 - Bảng tự nhất quán: chi nào cũng đủ 14 chính tinh, Xương Khúc, Hỏa Linh; Lộc Tồn không ở Thìn Tuất Sửu Mùi, Kình Dương không ở Dần Thân Tỵ Hợi, Đà La không ở Tý Ngọ Mão Dậu.
-- Đối chiếu iztro: 232/232 ô của bảng khớp; trên 382 lá số ngẫu nhiên, 7.640/7.640 độ sáng khớp. Vị trí Hỏa Linh (khi bật profile thứ cấp) khớp hết; Khôi Việt lệch đúng ở các dị bản đã ghi trên.
+- Đối chiếu iztro: 232/232 ô của bảng khớp; trên 382 lá số ngẫu nhiên, 7.640/7.640 độ sáng khớp. Vị trí Hỏa Linh (khi bật profile thứ cấp) khớp hết; Khôi Việt lúc đó lệch đúng ở can Bính, Đinh, Tân, là ba can đã đổi theo bản khắc ngày 22/12/2026.
 - Chưa đối chiếu với bản quét gốc (`scan_verified: false`).
 
 ## Tạp diệu ngoài engine (2026-11-25)

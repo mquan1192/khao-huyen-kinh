@@ -24,6 +24,9 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 | 16 | Văn khấn: lời báo `BAI_UNKNOWN` khi mã lễ chứa ký tự Unicode hiếm không in được (ký tự chưa gán, một số ký tự định dạng) | `repr()` thoát theo bảng Unicode đầy đủ | Thoát ký tự điều khiển, khoảng trắng và các ký tự định dạng thường gặp | Thư viện chuẩn của Rust không có bảng loại ký tự Unicode; mã lỗi giống nhau |
 | 17 | Trạch Nhật (`trach-nhat`): `timezone` là tên múi giờ IANA khác `Asia/Ho_Chi_Minh`, `UTC`, `GMT` và các múi cố định `Etc/*` (ví dụ `Asia/Tokyo`, `Asia/Saigon`) | Tính theo cơ sở dữ liệu múi giờ của máy chạy | `INPUT_INVALID` | Không có thư viện múi giờ trong danh sách được duyệt; kết quả bản Python cũng tùy bản tzdata của máy. Giao diện web không gửi `timezone`; mặc định `Asia/Ho_Chi_Minh` có đủ lịch sử đổi giờ 1906-1975 |
 | 31 | Trạch Nhật: bảng tháng của 九坎, 九焦 (辰丑戌未卯子酉午寅亥申巳) và 天火 (子酉午卯) | 九坎, 九焦: 辰子申未卯亥戌午寅丑酉巳; 天火: 子卯午酉 | Theo sách, đổi kết quả chọn ngày của các việc 鼓鑄, 補垣塞穴, 取魚, 乘船渡水, 栽種, 苫蓋 | Bảng cũ lệch sách, xem `tn_cuu_kham`, `tn_thien_hoa` ở `docs/DOI_CHIEU_SACH.md`. Chủ dự án duyệt ngày 22/12/2026 |
+| 32 | Trạch Nhật: 重日 | Riêng ngày 己亥 | Mọi ngày chi 巳 và 亥; thêm ngày bị kỵ ở nhóm việc an táng | Ba sách chép giống nhau, xem `tn_trung_nhat` ở `docs/DOI_CHIEU_SACH.md`. Chủ dự án duyệt ngày 22/12/2026 |
+| 33 | Tử Vi: Khôi Việt của năm 丙, 丁, 辛 | 丙, 丁: 亥, 戌; 辛: Khôi 寅, Việt 午 | 丙, 丁: 亥, 酉; 辛: Khôi 午, Việt 寅 | Theo bản khắc Toàn Thư, xem `tv_khoi_viet`. Chủ dự án duyệt ngày 22/12/2026 |
+| 34 | Tử Vi: lời cảnh báo `KHOI_VIET_VARIANT`, `TU_HOA_VARIANT` | Nêu dị bản theo bản chép mạng | Nêu cả bản khắc; năm 庚 ghi rõ ba cách tứ hóa, bảng tính không đổi | Chủ dự án chốt ngày 22/12/2026 |
 
 ## Máy chủ web
 

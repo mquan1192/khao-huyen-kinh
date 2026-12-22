@@ -148,3 +148,22 @@ fn ban_nhat_dau_cau_va_chu_han_lap() {
     );
     assert_eq!(ja("<p>Khôn (坤)</p>"), "<p>坤</p>");
 }
+
+/// Thẻ quẻ giờ ở trang chủ đổi theo giờ xem, nên thử đủ 64 quẻ ở chỗ quẻ biến.
+#[test]
+fn que_gio_du_64_que() {
+    let ten: Vec<&str> = include_str!("../../khk-dich/src/ten_que.rs")
+        .lines()
+        .filter_map(|d| d.trim().strip_prefix("(\"")?.split('"').nth(2))
+        .collect();
+    assert_eq!(ten.len(), 64);
+    for t in ten {
+        let html = format!(
+            "<div aria-label=\"Quẻ {t} biến {t}, hào 4 động\"></div><small>biến {t} · hào 4</small>"
+        );
+        for ngu in [Ngu::En, Ngu::Ja] {
+            let (_, thieu, _) = khk_ngon_ngu::dich_html_ghi_thieu(&html, ngu);
+            assert!(thieu.is_empty(), "{t}: {thieu:?}");
+        }
+    }
+}

@@ -9,11 +9,12 @@ Thư mục này là dữ liệu để dựng trang Đại Lục Nhâm. Nguồn c
 | `thien_tuong.yaml` | Mười hai thiên tướng: nghĩa và lời sách khi đứng ở từng chi |
 | `nguyet_tuong.yaml` | Mười hai nguyệt tướng: tên, khí bắt đầu, nghĩa |
 | `khoa_the.yaml` | 62 khóa thể: câu định nghĩa trong sách, lời dịch |
+| `truc_chi.json` | 720 khóa của 御定六壬直指, chép tay từ ảnh: `khoa` số thứ tự trong ngày, `to` tờ ảnh, tam truyền, khóa thể, bốn câu quyết, lời giải và ví dụ chữ Hán. 21 khóa có tam truyền khác KHK ghi thêm `khk`: 15 khóa do phép thiệp hại, 6 khóa lẻ. Chữ hoặc đoạn đọc chưa chắc có dấu `？` |
 | `cach_doc.yaml` | Sáu bước đọc một khóa, mỗi bước có câu trích |
 
 ## Chỗ các sách chép lệch
 
-KHK chọn theo số đông, xem các mục `ln_*` trong `du-lieu/so-nguon/doi_chieu.yaml`. Phép thiệp hại lấy độ sâu (năm sách trên sáu).
+KHK chọn theo số đông, xem các mục `ln_*` trong `du-lieu/so-nguon/doi_chieu.yaml`. Phép thiệp hại lấy độ sâu (năm sách trên tám).
 
 ## Kiểm
 

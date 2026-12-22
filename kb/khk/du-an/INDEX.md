@@ -33,3 +33,4 @@
 | khk/du-an: quyết định và điểm còn mở | `notes.md` | viết tay |
 | Cách giữ KB luôn mới | `topics/cap-nhat-kb.md` | viết tay |
 | Quy tắc chọn khi các sách chép khác nhau | `topics/quy-tac-chon-di-ban.md` | viết tay |
+| Chín bộ sách ảnh đọc ngày 22/12/2026 | `topics/sach-anh-2026-12-22.md` | viết tay |

@@ -102,11 +102,11 @@ pub fn sao_vi(han: &str) -> &str {
 
 /// Dị bản Khôi Việt theo can năm (`KHOI_VIET_VARIANTS`): Bính, Đinh, Canh, Tân.
 pub fn di_ban_khoi_viet(can: usize) -> Option<&'static str> {
-    const BINH_DINH: &str = "bản khác chép Hợi, Dậu (丙丁猪鸡, bài Thiên Ất quý nhân phổ biến; phần mềm iztro), thay cho Hợi, Tuất của bản chép Toàn Thư";
+    const BINH_DINH: &str = "bản chép mạng của Toàn Thư ghi Hợi, Tuất (丙丁猪狗), thay cho Hợi, Dậu của bản khắc (丙丁猪鷄, cũng là bài Thiên Ất quý nhân phổ biến)";
     match can {
         2 | 3 => Some(BINH_DINH),
         7 => Some(
-            "bản khác xếp ngược lại: Khôi ở Ngọ, Việt ở Dần (phần mềm iztro), thay cho Khôi ở Dần, Việt ở Ngọ khi đọc bài ca theo thứ tự",
+            "bản chép mạng của Toàn Thư ghi ngược lại: Khôi ở Dần, Việt ở Ngọ (六辛逢虎马), thay cho Khôi ở Ngọ, Việt ở Dần của bản khắc (六辛逢馬虎)",
         ),
         6 => Some(
             "bản khác chép Ngọ, Dần (Tân Biên, theo Nhật Nguyệt), thay cho Sửu, Mùi của Toàn Thư",
@@ -119,7 +119,7 @@ pub fn di_ban_khoi_viet(can: usize) -> Option<&'static str> {
 pub fn di_ban_tu_hoa(can: usize) -> Option<&'static str> {
     match can {
         6 => Some(
-            "bản khác chép: Đồng Khoa, Âm Kỵ (sách Việt, Nhật Nguyệt); Phủ Khoa, Đồng Kỵ (Trung Châu); Đồng Khoa, Tướng Kỵ",
+            "có ba cách hay gặp: (1) Âm Khoa, Đồng Kỵ (bản chép mạng của Toàn Thư, KHK đang dùng); (2) Đồng Khoa, Tướng Kỵ (bản khắc của Toàn Thư, cả bài ca lẫn lá số mẫu); (3) Đồng Khoa, Âm Kỵ (sách Việt); phái Trung Châu còn dùng Phủ Khoa, Đồng Kỵ",
         ),
         8 => Some(
             "bản khác chép: Tả Phù Khoa thay cho Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)",

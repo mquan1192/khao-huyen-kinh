@@ -591,6 +591,33 @@ mod tests {
         assert_eq!(di_ban, 17);
     }
 
+    /// Tam truyền của 720 khóa in ở 御定六壬直指 (`truc_chi.json`). Khóa `khk` ghi tam truyền KHK ở chỗ sách khác:
+    /// 15 khóa theo phép mạnh trọng quý, 6 khóa lẻ.
+    #[test]
+    fn khop_truc_chi() {
+        let mau: Vec<Value> = serde_json::from_str(include_str!(
+            "../../../../du-lieu/tri-thuc/luc_nham/truc_chi.json"
+        ))
+        .unwrap();
+        assert_eq!(mau.len(), 720);
+        let (mut lech_sach, mut manh) = (0, 0);
+        for m in &mau {
+            let ngay = vong(m["ngay"].as_str().unwrap());
+            let lech = usize::try_from((13 - m["khoa"].as_u64().unwrap()) % 12).unwrap();
+            let k = truyen(lap_khoa(ngay, lech, ThiepHai::DoSau).truyen);
+            let sach = m["tam_truyen"].as_str().unwrap();
+            if let Some(ghi) = m.get("khk") {
+                assert_eq!(k, *ghi, "{} {}", m["ngay"], m["khoa"]);
+                assert_ne!(k, sach);
+                lech_sach += 1;
+                manh += u32::from(truyen(lap_khoa(ngay, lech, ThiepHai::ManhTruoc).truyen) == sach);
+            } else {
+                assert_eq!(k, sach, "{} {}", m["ngay"], m["khoa"]);
+            }
+        }
+        assert_eq!((lech_sach, manh), (21, 15));
+    }
+
     /// Các lá số in trong sách (`du-lieu/tri-thuc/luc_nham/la_so_sach.yaml`), đọc thẳng từng dòng của tệp.
     #[test]
     fn khop_la_so_sach() {

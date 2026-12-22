@@ -495,7 +495,7 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
     }
     if let Some(kv) = di_ban_khoi_viet(can_nam) {
         w(&format!(
-            "KHOI_VIET_VARIANT: năm can {}: {kv}. KHK giữ cặp ô theo bản chép Toàn Thư",
+            "KHOI_VIET_VARIANT: năm can {}: {kv}. KHK dùng cặp ô theo bản khắc Toàn Thư",
             CAN_VI[can_nam]
         ));
     }

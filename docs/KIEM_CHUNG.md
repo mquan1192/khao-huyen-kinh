@@ -101,6 +101,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 
 **Dị bản**: tứ hóa can Canh và Nhâm.
 - KHK theo 紫微斗數全書, đã đối chiếu nguyên văn Wikisource 卷二: Canh 陽武陰同, Nhâm 梁紫府武.
+- Bản khắc 南陽堂 của Toàn Thư chép can Canh là 日武同相 (Đồng Khoa, Tướng Kỵ).
 - Sách Việt hay dùng "Đồng Khoa, Âm Kỵ" cho can Canh.
 - iztro đặt Khoa can Nhâm ở Tả Phù.
 
@@ -131,7 +132,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
   - Thân chủ: 505/505 ca KHK đã định; 95 ca tuổi Tý, Ngọ KHK để ngỏ, sao iztro chọn đều nằm trong cặp Hỏa, Linh.
 - Lệch, đều đúng vào dị bản đã ghi (đếm theo can năm của ca lệch):
   - Hóa Khoa: 58 ca, toàn can Nhâm (KHK Thiên Phủ theo Toàn Thư, iztro Tả Phù)
-  - Thiên Khôi: 46 ca, toàn can Tân. Thiên Việt: 163 ca, toàn can Bính, Đinh, Tân (bản chép Toàn Thư 「丙丁猪狗位」, iztro theo 豬雞)
+  - Thiên Khôi: 46 ca, toàn can Tân. Thiên Việt: 163 ca, toàn can Bính, Đinh, Tân (bản chép Toàn Thư 「丙丁猪狗位」, iztro theo 豬雞). Từ 22/12/2026 KHK theo bản khắc Toàn Thư, trùng bảng iztro ở ba can này; chưa chạy lại iztro
   - Thiên Trù: 59 ca, toàn can Quý (Tuất hay Hợi)
   - Thiên Quý: khớp 115/600 (sách Việt đếm nghịch từ Văn Khúc, iztro đếm thuận)
   - Vòng Tràng Sinh: năm dương khớp 3.708/3.708 cung; năm âm lệch vì Toàn Thư 「男命顺数、女命逆数」, iztro theo dương nam âm nữ.
@@ -146,6 +147,10 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
   - Hỏa Linh đếm thuận từ cung khởi theo giờ sinh (profile `REINTERPRETED_HOUR_ADVANCE_SECONDARY_V1`).
 - Dị bản: sách Việt (Tân Biên) an Khôi Việt can Canh, Tân ở Ngọ, Dần; Linh Tinh đếm nghịch với dương nam, âm nữ. KHK chưa làm bản này.
 - CLI mặc định vẫn tắt, để output gốc chỉ chứa phần có nguyên văn.
+
+**Lá số mẫu của Toàn Thư** (thêm ngày 22/12/2026)
+- 114 lá số in trong bản khắc, chép ở `du-lieu/tri-thuc/tu_vi/`: 101 lá khớp trọn ở các sao được kiểm, các lá còn lại ghi chỗ khác ở khóa `lech`. Test: `khop_la_so_toan_thu`.
+- Khôi Việt đổi theo bản khắc: Bính, Đinh ở Hợi, Dậu; Tân có Khôi ở Ngọ, Việt ở Dần.
 
 ## Lục Hào (`skills/khk-luc-hao`)
 

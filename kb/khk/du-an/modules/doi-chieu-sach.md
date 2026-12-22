@@ -8,7 +8,7 @@
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 58 điểm đối chiếu
+## 61 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -42,7 +42,10 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `km_luc_nghi_kich_hinh` | Kỳ Môn | Lục nghi kích hình (六儀擊刑) | Sáu nghi tới cung nào thì gọi là kích hình? | A |  | rust/crates/khk-tam-thuc/src/ky_mon.rs (liuyi_jixing) |
 | `km_bat_than` | Kỳ Môn | Tên tám thần (八神) | Vị thứ năm và thứ sáu của tám thần gọi là 白虎 玄武 hay 勾陳 朱雀? | A | có | rust/crates/khk-tam-thuc/src/ky_mon.rs (SPIRITS, plates) |
 | `lh_nap_giap` | Lục Hào | Nạp giáp (納甲) | Tám quẻ nạp can nào, và nạp chi từng hào thế nào? | A |  | rust/crates/khk-dich/src/lib.rs (najia) |
-| `tv_khoi_viet` | Tử Vi | Thiên Khôi, Thiên Việt (天魁, 天鉞) | Can Bính, Đinh có Khôi Việt ở Hợi Dậu hay Hợi Tuất? | T | có | rust/crates/khk-tu-vi/src/dong_co.rs (KHOI_VIET) |
+| `tv_khoi_viet` | Tử Vi | Thiên Khôi, Thiên Việt (天魁, 天鉞) | Can Bính, Đinh có Khôi Việt ở Hợi Dậu hay Hợi Tuất? | K | có | rust/crates/khk-tu-vi/src/dong_co.rs (KHOI_VIET) |
+| `tv_tu_hoa` | Tử Vi | Tứ hóa của can Canh (庚年四化) | Năm Canh, Hóa Khoa và Hóa Kỵ ở sao nào? | T | có | rust/crates/khk-tu-vi/src/dong_co.rs (TU_HOA) |
+| `tn_trung_nhat` | Trạch Nhật | Trùng nhật (重日) | Trùng nhật là riêng ngày Kỷ Hợi hay mọi ngày Tỵ và ngày Hợi? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (重日) |
+| `tn_phuc_nhat` | Trạch Nhật | Phục nhật (復日) | Mỗi tháng có một hay hai can là Phục nhật? | A | có | rust/crates/khk-trach-nhat/data/xjbf.json (復日) |
 | `tn_tam_sat` | Trạch Nhật | Tam Sát (三煞) | Tam Sát theo tam hợp nằm ở ba chi nào? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (劫煞, 災煞, 月煞 theo tháng); chưa có Tam Sát theo năm |
 | `tn_hoang_dao` | Trạch Nhật | Hoàng đạo, hắc đạo (黃道黑道) | Thanh Long khởi ở giờ nào theo chi ngày, và thứ tự mười hai thần? | A |  | rust/crates/khk-web/src/ghep/xem_ngay.rs (HOANG_DAO_SEQ, hoang_dao) |
 | `km_trung_ngu` | Kỳ Môn | Cung giữa gửi ở đâu (中五寄宮) | Cung 5 và sao Thiên Cầm gửi ở Khôn 2 hay có lúc gửi Cấn 8? | A |  | rust/crates/khk-tam-thuc/src/ky_mon.rs (lodge, RING) |

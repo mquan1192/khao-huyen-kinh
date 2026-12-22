@@ -35,3 +35,6 @@
 | Bát Trạch Minh Kính | 八宅明鏡 | PUBLIC_FACSIMILE_LOCATED |
 | Dương Trạch Tam Yếu | 陽宅三要 | PUBLIC_FACSIMILE_LOCATED |
 | La Kinh Thấu Giải | 羅經透解 | PUBLIC_FACSIMILE_LOCATED |
+| Dương Trạch Ái Chúng Thiên | 陽宅愛眾篇 | PUBLIC_FACSIMILE_LOCATED |
+| Dương Trạch Đại Toàn | 陽宅大全 | PUBLIC_FACSIMILE_LOCATED |
+| Dương Trạch Đại Thành | 陽宅大成 | PUBLIC_FACSIMILE_LOCATED |
