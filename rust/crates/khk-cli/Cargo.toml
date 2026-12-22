@@ -24,5 +24,10 @@ khk-trach-nhat.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 
+[dev-dependencies]
+# tests/doi_chieu_mau.rs: đọc bộ mẫu nén (tests/mau) và băm kết quả để so.
+flate2.workspace = true
+sha2.workspace = true
+
 [lints]
 workspace = true

@@ -325,6 +325,7 @@ dependencies = [
 name = "khk-cli"
 version = "0.1.0"
 dependencies = [
+ "flate2",
  "khk-bat-tu",
  "khk-dich",
  "khk-lich",
@@ -335,6 +336,7 @@ dependencies = [
  "khk-van-menh",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]

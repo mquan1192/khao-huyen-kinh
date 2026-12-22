@@ -1,6 +1,6 @@
 """So kết quả bản Rust (`khk <môn> --jsonl`) với bản Python trên bộ ca mẫu của môn đó.
 
-    python3 -I -B rust/tools/golden.py lich --khk rust/target/release/khk [--report out.txt]
+    python3 -I -B rust/tools/golden.py lich --khk rust/target/release/khk [--report out.txt] [--chup]
 
 Bản Python chạy trong cùng tiến trình (gọi `main()` của CLI với stdin giả) để nhanh. So sánh chặt:
 đúng kiểu (số nguyên khác số thực, bool khác số), đủ khóa, danh sách đúng thứ tự. Thứ tự khóa của
@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import gzip
+import hashlib
 import importlib
 import io
 import json
@@ -328,11 +330,13 @@ def _chay_chu(a: argparse.Namespace, mon: str) -> int:
     chay_py = _py_runner_chu(mon)
     so_khop = so_sap = so_da_biet = 0
     bao_cao: list[str] = []
+    ra: list[str] = []
     for i, vao in enumerate(dong):
         p, sap = chay_py(vao)
         r = subprocess.run([a.khk, mon, "--input", "-", "--format", "text"], input=vao.encode("utf-8"),
                            capture_output=True, check=False)
         rs = (r.stdout.decode("utf-8"), r.returncode)
+        ra.append(f"{rs[1]}\n{rs[0]}")
         if sap is not None:
             so_sap += 1
             if rs[1] == 2 and rs[0].startswith("Lỗi INPUT_INVALID: "):
@@ -356,6 +360,8 @@ def _chay_chu(a: argparse.Namespace, mon: str) -> int:
         print(b)
     if a.report:
         Path(a.report).write_text("\n".join(bao_cao) + "\n", encoding="utf-8")
+    if a.chup and not bao_cao:
+        chup(a.mon, dong, ra)
     return 1 if bao_cao else 0
 
 
@@ -420,17 +426,52 @@ def so_sanh(py: object, rs: object) -> list[str]:
     return khac
 
 
+# ---------------------------------------------------------------- chụp bộ mẫu cho test Rust
+
+MAU = REPO / "rust/crates/khk-cli/tests/mau"
+KHOI = {"am-lich": 50}  # số ca chung một mã băm (Âm lịch có gần 95 nghìn ca rất ngắn)
+SO_DAY_DU = 10  # số dòng giữ cả kết quả đầy đủ, để đọc khi mẫu lệch
+
+
+def ghi_gz(tep: Path, dong: list[dict]) -> None:
+    """Ghi JSONL nén gzip, cùng nội dung thì cùng byte (không ghi giờ, tên tệp)."""
+    than = "".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n" for d in dong)
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_bytes(gzip.compress(than.encode("utf-8"), 9, mtime=0))
+    print(f"đã ghi {tep.relative_to(REPO)}: {len(dong)} dòng, {tep.stat().st_size / 1024:.0f} KB")
+
+
+def chup(mon: str, vao: list[str], ra: list[str]) -> None:
+    """Đóng băng kết quả Rust đã so khớp với Python: `crates/khk-cli/tests/doi_chieu_mau.rs` tính lại và so.
+
+    Mỗi dòng: `vao` (các đầu vào), `bam` (16 ký tự đầu của SHA-256 trên các kết quả, mỗi kết quả thêm một
+    dấu xuống dòng), và ở vài dòng rải đều `ra` (kết quả đầy đủ)."""
+    n = KHOI.get(mon, 1)
+    dong = []
+    for i in range(0, len(vao), n):
+        r = ra[i:i + n]
+        dong.append({"vao": vao[i:i + n], "bam": hashlib.sha256("".join(x + "\n" for x in r).encode("utf-8")).hexdigest()[:16],
+                     "ra": r})
+    giu = {k * len(dong) // SO_DAY_DU for k in range(SO_DAY_DU)}
+    for i, d in enumerate(dong):
+        if i not in giu:
+            del d["ra"]
+    ghi_gz(MAU / f"{mon}.jsonl.gz", dong)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mon", choices=sorted(CA_MAU))
     ap.add_argument("--khk", default=str(REPO / "rust/target/release/khk"))
     ap.add_argument("--report", help="ghi toàn bộ khác biệt vào tệp này")
+    ap.add_argument("--chup", action="store_true",
+                    help="khi mọi ca khớp: ghi bộ mẫu cho test Rust (crates/khk-cli/tests/mau)")
     a = ap.parse_args()
     if not Path(a.khk).is_file():
         print(f"không thấy {a.khk}; chạy `cargo build --release` trong rust/", file=sys.stderr)
         return 2
 
-    if a.mon.endswith("-text"):
+    if a.mon.endswith("-text") and a.mon not in PY_ADAPTER:
         return _chay_chu(a, a.mon.removesuffix("-text"))
     dong = [c if isinstance(c, str) else json.dumps(c, ensure_ascii=False) for c in CA_MAU[a.mon]()]
     rs = subprocess.run([a.khk, a.mon, "--jsonl"], input="\n".join(dong) + "\n", capture_output=True,
@@ -474,6 +515,8 @@ def main() -> int:
         print(b)
     if a.report:
         Path(a.report).write_text("\n".join(bao_cao) + "\n", encoding="utf-8")
+    if a.chup and not bao_cao:
+        chup(a.mon, dong, rs.stdout.splitlines())
     return 1 if bao_cao else 0
 
 

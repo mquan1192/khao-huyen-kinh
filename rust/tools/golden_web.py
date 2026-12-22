@@ -4,6 +4,7 @@
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web [--profile ten] [--so-ca 30]
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web --nhanh  # bộ ca nhỏ
     python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web --do     # đo độ trễ
+    python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web --chup   # ghi bộ mẫu
 
 Mỗi hồ sơ (profile) chạy hai máy chủ trên hai cổng loopback trống với cùng biến KHK_*, gửi cùng các yêu
 cầu theo cùng thứ tự rồi so: mã trạng thái, thân (JSON so theo giá trị, như golden.py), và các header
@@ -19,6 +20,7 @@ Mã thoát: 0 khớp hết, 1 có khác biệt, 2 không chạy được.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -39,7 +41,7 @@ REPO = HERE.parents[1]
 STATIC = REPO / "web" / "static"
 sys.path.insert(0, str(HERE))
 from ca_mau import CA_MAU  # noqa: E402
-from golden import _json_chuan, so_sanh  # noqa: E402
+from golden import _json_chuan, ghi_gz, so_sanh  # noqa: E402
 
 MA = "ma-thu-123"
 MON = ["tu-vi", "bat-tu", "lich", "luc-hao", "mai-hoa", "tam-thuc", "trach-nhat", "van-menh"]
@@ -110,6 +112,7 @@ class YeuCau:
     truoc: Callable[[], None] | None = None  # chạy trước khi gửi (ví dụ ghi tệp KHK_HOM_NAY_FILE)
     chi_status: bool = False  # khác biệt đã biết: chỉ so mã trạng thái (KHAC_BIET.md, Máy chủ web)
     api_mon: bool = False  # kết quả của một môn: so như golden.py
+    tep: str | bytes | None = None  # nội dung `truoc` ghi vào KHK_HOM_NAY_FILE (None: xóa tệp), cho --chup
     json_ngoai_chuan: bool = False  # Python đọc được, Rust trả JSON_INVALID (KHAC_BIET.md, Máy chủ web)
 
 
@@ -686,7 +689,8 @@ def ds_hom_nay_tep(tep: Path) -> list[YeuCau]:
     ds = []
     for nhan, t, nd in ca:
         f = ghi(nd) if nd != "\udcff" else (lambda: tep.write_bytes(b'{"ok": true, "\xff": 1}'))
-        ds.append(YeuCau(f"hom-nay tệp: {nhan}", "GET", "/api/hom-nay", _gio(t), truoc=f))
+        ds.append(YeuCau(f"hom-nay tệp: {nhan}", "GET", "/api/hom-nay", _gio(t), truoc=f,
+                         tep=nd if nd != "\udcff" else b'{"ok": true, "\xff": 1}'))
     return ds
 
 
@@ -741,7 +745,67 @@ def co_dong_ho_thu(khk_web: str) -> bool:
     return isinstance(j, dict) and isinstance(j.get("slot"), dict) and j["slot"].get("date") == "2001-02-03"
 
 
-def chay_ho_so(ten: str, khk_web: str, so_ca: int, nhanh: bool, bao_cao: list[str]) -> bool:
+# ---------------------------------------------------------------- chụp bộ mẫu cho test Rust
+
+MAU = REPO / "rust/crates/khk-web/tests/mau"
+PHIEN_BAN = (REPO / "skills/khao-huyen-kinh/VERSION").read_text(encoding="utf-8").strip()
+
+
+class Chup:
+    """Đóng băng câu trả lời của khk-web cho các đường dẫn API, để `crates/khk-web/tests/doi_chieu_mau.rs`
+    gửi lại và so mà không cần Python.
+
+    Câu trả lời lấy từ một máy chủ chạy giao diện mới (cấu hình đang dùng thật), và chỉ ghi khi giống câu
+    trả lời của máy chủ giao diện cũ vừa so khớp với Python. Trang và tệp tĩnh không ghi: giao diện mới có
+    test riêng. Hồ sơ gioi-han vẫn giữ các lần tải tệp tĩnh vì chúng tính vào giới hạn, nhưng chỉ so mã."""
+
+    def __init__(self, ten: str, khk_web: str, env: dict[str, str]):
+        self.ten, self.goc = ten, env.get("KHK_BASE_PATH", "").rstrip("/")
+        # KHK_STATIC_DIR chỉ đổi nơi đọc tệp tĩnh, mà mẫu không ghi tệp tĩnh.
+        self.env = {k: v for k, v in env.items() if k != "KHK_STATIC_DIR"}
+        self.mc = MayChu("rust", [khk_web], {**self.env, "KHK_GIAO_DIEN": "moi"})
+        self.dong: list[dict] = [{"env": {**self.env, "KHK_TEST_NOW": GIO_THU, "KHK_DEBUG_CLOCK": "1"}
+                                  | ({"KHK_HOM_NAY_FILE": "<tep>"} if "KHK_HOM_NAY_FILE" in env else {})}]
+        self.loi: list[str] = []
+        self.bo = 0
+
+    @staticmethod
+    def _bam(tl: TraLoi) -> str:
+        # Số phiên bản nằm trong thân của health, xuat-md; thay bằng chữ cố định để tăng bản không làm lệch mẫu.
+        return hashlib.sha256(tl.body.replace(PHIEN_BAN.encode(), b"<phien-ban>")).hexdigest()[:16]
+
+    def them(self, yc: YeuCau, cu: TraLoi) -> None:
+        moi = gui(self.mc.port, yc)
+        duong = "/" + yc.path.lstrip("/")
+        api = duong.startswith((self.goc + "/api/", "/api/"))
+        if not api and self.ten != "gioi-han":
+            self.bo += 1
+            return
+        dau = {h: moi.headers[h] for h in HEADER_SO if h in moi.headers}
+        if moi.status != cu.status or (api and (moi.body, dau) != (
+                cu.body, {h: cu.headers[h] for h in HEADER_SO if h in cu.headers})):
+            self.loi.append(f"{yc.nhan}: giao diện mới trả {moi.status}, giao diện cũ trả {cu.status}, hoặc thân / header khác")
+            return
+        d: dict = {"nhan": yc.nhan, "pt": yc.method, "dd": yc.path, "h": list(yc.headers.items())}
+        for khoa, nd in (("than", yc.body), ("tep", yc.tep)):
+            if nd is None:
+                continue
+            nd = nd if isinstance(nd, bytes) else nd.encode("utf-8")
+            try:
+                d[khoa] = nd.decode("utf-8")
+            except UnicodeDecodeError:
+                d[khoa + "_hex"] = nd.hex()
+        d["ma"] = moi.status
+        if api:
+            d |= {"dau": dau, "bam": self._bam(moi)}
+        self.dong.append(d)
+
+    def xong(self) -> None:
+        ghi_gz(MAU / f"{self.ten}.jsonl.gz", self.dong)
+        print(f"  mẫu {self.ten}: {len(self.dong) - 1} yêu cầu, bỏ {self.bo} trang và tệp tĩnh")
+
+
+def chay_ho_so(ten: str, khk_web: str, so_ca: int, nhanh: bool, bao_cao: list[str], ghi_mau: bool = False) -> bool:
     env = dict(HO_SO[ten])
     tam = tempfile.TemporaryDirectory(prefix="golden-web-")
     tep = Path(tam.name) / "hom_nay.json"
@@ -755,7 +819,10 @@ def chay_ho_so(ten: str, khk_web: str, so_ca: int, nhanh: bool, bao_cao: list[st
         tam.cleanup()
         raise
     bat_dau = time.monotonic()
+    mau: Chup | None = None
     try:
+        if ghi_mau and ten != "ket-noi":
+            mau = Chup(ten, khk_web, env)
         if ten == "ket-noi":
             khac = kiem_ket_noi(py, rs)
             bao_cao += [f"[{ten}] {k}" for k in khac]
@@ -778,14 +845,23 @@ def chay_ho_so(ten: str, khk_web: str, so_ca: int, nhanh: bool, bao_cao: list[st
             gui_cu = (tl_py.status, tl_rs.status)
             loai, khac = so(yc, tl_py, tl_rs)
             dem[loai] += 1
+            if mau and not khac:
+                mau.them(yc, tl_rs)
             if loai == "da-biet":
                 bao_cao.append(f"[{ten}] (đã biết) {yc.nhan}: Python {gui_cu[0]}, Rust {gui_cu[1]}")
             if khac:
                 bao_cao.append(f"[{ten}] {yc.nhan}: " + "; ".join(khac[:6]))
         print(f"golden_web {ten}: {dem['khop']}/{len(yeu_cau)} khớp, {dem['da-biet']} khác biệt đã biết, "
               f"{dem['khac']} khác ({time.monotonic() - bat_dau:.0f} giây)")
+        if mau and mau.loi:
+            bao_cao += [f"[{ten}] {x}" for x in mau.loi]
+            return False
+        if mau and dem["khac"] == 0:
+            mau.xong()
         return dem["khac"] == 0
     finally:
+        if mau:
+            mau.mc.dung()
         py.dung()
         rs.dung()
         tam.cleanup()
@@ -844,6 +920,8 @@ def main() -> int:
     ap.add_argument("--report", help="ghi toàn bộ khác biệt vào tệp này")
     ap.add_argument("--do", action="store_true", help="đo độ trễ p50 / p95 thay vì so")
     ap.add_argument("--so-lan", type=int, default=200)
+    ap.add_argument("--chup", action="store_true",
+                    help="khi khớp hết: ghi bộ mẫu cho test Rust (crates/khk-web/tests/mau)")
     a = ap.parse_args()
     if not Path(a.khk_web).is_file():
         print(f"không thấy {a.khk_web}; chạy `cargo build --release -p khk-web --features test-hooks` trong rust/",
@@ -859,7 +937,7 @@ def main() -> int:
     dat = True
     so_ca = a.so_ca or (8 if a.nhanh else 40)
     for ten in a.profile or list(HO_SO):
-        dat = chay_ho_so(ten, a.khk_web, so_ca, a.nhanh, bao_cao) and dat
+        dat = chay_ho_so(ten, a.khk_web, so_ca, a.nhanh, bao_cao, a.chup) and dat
     for b in [b for b in bao_cao if "(đã biết)" not in b][:20]:
         print(b)
     if a.report:
