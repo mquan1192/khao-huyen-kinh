@@ -285,7 +285,7 @@ impl Man {
 const SPRITE: &str = include_str!("sprite.svg");
 
 /// Tệp JavaScript của mọi trang, theo thứ tự chạy (`defer`). `boot.js` chạy riêng trong `<head>`.
-pub const JS: [&str; 4] = ["lg.js", "core.js", "fx.js", "sky.js"];
+pub const JS: [&str; 5] = ["lg.js", "core.js", "fx.js", "sky.js", "kinh-luan.js"];
 /// Dữ liệu giải nghĩa tải khi người dùng chạm thuật ngữ hoặc chữ Hán đầu tiên.
 pub const DU_LIEU: [(&str, &str); 2] = [
     ("data-tu-dien", "du-lieu/tu-dien.json"),
@@ -618,7 +618,8 @@ fn dung_trang(
             h.chen_html_khong_thoat(SPRITE);
             h.chen_html_khong_thoat(
                 "<canvas id=\"troi\" aria-hidden=\"true\"></canvas>\
-                 <div class=\"cuc-quang\" aria-hidden=\"true\"><i class=\"o1\"></i><i class=\"o2\"></i><i class=\"o3\"></i></div>",
+                 <div class=\"cuc-quang\" aria-hidden=\"true\"><i class=\"o1\"></i><i class=\"o2\"></i><i class=\"o3\"></i></div>\
+                 <canvas class=\"kinh-luan kl-t\" aria-hidden=\"true\"></canvas><canvas class=\"kinh-luan kl-p\" aria-hidden=\"true\"></canvas>",
             );
             h.the_chu("a", &[("class", "skip"), ("href", "#noi-dung")], "Vào nội dung");
             thanh_tren(h, bc, man);
