@@ -29,10 +29,10 @@ Chủ nhà dặn ngày 2026-11-26: không biết sách nào là chính thống, 
 - Đổi phép tính của KHK theo kết quả đối chiếu thì ghi `change: changed` hoặc `added`, và phải có ca kiểm.
 - `tools/doi_chieu.py` kiểm cấu trúc, sinh `docs/DOI_CHIEU_SACH.md`, và với `--online` tải lại Wikisource để kiểm từng câu trích.
 
-## Chưa định vị được bản công khai (kiểm lại 2026-12-19)
+## Chưa định vị được bản công khai (kiểm lại 2026-12-22)
 
 - Chưa có bản chép hay bản ảnh công khai: 子平真詮, 紫微斗數全集, 沈氏玄空學 (bản máy lấy được), 地理辨正疏.
-- Có bản ảnh khắc gỗ trên Internet Archive, chưa có bản chép: 八宅明鏡 (đã đọc hai tờ, tính phiếu), 卜筮正宗 (14 quyển, chưa đọc), 陽宅三要 kèm 地理五訣, 羅經透解, 羅經解定, 地理辨正直解. Chữ OCR của các bản này không dùng được, phải đọc ảnh; câu trích chép tay từ ảnh nên phiếu loại này bắt buộc có ghi chú tờ số và `--online` bỏ qua.
+- Có bản ảnh trên Internet Archive, chưa có bản chép: 卜筮正宗 (14 quyển, đã đọc quyển 1–4, 13, 14), 八宅明鏡 (đã đọc quyển thượng và phần luật quyển hạ), 陽宅三要 kèm 地理五訣 (đã đọc quyển 1–3), 羅經透解 (đã đọc phần địa bàn, nhân bàn), 羅經解定, 地理辨正直解 (chưa đọc). Chữ OCR của các bản này không dùng được, phải đọc ảnh; câu trích chép tay từ ảnh nên phiếu loại này bắt buộc có ghi chú tờ số và `--online` bỏ qua.
 - 果老星宗 có trên Wikisource dưới tên 張果星宗. ctext.org chặn truy cập tự động từ môi trường làm việc, cần kiểm tay.
 
 ## Nguồn ngoài cổ thư

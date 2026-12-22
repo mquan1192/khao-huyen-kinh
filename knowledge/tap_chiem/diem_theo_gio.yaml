@@ -1,0 +1,197 @@
+# 玉匣記, 雜占篇: điềm lạ theo giờ. Mỗi giờ là [câu Hán, lời Việt]; loại có trái và phải thì lời Việt là {trai, phai}.
+# Câu Hán chép nguyên bản zh.wikisource, kể cả chữ chép sai (責 thay 貴, 在 thay 左, 生 hoặc 立 thay 主).
+# Chỗ lời Việt có `nghi` là nơi câu Hán hỏng, lời Việt đoán theo mạch câu.
+nguon: {source_id: yuxiaji, page: "玉匣記"}
+loai:
+  - id: nong_mat
+    vi: "Nóng mặt"
+    han: "占面熱法"
+    gio:
+      子: {han: "主喜慶事，又主得財。", vi: "Có việc mừng, lại được của"}
+      丑: {han: "主有煩惱、憂愁之事。", vi: "Có chuyện phiền, lo buồn"}
+      寅: {han: "主有客來聚會，大吉。", vi: "Có khách đến họp mặt, tốt"}
+      卯: {han: "主有酒食及外人至。", vi: "Có rượu thịt, người ngoài đến"}
+      辰: {han: "主有遠務喜相逢，吉。", vi: "Có việc xa, gặp gỡ vui, tốt"}
+      巳: {han: "主有急事人來相見。", vi: "Có người đến gặp vì việc gấp"}
+      午: {han: "主親來相見，命同坐。", vi: "Người thân đến thăm, ngồi chuyện trò"}
+      未: {han: "主有詞訟口舌是非。", vi: "Có cãi vã, thị phi"}
+      申: {han: "主有高人會道相見。", vi: "Có người giỏi giang đến gặp"}
+      酉: {han: "主有高人來會相見。", vi: "Có người giỏi giang đến gặp"}
+      戌: {han: "主有酒食不叫自來。", vi: "Được mời ăn uống dù không hẹn"}
+      亥: {han: "主官詞訟及不寧事。", vi: "Có việc giấy tờ, việc không yên"}
+  - id: may_mat
+    vi: "Máy mắt (nháy mắt)"
+    han: "占眼跳法"
+    gio:
+      子: {han: "左有責人、右有酒食。", vi: {trai: "Có người quý", phai: "Được mời ăn uống"}, nghi: "責 đọc là 貴"}
+      丑: {han: "在有憂疑，右有人悲。", vi: {trai: "Có chuyện lo nghĩ", phai: "Có người buồn"}, nghi: "在 đọc là 左"}
+      寅: {han: "左遠人來，右喜慶事。", vi: {trai: "Người xa đến", phai: "Có việc mừng"}}
+      卯: {han: "左貴人來，有平和吉。", vi: {trai: "Người quý đến", phai: "Yên ổn, tốt"}, nghi: "câu thiếu chữ 右"}
+      辰: {han: "左客人來，右損害事。", vi: {trai: "Có khách đến", phai: "Có việc hao hại"}}
+      巳: {han: "左主酒食，右主凶事。", vi: {trai: "Được mời ăn uống", phai: "Có việc xấu"}}
+      午: {han: "左主飲食，右主凶事。", vi: {trai: "Được mời ăn uống", phai: "Có việc xấu"}}
+      未: {han: "左生吉昌，右主小喜。", vi: {trai: "Tốt lành", phai: "Có việc mừng nhỏ"}, nghi: "生 đọc là 主"}
+      申: {han: "左有財利，右有女思。", vi: {trai: "Có tài lợi", phai: "Có người nữ nhớ đến"}}
+      酉: {han: "左有客至，右主親來。", vi: {trai: "Có khách đến", phai: "Người thân đến"}}
+      戌: {han: "左主酒食，右主聚財。", vi: {trai: "Được mời ăn uống", phai: "Gom được của"}}
+      亥: {han: "左主有客，有主官事。", vi: {trai: "Có khách đến", phai: "Dính việc quan"}, nghi: "câu thiếu chữ 右"}
+  - id: nong_tai
+    vi: "Nóng tai"
+    han: "占耳熱法"
+    gio:
+      子: {han: "主有僧道來相議事。", vi: "Có thầy tu đến bàn việc"}
+      丑: {han: "主有喜事臨身，大吉。", vi: "Có việc mừng đến với mình, tốt"}
+      寅: {han: "主有酒食相會，大吉。", vi: "Có tiệc rượu gặp gỡ, tốt"}
+      卯: {han: "主有遠人來相見，吉。", vi: "Có người xa đến gặp, tốt"}
+      辰: {han: "生有財，吉；人通達，吉。", vi: "Có của, mọi việc hanh thông, tốt", nghi: "生 đọc là 主"}
+      巳: {han: "主失財物之事，不利。", vi: "Mất của, không lợi"}
+      午: {han: "主有喜氣事來，大吉。", vi: "Có việc vui đến, tốt"}
+      未: {han: "主有客至相求之事。", vi: "Có khách đến nhờ việc"}
+      申: {han: "主有酒食宴樂事，吉。", vi: "Có tiệc rượu vui vẻ, tốt"}
+      酉: {han: "主有女子至、婚姻事。", vi: "Có người nữ đến, chuyện cưới hỏi"}
+      戌: {han: "主有爭訟口舌之事。", vi: "Có tranh cãi, kiện tụng"}
+      亥: {han: "主有口舌詞議之事。", vi: "Có lời qua tiếng lại"}
+  - id: u_tai
+    vi: "Ù tai"
+    han: "占耳鳴法"
+    gio:
+      子: {han: "左主友思，右主失財。", vi: {trai: "Bạn bè nhớ đến", phai: "Mất của"}, nghi: "友思 có thể là 女思 (người nữ nhớ đến)"}
+      丑: {han: "左主口舌，右主爭訟。", vi: {trai: "Có cãi vã", phai: "Có tranh kiện"}}
+      寅: {han: "左主失財，右主心急。", vi: {trai: "Mất của", phai: "Trong lòng nóng ruột"}}
+      卯: {han: "左生坎坷，右主客至。", vi: {trai: "Gặp trắc trở", phai: "Có khách đến"}, nghi: "生 đọc là 主"}
+      辰: {han: "左主遠行，右主客至。", vi: {trai: "Đi xa", phai: "Có khách đến"}}
+      巳: {han: "左主凶事，右主大吉。", vi: {trai: "Có việc xấu", phai: "Rất tốt"}}
+      午: {han: "左主遠信，右主親來。", vi: {trai: "Có tin xa", phai: "Người thân đến"}}
+      未: {han: "左主飲食，右主人來。", vi: {trai: "Được mời ăn uống", phai: "Có người đến"}}
+      申: {han: "左主行人，右主大吉。", vi: {trai: "Người đi xa về", phai: "Rất tốt"}}
+      酉: {han: "左主失財，右主大吉。", vi: {trai: "Mất của", phai: "Rất tốt"}}
+      戌: {han: "左主酒食，右主客至。", vi: {trai: "Được mời ăn uống", phai: "Có khách đến"}}
+      亥: {han: "左主大吉，右主酒食。", vi: {trai: "Rất tốt", phai: "Được mời ăn uống"}}
+  - id: noi_keu
+    vi: "Nồi kêu"
+    han: "占釜鳴法"
+    gio:
+      子: {han: "主六畜好安，大吉刊。", vi: "Gia súc yên lành, tốt", nghi: "chữ 刊 đọc là 利"}
+      丑: {han: "主家宅定、富貴，大吉。", vi: "Nhà cửa yên, giàu sang, tốt"}
+      寅: {han: "主家宅凶、怪事，大凶。", vi: "Nhà có chuyện lạ, xấu"}
+      卯: {han: "主家門禍事至，大凶。", vi: "Nhà gặp chuyện không may, xấu"}
+      辰: {han: "主宜田蠶、有利。大吉。", vi: "Lợi cho việc ruộng vườn, tốt"}
+      巳: {han: "主有福至財來，大吉。", vi: "Phúc đến, của đến, tốt"}
+      午: {han: "主官事消散。大吉昌。", vi: "Việc quan tan đi, tốt"}
+      未: {han: "主有凶禍之事，不利。", vi: "Có chuyện không may, không lợi"}
+      申: {han: "立遠人來、昌盛，大吉。", vi: "Người xa đến, hưng thịnh, tốt", nghi: "立 đọc là 主"}
+      酉: {han: "主遠行人來，大吉利。", vi: "Người đi xa về, tốt"}
+      戌: {han: "主有小喜、亨通，大吉。", vi: "Có việc mừng nhỏ, hanh thông, tốt"}
+      亥: {han: "主官事有理。大吉昌。", vi: "Việc quan được lẽ, tốt"}
+  - id: lua_bat
+    vi: "Lửa bật, lửa bén ra ngoài"
+    han: "占火逸法"
+    gio:
+      子: {han: "妻有外心，煩悶之事。", vi: "Vợ có lòng khác, chuyện phiền muộn"}
+      丑: {han: "女心向外，大不吉利。", vi: "Người nữ hướng ra ngoài, không lợi"}
+      寅: {han: "得小喜，平安，大吉利。", vi: "Có việc mừng nhỏ, bình an, tốt"}
+      卯: {han: "主得財帛、亨退之兆。", vi: "Được của, hanh thông", nghi: "亨退 có lẽ là 亨通"}
+      辰: {han: "主憂心、損男小口、災。", vi: "Lo lắng, trẻ nhỏ trong nhà không yên"}
+      巳: {han: "它有喜事，酒食相逢。", vi: "Có việc mừng, gặp gỡ ăn uống", nghi: "它 đọc là 宅 hoặc 主"}
+      午: {han: "宜相爭、見官、火災事。", vi: "Có tranh cãi, việc quan, nên phòng lửa"}
+      未: {han: "主得財喜昌盛之兆。", vi: "Được của, có việc mừng, hưng thịnh"}
+      申: {han: "主得財帛、會合事，吉。", vi: "Được của, việc họp mặt, tốt"}
+      酉: {han: "主有凶事、變報之兆。", vi: "Có việc xấu, có tin thay đổi"}
+      戌: {han: "主憂心、見得理之兆。", vi: "Có chuyện lo nhưng được lẽ"}
+      亥: {han: "主身疾病、不妨之兆。", vi: "Mình không khỏe nhưng không sao"}
+  - id: cho_tru
+    vi: "Chó tru"
+    han: "占犬嚎法"
+    gio:
+      子: {han: "主有婦人不時爭鬥。", vi: "Có phụ nữ hay cãi vã"}
+      丑: {han: "生有憂悶憂心之事。", vi: "Có chuyện lo phiền", nghi: "生 đọc là 主"}
+      寅: {han: "望天，進財，昌，大吉利。", vi: "Chó ngửa lên trời: có của vào, tốt"}
+      卯: {han: "望天嚎．必得財，大吉。", vi: "Chó ngửa lên trời: được của, tốt"}
+      辰: {han: "主喜事至，大亨通，吉。", vi: "Việc mừng đến, rất hanh thông"}
+      巳: {han: "生有親人想念，信至。", vi: "Người thân nhớ đến, có tin", nghi: "生 đọc là 主"}
+      午: {han: "主逢酒食宴會，大吉。", vi: "Gặp tiệc rượu, tốt"}
+      未: {han: "主有家中內外破財。", vi: "Trong ngoài nhà hao của"}
+      申: {han: "主家宅有小口之憂。", vi: "Lo cho trẻ nhỏ trong nhà"}
+      酉: {han: "加官進祿。必定得財。", vi: "Thêm chức lộc, được của"}
+      戌: {han: "主有口舌之事，大凶。", vi: "Có chuyện cãi vã, xấu"}
+      亥: {han: "主有官非詞訟之事。", vi: "Có việc quan, kiện tụng"}
+  - id: vuong_ao
+    vi: "Áo bị vướng, bị níu lại"
+    han: "占衣留法"
+    gio:
+      子: {han: "男主酒食，女上親事。", vi: "Nam được mời ăn uống, nữ có chuyện cưới hỏi", nghi: "上 đọc là 主"}
+      丑: {han: "主有愁思破財之事。", vi: "Có chuyện lo, hao của"}
+      寅: {han: "望夫進財昌，大吉利。", vi: "Có của vào, hưng thịnh, tốt", nghi: "望夫 có lẽ là 望天"}
+      卯: {han: "主酒食、交友、同會，吉。", vi: "Ăn uống, kết bạn, họp mặt, tốt"}
+      辰: {han: "主自失財、憂災、疾病。", vi: "Mất của, lo lắng, ốm đau"}
+      巳: {han: "女人外心男無凶事。", vi: "Người nữ có lòng khác, người nam không gặp việc xấu"}
+      午: {han: "主遠人至、得利，大吉。", vi: "Người xa đến, được lợi, tốt"}
+      未: {han: "血光之災，化凶為吉。", vi: "Có tai nạn chảy máu, sau xấu hóa tốt"}
+      申: {han: "主得外財，出入大吉。", vi: "Được của ngoài, ra vào tốt"}
+      酉: {han: "主有客至、破財，不利。", vi: "Có khách đến, hao của, không lợi"}
+      戌: {han: "主詞訟、得財，大吉。", vi: "Có việc kiện, được của, tốt"}
+      亥: {han: "主有喜事、得財，大吉。", vi: "Có việc mừng, được của, tốt"}
+  - id: hat_hoi
+    vi: "Hắt hơi"
+    han: "占嚏噴法"
+    gio:
+      子: {han: "主逢吉人，酒食相會。", vi: "Gặp người tốt, ăn uống họp mặt"}
+      丑: {han: "女人默息，客人求事。", vi: "Người nữ nhớ thầm, có khách nhờ việc", nghi: "默息 có lẽ là 默思"}
+      寅: {han: "主女人相遇，有酒食。", vi: "Gặp người nữ, được mời ăn uống"}
+      卯: {han: "主財。喜，有客來。同事，", vi: "Có của, có việc mừng, có khách đến bàn việc", nghi: "dấu câu bản chép bị rời"}
+      辰: {han: "主人有酒食，大吉利。", vi: "Được mời ăn uống, tốt"}
+      巳: {han: "主有吉人來求財，喜。", vi: "Có người tốt đến cầu tài, vui"}
+      午: {han: "主有各旅、酒會、宴飲。", vi: "Có khách đi đường, tiệc rượu", nghi: "各 đọc là 客"}
+      未: {han: "主酒食相會合之事。", vi: "Có chuyện ăn uống họp mặt"}
+      申: {han: "夜夢驚恐，酒食不利。", vi: "Đêm mộng giật mình, ăn uống không lợi"}
+      酉: {han: "主婦人來求請問事。", vi: "Có phụ nữ đến nhờ, hỏi việc"}
+      戌: {han: "主婦人思會和合事。", vi: "Phụ nữ nhớ đến, việc hòa hợp"}
+      亥: {han: "主有虛驚，反得吉利。", vi: "Có chuyện hoảng hờ, sau lại tốt"}
+  - id: giat_thit
+    vi: "Giật thịt"
+    han: "占肉顫法"
+    gio:
+      子: {han: "主有尊長人來，大吉。", vi: "Có bậc trên đến, tốt"}
+      丑: {han: "主有吉祥臨身，大吉。", vi: "Có điều lành đến với mình, tốt"}
+      寅: {han: "主有凶事，化凶為吉。", vi: "Có việc xấu, sau hóa tốt"}
+      卯: {han: "主有得財事，大吉利。", vi: "Được của, tốt"}
+      辰: {han: "主有兇惡臨身，大凶。", vi: "Có chuyện dữ, xấu"}
+      巳: {han: "主賓友相見，大吉利。", vi: "Gặp bạn bè, khách quý, tốt"}
+      午: {han: "主有憂疑事，自身吉。", vi: "Có chuyện lo nghĩ, thân mình vẫn tốt"}
+      未: {han: "主有喜事，占身大吉。", vi: "Có việc mừng, tốt"}
+      申: {han: "主有口舌，解之則吉。", vi: "Có cãi vã, hóa giải thì tốt"}
+      酉: {han: "主因財起禍事，大凶。", vi: "Vì tiền của mà sinh chuyện, xấu"}
+      戌: {han: "主有行人遠來，大吉。", vi: "Người đi xa đến, tốt"}
+      亥: {han: "主有大吉利、喜之事。", vi: "Rất tốt, có việc mừng"}
+  - id: hoi_hop
+    vi: "Hồi hộp, tim đập"
+    han: "占心驚法"
+    gio:
+      子: {han: "主有女子恩喜事至。", vi: "Có người nữ nhớ đến, việc mừng đến", nghi: "恩 có lẽ là 思"}
+      丑: {han: "主有惡事臨門則凶。", vi: "Có việc xấu đến cửa"}
+      寅: {han: "主有客來，飲食，大吉。", vi: "Có khách đến, ăn uống, tốt"}
+      卯: {han: "主有酒食命，外人來。", vi: "Được mời ăn uống, người ngoài đến", nghi: "命 có lẽ là 會"}
+      辰: {han: "主成名喜事，大吉利。", vi: "Nên danh, có việc mừng, tốt"}
+      巳: {han: "主婦人思多喜事至。", vi: "Phụ nữ nhớ đến, việc mừng đến"}
+      午: {han: "主有酒食自來，大吉。", vi: "Được mời ăn uống, tốt"}
+      未: {han: "主有婦人思念，大吉。", vi: "Có phụ nữ nhớ đến, tốt"}
+      申: {han: "主有大喜之事至，吉。", vi: "Việc mừng lớn đến, tốt"}
+      酉: {han: "主有喜信至。大吉慶。", vi: "Có tin mừng đến, tốt"}
+      戌: {han: "主有貴人即至，大吉。", vi: "Người quý đến ngay, tốt"}
+      亥: {han: "主有惡人，占身大凶。", vi: "Có người ác ý, xấu"}
+  - id: khach_keu
+    vi: "Chim khách kêu"
+    han: "占鵲噪法"
+    gio:
+      子: {han: "主有遠親人至，大吉。", vi: "Bà con xa đến, tốt"}
+      丑: {han: "主有喜慶之事，大吉。", vi: "Có việc mừng, tốt"}
+      寅: {han: "主有詞訟之事，小吉。", vi: "Có việc kiện, tốt nhỏ"}
+      卯: {han: "主有酒食財喜，大吉。", vi: "Ăn uống, của cải, việc mừng, tốt"}
+      辰: {han: "主有遠行人至家，吉。", vi: "Người đi xa về nhà, tốt"}
+      巳: {han: "生有喜事降臨，大吉。", vi: "Việc mừng đến, tốt", nghi: "生 đọc là 主"}
+      午: {han: "主有疾病，求神安。吉。", vi: "Có người ốm, cầu thần thì yên"}
+      未: {han: "主有六畜不見之事。", vi: "Gia súc thất lạc"}
+      申: {han: "主有喜慶事，大吉昌。", vi: "Có việc mừng, tốt"}
+      酉: {han: "主有坎坷不臨之事。", vi: "Chuyện trắc trở không đến", nghi: "câu gốc nghĩa không chắc"}
+      戌: {han: "主有財帛亨通，大吉。", vi: "Của cải hanh thông, tốt"}
+      亥: {han: "主有口舌爭鬥之事。", vi: "Có chuyện cãi vã, tranh đấu"}

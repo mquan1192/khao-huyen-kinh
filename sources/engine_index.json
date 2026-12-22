@@ -370,6 +370,16 @@
   "count": 0,
   "files": []
  },
+ "yangzhai_sanyao": {
+  "han": "陽宅三要",
+  "count": 0,
+  "files": []
+ },
+ "luojing_toujie": {
+  "han": "羅經透解",
+  "count": 0,
+  "files": []
+ },
  "wuxing_jingji": {
   "han": "五行精紀",
   "count": 5,
@@ -549,6 +559,11 @@
  },
  "donggong_xuanze": {
   "han": "董公選擇日要覽",
+  "count": 0,
+  "files": []
+ },
+ "zhougong_jiemeng": {
+  "han": "周公解夢",
   "count": 0,
   "files": []
  }

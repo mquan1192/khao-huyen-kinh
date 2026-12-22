@@ -35,6 +35,7 @@ Test: 11 hàm `test_` trong `skills/khk-trach-nhat/`.
 | Tuyển Trạch Kỷ Yếu (Triều Tiên) | 選擇紀要 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Tuyển Trạch Yếu Lược (Triều Tiên) | 選擇要略 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Đổng Công Tuyển Trạch Nhật Yếu Lãm | 董公選擇日要覽 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Chu Công Giải Mộng | 周公解夢 | PUBLIC_TRANSCRIPTION_LOCATED |
 
 Chi tiết: `sources/works.yaml`.
 

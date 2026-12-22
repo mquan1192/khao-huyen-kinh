@@ -1,4 +1,289 @@
 {
+ "bat_trach_minh_canh": {
+  "version": 1,
+  "nguon": "btmk",
+  "bo_tri": [
+   {
+    "id": "bep_ngoi",
+    "viec": "bep",
+    "theo": "phuong_xau",
+    "to": 292,
+    "han": "竈屋方位宜壓本命之絶六禍五方",
+    "viec_lam": "Bếp đặt ở phương xấu của người chủ",
+    "dich": "Gian bếp nên đè lên bốn phương xấu của mệnh chủ: Tuyệt Mệnh, Lục Sát, Họa Hại, Ngũ Quỷ."
+   },
+   {
+    "id": "bep_mieng",
+    "viec": "mieng_bep",
+    "theo": "phuong_tot",
+    "to": 292,
+    "han": "竈口宜向本命之生天延伏方",
+    "viec_lam": "Miệng bếp quay về phương tốt của người chủ",
+    "dich": "Miệng bếp nên quay về Sinh Khí, Thiên Y, Diên Niên, Phục Vị của mệnh chủ."
+   },
+   {
+    "id": "bep_mieng_la_gi",
+    "viec": "mieng_bep",
+    "theo": null,
+    "to": 304,
+    "han": "火門者鍋底納柴燒火之方",
+    "viec_lam": "Miệng bếp là chỗ đút củi",
+    "dich": "Miệng bếp là chỗ đút củi nhóm lửa dưới đáy nồi."
+   },
+   {
+    "id": "bep_dong",
+    "viec": "mieng_bep",
+    "theo": "phuong_tot",
+    "to": 304,
+    "han": "如東命人火門朝東卦則吉向西卦則凶西命人火門向西卦則吉向東卦則凶",
+    "viec_lam": "Mệnh Đông quay miệng bếp về nhóm Đông, mệnh Tây về nhóm Tây",
+    "dich": "Người mệnh Đông thì miệng bếp quay về bốn quẻ Đông là tốt, quay về bốn quẻ Tây là xấu; người mệnh Tây thì ngược lại."
+   },
+   {
+    "id": "cua_lon",
+    "viec": "cua",
+    "theo": "phuong_tot",
+    "to": 301,
+    "han": "大門宜安於本命之四吉方不可安於本命之四凶方",
+    "viec_lam": "Cửa lớn mở ở phương tốt",
+    "dich": "Cửa lớn nên đặt ở bốn phương tốt của mệnh chủ, không đặt ở bốn phương xấu."
+   },
+   {
+    "id": "giuong",
+    "viec": "giuong",
+    "theo": "phuong_tot",
+    "to": 303,
+    "han": "陽宅諸事惟牀易爲其立法有四宜合命之吉方為最",
+    "viec_lam": "Giường ở phương tốt của người nằm",
+    "dich": "Trong các việc sửa nhà, kê giường là dễ nhất. Có bốn cách tính, hợp phương tốt của mệnh là quan trọng nhất."
+   },
+   {
+    "id": "phong_rieng",
+    "viec": "giuong",
+    "theo": "phuong_tot",
+    "to": 303,
+    "han": "東命弟居東西命兄居西無不福壽",
+    "viec_lam": "Chia phòng theo mệnh từng người",
+    "dich": "Em mệnh Đông ở phía đông, anh mệnh Tây ở phía tây, ai cũng được phúc thọ."
+   },
+   {
+    "id": "giuong_xa",
+    "viec": "giuong",
+    "theo": null,
+    "to": 324,
+    "han": "安牀不宜擔梁",
+    "viec_lam": "Không kê giường dưới xà nhà",
+    "dich": "Không kê giường ngay dưới xà."
+   },
+   {
+    "id": "giuong_cua",
+    "viec": "giuong",
+    "theo": null,
+    "to": 325,
+    "han": "牀怕房門相冲以一屏風抵之乃佳",
+    "viec_lam": "Giường bị cửa phòng chiếu thẳng thì đặt bình phong",
+    "dich": "Giường ngại cửa phòng chiếu thẳng vào; đặt một tấm bình phong che là được."
+   },
+   {
+    "id": "tho",
+    "viec": "ban_tho",
+    "theo": "phuong_tot",
+    "to": 305,
+    "han": "土地祠神祖先祠堂皆香火也安本命之吉方則得福",
+    "viec_lam": "Bàn thờ ở phương tốt của người chủ",
+    "dich": "Thờ thổ địa, thần, tổ tiên đều là hương hỏa; đặt ở phương tốt của mệnh chủ thì được phúc."
+   },
+   {
+    "id": "ve_sinh",
+    "viec": "ve_sinh",
+    "theo": "phuong_xau",
+    "to": 315,
+    "han": "本命之四凶方宜安竈座坑厠井碓磨等壓之",
+    "viec_lam": "Nhà vệ sinh đặt ở phương xấu của người chủ",
+    "dich": "Bốn phương xấu của mệnh chủ nên đặt bếp, nhà vệ sinh, giếng để đè."
+   }
+  ],
+  "the_nha": [
+   {
+    "id": "truoc_cao_sau_thap",
+    "to": 312,
+    "ten": "過頭屋",
+    "han": "前高後低",
+    "viec": "Nhà trước cao, sau thấp"
+   },
+   {
+    "id": "hai_ben_dam",
+    "to": 312,
+    "ten": "推車屋",
+    "han": "屋後兩傍有直屋",
+    "viec": "Hai bên sau nhà có hai dãy nhà chạy dọc"
+   },
+   {
+    "id": "sau_nha_dai",
+    "to": 312,
+    "ten": "直射煞",
+    "han": "屋後有直屋",
+    "viec": "Sau nhà có dãy nhà đâm thẳng tới"
+   },
+   {
+    "id": "giua_cao",
+    "to": 312,
+    "ten": "衝天煞",
+    "han": "左右屋低中高",
+    "viec": "Hai bên thấp, giữa vọt cao"
+   },
+   {
+    "id": "goc_mai_doi",
+    "to": 312,
+    "ten": "埋兒煞",
+    "han": "四簷屋角相對",
+    "viec": "Bốn góc mái chụm vào nhau trong sân"
+   },
+   {
+    "id": "xa_dam_mai",
+    "to": 313,
+    "ten": "穿心煞",
+    "han": "屋前如有梁木搭披暗沖簷架者",
+    "viec": "Trước nhà có xà, cây gác đâm vào mái hiên"
+   },
+   {
+    "id": "sau_nha_ten",
+    "to": 313,
+    "ten": "暗箭煞",
+    "han": "屋後如箭暗沖者",
+    "viec": "Sau nhà có vật như mũi tên chĩa vào"
+   },
+   {
+    "id": "chu_cong",
+    "to": 313,
+    "ten": "工字煞",
+    "han": "廳後高軒又有正房如工字樣",
+    "viec": "Nhà nối thành hình chữ Công (工)"
+   },
+   {
+    "id": "nha_ben_mot_phia",
+    "to": 313,
+    "ten": "亡字煞",
+    "han": "前後兩進有一邊側廂者",
+    "viec": "Hai lớp nhà chỉ có chái ở một bên"
+   },
+   {
+    "id": "tuong_dau_hoi",
+    "to": 313,
+    "ten": "金字煞",
+    "han": "不論前後天井兩傍如有山牆對照",
+    "viec": "Đầu hồi nhà khác chĩa vào sân",
+    "ghi": "Sách thêm: ở phía tây thì nặng hơn."
+   },
+   {
+    "id": "vat_chan_cua",
+    "to": 313,
+    "ten": "孤獨煞",
+    "han": "不論前後門首或楹柱或牆垜或屋尖當門者",
+    "viec": "Cột, trụ tường hoặc góc mái đứng ngay trước cửa"
+   },
+   {
+    "id": "ba_cua_pham",
+    "to": 313,
+    "ten": null,
+    "han": "一家連開三門如品字",
+    "viec": "Ba cửa mở liền nhau thành hình chữ Phẩm (品)",
+    "ghi": "Sách nói dễ cãi vã."
+   },
+   {
+    "id": "hai_cua_doi",
+    "to": 313,
+    "ten": "相罵門",
+    "han": "兩門對面謂相罵門",
+    "viec": "Hai cửa đối thẳng mặt nhau",
+    "ghi": "Sách nói trong nhà không hòa."
+   },
+   {
+    "id": "hon_non_bo",
+    "to": 313,
+    "ten": "墜胎煞",
+    "han": "臥房前不宜堆假山土山",
+    "viec": "Hòn non bộ, ụ đất ngay trước phòng ngủ"
+   },
+   {
+    "id": "da_truoc_cua",
+    "to": 313,
+    "ten": "磊落煞",
+    "han": "亂石當門",
+    "viec": "Đá lộn xộn trước cửa"
+   },
+   {
+    "id": "rung_truoc",
+    "to": 314,
+    "ten": null,
+    "han": "住宅前有深林",
+    "viec": "Trước nhà có cụm cây rậm tối"
+   },
+   {
+    "id": "gan_chua",
+    "to": 314,
+    "ten": null,
+    "han": "住屋前後有寺廟",
+    "viec": "Sát trước hoặc sau nhà có chùa, miếu"
+   },
+   {
+    "id": "duong_chu_xuyen",
+    "to": 314,
+    "ten": null,
+    "han": "面前有路川字形",
+    "viec": "Trước nhà có đường chia ba như chữ Xuyên (川)"
+   },
+   {
+    "id": "cot_giuong",
+    "to": 314,
+    "ten": "懸針煞",
+    "han": "牀橫有柱",
+    "viec": "Có cột đứng ngang giường"
+   }
+  ],
+  "menh_vi_du": {
+   "to": 386,
+   "ghi": "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của KHK.",
+   "nam": [
+    {
+     "nguyen": "thuong",
+     "can_chi": "甲子",
+     "nam": "坎",
+     "nu": "艮"
+    },
+    {
+     "nguyen": "thuong",
+     "can_chi": "乙丑",
+     "nam": "離",
+     "nu": "乾"
+    },
+    {
+     "nguyen": "trung",
+     "can_chi": "甲子",
+     "nam": "巽",
+     "nu": "坤"
+    },
+    {
+     "nguyen": "trung",
+     "can_chi": "乙丑",
+     "nam": "震",
+     "nu": "震"
+    },
+    {
+     "nguyen": "ha",
+     "can_chi": "甲子",
+     "nam": "兌",
+     "nu": "艮"
+    },
+    {
+     "nguyen": "ha",
+     "can_chi": "乙丑",
+     "nam": "乾",
+     "nu": "離"
+    }
+   ]
+  }
+ },
  "bo_tri": {
   "version": 1,
   "nguon": "dttt",
@@ -1604,6 +1889,689 @@
    }
   ]
  },
+ "cua_chu_bep": {
+  "version": 1,
+  "nguon": "dttyeu",
+  "thu_tu_bep": [
+   "乾",
+   "坎",
+   "艮",
+   "震",
+   "巽",
+   "離",
+   "坤",
+   "兌"
+  ],
+  "cach_do": [
+   {
+    "id": "ba_thu",
+    "to": 3,
+    "han": "三要者何門主灶是也門乃由之路主乃居之所灶乃食之方",
+    "dich": "Ba thứ quan trọng là cửa, phòng chính và bếp: cửa là lối đi, phòng chính là chỗ ở, bếp là chỗ ăn."
+   },
+   {
+    "id": "quy_tac",
+    "to": 60,
+    "han": "俱從門上起遊年看主房之吉凶並灶之吉凶門主灶三者相生斷吉相剋斷凶",
+    "dich": "Đứng ở quẻ của cửa lớn mà xếp tám sao du niên, xem phòng chính và bếp gặp sao gì; ba chỗ tương sinh thì tốt, tương khắc thì xấu."
+   },
+   {
+    "id": "ba_tot",
+    "to": 60,
+    "han": "若門主灶三者俱在西四宅名三吉宅發福悠久",
+    "dich": "Cửa, phòng chính, bếp cùng nằm trong nhóm Tây tứ thì gọi là nhà ba tốt; quyển 3 nói y vậy cho nhóm Đông tứ."
+   },
+   {
+    "id": "khong_theo_menh",
+    "to": 63,
+    "han": "蓋三吉宅不論東四命人西四命人居俱總有吉無凶不過止分大發小發耳",
+    "dich": "Nhà ba tốt thì người mệnh Đông hay mệnh Tây ở đều được, chỉ khác nhiều hay ít."
+   },
+   {
+    "id": "dat_la_ban",
+    "to": 12,
+    "han": "一卦管三宮如戌乾亥三字皆屬乾卦壬子癸三字皆屬坎卦",
+    "dich": "Mỗi quẻ quản ba sơn; nhà nhiều sân thì đặt la bàn ở giữa từng sân mà đo."
+   },
+   {
+    "id": "chu_la_dau",
+    "to": 13,
+    "han": "以灶之房門定灶",
+    "dich": "Vị trí bếp tính theo cửa của gian bếp."
+   },
+   {
+    "id": "nha_mot_can",
+    "to": 106,
+    "han": "買賣生意房多用此法純陰純陽初年俱主發財",
+    "dich": "Nhà một căn, cửa mở giữa, bếp trong nhà thì cửa, phòng chính, bếp cùng một quẻ; tiệm buôn bán hay dùng lối này."
+   }
+  ],
+  "sao": {
+   "延年": {
+    "nhan": "Diên Niên",
+    "tay": 1,
+    "dong": 2,
+    "ghi": "Âm dương xứng đôi. Nhóm Tây tứ xếp đứng đầu (tờ 39), nhóm Đông tứ xếp thứ hai (tờ 73)."
+   },
+   "生氣": {
+    "nhan": "Sinh Khí",
+    "tay": 3,
+    "dong": 1,
+    "ghi": "Nhóm Đông tứ xếp đứng đầu (tờ 73), nhóm Tây tứ xếp thứ ba vì sao và cung khắc nhau (tờ 39)."
+   },
+   "天乙": {
+    "nhan": "Thiên Ất",
+    "tay": 2,
+    "dong": 3,
+    "ghi": "Nhà hiền lành, tốt lúc đầu; toàn âm hoặc toàn dương nên lâu ngày hiếm con."
+   },
+   "伏位": {
+    "nhan": "Phục Vị",
+    "tay": 3,
+    "dong": 3,
+    "ghi": "Cửa và phòng chính cùng quẻ: khá lúc đầu, lâu ngày kém dần."
+   },
+   "五鬼": {
+    "nhan": "Ngũ Quỷ",
+    "ghi": "Sách chê nặng nhất: kiện tụng, cãi vã, trộm cắp."
+   },
+   "六煞": {
+    "nhan": "Lục Sát",
+    "ghi": "Sách chê: hao tiền, nếp nhà rối."
+   },
+   "禍害": {
+    "nhan": "Họa Hại",
+    "ghi": "Sách chê: hao tán, đau ốm."
+   },
+   "絕命": {
+    "nhan": "Tuyệt Mệnh",
+    "ghi": "Sách chê: hiếm con, hao tổn."
+   }
+  },
+  "luu_y": [
+   "Sách này đặt bếp ở phương tốt tính từ cửa lớn (tờ 14: 灶宜安生氣天乙延年三吉之方). Dương Trạch Thập Thư và Bát Trạch Minh Kính đặt bếp ở phương xấu của người chủ, chỉ cho miệng bếp quay về phương tốt. Xem mục pt_bep ở sources/doi_chieu.yaml.",
+   "Quẻ Ly gặp Càn (tờ 82): câu về bếp Đoài khắc chữ 大吉 ngay sau 散財大敗, chắc là 大凶 khắc nhầm, nên ghi 0; bếp Ly bị khắc nhầm thành 兌灶 lần thứ hai.",
+   "Quẻ Ly gặp Khôn (tờ 81), bếp Cấn: sách khắc 與主為生命, có lẽ là 生氣."
+  ],
+  "cap": [
+   {
+    "cua": "乾",
+    "chu": "乾",
+    "sao": "伏位",
+    "to": 39,
+    "han": "乾乾純陽傷婦女",
+    "dich": "Hai Càn toàn dương, phụ nữ trong nhà chịu thiệt.",
+    "bep": "11101021"
+   },
+   {
+    "cua": "乾",
+    "chu": "坎",
+    "sao": "六煞",
+    "to": 40,
+    "han": "天門落水高滛狂",
+    "dich": "Cửa trời rơi xuống nước, dễ sa vào chơi bời.",
+    "bep": "00111111"
+   },
+   {
+    "cua": "乾",
+    "chu": "艮",
+    "sao": "天乙",
+    "to": 41,
+    "han": "天臨山上家富貴",
+    "dich": "Trời ở trên núi, nhà giàu sang.",
+    "bep": "10100022"
+   },
+   {
+    "cua": "乾",
+    "chu": "震",
+    "sao": "五鬼",
+    "to": 42,
+    "han": "鬼入雷門傷長子",
+    "dich": "Quỷ vào cửa Sấm, hại con trưởng.",
+    "bep": "01100010"
+   },
+   {
+    "cua": "乾",
+    "chu": "巽",
+    "sao": "禍害",
+    "to": 43,
+    "han": "乾巽產亡心腿疼",
+    "dich": "Càn gặp Tốn: lo việc sinh nở, đau ngực, đau chân.",
+    "bep": "01000000"
+   },
+   {
+    "cua": "乾",
+    "chu": "離",
+    "sao": "絕命",
+    "to": 43,
+    "han": "尅離寡居生眼疾",
+    "dich": "Khắc với Ly: lẻ bóng, đau mắt.",
+    "bep": "00100010"
+   },
+   {
+    "cua": "乾",
+    "chu": "坤",
+    "sao": "延年",
+    "to": 44,
+    "han": "天門到地主榮華",
+    "dich": "Cửa trời thông tới đất, nhà vẻ vang.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "乾",
+    "chu": "兌",
+    "sao": "生氣",
+    "to": 44,
+    "han": "天澤財旺多滛亂",
+    "dich": "Trời và đầm: tiền của vượng mà nếp nhà dễ rối.",
+    "bep": "10200022"
+   },
+   {
+    "cua": "坤",
+    "chu": "坤",
+    "sao": "伏位",
+    "to": 45,
+    "han": "重地孤寡掌家園",
+    "dich": "Hai lần đất, đàn bà góa giữ nhà.",
+    "bep": "20200011"
+   },
+   {
+    "cua": "坤",
+    "chu": "兌",
+    "sao": "天乙",
+    "to": 46,
+    "han": "地澤進財絕後嗣",
+    "dich": "Đất và đầm: tiền vào mà hiếm con nối dõi.",
+    "bep": "20200011"
+   },
+   {
+    "cua": "坤",
+    "chu": "乾",
+    "sao": "延年",
+    "to": 46,
+    "han": "地起天門富貴昌",
+    "dich": "Đất dựng cửa trời, giàu sang hưng thịnh.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "坤",
+    "chu": "坎",
+    "sao": "絕命",
+    "to": 47,
+    "han": "坤坎中男命不存",
+    "dich": "Khôn gặp Khảm, con trai giữa khó giữ.",
+    "bep": "10000100"
+   },
+   {
+    "cua": "坤",
+    "chu": "艮",
+    "sao": "生氣",
+    "to": 47,
+    "han": "地山土重田產足",
+    "dich": "Đất với núi, đất dày thì ruộng vườn đủ.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "坤",
+    "chu": "震",
+    "sao": "禍害",
+    "to": 48,
+    "han": "人臨龍位母產亡",
+    "dich": "Người đến chỗ rồng, người mẹ gặp nạn.",
+    "bep": "10000100"
+   },
+   {
+    "cua": "坤",
+    "chu": "巽",
+    "sao": "五鬼",
+    "to": 49,
+    "han": "人埋地戶老母死",
+    "dich": "Người vùi ở cửa đất, mẹ già không yên.",
+    "bep": "11000100"
+   },
+   {
+    "cua": "坤",
+    "chu": "離",
+    "sao": "六煞",
+    "to": 49,
+    "han": "人門見火多寡母",
+    "dich": "Cửa người gặp lửa, nhà nhiều đàn bà góa.",
+    "bep": "00110110"
+   },
+   {
+    "cua": "艮",
+    "chu": "艮",
+    "sao": "伏位",
+    "to": 50,
+    "han": "重山疊疊妻子傷",
+    "dich": "Núi chồng lên núi, vợ con chịu thiệt.",
+    "bep": "10100122"
+   },
+   {
+    "cua": "艮",
+    "chu": "震",
+    "sao": "六煞",
+    "to": 51,
+    "han": "山雷相見小兒死",
+    "dich": "Núi gặp sấm, trẻ nhỏ khó nuôi.",
+    "bep": "00000101"
+   },
+   {
+    "cua": "艮",
+    "chu": "巽",
+    "sao": "絕命",
+    "to": 51,
+    "han": "山臨地戶寡母絕",
+    "dich": "Núi tới cửa đất, mẹ góa hiếm con.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "艮",
+    "chu": "離",
+    "sao": "禍害",
+    "to": 52,
+    "han": "鬼臨地戶婦女剛",
+    "dich": "Quỷ tới cửa đất, phụ nữ cứng cỏi lấn quyền.",
+    "bep": "00100020"
+   },
+   {
+    "cua": "艮",
+    "chu": "坤",
+    "sao": "生氣",
+    "to": 53,
+    "han": "山地田產多進益",
+    "dich": "Núi với đất, ruộng vườn sinh lợi.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "艮",
+    "chu": "兌",
+    "sao": "延年",
+    "to": 53,
+    "han": "山澤人旺家富貴",
+    "dich": "Núi với đầm, người đông nhà giàu.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "艮",
+    "chu": "乾",
+    "sao": "天乙",
+    "to": 54,
+    "han": "山起天中子貴賢",
+    "dich": "Núi dựng giữa trời, con cái hiền quý.",
+    "bep": "10100022"
+   },
+   {
+    "cua": "艮",
+    "chu": "坎",
+    "sao": "五鬼",
+    "to": 55,
+    "han": "鬼遇汪洋落水傷",
+    "dich": "Quỷ gặp biển lớn, dễ gặp nạn sông nước.",
+    "bep": "00000001"
+   },
+   {
+    "cua": "兌",
+    "chu": "兌",
+    "sao": "伏位",
+    "to": 55,
+    "han": "澤重少婦掌兵權",
+    "dich": "Hai lần đầm, vợ trẻ nắm quyền.",
+    "bep": "20200001"
+   },
+   {
+    "cua": "兌",
+    "chu": "乾",
+    "sao": "生氣",
+    "to": 56,
+    "han": "澤天寡母掌財源",
+    "dich": "Đầm với trời, đàn bà góa giữ tiền của.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "兌",
+    "chu": "坎",
+    "sao": "禍害",
+    "to": 57,
+    "han": "白虎投江六畜傷",
+    "dich": "Hổ trắng lao xuống sông, gia súc hao hụt.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "兌",
+    "chu": "艮",
+    "sao": "延年",
+    "to": 57,
+    "han": "澤山增福小房榮",
+    "dich": "Đầm với núi thêm phúc, nhánh con út vẻ vang.",
+    "bep": "20200022"
+   },
+   {
+    "cua": "兌",
+    "chu": "震",
+    "sao": "絕命",
+    "to": 58,
+    "han": "虎入龍窩勞蠱尫",
+    "dich": "Hổ vào ổ rồng, đau yếu lao lực.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "兌",
+    "chu": "巽",
+    "sao": "六煞",
+    "to": 58,
+    "han": "虎逢限地亦陰傷",
+    "dich": "Hổ gặp đất hiểm, phụ nữ chịu thiệt.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "兌",
+    "chu": "離",
+    "sao": "五鬼",
+    "to": 59,
+    "han": "虎火炎蒸少女亡",
+    "dich": "Hổ bị lửa hun, con gái út gặp nạn.",
+    "bep": "00100010"
+   },
+   {
+    "cua": "兌",
+    "chu": "坤",
+    "sao": "天乙",
+    "to": 60,
+    "han": "澤地財隆異姓居",
+    "dich": "Đầm với đất, tiền nhiều mà người khác họ ở.",
+    "bep": "20200010"
+   },
+   {
+    "cua": "坎",
+    "chu": "坎",
+    "sao": "伏位",
+    "to": 73,
+    "han": "水若重逢妻子難",
+    "dich": "Nước gặp nước, vợ con vất vả.",
+    "bep": "01012100"
+   },
+   {
+    "cua": "坎",
+    "chu": "艮",
+    "sao": "五鬼",
+    "to": 74,
+    "han": "水遇山尅須乏嗣",
+    "dich": "Nước bị núi khắc, hiếm con.",
+    "bep": "10011101"
+   },
+   {
+    "cua": "坎",
+    "chu": "震",
+    "sao": "天乙",
+    "to": 75,
+    "han": "水雷發福久絕嗣",
+    "dich": "Nước với sấm phát phúc, lâu ngày hiếm con.",
+    "bep": "01012200"
+   },
+   {
+    "cua": "坎",
+    "chu": "巽",
+    "sao": "生氣",
+    "to": 76,
+    "han": "水木榮華發女秀",
+    "dich": "Nước nuôi cây, vẻ vang, con gái giỏi giang.",
+    "bep": "02022201"
+   },
+   {
+    "cua": "坎",
+    "chu": "離",
+    "sao": "延年",
+    "to": 76,
+    "han": "水火既濟大吉昌",
+    "dich": "Nước lửa vừa đủ, rất tốt lành.",
+    "bep": "02022200"
+   },
+   {
+    "cua": "坎",
+    "chu": "坤",
+    "sao": "絕命",
+    "to": 77,
+    "han": "水土相尅中男死",
+    "dich": "Nước đất khắc nhau, con trai giữa gặp nạn.",
+    "bep": "10000101"
+   },
+   {
+    "cua": "坎",
+    "chu": "兌",
+    "sao": "禍害",
+    "to": 78,
+    "han": "澤遇水洩少女亡",
+    "dich": "Đầm bị nước rút hơi, con gái út chịu thiệt.",
+    "bep": "10100010"
+   },
+   {
+    "cua": "坎",
+    "chu": "乾",
+    "sao": "六煞",
+    "to": 78,
+    "han": "水洩乾氣淫敗絕",
+    "dich": "Nước rút khí Càn, nếp nhà sa sút.",
+    "bep": "00111011"
+   },
+   {
+    "cua": "離",
+    "chu": "離",
+    "sao": "伏位",
+    "to": 79,
+    "han": "火焰重重無兒女",
+    "dich": "Lửa chồng lên lửa, hiếm con cái.",
+    "bep": "02021100"
+   },
+   {
+    "cua": "離",
+    "chu": "坤",
+    "sao": "六煞",
+    "to": 80,
+    "han": "火到人門寡婦絕",
+    "dich": "Lửa tới cửa người, góa bụa hiếm con.",
+    "bep": "10010100"
+   },
+   {
+    "cua": "離",
+    "chu": "兌",
+    "sao": "五鬼",
+    "to": 81,
+    "han": "離兌火光傷少女",
+    "dich": "Ly với Đoài, ánh lửa hại con gái út.",
+    "bep": "00111010"
+   },
+   {
+    "cua": "離",
+    "chu": "乾",
+    "sao": "絕命",
+    "to": 82,
+    "han": "離乾老公主不久",
+    "dich": "Ly với Càn, ông chủ lớn tuổi không bền.",
+    "bep": "00000010"
+   },
+   {
+    "cua": "離",
+    "chu": "坎",
+    "sao": "延年",
+    "to": 82,
+    "han": "陰陽正配富貴局",
+    "dich": "Âm dương xứng đôi, thế giàu sang.",
+    "bep": "01022200"
+   },
+   {
+    "cua": "離",
+    "chu": "艮",
+    "sao": "禍害",
+    "to": 83,
+    "han": "火山婦剛經不調",
+    "dich": "Lửa với núi, phụ nữ nóng nảy, kém khỏe.",
+    "bep": "00111110"
+   },
+   {
+    "cua": "離",
+    "chu": "震",
+    "sao": "生氣",
+    "to": 84,
+    "han": "火雷發福婦女良",
+    "dich": "Lửa với sấm phát phúc, phụ nữ hiền giỏi.",
+    "bep": "02022200"
+   },
+   {
+    "cua": "離",
+    "chu": "巽",
+    "sao": "天乙",
+    "to": 85,
+    "han": "火風丁稀家好善",
+    "dich": "Lửa với gió, ít con nhưng nhà hiền lành.",
+    "bep": "02021100"
+   },
+   {
+    "cua": "震",
+    "chu": "震",
+    "sao": "伏位",
+    "to": 85,
+    "han": "妻子相尅震木重",
+    "dich": "Hai Chấn nhiều Mộc, vợ con không thuận.",
+    "bep": "01012200"
+   },
+   {
+    "cua": "震",
+    "chu": "巽",
+    "sao": "延年",
+    "to": 86,
+    "han": "雷風相配速發福",
+    "dich": "Sấm gió xứng đôi, phát phúc nhanh.",
+    "bep": "02022200"
+   },
+   {
+    "cua": "震",
+    "chu": "離",
+    "sao": "生氣",
+    "to": 86,
+    "han": "雷火光明富貴昌",
+    "dich": "Sấm với lửa sáng sủa, giàu sang hưng thịnh.",
+    "bep": "02022200"
+   },
+   {
+    "cua": "震",
+    "chu": "坤",
+    "sao": "禍害",
+    "to": 87,
+    "han": "龍入人門傷老母",
+    "dich": "Rồng vào cửa người, hại mẹ già.",
+    "bep": "01000100"
+   },
+   {
+    "cua": "震",
+    "chu": "兌",
+    "sao": "絕命",
+    "to": 88,
+    "han": "龍爭虎鬪憂傷長",
+    "dich": "Rồng hổ tranh nhau, lo cho con trưởng.",
+    "bep": "01000000"
+   },
+   {
+    "cua": "震",
+    "chu": "乾",
+    "sao": "五鬼",
+    "to": 88,
+    "han": "龍飛天上老公殃",
+    "dich": "Rồng bay lên trời, ông chủ lớn tuổi gặp nạn.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "震",
+    "chu": "坎",
+    "sao": "天乙",
+    "to": 89,
+    "han": "雷水乏嗣多行善",
+    "dich": "Sấm với nước, hiếm con mà nhà hay làm lành.",
+    "bep": "01012200"
+   },
+   {
+    "cua": "震",
+    "chu": "艮",
+    "sao": "六煞",
+    "to": 90,
+    "han": "龍赴山中少兒郎",
+    "dich": "Rồng vào trong núi, ít con trai.",
+    "bep": "01000000"
+   },
+   {
+    "cua": "巽",
+    "chu": "巽",
+    "sao": "伏位",
+    "to": 90,
+    "han": "兒女艱難是重風",
+    "dich": "Gió chồng lên gió, đường con cái vất vả.",
+    "bep": "02021100"
+   },
+   {
+    "cua": "巽",
+    "chu": "離",
+    "sao": "天乙",
+    "to": 91,
+    "han": "富貴乏嗣風火當",
+    "dich": "Gió với lửa, giàu sang mà hiếm con.",
+    "bep": "02021100"
+   },
+   {
+    "cua": "巽",
+    "chu": "坤",
+    "sao": "五鬼",
+    "to": 92,
+    "han": "地到人門母先亡",
+    "dich": "Đất tới cửa người, người mẹ chịu thiệt trước.",
+    "bep": "11000200"
+   },
+   {
+    "cua": "巽",
+    "chu": "兌",
+    "sao": "六煞",
+    "to": 92,
+    "han": "地中見虎傷長婦",
+    "dich": "Trong đất gặp hổ, hại dâu trưởng.",
+    "bep": "02000000"
+   },
+   {
+    "cua": "巽",
+    "chu": "乾",
+    "sao": "禍害",
+    "to": 93,
+    "han": "風天疼痛殺長婦",
+    "dich": "Gió với trời, đau nhức, hại dâu trưởng.",
+    "bep": "01000100"
+   },
+   {
+    "cua": "巽",
+    "chu": "坎",
+    "sao": "生氣",
+    "to": 94,
+    "han": "五子登科是風水",
+    "dich": "Gió với nước, năm con đỗ đạt.",
+    "bep": "12022200"
+   },
+   {
+    "cua": "巽",
+    "chu": "艮",
+    "sao": "絕命",
+    "to": 94,
+    "han": "風山寡母多乏嗣",
+    "dich": "Gió với núi, góa bụa hiếm con.",
+    "bep": "00000000"
+   },
+   {
+    "cua": "巽",
+    "chu": "震",
+    "sao": "延年",
+    "to": 95,
+    "han": "風雷功名如火催",
+    "dich": "Gió với sấm, công danh đến nhanh như lửa giục.",
+    "bep": "02022200"
+   }
+  ]
+ },
  "huyen_khong": {
   "version": 1,
   "nguon": "tttkh",
@@ -2461,6 +3429,33 @@
     "url": "https://archive.org/details/1_20260605_20260605_0652",
     "url_khac": "https://archive.org/details/20260605_20260605_0605",
     "ghi": "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); KHK chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
+   },
+   {
+    "id": "dttyeu",
+    "han": "陽宅三要",
+    "vi": "Dương Trạch Tam Yếu",
+    "tac_gia": "Thanh Triệu Cửu Phong (趙九峰, tự 玉材, tên 廷棟)",
+    "loai": "co_thu",
+    "url": "https://archive.org/details/20260507_20260507_0914",
+    "ghi": "Ảnh bản khắc Tảo Diệp Sơn Phòng, in chung với 地理五訣; tờ 1–140. Chép tay từ ảnh 22/12/2026: quyển 1 (ba thứ quan trọng, cách đo, mệnh), quyển 2 và 3 (64 cặp cửa và phòng chính, mỗi cặp tám bếp), đầu quyển 4. Dùng ở cua_chu_bep.yaml. Một sách một phái."
+   },
+   {
+    "id": "btmk",
+    "han": "八宅明鏡",
+    "vi": "Bát Trạch Minh Kính",
+    "tac_gia": "Đề Nhược Quán đạo nhân (箬冠道人)",
+    "loai": "co_thu",
+    "url": "https://archive.org/details/20260507_20260507_0702",
+    "ghi": "Ảnh bản khắc 1760, in chung với 乾坤法竅. Đọc hết quyển thượng và phần luật của quyển hạ, chép tay từ ảnh 22/12/2026. Dùng ở bat_trach_minh_canh.yaml."
+   },
+   {
+    "id": "lktg",
+    "han": "羅經透解",
+    "vi": "La Kinh Thấu Giải",
+    "tac_gia": "Thanh Vương Đạo Hanh (王道亨)",
+    "loai": "co_thu",
+    "url": "https://archive.org/details/20260509_20260509_1002",
+    "ghi": "Ảnh bản in chữ chì, 228 tờ. Đọc các tờ 33–38 và 55–58 (地盤正針, 陰陽龍, 中針人盤, 透地六十龍): thứ tự 24 sơn và cách chia ba sơn một quẻ trùng bảng KHK. Phần còn lại bàn long mạch, huyệt mộ, KHK không dùng."
    }
   ],
   "sach_thieu": [
@@ -2476,18 +3471,6 @@
     "tac_gia": "Chương Trọng Sơn (章仲山)",
     "bản Thiện Thành Đường 1823": null,
     "ghi": "Ảnh bản khắc trên Internet Archive (20260509_20260509_0115); chữ nhận dạng hỏng vì sách khắc dọc, chưa đọc."
-   },
-   {
-    "han": "羅經透解",
-    "vi": "La Kinh Thấu Giải",
-    "tac_gia": "Thanh Vương Đạo Hanh (王道亨)",
-    "ghi": "Sách về la bàn; chưa tìm được bản công khai."
-   },
-   {
-    "han": "陽宅三要",
-    "vi": "Dương Trạch Tam Yếu",
-    "tac_gia": "Thanh Triệu Cửu Phong (趙九峰)",
-    "ghi": "Chưa tìm được bản công khai."
    },
    {
     "han": "宅運新案",

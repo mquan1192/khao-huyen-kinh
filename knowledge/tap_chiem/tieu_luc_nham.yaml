@@ -1,0 +1,31 @@
+# 玉匣記, mục 李淳風六壬時課: Tiểu Lục Nhâm, bấm đốt tay sáu cung.
+# Câu Hán chép nguyên bản zh.wikisource, kể cả chữ chép sai. Lời Việt chưa có người hiệu đính.
+nguon: {source_id: yuxiaji, page: "玉匣記"}
+cach_tinh:
+  han: "每從“大安”上起正月，月上起日，日上起時。"
+  vi: "Tháng Giêng khởi ở Đại An, đếm tới tháng cần xem. Từ cung đó khởi mùng một, đếm tới ngày. Từ cung ngày khởi giờ Tý, đếm tới giờ. Tháng và ngày là âm lịch."
+  chua_noi: "Sách không nói tháng nhuận tính thế nào."
+  vi_du: {thang: 3, ngay: 5, gio: 辰, cung: 小吉, han: "假如三月初五日辰時，三月在“速喜”上，就“速喜”上起初一，初五在“大安”，“大安”上起子時，數至辰時是“小吉”"}
+cung:
+  - {han: 大安, vi: "Đại An", hanh: 木, than: 青龍, so: [1, 5, 7], muc: tot, dan: "身不動時",
+     tho: "大安事事昌，求謀在神方，失物去不遠，宅舍保安康，行人身未動，病者主無妨，將軍回田野，仔細與推詳。",
+     dich: "Mọi việc yên ổn. Đồ mất chưa đi xa, nhà cửa bình an, người đi xa chưa lên đường, người bệnh không đáng ngại."}
+  - {han: 留連, vi: "Lưu Liên", hanh: 水, than: 玄武, so: [2, 8, 10], muc: cham, dan: "卒未妝時",
+     tho: "留連事難成，求謀日示明，官事只宜緩，去者未回程，失物南方見，急討方稱心，更須防口舌，人口且平平。",
+     dich: "Việc khó thành, còn mờ mịt. Việc quan nên từ từ, người đi chưa về. Đồ mất tìm hướng nam, tìm gấp mới được. Giữ lời ăn tiếng nói, người nhà bình thường.",
+     nghi: "妝 có lẽ là 歸; 日示明 có lẽ là 日未明"}
+  - {han: 速喜, vi: "Tốc Hỷ", hanh: 火, than: 朱雀, so: [3, 6, 9], muc: tot, dan: "人便至時",
+     tho: "速喜喜來臨，求財向南行，失物申未午，逢人路上尋，官事有福德，病者無禍侵，田定六畜吉，行人有信音。",
+     dich: "Tin vui đến nhanh. Cầu tài đi hướng nam, đồ mất tìm phía Thân, Mùi, Ngọ và hỏi người trên đường. Việc quan thuận, người bệnh qua được, ruộng nhà và gia súc tốt, người đi xa có tin.",
+     nghi: "田定 có lẽ là 田宅"}
+  - {han: 赤口, vi: "Xích Khẩu", hanh: 金, than: 白虎, so: [4, 7, 10], muc: xau, dan: "官事凶時",
+     tho: "赤日主口舌，官非切要防，失物急去尋，行人有驚慌，雞犬多作怪，病者出西方，更須訪咒詛，恐怕染瘟癀。",
+     dich: "Có cãi vã, nên phòng việc kiện tụng. Đồ mất phải tìm ngay, người đi đường gặp chuyện hoảng, gà chó làm chuyện lạ. Người bệnh nên đi về hướng tây, coi chừng lời nguyền rủa và bệnh lây.",
+     nghi: "赤日 là 赤口; 訪 có lẽ là 防"}
+  - {han: 小吉, vi: "Tiểu Cát", hanh: 木, than: 六合, so: [1, 5, 7], muc: tot, dan: "人來喜時",
+     tho: "小吉最吉昌，路上好商量，陰人來報喜，失物在坤方，行人立便至，交關甚是強，凡事皆和合，病者禱上蒼。",
+     dich: "Rất tốt. Đi đường dễ bàn việc, có người nữ báo tin vui, đồ mất ở hướng tây nam. Người đi xa sắp tới, giao dịch có lợi, mọi việc hòa hợp, người bệnh nên cầu khấn."}
+  - {han: 空亡, vi: "Không Vong", hanh: 土, than: 勾陳, so: [1, 5, 7], muc: xau, dan: "信音稀時",
+     tho: "空亡事不長，陰人小乖張，求財無利益，行人有災殃，失物尋不見，官事有刑場，病人逢暗鬼，禳解保安康。",
+     dich: "Việc không bền, người nữ hơi trái ý. Cầu tài không lợi, người đi đường gặp nạn, đồ mất khó tìm, việc quan dễ bị phạt. Người bệnh nên cúng giải cho yên.",
+     nghi: "Bộ số 1, 5, 7 trùng với 大安 và 小吉, có thể chép nhầm"}
