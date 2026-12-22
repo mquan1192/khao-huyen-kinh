@@ -1,0 +1,147 @@
+# Nguồn ngoài sổ cổ thư, hiện ở trang "Về KHK" của web. Đưa vào web bằng (trong rust/):
+#   cargo run -q -p khk-cong-cu -- sinh
+# Mỗi mục phải có `chung`: [file trong repo, đoạn chữ có trong file đó] làm bằng chứng (lệnh `kiem` kiểm).
+# Không thêm nguồn mà repo chưa ghi nhận.
+
+# Sách cổ mà skill hoặc web đang trích trực tiếp (id trong du-lieu/so-nguon/works.yaml).
+dang_dung:
+  yuanhai_ziping: [rust/crates/khk-bat-tu/src/lib.rs, 淵海子平]
+  sanming_tonghui: [rust/crates/khk-bat-tu/src/bo_sung.rs, 三命通會]
+  shenfeng_tongkao: [rust/crates/khk-bat-tu/src/bang.rs, 神峰通考]
+  ziwei_quanshu: [rust/crates/khk-tu-vi/src/la_so.rs, 紫微斗數全書]
+  zengshan_buyi: [rust/crates/khk-cli/src/luc_hao.rs, 增刪卜易]
+  huozhulin: [rust/crates/khk-cli/src/luc_hao.rs, 火珠林]
+  meihua_yishu: [rust/crates/khk-cli/src/mai_hoa.rs, 梅花易數]
+  xieji_bianfang: [rust/crates/khk-trach-nhat/src/lib.rs, 協紀辨方]
+  taiyi_jinjing: [rust/crates/khk-tam-thuc/src/thai_at.rs, 太乙金鏡]
+  yanbo_diaosou_ge: [rust/crates/khk-cli/src/tam_thuc.rs, 煙波釣叟]
+  dunjia_yanyi: [rust/crates/khk-tam-thuc/src/ky_mon_cuc.rs, 遁甲演義]
+  yangzhai_shishu: [rust/crates/khk-web/src/ghep/bat_trach.rs, 陽宅十書]
+
+nhom:
+  - key: sach_viet
+    ten: Sách Việt và tục lệ
+    glyph: 越
+    muc:
+      - ten: Tử Vi Đẩu Số Tân Biên
+        phu: Vân Đằng Thái Thứ Lang
+        ghi: Lớp sao theo sách Việt trên lá số Tử Vi. Chưa đối chiếu với bản in.
+        chung: [rust/crates/khk-tu-vi/src/sao_phu.rs, "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang)"]
+      - ten: Tục lệ dân gian
+        phu: Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ
+        ghi: Không có trong Hiệp Kỷ Biện Phương Thư. Hiện riêng, không cộng vào điểm chọn ngày.
+        chung: [docs/KIEM_CHUNG.md, "Kim Lâu, Hoang Ốc, Tam Tai, Tam Nương, Nguyệt Kỵ là tục dân gian"]
+  - key: van_khan
+    ten: Văn khấn
+    glyph: 祝
+    ghi: Lối miền Nam làm gốc, ghi chỗ miền Bắc, miền Trung làm khác. Mỗi lễ so nhiều nguồn; lời khấn soạn lại, không chép nguyên bài.
+    muc:
+      - ten: Việt Nam phong tục
+        phu: Phan Kế Bính, 1915
+        ghi: Giỗ, tết, tang ma, cải táng. Tả tục miền Bắc đầu thế kỷ 20.
+        url: https://vi.wikisource.org/wiki/Việt_Nam_phong_tục
+        chung: [du-lieu/tri-thuc/van_khan/nguon.yaml, "Việt Nam phong tục"]
+      - ten: Văn khấn cổ truyền Việt Nam
+        phu: NXB Văn hóa Thông tin
+        ghi: Sách được báo trích lại nhiều nhất. KHK chưa có bản in, câu theo sách này là theo các trang trích lại.
+        chung: [du-lieu/tri-thuc/van_khan/nguon.yaml, "Văn khấn cổ truyền Việt Nam"]
+      - ten: Báo và đài
+        phu: VOH, Pháp Luật TP.HCM, Sài Gòn Giải Phóng, VnExpress, VTC, VOV…
+        ghi: 46 bài báo về sắm lễ, trình tự và bài khấn của 20 lễ.
+        chung: [du-lieu/tri-thuc/van_khan/nguon.yaml, "voh.com.vn"]
+      - ten: Bảng Hành khiển 12 năm
+        phu: Đình Dư Khánh (Ninh Thuận) và 4 bản khác
+        ghi: Tên quan Hành khiển, Hành binh, Phán quan đọc trong lễ giao thừa. Theo cách nhiều bản trùng nhất.
+        chung: [du-lieu/tri-thuc/van_khan/hanh_khien.yaml, "Đối chiếu 5 bản"]
+  - key: phong_thuy_thieu
+    ten: Phong thủy, sách đang tìm bản
+    glyph: 羅
+    ghi: Sách để so thêm với Thẩm Thị Huyền Không Học và để làm phần còn thiếu. Chưa có bản chép đọc được.
+    muc:
+      - ten: 地理辨正疏 Địa Lý Biện Chính Sớ
+        phu: Trương Tâm Ngôn, 1827
+        ghi: Có trên ctext, chưa lấy được.
+        chung: [du-lieu/tri-thuc/phong_thuy/nguon.yaml, "地理辨正疏"]
+      - ten: 羅經透解 La Kinh Thấu Giải
+        phu: Vương Đạo Hanh, đời Thanh
+        ghi: Sách về la bàn.
+        chung: [du-lieu/tri-thuc/phong_thuy/nguon.yaml, "羅經透解"]
+      - ten: 陽宅三要 Dương Trạch Tam Yếu
+        phu: Triệu Cửu Phong, đời Thanh
+        chung: [du-lieu/tri-thuc/phong_thuy/nguon.yaml, "陽宅三要"]
+      - ten: 宅運新案 Trạch Vận Tân Án
+        phu: Vưu Tích Âm, Thân Thính Thiền, thập niên 1930
+        ghi: Coi như còn bản quyền, chỉ ghi tên.
+        chung: [du-lieu/tri-thuc/phong_thuy/nguon.yaml, "宅運新案"]
+  - key: thien_van
+    ten: Thiên văn và lịch
+    glyph: 曆
+    muc:
+      - ten: JPL DE440s
+        phu: Lịch thiên văn của NASA JPL
+        ghi: Tính 24 tiết khí từ năm 1900 đến 2101, chính xác tới giây.
+        url: https://naif.jpl.nasa.gov/naif/data.html
+        chung: [du-lieu/thien-van/PROVENANCE-lich.md, "JPL DE440s"]
+      - ten: Skyfield 1.55
+        phu: Thư viện thiên văn
+        ghi: Đọc lịch JPL để dựng bảng tiết khí.
+        url: https://rhodesmill.org/skyfield/
+        chung: [du-lieu/thien-van/PROVENANCE-lich.md, "Skyfield 1.55"]
+      - ten: Thuật toán âm lịch Hồ Ngọc Đức
+        phu: Âm lịch Việt Nam, múi giờ UTC+7
+        ghi: Đổi ngày dương sang ngày âm cho người sinh từ 1968 tới nay.
+        chung: [rust/crates/khk-lich/src/am_lich.rs, "Hồ Ngọc Đức"]
+      - ten: Swiss Ephemeris
+        phu: Danh mục sao cố định
+        ghi: Kinh độ 28 sao mốc của nhị thập bát tú.
+        url: https://www.astro.com/swisseph/
+        chung: [du-lieu/nguyen-van/PROVENANCE-tam-thuc.md, "Swiss Ephemeris"]
+      - ten: Đài Thiên văn Hồng Kông
+        phu: Giờ tiết khí công bố
+        ghi: Lập Xuân và Xuân Phân 2024 khớp tới phút.
+        chung: [du-lieu/thien-van/PROVENANCE-lich.md, "Đài Thiên văn Hồng Kông"]
+  - key: doi_chieu
+    ten: Công cụ đối chiếu
+    glyph: 校
+    ghi: Chỉ dùng để so kết quả. KHK không chạy bằng các thư viện này.
+    muc:
+      - ten: lunar-python 1.4.9
+        phu: Thư viện lịch của 6tail
+        ghi: Tứ trụ khớp 20.000 trên 20.000 thời điểm ngẫu nhiên.
+        url: https://github.com/6tail/lunar-python
+        chung: [docs/KIEM_CHUNG.md, "20.000/20.000 khớp"]
+      - ten: iztro 2.6.5
+        phu: Thư viện Tử Vi mã nguồn mở
+        ghi: So 600 lá số ngẫu nhiên. Chỗ lệch đều là dị bản đã ghi.
+        url: https://github.com/SylarLong/iztro
+        chung: [docs/KIEM_CHUNG.md, "Đối chiếu iztro 2.6.5"]
+      - ten: Bộ ca kiểm Nhật Nguyệt
+        phu: Lá số mẫu đã công bố
+        ghi: 551 trên 551 lá số không nhuận khớp cả 19 sao phụ, Tuần và Triệt.
+        url: https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology
+        chung: [docs/KIEM_CHUNG.md, "551/551 ca không nhuận của bộ ca kiểm Nhật Nguyệt"]
+      - ten: pyswisseph
+        phu: Thư viện thiên văn Swiss Ephemeris
+        ghi: Chọn ngày khớp 8.372 trên 8.372 cặp việc và ngày. Vị trí thiên thể so tại 400 thời điểm.
+        url: https://github.com/astrorigin/pyswisseph
+        chung: [docs/KIEM_CHUNG.md, "8.372/8.372"]
+  - key: tham_khao
+    ten: Mã nguồn đã xem
+    glyph: 參
+    ghi: Chỉ xem để học phần hay. Phép tính của KHK vẫn lấy từ sách cổ.
+    muc:
+      - ten: Nhật Nguyệt
+        phu: Âm lịch, Tử Vi, Bát Tự
+        ghi: Bảng trường phái và bộ lá số mẫu.
+        url: https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology
+        chung: [du-lieu/so-nguon/README.md, "Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology"]
+      - ten: Numerologist_skills
+        phu: FANzR-arch
+        ghi: Bộ skill thuật số.
+        url: https://github.com/FANzR-arch/Numerologist_skills
+        chung: [du-lieu/so-nguon/README.md, "FANzR-arch/Numerologist_skills"]
+      - ten: taibu
+        phu: hhszzzz
+        ghi: Công cụ thuật số mã nguồn mở.
+        url: https://github.com/hhszzzz/taibu
+        chung: [du-lieu/so-nguon/README.md, "hhszzzz/taibu"]

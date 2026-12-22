@@ -1,7 +1,0 @@
-[
-  "test_run14054.py::test_empirical_not_promoted",
-  "test_run14054.py::test_historical_calendar_still_blocked",
-  "test_run14054.py::test_horizon_closed_candidate",
-  "test_run14054.py::test_next_pointer_replan",
-  "test_run14054.py::test_no_next_horizon_auto_open"
-]

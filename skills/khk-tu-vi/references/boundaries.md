@@ -1,7 +1,7 @@
 # Ranh giới KHK cho Tử Vi
 
 ## Tầng nhận thức
-Mọi kết quả từ `tuvi_cli.py` thuộc tầng `TRADITIONAL_RULE`, tức là tái hiện quy tắc truyền thống theo profile nguồn đã ghi rõ.
+Mọi kết quả từ `khk tu-vi` thuộc tầng `TRADITIONAL_RULE`, tức là tái hiện quy tắc truyền thống theo profile nguồn đã ghi rõ.
 - `SOFTWARE TEST PASS ≠ EMPIRICAL VALIDATION`: test đạt chỉ chứng minh code chạy đúng quy tắc đã chọn, không chứng minh quy tắc đó đúng với đời thực.
 - `REPRODUCIBLE_RULE ≠ EMPIRICALLY_VALID_FORECAST`: tính lại ra cùng kết quả không có nghĩa là dự báo đúng.
 - Không lấy đa số giữa các trường phái để "chốt" kết quả. Không bịa công thức để lấp chỗ trống.
@@ -47,13 +47,13 @@ Lấy từ `docs/schools.md` của Nhật Nguyệt. KHK chưa có profile cho c�
 - Lá số (551 ca Nhật Nguyệt, 52 ca iztro, chỉ tính ca không sinh tháng nhuận, 1968–2100): Mệnh, Cục, 14 chính tinh, 9 phụ tinh chính và tuổi khởi đại hạn đều khớp. Chỉ lệch ở tứ hóa dòng Canh và Nhâm (lý do ở trên), cùng một ca iztro do lịch Trung Quốc lệch ngày (19/3/2019).
 
 ## Độ sáng sao (2026-11-22)
-- Nguồn: bảng 「庙 旺 得地 利益 平和 不得地 落陷」 trong 紫微斗數全書/卷二 (Wikisource), chép nguyên văn vào `data/quanshu_brightness_table.txt` và khóa bằng sha256. Gồm 14 chính tinh, Xương, Khúc, Lộc Tồn, Kình Dương, Đà La, Hỏa, Linh. Sao khác không có độ sáng.
+- Nguồn: bảng 「庙 旺 得地 利益 平和 不得地 落陷」 trong 紫微斗數全書/卷二 (Wikisource), chép nguyên văn vào `du-lieu/nguyen-van/quanshu_brightness_table.txt`. Gồm 14 chính tinh, Xương, Khúc, Lộc Tồn, Kình Dương, Đà La, Hỏa, Linh. Sao khác không có độ sáng.
 - Bảng tự nhất quán: chi nào cũng đủ 14 chính tinh, Xương Khúc, Hỏa Linh; Lộc Tồn không ở Thìn Tuất Sửu Mùi, Kình Dương không ở Dần Thân Tỵ Hợi, Đà La không ở Tý Ngọ Mão Dậu.
 - Đối chiếu iztro: 232/232 ô của bảng khớp; trên 382 lá số ngẫu nhiên, 7.640/7.640 độ sáng khớp. Vị trí Hỏa Linh (khi bật profile thứ cấp) khớp hết; Khôi Việt lệch đúng ở các dị bản đã ghi trên.
 - Chưa đối chiếu với bản quét gốc (`scan_verified: false`).
 
 ## Tạp diệu ngoài engine (2026-11-25)
-- `scripts/sao_phu.py` an thêm các sao engine niêm phong không có, mỗi sao gắn `tier`. Lớp `TOAN_THU` gồm: vòng Bác Sĩ (12 sao, khởi từ Lộc Tồn, dương nam âm nữ thuận), Thiên Thương (Nô Bộc), Thiên Sứ (Tật Ách), Tam Thai, Bát Tọa (theo ngày sinh từ Tả Phù, Hữu Bật), Thiên Khốc, Thiên Hư, Giải Thần (theo chi năm), Tuần, Triệt, Mệnh chủ, Thân chủ. Nguyên văn từng bài an (紫微斗數全書/卷二, bản chép Wikisource) nằm trong `VERSES` và trong output `chart.minor_star_profile.verses`.
+- Lệnh an thêm các sao engine gốc không có, mỗi sao gắn `tier`. Lớp `TOAN_THU` gồm: vòng Bác Sĩ (12 sao, khởi từ Lộc Tồn, dương nam âm nữ thuận), Thiên Thương (Nô Bộc), Thiên Sứ (Tật Ách), Tam Thai, Bát Tọa (theo ngày sinh từ Tả Phù, Hữu Bật), Thiên Khốc, Thiên Hư, Giải Thần (theo chi năm), Tuần, Triệt, Mệnh chủ, Thân chủ. Nguyên văn từng bài an (紫微斗數全書/卷二, bản chép Wikisource) nằm trong output `chart.minor_star_profile.verses`.
 - Chỗ để ngỏ: **Thân chủ tuổi Tý, Ngọ** (nguyên văn 「子午人火玲星」 không tách); **Tam Thai, Bát Tọa khi sinh tháng nhuận** (vì Tả Phù, Hữu Bật chưa an).
 - **Nguyệt Đức lưu niên**: bản chép ghi 「月德星从子上起子」, tức trùng chính Thái Tuế, ngờ là chép sai. KHK dùng lối thông dụng khởi Tý tại Tỵ (cùng lối với Tân Biên) và ghi chú ngay trong output.
 - **Phi thiên tam sát** (奏書, 將軍, 直符 lưu niên): bài chỉ cho nhóm ba cung theo tam hợp, không nói sao nào vào cung nào, nên chưa an.

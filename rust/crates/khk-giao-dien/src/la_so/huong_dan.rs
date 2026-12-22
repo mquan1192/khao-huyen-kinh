@@ -1,4 +1,4 @@
-//! Lời hướng dẫn của trang Lá số, giữ nguyên chữ của `web/static/huong-dan.js` (`HELP["la-so"]`,
+//! Lời hướng dẫn của trang Lá số, giữ nguyên chữ của `huong-dan.js` (`HELP["la-so"]`,
 //! `HELP_TAB`, `HELP_DOC`, `DOC_SAI`, `DOC_Q`).
 
 /// Một thẻ hướng dẫn: tiêu đề, các bước, câu hỏi hay gặp (hỏi, đáp).

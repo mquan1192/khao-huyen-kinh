@@ -23,7 +23,7 @@ pub struct KetQua<'a> {
     pub gio: usize,
     /// Vị trí cung của tháng, ngày, giờ (0..6).
     pub buoc: [usize; 3],
-    /// Sáu cung theo thứ tự đếm (`knowledge/tap_chiem/tieu_luc_nham.yaml`, khóa `cung`).
+    /// Sáu cung theo thứ tự đếm (`du-lieu/tri-thuc/tap_chiem/tieu_luc_nham.yaml`, khóa `cung`).
     pub cung: &'a [Value],
     /// Cách bấm của sách (khóa `cach_tinh`).
     pub cach: &'a Value,

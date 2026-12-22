@@ -1,4 +1,4 @@
-//! Lịch vạn niên dạng lịch tháng (`POST /api/lich-thang`), như `web/lich_thang.py`: mỗi ngày có dương
+//! Lịch vạn niên dạng lịch tháng (`POST /api/lich-thang`), như `lich_thang.py`: mỗi ngày có dương
 //! lịch, âm lịch, can chi, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, sao
 //! trực ngày và ngày kỵ dân gian. Không tự đặt quy tắc: gom từ Trạch Nhật, `khk-lich`, `khk-bat-tu`.
 
@@ -485,7 +485,7 @@ pub(crate) fn thang(year: i64, month: i64, run: Chay, nho: &BoNho) -> Result<Arc
     Ok(v)
 }
 
-/// `build(payload, run)` của `web/lich_thang.py`.
+/// `build(payload, run)` của `lich_thang.py`.
 ///
 /// # Errors
 ///

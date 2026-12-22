@@ -1,5 +1,0 @@
-boot_repetitions: 5
-passed: 5
-deterministic: true
-absolute_local_path_dependency: false
-package_portability: PASS

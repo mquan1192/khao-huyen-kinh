@@ -12,7 +12,7 @@
 | Thông quan | Chưa đưa vào CLI | Engine có `DITIANSUI_TONGGUAN_V1` (một phần, cặp Kim–Mộc bị chặn vì dị bản) |
 | Đại vận | Có, đối chiếu lunar-python 3.000/3.000 | `YUANHAI_DAYUN_START_K2`, tuổi khởi vận giữ phần lẻ, lệch lunar-python tối đa 0,04 năm do cách làm tròn |
 | Hành vận, giao vận | Chỉ khi có hỷ kỵ khai báo | `ZIPING_ZHENQUAN_XINGYUN_K2`, `BAZI_TIMING_OVERLAY_K2`, không có xác suất |
-| Nạp âm | Có, khớp lunar-python 60/60 | `bo_sung.py`, 三命通會 卷一 「释六十甲子性质吉凶」. Cặp 甲申乙酉 sách gọi 井泉水, lịch Việt và lunar-python gọi 泉中水 (Tuyền Trung Thủy) |
+| Nạp âm | Có, khớp lunar-python 60/60 | 三命通會 卷一 「释六十甲子性质吉凶」. Cặp 甲申乙酉 sách gọi 井泉水, lịch Việt và lunar-python gọi 泉中水 (Tuyền Trung Thủy) |
 | Thập nhị trường sinh | Có, khớp lunar-python 94.768/94.768 lượt | 三命通會 卷二: can dương thuận, can âm nghịch (阳生阴死), Mậu theo Bính, Kỷ theo Đinh. Dị bản: Thổ theo Thủy; can âm đi cùng chiều can dương |
 | Tuần không, Triệt Lộ | Có, khớp lunar-python 60/60 | 三命通會 卷三 「论空亡」. Triệt Lộ chỉ xét giờ theo can ngày |
 | Hợp xung hình hại | Có | 三命通會 卷二: can hợp, lục hợp, tam hợp (phải đủ ba chi, không báo bán hợp), lục xung, tam hình, tự hình, lục hại. Chưa có tam hội, phá |

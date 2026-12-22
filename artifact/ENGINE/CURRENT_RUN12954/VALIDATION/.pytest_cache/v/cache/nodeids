@@ -1,7 +1,0 @@
-[
-  "test_run12954.py::test_guanjue_missing_input_semantics",
-  "test_run12954.py::test_no_full64",
-  "test_run12954.py::test_yangjiu_disjunction",
-  "test_run12954.py::test_youzi_boundary",
-  "test_run12954.py::test_yuanshou_pos_neg"
-]

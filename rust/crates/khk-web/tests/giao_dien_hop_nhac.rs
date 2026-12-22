@@ -14,7 +14,6 @@ const HAI_NGUOI: &str = "ten1=An&lich1=duong&d1=21&m1=4&y1=1990&g1=nam\
 
 fn mo() -> u16 {
     let env: HashMap<String, String> = [
-        ("KHK_GIAO_DIEN", "moi"),
         ("KHK_HOST", "127.0.0.1"),
         ("KHK_PORT", "0"),
         ("KHK_SITE_URL", "https://vi.du"),

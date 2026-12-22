@@ -1,4 +1,4 @@
-//! Tử Vi Đẩu Số KHK: lá số gốc tất định, bản Rust của `skills/khk-tu-vi/scripts/tuvi_cli.py`.
+//! Tử Vi Đẩu Số KHK: lá số gốc tất định, bản Rust của `tuvi_cli.py`.
 //!
 //! - Toán tử Tử Vi của engine niêm phong (Run4304-4554, Run6404) chuyển nguyên logic ở [`dong_co`];
 //!   không đọc `artifact/` lúc chạy, nhưng vẫn báo đúng tên module và tệp checksum như bản Python.

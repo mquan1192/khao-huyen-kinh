@@ -1,2 +1,0 @@
-# Cold Boot — Khảo Huyền Kinh through Run14654
-Read root 00_READ_ME_FIRST.md, ARTIFACT_MANIFEST.json, HANDOFF/COMPACT_CONTEXT_RUN14654.md, HANDOFF/CONTEXT_GUARDIAN_PROTOCOL.md, HANDOFF/PROGRESS_REPORTING_PROTOCOL.md and HANDOFF/LONG_RUN_PLAN_RUN14055_15854.md. Verify META/CHECKSUMS_FULL_RUN14654.sha256 and restore special runner contracts for Run4304/4354. Continue only if integrity passes. Next approved work: C27 / Run14655. Do not modify canonical hierarchy or make empirical/predictive claims.

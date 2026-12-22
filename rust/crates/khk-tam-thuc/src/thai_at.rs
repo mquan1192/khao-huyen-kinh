@@ -1,6 +1,6 @@
 //! Thái Ất 歲計 theo 太乙金鏡式經 (王希明, bản 四庫全書).
 //!
-//! Bản Rust của `skills/khk-tam-thuc/scripts/khk_taiyi.py` (phần lập lá số năm) và operator engine
+//! Bản Rust của `khk_taiyi.py` (phần lập lá số năm) và operator engine
 //! `CURRENT_RUN16654/TAIYI/annual_palace_c33.py` mà CLI dùng để kiểm chéo cung Thái Ất và Kế thần.
 
 use serde::Serialize;

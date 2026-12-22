@@ -1,9 +1,0 @@
-run: 35654
-state: HANDOFF_VERIFIED_SAFE
-next_run_at_base: 35655
-lr_s: CLOSED_VERIFIED
-total_regression: 4201/4201 PASS
-unresolved_debt_count: 6
-release: NONE
-canonical_promotion: false
-empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

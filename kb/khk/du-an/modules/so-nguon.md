@@ -1,14 +1,14 @@
 # Sổ nguồn cổ thư
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `448dd19db33e` · State: current
+- Nguồn: `du-lieu/so-nguon/works.yaml`, `du-lieu/so-nguon/thu_muc.yaml`, `du-lieu/so-nguon/doc_sach_tong_hop.json`, `du-lieu/so-nguon/nguon_khac.yaml`, `du-lieu/so-nguon/README.md` · State: current
 
 ## Tổng số
 
-- `sources/works.yaml`: 54 bộ KHK đã dùng hoặc đã tìm bản chép.
-- `sources/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
-- Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
+- `du-lieu/so-nguon/works.yaml`: 54 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `du-lieu/so-nguon/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
+- Sổ sách đã đọc (`du-lieu/so-nguon/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
 ## Số bộ theo môn
 
@@ -88,10 +88,8 @@
 
 ## Quy ước
 
-- Quy ước (`sources/README.md:9`)
-- Đối chiếu chéo giữa các sách (`sources/README.md:22`)
-- Chưa định vị được bản công khai (kiểm lại 2026-12-22) (`sources/README.md:32`)
-- Nguồn ngoài cổ thư (`sources/README.md:38`)
-- Thư mục kinh điển (`thu_muc.yaml`) (`sources/README.md:44`)
-
-Kiểm: `python sources/tools/check_sources.py`, `python sources/tools/check_thu_muc.py`.
+- Quy ước
+- Đối chiếu chéo giữa các sách
+- Chưa định vị được bản công khai (kiểm lại 2026-12-22)
+- Nguồn ngoài cổ thư
+- Thư mục kinh điển (`thu_muc.yaml`)

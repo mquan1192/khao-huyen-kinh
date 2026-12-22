@@ -1,0 +1,40 @@
+# Trong nhà (nội hình dương trạch): bảng kiểm theo sách, không chấm điểm.
+# Nguồn: dttt (Dương Trạch Thập Thư), thiên 論宅內形第八 (gồm bài 內形篇, các câu "凡宅…" và 火唵說), Cổ kim đồ thư
+# tập thành, Nghệ thuật điển quyển 677. Bản Wikisource, đọc ngày 28/11/2026. Câu Hán chép nguyên văn, chỉ bỏ dấu ngoặc.
+# Chỉ lấy những câu còn dùng được cho nhà ở ngày nay; bỏ các câu về cối giã, chuồng, nhà nhiều sân và các hình nhà
+# chỉ có tên mà mất hình vẽ. Trái, phải tính khi đứng trong nhà nhìn ra cửa chính (như the_dat.yaml).
+# Kiểm: khk-cong-cu -- kiem
+version: 1
+nguon: dttt
+quyen: 677
+muc_sach: 論宅內形第八
+nhom:
+  - key: cua_loi
+    ten: Cửa và lối đi
+  - key: dang_nha
+    ten: Dáng nhà, cao thấp
+  - key: bep
+    ten: Bếp
+    ghi: Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần bố trí theo cung mệnh.
+  - key: sinh_hoat
+    ten: Trong nhà
+muc:
+  - {id: xuyen_tam, nhom: cua_loi, loai: hung, han: "凡宅開門路及車門，不要直射，謂之穿心殺，主家長橫死之患", viec: "Cửa trước và cửa sau (hoặc lối đi) thẳng một đường xuyên qua nhà", dich: "Cửa và lối đi không được đâm thẳng xuyên nhà; sách gọi là Xuyên tâm sát, chủ nhà gặp nạn bất ngờ."}
+  - {id: sau_mo_cua, nhom: cua_loi, loai: hung, han: "凡宅屋後莫開車門，要被盜退財，如在側邊，不妨", viec: "Có cửa xe ra vào ở sau nhà", dich: "Sau nhà đừng mở cửa xe, dễ bị trộm, hao của; mở ở bên hông thì không sao."}
+  - {id: cua_xe_huong, nhom: cua_loi, loai: hung, han: "凡宅開車門，不要見子午坤艮四方", viec: "Cửa xe mở ở phương chính Bắc, chính Nam, Tây Nam hoặc Đông Bắc", dich: "Cửa xe không mở ở bốn phương Tý (Bắc), Ngọ (Nam), Khôn (Tây Nam), Cấn (Đông Bắc). Sách giải: Tý Ngọ là tâm trời đất, Khôn là đầu Bạch Hổ, Cấn là cửa Quỷ."}
+  - {id: nha_phu_dam, nhom: cua_loi, loai: hung, han: "凡宅側屋，不可衝大門", viec: "Nhà phụ, chái bên hông chĩa vào cửa lớn", dich: "Nhà phụ bên hông không được đâm vào cửa lớn, sách nói dễ có tai họa."}
+  - {id: mai_nuoc_cua, nhom: cua_loi, loai: hung, han: "凡宅住屋，莫要屋角水射其門", viec: "Nước từ góc mái nhà đổ thẳng vào cửa", dich: "Đừng để nước từ góc mái đổ thẳng vào cửa."}
+  - {id: lau_tren_cua, nhom: cua_loi, loai: hung, han: "凡人家宅門上不可起樓，必主家長不利", viec: "Xây lầu ngay trên cổng, cửa lớn", dich: "Trên cửa lớn không được xây lầu, người chủ nhà không lợi. Sách dẫn câu cổ: \"門上起高樓，家長遭獄囚\"."}
+  - {id: truoc_thap_sau_cao, nhom: dang_nha, loai: cat, han: "凡宅起屋前低後高，主發財祿興旺", viec: "Nhà phía trước thấp, phía sau cao", dich: "Nhà trước thấp sau cao thì tiền của, lộc lá hưng vượng."}
+  - {id: pha_nua, nhom: dang_nha, loai: hung, han: "凡人住屋拆去半邊及中間拆去者，謂之破家", viec: "Nhà đang ở bị phá đi một nửa hoặc phá khoảng giữa", dich: "Nhà đang ở mà phá bỏ một nửa hay phá phần giữa, sách gọi là \"phá gia\", chủ nhà không vượng."}
+  - {id: nha_nho_sau, nhom: dang_nha, loai: hung, han: "凡人家起屋，屋後莫起小屋，謂之停喪，損人口", viec: "Có căn nhà nhỏ dựng sát sau nhà chính", dich: "Sau nhà chính đừng dựng nhà nhỏ, sách gọi là \"đình tang\", hao người; người ở trong nhà nhỏ đó càng không tốt."}
+  - {id: kho_sau, nhom: dang_nha, loai: hung, han: "凡人家蓋屋，後不許起倉屋，謂之龍頓宅，主家財不興", viec: "Xây nhà kho sát sau nhà", dich: "Sau nhà không được xây kho, sách gọi là \"long đốn trạch\", tiền của không lên."}
+  - {id: noi_mai_sau, nhom: dang_nha, loai: hung, han: "凡宅起披孝屋，即後接連披蓋是也", viec: "Nối thêm mái che liền phía sau nhà", dich: "Nối mái che liền phía sau, sách gọi là nhà \"phi hiếu\" (như khoác áo tang), xếp vào kỵ."}
+  - {id: chu_dinh, nhom: dang_nha, loai: hung, han: "凡宅起丁字屋，主無家，主絕人丁", viec: "Nhà xây hình chữ Đinh (丁, hình chữ T)", dich: "Nhà hình chữ Đinh thì sách nói khó giữ nhà, ít người nối dõi."}
+  - {id: xay_tuong_truoc, nhom: dang_nha, loai: hung, han: "大凡人家建立新宅，莫要先築牆，謂之困字，主人家不興發", viec: "Xây nhà mới mà xây tường rào trước", dich: "Xây nhà mới đừng xây tường bao trước, sách ví như chữ Khốn (困: người bị vây trong khung), nhà không phát."}
+  - {id: bep_trai, nhom: bep, loai: cat, han: "廚竈必須居左位，不宜安在白虎方", viec: "Bếp đặt bên trái nhà (khi nhìn ra cửa)", dich: "Bếp phải ở bên trái (phía Thanh Long), không đặt bên phải (phía Bạch Hổ)."}
+  - {id: bep_phuong_tot, nhom: bep, loai: hung, han: "火唵即是廚房廚竈，止宜在宅凶方，不宜在吉方", viec: "Bếp đặt ở phương tốt của người chủ (Sinh Khí, Thiên Ất, Diên Niên, Phục Vị)", dich: "Bếp chỉ nên ở phương xấu của nhà, không nên ở phương tốt. Sách chê thầy đời sau đặt bếp vào chỗ tốt."}
+  - {id: gieng_troi_nuoc, nhom: sinh_hoat, loai: hung, han: "天井中不可積屋水，主患疫痢；不可堆亂石，主患眼疾", viec: "Giếng trời, sân trong đọng nước mưa hoặc chất đá lộn xộn", dich: "Sân trong không được đọng nước mái (dễ bệnh dịch, kiết lỵ), không chất đá lộn xộn (dễ đau mắt)."}
+  - {id: gieng_troi_hep, nhom: sinh_hoat, loai: hung, han: "天井不可作一字，一字帶殺少神氣", viec: "Giếng trời, sân trong dài hẹp như một vạch (chữ Nhất 一)", dich: "Sân trong không làm hình chữ Nhất (dài hẹp), sách nói hình này mang sát khí, thiếu sinh khí. Sách dặn dài một trượng thì rộng ít nhất năm thước."}
+  - {id: kin_gio, nhom: sinh_hoat, loai: cat, han: "凡人家居住之屋，必須周密，勿令有細隙，致有風氣入", viec: "Phòng ở kín gió, không có khe hở lùa gió", dich: "Phòng ở phải kín, đừng để có khe hở cho gió lùa vào; thấy có gió thì nên tránh chỗ đó, đừng cố ngồi lâu."}
+  - {id: phoi_do_be, nhom: sinh_hoat, loai: hung, han: "凡人家有食乳小兒穢衣，不可高曬，並過夜", viec: "Phơi đồ của trẻ còn bú ở chỗ cao và để qua đêm", dich: "Áo bẩn của trẻ còn bú không phơi chỗ cao và không để qua đêm, sách nói trẻ dễ ốm."}

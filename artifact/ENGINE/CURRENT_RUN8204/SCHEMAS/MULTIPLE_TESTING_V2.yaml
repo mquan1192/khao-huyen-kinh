@@ -1,3 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-method: HOLM_BONFERRONI
-policy: discovery trial count preserved; attractive minimum p-value cannot be reported without family-control context.

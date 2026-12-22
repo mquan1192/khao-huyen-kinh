@@ -1,4 +1,4 @@
-//! Bộ đệm kết quả tính trong RAM (`ResultCache` của `web/server.py`): LRU có hạn giờ, khóa là
+//! Bộ đệm kết quả tính trong RAM (`ResultCache` của `server.py`): LRU có hạn giờ, khóa là
 //! SHA-256 của (môn, format, thân yêu cầu). Không ghi đĩa, không log.
 
 use std::collections::{BTreeMap, HashMap};

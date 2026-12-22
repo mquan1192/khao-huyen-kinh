@@ -1,5 +1,5 @@
-//! `khk phong-thuy`, `khk van-khan`, `khk the-co-thu`: bản Rust của `web/phong_thuy_api.py`,
-//! `web/van_khan_api.py` và `knowledge/tools/cards.py` (crate `khk-tri-thuc`).
+//! `khk phong-thuy`, `khk van-khan`, `khk the-co-thu`: bản Rust của `phong_thuy_api.py`,
+//! `van_khan_api.py` và `cards.py` (crate `khk-tri-thuc`).
 //!
 //! - `phong-thuy`, `van-khan`: đầu vào là thân JSON của `POST /api/phong-thuy`, `/api/van-khan`;
 //!   kết quả hoặc thân lỗi (`{"ok": false, "error", "ask_user": []}`) như máy chủ Python trả.

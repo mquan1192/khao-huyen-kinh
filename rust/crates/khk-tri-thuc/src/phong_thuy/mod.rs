@@ -1,7 +1,7 @@
 //! Phong thủy: 24 sơn, Tam nguyên cửu vận, sao năm (Tử Bạch), Bát Trạch, phi tinh Huyền Không,
 //! Thước Lỗ Ban. Khung tra cứu, không chấm nhà.
 //!
-//! Bản Rust của `knowledge/tools/phong_thuy.py`; dữ liệu là các tệp `knowledge/phong_thuy/*.yaml`
+//! Bản Rust của `phong_thuy.py`; dữ liệu là các tệp `du-lieu/tri-thuc/phong_thuy/*.yaml`
 //! đã đổi sẵn sang JSON. Tên hàm giữ như bản Python để dễ đối chiếu.
 
 mod cua_bep;

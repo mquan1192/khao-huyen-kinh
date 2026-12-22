@@ -1,4 +1,4 @@
-//! Lớp API của `web/khk_api.py`: bảng môn, lỗi API và cách một yêu cầu tính đổi thành kết quả
+//! Lớp API của `khk_api.py`: bảng môn, lỗi API và cách một yêu cầu tính đổi thành kết quả
 //! (`run_mon`). Bản Rust gọi thẳng `khk_cli::chay_mon` trong tiến trình thay vì chạy CLI Python.
 
 use serde_json::{Map, Value, json};
@@ -11,7 +11,7 @@ const NAM_XEM_MAX: i32 = 2100;
 pub(crate) const CLI_FAILED_MESSAGE: &str =
     "phần tính toán gặp lỗi; thử lại sau, nếu vẫn lỗi thì báo người quản trị";
 
-/// Một môn trong bảng `MON` của `web/khk_api.py`.
+/// Một môn trong bảng `MON` của `khk_api.py`.
 #[derive(Debug)]
 pub(crate) struct Mon {
     pub(crate) key: &'static str,
@@ -34,7 +34,7 @@ impl Mon {
     }
 }
 
-/// Bảng môn, cùng thứ tự và nội dung với `MON` của `web/khk_api.py` (`GET /api/mon` in đủ 8 môn).
+/// Bảng môn, cùng thứ tự và nội dung với `MON` của `khk_api.py` (`GET /api/mon` in đủ 8 môn).
 pub(crate) const MON: [Mon; 8] = [
     Mon {
         key: "tu-vi",
@@ -202,7 +202,7 @@ fn cli_failed() -> ApiError {
     ApiError::new(500, "CLI_FAILED", CLI_FAILED_MESSAGE)
 }
 
-/// `run_mon(key, payload, fmt)` của `web/khk_api.py`, tính trong tiến trình. `van_ban` là chuỗi
+/// `run_mon(key, payload, fmt)` của `khk_api.py`, tính trong tiến trình. `van_ban` là chuỗi
 /// JSON gửi cho môn (`json.dumps(payload)`); `None` thì tự dựng từ `payload`.
 ///
 /// # Errors
@@ -252,7 +252,7 @@ pub(crate) fn run_mon(
     Ok(kq)
 }
 
-/// `trach_nhat_actions()` của `web/khk_api.py`: danh sách việc của Trạch Nhật.
+/// `trach_nhat_actions()` của `khk_api.py`: danh sách việc của Trạch Nhật.
 ///
 /// # Errors
 ///

@@ -1,7 +1,0 @@
-status: C27_DEPENDENCY_GRAPH_READY
-through_run: 14704
-edge_types: [SHARED_WORK, SHARED_WITNESS, SHARED_PROFILE, SHARED_DATA, DERIVED_FROM, IMPLEMENTS]
-policy: ANY_MATERIAL_DEPENDENCY_CAN_JOIN_COMPONENT
-independence_claim: COMPONENT_LEVEL_ONLY
-majority_vote_across_nodes: PROHIBITED
-canonical_promotion: false

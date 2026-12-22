@@ -1,5 +1,0 @@
-profile: YUANHAI_DAYUN_START_K2
-operator: direction_and_start_age
-conversion: 3 days = 1 year
-requires: exact distance to relevant jie under selected calendar/time profile
-rounding: none; fractional age preserved

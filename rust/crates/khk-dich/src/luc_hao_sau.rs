@@ -2,7 +2,7 @@
 //! thần, ám động, nhật phá, phản ngâm, phục ngâm, quái thân ở hào ẩn, các ngày có thể ứng.
 //!
 //! Chỉ ghi dấu hiệu, không luận tốt xấu. Hào đánh số 1 (dưới cùng) tới 6. Lời giải nghĩa của từng dấu
-//! hiệu nằm ở `knowledge/luc_hao/quy_tac.yaml`; mã ở [`DauHieu::ma`] và [`Ngam::ma`] khớp khóa `may` ở đó.
+//! hiệu nằm ở `du-lieu/tri-thuc/luc_hao/quy_tac.yaml`; mã ở [`DauHieu::ma`] và [`Ngam::ma`] khớp khóa `may` ở đó.
 
 use crate::{Hanh, Que, branch_hanh, clash, combine, hexagram, palace_sequence, que_thuan};
 

@@ -1,9 +1,0 @@
-required_root_files:
-- 00_READ_ME_FIRST.md
-- ARTIFACT_MANIFEST.json
-- CONTEXT_GUARDIAN
-- PROGRESS_PROTOCOL
-- HORIZON_STATE
-sibling_cascade: false
-chat_memory_required: false
-pointer_mismatch: BOOT_INTEGRITY_FAIL

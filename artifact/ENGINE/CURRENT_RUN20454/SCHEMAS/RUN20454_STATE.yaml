@@ -1,5 +1,0 @@
-through_run: 20454
-long_run: LR_B_EVIDENCE_BOUNDARY_CLOSURE
-macro_batch: 8
-guardian: SAFE_WITH_CHECKPOINT_AT_LONG_RUN_END
-canonical_promotion: false

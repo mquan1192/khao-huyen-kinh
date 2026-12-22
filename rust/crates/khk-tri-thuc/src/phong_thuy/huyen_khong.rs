@@ -1,5 +1,5 @@
 //! Huyền Không phi tinh theo Thẩm Thị Huyền Không Học (tttkh), dữ liệu ở `huyen_khong.yaml`;
-//! sao tháng (月紫白). Bản Rust của phần `phi_tinh` trong `knowledge/tools/phong_thuy.py`.
+//! sao tháng (月紫白). Bản Rust của phần `phi_tinh` trong `phong_thuy.py`.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -890,8 +890,10 @@ mod tests {
 
     use super::{SaoThe, ban, phi_tinh};
 
-    const HA: &str = include_str!("../../../../../knowledge/tests/data/huyen_khong_ha_quai.json");
-    const THE: &str = include_str!("../../../../../knowledge/tests/data/huyen_khong_the_quai.json");
+    const HA: &str =
+        include_str!("../../../../../du-lieu/tri-thuc/huyen_khong_mau/huyen_khong_ha_quai.json");
+    const THE: &str =
+        include_str!("../../../../../du-lieu/tri-thuc/huyen_khong_mau/huyen_khong_the_quai.json");
 
     fn dong(s: &str) -> Vec<Value> {
         let v: Value = serde_json::from_str(s).expect("bảng thử đọc được");

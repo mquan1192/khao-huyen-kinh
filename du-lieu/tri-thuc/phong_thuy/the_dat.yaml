@@ -1,0 +1,69 @@
+# Thế đất quanh nhà ở (Loan đầu dương trạch): bảng kiểm theo sách, không chấm điểm.
+# Nguồn: dttt (Dương Trạch Thập Thư), mục 論宅外形第一 và 陽宅外形吉凶圖說, chép trong Cổ kim đồ thư tập thành,
+# Nghệ thuật điển quyển 675. Câu Hán chép nguyên văn bản Wikisource (đọc ngày 28/11/2026), chỉ bỏ dấu ngoặc của
+# người chấm câu. Kiểm: khk-cong-cu -- kiem
+#
+# - loai: cat (sách nói tốt), hung (sách nói kỵ), ghi (sách nói lúc đầu xấu sau tốt, hoặc tùy).
+# - viec: điều người dùng tự xem quanh nhà mình. dich: lời sách nói bằng tiếng Việt.
+# - Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính. (Suy luận từ dữ liệu hiện có: sách không nói
+#   đứng ở đâu; đây là cách các sách dương trạch đời sau thường dùng.) Đông, tây, nam, bắc là phương thật.
+# - Sách chỉ có một bản (dttt); chưa đối chiếu sách thứ hai. Âm trạch (mộ phần) không làm, theo quyết định 27/11/2026.
+version: 1
+nguon: dttt
+quyen: 675
+muc_sach: 論宅外形第一
+nhom:
+  - key: tu_linh
+    ten: Bốn phía của nhà
+    ghi: Đủ cả bốn thì sách gọi là đất quý nhất (為最貴地).
+  - key: cao_thap
+    ten: Cao thấp và hình đất
+  - key: duong_nuoc
+    ten: Đường đi và nước
+  - key: cua
+    ten: Trước cửa
+  - key: tranh
+    ten: Chỗ sách dặn không nên ở
+muc:
+  # ---- Bốn phía ----
+  - {id: thanh_long, nhom: tu_linh, loai: cat, han: "左有流水，謂之青龍", viec: "Bên trái có dòng nước chảy", dich: "Bên trái có nước chảy, gọi là Thanh Long."}
+  - {id: bach_ho, nhom: tu_linh, loai: cat, han: "右有長道，謂之白虎", viec: "Bên phải có con đường dài", dich: "Bên phải có đường dài, gọi là Bạch Hổ."}
+  - {id: chu_tuoc, nhom: tu_linh, loai: cat, han: "前有汙池，謂之朱雀", viec: "Phía trước có ao, hồ", dich: "Phía trước có ao, gọi là Chu Tước."}
+  - {id: huyen_vu, nhom: tu_linh, loai: cat, han: "後有丘陵，謂之元武", viec: "Phía sau có gò, đồi", dich: "Phía sau có gò đồi, gọi là Huyền Vũ (sách chép 元武, tránh húy chữ 玄)."}
+  # ---- Cao thấp, hình đất ----
+  - {id: dong_thap, nhom: cao_thap, loai: cat, han: "東下西高，富貴英豪", viec: "Đất phía đông thấp, phía tây cao", dich: "Đông thấp tây cao thì giàu sang, sinh người tài."}
+  - {id: sau_cao, nhom: cao_thap, loai: cat, han: "後高前下，多足牛馬", viec: "Đất sau nhà cao, trước nhà thấp", dich: "Sau cao trước thấp thì nhiều trâu ngựa (của cải)."}
+  - {id: truoc_cao, nhom: cao_thap, loai: hung, han: "前高後下，絕無門戶", viec: "Đất trước nhà cao, sau nhà thấp", dich: "Trước cao sau thấp thì không giữ được nhà cửa."}
+  - {id: trai_thap, nhom: cao_thap, loai: cat, han: "左下右昂，長子榮昌。陽宅則吉", viec: "Bên trái thấp, bên phải cao", dich: "Trái thấp phải cao thì con trưởng hiển đạt; nhà ở thì tốt."}
+  - {id: phai_thap, nhom: cao_thap, loai: hung, han: "右下左高，陰宅豐豪，陽宅非吉", viec: "Bên phải thấp, bên trái cao", dich: "Phải thấp trái cao: mộ phần thì tốt, nhà ở thì không tốt."}
+  - {id: nam_bac_dai, nhom: cao_thap, loai: cat, han: "南北長，東西狹吉", viec: "Mảnh đất dài theo nam bắc, hẹp theo đông tây", dich: "Dài nam bắc, hẹp đông tây thì tốt."}
+  - {id: dong_tay_dai, nhom: cao_thap, loai: ghi, han: "東西長，南北狹，初凶後吉", viec: "Mảnh đất dài theo đông tây, hẹp theo nam bắc", dich: "Dài đông tây, hẹp nam bắc thì lúc đầu xấu, về sau tốt."}
+  - {id: truoc_hep, nhom: cao_thap, loai: cat, han: "前狹後寬，居之穩", viec: "Đất trước hẹp, sau rộng", dich: "Trước hẹp sau rộng thì ở yên ổn."}
+  - {id: truoc_rong, nhom: cao_thap, loai: hung, han: "前寬後狹似棺形", viec: "Đất trước rộng, sau hẹp", dich: "Trước rộng sau hẹp giống hình quan tài, sách xếp vào kỵ."}
+  - {id: nhuan, nhom: cao_thap, loai: cat, han: "凡宅居滋潤光澤陽氣者吉", viec: "Đất ẩm vừa, sáng sủa, có nắng", dich: "Nhà ở chỗ đất tươi nhuận, sáng sủa, có dương khí thì tốt."}
+  - {id: kho, nhom: cao_thap, loai: hung, han: "乾燥無潤澤者凶", viec: "Đất khô cằn, cây cỏ khó mọc", dich: "Đất khô không tươi nhuận thì xấu."}
+  # ---- Đường đi, nước ----
+  - {id: nuoc_dong, nhom: duong_nuoc, loai: cat, han: "東有流水達江海，吉", viec: "Phía đông có dòng nước chảy ra sông lớn", dich: "Phía đông có nước chảy ra sông biển thì tốt."}
+  - {id: duong_nam, nhom: duong_nuoc, loai: cat, han: "南有大路富貴", viec: "Phía nam có đường lớn", dich: "Phía nam có đường lớn thì giàu sang."}
+  - {id: duong_dong, nhom: duong_nuoc, loai: hung, han: "東有大路貧", viec: "Phía đông có đường lớn", dich: "Phía đông có đường lớn thì nghèo."}
+  - {id: duong_bac, nhom: duong_nuoc, loai: hung, han: "北有大路凶", viec: "Phía bắc có đường lớn", dich: "Phía bắc có đường lớn thì xấu."}
+  - {id: giao_xung, nhom: duong_nuoc, loai: hung, han: "凡宅或水路橋梁四面交衝者", viec: "Đường nước, cầu đâm vào nhà từ nhiều phía", dich: "Đường nước, cầu cống đâm vào nhà từ bốn phía thì con cháu yếu, không lợi."}
+  - {id: cay_huong, nhom: duong_nuoc, loai: cat, han: "凡宅樹木，皆欲向宅吉", viec: "Cây quanh nhà nghiêng, hướng vào nhà", dich: "Cây cối hướng về nhà thì tốt."}
+  - {id: cay_quay, nhom: duong_nuoc, loai: hung, han: "背宅凶", viec: "Cây quanh nhà nghiêng ra, quay lưng với nhà", dich: "Cây cối quay lưng với nhà thì xấu."}
+  # ---- Trước cửa ----
+  - {id: vuong_tron, nhom: cua, loai: cat, han: "門前屋後，方圓大吉", viec: "Đất trước cửa và sau nhà vuông vức, tròn đầy", dich: "Trước cửa sau nhà vuông tròn thì rất tốt."}
+  - {id: ao_moi, nhom: cua, loai: hung, han: "凡宅門前不許開新塘", viec: "Đào ao mới ngay trước cửa", dich: "Trước cửa không nên đào ao mới (sách gọi là 血盆)."}
+  - {id: hai_ao, nhom: cua, loai: hung, han: "凡宅門前忌有雙池，謂之哭字", viec: "Trước cửa có hai cái ao", dich: "Trước cửa kỵ có hai ao, sách ví như chữ 哭 (khóc)."}
+  - {id: gieng, nhom: cua, loai: hung, han: "凡宅井不可當大門", viec: "Giếng nằm ngay trước cửa chính", dich: "Giếng không được đặt ngay trước cửa lớn, chủ việc kiện tụng."}
+  - {id: cay_cua, nhom: cua, loai: hung, han: "大樹當門，主招天瘟", viec: "Cây lớn mọc chắn ngay trước cửa", dich: "Cây lớn chắn cửa thì dễ có dịch bệnh."}
+  - {id: tuong_dam, nhom: cua, loai: hung, han: "牆頭衝門，常被人論", viec: "Đầu tường nhà khác chĩa thẳng vào cửa", dich: "Đầu tường đâm vào cửa thì hay bị người ta bàn tán."}
+  - {id: duong_dam, nhom: cua, loai: hung, han: "眾路相衝，家無老翁", viec: "Nhiều đường đâm thẳng vào cửa", dich: "Nhiều đường cùng đâm vào thì nhà không có người già."}
+  - {id: nuoc_dam, nhom: cua, loai: hung, han: "門被水射，家散人啞", viec: "Dòng nước chảy thẳng vào cửa", dich: "Nước bắn thẳng vào cửa thì nhà tan, người câm."}
+  - {id: mai_dam, nhom: cua, loai: hung, han: "凡宅門前不許人家屋箭來射", viec: "Góc mái nhà khác chĩa thẳng vào cửa", dich: "Trước cửa không để góc mái nhà người khác chĩa vào như mũi tên."}
+  # ---- Chỗ không nên ở ----
+  - {id: dau_duong, nhom: tranh, loai: hung, han: "不居當衝口處", viec: "Nhà ngay chỗ đường đâm thẳng tới", dich: "Không ở chỗ bị đường đâm thẳng vào."}
+  - {id: chua_mieu, nhom: tranh, loai: hung, han: "不居寺廟，不近祠社窯冶官衙", viec: "Sát chùa, miếu, đình, lò nung, lò rèn hay công sở", dich: "Không ở chùa miếu; không ở gần đền miếu, lò nung, lò rèn, công đường."}
+  - {id: chien_dia, nhom: tranh, loai: hung, han: "不居故軍營戰地", viec: "Đất từng là doanh trại hay bãi chiến trận", dich: "Không ở chỗ doanh trại cũ, đất chiến trận."}
+  - {id: dong_chay, nhom: tranh, loai: hung, han: "不居正當水流處", viec: "Nhà nằm ngay đường nước chảy qua", dich: "Không ở ngay chỗ dòng nước chảy."}
+  - {id: song_nui, nhom: tranh, loai: hung, han: "不居山脊衝處", viec: "Sống núi đâm thẳng xuống nhà", dich: "Không ở chỗ sống núi đâm tới."}
+  - {id: co_khong_moc, nhom: tranh, loai: hung, han: "不居草木不生處", viec: "Đất cây cỏ không mọc", dich: "Không ở chỗ cây cỏ không mọc."}

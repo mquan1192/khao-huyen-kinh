@@ -1,1 +1,0 @@
-Cold-boot verified FULL Run28154. Continue Run28155/K3 under V0.x policy and Context Guardian. Do not merge later editorial additions into original 增刪卜易 witness identity; label profile provenance. Work only if Chat cannot safely process required source/facsimile/data.

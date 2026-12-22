@@ -28,7 +28,7 @@ elif [ "$ok_tar" -eq 1 ]; then
   export SOURCE_DATE_EPOCH=1700000000
   run package.sh "$V" "$T/web" "$T/bin" "$T/d1"
   check "package: archive written" '[ $rc -eq 0 ] && [ -f "$T/d1/$NAME" ] && [ -f "$T/d1/$NAME.sha256" ]'
-  check "package: one top folder with the expected files" 'tar -tzf "$T/d1/$NAME" | LC_ALL=C sort | tr "\n" " " | grep -qx "khk-v0.0.1/ khk-v0.0.1/LICENSE khk-v0.0.1/NOTICE khk-v0.0.1/khk khk-v0.0.1/khk-web khk-v0.0.1/licenses/ khk-v0.0.1/licenses/OFL-Inter.txt khk-v0.0.1/licenses/OFL-Lexend.txt khk-v0.0.1/licenses/OFL-NotoSerif.txt khk-v0.0.1/release/ khk-v0.0.1/release/install.sh khk-v0.0.1/release/khk-web.service khk-v0.0.1/release/khk.env.example khk-v0.0.1/release/prune-releases.sh khk-v0.0.1/release/verify-release.sh "'
+  check "package: one top folder with the expected files" 'tar -tzf "$T/d1/$NAME" | LC_ALL=C sort | tr "\n" " " | grep -qx "khk-v0.0.1/ khk-v0.0.1/LICENSE khk-v0.0.1/NOTICE khk-v0.0.1/khk khk-v0.0.1/khk-web khk-v0.0.1/licenses/ khk-v0.0.1/licenses/OFL-Inter.txt khk-v0.0.1/release/ khk-v0.0.1/release/install.sh khk-v0.0.1/release/khk-web.service khk-v0.0.1/release/khk.env.example khk-v0.0.1/release/prune-releases.sh khk-v0.0.1/release/verify-release.sh "'
   check "package: binaries and scripts are executable" 'tar -tvzf "$T/d1/$NAME" | grep -E "^-rwxr-xr-x .* khk-v0.0.1/(khk|khk-web|release/install.sh)\$" | wc -l | grep -qx " *3"'
   touch "$T/bin" "$T/web"; chmod 0700 "$T/bin"
   ( umask 077; $TEST_SH "$REL/package.sh" "$V" "$T/web" "$T/bin" "$T/d2" >/dev/null 2>&1 )

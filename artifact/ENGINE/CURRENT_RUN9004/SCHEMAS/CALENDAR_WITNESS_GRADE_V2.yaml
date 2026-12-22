@@ -1,9 +1,0 @@
-schema_id: CALENDAR_WITNESS_GRADE_V2
-required:
-  - witness_id
-  - witness_type
-  - temporal_relation
-  - jurisdiction
-  - executable_status
-allowed_executable_status: [WITNESS_ONLY, TABLE_EXTRACTION_REQUIRED, EXECUTABLE]
-identity_rule: OUTPUT_SIMILARITY_NOT_ALGORITHMIC_IDENTITY

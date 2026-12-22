@@ -1,4 +1,4 @@
-//! Giao diện mới (`KHK_GIAO_DIEN=moi`) qua HTTP thật trên cổng loopback:
+//! Các trang qua HTTP thật trên cổng loopback:
 //!
 //! - đủ mười hai trang, không mã nội tuyến, `ETag` và 304; đường dẫn tệp cũ trả 404; `/api/*` giữ nguyên;
 //! - mặc định (`cu`) không mở trang mới;
@@ -138,7 +138,7 @@ fn khong_noi_tuyen(html: &str, duong_dan: &str) {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn du_trang_moi() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi")]);
+    let port = mo(&[]);
     for duong_dan in TRANG {
         let (ma, dau, than) = get(port, duong_dan, &[]).await;
         assert_eq!(ma, 200, "{duong_dan}");
@@ -190,29 +190,27 @@ async fn du_trang_moi() {
     assert!(tc.contains("class=\"tile\""));
     assert_eq!(tc.matches("class=\"tile\"").count(), 6);
     assert!(tc.contains("Trong ngày"));
-    // Tệp của web/static vẫn phục vụ (dashboard qhome.cloud dùng /assets/*, thẻ nhúng /hom-nay.html);
-    // /index.html chuyển về Trang chủ mới.
-    for tep in [
-        "/app.js",
-        "/hom-nay.html",
-        "/glossary-data.js",
-        "/assets/brand/pwa-192.png",
-    ] {
+    // Tệp của web/static: favicon, /assets/* (dashboard qhome.cloud dùng).
+    for tep in ["/favicon-32.png", "/assets/brand/pwa-192.png"] {
         assert_eq!(get(port, tep, &[]).await.0, 200, "{tep}");
     }
-    let (ma, dau, _) = get(port, "/index.html", &[]).await;
-    assert_eq!(ma, 308);
-    assert!(
-        dau.contains("location: /\r\n") || dau.contains("location: /\n"),
-        "{dau}"
-    );
+    // Trang của giao diện cũ chuyển về Trang chủ.
+    for cu in ["/index.html", "/hom-nay.html"] {
+        let (ma, dau, _) = get(port, cu, &[]).await;
+        assert_eq!(ma, 308, "{cu}");
+        assert!(
+            dau.contains("location: /\r\n") || dau.contains("location: /\n"),
+            "{cu}: {dau}"
+        );
+    }
     let (_, dau, _) = get(port, "/assets/brand/pwa-192.png", &[]).await;
     assert!(dau.contains("access-control-allow-origin: *"));
     for khong in [
         "/nha-cua",
         "/tra-cuu",
         "/a/khong-co.0123456789.css",
-        "/../server.py",
+        "/../giao-dien/core.js",
+        "/app.js",
     ] {
         assert_eq!(get(port, khong, &[]).await.0, 404, "{khong}");
     }
@@ -222,29 +220,8 @@ async fn du_trang_moi() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn giao_dien_cu_khi_dat_cu() {
-    // Mặc định là giao diện mới; KHK_GIAO_DIEN=cu phục vụ web/static như trước.
-    let mac_dinh = mo(&[]);
-    assert!(trang(mac_dinh, "/", &[]).await.contains("id=\"troi\""));
-    assert_eq!(get(mac_dinh, "/la-so", &[]).await.0, 200);
-    let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
-    let tc = trang(port, "/", &[]).await;
-    assert!(!tc.contains("id=\"troi\""));
-    assert_eq!(get(port, "/la-so", &[]).await.0, 404);
-    // Tài sản của giao diện mới không phục vụ ở chế độ cũ.
-    let moi = mo(&[("KHK_GIAO_DIEN", "moi")]);
-    let html = trang(moi, "/", &[]).await;
-    let css = gia_tri(&html, "href")
-        .into_iter()
-        .find(|h| h.starts_with("/a/"))
-        .expect("tài sản")
-        .to_owned();
-    assert_eq!(get(port, &css, &[]).await.0, 404);
-}
-
-#[tokio::test(flavor = "multi_thread")]
 async fn lien_ket_theo_khk_base_path() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_BASE_PATH", "/khk/")]);
+    let port = mo(&[("KHK_BASE_PATH", "/khk/")]);
     let (ma, dau, _) = get(port, "/khk", &[]).await;
     assert_eq!(ma, 301);
     assert_eq!(header(&dau, "location"), Some("/khk/"));
@@ -303,7 +280,7 @@ fn giai_gz(b: &[u8]) -> Vec<u8> {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn tai_san_nen_san() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi")]);
+    let port = mo(&[]);
     let html = trang(port, "/", &[]).await;
     let mut ds: Vec<String> = gia_tri(&html, "href")
         .into_iter()
@@ -376,11 +353,7 @@ async fn trang_chu_khop_api() {
     use serde_json::Value;
 
     let gio = "2026-12-19 08:30";
-    let port = mo(&[
-        ("KHK_GIAO_DIEN", "moi"),
-        ("KHK_DEBUG_CLOCK", "1"),
-        ("KHK_TEST_NOW", gio),
-    ]);
+    let port = mo(&[("KHK_DEBUG_CLOCK", "1"), ("KHK_TEST_NOW", gio)]);
     let html = trang(port, "/", &[]).await;
     let (_, _, the) = get(port, "/api/hom-nay", &[]).await;
     let the: Value = serde_json::from_slice(&the).expect("JSON");
@@ -445,7 +418,7 @@ const HTML: (&str, &str) = ("Accept", "text/html,application/xhtml+xml,*/*;q=0.8
 
 #[tokio::test(flavor = "multi_thread")]
 async fn trang_va_doan_nen_luc_gui() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi")]);
+    let port = mo(&[]);
     for duong_dan in ["/", "/lich", "/tu-dien"] {
         let goc = get(port, duong_dan, &[]).await;
         assert_eq!(goc.0, 200);
@@ -517,7 +490,7 @@ async fn trang_va_doan_nen_luc_gui() {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn duong_dan_la_va_loi_html() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_BASE_PATH", "/khk/")]);
+    let port = mo(&[("KHK_BASE_PATH", "/khk/")]);
     // `/` cuối: 308 sang đường dẫn chuẩn, giữ query string.
     let (st, dau, _) = get(port, "/khk/la-so/", &[]).await;
     assert_eq!(st, 308);
@@ -557,22 +530,11 @@ async fn duong_dan_la_va_loi_html() {
     let (st, _, than) = post(port, "/khk/phan/khong-co", &[("X-KHK-Phan", "1")], "x=1").await;
     assert_eq!(st, 404);
     assert!(String::from_utf8_lossy(&than).starts_with("<div class=\"loi\""));
-
-    // Chế độ cũ giữ nguyên: JSON 404 cho cả hai.
-    let cu = mo(&[("KHK_GIAO_DIEN", "cu")]);
-    for duong_dan in ["/la-so/", "/khong-co"] {
-        let (st, dau, _) = get(cu, duong_dan, &[HTML]).await;
-        assert_eq!(st, 404, "{duong_dan}");
-        assert!(
-            dau.contains("content-type: application/json"),
-            "{duong_dan}"
-        );
-    }
 }
 
 #[tokio::test(flavor = "multi_thread")]
 async fn qua_nhieu_yeu_cau_la_trang_html() {
-    let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_RATE_PER_MIN", "2")]);
+    let port = mo(&[("KHK_RATE_PER_MIN", "2")]);
     assert_eq!(get(port, "/ve", &[HTML]).await.0, 200);
     assert_eq!(get(port, "/ve", &[HTML]).await.0, 200);
     let (st, dau, than) = get(port, "/ve", &[HTML]).await;
@@ -633,11 +595,7 @@ fn ma_hoa_url(s: &str) -> String {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn ma_truy_cap_khong_js() {
-    let port = mo(&[
-        ("KHK_GIAO_DIEN", "moi"),
-        ("KHK_BASE_PATH", "/khk/"),
-        ("KHK_TOKEN", "246810"),
-    ]);
+    let port = mo(&[("KHK_BASE_PATH", "/khk/"), ("KHK_TOKEN", "246810")]);
     let bm = "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=n%E1%BB%AF&qy=2026";
     // Không JS, chưa có mã: 401, cả trang, ô mã nằm trong biểu mẫu POST về đúng đoạn, mang lại các ô đã nhập.
     let (st, _, than) = post(port, "/khk/phan/la-so", &[HTML], bm).await;
@@ -674,22 +632,17 @@ async fn ma_truy_cap_khong_js() {
     assert!(!doan.contains("type=\"hidden\""));
 }
 
-/// Hợp đồng trang của LXC web: `GET /healthz` trả 200 ở gốc `/` (cả hai giao diện), không tính
+/// Hợp đồng trang của LXC web: `GET /healthz` trả 200 ở gốc `/`, không tính
 /// vào giới hạn yêu cầu; có `KHK_BASE_PATH` thì nằm dưới tiền tố như mọi đường dẫn khác.
 #[tokio::test(flavor = "multi_thread")]
 async fn healthz_o_goc_khong_tinh_gioi_han() {
-    for gd in ["moi", "cu"] {
-        let port = mo(&[("KHK_GIAO_DIEN", gd), ("KHK_RATE_PER_MIN", "1")]);
-        for _ in 0..5 {
-            let (ma, dau, than) = get(port, "/healthz", &[]).await;
-            assert_eq!(ma, 200, "{gd}");
-            assert_eq!(than, b"ok\n", "{gd}");
-            assert!(dau.contains("cache-control: no-store"), "{gd}: {dau}");
-            assert!(
-                dau.contains("x-content-type-options: nosniff"),
-                "{gd}: {dau}"
-            );
-        }
+    let port = mo(&[("KHK_RATE_PER_MIN", "1")]);
+    for _ in 0..5 {
+        let (ma, dau, than) = get(port, "/healthz", &[]).await;
+        assert_eq!(ma, 200);
+        assert_eq!(than, b"ok\n");
+        assert!(dau.contains("cache-control: no-store"), "{dau}");
+        assert!(dau.contains("x-content-type-options: nosniff"), "{dau}");
     }
     let port = mo(&[("KHK_BASE_PATH", "/khk")]);
     assert_eq!(get(port, "/khk/healthz", &[]).await.0, 200);

@@ -1,3 +1,0 @@
-# Session Reconstruction Note — Run27554
-
-Cold-boot from FULL Run27554. Active development line V0.16.x-DEV; historical V1.x artifacts are ARCHIVE/AUDIT ONLY. Horizon Run26655–32054 remains approved. LR-J is the Trạch Nhật V2 closure: J1 partial source-table hour profile (4 days / 48 verified cells + bounded fallback), J2 person-time/site compatibility, J3 end-to-end modern future-date planner. Preserve source conflicts/transcription blockers, no partner birth-year shortcut, no full 60-day hour-table claim, ranking is not probability, Historical Vietnam Calendar is not a fallback for modern dates. Next after verified checkpoint: Run27555 / LR-K V0.17.x-DEV. GPT Chat primary; Work FALLBACK_ONLY.

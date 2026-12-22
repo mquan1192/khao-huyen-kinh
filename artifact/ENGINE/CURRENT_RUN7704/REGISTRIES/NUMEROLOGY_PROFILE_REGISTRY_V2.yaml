@@ -1,6 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-registry_id: NUMEROLOGY_PROFILE_REGISTRY_V2
-profiles:
-  MODERN_PYTHAGOREAN_DECOZ_V1: {class: MODERN_PRACTITIONER_PROFILE, master_numbers: [11,22,33]}
-  RESEARCH_DIGIT_SUM_V1: {class: RESEARCH_TRANSFORM, historical_identity: false}
-policy: modern numerology profile must not be represented as ancient Pythagorean mathematical doctrine.

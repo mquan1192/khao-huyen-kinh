@@ -88,40 +88,41 @@ async fn dong_ho_thu() {
 async fn trang_tinh_nhung_va_ghi_de() {
     let tep = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../../web/static/index.html"
+        "/../../../web/static/assets/brand/qn-home.svg"
     );
-    let goc = std::fs::read(tep).expect("web/static/index.html");
+    let goc = std::fs::read(tep).expect("web/static/assets/brand/qn-home.svg");
 
-    // Giao diện cũ (web/static) chỉ phục vụ ở KHK_GIAO_DIEN=cu; mặc định là giao diện mới.
-    let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
-    let (ma, dau, than) = get(port, "/", &[]).await;
+    let port = mo(&[]);
+    let (ma, dau, than) = get(port, "/assets/brand/qn-home.svg", &[]).await;
     assert_eq!(ma, 200);
     assert_eq!(than, goc);
-    assert!(dau.contains("content-type: text/html; charset=utf-8"));
-    assert!(dau.contains("cache-control: no-cache"));
+    assert!(dau.contains("content-type: image/svg+xml"));
+    assert!(dau.contains("cache-control: public, max-age=31536000, immutable"));
     let etag = dau
         .lines()
         .find_map(|l| l.strip_prefix("etag: "))
         .expect("etag")
         .to_owned();
-    let (ma, _, than) = get(port, "/index.html", &[("If-None-Match", &etag)]).await;
+    let (ma, _, than) = get(
+        port,
+        "/assets/brand/qn-home.svg",
+        &[("If-None-Match", &etag)],
+    )
+    .await;
     assert_eq!(ma, 304);
     assert_eq!(than, b"");
-    assert_eq!(get(port, "/../server.py", &[]).await.0, 404);
+    assert_eq!(get(port, "/../giao-dien/core.js", &[]).await.0, 404);
     assert_eq!(get(port, "/khong-co", &[]).await.0, 404);
 
     // KHK_STATIC_DIR: đọc từ thư mục khác trên đĩa.
     let thu_muc = std::env::temp_dir().join(format!("khk-web-tinh-{}", std::process::id()));
     std::fs::create_dir_all(&thu_muc).expect("thư mục tạm");
-    std::fs::write(thu_muc.join("index.html"), b"<p>thu</p>").expect("ghi");
-    let port = mo(&[
-        ("KHK_GIAO_DIEN", "cu"),
-        ("KHK_STATIC_DIR", thu_muc.to_str().expect("UTF-8")),
-    ]);
-    let (ma, _, than) = get(port, "/", &[]).await;
+    std::fs::write(thu_muc.join("thu.svg"), b"<svg/>").expect("ghi");
+    let port = mo(&[("KHK_STATIC_DIR", thu_muc.to_str().expect("UTF-8"))]);
+    let (ma, _, than) = get(port, "/thu.svg", &[]).await;
     assert_eq!(ma, 200);
-    assert_eq!(than, b"<p>thu</p>");
-    assert_eq!(get(port, "/app.js", &[]).await.0, 404);
+    assert_eq!(than, b"<svg/>");
+    assert_eq!(get(port, "/favicon-32.png", &[]).await.0, 404);
     let _ = std::fs::remove_dir_all(&thu_muc);
 }
 

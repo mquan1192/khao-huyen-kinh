@@ -1,5 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-through_run: 8354
-requirements: [real_frozen_dataset, freeze_before_holdout, walkforward, baseline_superiority, multiple_testing_control, optional_prospective, optional_calibration]
-current_project_empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET
-next_cycle: C6_RUN8355_8654_PRODUCTION_REPRODUCIBILITY_HARDENING

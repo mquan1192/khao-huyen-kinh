@@ -1,5 +1,5 @@
 //! Nhận kết nối: trần số kết nối mở cùng lúc (quá trần thì đóng ngay, như `Server.process_request`
-//! của `web/server.py`) và thời gian chờ đọc / ghi socket (`KHK_IO_TIMEOUT_S`, chống slowloris).
+//! của `server.py`) và thời gian chờ đọc / ghi socket (`KHK_IO_TIMEOUT_S`, chống slowloris).
 //!
 //! Thời gian chờ đọc tạm ngưng khi một yêu cầu trên kết nối đó đang chờ chỗ tính hoặc đang tính
 //! (bản Python không đọc socket lúc đó), nên phép tính chờ lâu không làm rớt kết nối.

@@ -1,5 +1,5 @@
 //! Phần bổ sung cho lá Bát Tự: nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại,
-//! thần sát. Bản Rust của `skills/khk-bat-tu/scripts/bo_sung.py` (theo 三命通會 quyển 1 đến 3);
+//! thần sát. Bản Rust của `bo_sung.py` (theo 三命通會 quyển 1 đến 3);
 //! chỉ nêu "an ở đâu", không phán cát hung.
 
 use serde_json::{Map, Value, json};

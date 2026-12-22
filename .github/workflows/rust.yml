@@ -1,4 +1,5 @@
-# Kiểm workspace Rust (docs/rust/KE_HOACH.md): fmt, clippy, test, rồi so bộ ca mẫu với bản Python.
+# Kiểm workspace Rust: fmt, clippy, test. `cargo test` gồm bộ mẫu đã khớp bản Python (tests/mau),
+# ngân sách giao diện (khk-web/tests/ngan_sach.rs) và dữ liệu sinh (khk-cong-cu).
 # Không dùng secret; token chỉ đọc. Action ghim theo commit như qdash.
 name: rust
 
@@ -17,11 +18,10 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
-  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   rust:
-    name: fmt, clippy, test, golden
+    name: fmt, clippy, test
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -48,30 +48,6 @@ jobs:
         run: |
           cargo test --workspace --locked
           cargo test -p khk-web --locked --features test-hooks
-      - name: Build release
-        run: cargo build --release --locked -p khk-cli
-      - name: Golden (Rust so với Python)
+      - name: Repo không bị ghi khi test
         working-directory: .
-        run: |
-          pip install --quiet pyyaml
-          python3 -I -B rust/tools/sinh_ten_que.py --check
-          python3 -I -B rust/tools/sinh_the_sach.py --check
-          python3 -I -B rust/tools/sinh_tri_thuc.py --check
-          python3 -I -B rust/tools/sinh_trach_nhat.py --check
-          python3 -I -B rust/tools/sinh_du_lieu_giao_dien.py --check
-          for mon in lich am-lich luc-hao mai-hoa bat-tu tu-vi luc-hao-text mai-hoa-text tam-thuc van-menh van-menh-md phong-thuy van-khan the-co-thu trach-nhat trach-nhat-text; do
-            python3 -I -B rust/tools/golden.py "$mon" --khk rust/target/release/khk
-          done
-      - name: Golden web (khk-web so với web/server.py)
-        working-directory: .
-        run: |
-          # Đồng hồ thử chỉ có trong bản build với tính năng test-hooks (bản phát hành không có).
-          (cd rust && cargo build --release --locked -p khk-web --features test-hooks)
-          python3 -I -B rust/tools/golden_web.py --khk-web rust/target/release/khk-web
-      - name: Ngân sách giao diện mới (docs/rust/GIAO_DIEN.md mục 5)
-        working-directory: .
-        # Mở khk-web với KHK_GIAO_DIEN=moi trên một cổng trống; vượt ngưỡng thì mã thoát 1.
-        run: python3 -I -B rust/tools/ngan_sach.py --khk-web rust/target/release/khk-web
-      - name: artifact/ không bị ghi
-        working-directory: .
-        run: git status --short artifact | (! grep .)
+        run: git status --short | (! grep .)

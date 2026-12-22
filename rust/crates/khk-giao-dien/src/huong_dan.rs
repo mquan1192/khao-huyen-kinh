@@ -1,5 +1,5 @@
 //! Thẻ hướng dẫn của Hỏi một việc và Công cụ khác: "Cách dùng" trên biểu mẫu, "Cách đọc" và "Đọc theo
-//! thứ tự nào" cạnh kết quả, lời sách đi kèm. Nội dung giữ nguyên từ `web/static/huong-dan.js`.
+//! thứ tự nào" cạnh kết quả, lời sách đi kèm. Nội dung giữ nguyên từ `huong-dan.js`.
 
 use crate::html::Html;
 use crate::khung::chu_han;

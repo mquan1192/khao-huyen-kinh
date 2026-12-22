@@ -3,8 +3,7 @@
   "knowledge_paths": [
     "kb",
     "docs",
-    "knowledge",
-    "sources",
+    "du-lieu",
     "skills",
     "web",
     "README.md"
@@ -12,9 +11,7 @@
   "source_paths": [
     "skills",
     "web",
-    "knowledge/tools",
-    "sources/tools",
-    "migration_tools"
+    "rust/crates"
   ],
   "project_roots": [
     "kb"
@@ -24,10 +21,8 @@
   ],
   "exclude_patterns": [
     "00_UpdateDocs/**",
-    "artifact/**",
     "web/static/**",
-    "**/__pycache__/**",
-    "sources/engine_index.json"
+    "**/__pycache__/**"
   ],
   "issue_id_patterns": [
     "OPEN-\\d+",

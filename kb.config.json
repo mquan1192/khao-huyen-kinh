@@ -30,7 +30,6 @@
       "kb/"
     ],
     "never_read": [
-      "artifact/",
       "projects/",
       ".qkb/work/"
     ],

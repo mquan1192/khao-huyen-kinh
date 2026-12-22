@@ -1,8 +1,0 @@
-status: C28_BOUNDARY_FIXTURE_LAB_READY
-through_run: 15104
-profile_dimensions:
-  leap_month: [FOLLOWING_MONTH, SPLIT_AT_MIDPOINT, BLOCK_IF_UNSPECIFIED]
-  late_zi: [NEXT_DAY, SAME_DAY, BLOCK_IF_UNSPECIFIED]
-  calendar_transition: [JURISDICTION_ROUTED, BLOCK_NO_AUTHORITY]
-policy: EXPLICIT_PROFILE_REQUIRED_AT_BOUNDARY
-canonical_promotion: false

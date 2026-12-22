@@ -1,6 +1,6 @@
 //! Các khóa thể Đại Lục Nhâm cần thêm mùa, năm, tháng, bản mệnh hoặc hành niên (六壬大全 quyển 7 đến 10).
 //!
-//! Điều kiện ghi bằng lời ở `knowledge/luc_nham/khoa_the.yaml`; chỗ sách nói gộp thì lấy cách hẹp hơn, miễn
+//! Điều kiện ghi bằng lời ở `du-lieu/tri-thuc/luc_nham/khoa_the.yaml`; chỗ sách nói gộp thì lấy cách hẹp hơn, miễn
 //! ví dụ in ngay dưới định nghĩa vẫn trúng. Sáu khóa không xét: 繁昌, 解離 (cần tuổi của cả hai vợ chồng),
 //! 二煩, 天寇 (cần vị trí mặt trăng, cách đếm trong sách không nhất quán), 迍福 (mười ba điều kiện), 災厄 (tám
 //! bảng sát, gần như bàn nào cũng trúng).
@@ -396,7 +396,7 @@ fn khoa_du(x: &Xet<'_>) -> [(&'static str, bool); 13] {
     ]
 }
 
-/// Tên (chữ Hán, như `knowledge/luc_nham/khoa_the.yaml`) các khóa trúng khi xét thêm hoàn cảnh. Khóa cần bản
+/// Tên (chữ Hán, như `du-lieu/tri-thuc/luc_nham/khoa_the.yaml`) các khóa trúng khi xét thêm hoàn cảnh. Khóa cần bản
 /// mệnh hoặc hành niên thì chỉ xét khi biết.
 pub fn khoa_the_theo_luc(
     ban: &BanKhoa,

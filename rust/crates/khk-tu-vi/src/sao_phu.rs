@@ -1,4 +1,4 @@
-//! Tạp diệu và các vòng sao an ngoài engine, bản Rust của `skills/khk-tu-vi/scripts/sao_phu.py`.
+//! Tạp diệu và các vòng sao an ngoài engine, bản Rust của `sao_phu.py`.
 //!
 //! Mỗi sao mang nhãn lớp nguồn: `TOAN_THU` (có bài an trong Toàn Thư quyển 2) hoặc `SACH_VIET`
 //! (Tân Biên, chỉ an khi bật `vn_stars`). Sao theo tháng sinh để ngỏ khi sinh tháng nhuận.

@@ -12,7 +12,6 @@ use serde_json::{Value, json};
 
 fn mo() -> u16 {
     let mut env: HashMap<String, String> = HashMap::new();
-    env.insert("KHK_GIAO_DIEN".into(), "moi".into());
     env.insert("KHK_HOST".into(), "127.0.0.1".into());
     env.insert("KHK_PORT".into(), "0".into());
     env.insert("KHK_RATE_PER_MIN".into(), "10000".into());

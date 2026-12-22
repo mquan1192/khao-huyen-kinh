@@ -1,7 +1,0 @@
-status: C29_NULL_DEPENDENCY_CONTRACT_READY
-through_run: 15404
-required_before_model_comparison: [DEPENDENCY_AUDIT, NULL_BASELINE, PREDECLARED_METRIC]
-null_examples: [UNIFORM, HISTORICAL_BASE_RATE, PERSISTENCE_WHERE_VALID]
-dependent_features_not_independent_votes: true
-ranking_score_is_probability: false
-canonical_promotion: false

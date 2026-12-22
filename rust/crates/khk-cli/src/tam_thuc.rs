@@ -1,4 +1,4 @@
-//! `khk tam-thuc`: cùng hợp đồng với `skills/khk-tam-thuc/scripts/tam_thuc_cli.py`.
+//! `khk tam-thuc`: cùng hợp đồng với `tam_thuc_cli.py`.
 //!
 //! Bản Python tự gói mọi lỗi (kể cả JSON hỏng, gốc không phải object) thành
 //! `{"ok": false, "schema", "error", "ask_user"}`, nên môn này nhận nguyên văn đầu vào.

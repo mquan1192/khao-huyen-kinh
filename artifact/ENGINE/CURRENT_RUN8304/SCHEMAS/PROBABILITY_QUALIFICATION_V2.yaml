@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-requirements: [calibrated, proper_score_beats_baseline, prospective_or_holdout]
-proper_scores: [BRIER, LOG_LOSS]
-policy: otherwise outputs remain ranking scores, not probabilities.

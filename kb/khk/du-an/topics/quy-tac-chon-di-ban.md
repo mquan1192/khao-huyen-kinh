@@ -1,6 +1,6 @@
 # Quy tắc chọn khi các sách chép khác nhau
 
-Trang viết tay. Nguồn: `sources/README.md` mục "Đối chiếu chéo giữa các sách", khóa `rule` trong `sources/doi_chieu.yaml`.
+Trang viết tay. Nguồn: `du-lieu/so-nguon/README.md` mục "Đối chiếu chéo giữa các sách", khóa `rule` trong `du-lieu/so-nguon/doi_chieu.yaml`.
 
 - Mỗi bảng tính: xem từng sách chép thế nào, lấy cách nhiều sách trùng nhất.
 - Mỗi sách một phiếu cho một cách. Sách chép cả hai cách thì ghi ở cả hai bên.

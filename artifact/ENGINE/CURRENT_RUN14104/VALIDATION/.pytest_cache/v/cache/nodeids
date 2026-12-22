@@ -1,7 +1,0 @@
-[
-  "test_run14104.py::test_blocker_fail_closed",
-  "test_run14104.py::test_complete_can_move",
-  "test_run14104.py::test_needs_both",
-  "test_run14104.py::test_no_promotion",
-  "test_run14104.py::test_priority_calendar_first"
-]

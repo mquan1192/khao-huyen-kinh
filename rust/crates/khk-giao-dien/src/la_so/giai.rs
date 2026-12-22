@@ -1,6 +1,6 @@
 //! Tra từ điển thuật ngữ ở máy chủ (`web/giao-dien/du-lieu/tu-dien.json`, cùng tệp trình duyệt tải khi
 //! chạm): chỉ gạch chấm những chữ có trong từ điển, và in lời thường của ô, của sao trong bảng giải
-//! thích từng ô (như `plainOf` của `web/static/huong-dan.js`).
+//! thích từng ô (như `plainOf` của `huong-dan.js`).
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

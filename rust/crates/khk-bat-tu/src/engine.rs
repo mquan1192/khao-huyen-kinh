@@ -1,5 +1,5 @@
 //! Các operator Bát Tự của engine KHK (Run22504-28104), chép lại logic từ
-//! `artifact/ENGINE/CURRENT_RUN*/BAZI/*.py`. Bản Python nạp các tệp đó sau khi kiểm SHA-256;
+//! `*.py`. Bản Python nạp các tệp đó sau khi kiểm SHA-256;
 //! bản Rust biên dịch sẵn logic nên không đọc tệp lúc chạy.
 
 use std::collections::BTreeSet;

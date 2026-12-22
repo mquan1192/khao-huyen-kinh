@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-materialized_level: ORDERED_DEPENDENCY_ENVELOPE
-arithmetic_operator_status: PARTIAL
-engine_ready: false

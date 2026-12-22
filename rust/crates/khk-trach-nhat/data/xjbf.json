@@ -1,5 +1,5 @@
 {
- "_ghi_chu": "Sinh bởi rust/tools/sinh_trach_nhat.py từ artifact/ENGINE (run 42854). Không sửa tay.",
+ "_ghi_chu": "Bảng cố định, lấy từ engine KHK run 42854 của bản Python (gói lưu trữ v2.0.1-python). Không sửa tay.",
  "nguon": {
   "CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml": "300fa42b7c5068659422293e7c275009b619d7cc92f9052ed92287a2f77398a9",
   "CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml": "2a075296f97e383149a8cf3da4632c8bd68cad83d9e6675be3daa97d793d5438",

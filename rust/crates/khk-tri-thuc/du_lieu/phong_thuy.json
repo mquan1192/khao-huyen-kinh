@@ -1989,7 +1989,7 @@
    }
   },
   "luu_y": [
-   "Sách này đặt bếp ở phương tốt tính từ cửa lớn (tờ 14: 灶宜安生氣天乙延年三吉之方). Dương Trạch Thập Thư và Bát Trạch Minh Kính đặt bếp ở phương xấu của người chủ, chỉ cho miệng bếp quay về phương tốt. Xem mục pt_bep ở sources/doi_chieu.yaml.",
+   "Sách này đặt bếp ở phương tốt tính từ cửa lớn (tờ 14: 灶宜安生氣天乙延年三吉之方). Dương Trạch Thập Thư và Bát Trạch Minh Kính đặt bếp ở phương xấu của người chủ, chỉ cho miệng bếp quay về phương tốt. Xem mục pt_bep ở du-lieu/so-nguon/doi_chieu.yaml.",
    "Quẻ Ly gặp Càn (tờ 82): câu về bếp Đoài khắc chữ 大吉 ngay sau 散財大敗, chắc là 大凶 khắc nhầm, nên ghi 0; bếp Ly bị khắc nhầm thành 兌灶 lần thứ hai.",
    "Quẻ Ly gặp Khôn (tờ 81), bếp Cấn: sách khắc 與主為生命, có lẽ là 生氣."
   ],
@@ -3313,7 +3313,7 @@
     "id": "xkbf",
     "han": "欽定協紀辨方書",
     "vi": "Khâm định Hiệp Kỷ Biện Phương Thư",
-    "tac_gia": "Thanh Càn Long khâm định, bản Tứ khố toàn thư; trùng sách xieji_bianfang ở sources/works.yaml",
+    "tac_gia": "Thanh Càn Long khâm định, bản Tứ khố toàn thư; trùng sách xieji_bianfang ở du-lieu/so-nguon/works.yaml",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)",
     "ghi": "Quyển 8 \"三元九星\" (Giáp Tý 1684 Thượng nguyên, sao năm vào giữa bay thuận); quyển 33 \"三層二十四山一卦三山也\", định hướng dùng 正針; quyển 12 độ mặt trời mọc lặn theo 24 sơn; quyển 34 Lập Xuân là lúc \"新舊歲官交承\"."

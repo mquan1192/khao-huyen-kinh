@@ -1,11 +1,11 @@
-//! `khk-web`: máy chủ web + API của KHK (thay `web/server.py`).
+//! `khk-web`: máy chủ web + API của KHK (thay `server.py`).
 //!
 //! ```text
 //! khk-web                         # http://127.0.0.1:8787
 //! KHK_TOKEN=bi-mat khk-web        # bắt buộc mã truy cập cho /api/*
 //! ```
 //!
-//! Biến môi trường như `web/server.py` (`KHK_HOST`, `KHK_PORT`, `KHK_TOKEN`, ...), thêm
+//! Biến môi trường như `server.py` (`KHK_HOST`, `KHK_PORT`, `KHK_TOKEN`, ...), thêm
 //! `KHK_STATIC_DIR` (đọc trang tĩnh từ thư mục này thay cho bản `web/static` nhúng lúc build, để
 //! sửa giao diện không cần build lại). Tệp chạy không cần thư mục repo.
 

@@ -1,4 +1,4 @@
-//! Xuất kết quả thành một tệp Markdown (`POST /api/xuat-md`), như `web/xuat_md.py`: gọi đúng các môn
+//! Xuất kết quả thành một tệp Markdown (`POST /api/xuat-md`), như `xuat_md.py`: gọi đúng các môn
 //! đã có (Tử Vi, Bát Tự, Hướng nhà, Sổ vận mệnh, Mai Hoa) rồi trình bày lại. Bảng Markdown thường,
 //! quẻ vẽ bằng ký tự, Mermaid chỉ là phần thêm.
 
@@ -1378,7 +1378,7 @@ fn mai_hoa(inp: &Map<String, Value>, run: Chay, ve: Mermaid, release: &str) -> R
     )
 }
 
-/// `build(payload, run)` của `web/xuat_md.py`.
+/// `build(payload, run)` của `xuat_md.py`.
 ///
 /// # Errors
 ///
