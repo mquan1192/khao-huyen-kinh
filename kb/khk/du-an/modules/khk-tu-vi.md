@@ -40,7 +40,8 @@ Chi tiết: `du-lieu/so-nguon/works.yaml`.
 
 | Mã | Bảng | KHK chọn | Suy luận |
 |---|---|---|---|
-| `tv_khoi_viet` | Thiên Khôi, Thiên Việt (天魁, 天鉞) | T | có |
+| `tv_khoi_viet` | Thiên Khôi, Thiên Việt (天魁, 天鉞) | K | có |
+| `tv_tu_hoa` | Tứ hóa của can Canh (庚年四化) | T | có |
 | `tv_menh_chu` | Mệnh chủ, Thân chủ (命主, 身主) | A |  |
 
 Lý do từng điểm: `docs/DOI_CHIEU_SACH.md`, dữ liệu ở `du-lieu/so-nguon/doi_chieu.yaml`.

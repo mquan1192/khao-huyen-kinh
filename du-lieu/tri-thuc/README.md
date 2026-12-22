@@ -13,6 +13,10 @@ Sửa YAML xong, chạy trong `rust/`: `cargo run -q -p khk-cong-cu -- sinh` đ�
 
 Bộ mẫu và lời sách Đại Lục Nhâm ở [`luc_nham/`](luc_nham/README.md).
 
+114 lá số mẫu trong bản khắc Tử Vi Đẩu Số Toàn Thư ở [`tu_vi/`](tu_vi/README.md).
+
+Bảng 60 ngày × 12 tháng của 諏吉寶鏡圖 ở [`trach_nhat/`](trach_nhat/README.md).
+
 Bản đồ khuôn mặt theo tuổi và mười hai cung ở [`tuong_phap/`](tuong_phap/README.md).
 
 Giải mộng, điềm lạ theo giờ và Tiểu Lục Nhâm ở [`tap_chiem/`](tap_chiem/README.md).

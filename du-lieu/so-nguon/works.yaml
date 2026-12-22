@@ -117,8 +117,9 @@ works:
     match: [紫微斗數全書]
     editions:
       - {kind: transcription, site: zh.wikisource, title: "紫微斗數全書", url: "https://zh.wikisource.org/wiki/紫微斗數全書"}
+      - {kind: facsimile, site: archive.org, title: "紫微斗數全書", url: "https://archive.org/details/20260506_20260506_1217", note: "ảnh bản khắc gỗ 南陽堂, 266 tờ, bảy quyển; bài an sao ở tờ 72–80, 114 lá số mẫu ở tờ 192–249"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
-    note: "Bảng tứ hóa KHK khớp nguyên văn quyển 2 bản này (kiểm 2026-11-20, xem /mnt/project-files/tu-hoa/)."
+    note: "Bảng tứ hóa KHK khớp nguyên văn quyển 2 bản này (kiểm 2026-11-20, xem /mnt/project-files/tu-hoa/). Đọc trọn bản khắc trên ảnh ngày 2026-12-22; chỗ hai bản lệch nhau ở doi_chieu.yaml, mục tv_khoi_viet và tv_tu_hoa."
   - id: ziwei_quanji
     han: 紫微斗數全集
     vi: Tử Vi Đẩu Số Toàn Tập
@@ -622,3 +623,91 @@ works:
       - {kind: facsimile, site: archive.org, title: "神相全編", url: "https://archive.org/details/20260503_20260503_1256", note: "ảnh bản khắc gỗ; bài ca tuổi ở quyển 1, tờ 66–67"}
     status: PUBLIC_FACSIMILE_LOCATED
     note: "Đọc trên ảnh ngày 2026-12-22: bài ca 流年運氣部位歌 và sáu cung đầu của mười hai cung. Dùng để soát tuổi trong du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml."
+  - id: yangzhai_aizhong
+    han: 陽宅愛眾篇
+    vi: Dương Trạch Ái Chúng Thiên
+    mon: phong_thuy
+    attribution: {text: "Trương Giác Chính (張覺正) soạn, tựa năm 1800", confidence: established}
+    roadmap: GD3
+    match: [陽宅愛眾篇]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "陽宅愛眾篇", url: "https://archive.org/details/20260507_20260507_0930", note: "bản 掃葉山房 khắc năm 1880, 233 tờ, bốn quyển"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Phép xem nhà theo cửa lớn và du niên, có nhiều hình nhà mẫu."
+  - id: yangzhai_daquan
+    han: 陽宅大全
+    vi: Dương Trạch Đại Toàn
+    mon: phong_thuy
+    attribution: {text: "Đề Chu Kế (周繼, hiệu Chí Trai); gộp sáu tập", confidence: traditional}
+    roadmap: GD3
+    match: [陽宅大全]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "陽宅大全", url: "https://archive.org/details/20260508_20260508_0108", note: "bản 寶興堂 khắc năm 1876, 309 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Gồm 八宅四書, 陽宅真訣, 宅寶經, 玄空活法, 井圖, 神搜經."
+  - id: yangzhai_dacheng
+    han: 陽宅大成
+    vi: Dương Trạch Đại Thành
+    mon: phong_thuy
+    attribution: {text: "Ngụy Thanh Giang (魏青江), tựa năm 1741", confidence: established}
+    roadmap: GD3
+    match: [陽宅大成]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "陽宅大成", url: "https://archive.org/details/20260507_20260507_2304", note: "ảnh bản khắc gỗ, 1.721 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trên ảnh ngày 2026-12-22, tờ 1351 đen không đọc được. Gồm 宅譜指要, 宅譜邇言, 選時造命, 修方按証. Vài bảng lớn chỉ chép quy luật và ô mẫu."
+  - id: yutang_tongshu
+    han: 玉堂通書
+    vi: Ngọc Đường Thông Thư
+    mon: trach_nhat
+    attribution: {text: "Lương Tâm Liên (梁心聯) tăng định; tựa của Dư Ứng Hạo (余應灝) năm 1643", confidence: traditional}
+    roadmap: GD3
+    match: [玉堂通書]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "玉堂通書", url: "https://archive.org/details/20260504_20260504_0158", note: "ảnh bản khắc gỗ 三訂曆法玉堂通書, 580 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Thông thư chọn ngày cho từng việc, nhiều bảng theo tháng."
+  - id: wuyao_qishu
+    han: 五要奇書
+    vi: Ngũ Yếu Kỳ Thư
+    mon: trach_nhat
+    attribution: {text: "Giang Chi Đống (江之棟) đời Minh biên tập, tựa năm 1632; năm tập đề tên Quách Phác và người đời sau", confidence: traditional}
+    roadmap: GD3
+    match: [五要奇書]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "五要奇書", url: "https://archive.org/details/20260506_20260506_1047", note: "bản khắc lại năm 1700, 482 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Gồm 郭氏元經, 璇璣經, 陽明按索圖, 佐玄直指圖解, 三白寶海; cả bộ tính một phiếu."
+  - id: zouji_baojingtu
+    han: 諏吉寶鏡圖
+    vi: Tưu Cát Bảo Kính Đồ
+    mon: trach_nhat
+    attribution: {text: "Tựa của Phí Thuần (費淳) năm 1797; soạn theo 協紀辨方書", confidence: traditional}
+    roadmap: GD3
+    match: [諏吉寶鏡圖]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "諏吉寶鏡圖", url: "https://archive.org/details/20260504_20260504_0354", note: "ảnh bản khắc gỗ 增補諏吉寶鏡圖, 248 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Bảng 60 ngày × 12 tháng chép ở du-lieu/tri-thuc/trach_nhat/bao_kinh_do.json."
+  - id: liuren_miben
+    han: 大六壬秘本
+    vi: Đại Lục Nhâm Bí Bản
+    mon: luc_nham
+    attribution: {text: "Đề Miêu Đạt (苗達); Hoàng Đình Hòe chép năm 1756, Thi Cẩm Đường chép lại năm 1774", confidence: traditional}
+    roadmap: GD3
+    match: [大六壬秘本]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "大六壬秘本", url: "https://archive.org/details/20260504_20260504_1247", note: "ảnh bản chép tay của 國立中央圖書館, 243 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. Tập hợp ca quyết đoán việc, có 管輅神書 và 六壬心鏡經."
+  - id: liuren_zhizhi
+    han: 御定六壬直指
+    vi: Ngự Định Lục Nhâm Trực Chỉ
+    mon: luc_nham
+    attribution: {text: "Đề ngự định; bản này không ghi người soạn", confidence: uncertain}
+    roadmap: GD3
+    match: [御定六壬直指]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "御定六壬直指", url: "https://archive.org/details/20260504_20260504_1528", note: "ảnh sách 854 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-22. 720 khóa kèm lời giải từng việc chép ở du-lieu/tri-thuc/luc_nham/truc_chi.json."

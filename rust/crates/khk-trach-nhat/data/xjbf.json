@@ -947,9 +947,10 @@
   },
   {
    "factor": "重日",
-   "rule_type": "SEXAGENARY_SET",
+   "rule_type": "DAY_BRANCH_SET",
    "rule": [
-    "己亥"
+    "巳",
+    "亥"
    ]
   },
   {

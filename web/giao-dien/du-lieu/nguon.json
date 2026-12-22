@@ -56,14 +56,14 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 117,
+  "bo": 125,
   "toan_bo": 80,
-  "mot_phan": 37,
+  "mot_phan": 45,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 58
+  "diem": 61
  },
  "sach": [
   {
@@ -466,6 +466,54 @@
    }
   },
   {
+   "han": "玉堂通書",
+   "vi": "Ngọc Đường Thông Thư",
+   "mon": "trach_nhat",
+   "soan": "Lương Tâm Liên (梁心聯) tăng định; tựa của Dư Ứng Hạo (余應灝) năm 1643",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260504_20260504_0158",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "五要奇書",
+   "vi": "Ngũ Yếu Kỳ Thư",
+   "mon": "trach_nhat",
+   "soan": "Giang Chi Đống (江之棟) đời Minh biên tập, tựa năm 1632; năm tập đề tên Quách Phác và người đời sau",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260506_20260506_1047",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "諏吉寶鏡圖",
+   "vi": "Tưu Cát Bảo Kính Đồ",
+   "mon": "trach_nhat",
+   "soan": "Tựa của Phí Thuần (費淳) năm 1797; soạn theo 協紀辨方書",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260504_20260504_0354",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
    "han": "日書",
    "vi": "Nhật Thư (thẻ tre Thụy Hổ Địa)",
    "mon": "trach_nhat",
@@ -604,6 +652,54 @@
     "chu": 0,
     "phieu": 0,
     "phan": "Các tờ về địa bàn chính châm và nhân bàn trung châm"
+   }
+  },
+  {
+   "han": "陽宅愛眾篇",
+   "vi": "Dương Trạch Ái Chúng Thiên",
+   "mon": "phong_thuy",
+   "soan": "Trương Giác Chính (張覺正) soạn, tựa năm 1800",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260507_20260507_0930",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "陽宅大全",
+   "vi": "Dương Trạch Đại Toàn",
+   "mon": "phong_thuy",
+   "soan": "Đề Chu Kế (周繼, hiệu Chí Trai); gộp sáu tập",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260508_20260508_0108",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "陽宅大成",
+   "vi": "Dương Trạch Đại Thành",
+   "mon": "phong_thuy",
+   "soan": "Ngụy Thanh Giang (魏青江), tựa năm 1741",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260507_20260507_2304",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc hết 1.721 tờ (chép tay từ ảnh), vài bảng lớn chỉ chép quy luật"
    }
   },
   {
@@ -1274,6 +1370,38 @@
     "chu": 0,
     "phieu": 0,
     "phan": "Quyển 12, phép Lục Nhâm"
+   }
+  },
+  {
+   "han": "大六壬秘本",
+   "vi": "Đại Lục Nhâm Bí Bản",
+   "mon": "luc_nham",
+   "soan": "Đề Miêu Đạt (苗達); Hoàng Đình Hòe chép năm 1756, Thi Cẩm Đường chép lại năm 1774",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260504_20260504_1247",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "御定六壬直指",
+   "vi": "Ngự Định Lục Nhâm Trực Chỉ",
+   "mon": "luc_nham",
+   "soan": "Đề ngự định; bản này không ghi người soạn",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260504_20260504_1528",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
    }
   },
   {

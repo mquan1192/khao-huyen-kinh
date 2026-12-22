@@ -79,16 +79,17 @@ const LOC_TON: [usize; 10] = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
 const THIEN_MA: [usize; 4] = [2, 11, 8, 5];
 /// Ô khởi tiểu hạn theo chi năm % 4.
 const TIEU_HAN_KHOI: [usize; 4] = [10, 7, 4, 1];
-/// Cặp ô Khôi Việt theo can năm (`KUI_YUE_PAIRS`), chưa định sao nào ở ô nào.
+/// Cặp ô (Khôi, Việt) theo can năm, theo bản khắc Toàn Thư: 「六辛逢馬虎…丙丁猪鷄位」 (`tv_khoi_viet` ở
+/// `doi_chieu.yaml`).
 const KHOI_VIET: [(usize, usize); 10] = [
     (1, 7),
     (0, 8),
-    (11, 10),
-    (11, 10),
+    (11, 9),
+    (11, 9),
     (1, 7),
     (0, 8),
     (1, 7),
-    (2, 6),
+    (6, 2),
     (3, 5),
     (3, 5),
 ];
@@ -276,7 +277,83 @@ pub(crate) fn hoa_linh(chi: usize) -> (usize, usize) {
 
 #[cfg(test)]
 mod tests {
-    use super::{CHINH_TINH, chinh_tinh, nap_am, so_cuc, thien_phu, tu_vi};
+    use super::LunarDate;
+    use super::{
+        CHINH_TINH, can_cung, chinh_tinh, khoi_viet, menh_than, nap_am, phu_tinh, so_cuc,
+        thien_phu, tu_vi,
+    };
+    use serde_json::Value;
+
+    /// 114 lá số in ở 紫微斗數全書 (bản khắc 南陽堂). Khóa `lech` của tệp liệt kê đúng những chỗ sách in
+    /// khác phép an sao; lá nào không có khóa đó thì mọi sao phải khớp.
+    #[test]
+    fn khop_la_so_toan_thu() {
+        let chu = |bo: &str, c: &str| bo.chars().position(|x| c.starts_with(x)).unwrap();
+        let (cans, chis) = ("甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥");
+        let mau: Vec<Value> = serde_json::from_str(include_str!(
+            "../../../../du-lieu/tri-thuc/tu_vi/la_so_mau.json"
+        ))
+        .unwrap();
+        assert_eq!(mau.len(), 114);
+        let mut khop = 0;
+        for m in &mau {
+            let nam = m["nam"].as_str().unwrap();
+            let (can, chi) = (chu(cans, nam), chu(chis, &nam[3..]));
+            let gio = chu(chis, m["gio"].as_str().unwrap());
+            let am = LunarDate {
+                year: 0,
+                month: m["thang"].as_i64().unwrap(),
+                day: m["ngay"].as_i64().unwrap(),
+                is_leap: false,
+            };
+            let (menh, _) = menh_than(am, gio);
+            let cuc = so_cuc(nap_am(can_cung(can, menh), menh));
+            // Sao nào ở những cung nào theo sách.
+            let cung = m["cung"].as_object().unwrap();
+            let o_sach = |sao: &str| -> Vec<usize> {
+                cung.iter()
+                    .filter(|(_, v)| {
+                        ["sao", "khac"]
+                            .iter()
+                            .any(|k| v[*k].as_array().is_some_and(|a| a.iter().any(|x| x == sao)))
+                    })
+                    .map(|(c, _)| chu(chis, c))
+                    .collect()
+            };
+            let mut lech = Vec::new();
+            let menh_sach: Vec<usize> = cung
+                .iter()
+                .filter(|(_, v)| v["cung"].as_str().unwrap().starts_with('命'))
+                .map(|(c, _)| chu(chis, c))
+                .collect();
+            if menh_sach != [menh] {
+                lech.push("命");
+            }
+            if so_cuc(&m["cuc"].as_str().unwrap()[..3]) != cuc {
+                lech.push("局");
+            }
+            let chinh = CHINH_TINH.into_iter().zip(chinh_tinh(tu_vi(cuc, am.day)));
+            let o_kv = khoi_viet(can);
+            let khoi_viet = [("天魁", o_kv.0), ("天鉞", o_kv.1)];
+            for (sao, o) in chinh
+                .chain(phu_tinh(can, chi, Some(am.month), gio))
+                .chain(khoi_viet)
+            {
+                let s = o_sach(sao);
+                if !s.is_empty() && !s.contains(&o) {
+                    lech.push(sao);
+                }
+            }
+            let mut ghi: Vec<&str> = m["lech"].as_array().map_or_else(Vec::new, |a| {
+                a.iter().map(|x| x.as_str().unwrap()).collect()
+            });
+            khop += usize::from(ghi.is_empty());
+            lech.sort_unstable();
+            ghi.sort_unstable();
+            assert_eq!(lech, ghi, "{} {}", m["to"], m["ten"]);
+        }
+        assert_eq!(khop, 101);
+    }
 
     #[test]
     fn truc_dan_than() {

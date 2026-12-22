@@ -284,6 +284,64 @@ pub fn than_sat(thang: u8, can: usize, chi: usize, bc: BoiCanh) -> Vec<&'static 
 #[cfg(test)]
 mod tests {
     use super::{BoiCanh, than_sat};
+    use std::collections::{HashMap, HashSet};
+
+    /// 60 ngày × 12 tháng của 諏吉寶鏡圖 (1797). Sách in tay nên mỗi sao lệch vài ô; những sao lệch
+    /// nhiều hơn liệt kê ở `KHAC`, lý do ở `du-lieu/tri-thuc/trach_nhat/README.md`.
+    #[test]
+    fn khop_bao_kinh_do() {
+        const KHAC: [&str; 5] = ["復日", "天狗", "天德", "王日", "月德"];
+        const CAN: &str = "甲乙丙丁戊己庚辛壬癸";
+        const CHI: &str = "子丑寅卯辰巳午未申酉戌亥";
+        let mau: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+            "../../../../du-lieu/tri-thuc/trach_nhat/bao_kinh_do.json"
+        ))
+        .unwrap();
+        assert_eq!(mau.len(), 60);
+        let bc = BoiCanh {
+            tho_vuong: false,
+            phuc_xa: false,
+        };
+        let chuan = |s: &str| s.replace('徳', "德").replace('隂', "陰");
+        // Tên sao -> (số ô cả hai cùng có, số ô chỉ một bên có).
+        let mut dem: HashMap<String, (u32, u32)> = HashMap::new();
+        let mut truc_lech = 0;
+        for d in &mau {
+            let mut gz = d["ngay"].as_str().unwrap().chars();
+            let can = CAN.find(gz.next().unwrap()).unwrap() / 3;
+            let chi = CHI.find(gz.next().unwrap()).unwrap() / 3;
+            for (thang, o) in (1..).zip(d["thang"].as_array().unwrap()) {
+                let khk: HashSet<String> = than_sat(thang, can, chi, bc)
+                    .into_iter()
+                    .map(chuan)
+                    .collect();
+                let sach: HashSet<String> = ["tot", "xau"]
+                    .iter()
+                    .flat_map(|k| o[*k].as_array().unwrap())
+                    .map(|x| chuan(x.as_str().unwrap()))
+                    .collect();
+                truc_lech +=
+                    u32::from(!khk.contains(&format!("{}日", o["truc"].as_str().unwrap())));
+                for x in khk.union(&sach) {
+                    let e = dem.entry(x.clone()).or_default();
+                    if khk.contains(x) && sach.contains(x) {
+                        e.0 += 1;
+                    } else {
+                        e.1 += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(truc_lech, 1);
+        let chung: Vec<_> = dem.iter().filter(|(_, n)| n.0 > 0).collect();
+        assert!(chung.len() > 70, "{}", chung.len());
+        for (ten, (khop, lech)) in chung {
+            assert!(
+                *lech <= 12 || KHAC.contains(&ten.as_str()),
+                "{ten}: khớp {khop}, lệch {lech}"
+            );
+        }
+    }
 
     #[test]
     fn ngay_at_dau_thang_12() {
