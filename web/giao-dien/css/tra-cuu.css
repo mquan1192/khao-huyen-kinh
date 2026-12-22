@@ -274,3 +274,6 @@
 .lh-chon[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .lh-chon summary:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .lh-chon .bm{padding-top:12px}
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.hq-wrap{grid-template-columns:480px minmax(0,1fr)}}
+@media (min-width:2200px){.hq-wrap{grid-template-columns:600px minmax(0,1fr)}}

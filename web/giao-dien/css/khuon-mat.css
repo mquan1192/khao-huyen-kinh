@@ -77,3 +77,6 @@
 }
 @media (prefers-reduced-motion:reduce){.km *{transition:none}}
 @media (forced-colors:active){.km-hinh a[aria-current] :is(circle,ellipse){fill:Highlight}.km-chon label:has(:checked){forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.km-hinh{max-width:660px}}
+@media (min-width:2200px){.km-hinh{max-width:860px}}

@@ -291,3 +291,9 @@ a.ngay:active{transform:scale(.92)}
   .lv-nav:has(select)>.lv-lien{grid-area:1/2;flex-basis:auto;align-self:center}
   .lv-nav:has(select)>.lv-chon{grid-area:2/1/3/4}
 }
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.lv-luoi .ngay{min-height:84px}.lv-mini .ngay{min-height:0}}
+@media (min-width:2200px){
+  .lv-luoi .ngay{min-height:104px}.lv-mini .ngay{min-height:0}
+  .cn-nam,.lv-nam-luoi{grid-template-columns:repeat(6,minmax(0,1fr))}
+}

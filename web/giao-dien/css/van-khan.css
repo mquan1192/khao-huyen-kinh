@@ -114,3 +114,6 @@
   .vk-the{break-before:page}
   .vk-bai,.vk-the{break-inside:avoid-page}
 }
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.vk-ds{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:2200px){.vk-ds{grid-template-columns:repeat(5,minmax(0,1fr))}}

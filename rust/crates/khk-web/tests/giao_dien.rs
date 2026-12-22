@@ -150,10 +150,16 @@ async fn du_trang_moi() {
         );
         let html = String::from_utf8(than).expect("UTF-8");
         khong_noi_tuyen(&html, duong_dan);
-        // Kinh luân ở mọi trang: đúng hai canvas trang trí.
+        // Kinh luân chỉ ở Trang chủ: hai canvas trang trí và tệp vẽ; trang khác không tải.
+        let kinh_luan = if duong_dan == "/" { 2 } else { 0 };
         assert_eq!(
             html.matches("<canvas class=\"kinh-luan ").count(),
-            2,
+            kinh_luan,
+            "{duong_dan}"
+        );
+        assert_eq!(
+            html.contains("/a/kinh-luan."),
+            duong_dan == "/",
             "{duong_dan}"
         );
         for muc in [

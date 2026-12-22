@@ -1,5 +1,5 @@
 /* Kinh luân (anh Quân chọn 22/12/2026): hai cột trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn, sau nội
-   dung ở mọi trang. Quay thuận chiều kim đồng hồ nhìn từ trên, 96 đến 124 giây một vòng, 20 hình mỗi giây; góc quay lấy
+   dung, chỉ ở Trang chủ (anh đổi 23/12/2026). Quay thuận chiều kim đồng hồ nhìn từ trên, 96 đến 124 giây một vòng, 20 hình mỗi giây; góc quay lấy
    theo giờ máy nên chuyển trang không giật. Dừng khi trang ẩn; đứng yên khi người dùng chọn giảm chuyển động. */
 "use strict";
 (() => {

@@ -386,3 +386,6 @@
 .cb-kq~.pt-fix{margin-top:10px}
 .pt-bep .pt-bep-h+.pt-fix{margin-top:0}
 .cb-kq .han,.pt-bep .pt-fix .han,[data-o=bep] .pt-fix .han{justify-self:start;text-align:left}
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.pt-cols{grid-template-columns:440px minmax(0,1fr)}}
+@media (min-width:2200px){.pt-cols{grid-template-columns:560px minmax(0,1fr)}}

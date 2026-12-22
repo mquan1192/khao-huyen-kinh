@@ -261,3 +261,10 @@ button.hk-ch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .tc-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
   .tiles{grid-template-columns:repeat(3,1fr)}
 }
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){.dial{--ds:304px}.emblem{--em:156px}}
+@media (min-width:2200px){
+  .dial{--ds:340px}.emblem{--em:176px}
+  .wg-grid{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1.8fr)}
+  .wg-sap,.wg-ngay{grid-column:auto}
+}
