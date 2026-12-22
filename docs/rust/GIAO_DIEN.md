@@ -197,8 +197,9 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Thẻ thứ ba của Hỏi một việc, chỉ có ở bản Rust. Phép tính: `khk-tam-thuc/src/luc_nham.rs`; ghép lời: `khk-web/src/ghep/luc_nham.rs`; hiển thị: `khk-giao-dien/src/luc_nham.rs`. Lời và câu sách ở `knowledge/luc_nham/`, chép sang `luc_nham.json` bằng `rust/tools/sinh_tri_thuc.py`.
 - Phép tính khớp 720 khóa mẫu và 75 lá số in trong 六壬大全. Phép thiệp hại lấy độ sâu; quyển 9 có một lá số (庚辰日午时辰将) theo cách khác, bản khác của khóa này hiện ở mục ghi chú.
 - Nguyệt tướng đổi đúng giờ trung khí. Quý nhân ngày hay đêm theo giờ mặt trời mọc, lặn ở nơi hỏi; người dùng tự chọn được ở Tùy chọn.
-- Trang chỉ xét các khóa nhận ra được từ bàn. Khóa cần mùa, tháng, năm sinh hoặc sao theo tháng chưa làm.
-- Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách chưa hiệu đính.
+- Trang xét 56 trên 62 khóa: 31 khóa nhận ra từ bàn (`luc_nham.rs`) và 25 khóa xét thêm năm, tháng, mùa, ngày Lập, bản mệnh, hành niên (`luc_nham_hoan_canh.rs`). Cả 25 khóa có test theo ví dụ in dưới định nghĩa trong sách. Ví dụ của 刑傷 chỉ trúng khi lấy sơ truyền theo dị bản của phép thiệp hại. Sáu khóa chưa xét ghi lý do ở trường `chua_xet` của `khoa_the.yaml`; trang nêu tên sáu khóa ấy.
+- Năm hỏi đổi ở Lập Xuân. Hành niên tính theo tuổi mụ: nam khởi Dần đi thuận, nữ khởi Thân đi nghịch; đây là lệ chung, chưa tìm được câu nói rõ trong các quyển đã đọc. Cần năm sinh và ô Giới tính ở Tùy chọn; thiếu thì các khóa cần hành niên không xét.
+- Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách đã rà lại với nguyên văn ngày 22/12/2026, chưa có người biết chữ Hán hiệu đính.
 - Việc hỏi và giờ hỏi gửi bằng POST, máy chủ không lưu.
 
 ## 16. Bốn tính năng từ đợt đọc sách 22/12/2026

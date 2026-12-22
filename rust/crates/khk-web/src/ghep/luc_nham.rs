@@ -11,6 +11,7 @@ use khk_tam_thuc::luc_nham::{
     BanKhoa, Buoi, CAN, CHI, Duoi, HANH_CAN, HANH_CHI, KY_CUNG, TUONG, ThienTuong, ThiepHai, khac,
     khoa_the, lap_khoa, mat_troi, nguyet_tuong, thien_tuong,
 };
+use khk_tam_thuc::luc_nham_hoan_canh::{GioiTinh, HoanCanh, hanh_nien, khoa_the_theo_luc, lap_ke};
 use khk_tri_thuc::luc_nham as du_lieu;
 use serde_json::{Value, json};
 
@@ -74,6 +75,31 @@ pub(crate) struct CauHoi {
     pub(crate) gio_ty: LateZiRule,
     /// Năm sinh của người hỏi.
     pub(crate) nam_sinh: Option<i64>,
+    /// Giới tính của người hỏi, để tính hành niên.
+    pub(crate) gioi: Option<GioiTinh>,
+}
+
+/// Người hỏi, khi có năm sinh.
+#[derive(Debug, Clone, Copy)]
+struct NguoiHoi {
+    nam_sinh: i64,
+    menh: usize,
+    tuoi_mu: i64,
+    /// Chỉ có khi biết giới tính và đã sinh ở năm hỏi.
+    hanh_nien: Option<usize>,
+}
+
+impl NguoiHoi {
+    /// `nam_hoi` là năm dương lịch của trụ năm (đổi ở Lập Xuân).
+    fn moi(nam_sinh: i64, gioi: Option<GioiTinh>, nam_hoi: i64) -> Self {
+        let tuoi_mu = nam_hoi - nam_sinh + 1;
+        Self {
+            nam_sinh,
+            menh: usize::try_from((nam_sinh - 4).rem_euclid(12)).unwrap_or(0),
+            tuoi_mu,
+            hanh_nien: gioi.and_then(|g| hanh_nien(tuoi_mu, g)),
+        }
+    }
 }
 
 const TEN_HANH: [&str; 5] = ["Mộc", "Hỏa", "Thổ", "Kim", "Thủy"];
@@ -380,18 +406,18 @@ fn buoc_tuong(b: &Ban) -> Value {
     buoc("thien_tuong", &o, &loi)
 }
 
-fn buoc_nien_menh(b: &Ban, nam_sinh: Option<i64>) -> Value {
-    let Some(nam) = nam_sinh else {
+fn buoc_nien_menh(b: &Ban, nguoi: Option<NguoiHoi>) -> Value {
+    let Some(ng) = nguoi else {
         return buoc(
             "nien_menh",
             &[],
             &[
-                "Chưa có năm sinh nên bỏ qua. Điền năm sinh ở Tùy chọn để xem thêm bước này."
+                "Chưa có năm sinh nên bỏ qua. Điền năm sinh và giới tính ở Tùy chọn để xem thêm bước này."
                     .to_owned(),
             ],
         );
     };
-    let menh = usize::try_from((nam - 4).rem_euclid(12)).unwrap_or(0);
+    let (nam, menh) = (ng.nam_sinh, ng.menh);
     let than = (menh + b.lech) % 12;
     let t = b.tuong_cua(than);
     let mut loi = vec![
@@ -408,7 +434,59 @@ fn buoc_nien_menh(b: &Ban, nam_sinh: Option<i64>) -> Value {
             "Thần này cũng nằm trong ba truyền, tức là việc có dính tới người hỏi.".to_owned(),
         );
     }
-    buoc("nien_menh", &[format!("ln-c{menh}")], &loi)
+    let mut o = vec![format!("ln-c{menh}")];
+    if let Some(n) = ng.hanh_nien {
+        let than = (n + b.lech) % 12;
+        let t = b.tuong_cua(than);
+        loi.push(format!(
+            "Năm nay {} tuổi mụ, hành niên ở {}. Thần trên hành niên là {}, {}.",
+            ng.tuoi_mu,
+            CHI_VI[n],
+            b.ta(than),
+            LUC_THAN[quan_he(than, HANH_CAN[b.can])]
+        ));
+        if n != menh {
+            loi.push(format!("{}: {}", s(&t, "vi"), s(&t, "chu_viec")));
+            o.push(format!("ln-c{n}"));
+        }
+    } else if ng.tuoi_mu > 0 {
+        loi.push("Chọn thêm giới tính ở Tùy chọn để xem hành niên.".to_owned());
+    }
+    buoc("nien_menh", &o, &loi)
+}
+
+const MICRO_NGAY: i64 = 86_400_000_000;
+
+/// Chi (0 đến 11) của một chỉ số trong vòng 60, để so với phép tính theo năm.
+fn chi_so(index60: usize) -> i32 {
+    i32::try_from(index60 % 12).unwrap_or(0)
+}
+
+/// Ngày bắt đầu lúc `dau` (0 giờ ở nơi hỏi, tính theo UTC) có chứa tiết Lập nào không.
+fn la_ngay_lap(dau: Moc) -> bool {
+    lap_ke(dau).is_some_and(|l| l.micro() - dau.micro() < MICRO_NGAY)
+}
+
+/// Các khóa bàn trúng: khóa của phép lấy sơ truyền trước, các khóa khác theo thứ tự trong sách.
+fn cac_khoa(b: &Ban, ngay: usize, hc: &HoanCanh) -> Vec<Value> {
+    let mut ten = khoa_the(&b.khoa, ngay, b.gio, b.lech, &b.tuong);
+    ten.extend(khoa_the_theo_luc(
+        &b.khoa, ngay, b.gio, b.lech, &b.tuong, hc,
+    ));
+    let sach = mang(&du_lieu()["khoa_the"]["khoa"]);
+    if let Some((_, sau)) = ten.split_first_mut() {
+        sau.sort_by_key(|han| sach.iter().position(|d| s(d, "han") == *han));
+    }
+    ten.into_iter()
+        .map(|han| {
+            let d = tim(&du_lieu()["khoa_the"]["khoa"], "han", han);
+            json!({
+                "han": han, "ten": s(d, "ten"), "dieu_kien": s(d, "dieu_kien"), "y": s(d, "y"),
+                "cau": s(&d["dinh"], "han_van"), "tuong": s(&d["tuong"], "han_van"),
+                "nguon": nguon(s(d, "trang")),
+            })
+        })
+        .collect()
 }
 
 /// Lập bàn và soạn kết quả.
@@ -449,17 +527,24 @@ pub(crate) fn build(q: &CauHoi) -> Result<Value, ApiError> {
         khong: [(dau_tuan + 10) % 12, (dau_tuan + 11) % 12],
         khoa,
     };
-    let cac: Vec<Value> = khoa_the(&b.khoa, ngay, gio, lech, &b.tuong)
-        .into_iter()
-        .map(|han| {
-            let d = tim(&du_lieu()["khoa_the"]["khoa"], "han", han);
-            json!({
-                "han": han, "ten": s(d, "ten"), "dieu_kien": s(d, "dieu_kien"), "y": s(d, "y"),
-                "cau": s(&d["dinh"], "han_van"), "tuong": s(&d["tuong"], "han_van"),
-                "nguon": nguon(s(d, "trang")),
-            })
-        })
-        .collect();
+    // Trụ năm đổi ở Lập Xuân, nên đầu năm dương lịch vẫn có thể là năm trước.
+    let nam = q.luc.ngay().nam;
+    let lech_nam = i64::from((nam - 4).rem_euclid(12) != chi_so(tru.pillars.year.index60));
+    let nguoi = q
+        .nam_sinh
+        .map(|n| NguoiHoi::moi(n, q.gioi, i64::from(nam) - lech_nam));
+    let sang_ngay = q.luc.gio() == 23 && q.gio_ty == LateZiRule::NextDay;
+    let da_qua = q.luc.micro().rem_euclid(MICRO_NGAY);
+    let dau_ngay = utc.cong_micro(if sang_ngay { MICRO_NGAY } else { 0 } - da_qua);
+    let hc = HoanCanh {
+        thai_tue: tru.pillars.year.index60 % 12,
+        nguyet_kien: tru.pillars.month.index60 % 12,
+        cuoi_mua: lap_ke(utc).is_some_and(|l| l.micro() - utc.micro() < 18 * MICRO_NGAY),
+        tu_lap: la_ngay_lap(dau_ngay),
+        menh: nguoi.map(|n| n.menh),
+        hanh_nien: nguoi.and_then(|n| n.hanh_nien),
+    };
+    let cac = cac_khoa(&b, ngay, &hc);
     let than_tuong = than_du_lieu(tuong);
     let ten_truyen = |t: [usize; 3]| t.map(|x| CHI_VI[x]).join(", ");
     Ok(json!({
@@ -469,7 +554,7 @@ pub(crate) fn build(q: &CauHoi) -> Result<Value, ApiError> {
         "noi": q.noi.ten,
         "tru": {"nam": tru.pillars.year.vi, "thang": tru.pillars.month.vi,
                 "ngay": tru.pillars.day.vi, "gio": tru.pillars.hour.vi},
-        "sang_ngay": q.luc.gio() == 23 && q.gio_ty == LateZiRule::NextDay,
+        "sang_ngay": sang_ngay,
         "nguyet_tuong": {"han": CHI[tuong], "vi": CHI_VI[tuong], "ten": s(than_tuong, "ten"),
                          "trung_khi": s(than_tuong, "trung_khi"),
                          "tu": doi_luc.cong_micro(micro_gio(q.noi.mui_gio)).ngay_gio_phut()},
@@ -500,7 +585,7 @@ pub(crate) fn build(q: &CauHoi) -> Result<Value, ApiError> {
             "ten": ten, "than": chi(*t), "tuong": b.tuong_cua(*t), "khong": b.la_khong(*t),
         })).collect::<Vec<_>>(),
         "buoc": [buoc_khoa(&b, &cac), buoc_can_chi(&b), buoc_phat_dung(&b), buoc_tam_truyen(&b),
-                 buoc_tuong(&b), buoc_nien_menh(&b, q.nam_sinh)],
+                 buoc_tuong(&b), buoc_nien_menh(&b, nguoi)],
         "khoa_the": cac,
         "di_ban": (khac_cach.truyen != b.khoa.truyen).then(|| format!(
             "Bàn này các sách lấy sơ truyền khác nhau. Ở đây lấy thần bị khắc nhiều nhất, theo năm trên sáu \
@@ -535,7 +620,7 @@ mod tests {
     use khk_tam_thuc::luc_nham::Buoi;
     use serde_json::Value;
 
-    use super::{CauHoi, NOI, build};
+    use super::{CauHoi, GioiTinh, NOI, build};
 
     fn hoi(gio: u32, phut: u32) -> CauHoi {
         CauHoi {
@@ -545,7 +630,51 @@ mod tests {
             buoi: None,
             gio_ty: LateZiRule::NextDay,
             nam_sinh: None,
+            gioi: None,
         }
+    }
+
+    fn co_khoa(r: &Value, han: &str) -> bool {
+        r["khoa_the"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|k| k["han"] == han)
+    }
+
+    /// Năm hỏi đổi ở Lập Xuân (04/02/2027 08:46 giờ Việt Nam); tuổi mụ và hành niên đổi theo.
+    #[test]
+    fn hanh_nien_doi_o_lap_xuan() {
+        let mut q = hoi(8, 0);
+        (q.nam_sinh, q.gioi) = (Some(1992), Some(GioiTinh::Nam));
+        let cau = |q: &CauHoi| build(q).unwrap()["buoc"][5]["loi"].to_string();
+        q.luc = Moc::tu_ngay_gio(2027, 2, 4, 8, 0, 0).unwrap();
+        assert!(
+            cau(&q).contains("35 tuổi mụ, hành niên ở Tý"),
+            "{}",
+            cau(&q)
+        );
+        q.luc = Moc::tu_ngay_gio(2027, 2, 4, 10, 0, 0).unwrap();
+        assert!(
+            cau(&q).contains("36 tuổi mụ, hành niên ở Sửu"),
+            "{}",
+            cau(&q)
+        );
+        q.gioi = None;
+        assert!(cau(&q).contains("Chọn thêm giới tính"));
+    }
+
+    /// 天禍 chỉ có trong ngày Lập, và tính theo ngày của nơi hỏi.
+    #[test]
+    fn thien_hoa_chi_o_ngay_lap() {
+        let trung = |ngay: u32| {
+            (0..12).any(|g| {
+                let mut q = hoi(0, 0);
+                q.luc = Moc::tu_ngay_gio(2027, 2, ngay, g * 2, 0, 0).unwrap();
+                co_khoa(&build(&q).unwrap(), "天禍")
+            })
+        };
+        assert_eq!([3, 4, 5].map(trung), [false, true, false]);
     }
 
     #[test]
@@ -580,6 +709,11 @@ mod tests {
                 let mut q = hoi(0, 0);
                 q.luc = q.luc.cong_micro((d * 24 + g * 2) * 3_600_000_000);
                 q.nam_sinh = Some(1990 + d);
+                q.gioi = match d % 3 {
+                    0 => None,
+                    1 => Some(GioiTinh::Nam),
+                    _ => Some(GioiTinh::Nu),
+                };
                 let r = build(&q).unwrap();
                 let buoc = r["buoc"].as_array().unwrap();
                 assert_eq!(buoc.len(), 6);

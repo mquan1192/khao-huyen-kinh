@@ -59,7 +59,7 @@ pub(crate) const TRUONG_LUC_HAO: [Truong; 5] = [
 ];
 
 /// Ô của Đại Lục Nhâm. Nơi hỏi quyết định múi giờ và giờ mặt trời mọc, lặn.
-const TRUONG_LUC_NHAM: [Truong; 6] = [
+const TRUONG_LUC_NHAM: [Truong; 7] = [
     Truong::moi("question", "Việc muốn xem", Kieu::Chu).bat_buoc(),
     Truong::moi("cast_time", "Lúc hỏi", Kieu::ThoiGian)
         .goi_y("giờ của nơi hỏi")
@@ -81,6 +81,13 @@ const TRUONG_LUC_NHAM: [Truong; 6] = [
         Kieu::So("1900", "2100", "1"),
     )
     .goi_y("để xem thêm bước năm mệnh")
+    .nang_cao(),
+    Truong::moi(
+        "gioi_tinh",
+        "Giới tính người hỏi",
+        Kieu::Chon(&[("", "Không chọn"), ("nam", "Nam"), ("nu", "Nữ")]),
+    )
+    .goi_y("để tính hành niên")
     .nang_cao(),
     Truong::moi(
         "buoi",

@@ -1,11 +1,13 @@
 # Các khóa thể của Đại Lục Nhâm (mục 課經集): khi nào thành khóa ấy và sách nói khóa ấy ra sao.
 # Nguồn: 六壬大全 quyển 7 đến 10, bản Wikisource chữ giản thể, đọc ngày 22/12/2026.
 # - dinh: câu sách định nghĩa khóa. tuong: lời 象曰 của khóa. Cả hai chép nguyên văn.
-# - dieu_kien, y: tóm nghĩa bằng tiếng Việt, chưa có người hiệu đính. y là lời sách, KHK không kết luận thay.
+# - dieu_kien, y: tóm nghĩa bằng tiếng Việt, đã rà lại với nguyên văn ngày 22/12/2026, chưa có người biết chữ Hán hiệu đính. y là lời sách, KHK không kết luận thay.
 # - can: thứ phải biết thêm ngoài ngày, giờ, nguyệt tướng. Rỗng nghĩa là chỉ nhìn bàn là xét được.
 # - Chín khóa đầu và 伏吟, 返吟 do phép tính trả ra; các khóa còn lại một bàn có thể trúng nhiều khóa cùng lúc.
 # - Sách còn hai mục 雜狀, 物類 (xem đồ vật, người thân theo hành); chưa đưa vào.
 # - Sách viết cho việc quan, binh, thi cử thời xưa; phần bệnh và thai chỉ là lời sách, không thay thầy thuốc.
+# - Chỗ sách nói gộp, dieu_kien ghi cách KHK lấy khi tính (rust/crates/khk-tam-thuc/src/luc_nham_hoan_canh.rs); ví dụ in dưới
+#   từng khóa vẫn trúng. chua_xet: lý do KHK chưa xét khóa ấy.
 version: 1
 khoa:
   - han: 元首
@@ -29,7 +31,7 @@ khoa:
     trang: 六壬大全/7
     can: ""
     dieu_kien: "Có từ hai chỗ khắc trở lên, chọn thần cùng âm dương với can ngày."
-    y: "Hai ngả, phải chọn một. Người cùng phe thì vui, khác phe thì lo. Nên hòa giải; người và đồ mất tìm ở gần."
+    y: "Hai ngả, phải chọn một. Người cùng phe thì vui, khác phe thì lo; rắc rối từ ngoài tới. Nên hòa giải; người và đồ mất tìm ở gần."
     dinh: {han_van: "凡课有二上克下，或二下克上，择课之阴阳与今日比者而为用神，曰知一课"}
     tuong: {han_van: "比者为喜，不比为忧。词宜和允，兵利主谋。祸从外起，事向朋谋。寻人失物，近处堪求"}
   - han: 涉害
@@ -92,7 +94,7 @@ khoa:
     ten: Tam Quang
     trang: 六壬大全/7
     can: "mùa"
-    dieu_kien: "Can ngày, chi ngày và sơ truyền đều vượng tướng, tướng tốt cưỡi lên."
+    dieu_kien: "Can ngày, chi ngày và sơ truyền đều vượng hoặc tướng theo mùa; sơ truyền có tướng tốt cưỡi."
     y: "Mọi việc sáng sủa, ít tốn sức mà thành. Người bị giam được tha, bệnh yên, buôn bán có lời."
     dinh: {han_van: "凡课用神、日辰旺相，吉神在中，为三光课"}
     tuong: {han_van: "课入三光，万事吉昌。刑囚释放，疾病安康。市贾得利，谋干俱良。福佑自至，凶祸消亡。"}
@@ -100,7 +102,7 @@ khoa:
     ten: Tam Dương
     trang: 六壬大全/7
     can: "mùa"
-    dieu_kien: "Quý nhân đi thuận; can chi ngày đứng trước quý nhân; sơ truyền vượng tướng."
+    dieu_kien: "Quý Nhân đi thuận; can ngày và chi ngày đều đứng trước Quý Nhân; sơ truyền vượng hoặc tướng theo mùa."
     y: "Khí dương mở ra. Quan chức lên, kiện được gỡ, bệnh không ngại, người đi về, sinh con hiền."
     dinh: {han_van: "凡课天乙顺行，日辰有气居前，旺相气发用，为三阳课"}
     tuong: {han_van: "课入三阳，官爵翱翔。讼狱得释，疾病无妨。财吉遂意，行人还乡。贼来不战，孕产贤郎。"}
@@ -124,7 +126,7 @@ khoa:
     ten: Thời Thái
     trang: 六壬大全/7
     can: "năm, tháng"
-    dieu_kien: "Thái tuế, nguyệt kiến làm sơ truyền, có Thanh Long, Lục Hợp, lại là tài hoặc đức của ngày."
+    dieu_kien: "Sơ truyền là chi của năm hoặc tháng, có Thanh Long hoặc Lục Hợp cưỡi, lại là tài hoặc đức của can ngày; tam truyền đủ cả Thanh Long và Lục Hợp."
     y: "Vận thông. Tai họa ngầm tiêu, tính việc không trở ngại, người bỏ đi quay về, đường tới rộng."
     dinh: {han_van: "凡课用起太岁、月建，乘青龙、六合，又带财德之神，为时泰课"}
     tuong: {han_van: "课入时泰，皇恩欲拜。灾患潜消，谋为无碍。逃亡必归，盗贼自败。孕育贵儿，前程浩大。"}
@@ -132,7 +134,7 @@ khoa:
     ten: Long Đức
     trang: 六壬大全/7
     can: "năm"
-    dieu_kien: "Thái tuế hoặc nguyệt tướng có Quý Nhân cưỡi, làm sơ truyền."
+    dieu_kien: "Sơ truyền là chi của năm hoặc là nguyệt tướng, có Quý Nhân cưỡi."
     y: "Ơn trên ban xuống. Của và việc vui tới, tranh kiện dừng, quan chức thăng, gặp được người lớn."
     dinh: {han_van: "凡太岁月将乘贵人发用，为龙德课"}
     tuong: {han_van: "君恩及下，万姓欢忻。罪囚出狱，财喜临身。利名易萃，争讼休陈。官爵超擢，利见大人。"}
@@ -140,7 +142,7 @@ khoa:
     ten: Quan Tước
     trang: 六壬大全/8
     can: "năm, tháng, năm sinh"
-    dieu_kien: "Dịch mã của năm, tháng, ngày, mệnh làm sơ truyền; Tuất và Thái Thường vào tam truyền."
+    dieu_kien: "Sơ truyền là dịch mã của năm, tháng, ngày hoặc bản mệnh; tam truyền có Tuất và có Thái Thường."
     y: "Ấn tín, chức tước, vinh hoa. Người đi trở về, sinh quý tử, làm quan càng tốt; bệnh và kiện thì đáng lo."
     dinh: {han_van: "凡课得岁月年命驿马发用，又天魁太常入传，为官爵课"}
     tuong: {han_van: "官爵印绶，得之荣华。财名吉利，病讼堪嗟。访人不在，行者还家。孕生贵子，仕宦尤佳。"}
@@ -148,7 +150,7 @@ khoa:
     ten: Phú Quý
     trang: 六壬大全/8
     can: "mùa, năm sinh"
-    dieu_kien: "Quý Nhân cưỡi thần vượng tướng, trên dưới sinh nhau, đứng ở can chi ngày, năm mệnh hoặc làm sơ truyền."
+    dieu_kien: "Sơ truyền có Quý Nhân cưỡi, vượng hoặc tướng theo mùa, tương sinh với cung nó đứng; cung ấy là chỗ của can ngày, chi ngày, bản mệnh hoặc hành niên."
     y: "Trời cho phúc, mọi việc mới mẻ. Của và việc vui cùng tới, cưới hỏi đẹp, kiện được lẽ phải."
     dinh: {han_van: "凡课得天乙乘旺相气，上下相生，更临日辰年命发用，为富贵课"}
     tuong: {han_van: "天降福德，万事新鲜。财喜双美，富贵两全，孕生贵子，婚配婵娟，狱讼得理，谋望胜前。"}
@@ -164,7 +166,7 @@ khoa:
     ten: Chú Ấn
     trang: 六壬大全/8
     can: ""
-    dieu_kien: "Tam truyền có Tuất đứng trên Tỵ (thường là Tỵ, Tuất, Mão)."
+    dieu_kien: "Trung truyền là Tuất, đứng trên Tỵ (thường là Tỵ, Tuất, Mão)."
     y: "Nung vàng thành ấn. Chức vụ cao lên, lệnh bổ nhiệm tới; sinh nở, gặp người đều tốt. Người thường thì không hợp, dính bệnh và việc quan."
     dinh: {han_van: "凡课得戌加巳中传，为铸印课"}
     tuong: {han_van: "顽金铸篆，藉火功全，官职高擢，诏命重宣，产孕大吉，干谒良缘，庶人不吉，疾病官愆。"}
@@ -180,7 +182,7 @@ khoa:
     ten: Dẫn Tòng
     trang: 六壬大全/8
     can: ""
-    dieu_kien: "Sơ truyền và mạt truyền đứng ngay trước và sau thần trên can (hoặc trên chi) ngày."
+    dieu_kien: "Sơ truyền đứng ngay trước, mạt truyền đứng ngay sau chỗ của can ngày hoặc của chi ngày."
     y: "Có người dẫn trước, có người theo sau. Thăng chức, cưới hỏi, đi xa, cầu tài, gặp quý nhân đều vui."
     dinh: {han_van: "凡课日辰干支前后上神发用为初末传，曰引从课"}
     tuong: {han_van: "拱夹支干，仕人佳兆，官职升迁，名利荣耀，孕生英儿，婚招玉，出行取财，干贵欢笑。"}
@@ -188,7 +190,7 @@ khoa:
     ten: Hanh Thông
     trang: 六壬大全/8
     can: ""
-    dieu_kien: "Tam truyền sinh nối nhau về can ngày, hoặc can chi được thần trên sinh, vượng."
+    dieu_kien: "Tam truyền sinh nối nhau về can ngày; hoặc thần trên can và thần trên chi đều sinh, đều là chỗ vượng của can chi (tính cả sinh chéo, vượng chéo)."
     y: "Người trên tiến cử, thi đỗ, hôn nhân hòa hợp, làm ăn sinh lời."
     dinh: {han_van: "凡课用神生日，及三传递生日干，或干支俱互生旺，为亨通课"}
     tuong: {han_van: "三传相生，干支有情，官逢荐擢，士获科名，婚姻合和，财利生成，经营诸事，贵人欢迎。"}
@@ -196,6 +198,7 @@ khoa:
     ten: Phồn Xương
     trang: 六壬大全/8
     can: "năm sinh hai vợ chồng"
+    chua_xet: "cần tuổi của cả hai vợ chồng"
     dieu_kien: "Hành niên của vợ và chồng đều gặp thần vượng tướng, can chi hai bên hợp nhau."
     y: "Âm dương hòa, muôn vật sinh. Có thai, nhà hưng lên."
     dinh: {han_van: "凡夫妻年立德方发用，为繁昌课"}
@@ -203,24 +206,24 @@ khoa:
   - han: 榮華
     ten: Vinh Hoa
     trang: 六壬大全/8
-    can: "mùa, năm sinh"
-    dieu_kien: "Lộc, mã, quý nhân đứng ở can chi ngày, năm mệnh, cùng khí vượng vào tam truyền, có tướng tốt."
+    can: "mùa"
+    dieu_kien: "Thần trên can và thần trên chi đều là lộc, dịch mã hoặc có Quý Nhân cưỡi; một trong hai làm sơ truyền, vượng hoặc tướng theo mùa."
     y: "Vào nhà đều có lợi, làm ăn hanh thông, động hay tĩnh đều đẹp, cưới hỏi bền."
     dinh: {han_van: "凡禄马贵人临干支年命并旺相气发用入传，更乘吉将为荣华课"}
     tuong: {han_van: "干支吉神，入宅俱利，经营俱亨，动止均美，孕育麟儿，婚成连理，用兵征讨，得地千里。"}
   - han: 德慶
     ten: Đức Khánh
     trang: 六壬大全/8
-    can: "tháng, năm sinh"
-    dieu_kien: "Đức của can, đức của chi, thiên đức hoặc nguyệt đức làm sơ truyền, đứng ở năm mệnh, có tướng tốt."
+    can: "tháng"
+    dieu_kien: "Sơ truyền là đức của can, đức của chi, thiên đức hoặc nguyệt đức, có tướng tốt cưỡi. Sách còn nói đứng ở năm mệnh, nhưng ví dụ của sách không xét nên ở đây cũng không buộc."
     y: "Thần đức có mặt thì các sát ẩn đi. Người bị giam được thả, bệnh nguy không sao, cưới hỏi đẹp."
     dinh: {han_van: "凡课日辰干支德神，及天月二德发用，并在年命乘吉将，为德庆课"}
     tuong: {han_van: "德神在位，诸杀潜藏，囚禁的释，病危无妨，婚成佳配，孕产贤郎。"}
   - han: 合歡
     ten: Hợp Hoan
     trang: 六壬大全/8
-    can: "năm sinh"
-    dieu_kien: "Can ngày gặp can hợp, chi ngày gặp tam hợp, lục hợp vào sơ truyền; năm mệnh có tướng tốt."
+    can: "năm sinh, hành niên"
+    dieu_kien: "Can ẩn trong thần trên can hợp với can ngày; sơ truyền tam hợp hoặc lục hợp với chi ngày hay với thần trên can; thần trên bản mệnh và trên hành niên đều có tướng tốt."
     y: "Đôi lứa hợp duyên, muôn việc vui. Danh lợi lên; người đi về; thai thì chậm."
     dinh: {han_van: "凡课日辰遇天干作合，及支三合六合发用，并占人年命俱乘吉将，为合欢课"}
     tuong: {han_van: "乾坤匹配，奇偶交并，占孕迟生，行人荣省，名利乔迁，财喜欢称，婚姻天缘，万事佳庆。"}
@@ -228,7 +231,7 @@ khoa:
     ten: Hòa Mỹ
     trang: 六壬大全/8
     can: ""
-    dieu_kien: "Can chi và tam truyền có tam hợp, lục hợp, trên dưới hợp lẫn nhau."
+    dieu_kien: "Tam truyền đủ một bộ tam hợp; thần trên can hoặc trên chi lục hợp với tam truyền hoặc với nhau."
     y: "Trên dưới vui, giao dịch thông, của không dứt, cưới hỏi thành. Bệnh thì đáng ngại."
     dinh: {han_van: "凡课干支遇三合六合，上下递互相合，取为和美课"}
     tuong: {han_van: "三合六合，上下欢悦，交易大通，财利不绝，婚吉事成，病危势拙，干贵相宜，占敌和决。"}
@@ -252,7 +255,7 @@ khoa:
     ten: Du Tử
     trang: 六壬大全/9
     can: "tháng"
-    dieu_kien: "Tam truyền đều là Thổ (Thìn, Tuất, Sửu, Mùi), gặp chữ Đinh của tuần hoặc thiên mã."
+    dieu_kien: "Tam truyền đều là Thổ (Thìn, Tuất, Sửu, Mùi), trong đó có chi mang chữ Đinh của tuần hoặc thiên mã của tháng."
     y: "Chạy đông chạy tây. Đi ra thì tốt, ngồi giữ thì khốn. Bệnh, thai khó; việc quan nhiều điều xấu."
     dinh: {han_van: "凡课三传皆土，遇旬丁天马为用，曰游子课"}
     tuong: {han_van: "丁马加季，奔走西东。出行吉利，坐守困穷。疾病难产，官讼多凶。天阴不雨，婚事胡从。"}
@@ -276,7 +279,7 @@ khoa:
     ten: Xung Phá
     trang: 六壬大全/9
     can: ""
-    dieu_kien: "Thần xung với can chi ngày lại gặp phá, làm sơ truyền."
+    dieu_kien: "Sơ truyền xung với chi ngày hoặc với chỗ của can ngày, lại đứng trên cung phá nó."
     y: "Lòng người lật lọng, trong nhà không yên. Hôn nhân không toại, thai khó thành; việc xấu thì tan được, tiền của bình thường."
     dinh: {han_van: "凡课日辰之冲神，加破为用，曰冲破课"}
     tuong: {han_van: "人情反复，门户不宁。婚姻不遂，胎孕难成。疾病凶散，财利事平。"}
@@ -292,7 +295,7 @@ khoa:
     ten: Vu Dâm
     trang: 六壬大全/9
     can: ""
-    dieu_kien: "Bốn khóa có khắc mà thiếu một khóa, can chi ngày lại khắc chéo nhau."
+    dieu_kien: "Bốn khóa có khắc; thần trên chi khắc can ngày, thần trên can khắc chi ngày. Sách còn gộp vào đây trường hợp bốn khóa thiếu một, ở đây không tính."
     y: "Âm dương thiếu, vợ chồng trái lòng. Danh lợi tầm thường, kiện và bệnh dây dưa, người đi chưa tới."
     dinh: {han_van: "凡四课有克，缺一为不备。 及日辰交互相克，为芜淫课"}
     tuong: {han_van: "阴阳不备，交克最嫌。利名碌碌，狱病淹淹。阴微晴久，阳少雨添。行人未至，征战愁眉。占如阳不备，用兵利为主，贼不来。阴"}
@@ -300,6 +303,7 @@ khoa:
     ten: Giải Ly
     trang: 六壬大全/9
     can: "năm sinh hai vợ chồng"
+    chua_xet: "cần tuổi của cả hai vợ chồng"
     dieu_kien: "Hành niên vợ chồng xung khắc, thần trên dưới khắc lẫn nhau."
     y: "Hai bên hai lòng, dễ trở mặt hoặc chia lìa."
     dinh: {han_van: "凡夫妻行年冲克，及上下神互相克贼，为解离格"}
@@ -323,6 +327,7 @@ khoa:
     ten: Truân Phúc
     trang: 六壬大全/9
     can: "mùa, năm sinh"
+    chua_xet: "mười ba điều kiện, sách chưa nói đủ rõ"
     dieu_kien: "Có đủ tám điều khốn (tử khí, thần thù, mộ, hình hại…) mà lại gặp năm điều phúc (sau vượng, mẹ con sinh nhau…)."
     y: "Tám điều khốn cùng tới thì lo; gặp năm điều phúc thì lo hóa vui. Trước xấu sau tốt."
     dinh: {han_van: "凡八迍课得五福为迍福课"}
@@ -330,16 +335,16 @@ khoa:
   - han: 侵害
     ten: Xâm Hại
     trang: 六壬大全/9
-    can: "năm sinh"
-    dieu_kien: "Thần lục hại đứng trên can chi ngày, cùng hành niên làm sơ truyền."
+    can: ""
+    dieu_kien: "Thần trên can hoặc trên chi là lục hại của chỗ nó đứng, một trong hai chữ ấy làm sơ truyền."
     y: "Người thân không nhờ được, ruột thịt sứt mẻ. Của bị gièm hại; cưới hỏi có kẻ phá; giữ thai cẩn thận."
     dinh: {han_van: "凡课日辰六害相加，并行年为用，为侵害课"}
     tuong: {han_van: "六亲失靠，骨肉刑伤。财利谮害，疾病殴伤。求婚人破，出阵军殃。胎孕防堕，干谒不祥。"}
   - han: 刑傷
     ten: Hình Thương
     trang: 六壬大全/9
-    can: "năm sinh"
-    dieu_kien: "Tam hình làm sơ truyền, cùng hành niên."
+    can: ""
+    dieu_kien: "Sơ truyền là chi bị chi ngày hoặc chỗ của can ngày hình, đứng ngay trên can ngày hoặc chi ngày."
     y: "Lệch và mất chỗ đứng, trong nhà không hưng. Thai, cưới hỏi không tốt; tính việc trái khoáy."
     dinh: {han_van: "凡课中三刑发用，并行年为刑伤课"}
     tuong: {han_van: "偏欹失位，家门不昌。胎孕欲堕，婚姻不良。征下顺利，斗上刑伤。谋为乖戾，凡事遭殃。"}
@@ -347,6 +352,7 @@ khoa:
     ten: Nhị Phiền
     trang: 六壬大全/9
     can: "vị trí mặt trăng"
+    chua_xet: "cần vị trí mặt trăng, cách đếm trong sách không nhất quán"
     dieu_kien: "Ngày Tý, Ngọ, Mão, Dậu; nhật tú và nguyệt tú đứng ở bốn chi ấy, Thìn đứng trên Sửu hoặc Mùi."
     y: "Nam gặp thiên phiền, nữ gặp địa phiền đều có nạn. Bệnh, kiện, thai đều xấu."
     dinh: {han_van: "凡四仲月将遇四正及四平日占，得日月宿加四仲，斗罡系丑未，为二烦课"}
@@ -355,7 +361,7 @@ khoa:
     ten: Thiên Họa
     trang: 六壬大全/9
     can: "ngày tứ lập"
-    dieu_kien: "Ngày Lập Xuân, Lập Hạ, Lập Thu, Lập Đông; can chi hôm nay và hôm trước đứng lên nhau."
+    dieu_kien: "Ngày hỏi là ngày Lập Xuân, Lập Hạ, Lập Thu hoặc Lập Đông; can chi hôm nay và hôm trước đứng lên nhau."
     y: "Lấy mới thay cũ, trời có tai. Đừng khởi việc, nên giữ mình; đi xa xấu, cầu cạnh về không."
     dinh: {han_van: "凡四立日占得今日干支临昨日干支，或昨日干支临今日干支，为天祸课"}
     tuong: {han_van: "以新易旧，天有灾祸。咎事莫为，身宜谨守。战斗流血，造死丧偶。出行死亡，干谒空走。"}
@@ -363,7 +369,7 @@ khoa:
     ten: Thiên Ngục
     trang: 六壬大全/9
     can: "mùa"
-    dieu_kien: "Sơ truyền là thần tù, tử hoặc mộ; Thìn đứng trên cung trường sinh của can ngày."
+    dieu_kien: "Sơ truyền là mộ của can ngày, hoặc ở thế tù, tử theo mùa; Thìn đứng trên cung trường sinh của can ngày."
     y: "Vướng vòng hình ngục. Phạm luật khó gỡ, bệnh chưa khỏi, đi ra xấu, tính việc uổng công."
     dinh: {han_van: "凡课囚死墓神发用，斗系日本，为天狱卦"}
     tuong: {han_van: "日用迍邅，刑狱之愆。犯法难解，染病未痊。出行凶也，谋事徒然。兵家大忌，出军不旋。"}
@@ -371,6 +377,7 @@ khoa:
     ten: Thiên Khấu
     trang: 六壬大全/9
     can: "ngày tứ ly, vị trí mặt trăng"
+    chua_xet: "cần vị trí mặt trăng, cách đếm trong sách không nhất quán"
     dieu_kien: "Ngày trước Xuân Phân, Thu Phân, Hạ Chí, Đông Chí; nguyệt tú đứng trên chi ngày ấy."
     y: "Âm dương chia lìa, trộm cướp sinh. Bệnh nặng, đi đường gặp nạn, hôn nhân tan."
     dinh: {han_van: "凡四离日占得月宿加离辰，为天寇课"}
@@ -386,24 +393,24 @@ khoa:
   - han: 魄化
     ten: Phách Hóa
     trang: 六壬大全/9
-    can: "tháng, năm sinh"
-    dieu_kien: "Bạch Hổ mang tử thần, tử khí, đứng ở can chi ngày, hành niên, làm sơ truyền."
+    can: "tháng, hành niên"
+    dieu_kien: "Sơ truyền có Bạch Hổ cưỡi, là tử thần hoặc tử khí của tháng, đứng trên can ngày, chi ngày hoặc hành niên."
     y: "Hồn vía không yên, lo nối lo. Bệnh, kiện, thai đều xấu; mưu tính thì chuốc họa, chớ đi xa."
     dinh: {han_van: "凡白虎带死神死气临日辰行年发用，为魄化课"}
     tuong: {han_van: "人身丧魄，忧患相仍。病多丧死，讼有忧惊。产孕伤子，征战损兵。谋而招祸，切莫远行。"}
   - han: 三陰
     ten: Tam Âm
     trang: 六壬大全/9
-    can: "mùa, năm sinh"
-    dieu_kien: "Quý nhân đi nghịch, can chi ngày đứng sau; sơ truyền tù tử có Huyền Vũ, Bạch Hổ; giờ khắc hành niên."
+    can: "mùa, hành niên"
+    dieu_kien: "Quý Nhân đi nghịch, can ngày và chi ngày đều đứng sau; sơ truyền ở thế tù, tử, có Huyền Vũ hoặc Bạch Hổ cưỡi; giờ hỏi khắc hành niên."
     y: "Động thì khốn, trăm việc chìm. Gặp quan phải nhún, bệnh nhiều trắc trở, cầu tài hao tan."
     dinh: {han_van: "凡天乙逆行，日辰在后，用其囚死，将乘元虎，时克行年，为三阴卦"}
     tuong: {han_van: "动作困苦，百事沉沦。见官屈伏，占病多迍。仕忧禄位，男忌婚姻。求财破散，孕主女娠。"}
   - han: 龍戰
     ten: Long Chiến
     trang: 六壬大全/9
-    can: "năm sinh"
-    dieu_kien: "Ngày Mão, Dậu; Mão, Dậu làm sơ truyền; hành niên cũng ở Mão, Dậu."
+    can: "hành niên"
+    dieu_kien: "Ngày Mão hoặc Dậu, sơ truyền là Mão hoặc Dậu, hành niên cũng ở Mão hoặc Dậu."
     y: "Hợp thì sắp lìa, ở thì sắp dời. Muốn đi đừng đi, muốn dừng đừng dừng; cưới hỏi chớ lấy, của không tụ."
     dinh: {han_van: "凡卯酉日占，卯酉为用，人年立卯酉，为龙战课"}
     tuong: {han_van: "合者将离，居者将徙。欲行莫行，欲止莫止。出路迍邅，求婚莫娶。胎孕不安，财物弗聚。"}
@@ -419,6 +426,7 @@ khoa:
     ten: Tai Ách
     trang: 六壬大全/9
     can: "năm, tháng"
+    chua_xet: "tám bảng sát, gần như bàn nào cũng trúng"
     dieu_kien: "Các sát tang xa, du hồn, phục ương, bệnh phù, tang điếu, khâu mộ, tuế hổ làm sơ truyền."
     y: "Trong nhà gặp ách. Bệnh, của, thai, cưới hỏi đều xấu; người đi không về, tìm người không gặp."
     dinh: {han_van: "凡丧车、游魂、伏殃、病符、丧吊、丘墓、岁虎发用者，为灾厄课"}
@@ -427,7 +435,7 @@ khoa:
     ten: Ương Cữu
     trang: 六壬大全/10
     can: ""
-    dieu_kien: "Tam truyền khắc nối nhau về can ngày, thần và tướng khắc nhau, hoặc can chi đứng trên mộ."
+    dieu_kien: "Tam truyền khắc nối nhau về can ngày; hoặc can ngày và chi ngày đều gặp mộ của mình (mộ đứng lên trên, hoặc đứng trên mộ)."
     y: "Năm hành khắc nhau. Bệnh nặng thêm, kiện bị tội ngược, làm quan bị hạch, mưu việc không thành."
     dinh: {han_van: "凡三传递克日，神将克战，或干支乘墓，为殃咎课"}
     tuong: {han_van: "五行克贼，征战凶祸。疾病增危，论讼反坐。官遭弹劾，人罹罪过。营干不成，出行不乐"}
@@ -443,7 +451,7 @@ khoa:
     ten: Quỷ Mộ
     trang: 六壬大全/10
     can: ""
-    dieu_kien: "Mộ của can chi ngày, hoặc thần khắc can ngày, làm sơ truyền."
+    dieu_kien: "Sơ truyền là thần trên can hoặc trên chi, và là mộ của can chi ngày hoặc là quỷ (khắc can ngày, cùng âm dương)."
     y: "Vào đất tử, đất mộ. Người hao, nhà không hưng; việc chậm; kẻ trộm giấu kỹ. Người đi thì có thể tới."
     dinh: {han_van: "凡日辰墓神及日鬼发用，为鬼墓课"}
     tuong: {han_van: "五行克贼，死墓之乡。人丁多耗，家宅不昌。行人可至，病者如狂。谋为迟滞，捕盗深藏。"}
@@ -459,7 +467,7 @@ khoa:
     ten: Bàn Châu
     trang: 六壬大全/10
     can: "năm, tháng"
-    dieu_kien: "Năm, tháng, ngày, giờ và tam truyền đều nằm trong bốn khóa."
+    dieu_kien: "Chi của năm, tháng, ngày, giờ và tam truyền đều nằm trong bốn thần trên của bốn khóa."
     y: "Như hạt châu lăn trong mâm. Tốt thì thành phúc, xấu thì thành họa; người đi về, việc kín được gỡ."
     dinh: {han_van: "凡太岁、月建及日、时并三传皆在四课之中，曰盘珠课"}
     tuong: {han_van: "三传四课，偶合异常。吉则成福，凶则成殃。贼不出境，行人还乡。阴私解释，事反不良。"}
@@ -492,7 +500,7 @@ khoa:
     trang: 六壬大全/10
     can: ""
     dieu_kien: "Tam truyền cách nhau một chi, thuận hoặc nghịch."
-    y: "Việc có quãng ngăn. Đi thuận thì việc thuận, đi nghịch thì việc nghịch."
+    y: "Việc có quãng ngăn. Đi thuận thì việc thuận, đi nghịch thì việc nghịch. Sách coi cả hai đều là khóa tốt."
     dinh: {han_van: "凡课间位作三传，为间传课"}
     tuong: {han_van: "间位相传，事多间阻。顺有登天，向阳出户。逆有回阳，励明顾祖。占者逢之，皆为吉课。"}
   - han: 六純

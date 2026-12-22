@@ -13,6 +13,7 @@ use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tieu_luc_nham, tu_dien, ve
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_lich::{LateZiRule, am_lich};
 use khk_tam_thuc::luc_nham::Buoi;
+use khk_tam_thuc::luc_nham_hoan_canh::GioiTinh;
 use khk_tri_thuc::tap_chiem;
 use serde_json::{Map, Value};
 
@@ -276,6 +277,11 @@ fn phan_luc_nham(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
         },
         gio_ty: LateZiRule::parse(o(f, "gio_ty")).unwrap_or(LateZiRule::NextDay),
         nam_sinh,
+        gioi: match o(f, "gioi_tinh") {
+            "nam" => Some(GioiTinh::Nam),
+            "nu" => Some(GioiTinh::Nu),
+            _ => None,
+        },
     })?;
     Ok(khk_giao_dien::luc_nham::ket_qua(&r))
 }

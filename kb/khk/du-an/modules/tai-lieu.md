@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `e62905652fe1` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `73c8f679d4cc` · State: current
 
 ## README (`README.md`)
 
@@ -118,7 +118,7 @@
 - 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:169`)
 - 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:185`)
 - 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:195`)
-- 16. Bốn tính năng từ đợt đọc sách 22/12/2026 (`docs/rust/GIAO_DIEN.md:204`)
+- 16. Bốn tính năng từ đợt đọc sách 22/12/2026 (`docs/rust/GIAO_DIEN.md:205`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 
