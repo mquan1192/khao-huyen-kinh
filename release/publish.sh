@@ -100,30 +100,6 @@ cmd_sign() {
   fi
 }
 
-# put_checked KEY FILE once|replace: upload, then read back and compare.
-put_checked() {
-  _want=$(sha256_of "$2")
-  if dry_run; then
-    say "would put $(store_name "$1") ($(size_of "$2") bytes, sha256 $_want)"
-    return 0
-  fi
-  if [ "$3" = once ]; then
-    _rc=0; store_put_new "$1" "$2" || _rc=$?
-    case $_rc in
-      0) ;;
-      3) say "exists  $1; comparing" ;;
-      *) fail "upload failed: $1" ;;
-    esac
-  else
-    store_put "$1" "$2" || fail "upload failed: $1"
-  fi
-  _back=$(mktemp)
-  store_get "$1" "$_back" || fail "read-back failed: $1"
-  _got=$(sha256_of "$_back"); rm -f "$_back"
-  [ "$_got" = "$_want" ] || fail "$1 in the bucket differs from this build (sha256 $_got, expected $_want); a published file is never replaced"
-  say "put     $(store_name "$1") (sha256 $_want, read back)"
-}
-
 # upload-version: the version files, written once under khk/vX.Y.Z/.
 cmd_upload_version() {
   [ $# -eq 2 ] || usage_error "usage: publish.sh upload-version DIST VERSION"
