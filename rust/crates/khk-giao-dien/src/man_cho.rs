@@ -18,6 +18,7 @@ fn mo_ta(man: Man) -> &'static str {
         Man::HopTuoi => "So tuổi hai người theo sách.",
         Man::NhacNgay => "Nhắc rằm, lễ, giỗ bằng lịch điện thoại.",
         Man::MongDiem => "Giải mộng, điềm lạ theo giờ.",
+        Man::KhuonMat => "Vùng trên mặt theo tuổi và mười hai cung.",
         Man::CongCu => "Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư. Trang này đang được làm lại.",
         Man::Ve => {
             "Khảo Huyền Kinh: tra xét điều huyền diệu theo sách xưa. Trang này đang được làm lại."

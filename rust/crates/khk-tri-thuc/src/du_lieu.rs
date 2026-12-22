@@ -8,6 +8,7 @@ const PHONG_THUY: &str = include_str!("../du_lieu/phong_thuy.json");
 const VAN_KHAN: &str = include_str!("../du_lieu/van_khan.json");
 const LUC_NHAM: &str = include_str!("../du_lieu/luc_nham.json");
 const TAP_CHIEM: &str = include_str!("../du_lieu/tap_chiem.json");
+const KHUON_MAT: &str = include_str!("../du_lieu/khuon_mat.json");
 const LUC_HAO: &str = include_str!("../du_lieu/luc_hao.json");
 const THE_CO_THU: &str = include_str!("../du_lieu/the_co_thu.json");
 
@@ -39,6 +40,12 @@ pub fn luc_nham() -> &'static Value {
 pub(crate) fn tap_chiem() -> &'static Value {
     static O: OnceLock<Value> = OnceLock::new();
     doc(&O, TAP_CHIEM)
+}
+
+/// `vung` (vùng trên mặt theo tuổi) và `cung` (mười hai cung) của `du-lieu/tri-thuc/tuong_phap/`.
+pub fn khuon_mat() -> &'static Value {
+    static O: OnceLock<Value> = OnceLock::new();
+    doc(&O, KHUON_MAT)
 }
 
 /// `quy_tac` (15 luật) và `que_mau` (14 quẻ có kết quả) của `du-lieu/tri-thuc/luc_hao/`.

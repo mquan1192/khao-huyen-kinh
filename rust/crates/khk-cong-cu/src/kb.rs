@@ -26,6 +26,7 @@ const TEN_MON: &[(&str, &str)] = &[
     ("thai_at", "Thái Ất"),
     ("that_chinh", "Thất Chính"),
     ("phong_thuy", "Phong thủy"),
+    ("tuong_phap", "Tướng pháp"),
     ("kinh_su", "Kinh sử"),
     ("nen_tang", "Sách nền"),
 ];
@@ -624,6 +625,13 @@ pub(crate) fn cac_tep() -> Result<Vec<Tep>, Loi> {
         )?,
         trang_kho("luc-nham", "Đại Lục Nhâm", "luc_nham", &["luc_nham"], &n)?,
         trang_kho("tap-chiem", "Tạp chiêm", "tap_chiem", &[], &n)?,
+        trang_kho(
+            "tuong-phap",
+            "Tướng pháp: bản đồ khuôn mặt",
+            "tuong_phap",
+            &["tuong_phap"],
+            &n,
+        )?,
         trang_ma()?,
         trang_web()?,
         trang_tai_lieu()?,

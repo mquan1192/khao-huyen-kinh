@@ -45,7 +45,7 @@ Cấu hình, danh sách endpoint và các lớp phòng vệ: `web/README.md`.
 - `tri-thuc/cards.yaml`: 165 đoạn nguyên văn ngắn (32 thẻ Tử Vi, 27 thẻ Bát Tự, 106 thẻ điều hậu theo Cùng Thông Bảo Giám) kèm bản dịch Việt đã rà ba lượt nhưng chưa có người hiệu đính. Tra bằng `khk the-co-thu`, xem `du-lieu/tri-thuc/README.md`.
 - `tri-thuc/van_khan/`: 20 lễ, mỗi lễ một tệp (lúc cúng, sắm lễ, trình tự, bài khấn có chỗ trống), lấy lối miền Nam làm gốc, ghi chỗ miền Bắc làm khác. Trên web, bài khấn tải được ra tệp .md hoặc in; tên và nơi ở chỉ điền trên máy người dùng.
 - `tri-thuc/phong_thuy/`: 24 sơn, Tam nguyên cửu vận, Bát Trạch, phi tinh Huyền Không theo Thẩm Thị Huyền Không Học, thế đất, thế nước, Thước Lỗ Ban, cách cải tạo. Không chấm nhà, không chấm huyệt; trấn yểm và khai mở long mạch ghi riêng là truyền thuyết, chưa có sách.
-- `tri-thuc/luc_hao/`, `luc_nham/`, `tap_chiem/`: bộ mẫu và lời sách của Lục Hào, Đại Lục Nhâm, giải mộng, điềm lạ và Tiểu Lục Nhâm.
+- `tri-thuc/luc_hao/`, `luc_nham/`, `tap_chiem/`, `tuong_phap/`: bộ mẫu và lời sách của Lục Hào, Đại Lục Nhâm, giải mộng, điềm lạ, Tiểu Lục Nhâm; bản đồ khuôn mặt.
 - `tu-dien/`: từ điển và bảng chữ Hán của trang.
 - `nguyen-van/`, `thien-van/`: nguyên văn cổ thư đã tải và bảng thiên văn, kèm nguồn gốc.
 

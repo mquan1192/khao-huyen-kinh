@@ -28,3 +28,5 @@ bo:
   - {han: "周公解夢", ngay_doc: 2026-12-22, phan: "Đọc trọn 27 mục", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "zhougong_jiemeng"]}
   - {han: "宿曜經", ngay_doc: 2026-12-22, phan: "Phép tìm sao bản mệnh theo ngày tháng và vòng 三九秘宿", chung: [rust/crates/khk-web/src/ghep/hop_tuoi.rs, "宿曜經"]}
   - {han: "夢解全書", ngay_doc: 2026-12-22, phan: "Quyển 2, phần điềm mộng và điềm theo giờ (chép tay từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tap_chiem/giai_mong.yaml, "mengjie_quanshu"]}
+  - {han: "水鏡集", ngay_doc: 2026-12-22, phan: "Quyển 1: đồ hình tuổi trên mặt, mười hai cung (đọc từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml, "shuijing_ji"]}
+  - {han: "神相全編", ngay_doc: 2026-12-22, phan: "Quyển 1: bài ca tuổi trên mặt và sáu cung đầu (đọc từ ảnh bản khắc)", chung: [du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml, "shenxiang_quanbian"]}
