@@ -162,7 +162,7 @@ jobs:
           cat "$tmp/health"; echo
           [ "$(jq -r .release "$tmp/health")" = "$RELEASE" ] || { echo "::error::/api/health: release is not $RELEASE"; exit 1; }
           curl -fsS -o "$tmp/home.got" http://127.0.0.1:18787/
-          grep -qF 'class="tile fx-spot"' "$tmp/home.got" || { echo "::error::/ is not the new home page"; exit 1; }
+          grep -qF 'data-man="trang-chu"' "$tmp/home.got" || { echo "::error::/ is not the new home page"; exit 1; }
           css=$(grep -o 'href="/a/[^"]*\.css"' "$tmp/home.got" | head -n1 | cut -d'"' -f2)
           [ -n "$css" ] || { echo "::error::no hashed CSS asset on /"; exit 1; }
           curl -fsS -o /dev/null "http://127.0.0.1:18787$css" || { echo "::error::$css did not answer 200"; exit 1; }
