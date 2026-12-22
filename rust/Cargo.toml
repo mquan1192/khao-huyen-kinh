@@ -3,7 +3,7 @@
 # (rust/tools/golden.py) trước khi bản Python bị gỡ.
 [workspace]
 resolver = "3"
-members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-van-menh", "crates/khk-tri-thuc", "crates/khk-trach-nhat", "crates/khk-web", "crates/khk-giao-dien"]
+members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-van-menh", "crates/khk-tri-thuc", "crates/khk-trach-nhat", "crates/khk-web", "crates/khk-giao-dien", "crates/khk-ngon-ngu"]
 
 [workspace.package]
 version = "0.1.0"
@@ -32,6 +32,7 @@ khk-tri-thuc = { path = "crates/khk-tri-thuc" }
 khk-trach-nhat = { path = "crates/khk-trach-nhat" }
 khk-cli = { path = "crates/khk-cli" }
 khk-giao-dien = { path = "crates/khk-giao-dien" }
+khk-ngon-ngu = { path = "crates/khk-ngon-ngu" }
 # Máy chủ web (khk-web): cùng bản và bộ tính năng với qdash (Cargo.toml của qdash, commit 1b1e819).
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "original-uri", "query", "tokio"] }
 tokio = { version = "1.54.2", default-features = false, features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
