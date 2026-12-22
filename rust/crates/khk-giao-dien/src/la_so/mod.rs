@@ -549,7 +549,7 @@ fn xuat_md(h: &mut Html, nhap: &Nhap, url: &str) {
     h.the(
         "section",
         &[
-            ("class", "wg fx-spot xuat-md"),
+            ("class", "wg xuat-md"),
             ("aria-label", "Lưu kết quả"),
             ("data-xuat", &input),
             ("data-url", url),

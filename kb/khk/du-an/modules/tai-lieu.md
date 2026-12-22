@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `0056e209e53d` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `c815ffc5a946` · State: current
 
 ## README (`README.md`)
 
@@ -107,16 +107,16 @@
 - 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
 - 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:42`)
 - 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:69`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:83`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:98`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:106`)
-- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:119`)
-- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:129`)
-- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:139`)
-- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:149`)
-- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:157`)
-- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:166`)
-- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:182`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:84`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:99`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:107`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:120`)
+- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:130`)
+- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:140`)
+- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:150`)
+- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:158`)
+- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:167`)
+- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:183`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

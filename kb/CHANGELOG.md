@@ -3,8 +3,8 @@
 One line per project per publish, newest first, each starting with the project tag:
 `[<project>/<sub>] version · date time · files · request IDs · one-line summary`.
 
-- [khk/du-an] 2026.12.22-06 · 2026-12-22 08:35 · 6 trang · kb_dong_bo · modules/so-nguon.md, modules/doi-chieu-sach.md, modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md
-- [khk/du-an] 2026.12.22-05 · 2026-12-22 08:30 · 6 trang · kb_dong_bo · modules/khk-trach-nhat.md, modules/so-nguon.md, modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-06 · 2026-12-22 08:52 · 4 trang · kb_dong_bo · modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md
+- [khk/du-an] 2026.12.22-05 · 2026-12-22 08:28 · 3 trang · kb_dong_bo · modules/web-api.md, modules/tai-lieu.md, INDEX.md
 - [khk/du-an] 2026.12.22-04 · 2026-12-22 08:25 · 3 trang · kb_dong_bo · modules/tai-lieu.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.22-03 · 2026-12-22 08:23 · 4 trang · kb_dong_bo · modules/so-nguon.md, modules/web-api.md, _sources.md, INDEX.md
 - [khk/du-an] 2026.12.22-02 · 2026-12-22 08:22 · 7 trang · kb_dong_bo · modules/so-nguon.md, modules/doi-chieu-sach.md, modules/the-tri-thuc.md, modules/web-api.md, modules/tai-lieu.md, _sources.md, INDEX.md

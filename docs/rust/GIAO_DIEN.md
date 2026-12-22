@@ -71,11 +71,12 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 - Biến màu, bo góc, bóng, khoảng cách lấy từ `mockup/d2/d2.css` (phần D cộng phần "D2" ở cuối tệp). Chế độ sáng dùng nền xám tím `#e7e5ef`, kính đục vừa, cực quang nhạt; không dùng nền gần trắng. Khoảng cách 8 đến 12 / 18 / 24 / 40 px, giữ khoảng thở giữa các mục.
 - Icon là icon nét dễ hiểu (sprite SVG như D2: lá số 12 ô, lịch có ngôi sao, tờ lịch, đồng xu, nén nhang, la bàn, sách, lưới, chữ i). Không dùng chữ Hán làm icon. Chữ Hán của mục (命, 擇, 曆, 卦, 祝, 羅) chỉ hiện ở góc ô khi rê chuột, đưa tiêu điểm hoặc giữ tay.
 - Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
-- Trời sao (`sky.js`): canvas cố định dưới cực quang; chạm vào khoảng trời trống thì Bắc Đẩu hoặc Nam Đẩu sáng rồi tắt; chỉ vẽ khung hình khi đang có hiệu ứng.
-- Vùng sáng theo con trỏ (`.fx-spot`): rất nhẹ (gradient trắng 16% ở sáng, 7% ở tối, bán kính 320 px), chỉ với chuột, tắt trên màn cảm ứng.
+- Trời sao (`sky.js`): canvas cố định dưới cực quang, có Bắc Đẩu và Nam Đẩu, đứng yên. Bấm chuột hoặc chạm không sinh vòng sáng, không làm sao và chòm sao sáng lên (anh Quân bỏ hiệu ứng này ngày 22/12/2026).
+- Không có vùng sáng theo con trỏ (anh Quân bỏ ngày 22/12/2026).
+- Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng giữ kính trong. `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
 - Lá số Tử Vi: chạm cung thì tam phương tứ chính nối như chòm sao (`.ls-lines`).
-- Giao diện Sáng, Tối, Tự động là ba nút riêng; cỡ chữ Nhỏ, Vừa, Lớn là ba nút riêng (gu anh ngày 27/11/2026). `boot.js` đặt giao diện trước khi vẽ để không nháy màu.
+- Giao diện Sáng, Tối, Tự động là ba nút riêng; cỡ chữ Nhỏ, Vừa, Lớn là ba nút riêng (gu anh ngày 27/11/2026). `boot.js` đặt giao diện trước khi vẽ để không nháy màu. Tự động theo giờ mặt trời mọc và lặn ở TP.HCM như bản cũ và qhome.cloud, không theo cài đặt của máy; trang đang mở tự đổi đúng lúc.
 - Chữ có gạch chấm mở giải nghĩa khi chạm (popover). Chữ Hán chạm để xem âm Hán Việt và nghĩa.
 - Giảm chuyển động, giảm trong suốt, tương phản cao, `forced-colors` đều có nhánh riêng.
 - Chữ trên giao diện ngắn, không lời thừa; theo `writing-style-check` và `references/style-guide-vi.md`.

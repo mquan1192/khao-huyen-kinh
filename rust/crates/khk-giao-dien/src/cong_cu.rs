@@ -249,22 +249,18 @@ fn trang_rieng(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value]) {
                     let Some(m) = tim_mon(mon, key) else { continue };
                     let href = bc.lien_ket(man.duong_dan());
                     h.the("li", &[], |h| {
-                        h.the(
-                            "a",
-                            &[("class", "wg fx-spot cc-the"), ("href", &href)],
-                            |h| {
-                                bieu_tuong(h, man.bieu_tuong());
-                                h.the("span", &[], |h| {
-                                    h.the_chu("strong", &[], s(m, "ten"));
-                                    h.the_chu(
-                                        "small",
-                                        &[("class", "mu")],
-                                        loi_thuong(s(m, "ten")).unwrap_or_else(|| s(m, "mo_ta")),
-                                    );
-                                });
-                                h.the_chu("em", &[], man.ten());
-                            },
-                        );
+                        h.the("a", &[("class", "wg cc-the"), ("href", &href)], |h| {
+                            bieu_tuong(h, man.bieu_tuong());
+                            h.the("span", &[], |h| {
+                                h.the_chu("strong", &[], s(m, "ten"));
+                                h.the_chu(
+                                    "small",
+                                    &[("class", "mu")],
+                                    loi_thuong(s(m, "ten")).unwrap_or_else(|| s(m, "mo_ta")),
+                                );
+                            });
+                            h.the_chu("em", &[], man.ten());
+                        });
                     });
                 }
             });

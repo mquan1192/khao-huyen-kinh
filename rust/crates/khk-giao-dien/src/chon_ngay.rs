@@ -462,7 +462,7 @@ fn muc<'v>(r: &'v Value, key: &str) -> Option<&'v Value> {
 }
 
 fn tom_tat_the(h: &mut Html, r: &Value, nam: i64) {
-    h.the("article", &[("class", "wg fx-spot cn-tom-the")], |h| {
+    h.the("article", &[("class", "wg cn-tom-the")], |h| {
         h.the("header", &[("class", "cn-tieu")], |h| {
             h.the_chu(
                 "h2",
@@ -600,7 +600,7 @@ fn tuc_viet(h: &mut Html, r: &Value) {
         return;
     }
     let pham = ds.iter().filter(|t| !mang(t, "flags").is_empty()).count();
-    let mut tt = vec![("class", "wg fx-spot cn-tuc")];
+    let mut tt = vec![("class", "wg cn-tuc")];
     if pham > 0 {
         tt.push(("open", "open"));
     }

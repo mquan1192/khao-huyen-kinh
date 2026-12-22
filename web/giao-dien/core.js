@@ -8,7 +8,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const dark = matchMedia("(prefers-color-scheme: dark)");
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
@@ -23,22 +22,31 @@
     return v || "";
   };
 
-  // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút ----
+  // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút. Tự động theo giờ mặt trời ở TP.HCM (boot.js) ----
+  const modeOf = (choice) => (choice === "auto" ? window.qmTroi().theme : choice);
   function setTheme(choice, ev) {
     const apply = () => {
       root.dataset.theme = choice;
-      root.dataset.mode = choice === "auto" ? (dark.matches ? "dark" : "light") : choice;
+      root.dataset.mode = modeOf(choice);
       $$("[data-set-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === choice)));
       emit("theme", root.dataset.mode);
     };
-    const after = choice === "auto" ? (dark.matches ? "dark" : "light") : choice;
+    const after = modeOf(choice);
     if (ev && root.dataset.mode !== after && document.startViewTransition && !reduce.matches) {
       root.style.setProperty("--vx", ev.clientX + "px");
       root.style.setProperty("--vy", ev.clientY + "px");
       try { document.startViewTransition({ update: apply, types: ["theme"] }); } catch (e) { apply(); }
     } else apply();
   }
-  dark.addEventListener("change", () => root.dataset.theme === "auto" && setTheme("auto"));
+  // Đổi đúng lúc mặt trời mọc hoặc lặn, và khi quay lại trang (trang nền bị trình duyệt hoãn bộ hẹn giờ).
+  let hen = 0;
+  function theoTroi() {
+    clearTimeout(hen);
+    if (root.dataset.theme === "auto" && root.dataset.mode !== modeOf("auto")) setTheme("auto");
+    hen = setTimeout(theoTroi, Math.min(Math.max(window.qmTroi().until - Date.now() + 1000, 5000), 6 * 3600 * 1000));
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) theoTroi(); });
+  addEventListener("pageshow", theoTroi);
   $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); }));
   setTheme(root.dataset.theme || "auto");
 
@@ -195,16 +203,6 @@
     }
     if (f.matches("form[data-phan]")) { e.preventDefault(); sendForm(f); }
   });
-
-  // ---- Vùng sáng theo con trỏ trên bề mặt .fx-spot: chỉ với chuột, không theo ngón tay ----
-  document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    const s = e.target.closest && e.target.closest(".fx-spot");
-    if (!s) return;
-    const r = s.getBoundingClientRect();
-    s.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-    s.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-  }, { passive: true });
 
   // ---- Hôm nay: hết canh giờ thì tải lại trang (chỉ khi trang đang được xem). Máy chủ ghi số giây còn lại
   //      (data-con) theo đồng hồ của nó; đếm bằng performance.now() nên đồng hồ máy lệch cũng không sao.
