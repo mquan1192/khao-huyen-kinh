@@ -1738,7 +1738,6 @@ Thái Ất ở {x} {n} năm thứ {n} (trị địa)	Tai Yi at {1} {2}, year {3}
 Thái Ất ở {x} {n} năm thứ {n} (trị thiên)	Tai Yi at {1} {2}, year {3} (governs heaven)	太乙は{1}{2}、第{3}年（治天）
 Thái Ất ở {x} {n} năm thứ {n} (trị nhân)	Tai Yi at {1} {2}, year {3} (governs people)	太乙は{1}{2}、第{3}年（治人）
 Thủy Kích {x}	Shi Ji at {1}	始擊は{1}
-Đại Nghĩa	Da Yi	大義
 chủ toán {n}	host count {1}	主算 {1}
 khách toán {n}	guest count {1}	客算 {1}
 Năm tính theo can chi {x}; ngày nằm giữa {x} chí và {x} thì cần xác nhận thuộc năm nào	Years are counted by the stem and branch of {1}; for a day between {2} zhi and {3}, confirm which year it belongs to	年は{1}の干支で数えます。{2}至から{3}までの日は、どの年に属するかを確かめる必要があります
@@ -2614,3 +2613,747 @@ Mùng {n} tháng {n} nhuận	Day {1} of leap month {2}	旧暦閏{2}月{1}日
 Mùng {n} tháng Giêng	Day {1} of the first lunar month	旧暦正月{1}日
 Rằm tháng Giêng	Full moon of the first month	正月十五日
 Bản dịch chưa được người hiệu đính; khi trích cho người dùng phải giữ nguyên văn Hán bên cạnh	The translation has not been proofread; when quoting it, keep the original Chinese beside it	訳文は未校訂です。引用するときは漢文の原文を添えてください
+sao Nhất Bạch	One White	一白
+sao Nhị Hắc	Two Black	二黒
+sao Tam Bích	Three Jade	三碧
+sao Tứ Lục	Four Green	四緑
+sao Ngũ Hoàng	Five Yellow	五黄
+sao Lục Bạch	Six White	六白
+sao Thất Xích	Seven Red	七赤
+sao Bát Bạch	Eight White	八白
+{x}, quyển {n}, {x}; vì {x}	{1}, volume {2}, {3}; because of {4}	『{1}』巻{2}、{3}。理由：{4}
+({x}, quyển {n}, {x} (lời chú))	({1}, volume {2}, {3} (commentary))	（『{1}』巻{2}、{3}（注））
+({x}, quyển {n}, 论七星打劫 (江志伊 án))	({1}, volume {2}, 论七星打劫 (note by 江志伊))	（『{1}』巻{2}、论七星打劫（江志伊按））
+({x}, quyển {n}, 论阴阳零正 (王則先 án))	({1}, volume {2}, 论阴阳零正 (note by 王則先))	（『{1}』巻{2}、论阴阳零正（王則先按））
+Khâm định {x}, quyển {n}, {x}	Imperial {1}, volume {2}, {3}	欽定『{1}』巻{2}、{3}
+(Suy luận từ dữ liệu hiện có.) ({x}, quyển {n}, {x}; vì {x}.)	(Inferred from the available data.) ({1}, volume {2}, {3}; because of {4}.)	（手元のデータからの推論。）（『{1}』巻{2}、{3}。理由：{4}。）
+(Suy luận từ dữ liệu hiện có.) ({x}, quyển {n}, {x} (lời chú).)	(Inferred from the available data.) ({1}, volume {2}, {3} (commentary).)	（手元のデータからの推論。）（『{1}』巻{2}、{3}（注）。）
+Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng.	Inferred from the available data: the book speaks of millstones and animal pens.	手元のデータからの推論：書物は石臼と家畜小屋について述べています。
+(Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng.) ({x}, quyển {n}, {x}; vì {x}.)	(Inferred from the available data: the book speaks of millstones and animal pens.) ({1}, volume {2}, {3}; because of {4}.)	（手元のデータからの推論：書物は石臼と家畜小屋について述べています。）（『{1}』巻{2}、{3}。理由：{4}。）
+Suy luận từ dữ liệu hiện có: sách nói đá lớn.	Inferred from the available data: the book speaks of a large stone.	手元のデータからの推論：書物は大きな石について述べています。
+(Suy luận từ dữ liệu hiện có: sách nói đá lớn.) ({x}, quyển {n}, {x}; vì {x}.)	(Inferred from the available data: the book speaks of a large stone.) ({1}, volume {2}, {3}; because of {4}.)	（手元のデータからの推論：書物は大きな石について述べています。）（『{1}』巻{2}、{3}。理由：{4}。）
+(是故飞星与零正相得，其力愈雄厚，反之而与零正相背，纵得旺山旺向，而无形中究不免减色耳。; quyển {n}, 论阴阳零正 (王則先 án).)	(是故飞星与零正相得，其力愈雄厚，反之而与零正相背，纵得旺山旺向，而无形中究不免减色耳。; volume {1}, 论阴阳零正 (note by 王則先).)	（是故飞星与零正相得，其力愈雄厚，反之而与零正相背，纵得旺山旺向，而无形中究不免减色耳。巻{1}、论阴阳零正（王則先按）。）
+(若一局而得一四七、二五八、三六九之三般卦，使三元九运之气皆通，其贞吉当与全局合十等。; quyển {n}, 论七星打劫 (江志伊 án).)	(若一局而得一四七、二五八、三六九之三般卦，使三元九运之气皆通，其贞吉当与全局合十等。; volume {1}, 论七星打劫 (note by 江志伊).)	（若一局而得一四七、二五八、三六九之三般卦，使三元九运之气皆通，其贞吉当与全局合十等。巻{1}、论七星打劫（江志伊按）。）
+thế đất quanh nhà	the land around the house	家の周りの地形
+hình thế trong nhà	the layout inside the house	家の中の形
+hai người khác nhóm	the two people being in different groups	二人の組が違うこと
+cửa hoặc chỗ ở rơi vào sao xấu	the door or living place falling on a bad star	戸口または居所が凶星に当たること
+bếp ở phương sao tốt	the kitchen being in a good-star direction	台所が吉星の方位にあること
+Vì: {x}	Because of: {1}	理由：{1}
+Hay dùng khi: {x}	Often used for: {1}	よく使う場合：{1}
+Phi tinh ({x}, theo {x})	Flying stars ({1}, after {2})	飛星（{1}、『{2}』による）
+Bồi bổ thế đất theo sách	Improving the land, by the book	書物による地形の補い方
+Nếu lấy ban công làm hướng	If the balcony is taken as the facing	バルコニーを向とする場合
+Nếu lấy cửa căn hộ làm hướng	If the apartment door is taken as the facing	住戸の玄関を向とする場合
+Tục lệ dân gian (tục lệ, chưa có sách)	Folk customs (custom, no book found yet)	民間の習わし（習俗、典拠の書物は未確認）
+Ban công ở {x}: {x}	Balcony in the {1}: {2}	バルコニーは{1}：{2}
+Bàn sao hợp với linh thần, chính thần	The star chart agrees with the indirect and direct spirits	星盤が零神、正神に合う
+Bình phong, kệ hoặc rèm chắn lối thẳng (屏風): Cửa chính nhìn thẳng ra cửa sau, cửa sổ hay ban công thì đặt bình phong, kệ, tủ hoặc treo rèm ở giữa để lối đi không chạy thẳng một đường	A screen, shelf or curtain to break a straight line (屏風): when the main door looks straight at the back door, a window or the balcony, place a screen, shelf or cabinet or hang a curtain between them so the path does not run in one straight line	まっすぐな通り道をさえぎる衝立、棚、カーテン（屏風）：玄関から裏口、窓、バルコニーがまっすぐ見通せる場合、間に衝立、棚、箪笥を置くかカーテンを掛け、通り道が一直線にならないようにする
+Bếp ở {x}: {x}	Kitchen in the {1}: {2}	台所は{1}：{2}
+Chọn phòng ở theo phương tốt của mình	Choosing a room by your own good directions	自分の吉方で部屋を選ぶ
+Chồng nhóm Tây tứ, vợ nhóm Đông tứ	Husband in the West group, wife in the East group	夫は西四命、妻は東四命
+Chồng nhóm Đông tứ, vợ nhóm Tây tứ	Husband in the East group, wife in the West group	夫は東四命、妻は西四命
+Dời bếp sang phương xấu	Moving the kitchen to a bad direction	台所を凶方へ移す
+Kiêm được, sai âm dương, ra khỏi quái	Allowed lean, yin-yang mismatch, out of the trigram	兼向できる、陰陽の差錯、出卦
+Kỵ thượng sơn hạ thủy	Avoid shang shan xia shui	上山下水を忌む
+Lấp ao sau nhà	Filling in the pond behind the house	家の後ろの池を埋める
+Nhà mặt {x}	House facing {1}	{1}向きの家
+Nhà xây hình chữ Đinh (丁, hình chữ T)	House built in the shape of 丁 (a T)	丁の字形（T字形）の家
+Năm Ngũ Hoàng tới phía sau nhà thì kỵ xây sửa	Avoid building or repair in a year when Five Yellow comes behind the house	五黄が家の後ろに来る年は建築、修繕を忌む
+Nước ở đâu, đất cao ở đâu	Where the water is, where the high ground is	水はどこ、高い土地はどこ
+Phòng ngủ (người thứ hai) ở {x}: {x}	Bedroom (second person) in the {1}: {2}	寝室（二人目）は{1}：{2}
+Phòng ngủ ở {x}: {x}	Bedroom in the {1}: {2}	寝室は{1}：{2}
+Phòng ngủ {x}	Bedroom {1}	寝室 {1}
+Phương {x} của năm	Direction of {1} for the year	その年の{1}の方位
+Sao cùng nguyên có nước cũng được	Water with a star of the same cycle is also fine	同じ元の星に水があってもよい
+Thành môn dùng được hay không	Whether the castle gate can be used	城門が使えるかどうか
+Tháng Ngũ Hoàng vào giữa	Month when Five Yellow enters the center	五黄が中宮に入る月
+Thêm lan can, hàng rào	Adding a railing or fence	手すりや柵を加える
+Thế quái khi kiêm hướng	Substitute trigram for a leaning facing	兼向のときの替卦
+Toàn cục hợp tam ban	The whole chart forms San Ban	全局が三般に合う
+Toàn cục hợp thập	The whole chart sums to ten	全局合十
+Vật trấn: {x}	Talisman: {1}	鎮物：{1}
+Đặt đá Thạch Cảm Đương nơi đường đâm vào nhà	Placing a Shi Gan Dang stone where a road runs at the house	道が家に突き当たる所に石敢當を置く
+Đặt đá chữ Càn Nguyên khi nóc nhà bên cạnh chĩa vào	Placing a stone with the words Qian Yuan when a neighboring roof points at the house	隣家の棟が向かってくるとき、乾元の字の石を置く
+Đặt đá chữ Ngọc Thanh khi đền chùa đâm vào	Placing a stone with the words Yu Qing when a temple points at the house	寺社が突き当たるとき、玉清の字の石を置く
+Đang tính theo ban công: coi ban công là chỗ đón nắng gió thay cho cửa	Calculated by the balcony: the balcony is taken as the place that receives light and air instead of the door	バルコニーで計算中：戸口の代わりに、光と風を受ける所をバルコニーとみなします
+Đả kiếp kém đáo sơn đáo hướng	Raid is weaker than dao shan dao xiang	打劫は到山到向に劣る
+Đặt đá lớn chắn đường đâm vào cửa	Placing a large stone against a road that runs at the door	戸口に突き当たる道を大石でさえぎる
+Ao mới đào trước cửa thì sách chỉ dặn đừng đào, không nói cách sửa	For a newly dug pond before the door, the book only says not to dig it and gives no remedy	戸口の前に新しく掘る池について、書物は掘るなと言うだけで直し方は述べていません
+Ao phía sau nhà thì nhanh lấy đất lấp lại, để về sau khỏi chịu tai họa	Fill a pond behind the house with earth quickly, to avoid later misfortune	家の後ろの池は早く土で埋め、後の災いを避ける
+Ban công ở {x}, rơi vào sao	Balcony in the {1}, falling on the star	バルコニーは{1}、当たる星は
+Ban công ở {x}, sao {x} của chủ nhà	Balcony in the {1}, the owner's star {2}	バルコニーは{1}、主人の星は{2}
+Cửa căn hộ ở {x}, rơi vào sao	Apartment door in the {1}, falling on the star	住戸の玄関は{1}、当たる星は
+Cửa căn hộ ở {x}, sao {x} của chủ nhà	Apartment door in the {1}, the owner's star {2}	住戸の玄関は{1}、主人の星は{2}
+Bàn hướng có số {n} ở giữa, nên tới vận {n}, tức khoảng năm {n} (sau {n} năm tính từ đầu vận xây), sách nói nhà nhập tù, khí suy	The facing board has {1} at the center, so in period {2}, around {3} ({4} years after the start of the building period), the book says the house is imprisoned and its qi declines	向盤の中宮は{1}なので、第{2}運、およそ{3}年（建築時の運の初めから{4}年後）に、書物は家が入囚し気が衰えるとします
+Bàn hướng có số {n} vào giữa và đi thuận, nên ô nào cũng gặp lại đúng số của mình	The facing board has {1} at the center moving forward, so every square meets its own number	向盤は{1}が中宮に入って順行するので、どの宮も自分の数に再び会います
+Bàn sơn có số {n} vào giữa và đi thuận, nên ô nào cũng gặp lại đúng số của mình	The mountain board has {1} at the center moving forward, so every square meets its own number	山盤は{1}が中宮に入って順行するので、どの宮も自分の数に再び会います
+Bàn hướng có số {n} ở giữa; sách nói số {n} vào giữa thì không nhập tù	The facing board has {1} at the center; the book says that with {2} at the center there is no imprisonment	向盤の中宮は{1}。書物は{2}が中宮に入れば入囚しないとします
+Bàn hướng đổi số vào giữa	The facing board changes its center number	向盤は中宮の数を替える
+Bàn sơn đổi số vào giữa	The mountain board changes its center number	山盤は中宮の数を替える
+Bàn sơn và hướng đổi số vào giữa	The mountain and facing boards change their center numbers	山盤と向盤は中宮の数を替える
+Bảng kiểm ghi "sát chùa, miếu"; câu sách này nói đền chùa đâm thẳng vào nhà, hẹp hơn	The checklist says "next to a temple or shrine"; this sentence of the book speaks of a temple pointing straight at the house, which is narrower	チェック表は「寺社に隣接」とします。この書物の文は寺社がまっすぐ家に突き当たる場合で、より狭い意味です
+{x} (sau lưng): {n}	{1} (behind): {2}	{1}（背後）：{2}
+{x} (trước mặt): {n}	{1} (in front): {2}	{1}（正面）：{2}
+{x}: sơn {n}, hướng {n}, vận {n}	{1}: mountain {2}, facing {3}, period {4}	{1}：山{2}、向{3}、運{4}
+{x}: sơn {n}, hướng {n}, vận {n}, hợp nước	{1}: mountain {2}, facing {3}, period {4}, suits water	{1}：山{2}、向{3}、運{4}、水に合う
+{x}: sơn {n}, hướng {n}, vận {n}, hợp đất cao	{1}: mountain {2}, facing {3}, period {4}, suits high ground	{1}：山{2}、向{3}、運{4}、高い土地に合う
+{x}: sơn {n}, hướng {n}, vận {n}, hợp nước, hợp đất cao	{1}: mountain {2}, facing {3}, period {4}, suits water, suits high ground	{1}：山{2}、向{3}、運{4}、水に合う、高い土地に合う
+Sau lưng	Behind	背後
+Trước mặt	In front	正面
+giữa nhà	center of the house	家の中央
+Bếp {x}	Kitchen {1}	台所 {1}
+Cửa {x}	Door {1}	戸口 {1}
+Phía {x}	{1} side	{1}側
+Bếp ở phương sao xấu, đúng lời sách dặn	The kitchen is in a bad-star direction, as the book advises	台所は凶星の方位にあり、書物の教えどおりです
+Chung cư, đang tính theo ban công (cách hiểu cho nhà ngày nay, sách không nói về chung cư)	Apartment, calculated by the balcony (a reading for houses today; the book does not speak of apartments)	集合住宅、バルコニーで計算中（今の家への当てはめで、書物は集合住宅について述べていません）
+Chung cư, đang tính theo cửa căn hộ (cách hiểu cho nhà ngày nay, sách không nói về chung cư)	Apartment, calculated by the apartment door (a reading for houses today; the book does not speak of apartments)	集合住宅、住戸の玄関で計算中（今の家への当てはめで、書物は集合住宅について述べていません）
+{x} (khác nhóm)	{1} (different group)	{1}（別の組）
+{x} (cùng nhóm)	{1} (same group)	{1}（同じ組）
+Chỉ dùng khi đúng là bị đâm thẳng	Use only when something really points straight at the house	実際にまっすぐ突き当たる場合だけに用います
+Chỉ để đối chiếu, không tính vào số điều hợp, kỵ	For comparison only, not counted among the matches and conflicts	参照用で、合う点、忌む点の数には入れません
+Chọn tháng để xem phía nào nên tránh động thổ	Choose a month to see which side to avoid for groundbreaking	月を選ぶと、土を動かすのを避ける方位が分かります
+Các phía {x} (sao {n}) có sao của vận sau trong cùng nguyên; có nước ở đây sách nói cũng hợp	The {1} side (star {2}) has a star of a later period in the same cycle; the book says water here also suits	{1}側（星{2}）には同じ元の後の運の星があります。ここに水があっても合うと書物は述べます
+Các phía {x} (sao {n}), {x} (sao {n}) có sao của vận sau trong cùng nguyên; có nước ở đây sách nói cũng hợp	The {1} (star {2}) and {3} (star {4}) sides have stars of later periods in the same cycle; the book says water here also suits	{1}側（星{2}）、{3}側（星{4}）には同じ元の後の運の星があります。ここに水があっても合うと書物は述べます
+Các sách trước không nói rõ cách lập bàn, nên KHK không đếm được đa số sách	Earlier books do not explain clearly how to set up the board, so KHK cannot count a majority	以前の書物は盤の立て方を明記していないため、KHKは多数の説を数えられません
+Cách đọc bàn	How to read the board	盤の読み方
+Có cửa hoặc nước ở phương đối diện thì sách nói có thể không tù	With a door or water on the opposite side, the book says it may not be imprisoned	向かいの方位に戸口や水があれば、囚われないこともあると書物は述べます
+Có nước hay nhà cao thật ở phía đó mới tính	It counts only if there really is water or a tall building on that side	その側に実際に水や高い建物がある場合だけ数えます
+Cả hai {x} đều nằm sau lưng nhà; sao của bàn hướng lẽ ra ở trước mặt	Both {1} stars lie behind the house; the one of the facing board should be in front	二つの{1}がどちらも家の背後にあります。向盤の星は本来正面にあるべきです
+Cả hai {x} đều nằm trước mặt nhà; sao của bàn sơn lẽ ra ở sau lưng	Both {1} stars lie in front of the house; the one of the mountain board should be behind	二つの{1}がどちらも家の正面にあります。山盤の星は本来背後にあるべきです
+Cục này cũng phạm phản ngâm, phục ngâm như sách ghi	This chart also falls under reversal and repetition as the book records	この局は書物の記す反吟、伏吟も犯します
+Giữa trục {x}	In the middle of the {1} axis	{1}の軸の中央
+Nam Bắc	north-south	南北
+Đông Tây	east-west	東西
+Hai {x} cùng tới trước mặt, nhóm {x}, {x}, {x} hợp thành bộ ba: sách gọi là đả kiếp giả, tốt hay không còn tùy thế đất phía {x}	Both {1} stars come to the front and {2}, {3}, {4} form a set of three: the book calls this a false raid; whether it is good depends on the land to the {5}	二つの{1}がともに正面に来て、{2}、{3}、{4}が三つ組になります。書物は仮の打劫と呼び、良いかどうかは{5}側の地形によります
+Hai {x} cùng tới trước mặt, nhóm {x}, {x}, {x} hợp thành bộ ba: sách gọi là đả kiếp thật	Both {1} stars come to the front and {2}, {3}, {4} form a set of three: the book calls this a true raid	二つの{1}がともに正面に来て、{2}、{3}、{4}が三つ組になります。書物は真の打劫と呼びます
+Hai số nhỏ	The two small numbers	小さい二つの数
+Số to giữa ô	The large number in the middle of the square	マスの中央の大きい数
+Hướng (ban công)	Facing (balcony)	向（バルコニー）
+Hướng lệch {n}° khỏi giữa sơn, nên dùng sao thế	The facing is {1}° off the middle of the mountain, so substitute stars are used	向が山の中心から{1}°ずれているため、替星を用います
+Hướng lệch {n}° khỏi giữa sơn, nên xét sao thế; ở nhà này sao thế trùng số cũ, bàn không đổi	The facing is {1}° off the middle of the mountain, so substitute stars are considered; for this house they equal the old numbers and the board does not change	向が山の中心から{1}°ずれているため替星を調べます。この家では替星が元の数と同じで、盤は変わりません
+Hướng lệch sang sơn {x} khác quái	The facing leans to mountain {1}, in another trigram	向が別の卦の{1}山へ寄っています
+Hướng lệch sang sơn {x} khác âm dương	The facing leans to mountain {1}, of the other polarity	向が陰陽の異なる{1}山へ寄っています
+Hướng lệch sang sơn {x} cùng âm dương	The facing leans to mountain {1}, of the same polarity	向が同じ陰陽の{1}山へ寄っています
+Hướng đo như ở bước {n}	Facing measured as in step {1}	向は手順{1}と同じく測る
+Hợp nước	Suits water	水に合う
+Hợp đất cao	Suits high ground	高い土地に合う
+KHK chỉ kể điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu	KHK only reports what the book says; it adds no score and does not conclude whether the house is good or bad	KHKは書物の内容を伝えるだけで、点数をつけず、家の良し悪しも結論しません
+Lệch khỏi giữa sơn từ {n} độ thì dùng sao thế (phần phụ của 申聽禪 trong sách; Thẩm thị nói lệch ba bốn phân)	From {1} degrees off the middle of the mountain, substitute stars are used (appendix by 申聽禪 in the book; Shen says three or four fen off)	山の中心から{1}度以上ずれると替星を用います（書中の申聽禪の付録による。沈氏は三、四分のずれと述べる）
+Mỗi ô ghi: sơn tinh, hướng tinh, vận bàn	Each square shows: mountain star, facing star, period board	各マス：山星、向星、運盤
+Người thứ hai {n}	Second person {1}	二人目 {1}
+Người thứ hai: sinh năm {n}	Second person: born in {1}	二人目：{1}年生まれ
+Nhà có đền, miếu, chùa, quán đâm thẳng vào thì sách xếp vào rất xấu; dùng một tảng đá lớn viết son hai chữ "Ngọc Thanh" (玉清), đặt đối diện	The book ranks a house with a temple or shrine pointing straight at it as very bad; use a large stone with the two words "Yu Qing" (玉清) in cinnabar, placed opposite	寺や社がまっすぐ突き当たる家を書物は大凶とします。大石に朱で「玉清」の二字を書き、向かいに置きます
+Nhà gần sông, ao, hồ bơi: làm lan can, rào chắn cho trẻ nhỏ	House near a river, pond or pool: put up railings or fences for small children	川、池、プールに近い家：幼い子のために手すりや柵を設ける
+Nhà lưng bắc mặt nam là tốt nhất; lưng nam mặt bắc là tốt; lưng tây mặt đông cũng tốt	Back north and front south is best; back south and front north is good; back west and front east is also good	北を背に南に面する家が最も良く、南を背に北に面する家は良く、西を背に東に面する家も良い
+Nhà lưng bắc mặt nam, cửa {x} là tốt nhất	Back north and front south, a {1} door is best	北を背に南に面する家は{1}の戸口が最も良い
+Nhà lưng nam mặt bắc, cửa {x} là tốt	Back south and front north, a {1} door is good	南を背に北に面する家は{1}の戸口が良い
+Nhà lưng tây mặt đông, cửa {x} cũng tốt	Back west and front east, a {1} door is also good	西を背に東に面する家は{1}の戸口も良い
+Nhà lưng bắc mặt nam, cửa ở phương {x} (sơn {x}) là tốt nhất	Back north and front south, a door in the {1} (mountain {2}) is best	北を背に南に面する家は{1}（{2}山）の戸口が最も良い
+Nhà lưng nam mặt bắc, cửa ở phương {x} (sơn {x}) là tốt	Back south and front north, a door in the {1} (mountain {2}) is good	南を背に北に面する家は{1}（{2}山）の戸口が良い
+Nhà lưng tây mặt đông, cửa ở phương {x} (sơn {x}) cũng tốt	Back west and front east, a door in the {1} (mountain {2}) is also good	西を背に東に面する家は{1}（{2}山）の戸口も良い
+Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên {n})	Toilets and storerooms are also placed in bad directions, following the sentence 凶星宜碾磨豬圈之類 (chapter {1})	便所や物置も、凶星宜碾磨豬圈之類の句（第{1}篇）により凶方に置きます
+Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà	House at a T-junction with a road running at it: place planters or a stone edge, or offset the door so the path does not lead straight in	三叉路で道が突き当たる家：植木鉢や石の縁を置くか、戸口をずらして道がまっすぐ家に入らないようにする
+Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần bố trí	The owner's bedroom goes in that person's good-star direction; spouses of different groups follow the room division in the layout section	主人の寝室はその人の吉星の方位に置きます。夫婦の組が違うときは、配置の部の間取りの分け方に従います
+Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào	The book does not say where to place the stone; it is read as the side being pointed at	書物は石を置く場所を述べていません。向かってこられる側と解します
+Sách nói ao sau nhà (trước có ao, sau có ao)	The book speaks of a pond behind the house (pond in front, pond behind)	書物は家の後ろの池（前にも後ろにも池）について述べます
+Sách đặt đá ở chỗ đường đâm tới	The book places the stone where the road runs at the house	書物は道が突き当たる所に石を置きます
+Nóc, góc mái nhà hàng xóm chĩa vào nhà mình thì dùng một tảng đá lớn viết hai chữ "Càn Nguyên" (乾元)	When a neighbor's ridge or roof corner points at your house, use a large stone with the two words "Qian Yuan" (乾元)	隣家の棟や屋根の角が自宅に向かうとき、大石に「乾元」の二字を書いて用います
+Năm {n} Ngũ Hoàng bay tới {x}, không phải phía sau lưng nhà này	In {1} Five Yellow flies to the {2}, which is not behind this house	{1}年は五黄が{2}に飛び、この家の背後ではありません
+Năm {n} Ngũ Hoàng bay tới {x}, không phải phía sau lưng nhà này (nhưng là phía trước mặt)	In {1} Five Yellow flies to the {2}, which is not behind this house (but is in front)	{1}年は五黄が{2}に飛び、この家の背後ではありません（ただし正面です）
+Năm {n} Ngũ Hoàng ở ô giữa, không tới phía sau lưng nhà này	In {1} Five Yellow stays in the center and does not come behind this house	{1}年は五黄が中宮にあり、この家の背後には来ません
+Năm {n} là năm {x}, {x} ở phương {x}	{1} is a {2} year, {3} is in the {4}	{1}年は{2}年、{3}は{4}にあります
+Năm {n} là năm {x}, {x} ở phương {x}, là phía sau lưng nhà này	{1} is a {2} year, {3} is in the {4}, behind this house	{1}年は{2}年、{3}は{4}、この家の背後にあります
+Năm {n} là năm {x}, {x} ở phương {x}, là phía trước mặt nhà này	{1} is a {2} year, {3} is in the {4}, in front of this house	{1}年は{2}年、{3}は{4}、この家の正面にあります
+Năm {n} thuộc Thượng nguyên ({n}–{n}), vận {n} {x} ({n}–{n})	{1} is in the Upper cycle ({2}–{3}), period {4} {5} ({6}–{7})	{1}年は上元（{2}～{3}）、第{4}運{5}（{6}～{7}）
+Năm {n} thuộc Trung nguyên ({n}–{n}), vận {n} {x} ({n}–{n})	{1} is in the Middle cycle ({2}–{3}), period {4} {5} ({6}–{7})	{1}年は中元（{2}～{3}）、第{4}運{5}（{6}～{7}）
+Năm {n} thuộc Hạ nguyên ({n}–{n}), vận {n} {x} ({n}–{n})	{1} is in the Lower cycle ({2}–{3}), period {4} {5} ({6}–{7})	{1}年は下元（{2}～{3}）、第{4}運{5}（{6}～{7}）
+Năm {n} {x} vào giữa, Ngũ Hoàng bay tới {x}, đúng phía sau lưng nhà này	In {1} {2} enters the center and Five Yellow flies to the {3}, right behind this house	{1}年は{2}が中宮に入り、五黄は{3}、ちょうどこの家の背後に飛びます
+Nước ở phía khác thì xem số bàn hướng của phía đó trong bảng: sách nói sao vượng bàn hướng phải tới chỗ có nước (quyển {n}, 水里排龙要当元得令之星，排到三叉水口)	For water on another side, see the facing number of that side in the table: the book says the strong facing star must reach the place with water (volume {1}, 水里排龙要当元得令之星，排到三叉水口)	別の側に水がある場合は、表でその側の向盤の数を見ます。書物は向盤の旺星が水のある所に来るべきとします（巻{1}、水里排龙要当元得令之星，排到三叉水口）
+Phi tinh chín cung	Flying stars of the nine palaces	九宮の飛星
+Phép tính khớp bảng lập sẵn {n} dòng của chính sách	The calculation matches the book's own table of {1} rows	計算は書物自身の{1}行の表と一致します
+Riêng nhà lưng đông mặt tây thì không nên ở vì khó mở cửa lớn; nếu ngăn lại và mở cửa trong để tính riêng thì vẫn ở được	Only a house with back east and front west should not be lived in, since a main door is hard to open there; if it is partitioned with an inner door and counted separately, it can still be lived in	東を背に西に面する家だけは大門を開きにくいので住むべきではありません。仕切って内の戸を開き、別に数えるなら住めます
+Riêng nhà lưng đông mặt tây thì không nên ở	Only a house with back east and front west should not be lived in	東を背に西に面する家だけは住むべきではありません
+{x} (sao mạnh của vận {n}) của bàn sơn nằm sau lưng nhà, của bàn hướng nằm trước mặt nhà, đúng chỗ	{1} (the strong star of period {2}) of the mountain board is behind the house and that of the facing board in front, both in place	{1}（第{2}運の旺星）は、山盤では家の背後、向盤では正面にあり、正しい位置です
+{x} của bàn sơn chạy ra trước mặt nhà, của bàn hướng chạy ra sau lưng: đổi chỗ cho nhau	{1} of the mountain board goes to the front of the house and that of the facing board to the back: they have changed places	{1}は、山盤では家の正面へ、向盤では背後へ回り、入れ替わっています
+{x} của bàn sơn ở phía {x}, phía này hợp đất cao, nhà đặc	{1} of the mountain board is in the {2}; this side suits high ground and solid buildings	山盤の{1}は{2}側にあり、この側は高い土地や詰まった建物に合います
+{x} của bàn sơn nằm ở ô giữa, không có phương để dựa đất cao	{1} of the mountain board is in the center and has no direction for high ground	山盤の{1}は中宮にあり、高い土地に寄る方位がありません
+Sao tháng năm {n}	Monthly stars of {1}	{1}年の月の星
+Suy luận từ dữ liệu hiện có: sách không nói về chung cư, cũng không nói về năm dọn vào	Inferred from the available data: the book speaks neither of apartments nor of the year of moving in	手元のデータからの推論：書物は集合住宅にも入居の年にも触れていません
+Sách chốt: vợ chồng khác cung mệnh thì lấy người chồng làm chính	The book settles it: when the spouses' life trigrams differ, the husband's comes first	書物の結論：夫婦の命卦が違えば夫を主とします
+Sách dẫn câu 山管人丁水管財: sơn lo người, nước lo của	The book quotes 山管人丁水管財: the mountain governs people, water governs wealth	書物は山管人丁水管財の句を引きます：山は人を、水は財を司る
+Sách dặn bếp đặt ở phương sao xấu để đè cái xấu; đây là phương sao tốt	The book says to put the kitchen in a bad-star direction to press down the bad; this is a good-star direction	書物は台所を凶星の方位に置いて凶を押さえよとします。ここは吉星の方位です
+Sách dặn năm như vậy kỵ xây, sửa	The book says to avoid building and repair in such a year	書物はそのような年の建築、修繕を忌むとします
+Sách dặn xây sửa không phạm phương {x}	The book says building and repair must not disturb the direction of {1}	書物は建築、修繕で{1}の方位を犯すなとします
+Sách ghi là phạm hạ thủy (犯下水)	The book records this as offending xia shui (犯下水)	書物はこれを犯下水と記します
+Sách ghi là phạm thượng sơn (犯上山)	The book records this as offending shang shan (犯上山)	書物はこれを犯上山と記します
+Sách giải: lửa khói có hại, nên dùng nó để đè phương xấu	The book explains: fire and smoke are harmful, so they are used to press down the bad direction	書物の説明：火と煙は害があるので、それで凶方を押さえます
+Sách gọi là phục ngâm, họa nặng hơn thượng sơn hạ thủy	The book calls this repetition (fu yin), a heavier misfortune than shang shan xia shui	書物は伏吟と呼び、上山下水より禍が重いとします
+Sách gọi là ra khỏi quái (出卦) và dặn nên tránh	The book calls this leaving the trigram (出卦) and says to avoid it	書物は出卦と呼び、避けるよう述べます
+Sách gọi là sai âm dương (差錯) và dặn nên tránh	The book calls this a yin-yang mismatch (差錯) and says to avoid it	書物は陰陽の差錯と呼び、避けるよう述べます
+Sách gọi là thượng sơn hạ thủy, cách đặt hướng kỵ nhất	The book calls this shang shan xia shui, the facing to avoid most	書物は上山下水と呼び、最も忌む向とします
+Sách gọi là toàn cục hợp tam ban, ngang với hợp thập	The book calls this a whole chart in San Ban, equal to summing to ten	書物は全局が三般に合うと呼び、合十に並ぶとします
+Sách gọi là toàn cục hợp thập, vận nào cũng tốt	The book calls this a whole chart summing to ten, good in every period	書物は全局合十と呼び、どの運でも良いとします
+Sách gọi là đáo sơn đáo hướng, cách đặt hướng tốt	The book calls this dao shan dao xiang, a good facing	書物は到山到向と呼び、良い向とします
+Sách không nói về chung cư; đây là cách hiểu cho nhà ngày nay	The book does not speak of apartments; this is a reading for houses today	書物は集合住宅について述べていません。これは今の家への当てはめです
+Sách lấy cung người chồng làm chính, và chỉ cách chia gian cho vợ ở bước {n}	The book takes the husband's trigram as the main one and shows how to assign the wife's room in step {1}	書物は夫の卦を主とし、妻の部屋の分け方を手順{1}で示します
+Sách muốn sao này của bàn sơn ở sau lưng nhà, của bàn hướng ở trước mặt nhà	The book wants this star behind the house on the mountain board and in front on the facing board	書物はこの星が、山盤では家の背後、向盤では正面にあることを求めます
+Sách nói bàn sao hợp với linh thần, chính thần thì sức càng mạnh	The book says a star chart that agrees with the indirect and direct spirits is stronger	書物は、星盤が零神、正神に合えば力がさらに強いとします
+Sách nói câu này ở hình tre rủ bên mép nước, trẻ nhỏ dễ ngã xuống nước	The book says this of the picture of bamboo hanging over the water's edge, where small children may fall in	書物は、水際に竹が垂れる図でこれを述べます。幼い子が水に落ちやすいためです
+Sách nói phương này có nước sáng hoặc chỗ trống đón khí thì mới tính, và chỉ tốt trong vận xây	The book counts this direction only if there is visible water or open space to receive qi, and it is good only in the building period	書物は、この方位に明るい水や気を受ける空き地がある場合だけ数え、建築時の運の間だけ良いとします
+Sách nói đả kiếp chỉ là cách dùng khi khó tìm đất, sức kém cách đáo sơn đáo hướng	The book says raid is only for when land is hard to find and is weaker than dao shan dao xiang	書物は、打劫は土地が見つかりにくいときの方法にすぎず、到山到向より力が劣るとします
+Số {n} sáng lên	The number {1} is highlighted	数{1}が光ります
+Số ở ô sau lưng nhà và ô trước mặt nhà lại đặt vào giữa, mỗi số lập một bàn: bên trái là sơn tinh, bên phải là hướng tinh	The numbers in the squares behind and in front of the house are placed in the center again, each making a board: mountain stars on the left, facing stars on the right	家の背後と正面のマスの数をそれぞれ中宮に置き直し、盤を一つずつ立てます。左が山星、右が向星です
+Theo {x} (沈氏玄空學), một sách, một phái	After {1} (沈氏玄空學), one book, one school	『{1}』（沈氏玄空學）による。一つの書物、一つの流派
+Thành môn chính: sách nêu ví dụ cho bốn hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ	Main castle gate: the book gives examples for the four cardinal facings; for the four corner facings KHK applies the same He Tu number rule	正城門：書物は四正の向の例を挙げます。四隅の向は、KHKが同じ河図の数の合わせ方で判断します
+Thành môn tính theo vận lúc xây và sơn cùng nguyên với hướng nhà	The castle gate is counted by the building period and the mountain of the same cycle as the facing	城門は建築時の運と、家の向と同じ元の山で数えます
+Thành môn ở phương {x} (sơn {x}): vận {n} dùng được	Castle gate in the {1} (mountain {2}): usable in period {3}	城門は{1}（{2}山）：第{3}運で使えます
+Thành môn ở phương {x} (sơn {x}), thành môn chính: vận {n} dùng được	Castle gate in the {1} (mountain {2}), main gate: usable in period {3}	城門は{1}（{2}山）、正城門：第{3}運で使えます
+Thành môn ở phương {x} (sơn {x}): vận {n} không dùng được, vì số {n} của vận bàn ứng sơn {x} thuộc dương	Castle gate in the {1} (mountain {2}): not usable in period {3}, because number {4} of the period board corresponds to mountain {5}, which is yang	城門は{1}（{2}山）：第{3}運では使えません。運盤の数{4}が陽の{5}山に応じるためです
+Thành môn ở phương {x} (sơn {x}), thành môn chính: vận {n} không dùng được, vì số {n} của vận bàn ứng sơn {x} thuộc dương	Castle gate in the {1} (mountain {2}), main gate: not usable in period {3}, because number {4} of the period board corresponds to mountain {5}, which is yang	城門は{1}（{2}山）、正城門：第{3}運では使えません。運盤の数{4}が陽の{5}山に応じるためです
+Thành môn, linh thần chỉ có nghĩa khi phương đó thật sự có nước hoặc chỗ trống; KHK không nhìn được quanh nhà, người xem tự đối chiếu	The castle gate and indirect spirit matter only when that direction really has water or open space; KHK cannot see around the house, so check it yourself	城門と零神は、その方位に実際に水や空き地がある場合だけ意味を持ちます。KHKは家の周りを見られないので、ご自身で確かめてください
+Tháng {n} ({n} đến {n}): {x} vào giữa, Ngũ Hoàng ở phía {x}	Month {1} ({2} to {3}): {4} enters the center, Five Yellow is in the {5}	{1}月（{2}～{3}）：{4}が中宮に入り、五黄は{5}側
+Tháng {n} ({n} đến {n}): Ngũ Hoàng vào giữa, cả tháng không nên động thổ	Month {1} ({2} to {3}): Five Yellow enters the center; avoid groundbreaking all month	{1}月（{2}～{3}）：五黄が中宮に入り、月を通して土を動かすのは避ける
+Tháng {n} (từ {n}) Ngũ Hoàng vào giữa: sách dặn cả tháng tám phương đều không nên động thổ, xây sửa	Month {1} (from {2}) Five Yellow enters the center: the book says to avoid groundbreaking and repair in all eight directions for the whole month	{1}月（{2}から）五黄が中宮に入る：書物は、月を通して八方とも土を動かしたり修繕したりするのを避けよとします
+Tháng {n} (từ {n}) {x} vào giữa, Ngũ Hoàng tháng bay tới phía {x}, đúng sau lưng nhà: tránh động thổ phía này trong tháng	Month {1} (from {2}) {3} enters the center and the monthly Five Yellow flies to the {4}, right behind the house: avoid groundbreaking on this side during the month	{1}月（{2}から）{3}が中宮に入り、月の五黄は{4}側、ちょうど家の背後に飛びます。この月はこの側で土を動かすのを避けます
+Tháng {n} (từ {n}) {x} vào giữa, Ngũ Hoàng tháng bay tới phía {x}; tránh động thổ phía này trong tháng	Month {1} (from {2}) {3} enters the center and the monthly Five Yellow flies to the {4}; avoid groundbreaking on this side during the month	{1}月（{2}から）{3}が中宮に入り、月の五黄は{4}側に飛びます。この月はこの側で土を動かすのを避けます
+Tháng {n} bắt đầu từ {x} (khoảng {n})	Month {1} starts at {2} (around {3})	{1}月は{2}（{3}ごろ）から始まります
+Thêm lan can, hàng rào thì còn phòng được	Adding a railing or fence still guards against it	手すりや柵を加えれば防げます
+Tính theo vận của năm {n}	Counted by the period of {1}	{1}年の運で計算
+Tọa {x} hướng {x}, xây năm {n}, vận {n}	Sitting {1}, facing {2}, built in {3}, period {4}	{1}坐{2}向、{3}年築、第{4}運
+Tọa {x} hướng {x}, xây năm {n}, vận {n}, dùng sao thế	Sitting {1}, facing {2}, built in {3}, period {4}, substitute stars used	{1}坐{2}向、{3}年築、第{4}運、替星を使用
+Vận {n}, {x}	Period {1}, {2}	第{1}運、{2}
+Vận {n}: nước ở đâu, đất cao ở đâu	Period {1}: where the water is, where the high ground is	第{1}運：水はどこ、高い土地はどこ
+Vận {n}: phía hợp nước trùng phương linh thần ({x})	Period {1}: the side that suits water is the direction of the indirect spirit ({2})	第{1}運：水に合う側が零神の方位（{2}）と重なります
+Vận {n}: phía hợp đất cao trùng phương chính thần ({x})	Period {1}: the side that suits high ground is the direction of the direct spirit ({2})	第{1}運：高い土地に合う側が正神の方位（{2}）と重なります
+Vận {n}: {x} của bàn hướng ở phía {x}, phía này hợp chỗ thấp, có nước; có nhà cao, đất cao chắn thì sách nói không tốt	Period {1}: {2} of the facing board is in the {3}; this side suits low ground with water, and the book says tall buildings or high ground blocking it are not good	第{1}運：向盤の{2}は{3}側にあり、この側は低くて水のある所に合います。高い建物や土地がふさぐのは良くないと書物は述べます
+Vận {n}: {x} của bàn hướng nằm ở ô giữa, không có phương để đón nước	Period {1}: {2} of the facing board is in the center and has no direction to receive water	第{1}運：向盤の{2}は中宮にあり、水を受ける方位がありません
+Vận bàn ở cung đó là số {n}, ứng sơn {x} thuộc âm, đặt vào giữa đi nghịch thì {x} tới đúng phương này	The period board number there is {1}, corresponding to mountain {2}, which is yin; placed in the center and moving backward, it brings {3} to this very direction	その宮の運盤の数は{1}で、陰の{2}山に応じます。中宮に置いて逆行させると、{3}がちょうどこの方位に来ます
+Vận bàn: số của vận lúc xây đặt vào ô giữa rồi đi ra tám phương	Period board: the number of the building period is placed in the center and moves out to the eight directions	運盤：建築時の運の数を中宮に置き、八方へ巡らせます
+Vận lấy theo năm xây xong hoặc năm sửa lớn của căn nhà: sách ghi mỗi căn theo vận lúc xây, sửa (修造)	The period follows the year the house was completed or majorly repaired: the book gives each house the period of its building or repair (修造)	運は家の完成年または大修繕の年で決めます。書物は家ごとに修造の時の運を用います
+Vật trấn trong sách	Talismans in the books	書物の鎮物
+chính thần ở {x}	direct spirit in the {1}	正神は{1}
+linh thần ở {x}	indirect spirit in the {1}	零神は{1}
+của chủ nhà	of the owner	主人の
+dùng sao thế	substitute stars used	替星を使用
+liên quan	related	関連
+lệch {n}° về {x} (sai âm dương)	{1}° toward {2} (yin-yang mismatch)	{2}へ{1}°（陰陽の差錯）
+lệch {n}° về {x} (kiêm được)	{1}° toward {2} (allowed lean)	{2}へ{1}°（兼向できる）
+lệch {n}° về {x} (ra khỏi quái)	{1}° toward {2} (out of the trigram)	{2}へ{1}°（出卦）
+nhà xây vận {n}	house built in period {1}	第{1}運に建てた家
+phải	right	右
+trái	left	左
+{x} vận {n}	{1} of period {2}	第{2}運の{1}
+trùng chính thần	same as the direct spirit	正神と重なる
+trùng linh thần	same as the indirect spirit	零神と重なる
+xây năm {n}, vận {n} ({n}–{n})	built in {1}, period {2} ({3}–{4})	{1}年築、第{2}運（{3}～{4}）
+Đáo sơn đáo hướng chỉ đúng khi sau lưng thật có chỗ cao, trước mặt thật có nước hoặc chỗ trống	Dao shan dao xiang holds only when there really is high ground behind and water or open space in front	到山到向は、背後に実際に高い所があり、正面に実際に水や空き地がある場合だけ成り立ちます
+Đó là sao vượng của vận {n}, lúc nhà xây	That is the strong star of period {1}, when the house was built	それは家を建てた第{1}運の旺星です
+Đường lớn từ phía nam đâm thẳng vào cửa thì nhanh chóng tránh lối đi thẳng của người qua đường, lấy ngay đá lớn mà trấn	When a main road from the south runs straight at the door, quickly avoid the direct path of passers-by and guard it with a large stone	南からの大路が戸口にまっすぐ突き当たるなら、早く通行人の直進路を避け、すぐ大石で鎮めます
+Đường đâm thẳng vào nhà thì dùng một tảng đá lớn, khắc chữ "Thái Sơn Thạch Cảm Đương" (泰山石敢當)	When a road runs straight at the house, use a large stone carved with "Tai Shan Shi Gan Dang" (泰山石敢當)	道が家にまっすぐ突き当たるなら、「泰山石敢當」と刻んだ大石を用います
+đã chọn {n} điều	{1} items selected	{1}項目を選択
+Ở các phương sao tốt của mình thì nên mở cửa, đi lối, làm phần nhà cao lớn, và là chỗ người chủ nên ở	In your good-star directions open doors, run paths and build the taller parts of the house; the owner should live there	自分の吉星の方位では戸口を開き、通路を通し、家の高く大きい部分を造り、主人がそこに住むとよい
+Ở cả chín ô, ba số hợp thành bộ {n}, {n} hoặc {n}	In all nine squares the three numbers form a set {1}, {2} or {3}	九つのマスすべてで、三つの数が{1}、{2}、{3}のいずれかの組になります
+Ở cả tám phương, số vận bàn cộng số bàn hướng đều bằng {n}	In all eight directions the period number plus the facing number equals {1}	八方すべてで、運盤の数と向盤の数の和が{1}になります
+Ở cả tám phương, số vận bàn cộng số bàn sơn đều bằng {n}	In all eight directions the period number plus the mountain number equals {1}	八方すべてで、運盤の数と山盤の数の和が{1}になります
+Ở dãy phía bắc: chồng ở gian giữa, vợ ở gian tây hoặc gian đông	In the north row: husband in the middle room, wife in the west or east room	北の棟：夫は中央の間、妻は西または東の間
+Ở dãy phía bắc: chồng ở hai gian bên, vợ ở gian giữa	In the north row: husband in the side rooms, wife in the middle room	北の棟：夫は両脇の間、妻は中央の間
+Ở dãy phía nam: chồng ở gian tây, vợ ở gian giữa hoặc gian đông	In the south row: husband in the west room, wife in the middle or east room	南の棟：夫は西の間、妻は中央または東の間
+Ở dãy phía nam: chồng ở gian đông hoặc gian giữa, vợ ở gian tây	In the south row: husband in the east or middle room, wife in the west room	南の棟：夫は東または中央の間、妻は西の間
+Ở dãy phía tây: chồng ở gian giữa, vợ ở gian nam hoặc gian bắc, đặt giường thì đầu quay về đông nam là được	In the west row: husband in the middle room, wife in the south or north room; set the bed with the head to the southeast	西の棟：夫は中央の間、妻は南または北の間。寝台は頭を南東に向ければよい
+Ở dãy phía đông: chồng ở gian bắc, vợ ở gian giữa hoặc gian nam	In the east row: husband in the north room, wife in the middle or south room	東の棟：夫は北の間、妻は中央または南の間
+Ở dãy phía đông: chồng ở gian nam hoặc gian giữa, vợ ở gian bắc	In the east row: husband in the south or middle room, wife in the north room	東の棟：夫は南または中央の間、妻は北の間
+Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ	In towns and apartments a large stone usually cannot be placed: planters or a low stone edge can be used; a small carved stone is a custom, the book does not mention a small size	町中や集合住宅では大石を置けないことが多く、植木鉢や低い石の縁で代えられます。小さな刻石は習わしで、書物は小型に触れていません
+Hợp nước, chỗ thấp	Suits water, low ground	水、低い所に合う
+Hợp đất cao, nhà đặc	Suits high ground, solid buildings	高い土地、詰まった建物に合う
+Bàn thờ đặt ở	Altar placed in	祭壇の位置
+Bếp gặp sao {x}	Kitchen meets the star {1}	台所が会う星は{1}
+Phòng chính gặp sao {x}	Main room meets the star {1}	主室が会う星は{1}
+{x} gặp {x}: lo việc sinh nở, đau ngực, đau chân	{1} meets {2}: worry over childbirth, chest pain, leg pain	{1}が{2}に会う：出産の心配、胸の痛み、足の痛み
+Các chỗ cùng một nhóm Đông tứ hoặc Tây tứ, đúng ý sách	All the places are in one group, East or West, as the book wants	各所が東四または西四の一つの組にそろい、書物の意にかないます
+Các chỗ nằm lẫn hai nhóm Đông tứ và Tây tứ; sách muốn chúng cùng một nhóm	The places are split between the East and West groups; the book wants them in one group	各所が東四と西四の二組に混ざっています。書物は一つの組にそろうことを求めます
+Câu Hán là lời sách về cửa và phòng chính, dịch nhẹ lời	The Chinese line is the book's words on the door and main room, translated in softer terms	漢文は戸口と主室についての書物の言葉で、穏やかに訳しています
+Cửa {x}, phòng chính {x}, bếp {x}	Door {1}, main room {2}, kitchen {3}	戸口{1}、主室{2}、台所{3}
+Cửa trời rơi xuống nước, dễ sa vào chơi bời	Heaven's gate falls into water: easily drawn into dissipation	天の門が水に落ちる：遊興に流れやすい
+Gian bếp đặt ở	Kitchen room placed in	台所の位置
+Gió chồng lên gió, đường con cái vất vả	Wind on wind: hardship with children	風に風が重なる：子の縁に苦労する
+Gió với nước, năm con đỗ đạt	Wind and water: five children succeed in examinations	風と水：五人の子が及第する
+Giường kê ở	Bed placed in	寝台の位置
+Hai lần đất, đàn bà góa giữ nhà	Double earth: a widow keeps the house	土が二重：寡婦が家を守る
+Hổ gặp đất hiểm, phụ nữ chịu thiệt	The tiger meets perilous ground: women suffer loss	虎が険しい地に会う：女性が損をする
+{x} gặp {x}, con trai giữa khó giữ	{1} meets {2}: the middle son is hard to keep	{1}が{2}に会う：中の息子を守りにくい
+Lửa chồng lên lửa, hiếm con cái	Fire on fire: few children	火に火が重なる：子が少ない
+Lửa với gió, ít con nhưng nhà hiền lành	Fire and wind: few children but a kind household	火と風：子は少ないが家は善良
+Miệng bếp quay về	Stove mouth faces	かまどの口の向き
+Mức khen chê về bếp do người đọc sách xếp lại, không phải lời báo trước	The rating of the kitchen was arranged by readers of the book and is not a prediction	台所の評価は書物を読んだ者が整理したもので、予言ではありません
+Người chủ mệnh {x}	Owner with life trigram {1}	主人の命卦は{1}
+Nhà vệ sinh đặt ở	Toilet placed in	便所の位置
+Núi gặp sấm, trẻ nhỏ khó nuôi	Mountain meets thunder: small children are hard to raise	山が雷に会う：幼い子が育ちにくい
+Núi với đất, ruộng vườn sinh lợi	Mountain and earth: fields and gardens bring profit	山と地：田畑が利を生む
+Nước đất khắc nhau, con trai giữa gặp nạn	Water and earth conflict: the middle son meets trouble	水と土が剋し合う：中の息子が難に遭う
+Sách chê cách này	The book criticizes this arrangement	書物はこの配置を悪いとします
+Sách khen cách này	The book praises this arrangement	書物はこの配置を良いとします
+Sách khen chê lẫn nhau	The book both praises and criticizes it	書物の評価は良し悪しが入り混じります
+Sấm gió xứng đôi, phát phúc nhanh	Thunder and wind are well matched: fortune comes quickly	雷と風が釣り合う：福が早く来る
+Sấm với nước, hiếm con mà nhà hay làm lành	Thunder and water: few children, but the family does good	雷と水：子は少ないが家は善行を好む
+Trong đất gặp hổ, hại dâu trưởng	A tiger met in the earth: harm to the eldest daughter-in-law	地の中で虎に会う：長男の嫁に害
+Trời và đầm: tiền của vượng mà nếp nhà dễ rối	Heaven and lake: wealth prospers but family order is easily upset	天と沢：財は栄えるが家風が乱れやすい
+Về chỗ đặt gian bếp hai sách khác nhau: {x} đặt ở phương tốt tính từ cửa, sách này đặt ở phương xấu của người chủ rồi quay miệng bếp về phương tốt	Two books differ on the kitchen: {1} puts it in a good direction counted from the door, this book puts it in the owner's bad direction and turns the stove mouth to a good one	台所の位置は二つの書物で異なります。『{1}』は戸口から数えた吉方に置き、この書物は主人の凶方に置いてかまどの口を吉方に向けます
+Đất tới cửa người, người mẹ chịu thiệt trước	Earth comes to the human gate: the mother suffers loss first	地が人の門に至る：母が先に損をする
+Đầm với trời, đàn bà góa giữ tiền của	Lake and heaven: a widow keeps the wealth	沢と天：寡婦が財を守る
+Anh/chị sinh ngày giờ nào (dương lịch, giờ đồng hồ nơi sinh)?	When were you born (solar calendar, clock time at the birthplace)?	生まれた日時はいつですか（西暦、出生地の時計の時刻）
+Sách nói quẻ {x}, quẻ {x} không có quẻ hỗ (乾坤無互，互其變卦), nên quẻ hỗ lấy từ quẻ biến	The book says hexagrams {1} and {2} have no mutual hexagram (乾坤無互，互其變卦), so it is taken from the changed hexagram	書物は{1}と{2}の卦に互卦はないとする（乾坤無互，互其變卦）ため、互卦は変卦から取ります
+{x}, {x} lục nhâm thời khóa	{1}, {2} Liu Ren hour lesson	『{1}』{2}六壬時課
+Năm {n} ({x}): tích niên {n}, {n} cục dương, {x} ở {x} {n} năm thứ {n} (trị thiên), {x} {x}, {x} {x}, chủ toán {n}, khách toán {n}	Year {1} ({2}): accumulated years {3}, yang Ju {4}, {5} in {6} {7}, year {8} (governs heaven), {9} {10}, {11} {12}, host count {13}, guest count {14}	{1}年（{2}）：積年{3}、陽遁{4}局、{5}は{6}{7}宮{8}年目（理天）、{9} {10}、{11} {12}、主算{13}、客算{14}
+Năm {n} ({x}): tích niên {n}, {n} cục dương, {x} ở {x} {n} năm thứ {n} (trị địa), {x} {x}, {x} {x}, chủ toán {n}, khách toán {n}	Year {1} ({2}): accumulated years {3}, yang Ju {4}, {5} in {6} {7}, year {8} (governs earth), {9} {10}, {11} {12}, host count {13}, guest count {14}	{1}年（{2}）：積年{3}、陽遁{4}局、{5}は{6}{7}宮{8}年目（理地）、{9} {10}、{11} {12}、主算{13}、客算{14}
+Năm {n} ({x}): tích niên {n}, {n} cục dương, {x} ở {x} {n} năm thứ {n} (trị nhân), {x} {x}, {x} {x}, chủ toán {n}, khách toán {n}	Year {1} ({2}): accumulated years {3}, yang Ju {4}, {5} in {6} {7}, year {8} (governs people), {9} {10}, {11} {12}, host count {13}, guest count {14}	{1}年（{2}）：積年{3}、陽遁{4}局、{5}は{6}{7}宮{8}年目（理人）、{9} {10}、{11} {12}、主算{13}、客算{14}
+Bản dịch lời Việt	Vietnamese translation	ベトナム語訳
+{n} điềm	{1} omens	{1}件の兆し
+Câu nào nói về bệnh thì vẫn nên đi khám	Where a line speaks of illness, still see a doctor	病気に触れる句があっても、受診してください
+Lời Việt là bản dịch tóm, chưa có người hiệu đính	The Vietnamese text is a summary translation, not yet proofread; this part is not available in English	ベトナム語は要約訳で未校訂です。この部分の日本語訳はまだありません
+({x}, quyển {n}, {x} (lời chú).)	({1}, volume {2}, {3} (commentary).)	（『{1}』巻{2}、{3}（注）。）
+Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng	Inferred from the available data: the book speaks of millstones and animal pens	手元のデータからの推論：書物は石臼と家畜小屋について述べています
+Suy luận từ dữ liệu hiện có: sách nói đá lớn	Inferred from the available data: the book speaks of a large stone	手元のデータからの推論：書物は大きな石について述べています
+sao vượng vận {n}	strong star of period {1}	第{1}運の旺星
+Lữ Thân	Lü Shen	呂申
+Đại Cảnh	Da Jiong	大炅
+Chọn điều vừa gặp	Choose what has just happened	今起きたことを選んでください
+Bà con xa đến, tốt	Relatives come from afar, good	遠くの親類が来る、吉
+Bên phải	Right side	右側
+Bên trái	Left side	左側
+Bạn bè nhớ đến	Friends are thinking of you	友人が思っている
+Bản chép có chỗ sai: câu gốc nghĩa không chắc	The copy has an error: the meaning of the original line is uncertain	写しに誤りあり：原文の意味が不確か
+Bản chép có chỗ sai: dấu câu bản chép bị rời	The copy has an error: the punctuation is detached	写しに誤りあり：句読が離れている
+Bản chép có chỗ sai: 亨退 có lẽ là 亨通	The copy has an error: 亨退 is perhaps 亨通	写しに誤りあり：亨退はおそらく亨通
+Bản chép có chỗ sai: 生 đọc là 主	The copy has an error: read 生 as 主	写しに誤りあり：生は主と読む
+Chuyện trắc trở không đến	Setbacks do not come	障りは来ない
+Chó ngửa lên trời: có của vào, tốt	A dog looks up at the sky: wealth comes in, good	犬が天を仰ぐ：財が入る、吉
+Chó ngửa lên trời: được của, tốt	A dog looks up at the sky: gaining wealth, good	犬が天を仰ぐ：財を得る、吉
+Có bậc trên đến, tốt	A superior comes, good	目上の人が来る、吉
+Có chuyện cãi vã, tranh đấu	Quarrels and strife	口論や争いがある
+Có chuyện cãi vã, xấu	Quarrels, bad	口論がある、凶
+Có chuyện dữ, xấu	Something harmful, bad	凶事がある、凶
+Có chuyện hoảng hờ, sau lại tốt	A fright, then good	驚くことがあり、後に吉
+Có chuyện không may, không lợi	Misfortune, no benefit	不運があり、利なし
+Có chuyện lo nghĩ	Something to worry about	心配事がある
+Có chuyện lo nghĩ, thân mình vẫn tốt	Worry, but you are well	心配事はあるが、身は吉
+Có chuyện lo nhưng được lẽ	Worry, but you are in the right	心配事はあるが、理を得る
+Có chuyện lo phiền	Worry and trouble	憂い事がある
+Có chuyện lo, hao của	Worry and loss of wealth	心配事と出費がある
+Có chuyện phiền, lo buồn	Trouble and sadness	煩い事と憂いがある
+Có chuyện ăn uống họp mặt	A meal and gathering	飲食の集まりがある
+Có cãi vã	A quarrel	口論がある
+Có cãi vã, hóa giải thì tốt	A quarrel, good if resolved	口論がある、解ければ吉
+Có cãi vã, thị phi	Quarrels and gossip	口論や陰口がある
+Có của vào, hưng thịnh, tốt	Wealth comes in, prosperity, good	財が入り栄える、吉
+Có của, có việc mừng, có khách đến bàn việc	Wealth, a happy event, a guest comes to discuss business	財と喜び事があり、客が相談に来る
+Có của, mọi việc hanh thông, tốt	Wealth, all goes smoothly, good	財があり万事順調、吉
+Có khách đi đường, tiệc rượu	A traveling guest, a feast	旅の客と酒宴がある
+Có khách đến	A guest comes	客が来る
+Có khách đến họp mặt, tốt	A guest comes to gather, good	客が集まりに来る、吉
+Có khách đến nhờ việc	A guest comes to ask a favor	客が頼み事に来る
+Có khách đến, hao của, không lợi	A guest comes, loss of wealth, no benefit	客が来て出費、利なし
+Có khách đến, ăn uống, tốt	A guest comes, a meal, good	客が来て飲食、吉
+Có lời qua tiếng lại	Words are exchanged	言い合いがある
+Có người buồn	Someone is sad	悲しむ人がいる
+Có người giỏi giang đến gặp	A capable person comes to meet you	有能な人が会いに来る
+Có người nữ nhớ đến	A woman is thinking of you	女性が思っている
+Có người nữ nhớ đến, việc mừng đến	A woman is thinking of you, a happy event comes	女性が思い、喜び事が来る
+Có người nữ đến, chuyện cưới hỏi	A woman comes, talk of marriage	女性が来て縁談がある
+Có người quý	A noble person	貴人がいる
+Có người tốt đến cầu tài, vui	A good person comes seeking wealth, joy	善い人が財を求めて来る、喜び
+Có người xa đến gặp, tốt	Someone comes from afar to meet you, good	遠くの人が会いに来る、吉
+Có người ác ý, xấu	Someone means harm, bad	悪意の人がいる、凶
+Có người đến	Someone comes	人が来る
+Có người đến gặp vì việc gấp	Someone comes on an urgent matter	急用で人が来る
+Có người ốm, cầu thần thì yên	Someone is ill; pray and be at peace	病人がいる、神に祈れば安らぐ
+Có phụ nữ hay cãi vã	A woman who likes to quarrel	口論好きの女性がいる
+Có phụ nữ nhớ đến, tốt	A woman is thinking of you, good	女性が思っている、吉
+Có phụ nữ đến nhờ, hỏi việc	A woman comes to ask for help	女性が頼みや相談に来る
+Có rượu thịt, người ngoài đến	Wine and meat, outsiders come	酒肉があり、よその人が来る
+Có tai nạn chảy máu, sau xấu hóa tốt	An accident with bleeding, bad then good	流血の災い、凶の後に吉
+Có thầy tu đến bàn việc	A monk or priest comes to discuss business	僧や道士が相談に来る
+Có tin mừng đến, tốt	Good news comes, good	吉報が来る、吉
+Có tin xa	News from afar	遠くの便りがある
+Có tiệc rượu gặp gỡ, tốt	A feast and meeting, good	酒宴の出会いがある、吉
+Có tiệc rượu vui vẻ, tốt	A merry feast, good	楽しい酒宴がある、吉
+Có tranh cãi, kiện tụng	Dispute and lawsuit	争い、訴訟がある
+Có tranh cãi, việc quan, nên phòng lửa	Dispute, official matters, guard against fire	争い、官の事があり、火に用心
+Có tranh kiện	A lawsuit	訴訟がある
+Có tài lợi	Profit	財利がある
+Có việc giấy tờ, việc không yên	Paperwork, matters unsettled	書類の事、落ち着かない
+Có việc hao hại	Something wasteful	損失がある
+Có việc kiện, tốt nhỏ	A lawsuit, slightly good	訴訟がある、小吉
+Có việc kiện, được của, tốt	A lawsuit, wealth gained, good	訴訟があり財を得る、吉
+Có việc mừng	A happy event	喜び事がある
+Có việc mừng nhỏ	A small happy event	小さな喜び事がある
+Có việc mừng nhỏ, bình an, tốt	A small happy event, peace, good	小さな喜び事、平安、吉
+Có việc mừng nhỏ, hanh thông, tốt	A small happy event, all smooth, good	小さな喜び事、順調、吉
+Có việc mừng đến với mình, tốt	A happy event comes to you, good	喜び事が身に来る、吉
+Có việc mừng, gặp gỡ ăn uống	A happy event, meeting over a meal	喜び事、飲食の集まりがある
+Có việc mừng, lại được của	A happy event, and wealth gained	喜び事があり、財も得る
+Có việc mừng, tốt	A happy event, good	喜び事がある、吉
+Có việc mừng, được của, tốt	A happy event, wealth gained, good	喜び事、財を得る、吉
+Có việc quan, kiện tụng	Official matters, lawsuit	官の事、訴訟がある
+Có việc vui đến, tốt	Something joyful comes, good	楽しい事が来る、吉
+Có việc xa, gặp gỡ vui, tốt	A distant matter, a glad meeting, good	遠くの事、楽しい出会い、吉
+Có việc xấu	Something bad	凶事がある
+Có việc xấu đến cửa	Something bad comes to the door	凶事が門に来る
+Có việc xấu, có tin thay đổi	Something bad, news of change	凶事があり、変化の知らせがある
+Có việc xấu, sau hóa tốt	Something bad, later turning good	凶事があり、後に吉に転じる
+Có điều lành đến với mình, tốt	Something auspicious comes to you, good	吉事が身に来る、吉
+Cả mười hai giờ	All twelve hours	十二の刻すべて
+Của cải hanh thông, tốt	Wealth flows smoothly, good	財が通じる、吉
+Dính việc quan	Involved in official matters	官の事に関わる
+Gia súc thất lạc	Livestock go astray	家畜がいなくなる
+Gia súc yên lành, tốt	Livestock are safe, good	家畜は無事、吉
+Gom được của	Wealth gathered	財が集まる
+Gặp bạn bè, khách quý, tốt	Meeting friends and honored guests, good	友や貴客に会う、吉
+Gặp người nữ, được mời ăn uống	Meeting a woman, invited to eat	女性に会い、飲食に招かれる
+Gặp người tốt, ăn uống họp mặt	Meeting a good person, gathering over a meal	善い人に会い、飲食の集まり
+Gặp tiệc rượu, tốt	Coming upon a feast, good	酒宴に会う、吉
+Gặp trắc trở	Meeting a setback	障りに会う
+Lo cho trẻ nhỏ trong nhà	Worry over small children at home	家の幼い子の心配
+Lo lắng, trẻ nhỏ trong nhà không yên	Worry, small children at home are uneasy	心配事、家の幼い子が落ち着かない
+Lợi cho việc ruộng vườn, tốt	Good for fields and gardens, good	田畑の事に利あり、吉
+Mình không khỏe nhưng không sao	You feel unwell but it is nothing serious	体調はすぐれないが大事ない
+Mất của	Loss of wealth	財を失う
+Mất của, không lợi	Loss of wealth, no benefit	財を失う、利なし
+Mất của, lo lắng, ốm đau	Loss of wealth, worry, illness	財を失い、心配、病
+Nam được mời ăn uống, nữ có chuyện cưới hỏi	Men are invited to eat, women have talk of marriage	男は飲食に招かれ、女は縁談がある
+Người nữ có lòng khác, người nam không gặp việc xấu	The woman has other feelings, the man meets no harm	女に別の心があり、男は凶に会わない
+Người nữ hướng ra ngoài, không lợi	The woman's heart turns outward, no benefit	女の心が外に向く、利なし
+Người nữ nhớ thầm, có khách nhờ việc	A woman thinks of you in secret, a guest asks a favor	女性がひそかに思い、客が頼み事をする
+Người quý đến	A noble person comes	貴人が来る
+Người quý đến ngay, tốt	A noble person comes at once, good	貴人がすぐ来る、吉
+Người thân nhớ đến, có tin	A relative thinks of you, news comes	身内が思っている、便りがある
+Người thân đến	A relative comes	身内が来る
+Người thân đến thăm, ngồi chuyện trò	A relative visits and sits to talk	身内が訪ねて語らう
+Người xa đến	Someone comes from afar	遠くの人が来る
+Người xa đến, hưng thịnh, tốt	Someone comes from afar, prosperity, good	遠くの人が来て栄える、吉
+Người xa đến, được lợi, tốt	Someone comes from afar, profit, good	遠くの人が来て利を得る、吉
+Người đi xa về	A traveler returns	旅人が帰る
+Người đi xa về nhà, tốt	A traveler returns home, good	旅人が家に帰る、吉
+Người đi xa về, tốt	A traveler returns, good	旅人が帰る、吉
+Người đi xa đến, tốt	A traveler arrives, good	旅人が着く、吉
+Nhà có chuyện lạ, xấu	Something strange at home, bad	家に怪しい事がある、凶
+Nhà cửa yên, giàu sang, tốt	The home is at peace, wealthy and honored, good	家は安らかで富貴、吉
+Nhà gặp chuyện không may, xấu	The home meets misfortune, bad	家が不運に遭う、凶
+Nên danh, có việc mừng, tốt	A name is made, a happy event, good	名を成し、喜び事がある、吉
+Phúc đến, của đến, tốt	Blessing and wealth come, good	福が来て財が来る、吉
+Phụ nữ nhớ đến, việc hòa hợp	A woman thinks of you, matters go in harmony	女性が思い、事が和合する
+Phụ nữ nhớ đến, việc mừng đến	A woman thinks of you, a happy event comes	女性が思い、喜び事が来る
+Rất tốt, có việc mừng	Very good, a happy event	大吉、喜び事がある
+Theo {x}, chỉ có một sách nên xem cho biết	After {1}; there is only one book, so take it as general interest	『{1}』による。書物は一つだけなので参考程度に
+Thêm chức lộc, được của	Office and salary increase, wealth gained	官禄が増し、財を得る
+Trong lòng nóng ruột	Restless at heart	心が焦る
+Trong ngoài nhà hao của	Loss of wealth in and out of the home	家の内外で出費がある
+Tốt lành	Auspicious	吉祥
+Việc mừng lớn đến, tốt	A great happy event comes, good	大きな喜び事が来る、吉
+Việc mừng đến, rất hanh thông	A happy event comes, very smooth	喜び事が来て、大いに通じる
+Việc mừng đến, tốt	A happy event comes, good	喜び事が来る、吉
+Việc quan tan đi, tốt	Official matters dissolve, good	官の事が散じる、吉
+Việc quan được lẽ, tốt	You are in the right in official matters, good	官の事で理を得る、吉
+Vì tiền của mà sinh chuyện, xấu	Trouble arises over money, bad	金のために事が起こる、凶
+Vợ có lòng khác, chuyện phiền muộn	The wife has other feelings, trouble	妻に別の心があり、煩い事
+Yên ổn, tốt	At peace, good	安穏、吉
+Ù tai, máy mắt, hồi hộp kéo dài thì nên đi khám	If ringing ears, twitching eyes or palpitations last, see a doctor	耳鳴り、まぶたのけいれん、動悸が続くときは受診してください
+Ăn uống, của cải, việc mừng, tốt	Food, wealth, happy events, good	飲食、財、喜び事、吉
+Ăn uống, kết bạn, họp mặt, tốt	Eating, making friends, gathering, good	飲食、友を得る、集まり、吉
+Đi xa	Going far away	遠くへ行く
+Đêm mộng giật mình, ăn uống không lợi	A startling dream at night, eating brings no benefit	夜の夢に驚く、飲食に利なし
+Được của ngoài, ra vào tốt	Wealth from outside, good going out and coming in	外の財を得る、出入り吉
+Được của, có việc mừng, hưng thịnh	Wealth gained, a happy event, prosperity	財を得て喜び事があり、栄える
+Được của, hanh thông	Wealth gained, all smooth	財を得て順調
+Được của, tốt	Wealth gained, good	財を得る、吉
+Được của, việc họp mặt, tốt	Wealth gained, a gathering, good	財を得て集まりがある、吉
+Được mời ăn uống	Invited to eat	飲食に招かれる
+Được mời ăn uống dù không hẹn	Invited to eat without prior arrangement	約束なしに飲食に招かれる
+Được mời ăn uống, người ngoài đến	Invited to eat, outsiders come	飲食に招かれ、よその人が来る
+Được mời ăn uống, tốt	Invited to eat, good	飲食に招かれる、吉
+Cửa người gặp lửa, nhà nhiều đàn bà góa	The human gate meets fire: many widows in the house	人の門が火に会う：家に寡婦が多い
+Cửa trời thông tới đất, nhà vẻ vang	Heaven's gate opens to earth: the house is honored	天の門が地に通じる：家が栄誉を得る
+Gió với lửa, giàu sang mà hiếm con	Wind and fire: wealth and rank but few children	風と火：富貴だが子は少ない
+Gió với núi, góa bụa hiếm con	Wind and mountain: widowhood and few children	風と山：寡婦となり子は少ない
+Gió với sấm, công danh đến nhanh như lửa giục	Wind and thunder: rank comes as fast as fire	風と雷：功名が火に急かされるように早く来る
+Gió với trời, đau nhức, hại dâu trưởng	Wind and heaven: aches, harm to the eldest daughter-in-law	風と天：痛みがあり、長男の嫁に害
+Hai Chấn nhiều Mộc, vợ con không thuận	Two Zhen, too much Wood: wife and children are at odds	震が二つで木が多い：妻子が和さない
+Hai Càn toàn dương, phụ nữ trong nhà chịu thiệt	Two Qian, all yang: the women of the house suffer loss	乾が二つで陽ばかり：家の女性が損をする
+Hai lần đầm, vợ trẻ nắm quyền	Double lake: a young wife holds power	沢が二重：若い妻が権を握る
+Hổ bị lửa hun, con gái út gặp nạn	The tiger is smoked by fire: the youngest daughter meets trouble	虎が火にいぶされる：末娘が難に遭う
+Hổ trắng lao xuống sông, gia súc hao hụt	The white tiger plunges into the river: livestock dwindle	白虎が川に飛び込む：家畜が減る
+Hổ vào ổ rồng, đau yếu lao lực	The tiger enters the dragon's den: illness and exhaustion	虎が龍の巣に入る：病と過労
+Khắc với Ly: lẻ bóng, đau mắt	In conflict with Li: loneliness, eye trouble	離と剋す：独り身、目の病
+Ly với Càn, ông chủ lớn tuổi không bền	Li and Qian: the elderly master does not last	離と乾：年長の主人が長く保たない
+Ly với Đoài, ánh lửa hại con gái út	Li and Dui: the firelight harms the youngest daughter	離と兌：火の光が末娘を害する
+Lửa tới cửa người, góa bụa hiếm con	Fire comes to the human gate: widowhood and few children	火が人の門に至る：寡婦となり子は少ない
+Lửa với núi, phụ nữ nóng nảy, kém khỏe	Fire and mountain: women are hot-tempered and in poor health	火と山：女性が気性激しく、体が弱い
+Lửa với sấm phát phúc, phụ nữ hiền giỏi	Fire and thunder bring fortune: women are kind and capable	火と雷は福を生む：女性が賢く善良
+Người vùi ở cửa đất, mẹ già không yên	A person buried at the earth gate: the old mother is not at peace	人が地の門に埋もれる：老母が安らがない
+Người đến chỗ rồng, người mẹ gặp nạn	A person comes to the dragon's place: the mother meets trouble	人が龍の所に来る：母が難に遭う
+Núi chồng lên núi, vợ con chịu thiệt	Mountain on mountain: wife and children suffer loss	山に山が重なる：妻子が損をする
+Núi dựng giữa trời, con cái hiền quý	A mountain stands in the sky: children are kind and honored	山が天の中に立つ：子が賢く貴い
+Núi tới cửa đất, mẹ góa hiếm con	Mountain comes to the earth gate: a widowed mother with few children	山が地の門に至る：寡婦の母、子は少ない
+Núi với đầm, người đông nhà giàu	Mountain and lake: many people, a rich house	山と沢：人が多く家が富む
+Nước bị núi khắc, hiếm con	Water is controlled by the mountain: few children	水が山に剋される：子は少ない
+Nước gặp nước, vợ con vất vả	Water meets water: hardship for wife and children	水が水に会う：妻子が苦労する
+Nước lửa vừa đủ, rất tốt lành	Water and fire in balance: very auspicious	水と火がほどよい：大いに吉
+Nước nuôi cây, vẻ vang, con gái giỏi giang	Water feeds the tree: honor, capable daughters	水が木を養う：栄誉があり、娘が優れる
+Nước rút khí Càn, nếp nhà sa sút	Water drains the qi of Qian: the household declines	水が乾の気を漏らす：家風が衰える
+Nước với sấm phát phúc, lâu ngày hiếm con	Water and thunder bring fortune, but few children in the long run	水と雷は福を生むが、久しくすると子は少ない
+Quỷ gặp biển lớn, dễ gặp nạn sông nước	A ghost meets the great sea: danger from water	鬼が大海に会う：水難に遭いやすい
+Quỷ tới cửa đất, phụ nữ cứng cỏi lấn quyền	A ghost comes to the earth gate: strong-willed women take over	鬼が地の門に至る：気の強い女性が権を侵す
+Quỷ vào cửa Sấm, hại con trưởng	A ghost enters the thunder gate: harm to the eldest son	鬼が雷の門に入る：長男に害
+Rồng bay lên trời, ông chủ lớn tuổi gặp nạn	The dragon flies to heaven: the elderly master meets trouble	龍が天に昇る：年長の主人が難に遭う
+Rồng hổ tranh nhau, lo cho con trưởng	Dragon and tiger fight: worry for the eldest son	龍虎が争う：長男の心配
+Rồng vào cửa người, hại mẹ già	The dragon enters the human gate: harm to the old mother	龍が人の門に入る：老母に害
+Rồng vào trong núi, ít con trai	The dragon enters the mountain: few sons	龍が山に入る：男子が少ない
+Sấm với lửa sáng sủa, giàu sang hưng thịnh	Thunder and fire shine: wealth, rank and prosperity	雷と火が明るい：富貴で栄える
+Trời ở trên núi, nhà giàu sang	Heaven above the mountain: a rich and honored house	天が山の上にある：家は富貴
+Âm dương xứng đôi, thế giàu sang	Yin and yang are well matched: a setting of wealth and rank	陰陽が釣り合う：富貴の形
+Âm dương xứng đôi	Yin and yang are well matched	陰陽が釣り合う
+Đất dựng cửa trời, giàu sang hưng thịnh	Earth raises heaven's gate: wealth, rank and prosperity	地が天の門を立てる：富貴で栄える
+Đất và đầm: tiền vào mà hiếm con nối dõi	Earth and lake: money comes in but few heirs	地と沢：金は入るが跡継ぎは少ない
+Đất với núi, đất dày thì ruộng vườn đủ	Earth and mountain: thick earth, ample fields	地と山：土が厚く田畑が足りる
+Đầm bị nước rút hơi, con gái út chịu thiệt	The lake is drained by water: the youngest daughter suffers loss	沢が水に気を漏らす：末娘が損をする
+Đầm với núi thêm phúc, nhánh con út vẻ vang	Lake and mountain add fortune: the youngest branch is honored	沢と山は福を増す：末の子の家系が栄える
+Đầm với đất, tiền nhiều mà người khác họ ở	Lake and earth: much money, but people of another surname live there	沢と地：金は多いが異姓の人が住む
+Cửa và phòng chính cùng quẻ: khá lúc đầu, lâu ngày kém dần	Door and main room in the same trigram: fair at first, weaker over time	戸口と主室が同じ卦：初めは良いが、久しくすると衰える
+Nhà hiền lành, tốt lúc đầu; toàn âm hoặc toàn dương nên lâu ngày hiếm con	A kind household, good at first; all yin or all yang, so few children in the long run	家は善良で初めは良い。陰ばかりか陽ばかりなので、久しくすると子は少ない
+Nhóm Tây tứ xếp đứng đầu (tờ {n}), nhóm Đông tứ xếp thứ hai (tờ {n})	Ranked first for the West group (leaf {1}), second for the East group (leaf {2})	西四の組では第一（{1}葉）、東四の組では第二（{2}葉）
+Nhóm Đông tứ xếp đứng đầu (tờ {n}), nhóm Tây tứ xếp thứ ba vì sao và cung khắc nhau (tờ {n})	Ranked first for the East group (leaf {1}), third for the West group because star and palace conflict (leaf {2})	東四の組では第一（{1}葉）、西四の組では星と宮が剋し合うため第三（{2}葉）
+Sách chê nặng nhất: kiện tụng, cãi vã, trộm cắp	The book's harshest criticism: lawsuits, quarrels, theft	書物が最も悪いとする：訴訟、口論、盗難
+Sách chê: hao tiền, nếp nhà rối	The book criticizes it: loss of money, disorder at home	書物の評は悪い：出費、家風の乱れ
+Sách chê: hao tán, đau ốm	The book criticizes it: loss, illness	書物の評は悪い：散財、病
+Sách chê: hiếm con, hao tổn	The book criticizes it: few children, loss	書物の評は悪い：子が少ない、損失
+{n} tháng {n} nhuận năm {x}	{1} of leap month {2}, {3} year	{3}年閏{2}月{1}日
+Âm lịch tháng {n}	Lunar month {1}	旧暦{1}月
+Âm lịch tháng {n} nhuận, {n}	Lunar months {1} (leap), {2}	旧暦閏{1}、{2}月
+Âm lịch tháng {n}, {n} nhuận	Lunar months {1}, {2} (leap)	旧暦{1}、閏{2}月
+Âm lịch tháng {n}, {n}, {n}	Lunar months {1}, {2}, {3}	旧暦{1}、{2}、{3}月
+âm {n}, {n}, {n}	lunar {1}, {2}, {3}	旧{1}、{2}、{3}
+Năm xem can Tân: các sách chép tứ hóa khác nhau; tứ hóa lưu niên ở đây dùng bảng Toàn Thư; bản khác chép: Thiên Lương Quyền thay cho Thái Dương Quyền (bản điện tử của Tân Biên, chưa so với bản in)	The year viewed has stem Xin: books differ on the four transformations; the Quan Shu table is used here. Other versions: Tian Liang Quan instead of Tai Yang Quan (electronic copy of Tan Bien, not compared with print)	見ている年の天干は辛です。四化は書物により異なり、ここでは『全書』の表を用います。ほかの版：太陽化権の代わりに天梁化権（『新編』の電子版、印刷本とは未照合）
+Sinh từ {n} tới {n}: chọn cách tính ngày ở ô "Sinh {n}–{n} thì"	Born between {1} and {2}: choose how to count the day in the field "Born {3}–{4}"	{1}から{2}の生まれ：「{3}～{4}生まれの場合」の欄で日の数え方を選んでください
+Anh/chị cho em ngày âm lịch đã tính sẵn sau khi sang ngày (hoặc chọn giữ ngày cũ)?	Please give the lunar date already moved to the next day (or choose to keep the same day)	翌日に繰り越した旧暦の日付を入力するか、当日のままを選んでください
+Ngoài phạm vi lịch kiểm chứng em không tự cộng ngày được	Outside the verified calendar range the day cannot be moved automatically	検証済みの暦の範囲外では、日を自動で繰り越せません
+Sinh cách giờ giao tiết chưa tới {n} giờ; giờ sinh lệch một chút là trụ tháng có thể đổi (cả trụ năm, nếu tiết đó là Lập Xuân)	Born less than {1} hours from a change of solar term; a small error in the birth time may change the month pillar (and the year pillar, if the term is Start of Spring)	節入りから{1}時間以内の生まれです。生時が少しずれると月柱が変わることがあります（立春なら年柱も）
+Sinh sau {n} giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng	Birth after {1}:00 counted as the next day needs the date moved, but this year lies outside the verified calendar range	{1}時以降の生まれを翌日とするには日の繰り越しが必要ですが、この年は検証済みの暦の範囲外です
+ĐH TH TT	DX XX TS	大限 小限 太歳
+Người sinh trước năm {n}: năm âm lịch tính theo múi giờ UTC+{n}, như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in	People born before {1}: the lunar year uses time zone UTC+{2}, like calendars printed in Vietnam then; not compared day by day with print	{1}年より前の生まれ：旧暦の年は当時ベトナムで印刷された暦と同じUTC+{2}で計算。印刷された暦とは一日ごとには照合していません
+Không có ngày nào đạt mức Hợp trong khoảng này	No day reaches the Suitable level in this period	この期間に「適」に達する日はありません
+các vai: nguoi_mat, chu_tang, khac	roles: nguoi_mat (deceased), chu_tang (chief mourner), khac (other)	役割：nguoi_mat（故人）、chu_tang（喪主）、khac（その他）
+các vai: chu_nha, muon_tuoi, vo_chong, khac	roles: chu_nha (house owner), muon_tuoi (stand-in), vo_chong (spouse), khac (other)	役割：chu_nha（施主）、muon_tuoi（代役）、vo_chong（配偶者）、khac（その他）
+các vai: chu_re, co_dau, cha_me, khac	roles: chu_re (groom), co_dau (bride), cha_me (parents), khac (other)	役割：chu_re（新郎）、co_dau（新婦）、cha_me（両親）、khac（その他）
+Quẻ chủ: {x}, cung {x} {x} (tĩnh)	Primary hexagram: {1}, palace {2} {3} (still)	本卦：{1}、{2}宮{3}（静）
+Quẻ chủ: {x} ({x}), cung {x} {x} (tĩnh)	Primary hexagram: {1} ({2}), palace {3} {4} (still)	本卦：{1}（{2}）、{3}宮{4}（静）
+Ngày này không có trong lịch	This date does not exist in the calendar	この日付は暦にありません
+Ngày âm này không có trong lịch (kiểm lại ngày {n} hoặc tháng nhuận)	This lunar date does not exist in the calendar (check day {1} or the leap month)	この旧暦の日付は暦にありません（{1}日または閏月を確認してください）
+Cục đả kiếp sách loại ra	Raid charts excluded by the book	書物が除く打劫の局
+Sách dặn cục này phải để trống phía {x}	The book says this chart must leave the {1} side open	書物はこの局では{1}側を空けておくよう述べます
+Bàn hướng có số {n} ở giữa, nên ngay trong vận {n} lúc xây, sách nói nhà nhập tù, khí suy	The facing board has {1} at the center, so already in period {2}, when it is built, the book says the house is imprisoned and its qi declines	向盤の中宮は{1}なので、建築時の第{2}運のうちに、書物は家が入囚し気が衰えるとします
+Hai {x} cùng tới trước mặt, nhóm {x}, {x}, {x} hợp thành bộ ba: sách gọi là đả kiếp thật, tốt hay không còn tùy thế đất phía {x}	Both {1} stars come to the front and {2}, {3}, {4} form a set of three: the book calls this a true raid; whether it is good depends on the land to the {5}	二つの{1}がともに正面に来て、{2}、{3}、{4}が三つ組になります。書物は真の打劫と呼び、良いかどうかは{5}側の地形によります
+Hai {x} cùng tới trước mặt, nhóm {x}, {x}, {x} hợp thành bộ ba, nhưng cục này phạm phản ngâm, phục ngâm nên sách không dùng đả kiếp	Both {1} stars come to the front and {2}, {3}, {4} form a set of three, but this chart falls under reversal and repetition, so the book does not use raid	二つの{1}がともに正面に来て、{2}、{3}、{4}が三つ組になりますが、この局は反吟、伏吟を犯すため、書物は打劫を用いません
+Vận {n}: phía hợp nước trùng phương linh thần ({x}) và phía hợp đất cao trùng phương chính thần ({x})	Period {1}: the side that suits water is the direction of the indirect spirit ({2}) and the side that suits high ground is that of the direct spirit ({3})	第{1}運：水に合う側が零神の方位（{2}）と、高い土地に合う側が正神の方位（{3}）と重なります
+Nếu ngăn lại và mở cửa trong để tính riêng thì vẫn ở được	If it is partitioned with an inner door and counted separately, it can still be lived in	仕切って内の戸を開き、別に数えるなら住めます
+Riêng nhà lưng đông mặt tây thì không nên ở và khó sửa, vì ba phương {x}, {x}, {x} đều không nên mở cửa	Only a house with back east and front west should not be lived in and is hard to fix, because no door should be opened in the {1}, {2} or {3}	東を背に西に面する家だけは住むべきでなく、直しにくい。{1}、{2}、{3}の三方とも戸口を開くべきでないためです
+Hưng	Prosperity	興
+Khổ	Hardship	苦
+Thước {n} cm, đo mộ phần, bàn thờ: Khổ	{1} cm ruler, for graves and altars: Hardship	{1} cmの尺（墓、祭壇用）：苦
+Thước {n} cm, đo mộ phần, bàn thờ: Hưng	{1} cm ruler, for graves and altars: Prosperity	{1} cmの尺（墓、祭壇用）：興
+友思 có thể là 女思 (người nữ nhớ đến)	友思 may be 女思 (a woman is thinking of you)	友思は女思（女性が思っている）の可能性
+Bản chép có chỗ sai: 友思 có thể là 女思 (người nữ nhớ đến)	The copy has an error: 友思 may be 女思 (a woman is thinking of you)	写しに誤りあり：友思は女思（女性が思っている）の可能性
+Bản chép có chỗ sai: {x} đọc là {x} hoặc {x}	The copy has an error: read {1} as {2} or {3}	写しに誤りあり：{1}は{2}または{3}と読む
+Bản chép có chỗ sai: {x} đọc là {x}	The copy has an error: read {1} as {2}	写しに誤りあり：{1}は{2}と読む
+Bản chép có chỗ sai: {x} có lẽ là {x}	The copy has an error: {1} is perhaps {2}	写しに誤りあり：{1}はおそらく{2}
+Sách không ghi điềm nào về “{t}”	The book has no omen about “{1}”	書物に「{1}」の兆しはありません
+Thử một từ ngắn hơn, như tên con vật hoặc đồ vật đã thấy	Try a shorter word in Vietnamese, such as the animal or object you saw	見た動物や物の名など、もっと短いベトナム語の言葉でお試しください
+Gõ thứ đã thấy trong mơ	Type what you saw in the dream, in Vietnamese	夢で見たものをベトナム語で入力してください
+Gõ việc muốn xem trước khi tính	Type your question before calculating	計算の前に占う事柄を入力してください
+Chọn đủ ngày và giờ hỏi	Choose both the date and the time of asking	問う日と時刻を両方選んでください
+Chọn phương trong danh sách	Choose a direction from the list	一覧から方位を選んでください
+Chọn một quẻ trong danh sách	Choose a hexagram from the list	一覧から卦を選んでください
+Năm sinh gõ đủ {n} số, từ {n} đến {n}	Enter the birth year with {1} digits, from {2} to {3}	生まれ年は{1}桁で、{2}から{3}まで
+Giờ hỏi nằm ngoài bảng tiết khí	The time of asking is outside the solar term table	問う時刻が節気の表の範囲外です
+Chưa có năm sinh nên bỏ qua	Skipped because no birth year was given	生まれ年がないため省略
+Điền năm sinh và giới tính ở Tùy chọn để xem thêm bước này	Enter birth year and sex under Options to see this step	オプションに生まれ年と性別を入力すると、この手順も表示されます
+một khóa nữa	one more lesson	もう一つの課
+Sách không có mục này	The book has no such entry	書物にこの項目はありません
+Sách không ghi số này, nên trang không chọn hộ	The book does not give this number, so the page does not choose for you	書物にこの数がないため、このページでは選びません
+Nhập độ dài một thước thợ ({n}–{n} cm)	Enter the length of a carpenter's chi ({1}–{2} cm)	曲尺一尺の長さを入力してください（{1}～{2} cm）
+Chọn cửa, bếp, phòng hoặc bấm vài điều ở bước {n}	Choose the door, kitchen or room, or select a few items in step {1}	戸口、台所、部屋を選ぶか、手順{1}でいくつか選んでください
+Chọn cửa, bếp, phòng hoặc bấm vài điều ở bước {n} để có kết quả	Choose the door, kitchen or room, or select a few items in step {1}, to get a result	戸口、台所、部屋を選ぶか、手順{1}でいくつか選ぶと結果が出ます
+Chưa có gì để tổng hợp	Nothing to summarize yet	まとめる内容がまだありません
+Chưa có năm sinh	No birth year yet	生まれ年が未入力
+Cần năm sinh của chủ nhà	The owner's birth year is needed	主人の生まれ年が必要です
+Điền năm sinh ở bước {n} để biết mặt nhà và lưng nhà rơi vào sao nào	Enter the birth year in step {1} to see which stars the front and back of the house fall on	手順{1}で生まれ年を入力すると、家の正面と背面がどの星に当たるか分かります
+Vận {n} không có phương riêng: mười năm đầu gửi ở {x} ({x}), mười năm sau gửi ở {x} ({x})	Period {1} has no direction of its own: the first ten years are lodged at {2} ({3}), the last ten at {4} ({5})	第{1}運には固有の方位がありません：前の十年は{2}（{3}）、後の十年は{4}（{5}）に寄せます
+sát ranh, nên đo lại	on the boundary, measure again	境界に近いので測り直してください
+Hướng đối chiếu	Facing for comparison	参照する向
+Cách sửa chung	General remedies	共通の直し方
+Tính theo vận lúc xây	Counted by the period of building	建築時の運で計算
+của căn nhà	of the house	家の
+Cửa và phòng chính hợp nhau	Door and main room are in harmony	戸口と主室は合っています
+Cửa và phòng chính không hợp	Door and main room are not in harmony	戸口と主室は合っていません
+Giỗ: gõ tên người được giỗ	Death anniversary: enter the person's name	忌日：故人の名を入力してください
+Giỗ: gõ đủ ngày và tháng âm lịch	Death anniversary: enter both lunar day and month	忌日：旧暦の日と月を両方入力してください
+Khoảng ngày vượt quá năm {n}	The date range goes past {1}	期間が{1}年を超えています
+Ngày tốt: chọn ngày dương lịch	Good day: choose a solar date	吉日：西暦の日付を選んでください
+Ngày tốt: ngày không có trong lịch	Good day: the date does not exist	吉日：その日付は暦にありません
+Gõ giờ sinh (giờ:phút)	Enter the birth time (hour:minute)	生まれた時刻を入力してください（時:分）
+Gõ đủ ngày, tháng và năm sinh (năm {n} số)	Enter day, month and year of birth (year with {1} digits)	生年月日をすべて入力してください（年は{1}桁）
+Múi giờ phải từ {n} đến {n} (Việt Nam là {n})	The time zone must be from {1} to {2} (Vietnam is {3})	時差は{1}から{2}まで（ベトナムは{3}）
+Lỗi không rõ	Unknown error	不明なエラー
+năm sinh âm lịch chưa đúng, gõ đủ {n} số	the lunar birth year is not right, enter {1} digits	旧暦の生まれ年が正しくありません。{1}桁で入力してください
+năm chưa đúng, gõ đủ {n} số	the year is not right, enter {1} digits	年が正しくありません。{1}桁で入力してください
+thiếu ngày sinh dương lịch của một người	the solar birth date of one person is missing	一人の西暦の生年月日がありません
+thông tin một người chưa đủ, kiểm lại tên, ngày sinh, vai	the details of one person are incomplete; check name, birth date and role	一人の情報が足りません。名前、生年月日、役割を確認してください
+chưa chọn việc cần xem	no activity chosen	用事が選ばれていません
+chọn ngày bắt đầu và ngày kết thúc	choose a start date and an end date	開始日と終了日を選んでください
+khoảng ngày chưa đúng: ngày kết thúc phải sau ngày bắt đầu và không quá {n} ngày	the date range is not right: the end must be after the start and within {1} days	期間が正しくありません：終了日は開始日より後で、{1}日以内にしてください
+ngày chưa đúng, chọn lại ngày, tháng, năm	the date is not right, choose the day, month and year again	日付が正しくありません。年月日を選び直してください
+năm không hợp lệ	the year is not valid	年が正しくありません
+năm phải trong khoảng {n}	the year must be within {1}	年は{1}の範囲で指定してください
+việc không hợp lệ	the activity is not valid	用事が正しくありません
+chọn một khóa để tra	choose a key to look up	調べる項目を選んでください
+Không có thẻ nào cho khóa này	There is no card for this key	この項目のカードはありません
+{x} phải là một số	{1} must be a number	{1}は数で入力してください
+Chưa tính được. {x}	Could not calculate. {1}	計算できませんでした。{1}
+máy chủ đang bận, thử lại sau	the server is busy, try again later	サーバーが混み合っています。後でもう一度お試しください
+gửi quá nhiều yêu cầu, chờ một chút rồi thử lại	too many requests, wait a moment and try again	リクエストが多すぎます。少し待ってからお試しください
+không có đường dẫn này	this path does not exist	このアドレスはありません
+Trang này đang được làm lại	This page is being rebuilt	このページは作り直し中です
+Mã truy cập	Access code	アクセスコード
+Không có thần sát nào rơi vào bốn trụ	No symbolic star falls on the four pillars	四柱に入る神殺はありません
+Kim Lâu Thê (hại vợ)	Kim Lau The (harm to the wife)	金楼妻（妻に害）
+Kim Lâu Tử (hại con)	Kim Lau Tu (harm to children)	金楼子（子に害）
+Kim Lâu Súc (hại vật nuôi, của cải)	Kim Lau Suc (harm to livestock and wealth)	金楼畜（家畜と財に害）
+Tuổi này thuộc {n} tuổi dân gian cho là không kỵ Kim Lâu	This is one of the {1} ages folk custom exempts from Kim Lau	民間で金楼を忌まないとする{1}つの年齢の一つです
+thuộc {n} tuổi không kỵ	one of the {1} exempt ages	忌まない{1}つの年齢の一つ
+Nhất Cát	Nhat Cat (first, good)	一吉
+Nhì Nghi	Nhi Nghi (second, fitting)	二宜
+Tam Địa Sát	Tam Dia Sat (third, bad)	三地殺
+Tứ Tấn Tài	Tu Tan Tai (fourth, gains)	四進財
+Lục Hoang Ốc	Luc Hoang Oc (sixth, bad)	六荒屋
+Đại lợi	Most favorable	大利
+Kỵ chồng	Avoid: husband	夫を忌む
+Kỵ cô dâu	Avoid: bride	新婦を忌む
+Kỵ cha mẹ chồng	Avoid: husband's parents	夫の父母を忌む
+Kỵ cha mẹ cô dâu	Avoid: bride's parents	新婦の父母を忌む
+Kỵ người mai mối, con đầu	Avoid: matchmaker, first child	仲人、第一子を忌む
+Chủ cửa hàng	Shop owner	店主
+Chủ tang	Chief mourner	喪主
+Người góp vốn	Investor	出資者
+Người làm việc	Person acting	用事の本人
+Người mượn tuổi	Stand-in	代役
+Người mất	Deceased	故人
+Vợ hoặc chồng	Spouse	配偶者
+Con trưởng hoặc người đứng lễ	Eldest child or the person leading the ceremony	長子または儀式を行う人
+Người đứng ra làm nhà	The person building the house	家を建てる人
+Chỉ báo ngày xung tuổi	Only days that clash with the birth sign are reported	年の支と冲する日だけを示します
+Chỉ báo ngày xung tuổi để tránh mặt	Only days that clash with the birth sign are reported, so that person can stay away	年の支と冲する日だけを示します（その日は立ち会いを避ける）
+Ngày không xung tuổi người mất	The day does not clash with the birth sign of the deceased	故人の年の支と冲しない日
+Người đứng lễ thay khi chủ nhà phạm tuổi; khi có người này, ngày chọn theo tuổi họ	Leads the ceremony when the owner's age is unfavorable; the day is then chosen by this person's age	施主の年齢が忌みに当たるとき代わりに儀式を行う人。この人がいれば、その年齢で日を選びます
+Đã có người mượn tuổi đứng lễ: chủ nhà chỉ báo xung tuổi để tránh mặt	A stand-in leads the ceremony: for the owner only clashes are reported, so they can stay away	代役が儀式を行います：施主は冲する日だけを示します（立ち会いを避ける）
+Chọn giờ	Choose the hour	時刻を選ぶ
+{x}Chưa chọn gì	{1}Nothing chosen	{1}未選択
+So {n} căn	Compare {1} units	{1}軒を比較
+Kết luận · căn {n}	Conclusion · unit {1}	結論 · {1}軒目
+Chi tiết căn {n}: {x}	Details of unit {1}: {2}	{1}軒目の詳細：{2}
+Nếu tính năm theo Lập Xuân ({x})	If the year is counted from Start of Spring ({1})	立春で年を数える場合（{1}）
+{x} không có sao chính	{1} has no main star	{1}に主星はありません
+Giáp Mộc cao ngất trời, muốn thoát thai thì cần Hỏa	Jia Wood towers to the sky; to be transformed it needs Fire	甲木は天にそびえる。脱胎するには火を要する
+Ất Mộc tuy mềm, vẫn xẻ được dê, mổ được trâu (chế được Mùi, Sửu)	Yi Wood, though soft, can cut up the goat and the ox (it controls Wei and Chou)	乙木は柔らかくても、羊を割き牛を解く（未、丑を制する）
+Bính Hỏa mãnh liệt, lấn sương khinh tuyết	Bing Fire is fierce; it defies frost and scorns snow	丙火は猛烈で、霜を欺き雪を侮る
+Đinh Hỏa mềm mà trung chính, tính bên trong sáng ấm	Ding Fire is gentle and upright, bright and warm within	丁火は柔和で中正、内に明るく温かい
+Mậu Thổ vững nặng, vừa trung vừa chính	Wu Earth is firm and heavy, balanced and upright	戊土は固く重く、中にして正
+Kỷ Thổ thấp ẩm, trung chính mà chứa giữ	Ji Earth is low and moist, upright and able to hold	己土は低く湿り、中正で蓄える
+Canh Kim mang sát khí, cứng mạnh bậc nhất	Geng Metal carries a killing force, the strongest of all	庚金は殺気を帯び、剛健の最たるもの
+Tân Kim mềm yếu, ấm nhuận mà trong	Xin Metal is soft, warm, moist and clear	辛金は軟弱で、温潤にして清い
+Nhâm Thủy mênh mông, tiết được khí Kim	Ren Water is vast and drains the qi of Metal	壬水は広大で、金の気を泄らす
+Quý Thủy rất yếu mà thông tới bến trời	Gui Water is very weak yet reaches the shore of heaven	癸水はきわめて弱いが、天の渡しに達する
+Trích Thiên Tủy, bài Thiên can	Di Tian Sui, chapter on the heavenly stems	『滴天髄』天干の章
+Đại vận xem chi, năm xem can	In luck pillars look at the branch, in years at the stem	大運は支を、年は干を見る
+Tháng là đề cương	The month is the guiding thread	月は提綱
+Bốn ô chính có sao tốt thì định là quý; ba phương ít sao dữ chầu về mới là đẹp	Good stars in the four main palaces mean honor; it is fine only when few harsh stars face in from the three sides	四正に吉星があれば貴と定まる。三方から照らす凶星が少なくてこそ美しい
+Họa phúc không xét theo một đường, tốt xấu không đoán theo một lệ	Fortune and misfortune are not judged along one line, nor good and bad by one rule	禍福は一つの道で論ぜず、吉凶は一つの例で断ぜず
+Mệnh, Thân được sao tốt là điều cốt yếu; vận gặp sao tốt thì vẻ vang	Good stars in Life and Body are essential; honor comes when the decade meets good stars	命と身に吉星を得るのが肝要。運で吉星に会えば栄える
+Phải xét thật kỹ rồi mới luận được họa phúc, vinh nhục của người	Only after careful study can one speak of a person's fortune and honor	よくよく調べて初めて、人の禍福と栄辱を論じられる
+Với nam, trước hết xem Mệnh và Thân	For a man, look first at Life and Body	男性はまず命と身を見る
+Với nữ, trước hết xem Mệnh và Thân	For a woman, look first at Life and Body	女性はまず命と身を見る
+Kế đó xem ô Phúc Đức	Then look at the Fortune palace	次に福徳宮を見る
+Thứ ba xem ô Phúc Đức	Third, look at the Fortune palace	三番目に福徳宮を見る
+Thứ ba xem ô chồng	Third, look at the husband's palace	三番目に夫の宮を見る
+Thứ tư xem con cái, dâu rể, tiền bạc, nhà đất	Fourth, look at children, in-laws, money, land and house	四番目に子、嫁婿、金銭、家と土地を見る
+Lại xem Điền Trạch, Nô Bộc, Tật Ách	Then look at Property, Friends and Health	さらに田宅、奴僕、疾厄を見る
+Kế đó xem Tài Bạch, Quan Lộc, Thiên Di: đều cần sao sáng mới tốt; sao tối lại tụ sao dữ thì xấu	Then look at Wealth, Career and Travel: all need bright stars to be good; dim stars gathered with harsh ones are bad	次に財帛、官禄、遷移を見る：いずれも明るい星があってこそ良く、暗い星に凶星が集まれば悪い
+Gộp vận {n} năm, vận năm, Thái Tuế, tháng, ngày, giờ mà xét rồi mới luận	Weigh the {1}-year decade, the year, Tai Sui, month, day and hour together before judging	{1}年の運、年の運、太歳、月、日、時を合わせて見てから論じる
+Ô của vận toàn sao tốt, sáng, không có sáu sao dữ thì mười năm yên ổn	If the decade palace holds only good, bright stars and none of the six harsh ones, the ten years are peaceful	運の宮が吉星ばかりで明るく、六凶星がなければ十年は安穏
+Đây là vận {n} năm đang đi	This is the current {1}-year decade	これが今の{1}年の運です
+đang xem	being viewed	表示中
+Cửa tốt gặp ba kỳ thì mọi việc đều nên; lại phải soát các ô bên cạnh, các ô khác không được có vết xấu	A good door meeting the three wonders suits every matter; still check the neighboring palaces, the others must not have a flaw	吉門が三奇に会えば万事によい。さらに隣の宮も調べ、ほかの宮に凶の疵があってはならない
+Có cửa không có kỳ vẫn dùng được; có kỳ không có cửa thì nên chọn giờ khác	A door without a wonder can still be used; a wonder without a door calls for another hour	門があって奇がなくても使えるが、奇があって門がなければ別の時を選ぶ
+Giả như sao dữ gặp kỳ và cửa, mọi việc vẫn xấu, không dùng được	If a harsh star meets a wonder and a door, all is still bad and cannot be used	もし凶星が奇と門に会えば、万事なお凶で使えない
+Quẻ Thể là chủ, quẻ Dụng là việc; quẻ hỗ ứng vào khoảng giữa của việc, quẻ biến ứng vào lúc cuối	The Body trigram is the host, the Use trigram the matter; the mutual hexagram answers to the middle, the changed one to the end	体卦は主、用卦は事。互卦は事の中ほど、変卦は終わりに応じる
+Thể Dụng hòa nhau thì mưu việc tốt lành	When Body and Use are in harmony, plans go well	体用が和すれば謀る事は吉
+Trước xem hai cung Trực phù, Trực sử có cách gì, sinh khắc ra sao, có hình, mộ không; sau đó mới tìm điều tốt xấu khác mà đoán kỹ	First see what pattern the Duty Chief and Duty Door palaces have, how they generate or control, and whether there is punishment or tomb; only then look for other signs and judge closely	まず値符と値使の宮にどんな格があるか、生剋はどうか、刑や墓があるかを見て、その後ほかの吉凶を探して詳しく断じる
+Xem theo giờ lập bàn thì trọng ô của giờ: Trực phù là mình, Trực sử là người đi cùng	When judging by the hour of the board, the hour palace weighs most: the Duty Chief is oneself, the Duty Door the companion	立てた時刻で見るときは時の宮を重んじる：値符は自分、値使は同行者
+Xem việc cầu tài, các thuyết khác nhau; chia thể dụng thì lấy Sinh môn làm chủ	On seeking wealth the theories differ; when dividing Body and Use, take the Life door as the main one	求財の見方は説が分かれる。体用を分けるなら生門を主とする
+Xem việc thăng chức thì lấy Khai môn mà quyết	For promotion, decide by the Open door	昇進の事は開門で決める
+Kỳ Môn Bảo Giám, phàm lệ	Qi Men Bao Jian, introductory rules	『奇門宝鑑』凡例
+Kỳ Môn Độn Giáp Nguyên Linh Kinh	Qi Men Dun Jia Yuan Ling Jing	『奇門遁甲元霊経』
+Kỳ Môn Độn Giáp Thống Tông, lời chú bài phú cuối sách	Qi Men Dun Jia Tong Zong, notes to the rhapsody at the end	『奇門遁甲統宗』巻末の賦の注
+Đường đi, ốm đau, tin tức	Roads, illness, news	道、病、知らせ
+Đồ gỗ, giấy tờ, cưới hỏi, của cải, việc quan lại	Wooden goods, papers, marriage, wealth, official matters	木の品、書類、縁談、財、官の事
+Đi xa, xe thuyền	Travel, vehicles and boats	遠出、車と船
+Điềm lành, việc triệu gọi, chuyện kín	Good omens, summons, secret matters	吉兆、召し出し、内密の事
+Đánh nhau, kiện tụng, tang tóc, chuyện cũ về nhà ruộng	Fights, lawsuits, mourning, old matters of house and land	争い、訴訟、喪、家と田の古い事
+Ăn uống, cưới hỏi, cúng tế	Food, marriage, offerings	飲食、縁談、祭祀
+Ánh sáng lạ, tơ bông; giấy tờ, việc quan	Strange light, silk and cotton; papers, official matters	怪しい光、絹と綿。書類、官の事
+Tranh đấu, cãi vã, lo sợ, chuyện lạ	Strife, quarrels, fear, strange events	争い、口論、恐れ、怪事
+Nhà ruộng, vườn tược, tranh chấp	House, land, gardens, disputes	家と田、庭園、争い
+Lừa dối, ấn tín, người giúp việc bỏ đi; làm sơ truyền thì việc cũ làm lại	Deceit, seals, servants leaving; as the first transmission, an old matter is taken up again	欺き、印章、使用人が去る。初伝なら古い事をやり直す
+Chuyện kín, chuyện mờ ám, việc của phụ nữ	Secret matters, shady affairs, women's matters	内密の事、後ろ暗い事、女性の事
+Chuyện kín, tan rã, ban thưởng; dao kéo, người giúp việc, tin tức	Secret matters, dissolution, rewards; blades, servants, news	内密の事、離散、賞与。刃物、使用人、知らせ
+Trong nhà gặp ách	Trouble in the home	家の中に厄がある
+Trước xấu sau tốt	Bad first, good later	先に凶、後に吉
+Bệnh, kiện, thai đều xấu	Illness, lawsuits and pregnancy are all bad	病、訴訟、出産とも凶
+Bệnh nặng, đi đường gặp nạn, hôn nhân tan	Grave illness, trouble on the road, marriage breaks up	重い病、道中の災難、結婚が破れる
+Bệnh, của, thai, cưới hỏi đều xấu; người đi không về, tìm người không gặp	Illness, wealth, pregnancy and marriage are all bad; the traveler does not return, the person sought is not found	病、財、出産、縁談とも凶。旅人は帰らず、尋ね人は見つからない
+Nam gặp thiên phiền, nữ gặp địa phiền đều có nạn	A man under Tian Fan or a woman under Di Fan meets trouble	男は天煩、女は地煩に会えば難がある
+Âm dương chia lìa, trộm cướp sinh	Yin and yang part, theft arises	陰陽が離れ、盗難が生じる
+Thiếu thì bỏ qua bước này	If missing, this step is skipped	なければこの手順は省きます
+Một việc hỏi một lần	Ask about one matter once	一つの事は一度だけ問う
+Mỗi quẻ hỏi một việc, nói rõ việc và người	Each hexagram asks one matter; state the matter and the person clearly	一卦で一事を問い、事と人をはっきり述べる
+Hỏi dồn nhiều việc, hôm nay hỏi mai hỏi lại, hoặc gieo liền bốn năm quẻ thì không nghiệm	Asking many things at once, asking again the next day, or casting four or five in a row gives no true answer	多くの事をまとめて問う、今日問うて明日また問う、続けて四、五卦を立てると当たらない
+Bản chép mới có một phần	Only part of the copy is available	写しは一部のみ
+âm, nhuận	lunar, leap	旧暦、閏
+âm	lunar	旧暦
+nhuận	leap	閏
+dưới {n} ngày	less than {1} days	{1}日未満
+dưới {n} giờ	less than {1} hours	{1}時間未満
+không nên	not advised	避けたほうがよい
+nên kết giao	good for friendship	交わるとよい
+Đầu việc	Start	事の初め
+Giữa việc	Middle	事の途中
+Kết việc	End	事の結末
+Trên can	On the stem	干の上
+Trên chi	On the branch	支の上
+bậc trên	upper grade	上等
+bậc giữa	middle grade	中等
+bậc dưới	lower grade	下等
+Tục	Custom	習俗
+Các lễ	Ceremonies	儀礼
+Tiếp: {x}	Next: {1}	次：{1}
+vợ chồng	spouses	夫婦
+玄 Huyền: huyền diệu, điều mắt thường không thấy	玄 Xuan: the profound, what the eye does not see	玄（げん）：奥深いもの、目に見えないもの
+經 Kinh: sách xưa được truyền lại làm gốc	經 Jing: old books handed down as a foundation	經（きょう）：根本として伝えられた古い書物
+考 Khảo: tra xét, tìm cho ra lẽ	考 Kao: to examine and find the reason	考（こう）：調べて道理を明らかにすること
+{x}: chọn nam hoặc nữ	{1}: choose male or female	{1}：男性か女性を選んでください
+{x}: gõ đủ ngày, tháng và năm sinh (năm {n} số)	{1}: enter day, month and year of birth (year with {2} digits)	{1}：生年月日をすべて入力してください（年は{2}桁）
+{x}: năm sinh phải trong khoảng {n}–{n}	{1}: the birth year must be within {2}–{3}	{1}：生まれ年は{2}～{3}の範囲で指定してください
+Nhập ngày sinh ít nhất một người	Enter at least one person's date of birth	少なくとも一人の生年月日を入力してください
+Năm sinh từ {n} đến {n}	Birth year from {1} to {2}	生まれ年は{1}から{2}まで
+chỉ tính được từ {n} đến {n}	only dates from {1} to {2} can be calculated	計算できるのは{1}から{2}までです
+khoảng ngày tối đa {n} ngày	the date range is at most {1} days	期間は最長{1}日です
+tối đa {n} người	at most {1} people	最大{1}人まで
+người gieo tự khai	stated by the person casting	占う人の申告

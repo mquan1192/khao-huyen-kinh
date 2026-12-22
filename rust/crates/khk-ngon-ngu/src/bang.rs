@@ -163,7 +163,11 @@ pub(crate) fn dau() -> &'static str {
     static DAU: OnceLock<String> = OnceLock::new();
     DAU.get_or_init(|| {
         let mut h = 0xcbf2_9ce4_8422_2325_u64;
-        for b in [THUAT_NGU, JS, CHU_HAN].iter().chain(CAU).flat_map(|t| t.bytes()) {
+        for b in [THUAT_NGU, JS, CHU_HAN]
+            .iter()
+            .chain(CAU)
+            .flat_map(|t| t.bytes())
+        {
             h = (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
         }
         format!("{h:016x}")
@@ -196,13 +200,20 @@ mod tests {
     fn mau_du_cho_trong() {
         for m in &bang().mau {
             assert!(!m.o.is_empty(), "mẫu lạ: {}", m.dong.vi);
+            let o = ["{n}", "{x}", "{t}"].map(|k| m.dong.vi.matches(k).count());
             assert_eq!(
-                m.dong.vi.matches("{n}").count() + m.dong.vi.matches("{x}").count(),
+                o.iter().sum::<usize>(),
                 m.dong.vi.matches('{').count(),
                 "chỗ trống lạ: {}",
                 m.dong.vi
             );
             for ngu in [Ngu::En, Ngu::Ja] {
+                let thua = format!("{{{}}}", m.o.len() + 1);
+                assert!(
+                    !m.dong.theo(ngu).contains(&thua),
+                    "bản dịch thừa {thua}: {}",
+                    m.dong.vi
+                );
                 for i in 1..=m.o.len() {
                     assert!(
                         m.dong.theo(ngu).contains(&format!("{{{i}}}")),
@@ -211,6 +222,17 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+    #[test]
+    fn chu_han_du_cot() {
+        for d in CHU_HAN
+            .lines()
+            .filter(|d| !d.is_empty() && !d.starts_with('#'))
+        {
+            let cot: Vec<_> = d.split('\t').collect();
+            assert_eq!(cot.len(), 5, "{d}");
+            assert!(cot.iter().all(|c| !c.trim().is_empty()), "cột trống: {d}");
         }
     }
 }

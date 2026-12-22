@@ -307,7 +307,7 @@ pub fn ket_qua(r: &Value) -> String {
         &[("class", "kq kq-luc-nham"), ("data-kq", "luc-nham")],
         |h| {
             h.the("section", &[("class", "wg ln-dau")], |h| {
-                h.the_chu("h2", &[], s(r, "viec"));
+                h.the_chu("h2", &[("translate", "no")], s(r, "viec"));
                 let t = &r["tru"];
                 h.the_chu(
                     "p",

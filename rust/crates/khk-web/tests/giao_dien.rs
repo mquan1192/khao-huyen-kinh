@@ -423,7 +423,7 @@ async fn trang_va_doan_nen_luc_gui() {
         let goc = get(port, duong_dan, &[]).await;
         assert_eq!(goc.0, 200);
         assert!(header(&goc.1, "content-encoding").is_none(), "{duong_dan}");
-        assert_eq!(header(&goc.1, "vary"), Some("accept-encoding"));
+        assert_eq!(header(&goc.1, "vary"), Some("accept-encoding, cookie"));
         for (nhan, ma, giai) in [
             ("gzip, deflate, br", "br", giai_br as fn(&[u8]) -> Vec<u8>),
             ("gzip", "gzip", giai_gz),
@@ -431,7 +431,7 @@ async fn trang_va_doan_nen_luc_gui() {
             let (st, dau, than) = get(port, duong_dan, &[("Accept-Encoding", nhan)]).await;
             assert_eq!(st, 200, "{duong_dan} {nhan}");
             assert_eq!(header(&dau, "content-encoding"), Some(ma), "{duong_dan}");
-            assert_eq!(header(&dau, "vary"), Some("accept-encoding"));
+            assert_eq!(header(&dau, "vary"), Some("accept-encoding, cookie"));
             assert_eq!(header(&dau, "cache-control"), Some("no-cache"));
             assert!(than.len() * 3 < goc.2.len(), "{duong_dan} {ma}: chưa nén");
             assert_eq!(giai(&than), goc.2, "{duong_dan} {ma}");
@@ -462,7 +462,7 @@ async fn trang_va_doan_nen_luc_gui() {
     assert_eq!(st, 200);
     assert_eq!(header(&dau, "content-encoding"), Some("gzip"));
     assert_eq!(header(&dau, "cache-control"), Some("no-store"));
-    assert_eq!(header(&dau, "vary"), Some("accept-encoding"));
+    assert_eq!(header(&dau, "vary"), Some("accept-encoding, cookie"));
     assert_eq!(giai_gz(&than), goc);
     let (st, dau, _) = post(
         port,

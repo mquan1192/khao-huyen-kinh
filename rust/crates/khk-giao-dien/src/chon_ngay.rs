@@ -478,7 +478,11 @@ fn tom_tat_the(h: &mut Html, r: &Value, nam: i64) {
                             h.the_chu("small", &[], vai);
                         }
                         // Tên người xem gõ thì giữ nguyên ở bản tiếng Anh, tiếng Nhật.
-                        let tt: &[ThuocTinh<'_>] = if ten_rieng { &[("translate", "no")] } else { &[] };
+                        let tt: &[ThuocTinh<'_>] = if ten_rieng {
+                            &[("translate", "no")]
+                        } else {
+                            &[]
+                        };
                         h.the_chu("b", tt, s(p, "name"));
                         h.chu(&format!(" · {}", s(p, "year_ganzhi_vi")));
                     });

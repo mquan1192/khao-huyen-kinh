@@ -322,26 +322,22 @@ fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &s
     if ngon_ngu {
         tt_nhom.push(("translate", "no"));
     }
-    h.the(
-        "div",
-        &tt_nhom,
-        |h| {
-            for (gia_tri, chu, lop_nut) in nut {
-                let mut tt: Vec<ThuocTinh<'_>> = vec![
-                    ("type", "button"),
-                    (thuoc_tinh, gia_tri),
-                    ("aria-pressed", "false"),
-                ];
-                if ngon_ngu {
-                    tt.push(("lang", gia_tri));
-                }
-                if !lop_nut.is_empty() {
-                    tt.push(("class", lop_nut));
-                }
-                h.the_chu("button", &tt, chu);
+    h.the("div", &tt_nhom, |h| {
+        for (gia_tri, chu, lop_nut) in nut {
+            let mut tt: Vec<ThuocTinh<'_>> = vec![
+                ("type", "button"),
+                (thuoc_tinh, gia_tri),
+                ("aria-pressed", "false"),
+            ];
+            if ngon_ngu {
+                tt.push(("lang", gia_tri));
             }
-        },
-    );
+            if !lop_nut.is_empty() {
+                tt.push(("class", lop_nut));
+            }
+            h.the_chu("button", &tt, chu);
+        }
+    });
 }
 
 const GIAO_DIEN: [(&str, &str, &str); 3] = [

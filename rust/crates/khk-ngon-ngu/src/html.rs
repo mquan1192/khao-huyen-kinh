@@ -9,7 +9,16 @@ use crate::{Ngu, bang, dau_bang};
 
 /// Thuộc tính người xem đọc được.
 const THUOC_TINH: [&str; 10] = [
-    "aria-label", "title", "placeholder", "alt", "data-than", "data-w", "data-vi", "data-chu", "data-nhan", "data-ten",
+    "aria-label",
+    "title",
+    "placeholder",
+    "alt",
+    "data-than",
+    "data-w",
+    "data-vi",
+    "data-chu",
+    "data-nhan",
+    "data-ten",
 ];
 
 fn bo_thoat(s: &str) -> Cow<'_, str> {
@@ -167,8 +176,12 @@ fn cau_co_thuat_ngu(con: &str, bo: &mut Bo) -> Option<(Option<String>, usize)> {
     let mut sau = cau.as_str();
     for (mo, chu) in the_nao {
         let goc = bo_thoat(chu);
-        let Some(ten) = bo.dich_du(&goc) else { continue };
-        let Some((dau, dai)) = tim_khong_hoa(sau, ten.trim()) else { continue };
+        let Some(ten) = bo.dich_du(&goc) else {
+            continue;
+        };
+        let Some((dau, dai)) = tim_khong_hoa(sau, ten.trim()) else {
+            continue;
+        };
         thoat(&mut da, &sau[..dau]);
         let ten_the = mo[1..].split(' ').next().unwrap_or_default();
         ghi_the(&mut da, mo, ten_the, chu, bo);
@@ -245,14 +258,19 @@ fn ghi_the(ra: &mut String, the: &str, ten: &str, sau: &str, bo: &mut Bo) {
     let la_term = la_term(the);
     let mut co_t = false;
     while let Some(i) = con.find("=\"") {
-        let Some(dai) = con[i + 2..].find('"') else { break };
+        let Some(dai) = con[i + 2..].find('"') else {
+            break;
+        };
         let khoa = con[..i].rsplit(' ').next().unwrap_or("");
         let gia_tri = &con[i + 2..i + 2 + dai];
         ra.push_str(&con[..i + 2]);
         co_t |= khoa == "data-t";
         if ten == "html" && khoa == "lang" {
             ra.push_str(bo.ngu().ma());
-        } else if THUOC_TINH.contains(&khoa) || ten == "option" && khoa == "label" || ten == "optgroup" && khoa == "label" {
+        } else if THUOC_TINH.contains(&khoa)
+            || ten == "option" && khoa == "label"
+            || ten == "optgroup" && khoa == "label"
+        {
             let goc = bo_thoat(gia_tri);
             thoat(ra, &bo.dich(&goc));
         } else if gia_tri.contains("/a/")

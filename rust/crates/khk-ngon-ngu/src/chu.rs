@@ -27,12 +27,22 @@ const TACH: [&[(&str, &str)]; 6] = [
     &[("; ", "；")],
     &[(": ", "：")],
     &[(", ", "、")],
-    &[(", ", "、"), (" (", "（"), (") ", "）"), (" [", "［"), ("] ", "］"), (" / ", " / "), ("–", "–"), (" + ", " + ")],
+    &[
+        (", ", "、"),
+        (" (", "（"),
+        (") ", "）"),
+        (" [", "［"),
+        ("] ", "］"),
+        (" / ", " / "),
+        ("–", "–"),
+        (" + ", " + "),
+    ],
 ];
 
 /// Dấu ở hai đầu một vế, không thuộc câu tra.
 const DAU_RIA: &[char] = &[
-    '.', ',', ';', ':', '!', '?', '…', '(', ')', '[', ']', '·', '→', '←', '↗', '›', '‹', '“', '”', '"', '+', '|', '/', '*', '•', '–', '-', ' ', '°', '#', '>', '`', '{', '}',
+    '.', ',', ';', ':', '!', '?', '…', '(', ')', '[', ']', '·', '→', '←', '↗', '›', '‹', '“', '”',
+    '"', '+', '|', '/', '*', '•', '–', '-', ' ', '°', '#', '>', '`', '{', '}',
 ];
 
 fn co_chu(s: &str) -> bool {
@@ -52,8 +62,10 @@ fn co_dau_viet(s: &str) -> bool {
 
 fn la_so(s: &str) -> bool {
     s.chars().any(|c| c.is_ascii_digit())
-        && s.chars()
-            .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | ':' | '/' | '-' | '–' | '°' | '%' | '+' | '−'))
+        && s.chars().all(|c| {
+            c.is_ascii_digit()
+                || matches!(c, '.' | ',' | ':' | '/' | '-' | '–' | '°' | '%' | '+' | '−')
+        })
 }
 
 /// Số viết theo lối Việt sang lối chung: `187,5` → `187.5`; ngày `22/12/2026` → `2026-12-22`, `22/12` → `12/22`.
@@ -131,7 +143,11 @@ impl Bo {
         let dau = &chu[..chu.len() - chu.trim_start().len()];
         let cuoi = &chu[chu.trim_end().len()..];
         let gon = giua.split_whitespace().collect::<Vec<_>>().join(" ");
-        let ra = if self.ngu == Ngu::Ja { self.doan_nhat(&gon) } else { self.doan(&gon, 0) };
+        let ra = if self.ngu == Ngu::Ja {
+            self.doan_nhat(&gon)
+        } else {
+            self.doan(&gon, 0)
+        };
         Cow::Owned(format!("{dau}{ra}{cuoi}"))
     }
 
@@ -161,7 +177,9 @@ impl Bo {
         let mut con = s;
         while let Some(mo) = con.find(" (") {
             let dong = con[mo..].find(')').map(|d| mo + d);
-            let (truoc, han) = con[..mo].rsplit_once(' ').map_or(("", &con[..mo]), |(t, h)| (t, h));
+            let (truoc, han) = con[..mo]
+                .rsplit_once(' ')
+                .map_or(("", &con[..mo]), |(t, h)| (t, h));
             if let Some(dong) = dong
                 && !han.is_empty()
                 && han.chars().all(la_han)
@@ -217,7 +235,11 @@ impl Bo {
             && han.chars().all(la_han)
             && let Some(t) = self.tra(viet).or_else(|| self.ghep_ten(viet))
         {
-            return if self.ngu == Ngu::Ja { t } else { format!("{t} {han}") };
+            return if self.ngu == Ngu::Ja {
+                t
+            } else {
+                format!("{t} {han}")
+            };
         }
         // Câu có chữ người dùng gõ: khớp cả đoạn trước khi tách, vì chữ đó có thể có dấu chấm.
         if bac == 0 {
@@ -250,7 +272,11 @@ impl Bo {
         for (i, p) in phan.iter().enumerate() {
             ra.push_str(p);
             if let Some((vi, ja)) = dau.get(i) {
-                ra.push_str(if self.ngu == Ngu::Ja && !co_dau_viet(p) { ja } else { vi });
+                ra.push_str(if self.ngu == Ngu::Ja && !co_dau_viet(p) {
+                    ja
+                } else {
+                    vi
+                });
             }
         }
         ra
@@ -278,7 +304,13 @@ impl Bo {
         // Vế thiếu của một nhánh thử không tính là thiếu của câu.
         let giu = self.thieu.take();
         let bo_cham = s.trim_end_matches('.');
-        for (chuoi, t, c) in [(s, "", ""), (bo_cham, "", &s[bo_cham.len()..]), (loi, truoc, sau)] {
+        let muc = bo_dau_muc(s);
+        for (chuoi, t, c) in [
+            (s, "", ""),
+            (bo_cham, "", &s[bo_cham.len()..]),
+            (muc, &s[..s.len() - muc.len()], ""),
+            (loi, truoc, sau),
+        ] {
             for m in &bang.mau {
                 if let Some(ra) = self.khop(m, chuoi) {
                     self.thieu = giu;
@@ -322,11 +354,22 @@ impl Bo {
         if let Some(t) = s.strip_suffix('.').and_then(lay) {
             return Some(format!("{t}{}", self.dau_cuoi(".")));
         }
+        // Dấu đầu mục ("### ", "- ", "▲ ") trước một câu kết thúc bằng ngoặc: chỉ bỏ dấu đầu mục.
+        let muc = bo_dau_muc(s);
+        if muc.len() < s.len()
+            && let Some(t) = self.tra(muc)
+        {
+            return Some(format!("{}{t}", &s[..s.len() - muc.len()]));
+        }
         let (truoc, loi, sau) = lot(s);
         let t = lay(loi)
             .map(str::to_owned)
             .or_else(|| lay(&thuong_dau(loi)).map(hoa_dau))
-            .or_else(|| (!la_hoa(loi)).then(|| lay(&hoa_dau(loi)).map(str::to_owned)).flatten())?;
+            .or_else(|| {
+                (!la_hoa(loi))
+                    .then(|| lay(&hoa_dau(loi)).map(str::to_owned))
+                    .flatten()
+            })?;
         Some(format!("{truoc}{t}{}", self.dau_cuoi(sau)))
     }
 
@@ -349,10 +392,16 @@ impl Bo {
         let con = s.strip_prefix(m.khuc[0])?;
         let mut o = Vec::with_capacity(m.o.len());
         self.lap(m, 0, con, &mut o)?;
-        let mut ra = m.dong.theo(self.ngu).to_owned();
-        for (i, x) in o.iter().enumerate() {
-            ra = ra.replace(&format!("{{{}}}", i + 1), x);
+        // Lấp một lượt từ trái sang phải: chữ người dùng gõ có "{2}" cũng không bị thay nữa.
+        let mut ra = String::new();
+        let mut con = m.dong.theo(self.ngu);
+        while let Some((truoc, sau)) = con.split_once('{') {
+            ra.push_str(truoc);
+            let (so, tiep) = sau.split_once('}')?;
+            ra.push_str(o.get(so.parse::<usize>().ok()?.checked_sub(1)?)?);
+            con = tiep;
         }
+        ra.push_str(con);
         Some(ra)
     }
 
@@ -377,7 +426,9 @@ impl Bo {
         let mut tu = 0;
         loop {
             let den = if cuoi {
-                con.len().checked_sub(ke.len()).filter(|d| con.is_char_boundary(*d) && &con[*d..] == ke)?
+                con.len()
+                    .checked_sub(ke.len())
+                    .filter(|d| con.is_char_boundary(*d) && &con[*d..] == ke)?
             } else {
                 tu + con[tu..].find(ke)?
             };
@@ -436,7 +487,11 @@ impl Bo {
             for j in (i + 1..=tu.len().min(i + 6)).rev() {
                 let cum = tu[i..j].join(" ");
                 if let Some(d) = self.bang.ten.get(cum.as_str()) {
-                    thay = Some((Cow::Borrowed(d.theo(self.ngu)), j, j == i + 1 && CAN.contains(&tu[i])));
+                    thay = Some((
+                        Cow::Borrowed(d.theo(self.ngu)),
+                        j,
+                        j == i + 1 && CAN.contains(&tu[i]),
+                    ));
                     break;
                 }
             }
@@ -463,8 +518,17 @@ impl Bo {
     }
 }
 
-const CAN: [&str; 10] = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
-const CHI: [&str; 12] = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const CAN: [&str; 10] = [
+    "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý",
+];
+const CHI: [&str; 12] = [
+    "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi",
+];
+
+/// Bỏ dấu đầu mục, giữ dấu ở cuối.
+fn bo_dau_muc(s: &str) -> &str {
+    s.trim_start_matches(['#', '-', '≈', '▲', ' '])
+}
 
 /// Tách dấu ở hai đầu.
 fn lot(s: &str) -> (&str, &str, &str) {
@@ -476,7 +540,10 @@ fn lot(s: &str) -> (&str, &str, &str) {
 
 /// Tách `s` ở mọi dấu của `bo`; phần rỗng không xuất hiện.
 /// Bộ chỉ có dấu phẩy thì bỏ qua dấu phẩy nằm trong ngoặc: "nơi (a, b)" là một cụm.
-fn tach<'a>(s: &'a str, bo: &[(&'static str, &'static str)]) -> (Vec<&'a str>, Vec<(&'static str, &'static str)>) {
+fn tach<'a>(
+    s: &'a str,
+    bo: &[(&'static str, &'static str)],
+) -> (Vec<&'a str>, Vec<(&'static str, &'static str)>) {
     let mut phan = Vec::new();
     let mut dau = Vec::new();
     let mut con = s;
@@ -488,7 +555,11 @@ fn tach<'a>(s: &'a str, bo: &[(&'static str, &'static str)]) -> (Vec<&'a str>, V
             match c {
                 '(' | '[' => sau += 1,
                 ')' | ']' => sau -= 1,
-                ',' if sau == 0 && i > dau_cum && s[i..].starts_with(phay.0) && i + phay.0.len() < s.len() => {
+                ',' if sau == 0
+                    && i > dau_cum
+                    && s[i..].starts_with(phay.0)
+                    && i + phay.0.len() < s.len() =>
+                {
                     phan.push(&s[dau_cum..i]);
                     dau.push(*phay);
                     dau_cum = i + phay.0.len();
