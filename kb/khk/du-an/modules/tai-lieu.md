@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `22354ba0d358` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `9c50c6f4ab38` · State: current
 
 ## README (`README.md`)
 
@@ -23,20 +23,20 @@
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
 - Tóm tắt (`docs/DOI_CHIEU_SACH.md:11`)
-- Bát Tự (`docs/DOI_CHIEU_SACH.md:68`)
-- Tử Vi (`docs/DOI_CHIEU_SACH.md:415`)
-- Lục Hào (`docs/DOI_CHIEU_SACH.md:443`)
-- Chọn ngày (`docs/DOI_CHIEU_SACH.md:511`)
-- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:630`)
-- Lục Nhâm (`docs/DOI_CHIEU_SACH.md:784`)
-- Thái Ất (`docs/DOI_CHIEU_SACH.md:888`)
-- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:932`)
-- Hướng nhà (`docs/DOI_CHIEU_SACH.md:968`)
-- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1056`)
-- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1102`)
-- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1110`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1116`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1129`)
+- Bát Tự (`docs/DOI_CHIEU_SACH.md:72`)
+- Tử Vi (`docs/DOI_CHIEU_SACH.md:421`)
+- Lục Hào (`docs/DOI_CHIEU_SACH.md:449`)
+- Chọn ngày (`docs/DOI_CHIEU_SACH.md:565`)
+- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:684`)
+- Lục Nhâm (`docs/DOI_CHIEU_SACH.md:838`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:942`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:986`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:1022`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1134`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1183`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1191`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1197`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1210`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 

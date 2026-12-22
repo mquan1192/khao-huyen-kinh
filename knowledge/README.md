@@ -10,3 +10,5 @@
 Tra nhanh: `python knowledge/tools/cards.py --key 紫微 --key 七殺`
 
 Bộ mẫu và lời sách Đại Lục Nhâm ở [`luc_nham/`](luc_nham/README.md).
+
+Giải mộng, điềm lạ theo giờ và Tiểu Lục Nhâm ở [`tap_chiem/`](tap_chiem/README.md).

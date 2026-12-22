@@ -1,0 +1,80 @@
+# Bảng 64 quẻ 卦爻呈象并飛伏神卦身定例 trong 卜筮正宗 (Bốc Phệ Chính Tông) quyển 2.
+# Đọc bằng mắt từ ảnh bản khắc 1787, archive.org/20260507_20260507_0428, tờ 32 đến 58, ngày 22/12/2026.
+# Bản chữ quét tự động của sách này hỏng nên không tra bằng máy được; các ô lạ đã phóng to xem lại.
+# - phuc: hào ẩn (phục thần) sách ghi dưới quẻ, {vị trí hào từ dưới lên: địa chi}. Chỉ có khi quẻ thiếu một thân.
+# - than: hào hiện có dấu quái thân (卦身). than_an: quái thân nằm ở hào ẩn dưới vị trí ấy.
+# - sot: chỗ theo phép tính phải có dấu quái thân mà bản in không đánh dấu (sáu quẻ).
+version: 1
+cung:
+  乾:
+    乾: {phuc: {}}
+    姤: {phuc: {2: 寅}, than: [4]}
+    遯: {phuc: {2: 寅, 1: 子}}
+    否: {phuc: {1: 子}, than: [5]}
+    觀: {phuc: {5: 申, 1: 子}}
+    剝: {phuc: {5: 申}, than: [4]}
+    晉: {phuc: {1: 子}, than: [3]}
+    大有: {phuc: {}, than: [2]}
+  坎:
+    坎: {phuc: {}}
+    節: {phuc: {}, than: [6]}
+    屯: {phuc: {3: 午}}
+    既濟: {phuc: {3: 午}, than_an: [1]}
+    革: {phuc: {3: 午}, than: [1]}
+    豐: {phuc: {}, than: [6]}
+    明夷: {phuc: {3: 午}, sot: [6]}
+    師: {phuc: {}, than_an: [4]}
+  艮:
+    艮: {phuc: {}}
+    賁: {phuc: {2: 午, 3: 申}, than: [5]}
+    大畜: {phuc: {2: 午, 3: 申}}
+    損: {phuc: {3: 申}, than_an: [3]}
+    睽: {phuc: {5: 子}, than: [2]}
+    履: {phuc: {5: 子}, than_an: [1]}
+    中孚: {phuc: {5: 子, 3: 申}}
+    漸: {phuc: {5: 子}, sot: [6]}
+  震:
+    震: {phuc: {}}
+    豫: {phuc: {1: 子}, than: [4]}
+    解: {phuc: {1: 子}}
+    恆: {phuc: {2: 寅}, than_an: [2]}
+    升: {phuc: {2: 寅, 4: 午}, than: [3, 6]}
+    井: {phuc: {2: 寅, 4: 午}, than_an: [3]}
+    大過: {phuc: {2: 寅, 4: 午}}
+    隨: {phuc: {4: 午}, than_an: [5]}
+  巽:
+    巽: {phuc: {}, than: [5]}
+    小畜: {phuc: {3: 酉}, sot: [1]}
+    家人: {phuc: {3: 酉}, than: [4]}
+    益: {phuc: {3: 酉}}
+    无妄: {phuc: {}, sot: [6]}
+    噬嗑: {phuc: {}}
+    頤: {phuc: {5: 巳, 3: 酉}, than_an: [3]}
+    蠱: {phuc: {5: 巳}, than: [6]}
+  離:
+    離: {phuc: {}, than: [6]}
+    旅: {phuc: {1: 卯, 3: 亥}, than: [2]}
+    鼎: {phuc: {1: 卯}, than: [1]}
+    未濟: {phuc: {3: 亥}}
+    蒙: {phuc: {4: 酉}, than_an: [4]}
+    渙: {phuc: {3: 亥, 4: 酉}, than: [2]}
+    訟: {phuc: {3: 亥}, than_an: [1]}
+    同人: {phuc: {}}
+  坤:
+    坤: {phuc: {}, than: [5]}
+    復: {phuc: {2: 巳}, than: [1]}
+    臨: {phuc: {}, than: [3, 4]}
+    泰: {phuc: {2: 巳}, than: [2]}
+    大壯: {phuc: {}, than_an: [3]}
+    夬: {phuc: {2: 巳}, than: [3]}
+    需: {phuc: {2: 巳}, than_an: [6]}
+    比: {phuc: {}, than: [4]}
+  兌:
+    兌: {phuc: {}, than: [4]}
+    困: {phuc: {}, than: [3]}
+    萃: {phuc: {}, than: [6], sot: [1]}
+    咸: {phuc: {2: 卯}}
+    蹇: {phuc: {2: 卯}, than_an: [5]}
+    謙: {phuc: {2: 卯}}
+    小過: {phuc: {2: 卯, 4: 亥}, than_an: [2]}
+    歸妹: {phuc: {4: 亥}, sot: [5]}

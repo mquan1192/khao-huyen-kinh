@@ -158,10 +158,10 @@ works:
     roadmap: GD5
     match: [卜筮正宗]
     editions:
+      - {kind: facsimile, site: archive.org, title: "卜筮正宗全書 (1787), 6 tập", url: "https://archive.org/details/20260507_20260507_0428", note: "ảnh bản khắc gỗ đủ 14 quyển, chia 6 mục trên archive.org (quyển 1–2 ở mục này; 3–4, 5–6, 7–9, 10–12, 13–14 ở 2_20260507_202605, 3_20260507, 4_20260507, 5_20260507_202605, 6_20260507); đã đọc quyển 1–4, 13, 14"}
       - {kind: transcription, site: zh.wikisource, title: "卜筮正宗（河潞武子龄校本）", url: "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）", note: "mới có phần đầu"}
-      - {kind: facsimile, site: archive.org, title: "卜筮正宗全書 (1787), 6 tập", url: "https://archive.org/details/20260507_20260507_0428", note: "ảnh bản khắc gỗ đủ 14 quyển, chia 6 mục trên archive.org (quyển 1–2 ở mục này; 3–4, 5–6, 7–9, 10–12, 13–14 ở 2_20260507_202605, 3_20260507, 4_20260507, 5_20260507_202605, 6_20260507); chưa đọc"}
-    status: PUBLIC_TRANSCRIPTION_PARTIAL
-    note: "Kiểm lại 2026-12-19: Wikisource vẫn chỉ có trang 卷前 (các trang 卷01–卷14 chưa tạo). Bản ảnh đủ 14 quyển có trên archive.org (tìm được 2026-12-19), chưa đọc nên chưa đối chiếu được quy tắc nào."
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Wikisource chỉ có trang 卷前. Đọc trên ảnh bản khắc archive.org ngày 2026-12-22: quyển 1–2 (nạp giáp, quái thân, bảng 64 quẻ), 3–4 (phục thần, tứ sinh, tiến thoái, phản phục ngâm), 13–14 (quẻ mẫu). Kết quả ở sources/doi_chieu.yaml và knowledge/luc_hao/."
   - id: huozhulin
     han: 火珠林
     vi: Hỏa Châu Lâm
@@ -280,7 +280,29 @@ works:
     editions:
       - {kind: facsimile, site: archive.org, title: "乾坤法竅. 八宅明鏡 (掃葉山房刊本, 1760)", url: "https://archive.org/details/20260507_20260507_0702", note: "ảnh bản khắc gỗ, in chung với 乾坤法竅; chữ máy đọc (OCR) của archive.org hỏng, phải đọc trên ảnh"}
     status: PUBLIC_FACSIMILE_LOCATED
-    note: "Tìm được 2026-12-19. Đã đọc trên ảnh tờ 282 (論男女生命) và tờ 288 (遊年歌, 排山掌上起三元甲子訣), kết quả ở sources/doi_chieu.yaml (pt_dai_du_nien, pt_menh_quai). Phần còn lại chưa đọc."
+    note: "Tìm được 2026-12-19. Đọc trên ảnh ngày 2026-12-22: hết quyển thượng, phần luật của quyển hạ. Kết quả ở sources/doi_chieu.yaml và knowledge/phong_thuy/bat_trach_minh_canh.yaml."
+  - id: yangzhai_sanyao
+    han: 陽宅三要
+    vi: Dương Trạch Tam Yếu
+    mon: phong_thuy
+    attribution: {text: "Thanh Triệu Cửu Phong (趙九峰)", confidence: established}
+    roadmap: GD6
+    match: [陽宅三要]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "陽宅三要. 地理五訣 (掃葉山房刊本)", url: "https://archive.org/details/20260507_20260507_0914", note: "ảnh bản khắc gỗ, Dương Trạch Tam Yếu ở tờ 1–140, phần sau là 地理五訣; chữ OCR hỏng, phải đọc trên ảnh"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trên ảnh ngày 2026-12-22: quyển 1, 2, 3 và đầu quyển 4. 64 cặp cửa và phòng chính ở knowledge/phong_thuy/cua_chu_bep.yaml."
+  - id: luojing_toujie
+    han: 羅經透解
+    vi: La Kinh Thấu Giải
+    mon: phong_thuy
+    attribution: {text: "Thanh Vương Đạo Hanh (王道亨)", confidence: established}
+    roadmap: GD6
+    match: [羅經透解]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "羅經透解", url: "https://archive.org/details/20260509_20260509_1002", note: "ảnh bản in chữ chì, 228 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trên ảnh ngày 2026-12-22 các tờ 33–38, 55–58 (địa bàn chính châm, nhân bàn trung châm). Phần còn lại bàn long mạch, huyệt mộ, KHK không dùng."
   # ---------------- Sách đưa từ thư mục sách nền vào đối chiếu chéo (2026-11-26) ----------------
   - id: wuxing_jingji
     han: 五行精紀
@@ -556,3 +578,14 @@ works:
       - {kind: transcription, site: zh.wikisource, title: "董公選擇日要覽", url: "https://zh.wikisource.org/wiki/董公選擇日要覽"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
     note: "Gốc của lối xem ngày theo Đổng Công còn dùng ở Việt Nam. Sách đi theo từng tháng, từng ngày trực (建除), không chép bảng thần sát riêng. Bản chép không ghi bản gốc. Có phiếu trong sources/doi_chieu.yaml."
+  - id: zhougong_jiemeng
+    han: 周公解夢
+    vi: Chu Công Giải Mộng
+    mon: trach_nhat
+    attribution: {text: "Gán cho Chu Công (周公旦); không rõ người soạn và thời soạn", confidence: uncertain}
+    roadmap: GD3
+    match: [周公解夢]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "周公解夢", url: "https://zh.wikisource.org/wiki/周公解夢"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "27 mục, 988 câu bảy chữ. Bản chép không ghi bản gốc và có vài chữ nhầm (蛟 thay 咬). Dùng ở knowledge/tap_chiem/."

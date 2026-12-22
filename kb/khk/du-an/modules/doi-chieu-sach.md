@@ -2,13 +2,13 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `e5852752189b` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `6933f1c5ddfb` · State: current
 
 ## Quy tắc chọn
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 52 điểm đối chiếu
+## 56 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -25,6 +25,9 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `bt_khoi_van` | Bát Tự | Tuổi vào đại vận (起運) | Đổi số ngày tới tiết ra tuổi vào vận thế nào? | A |  | skills/khk-bat-tu/scripts/bat_tu_cli.py (đại vận) |
 | `lh_quai_than` | Lục Hào | Quái thân (卦身) | Có tính quái thân không, và dùng nó ra sao? | A |  | skills/khk-luc-hao/scripts/luc_hao_cli.py (quai_than) |
 | `lh_phuc_than` | Lục Hào | Phục thần (伏神) | Khi dụng thần không hiện trên quẻ thì tìm ở đâu? | A |  | skills/khk-luc-hao/scripts/luc_hao_cli.py (useful.fushen) |
+| `lh_tien_thoai` | Lục Hào | Tiến thần, thoái thần (進神, 退神) | Những cặp hào nào hóa tiến, những cặp nào hóa thoái? | A | có | knowledge/tools/luc_hao.py; chưa có trên trang |
+| `lh_phan_ngam` | Lục Hào | Phản ngâm (反吟) | Quẻ hóa thế nào thì gọi là phản ngâm? | A |  | knowledge/tools/luc_hao.py; chưa có trên trang |
+| `lh_phuc_ngam` | Lục Hào | Phục ngâm (伏吟) | Quẻ hóa thế nào thì gọi là phục ngâm? | A |  | knowledge/tools/luc_hao.py; chưa có trên trang |
 | `tc_cung_do` | Thất Chính | Ranh mười hai cung (過宮度數) | Mười hai cung chia theo mốc nào? | A |  | skills/khk-tam-thuc/scripts/khk_qizheng.py (ci_of) |
 | `tn_thien_xa` | Trạch Nhật | Thiên Xá (天赦) | Ngày Thiên Xá là những ngày nào? | A |  | artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天赦) |
 | `tn_thien_an` | Trạch Nhật | Thiên Ân (天恩) | Ngày Thiên Ân là những ngày nào? | A |  | artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天恩) |
@@ -49,6 +52,7 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `ta_thien_muc` | Thái Ất | Thiên Mục, chủ toán, khách toán (天目, 主算, 客算) | Thiên Mục đi mười sáu thần thế nào ở dương độn và âm độn? | A |  | skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, TIANMU_YIN, RING16, count_suan, ju_chart) |
 | `pt_menh_quai` | Phong thủy | Mệnh quái Bát Trạch (命卦) | Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5 gửi cung nào? | A |  | web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan) |
 | `pt_24_son` | Phong thủy | Hai mươi bốn sơn (二十四山) | Mỗi quẻ quản ba sơn nào? | A |  | artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI_DIRECTIONAL_PROFILES_V1.yaml (XIEJI_24SHAN_V1.groups) |
+| `pt_bep` | Phong thủy | Chỗ đặt bếp (竈座, 火門) | Bếp đặt ở phương tốt hay phương xấu, tính từ đâu? | A |  | knowledge/tools/phong_thuy.py (xem_nha); knowledge/phong_thuy/noi_hinh.yaml (bep_phuong_tot) |
 | `pt_tam_nguyen` | Phong thủy | Tam nguyên và năm mốc (三元) | Một vòng tam nguyên bao nhiêu năm, năm Giáp Tý nào vào thượng nguyên? | A |  | web/bat_trach.py (YUAN_EPOCH); knowledge/tools/phong_thuy.py (NIEN_EPOCH, VAN_YEARS) |
 | `pt_sao_nam` | Phong thủy | Sao năm và đường bay (年家九星) | Sao năm khởi từ sao nào, đổi mỗi năm ra sao, bay ra tám phương theo đường nào? | A |  | knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH) |
 | `lh_luc_thu` | Lục Hào | Lục thú (六獸) | Lục thú khởi từ con nào theo can ngày? | A |  | artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (SPIRITS, START; gọi từ skills/khk-luc-hao/scripts/luc_hao_cli.py:161) |

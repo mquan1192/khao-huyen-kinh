@@ -2201,6 +2201,8 @@
   "dili_bianzheng",
   "yangzhai_shishu",
   "bazhai_mingjing",
+  "yangzhai_sanyao",
+  "luojing_toujie",
   "wuxing_jingji",
   "sanming_zhimifu",
   "wuxing_dayi",
@@ -2225,6 +2227,7 @@
   "huqian_jing",
   "xuanze_jiyao",
   "xuanze_yaolue",
-  "donggong_xuanze"
+  "donggong_xuanze",
+  "zhougong_jiemeng"
  ]
 }
