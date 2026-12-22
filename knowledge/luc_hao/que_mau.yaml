@@ -1,0 +1,167 @@
+# Quẻ mẫu có kết quả, chép từ 增刪卜易 và 卜筮正宗 quyển 14 (十八問答附占驗), dùng làm ví dụ và để thử phép tính.
+# Chỉ lấy việc đời thường. sach_noi: dấu hiệu sách nêu ở từng hào; ngam: phản ngâm, phục ngâm. Phép tính phải ra đủ.
+# Lời đoán là lời người xưa, KHK không xác nhận.
+version: 1
+que:
+  - id: cau_hon_phe_hap
+    hoi: Hỏi cưới có thành không
+    thang: 卯
+    ngay: 乙丑
+    que: 噬嗑
+    bien: 比
+    sach_noi: {5: [tien_than], 6: [hoi_dau_khac], 4: [thoai_than]}
+    y: "Hào Tài trì Thế hóa tiến thần, hào Tử Tôn động sinh cho Thế nhưng bị Tý khắc lại, phải chờ ngày Ngọ xung mất Tý. Hào Quỷ ở giữa động mà hóa thoái, có người cản cũng không đủ sức."
+    ket_qua: "Ngày Ngọ nhà gái nhận lời."
+    nguon:
+      - {trang: 增刪卜易, han_van: "財爻持世化進神﹐巳火子動而生世﹐但因巳火化子水回頭之克﹐必待午日沖去子水﹐午火又合世爻﹐其婚必成﹐果於午日允婚。"}
+      - {trang: "archive.org/6_20260507, tờ 38", han_van: "財爻持世化進神巳火子孫動而生世但因巳火化子水回頭之剋必待午日冲去子水"}
+  - id: thi_hoi_hang
+    hoi: Thi Hương
+    thang: 申
+    ngay: 癸卯
+    que: 恆
+    bien: 大過
+    sach_noi: {3: [am_dong], 5: [tien_than]}
+    y: "Hào Quan trì Thế vượng, bị ngày xung nên ám động, hào năm lại hóa tiến thần giúp thêm."
+    ket_qua: "Đỗ liền hai kỳ."
+    nguon:
+      - {trang: 增刪卜易, han_van: "酉金官星持世旺相﹐當時卯日沖之而暗動﹐又得九五爻上官進神財助生扶"}
+  - id: cong_danh_dong_nhan
+    hoi: Công danh có ra làm quan được không
+    thang: 未
+    ngay: 丁卯
+    que: 同人
+    bien: 革
+    sach_noi: {6: [thoai_than]}
+    y: "Tử Tôn động vốn khắc Quan, nhưng hóa thoái thần nên không khắc nổi. Chờ năm Thìn xung hào Tuất."
+    ket_qua: "Năm Thìn được tuyển."
+    nguon:
+      - {trang: 增刪卜易, han_van: "戌土子孫孫𨿽動幸化退神﹐不克官也﹐辰年沖去戌土﹐是以許之﹐果於辰年得選"}
+      - {trang: "archive.org/6_20260507, tờ 39", han_van: "戌土忌神化退神不能剋也"}
+  - id: buon_ban_hang_du
+    hoi: Đi xa buôn bán
+    thang: 午
+    ngay: 丙辰
+    que: 恆
+    bien: 豫
+    sach_noi: {3: [hoa_xung, nhat_hop], 6: [am_dong]}
+    ngam: [hao_phan_ngam_trong]
+    y: "Hào Thế Dậu hóa Mão là phản ngâm, nhưng ngày Thìn hợp Dậu nên xung rồi lại hợp; hào Tài Tuất ám động sinh cho Thế."
+    ket_qua: "Đi rồi quay lại ba lần, giữa đường kiếm được tiền."
+    nguon:
+      - {trang: 增刪卜易/20, han_van: "世爻酉金化卯相沖及反復之卦，幸辰日合之，沖中逢合，又得戌土爲財，暗動生世"}
+      - {trang: 增刪卜易/20, han_van: "果此人去而復反者三次，中途發財。"}
+  - id: thang_quan_su_hoan
+    hoi: Có được thăng chức không
+    thang: 未
+    ngay: 甲午
+    que: 師
+    bien: 渙
+    sach_noi: {2: [tuan_khong], 4: [nguyet_pha]}
+    ngam: [hao_phan_ngam_ngoai]
+    y: "Hai hào Quan, một hào gặp không vong, một hào nguyệt phá. Năm Thìn là lúc hào Thìn hết không. Quẻ ngoài phản ngâm nên đi rồi lại về."
+    ket_qua: "Năm Thìn bị điều đi, tháng năm điều về, tháng mười thăng chức."
+    nguon:
+      - {trang: 增刪卜易, han_van: "但卦中官星兩現﹐一空一破﹐至辰年官而出空一定高升﹐然反吟於外卦"}
+      - {trang: "archive.org/6_20260507, tờ 61", han_van: "但外卦反吟常得驗者去而復來果辰年調至河南五月又調回十月開督府"}
+  - id: cha_o_xa_cau_hang
+    hoi: Cha làm quan ở xa có yên không
+    thang: 申
+    ngay: 癸巳
+    que: 姤
+    bien: 恆
+    sach_noi: {}
+    ngam: [phuc_ngam_ngoai]
+    y: "Ngày Tỵ sinh hào Phụ Mẫu nên người yên; quẻ ngoài phục ngâm nên muốn về mà chưa về được."
+    ket_qua: "Người vẫn yên, nhưng địa phương có loạn, về không được."
+    nguon:
+      - {trang: 增刪卜易/25, han_van: "巳火日辰生父母，當許在任平安，獨憂卦得伏吟"}
+      - {trang: 增刪卜易/25, han_van: "伏吟欲歸而不能，辰年可歸"}
+  - id: thang_quan_lam
+    hoi: Có được thăng chức không
+    thang: 卯
+    ngay: 己亥
+    que: 臨
+    bien: 中孚
+    sach_noi: {}
+    ngam: [hao_phan_ngam_ngoai]
+    y: "Hào Thế mang Quan đúng tháng, lại được ngày sinh nên thăng ngay. Quẻ ngoài phản ngâm nên đi rồi quay lại chỗ cũ."
+    ket_qua: "Trong tháng được thăng sang Sơn Đông, chưa đầy một năm lại về Giang Tây."
+    nguon:
+      - {trang: 增刪卜易/25, han_van: "世臨卯木月建之官，又長生於亥日，世與官星同臨旺地，許之卽升"}
+  - id: cho_van_thu_bi
+    hoi: Ngày nào nhận được giấy tờ
+    thang: 卯
+    ngay: 壬辰
+    que: 賁
+    sach_noi: {}
+    phuc: {2: 午}
+    y: "Quẻ không có hào Phụ Mẫu; hào Ngọ ẩn dưới Sửu ở hào hai và đang không vong. Chờ ngày Ngọ ra khỏi tuần."
+    ket_qua: "Nhận được ngày Giáp Ngọ."
+    nguon:
+      - {trang: 增刪卜易, han_van: "午火父母爲用神﹐空而伏於二爻丑土之下﹐壓住難出﹐許甲午日出空必得﹐果得於甲午日。"}
+  - id: cau_tai_ich
+    hoi: Cầu tài
+    thang: 巳
+    ngay: 戊戌
+    que: 益
+    sach_noi: {3: [tuan_khong, am_dong]}
+    y: "Hào Tài trì Thế gặp không vong, được ngày Tuất xung nên hết không."
+    ket_qua: "Trong ngày, giờ Thìn, có tiền."
+    nguon:
+      - {trang: 增刪卜易/20, han_van: "辰土財爻持世，因值旬空，戌日沖空塡實，本日辰得財。"}
+  - id: cau_tai_tieu_suc
+    hoi: Cầu tài
+    thang: 未
+    ngay: 庚子
+    que: 小畜
+    sach_noi: {3: [tuan_khong]}
+    y: "Hai hào Tài: Mùi đúng tháng, Thìn đang không vong. Người đoán chọn hào Mùi, việc lại ứng ở hào Thìn."
+    ket_qua: "Nhận tiền ngày Thìn, lúc hào Thìn ra khỏi tuần."
+    nguon:
+      - {trang: 增刪卜易, han_van: "予以次日辛丑沖動未財日得﹐卻得於辰土出空之日﹐此乃捨其不空而用旬空。"}
+      - {trang: "archive.org/6_20260507, tờ 61", han_van: "果甲辰日巳時到手此應出空之日時也正是舍其不空而用空也"}
+  - id: doi_no_khon
+    hoi: Hôm nay có người trả bạc không
+    thang: 辰
+    ngay: 己卯
+    que: 坤
+    sach_noi: {6: [tuan_khong, am_dong]}
+    y: "Hào Dậu sinh cho hào Tài đang không vong, được ngày Mão xung dậy nên có một nửa. Tới ngày Dậu thì đủ."
+    ket_qua: "Giờ Tỵ hôm ấy trả một nửa, ngày Ất Dậu trả hết."
+    nguon:
+      - {trang: "archive.org/6_20260507, tờ 59", han_van: "酉金原神旬空日辰冲之靜而逢冲曰起"}
+  - id: hoi_mua_mach
+    hoi: Mưa lâu có hại lúa mạch không
+    thang: 午
+    ngay: 甲申
+    que: 同人
+    bien: 革
+    sach_noi: {6: [thoai_than]}
+    y: "Chỉ một hào Tử Tôn động, khắc bỏ hào Quỷ ở thân nên lúa không hại; hào động thì chờ ngày hợp, tức ngày Mão."
+    ket_qua: "Ngày Mão trời tạnh hẳn."
+    nguon:
+      - {trang: 增刪卜易, han_van: "動而逢合之日晴﹐則爾無憂也。果於卯日大晴。"}
+      - {trang: "archive.org/6_20260507, tờ 57", han_van: "但戌土化退不能剋盡憂心故天還雨必待卯日合之則大晴耳果驗"}
+  - id: lui_hon_ly
+    hoi: Đã từ hôn, có nối lại được không
+    thang: 未
+    ngay: 丁巳
+    que: 離
+    bien: 旅
+    sach_noi: {}
+    y: "Quẻ lục xung hóa lục hợp: tan rồi lại thành; hào Mão động lại sinh cho Thế."
+    ket_qua: "Tháng ba năm Dần sau đó thì cưới."
+    nguon:
+      - {trang: "archive.org/6_20260507, tờ 42", han_van: "此卦六冲變成六合屢驗散而又成離而復合又得卯木動來生世此婚一定可成"}
+  - id: hoi_mua_ky_te
+    hoi: Ngày nào mưa
+    thang: 巳
+    ngay: 甲寅
+    que: 既濟
+    bien: 蹇
+    sach_noi: {4: [nhat_pha]}
+    y: "Hào Thân (Phụ Mẫu, chủ mưa) bị ngày Dần xung. Theo tháng Tỵ thì Thân hưu tù nên phép tính ghi nhật phá, còn sách gọi là ám động."
+    ket_qua: "Ngày Thìn trời đổi, ngày Tỵ mưa lớn."
+    nguon:
+      - {trang: 增刪卜易, han_van: "卦中申金父爻暗動﹐動而逢令之日﹐果於辰日天變﹐巳日大雨"}

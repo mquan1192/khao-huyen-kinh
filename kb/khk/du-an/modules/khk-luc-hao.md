@@ -33,7 +33,7 @@ Test: 14 hàm `test_` trong `skills/khk-luc-hao/`.
 | Sách | Chữ Hán | Trạng thái |
 |---|---|---|
 | Tăng San Bốc Dịch | 增刪卜易 | PUBLIC_TRANSCRIPTION_LOCATED |
-| Bốc Phệ Chính Tông | 卜筮正宗 | PUBLIC_TRANSCRIPTION_PARTIAL |
+| Bốc Phệ Chính Tông | 卜筮正宗 | PUBLIC_FACSIMILE_LOCATED |
 | Hỏa Châu Lâm | 火珠林 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Hoàng Kim Sách | 黃金策 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Dịch Lâm Bổ Di | 易林補遺 | PUBLIC_TRANSCRIPTION_LOCATED |
@@ -46,6 +46,9 @@ Chi tiết: `sources/works.yaml`.
 |---|---|---|---|
 | `lh_quai_than` | Quái thân (卦身) | A |  |
 | `lh_phuc_than` | Phục thần (伏神) | A |  |
+| `lh_tien_thoai` | Tiến thần, thoái thần (進神, 退神) | A | có |
+| `lh_phan_ngam` | Phản ngâm (反吟) | A |  |
+| `lh_phuc_ngam` | Phục ngâm (伏吟) | A |  |
 | `lh_nap_giap` | Nạp giáp (納甲) | A |  |
 | `lh_luc_thu` | Lục thú (六獸) | A |  |
 

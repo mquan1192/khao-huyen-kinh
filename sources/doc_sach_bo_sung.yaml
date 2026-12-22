@@ -22,3 +22,6 @@ bo:
   - {han: "黃帝金匱玉衡經", ngay_doc: 2026-12-22, phan: "Kinh thứ tư về thiệp hại", chung: [sources/doi_chieu.yaml, "jinkui_yuheng"]}
   - {han: "黃帝授三子玄女經", ngay_doc: 2026-12-22, phan: "Bảng quý nhân ngày và đêm ở đầu sách", chung: [sources/doi_chieu.yaml, "xuannv_jing"]}
   - {han: "虎鈐經", ngay_doc: 2026-12-22, phan: "Quyển 12, phép Lục Nhâm", chung: [sources/doi_chieu.yaml, "huqian_jing"]}
+  - {han: "八宅明鏡", ngay_doc: 2026-12-22, phan: "Quyển thượng và phần luật của quyển hạ (chép tay từ ảnh bản khắc 1760)", chung: [knowledge/phong_thuy/bat_trach_minh_canh.yaml, "nguon: btmk"]}
+  - {han: "陽宅三要", ngay_doc: 2026-12-22, phan: "Quyển 1, 2, 3 và đầu quyển 4 (chép tay từ ảnh bản khắc)", chung: [knowledge/phong_thuy/cua_chu_bep.yaml, "nguon: dttyeu"]}
+  - {han: "羅經透解", ngay_doc: 2026-12-22, phan: "Các tờ về địa bàn chính châm và nhân bàn trung châm", chung: [sources/doi_chieu.yaml, "luojing_toujie"]}

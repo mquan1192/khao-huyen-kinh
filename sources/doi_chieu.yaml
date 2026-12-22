@@ -38,6 +38,7 @@ items:
           - {source_id: yuanhai_ziping, page: 淵海子平, quote: "日贵者何？即甲戊兼牛羊之类。", note: "Chỉ có câu đầu, không chép hết bài nên không biết Canh xếp vào đâu."}
           - {source_id: yuxiaji, page: "玉匣記", quote: "甲戊兼牛羊，乙巳鼠猴鄉，丙丁豬雞位，壬癸蛇免藏，庚辛逢馬虎，此是貴人方。凡占周易卦，用此貴人。", note: "Bài thứ hai, sách dặn dùng khi bói quẻ Dịch."}
           - {source_id: zengshan_buyi, page: "增刪卜易", quote: "壬癸兔蛇藏﹐庚辛逢馬虎﹐此是貴人方。", note: "星煞章 第三十三, sách bói quẻ Dịch."}
+          - {source_id: bushi_zhengzong, page: "archive.org/20260507_20260507_0428, tờ 22", quote: "甲戊兼牛羊，乙己鼠猴鄉，丙丁猪雞位，壬癸兔蛇藏，庚辛逢馬虎，此是貴人方", note: "Chép tay từ ảnh bản khắc 1787. Sách bói quẻ Dịch."}
     chon: A
     khk: A
     change: none
@@ -166,6 +167,7 @@ items:
           - {source_id: wuxing_jingji, page: "五行精紀", quote: "水土生申，陰陽家之說也，土生於巳，醫家之說也", note: "Dẫn Lý Hư Trung thư; nói về hành Thổ."}
           - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷2", quote: "如宫姓屬土長生於申則巳年氣絶", note: "Nói về họ thuộc hành Thổ (ngũ tính), không nói về can Mậu Kỷ."}
           - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "水ㆍ土生", note: "Bảng 長生訣: ô Thân ghi Thủy, Thổ sinh; ô Dần ghi Hỏa sinh, tức Thổ không đi theo Hỏa."}
+          - {source_id: bushi_zhengzong, page: "archive.org/2_20260507_202605, tờ 9", quote: "火生于寅也金生于巳也水土生于申也木生于亥也", note: "Chép tay từ ảnh bản khắc 1787. Mục 四生逐位論; nói về hành Thổ của hào."}
       - key: C
         value: Thổ sinh ở Tỵ (thuyết của nhà y; có sách chia thể sinh ở Tỵ, dụng sinh ở Thân)
         votes:
@@ -333,6 +335,7 @@ items:
           - {source_id: huozhulin, page: 火珠林, quote: "曰：阳世则从子月起，阴世还当午月生，此即卦身也。", note: "Cùng mục: 「卦身当一亲」 (quái thân tính là một thân), và khi hào Thế gặp không vong thì xem quái thân."}
           - {source_id: yilin_buyi, page: "易林補遺/1", quote: "卦之身，月卦是也。世之身，子午持世身居初之類是也。凡卦身之身，用之爲重。", note: "Ví dụ của sách: quẻ Cách là quẻ tháng hai, lấy hào sơ Mão làm thân, khớp phép đếm của Hỏa Châu Lâm."}
           - {source_id: huangjin_ce, page: "黄金策", quote: "世與卦身，以和為貴", note: "Sách dùng quái thân trong lời đoán, không chép phép tính."}
+          - {source_id: bushi_zhengzong, page: "archive.org/20260507_20260507_0428, tờ 21", quote: "陰世則從五月起，陽世還從子月生。欲得識其卦中意，從初數至世方真。", note: "Chép tay từ ảnh bản khắc 1787."}
       - key: B
         value: Không dùng. Thử nhiều quẻ không nghiệm, chỉ xem hào Thế
         votes:
@@ -357,11 +360,63 @@ items:
         votes:
           - {source_id: zengshan_buyi, page: 增刪卜易, quote: "則本宮首卦尋之﹐因本宮首卦﹐父子財官六親俱全之故耳"}
           - {source_id: huozhulin, page: 火珠林, quote: "曰：本宫之六亲在飞象之下，为之亲王，为之伏神。"}
-          - {source_id: yilin_buyi, page: "易林補遺/1", quote: "如六爻不见主象者却取伏神推之", note: "Ví dụ của sách: 「只有本宫戊午火爲財，又伏在亥水之下」."}
+          - {source_id: yilin_buyi, page: "易林補遺/1", quote: "如六爻不见主象者却取伏神推之", note: "Ví dụ của sách: 「只有本宫戊午火爲財，又伏在亥水之下」. Sách còn một thuyết khác về phi phục: 「陽伏陰而陰伏陽」, quẻ dương phục quẻ âm; Bốc Phệ Chính Tông bác thuyết này."}
+          - {source_id: bushi_zhengzong, page: "archive.org/2_20260507_202605, tờ 8", quote: "令以乾卦爲法他宮他卦皆是以本宮首卦爲下七卦之伏神也", note: "Chép tay từ ảnh bản khắc 1787. Tờ 17 bác thuyết phục thần của Dịch Lâm Bổ Di."}
     chon: A
     khk: A
     change: none
     ly_do: Các sách đã đọc đều chép như nhau, không có dị bản.
+  - id: lh_tien_thoai
+    mon: luc_hao
+    ten: Tiến thần, thoái thần (進神, 退神)
+    hoi: Những cặp hào nào hóa tiến, những cặp nào hóa thoái?
+    khk_ref: knowledge/tools/luc_hao.py; chưa có trên trang
+    readings:
+      - key: A
+        value: Bảy cặp tiến (亥子, 寅卯, 巳午, 申酉, 丑辰, 辰未, 未戌); thoái là chiều ngược lại
+        votes:
+          - {source_id: zengshan_buyi, page: 增刪卜易, quote: "亥化子﹐寅化卯﹐巳化午﹐申化酉﹐丑化辰﹐辰化未﹐未化戌。"}
+      - key: B
+        value: Thêm cặp thứ tám, 戌 hóa 丑 là tiến, 丑 hóa 戌 là thoái
+        votes:
+          - {source_id: bushi_zhengzong, page: "archive.org/2_20260507_202605, tờ 14", quote: "凡卦中亥變子丑變辰寅變卯辰變未巳變午未變戌申變酉戌變丑乃進神也進神者吉凶倍增其勢也", note: "Chép tay từ ảnh bản khắc 1787."}
+    chon: A
+    khk: A
+    change: none
+    suy_luan: true
+    ly_do: >-
+      Mỗi cách một sách, chỉ khác cặp Tuất với Sửu; bảy cặp kia trùng nhau. Dữ liệu KHK ghi bảy cặp chung vì đó là phần
+      cả hai sách cùng nhận, cặp Tuất với Sửu ghi là dị bản. Dịch Lâm Bổ Di có nói tiến độ, thoái độ nhưng chỉ nêu ví dụ,
+      không kể đủ cặp, nên không tính phiếu.
+  - id: lh_phan_ngam
+    mon: luc_hao
+    ten: Phản ngâm (反吟)
+    hoi: Quẻ hóa thế nào thì gọi là phản ngâm?
+    khk_ref: knowledge/tools/luc_hao.py; chưa có trên trang
+    readings:
+      - key: A
+        value: Quẻ phản ngâm khi hóa sang quẻ đối cung; hào phản ngâm khi địa chi hóa ra xung với chính nó
+        votes:
+          - {source_id: bushi_zhengzong, page: "archive.org/2_20260507_202605, tờ 10", quote: "反吟卦有二有卦之反吟有爻之反吟卦之反吟卦變相冲也爻之反吟爻變相冲也", note: "Chép tay từ ảnh bản khắc 1787; tờ 11 nêu ví dụ Quy Muội hóa Tùy."}
+          - {source_id: yilin_buyi, page: "易林補遺/1", quote: "爻犯者，巳變亥、亥變巳之類，巽之坤、鼎之豫卦是也。", note: "Phần hào phản ngâm."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: Hai sách nói như nhau. Tăng San Bốc Dịch lấy Càn hóa Khôn làm ví dụ quẻ phản ngâm, khác bảng đối cung của hai sách này; KHK theo bảng đối cung và ghi chỗ khác.
+  - id: lh_phuc_ngam
+    mon: luc_hao
+    ten: Phục ngâm (伏吟)
+    hoi: Quẻ hóa thế nào thì gọi là phục ngâm?
+    khk_ref: knowledge/tools/luc_hao.py; chưa có trên trang
+    readings:
+      - key: A
+        value: Quẻ trong hoặc quẻ ngoài đổi giữa Càn và Chấn, hào động mà địa chi hóa ra vẫn như cũ
+        votes:
+          - {source_id: bushi_zhengzong, page: "archive.org/2_20260507_202605, tờ 11", quote: "伏吟卦有三乾卦變震震變乾无妄變大壯大壯變无妄此子寅辰復化子寅辰午申戌復化午申戌內外卦之伏吟一也", note: "Chép tay từ ảnh bản khắc 1787."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: Mới có một sách nói rõ phép tính. Tăng San Bốc Dịch chỉ nói ý nghĩa (「內伏吟我心不遂，外伏吟他忌不安。」). Dịch Lâm Bổ Di còn gọi tám quẻ thuần là phục ngâm, KHK không theo nghĩa đó.
   # ------------------------------------------------------------------ Thất Chính Tứ Dư
   - id: tc_cung_do
     mon: that_chinh
@@ -494,10 +549,11 @@ items:
           - {source_id: yangzhai_shishu, page: "Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/81", quote: "乾六天五禍絕延生", note: "Trang ảnh đã chép chữ của 欽定古今圖書集成 藝術典 第676卷; bảy câu kia ở cùng trang."}
           - {source_id: yuxiaji, page: 玉匣記, quote: "乾六天五禍絕延生，巽天五六禍生絕延，坎五天生延絕禍六，離六五絕延禍生天。艮六絕禍生延天五，坤天延絕生禍五六，震延生禍絕五天六，兌生禍延絕六五天。"}
           - {source_id: bazhai_mingjing, page: "archive.org/20260507_20260507_0702, tờ 288 (卷上 葉七)", quote: "乾六天五禍絶延生，坎五天生延絶禍六，艮六絶禍生延天五，震延生禍絶五天六，巽天五六禍生絶延，離六五絶延禍生天，坤天延絶生禍五六，兊生禍延絶六五天", note: "Mục 遊年歌, chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng (1760); bản khắc viết 絶, 兊."}
+          - {source_id: yangzhai_sanyao, page: "archive.org/20260507_20260507_0914, tờ 7", quote: "乾六天五禍絶延生", note: "Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Đủ tám câu; tên sao của 64 cặp cửa và phòng chính ở quyển 2, 3 đều ra đúng bài này (test knowledge/tests/test_cua_bep.py)."}
     chon: A
     khk: A
     change: none
-    ly_do: "Ba sách chép tám câu giống nhau; Bát Trạch Minh Kính đọc trên ảnh bản khắc 1760, chỉ khác dạng chữ 絶, 兊. Bảng trùng bảng KHK đang dùng (test so từng câu). KHK giữ nguyên."
+    ly_do: "Ba sách chép tám câu giống nhau; Bát Trạch Minh Kính đọc trên ảnh bản khắc 1760, chỉ khác dạng chữ 絶, 兊. Bảng trùng bảng KHK đang dùng (test so từng câu). KHK giữ nguyên. Bổ sung 22/12/2026: thêm Dương Trạch Tam Yếu là sách thứ tư."
   - id: bt_nap_am
     mon: bat_tu
     ten: Nạp âm sáu mươi Giáp Tý (納音)
@@ -597,6 +653,7 @@ items:
           - {source_id: dunjia_yanyi, page: "遁甲演義 (四庫全書本)/卷3", quote: "易稱乾納甲壬乾為天天道上升以甲數至壬其數九", note: "Chỉ nói 乾坤 (甲壬, 乙癸)"}
           - {source_id: sanming_tonghui, page: "三命通會/卷一", quote: "纳音与《易》纳甲同法：乾纳甲、坤纳癸", note: "Giản thể, chỉ nói lược 乾甲 坤癸 (không đủ 壬/乙)."}
           - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "乾金甲子外壬午。", note: "Mục 渾天納甲裝卦訣, đủ tám quẻ; quẻ Khôn ghi 「坤土乙未外癸丑」."}
+          - {source_id: bushi_zhengzong, page: "archive.org/20260507_20260507_0428, tờ 20", quote: "乾金甲子外壬午", note: "Chép tay từ ảnh bản khắc 1787. Bài đủ tám quẻ, như Tăng San Bốc Dịch."}
     chon: A
     khk: A
     change: none
@@ -785,6 +842,7 @@ items:
           - {source_id: bazhai_mingjing, page: "archive.org/20260507_20260507_0702, tờ 288 (卷上 葉七)", quote: "上元甲子一宮連，中元起巽下兊間，上五中二下八女，男逆女順起根源", note: "Bài 排山掌上起三元甲子訣, chép tay từ ảnh bản khắc 1760."}
           - {source_id: yangzhai_shishu, page: "Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/75", quote: "甲子一宮連，中元起巽下兌間。上五中二下八女，男逆女順起根源。", note: "Mục 起男女上中下元訣, cùng bài với 八宅明鏡."}
           - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷2", quote: "今以三元九星例推之則起兌七者乃下元非上元也起坎一者乃上元非中元也起巽四者乃中元非下元也", note: "Sách chép cách B (lối hợp hôn) rồi bác: theo phép cửu tinh ba nguyên thì nam khởi Khảm Nhất phải là thượng nguyên."}
+          - {source_id: yangzhai_sanyao, page: "archive.org/20260507_20260507_0914, tờ 19", quote: "上元甲子一宮看中元起巽下兌間上五中二下八女男逆女順是根元", note: "Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Cùng tờ: nam 5 ký Khôn, nữ 5 ký Cấn."}
       - key: B
         value: "Nam: thượng nguyên khởi 7 (Đoài), trung 1 (Khảm), hạ 4 (Tốn), nghịch; nữ như cách A (5, 2, 8, thuận). Sách ghi là lối hợp hôn."
         votes:
@@ -793,7 +851,7 @@ items:
     chon: A
     khk: A
     change: none
-    ly_do: "Năm sách theo cách A: Hiệp Kỷ Biện Phương Thư (dẫn 三元經), Ngọc Hạp Ký, Dương Trạch Thập Thư và Bát Trạch Minh Kính (cùng chép bài 「上元甲子一宮連」), Tinh Lịch Khảo Nguyên. Cách B có ở Tuyển Trạch Yếu Lược (Triều Tiên, thế kỷ 15) và được Tinh Lịch Khảo Nguyên chép lại, cả hai đều nói là lối hợp hôn; Khảo Nguyên bác cách này vì lệch với phép cửu tinh ba nguyên (nam khởi Khảm Nhất phải là thượng nguyên). Phần của nữ hai cách giống nhau. KHK giữ cách A cho mệnh quái Bát Trạch. Nếu sau này làm hợp hôn theo sách Triều Tiên thì cách B là dị bản phải ghi."
+    ly_do: "Năm sách theo cách A: Hiệp Kỷ Biện Phương Thư (dẫn 三元經), Ngọc Hạp Ký, Dương Trạch Thập Thư và Bát Trạch Minh Kính (cùng chép bài 「上元甲子一宮連」), Tinh Lịch Khảo Nguyên. Cách B có ở Tuyển Trạch Yếu Lược (Triều Tiên, thế kỷ 15) và được Tinh Lịch Khảo Nguyên chép lại, cả hai đều nói là lối hợp hôn; Khảo Nguyên bác cách này vì lệch với phép cửu tinh ba nguyên (nam khởi Khảm Nhất phải là thượng nguyên). Phần của nữ hai cách giống nhau. KHK giữ cách A cho mệnh quái Bát Trạch. Nếu sau này làm hợp hôn theo sách Triều Tiên thì cách B là dị bản phải ghi. Bổ sung 22/12/2026: Dương Trạch Tam Yếu theo cách A. Bát Trạch Minh Kính quyển thượng lá 26 chép lại lối khởi cung 7 của phép hợp hôn cũ rồi kết 「然畢竟以時憲書為准」, tức vẫn theo cách A."
   - id: pt_24_son
     mon: phong_thuy
     ten: Hai mươi bốn sơn (二十四山)
@@ -808,10 +866,36 @@ items:
           - {source_id: guolao_xingzong, page: "張果星宗", quote: "干居戌亥，坎子宫。艮立丑寅，震卯中。巽在辰巳，离午位。坤占未申，兑酉同。", note: "Chỉ nêu cặp chi theo quẻ, không liệt kê 壬癸/甲乙/丙丁/庚辛"}
           - {source_id: taiyi_mishu, page: "太乙秘書", quote: "二黄始宫 燕吴越青 丑艮寅 三艮宫。", note: "Nhóm 戌干亥 / 丑艮寅 / 辰巽巳 / 未坤申 và 子午卯酉 ở trung cung"}
           - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "乾戌亥。坎壬癸。艮丑寅。辰甲乙。巽辰巳。离丙丁。坤未申。兌庚辛。", note: "Mục 一卦統三山; chữ 辰 ở nhóm thứ tư là 震 chép nhầm."}
+          - {source_id: yangzhai_sanyao, page: "archive.org/20260507_20260507_0914, tờ 12", quote: "一卦管三宮如戌乾亥三字皆屬乾卦壬子癸三字皆屬坎卦", note: "Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Nêu hai quẻ làm ví dụ."}
+          - {source_id: bazhai_mingjing, page: "archive.org/20260507_20260507_0702, tờ 317 (卷上 葉三六)", quote: "一卦管三山戌亥屬乾壬癸屬坎丑寅屬艮甲乙屬震辰巳屬巽丙丁屬離庚辛屬兌未申屬坤共二十四山統名八宅", note: "Chép tay từ ảnh bản khắc 1760; mỗi quẻ kể hai sơn, sơn còn lại là sơn giữa."}
+          - {source_id: luojing_toujie, page: "archive.org/20260509_20260509_1002, tờ 37", quote: "八卦統八宮。一卦管三山。", note: "Chép tay từ ảnh; hình 地盤正針式 cùng tờ xếp đủ 24 sơn theo đúng thứ tự."}
     chon: A
     khk: A
     change: none
-    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (3 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn."
+    ly_do: "Đối chiếu trên kho sách local ngày 2026-11-26 (đọc gói bằng chứng): 4 sách độc lập theo cách chọn; các cách hoặc hệ khác trong kho: B (3 sách), không đưa vào bảng phiếu vì nói việc khác hoặc không đủ phiếu có trong sổ nguồn. Bảng KHK khớp cách chọn; giữ nguyên. Độ tin: vua. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, cùng cách đã chọn. Bổ sung 22/12/2026: thêm Dương Trạch Tam Yếu, Bát Trạch Minh Kính, La Kinh Thấu Giải, cùng một bảng."
+  - id: pt_bep
+    mon: phong_thuy
+    ten: Chỗ đặt bếp (竈座, 火門)
+    hoi: Bếp đặt ở phương tốt hay phương xấu, tính từ đâu?
+    khk_ref: knowledge/tools/phong_thuy.py (xem_nha); knowledge/phong_thuy/noi_hinh.yaml (bep_phuong_tot)
+    readings:
+      - key: A
+        value: Bếp đặt ở phương xấu của người chủ
+        votes:
+          - {source_id: yangzhai_shishu, page: "欽定古今圖書集成/博物彙編/藝術典/第677卷", quote: "止宜在宅凶方，不宜在吉方", note: "Mục 火唵說."}
+          - {source_id: bazhai_mingjing, page: "archive.org/20260507_20260507_0702, tờ 292 (卷上 葉十一)", quote: "竈屋方位宜壓本命之絶六禍五方", note: "Chép tay từ ảnh bản khắc 1760. Sách dặn thêm miệng bếp (火門) quay về bốn phương tốt của người chủ."}
+      - key: B
+        value: Bếp đặt ở phương tốt, tính từ cửa lớn và phòng chính
+        votes:
+          - {source_id: yangzhai_sanyao, page: "archive.org/20260507_20260507_0914, tờ 14", quote: "故灶宜安生氣天乙延年三吉之方不宜凶方", note: "Chép tay từ ảnh. Sách tính vị trí bếp theo cửa của gian bếp, sao khởi từ cửa lớn."}
+    chon: A
+    khk: A
+    change: none
+    ly_do: >-
+      Hai sách theo cách A, một sách theo cách B; KHK giữ cách A. Hai lối đo khác nhau: cách A lấy mệnh người chủ và
+      tách chỗ đặt bếp (phương xấu) với miệng bếp (phương tốt), cách B lấy cửa lớn làm gốc và không xét mệnh. KHK chưa
+      có phần hướng miệng bếp; dữ liệu của cả hai lối đã chép ở knowledge/phong_thuy/bat_trach_minh_canh.yaml và
+      cua_chu_bep.yaml, khi đưa lên trang phải ghi rõ tên sách của từng lối.
   - id: pt_tam_nguyen
     mon: phong_thuy
     ten: Tam nguyên và năm mốc (三元)
@@ -825,10 +909,11 @@ items:
           - {source_id: xingli_kaoyuan, page: "御定星厯考原 (四庫全書本)/卷2", quote: "上元甲子中宫起一白中元甲子起四綠下元甲子起七赤三元一百八十年而一週", note: "Cùng mục 三元年九星 lấy năm Giáp Tý Khang Hy 23 (1684) làm thượng nguyên."}
           - {source_id: xuanze_jiyao, page: "選擇紀要/上編", quote: "蓋三元者，以六十年爲一元，一百八十年分爲三元。近自康熙二十三年甲子爲上元，乾隆九年甲子爲中元，嘉慶九年甲子爲下元，至同治三年甲子復爲上元。", note: "Đồng Trị 3 là năm 1864."}
           - {source_id: yangzhai_shishu, page: "Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/75", quote: "第一甲子六十年為上元，第二甲子六十年為中元，第三甲子六十年為下元", note: "Cùng trang: 「弘治十七年甲子以後，「上元」」 (năm 1504, sớm hơn 1684 đúng 180 năm)."}
+          - {source_id: yangzhai_sanyao, page: "archive.org/20260507_20260507_0914, tờ 19", quote: "康熙二十三年甲子又為上元乾隆九年為中元", note: "Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Năm 1684 và 1744."}
     chon: A
     khk: A
     change: none
-    ly_do: "Bốn sách cùng một vòng 180 năm và cùng mốc: Dương Trạch Thập Thư lấy năm 1504, Hiệp Kỷ và Tinh Lịch Khảo Nguyên lấy năm 1684, Tuyển Trạch Kỷ Yếu (Triều Tiên) kể tới năm 1864; ba mốc cách nhau đúng 180 năm. KHK lấy 1504 làm mốc ở Bát Trạch và 1864 ở Huyền Không, cùng một vòng. Chia mỗi nguyên ba vận, mỗi vận 20 năm thì chưa sách nào ở đây nói; KHK theo riêng Thẩm Thị Huyền Không Học và đã ghi là một nguồn (knowledge/phong_thuy/huyen_khong.yaml, van_20)."
+    ly_do: "Bốn sách cùng một vòng 180 năm và cùng mốc: Dương Trạch Thập Thư lấy năm 1504, Hiệp Kỷ và Tinh Lịch Khảo Nguyên lấy năm 1684, Tuyển Trạch Kỷ Yếu (Triều Tiên) kể tới năm 1864; ba mốc cách nhau đúng 180 năm. KHK lấy 1504 làm mốc ở Bát Trạch và 1864 ở Huyền Không, cùng một vòng. Chia mỗi nguyên ba vận, mỗi vận 20 năm thì chưa sách nào ở đây nói; KHK theo riêng Thẩm Thị Huyền Không Học và đã ghi là một nguồn (knowledge/phong_thuy/huyen_khong.yaml, van_20). Bổ sung 22/12/2026: Dương Trạch Tam Yếu cùng mốc 1684."
   - id: pt_sao_nam
     mon: phong_thuy
     ten: Sao năm và đường bay (年家九星)
@@ -857,6 +942,7 @@ items:
         votes:
           - {source_id: zengshan_buyi, page: "增刪卜易", quote: "甲乙起靑龍，丙丁起朱雀，戊日起勾陳，己日起螣蛇，庚辛起白虎，壬癸起元武。", note: "Đủ 6 cặp can ngày"}
           - {source_id: yilin_buyi, page: "易林補遺/1", quote: "甲乙爲青龙，其神属木名东方春季得令，應甲乙寅卯之日所主", note: "Chỉ nêu 甲乙 = 青龍 (giản thể)"}
+          - {source_id: bushi_zhengzong, page: "archive.org/20260507_20260507_0428, tờ 20", quote: "甲乙起青龍。丙丁起朱雀。戊日起勾陳。己日起螣蛇。庚辛起白虎。壬癸起玄武。", note: "Chép tay từ ảnh bản khắc 1787."}
     chon: A
     khk: A
     change: none
@@ -1105,8 +1191,6 @@ not_used:
       Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn
       QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo
       từng tháng sinh thành 106 thẻ lời sách (knowledge/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
-  - source_id: bushi_zhengzong
-    ly_do: Bản công khai mới có bài tựa; mười bốn quyển chưa có chữ, nên chưa đọc được quy tắc nào.
   - source_id: dili_bianzheng
     ly_do: >-
       Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến

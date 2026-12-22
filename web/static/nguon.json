@@ -52,14 +52,14 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 109,
+  "bo": 112,
   "toan_bo": 80,
-  "mot_phan": 29,
-  "chua_doc": 37,
+  "mot_phan": 32,
+  "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 52
+  "diem": 56
  },
  "sach": [
   {
@@ -515,7 +515,44 @@
    "ban": "co",
    "url": "https://archive.org/details/20260507_20260507_0702",
    "noi": "khac",
-   "doc": null
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển thượng và phần luật của quyển hạ (chép tay từ ảnh bản khắc 1760)"
+   }
+  },
+  {
+   "han": "陽宅三要",
+   "vi": "Dương Trạch Tam Yếu",
+   "mon": "phong_thuy",
+   "soan": "Thanh Triệu Cửu Phong (趙九峰)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260507_20260507_0914",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 1, 2, 3 và đầu quyển 4 (chép tay từ ảnh bản khắc)"
+   }
+  },
+  {
+   "han": "羅經透解",
+   "vi": "La Kinh Thấu Giải",
+   "mon": "phong_thuy",
+   "soan": "Thanh Vương Đạo Hanh (王道亨)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260509_20260509_1002",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Các tờ về địa bàn chính châm và nhân bàn trung châm"
+   }
   },
   {
    "han": "葬書",
@@ -914,9 +951,9 @@
    "mon": "luc_hao",
    "soan": "Thanh Vương Hồng Tự (王洪緒)",
    "lop": "so",
-   "ban": "mot_phan",
-   "url": "https://zh.wikisource.org/wiki/卜筮正宗（河潞武子龄校本）",
-   "noi": "ws",
+   "ban": "co",
+   "url": "https://archive.org/details/20260507_20260507_0428",
+   "noi": "khac",
    "doc": {
     "cach": "toan_bo",
     "chu": 389,

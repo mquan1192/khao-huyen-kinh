@@ -16,12 +16,16 @@ Khung tra cứu Phong thủy (bước P1, đối chiếu sách ở bước P0 ng
 - Huyền Không bổ sung (trong `huyen_khong.yaml`, Thẩm thị quyển 1 và 2): thành môn (hai cung kề cung trước mặt, sơn cùng nguyên với hướng, dùng được khi sơn ứng với số vận bàn là âm), chính thần và linh thần của vận, năm Ngũ Hoàng bay tới phía sau nhà thì kỵ xây sửa, phương Thái Tuế của năm.
 - Thủy pháp, cách cục, sao tháng (thêm 11/12/2026): nước và đất cao theo vận đang xem (sao vượng bàn hướng hợp chỗ thấp có nước, bàn sơn hợp đất cao; so với linh thần, chính thần; Thẩm thị quyển 1 論陰陽零正), toàn cục hợp thập, toàn cục hợp tam ban, thất tinh đả kiếp thật/giả (quyển 1 論七星打劫), sao tháng (Hiệp Kỷ Biện Phương Thư quyển 8 và Thẩm thị quyển 6 cùng phép). Hợp thập, tam ban, đả kiếp khớp 24/24 dòng tóm tắt đầu mỗi sơn ở quyển 4; thành môn khớp 21/24, ba dòng lệch ghi ở `doi_chieu` (`knowledge/tests/data/huyen_khong_tom_tat.json`). Chưa làm: bảng nhập tù của đả kiếp (sách in thành hình, bản gõ mất), thu sơn xuất sát.
 - `thuoc_lo_ban.yaml`: Thước Lỗ Ban theo ba sách (xem mục Quy ước): tám cung, câu thơ từng cung, mặt sau, áp bạch, ví dụ của sách dùng để kiểm, các chỗ sách lệch nhau.
+- `cua_chu_bep.yaml`: 64 cặp cửa lớn và phòng chính, mỗi cặp tám vị trí bếp, theo Dương Trạch Tam Yếu; công cụ `cua_bep.py`. Sách khen 92 trên 128 trường hợp cửa, phòng chính, bếp cùng nhóm Đông tứ hoặc Tây tứ, và chê 310 trên 384 trường hợp khác nhóm (mức khen chê do người đọc xếp từ lời sách).
+- `bat_trach_minh_canh.yaml`: lời Bát Trạch Minh Kính về chỗ đặt bếp, hướng miệng bếp, giường, bàn thờ, nhà vệ sinh, và 19 thế nhà nên tránh.
 - `xem_nha` (trong công cụ): gộp người ở, hướng nhà, chỗ cửa, bếp, phòng ngủ, thế đất, trong nhà thành một danh sách điều sách nói tốt, kỵ, tùy lúc, kèm cách sửa. Không cộng điểm.
 
 Phần này không chấm nhà và không phán tốt xấu.
 
 ```bash
 python knowledge/tools/phong_thuy.py --check
+python knowledge/tools/cua_bep.py --check
+python knowledge/tools/cua_bep.py 乾 坤 艮 --menh 坎   # cửa Càn, phòng chính Khôn, bếp Cấn, người mệnh Khảm
 python knowledge/tools/phong_thuy.py --huong 172     # Tọa Nhâm hướng Bính
 python knowledge/tools/phong_thuy.py --nam 2026      # Hạ nguyên, vận 9 (2024–2043), sao năm Nhất Bạch
 python knowledge/tools/phong_thuy.py --the-dat thanh_long,truoc_cao
