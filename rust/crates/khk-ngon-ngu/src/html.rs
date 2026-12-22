@@ -21,6 +21,11 @@ const THUOC_TINH: [&str; 10] = [
     "data-ten",
 ];
 
+/// Ngữ cảnh đứng trước câu trong bảng, dạng "gioi:Nam".
+const GIOI: &str = "gioi";
+const SAO_MAO: &str = "data-h=\"昴\"";
+const KHUON_MAT: &str = "mat";
+
 fn bo_thoat(s: &str) -> Cow<'_, str> {
     if s.contains('&') {
         Cow::Owned(
@@ -73,6 +78,7 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
     let mut bo_qua: Option<(String, usize)> = None;
     // Ô chữ Hán của trang Từ điển: âm đọc sẽ ghi vào thẻ `<small>` kế tiếp thay cho âm Hán Việt.
     let mut am_doc: Option<&'static str> = None;
+    let mut canh_trang = bo.canh;
     // Thẻ `.term` không có `data-t`: ghi chữ gốc vào `data-t` để giải nghĩa vẫn tra theo tiếng Việt.
     while let Some(i) = con.find('<') {
         if ghep
@@ -91,7 +97,22 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
             con = &con[dai..];
             continue;
         }
+        let truoc = bo.canh;
+        // Sao Mão (昴) và chi Mão (卯) viết giống nhau: xem ô chữ Hán đứng ngay sau.
+        if con[..i].trim() == "Mão"
+            && con[i..]
+                .split("</dd>")
+                .next()
+                .unwrap_or("")
+                .contains(SAO_MAO)
+        {
+            bo.canh = Some("tu");
+        }
         ghi_chu(&mut ra, &con[..i], bo, bo_qua.is_some());
+        bo.canh = truoc;
+        if bo.canh == Some(GIOI) && !con[..i].trim().is_empty() {
+            bo.canh = canh_trang;
+        }
         con = &con[i..];
         let Some(het) = cuoi_the(con) else { break };
         let the = &con[..het];
@@ -123,6 +144,17 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
             ra.push_str(&moi);
             am_doc = Some(am);
             continue;
+        }
+        // Ô chọn giới tính: "Nam" ở đây là nam giới. Trang Khuôn mặt: tên vùng trùng tên sao, tên cung khác.
+        if matches!(ten, "input" | "option") {
+            canh_trang = canh_trang.or(bo.canh.filter(|c| *c != GIOI));
+            let gioi = the.contains(" value=\"nam\"") || the.contains(" value=\"male\"");
+            bo.canh = if gioi { Some(GIOI) } else { canh_trang };
+        } else if the.contains(" class=\"ls-ai\"") {
+            canh_trang = canh_trang.or(bo.canh.filter(|c| *c != GIOI));
+            bo.canh = Some(GIOI);
+        } else if the.contains(" data-man=\"khuon-mat\"") {
+            bo.canh = Some(KHUON_MAT);
         }
         ghi_the(&mut ra, the, ten, con, bo);
         if ten == "small"

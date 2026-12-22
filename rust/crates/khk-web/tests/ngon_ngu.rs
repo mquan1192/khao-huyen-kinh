@@ -21,6 +21,7 @@ const TRANG: [&str; 12] = [
     "/hoi",
     "/hop-tuoi",
     "/nhac-ngay",
+    "/khuon-mat",
     "/mong-diem",
     "/cong-cu",
 ];

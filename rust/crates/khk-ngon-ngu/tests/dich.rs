@@ -80,3 +80,22 @@ fn tu_dien_tim_duoc_bang_ca_hai_ten() {
     let han = dich_chu_han(r#"{"chu":{"天":["Thiên","trời"]},"cum":{}}"#, Ngu::En).expect("dịch");
     assert!(han.contains("tiān"), "{han}");
 }
+
+#[test]
+fn chu_nhieu_nghia_theo_cho_dung() {
+    let en = |s: &str| dich_html(s, Ngu::En);
+    let ja = |s: &str| dich_html(s, Ngu::Ja);
+    let o =
+        "<label><input type=\"radio\" name=\"g\" value=\"nam\"><span>Nam</span></label><b>Nam</b>";
+    assert!(en(o).ends_with("<span>Male</span></label><b>South</b>"));
+    assert!(ja(o).ends_with("<span>男</span></label><b>南</b>"));
+    assert_eq!(
+        en("<h2 class=\"ls-ai\">Nam · 15/05/1990 · 14:30</h2>"),
+        "<h2 class=\"ls-ai\">Male · 1990-05-15 · 14:30</h2>"
+    );
+    assert!(ja("<dd>Mão <button data-h=\"昴\">昴</button></dd>").starts_with("<dd>昴 "));
+    assert!(ja("<dd>Mão <button data-h=\"卯\">卯</button></dd>").starts_with("<dd>卯 "));
+    let mat = "<section data-man=\"khuon-mat\"><b>Tử Khí</b></section>";
+    assert!(en(mat).contains("Zi Qi"));
+    assert!(en("<b>Tử Khí</b>").contains("Si Qi"));
+}

@@ -18,6 +18,8 @@ pub struct Bo {
     pub(crate) thieu_cau: Option<BTreeSet<String>>,
     /// Các câu còn thiếu ở lần [`Self::dich_du`] gần nhất, để ghi đúng câu trọn khi soát độ phủ.
     pub(crate) thieu_ghep: BTreeSet<String>,
+    /// Ngữ cảnh của chữ sắp dịch, đặt trước câu tra trong bảng ("gioi:Nam" là nam giới, "Nam" là phương).
+    pub(crate) canh: Option<&'static str>,
 }
 
 /// Dấu tách theo thứ tự thử: (dấu trong câu Việt, dấu trong câu Nhật).
@@ -122,6 +124,7 @@ impl Bo {
             thieu: None,
             thieu_cau: None,
             thieu_ghep: BTreeSet::new(),
+            canh: None,
         }
     }
 
@@ -143,12 +146,32 @@ impl Bo {
         let dau = &chu[..chu.len() - chu.trim_start().len()];
         let cuoi = &chu[chu.trim_end().len()..];
         let gon = giua.split_whitespace().collect::<Vec<_>>().join(" ");
-        let ra = if self.ngu == Ngu::Ja {
+        let ra = if let Some(t) = self.theo_canh(&gon) {
+            t
+        } else if self.ngu == Ngu::Ja {
             self.doan_nhat(&gon)
         } else {
             self.doan(&gon, 0)
         };
         Cow::Owned(format!("{dau}{ra}{cuoi}"))
+    }
+
+    /// Câu có dòng riêng cho ngữ cảnh đang đứng.
+    fn theo_canh(&mut self, s: &str) -> Option<String> {
+        let canh = self.canh?;
+        let khoa = format!("{canh}:{s}");
+        if let Some(d) = self.bang.cau.get(khoa.as_str()) {
+            return Some(d.theo(self.ngu).to_owned());
+        }
+        let bang = self.bang;
+        bang.mau
+            .iter()
+            .filter(|m| {
+                m.khuc[0]
+                    .strip_prefix(canh)
+                    .is_some_and(|c| c.starts_with(':'))
+            })
+            .find_map(|m| self.khop(m, &khoa))
     }
 
     /// Bản Nhật: bỏ tên lặp rồi dịch. Câu trong bảng viết đủ cả ngoặc thì bản đã bỏ không khớp nữa, nên
