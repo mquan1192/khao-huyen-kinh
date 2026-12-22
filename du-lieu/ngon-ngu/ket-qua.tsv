@@ -3357,3 +3357,156 @@ chỉ tính được từ {n} đến {n}	only dates from {1} to {2} can be calcu
 khoảng ngày tối đa {n} ngày	the date range is at most {1} days	期間は最長{1}日です
 tối đa {n} người	at most {1} people	最大{1}人まで
 người gieo tự khai	stated by the person casting	占う人の申告
+Số năm từ {n} đến {n}	Number of years from {1} to {2}	年数は{1}から{2}まで
+Mỗi phần tối đa {n} dòng	At most {1} lines in each part	各部分は最大{1}行まで
+Tên dài tối đa {n} ký tự	Names can have at most {1} characters	名前は最長{1}文字です
+Ngày giỗ âm lịch: ngày từ {n} đến {n}, tháng từ {n} đến {n}	Lunar anniversary: day from {1} to {2}, month from {3} to {4}	旧暦の忌日：日は{1}から{2}、月は{3}から{4}まで
+Chưa có ngày nào để nhắc: chọn ít nhất một mục, hoặc thêm giỗ, ngày tốt sắp tới	No day to remind you of: choose at least one item, or add an upcoming anniversary or good day	知らせる日がありません：一つ以上選ぶか、今後の忌日や吉日を追加してください
+Khuôn mặt	Face	顔
+Bản đồ khuôn mặt	Face map	顔の地図
+Chạm một vùng để xem sách tướng xếp vùng đó vào tuổi nào, cung nào	Tap an area to see which age and which palace the physiognomy books give it	部位に触れると、人相書がその部位をどの年齢、どの宮に当てるかが分かります
+Chạm một điểm trên mặt, hoặc kéo thanh tuổi	Tap a point on the face, or drag the age slider	顔の点に触れるか、年齢のつまみを動かしてください
+Xem theo	View by	表示
+Xem cho	View for	対象
+{n} cung	{1} palaces	{1}宮
+Khuôn mặt nhìn thẳng, các vùng ghi tuổi	Face seen from the front, areas marked with ages	正面から見た顔、部位に年齢を記載
+Tuổi ta	Age (East Asian count)	数え年
+Bớt một tuổi	One year less	一歳減らす
+Thêm một tuổi	One year more	一歳増やす
+Danh sách các vùng	List of areas	部位の一覧
+Thuộc vùng {x}	Part of {1}	{1}に属する
+Thuộc vùng	Part of	属する宮：
+Tuổi ở vùng này	Ages in this area	この部位の年齢
+Tuổi ở vùng này: {n}	Ages in this area: {1}	この部位の年齢：{1}
+{n} đến {n} tuổi	Ages {1} to {2}	{1}～{2}歳
+{n} đến {n}	{1} to {2}	{1}～{2}
+{n} tuổi: {x}	Age {1}: {2}	{1}歳：{2}
+{n} đến {n} tuổi: {x}	Ages {1} to {2}: {3}	{1}～{2}歳：{3}
+bên trái	left side	左側
+bên phải	right side	右側
+{x}, bên trái	{1}, left side	{1}、左側
+{x}, bên phải	{1}, right side	{1}、右側
+Theo Thủy Kính Tập, soát tuổi với Thần Tướng Toàn Biên	After Shui Jing Ji, ages checked against Shen Xiang Quan Bian	『水鏡集』による。年齢は『神相全編』と照合
+Trang chỉ ghi vị trí, không đoán hay dở	The page gives positions only and does not judge good or bad	このページは位置だけを示し、良し悪しは占いません
+Tuổi là tuổi ta; qua trăm tuổi sách tính lại từ đầu	Ages use the East Asian count; past one hundred the book starts again from the beginning	年齢は数え年です。百歳を過ぎると書物は初めから数え直します
+Sách ghi nam tính từ tai trái, nữ từ tai phải; trang đổi bên mọi vùng có đôi cho nữ, còn viền mặt giữ nguyên vì sách không nói	The book counts men from the left ear and women from the right; for women the page swaps every paired area, while the face edge stays the same because the book says nothing about it	書物は男を左耳から、女を右耳から数えます。このページは女性の場合、対になる部位の左右をすべて入れ替え、顔の縁は書物に記述がないためそのままにしています
+Trái và phải là của người trong hình	Left and right are those of the person in the picture	左右は図の人物から見たものです
+vành trên của tai	upper rim of the ear	耳の上の縁
+giữa vành tai	middle of the ear rim	耳の縁の中ほど
+dái tai	earlobe	耳たぶ
+vành ngoài của tai	outer rim of the ear	耳の外の縁
+trên cùng của trán, sát chân tóc	top of the forehead, at the hairline	額の最上部、生え際
+trán, dưới chân tóc	forehead, below the hairline	額、生え際の下
+trán, cạnh đường giữa	forehead, beside the center line	額、中心線の脇
+nửa trên của trán	upper half of the forehead	額の上半分
+trán, phía trên lông mày	forehead, above the eyebrow	額、眉の上
+giữa trán	middle of the forehead	額の中央
+góc trán, gần chân tóc	corner of the forehead, near the hairline	額の角、生え際の近く
+nửa dưới của trán	lower half of the forehead	額の下半分
+phía ngoài góc trán, gần thái dương	outside the corner of the forehead, near the temple	額の角の外側、こめかみの近く
+giữa hai đầu lông mày	between the inner ends of the eyebrows	両眉頭の間
+góc trán, phía trên đuôi mày	corner of the forehead, above the tail of the eyebrow	額の角、眉尻の上
+phía trên đầu lông mày	above the inner end of the eyebrow	眉頭の上
+lông mày	eyebrow	眉
+mắt, phía đầu mắt	eye, toward the inner corner	目、目頭側
+giữa mắt	middle of the eye	目の中央
+mắt, phía đuôi mắt	eye, toward the outer corner	目、目尻側
+gốc mũi, giữa hai mắt	root of the nose, between the eyes	鼻の付け根、両目の間
+cạnh sống mũi, gần đầu mắt	beside the bridge of the nose, near the inner corner of the eye	鼻筋の脇、目頭の近く
+sống mũi, phần trên	bridge of the nose, upper part	鼻筋の上部
+sống mũi, phần dưới	bridge of the nose, lower part	鼻筋の下部
+gò má	cheekbone	頬骨
+chóp mũi	tip of the nose	鼻先
+cánh mũi	wing of the nose	小鼻
+rãnh giữa mũi và môi trên	groove between nose and upper lip	鼻と上唇の間の溝
+môi trên, cạnh nhân trung	upper lip, beside the groove	上唇、人中の脇
+phía trên khóe miệng	above the corner of the mouth	口角の上
+nếp từ cánh mũi xuống khóe miệng	fold from the wing of the nose to the corner of the mouth	小鼻から口角へのしわ
+má, phía trước dái tai	cheek, in front of the earlobe	頬、耳たぶの前
+miệng	mouth	口
+chỗ lõm dưới môi dưới	hollow below the lower lip	下唇の下のくぼみ
+cằm, cạnh đường giữa	chin, beside the center line	顎、中心線の脇
+má dưới, ngang khóe miệng	lower cheek, level with the corner of the mouth	下頬、口角の高さ
+phía dưới khóe miệng	below the corner of the mouth	口角の下
+má dưới, phía ngoài	lower cheek, outer side	下頬の外側
+cằm, dưới Thừa Tương	chin, below Cheng Jiang	顎、承漿の下
+chính giữa cằm	center of the chin	顎の中央
+hai bên cằm	both sides of the chin	顎の両脇
+góc hàm	corner of the jaw	顎の角（えら）
+viền mặt, đáy cằm	face edge, bottom of the chin	顔の縁、顎の下端
+viền mặt, dưới hàm	face edge, below the jaw	顔の縁、顎の下
+viền mặt, góc hàm	face edge, corner of the jaw	顔の縁、えら
+viền mặt, ngang gò má	face edge, level with the cheekbone	顔の縁、頬骨の高さ
+viền mặt, ngang thái dương	face edge, level with the temple	顔の縁、こめかみの高さ
+viền mặt, góc trán	face edge, corner of the forehead	顔の縁、額の角
+viền mặt, đỉnh trán	face edge, top of the forehead	顔の縁、額の頂
+giữa hai lông mày, phía trên gốc mũi	between the eyebrows, above the root of the nose	両眉の間、鼻の付け根の上
+mũi	nose	鼻
+hai lông mày	both eyebrows	両眉
+hai mắt	both eyes	両目
+dưới hai mắt	below both eyes	両目の下
+cằm và hai bên cằm	chin and both sides of it	顎とその両脇
+đuôi mắt	outer corner of the eye	目尻
+dải hai bên mặt, từ thái dương xuống cằm	band on both sides of the face, from temple to chin	顔の両脇、こめかみから顎までの帯
+cả khuôn mặt	the whole face	顔全体
+Cung Nam Nữ	Children palace	男女宮
+Nam Nữ	Children	男女
+Cung Thê Thiếp	Spouse palace	妻妾宮
+Thê Thiếp	Spouse	妻妾
+Cung Tướng Mạo	Appearance palace	相貌宮
+Tướng Mạo	Appearance	相貌
+Tướng pháp	Physiognomy	人相術
+Mộng Giải Toàn Thư ghi khác: {t}	Meng Jie Quan Shu differs: {1}	『夢解全書』の異文：{1}
+Câu trên chép sai chữ, đọc theo Mộng Giải Toàn Thư	The line above has a copying error; read it after Meng Jie Quan Shu	上の句は写し誤りがあり、『夢解全書』に従って読みます
+Theo Chu Công Giải Mộng, soát chữ với Mộng Giải Toàn Thư, chỉ nên xem cho biết	After Zhou Gong Jie Meng, text checked against Meng Jie Quan Shu; for general interest only	『周公解夢』による。文字は『夢解全書』と照合。参考程度に
+Thiên Luân	Tian Lun	天輪
+Thiên Thành	Tian Cheng	天城
+Thiên Quách	Tian Kuo	天廓
+Nhân Luân	Ren Lun	人輪
+Luân Quách	Lun Kuo	輪廓
+Địa Luân	Di Lun	地輪
+Thiên Trung	Tian Zhong	天中
+Nhật Giác	Ri Jiao	日角
+Nguyệt Giác	Yue Jiao	月角
+Thiên Đình	Tian Ting	天庭
+Phụ Giác	Fu Jiao	輔角
+Tư Không	Si Kong	司空
+Biên Thành	Bian Cheng	辺城
+Trung Chính	Zhong Zheng	中正
+Khâu Lăng	Qiu Ling	丘陵
+Trủng Mộ	Zhong Mu	塚墓
+Ấn Đường	Yin Tang	印堂
+Sơn Lâm	Shan Lin	山林
+Lăng Vân	Ling Yun	凌雲
+Phồn Hà	Fan Xia	繁霞
+Thái Hà	Cai Xia	彩霞
+Trung Dương	Zhong Yang	中陽
+Trung Âm	Zhong Yin	中陰
+Sơn Căn	Shan Gen	山根
+Tinh Xá	Jing She	精舎
+Quang Điện	Guang Dian	光殿
+Niên Thượng	Nian Shang	年上
+Thọ Thượng	Shou Shang	寿上
+Quyền Cốt	Quan Gu	顴骨
+Chuẩn Đầu	Zhun Tou	準頭
+Lan Đài	Lan Tai	蘭台
+Đình Úy	Ting Wei	廷尉
+Nhân Trung	Ren Zhong	人中
+Tiên Khố	Xian Ku	仙庫
+Thực Thương	Shi Cang	食倉
+Lộc Thương	Lu Cang	禄倉
+Pháp Lệnh	Fa Ling	法令
+Hổ Nhĩ	Hu Er	虎耳
+Thủy Tinh	Shui Xing	水星
+Thừa Tương	Cheng Jiang	承漿
+Địa Khố	Di Ku	地庫
+Bi Trì	Bei Chi	陂池
+Nga Áp	E Ya	鵝鴨
+Kim Lũ	Jin Lü	金縷
+Quy Lai	Gui Lai	帰来
+Tụng Đường	Song Tang	頌堂
+Địa Các	Di Ge	地閣
+Tai Cốt	Sai Gu	腮骨
+Thủy Kính Tập	Shui Jing Ji	水鏡集
+Thần Tướng Toàn Biên	Shen Xiang Quan Bian	神相全編
+Mộng Giải Toàn Thư	Meng Jie Quan Shu	夢解全書
