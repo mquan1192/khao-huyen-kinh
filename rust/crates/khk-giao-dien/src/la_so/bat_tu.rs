@@ -465,7 +465,7 @@ fn luu_nien(h: &mut Html, r: &Value) {
     let dang = s(ln, "dayun_in_effect_mid_year");
     let nam = so_chu(ln, "year");
     if !nam.is_empty() {
-        h.the("div", &[("class", "wg fx-spot ln")], |h| {
+        h.the("div", &[("class", "wg ln")], |h| {
             let gz = s(ln, "ganzhi");
             let na = &ln["nap_am"];
             let na = if na.is_object() {
@@ -549,7 +549,7 @@ pub(crate) fn pane(h: &mut Html, r: &Value) {
         };
         h.the_chu(
             "p",
-            &[("class", "wg fx-spot bt-sum")],
+            &[("class", "wg bt-sum")],
             &format!(
                 "Nhật chủ {} {} ({} {}) · nguyệt lệnh {thang} · khởi vận {}, {huong}",
                 can_chi_vi(s(dm, "stem")),
@@ -559,7 +559,7 @@ pub(crate) fn pane(h: &mut Html, r: &Value) {
                 tuoi_khoi_van(s(dy, "start_age_vi"))
             ),
         );
-        h.the("div", &[("class", "wg fx-spot pillars")], |h| {
+        h.the("div", &[("class", "wg pillars")], |h| {
             for (k, nhan) in TRU {
                 cot(h, k, nhan, &p[k]);
             }

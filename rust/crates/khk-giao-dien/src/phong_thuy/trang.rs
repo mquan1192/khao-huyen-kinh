@@ -260,11 +260,8 @@ fn bieu_mau(h: &mut Html, dm: &DanhMuc<'_>) {
 fn buoc(h: &mut Html, so: usize, ten: &str, dan: &str, than: impl FnOnce(&mut Html)) {
     let id = format!("pt-b{so}");
     let so_s = so.to_string();
-    let mut tt: Vec<ThuocTinh<'_>> = vec![
-        ("id", &id),
-        ("class", "wg fx-spot pt-buoc"),
-        ("data-buoc", &so_s),
-    ];
+    let mut tt: Vec<ThuocTinh<'_>> =
+        vec![("id", &id), ("class", "wg pt-buoc"), ("data-buoc", &so_s)];
     if so == 1 {
         tt.push(("open", "open"));
     }

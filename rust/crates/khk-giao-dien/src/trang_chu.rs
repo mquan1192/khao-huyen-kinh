@@ -214,7 +214,7 @@ fn cac_o(h: &mut Html, bc: &BoiCanh<'_>) {
         |h| {
             for o in &O_TRANG_CHU {
                 let href = bc.lien_ket(o.man.duong_dan());
-                h.the("a", &[("class", "tile fx-spot"), ("href", &href)], |h| {
+                h.the("a", &[("class", "tile"), ("href", &href)], |h| {
                     h.the("span", &[("class", "t-ic")], |h| {
                         bieu_tuong(h, o.man.bieu_tuong());
                     });
@@ -505,7 +505,7 @@ fn o_gio(h: &mut Html, g: &Value) {
 }
 
 fn tu_tru(h: &mut Html, gz: &Value) {
-    h.the("article", &[("class", "wg fx-spot wg-tru")], |h| {
+    h.the("article", &[("class", "wg wg-tru")], |h| {
         h.the("h2", &[], |h| thuat_ngu(h, "Tứ Trụ", "Tứ trụ"));
         h.the("ul", &[("class", "tru")], |h| {
             for (nhan, k) in [
@@ -537,7 +537,7 @@ fn tiet_khi(h: &mut Html, st: &Value) {
     let pt = (tien_do * 100.0).round() as i64;
     let chu_vi = 2.0 * PI * 26.0;
     let vach = format!("{:.1} {:.1}", tien_do * chu_vi, chu_vi);
-    h.the("article", &[("class", "wg fx-spot wg-tiet")], |h| {
+    h.the("article", &[("class", "wg wg-tiet")], |h| {
         h.the("h2", &[], |h| thuat_ngu(h, "Tiết khí", "Tiết khí"));
         let nhan = format!("Đã qua {pt}% tiết {}", s(cur, "vi"));
         h.the(
@@ -626,7 +626,7 @@ fn que_gio(h: &mut Html, mh: &Value) {
     let dong = so(mh, "moving_line");
     let chu = &mh["main"];
     let bien = &mh["changed"];
-    h.the("article", &[("class", "wg fx-spot wg-que")], |h| {
+    h.the("article", &[("class", "wg wg-que")], |h| {
         h.the("h2", &[], |h| thuat_ngu(h, "Mai Hoa Dịch Số", "Quẻ giờ"));
         let nhan = format!(
             "Quẻ {} biến {}, hào {dong} động",
@@ -698,7 +698,7 @@ fn ky_mon(h: &mut Html, qm: &Value) {
     let tim = |so_cung: i64| cung.iter().copied().find(|p| so(p, "palace") == so_cung);
     let su = s(qm, "zhishi_vi");
     let phu = s(qm, "zhifu_vi");
-    h.the("article", &[("class", "wg fx-spot wg-km")], |h| {
+    h.the("article", &[("class", "wg wg-km")], |h| {
         h.the("h2", &[], |h| thuat_ngu(h, "Kỳ Môn Độn Giáp", "Kỳ Môn"));
         h.the(
             "div",
@@ -778,7 +778,7 @@ fn danh_sach(h: &mut Html, ten: &str, nhan: &str, v: &Value) {
 fn o_ngay(h: &mut Html, l: &Value) {
     let than = &l["than"];
     let hd = dung(than, "hoang_dao");
-    h.the("article", &[("class", "wg fx-spot wg-ngay")], |h| {
+    h.the("article", &[("class", "wg wg-ngay")], |h| {
         h.the("h2", &[], |h| thuat_ngu(h, "Ngày hoàng đạo", "Ngày"));
         h.the(
             "p",
@@ -891,7 +891,7 @@ fn sap_toi(h: &mut Html, bc: &BoiCanh<'_>, du_lieu: &TrangChu<'_>, hom_nay: Opti
     if ds.is_empty() {
         return;
     }
-    h.the("article", &[("class", "wg fx-spot wg-sap")], |h| {
+    h.the("article", &[("class", "wg wg-sap")], |h| {
         h.the_chu("h2", &[], "Sắp tới");
         h.the("ul", &[("class", "sap")], |h| {
             for sk in &ds {

@@ -118,7 +118,7 @@ button.hk-ch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .tc-h2{margin:8px 2px -6px;font-size:1rem;font-weight:600;color:var(--mu)}
 
 .tiles{display:grid;gap:14px}
-.tile{position:relative;display:flex;align-items:center;gap:14px;min-height:104px;padding:18px 128px 18px 18px;border-radius:22px;background:var(--tint);box-shadow:var(--rim),var(--sh);overflow:hidden;isolation:isolate;transition:transform .35s var(--spring),box-shadow .3s}
+.tile{position:relative;display:flex;align-items:center;gap:14px;min-height:104px;padding:18px 128px 18px 18px;border-radius:22px;background:var(--the);box-shadow:var(--rim),var(--sh);overflow:hidden;isolation:isolate;transition:transform .35s var(--spring),box-shadow .3s}
 .tile:hover{transform:translateY(-2px)}
 .tile:active{transform:scale(.98)}
 .tile:focus-visible{outline:2px solid var(--focus);outline-offset:3px}

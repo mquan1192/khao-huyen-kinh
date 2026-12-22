@@ -178,8 +178,8 @@ async fn du_trang_moi() {
         );
     }
     let tc = trang(port, "/", &[]).await;
-    assert!(tc.contains("class=\"tile fx-spot\""));
-    assert_eq!(tc.matches("class=\"tile fx-spot\"").count(), 6);
+    assert!(tc.contains("class=\"tile\""));
+    assert_eq!(tc.matches("class=\"tile\"").count(), 6);
     assert!(tc.contains("Trong ngày"));
     // Tệp của web/static vẫn phục vụ (dashboard qhome.cloud dùng /assets/*, thẻ nhúng /hom-nay.html);
     // /index.html chuyển về Trang chủ mới.
@@ -216,15 +216,11 @@ async fn du_trang_moi() {
 async fn giao_dien_cu_khi_dat_cu() {
     // Mặc định là giao diện mới; KHK_GIAO_DIEN=cu phục vụ web/static như trước.
     let mac_dinh = mo(&[]);
-    assert!(
-        trang(mac_dinh, "/", &[])
-            .await
-            .contains("class=\"tile fx-spot\"")
-    );
+    assert!(trang(mac_dinh, "/", &[]).await.contains("id=\"troi\""));
     assert_eq!(get(mac_dinh, "/la-so", &[]).await.0, 200);
     let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
     let tc = trang(port, "/", &[]).await;
-    assert!(!tc.contains("class=\"tile fx-spot\""));
+    assert!(!tc.contains("id=\"troi\""));
     assert_eq!(get(port, "/la-so", &[]).await.0, 404);
     // Tài sản của giao diện mới không phục vụ ở chế độ cũ.
     let moi = mo(&[("KHK_GIAO_DIEN", "moi")]);
