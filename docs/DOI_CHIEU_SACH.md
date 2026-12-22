@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 52 điểm trên 43 bộ sách. 14 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 12 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 52 điểm trên 43 bộ sách. 14 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 14 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -52,8 +52,8 @@ Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng
 | Lục Nhâm | [Phép thiệp hại (涉害)](#ln_thiep_hai) | A: 5, B: 1 | A | Thêm mới vào phép tính |
 | Lục Nhâm | [Quý nhân ngày và đêm trong Lục Nhâm](#ln_quy_nhan) | A: 3, B: 1, C: 1 | A | Thêm mới vào phép tính |
 | Lục Nhâm | [Chiều xếp mười hai thiên tướng](#ln_thuan_nghich) | A: 4 | A | Thêm mới vào phép tính |
-| Lục Nhâm | [Ngày đổi nguyệt tướng](#ln_nguyet_tuong) | A: 3, B: 2, C: 1 | chưa có | Chưa làm, chờ thêm nguồn |
-| Lục Nhâm | [Ranh ngày và đêm khi chọn quý nhân](#ln_ngay_dem) | A: 2, B: 1 | chưa có | Chưa làm, chờ thêm nguồn |
+| Lục Nhâm | [Ngày đổi nguyệt tướng](#ln_nguyet_tuong) | A: 3, B: 2, C: 1 | A | Thêm mới vào phép tính |
+| Lục Nhâm | [Ranh ngày và đêm khi chọn quý nhân](#ln_ngay_dem) | A: 2, B: 1 | A | Thêm mới vào phép tính |
 | Thái Ất | [Thái Ất đi cung (太乙行宮)](#ta_hanh_cung) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Tích niên Thái Ất (太乙積年)](#ta_tich_nien) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)](#ta_thien_muc) | A: 2 | A | Giữ nguyên |
@@ -848,6 +848,8 @@ Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
 
 Câu hỏi: Nguyệt tướng đổi lúc nào?
 
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (nguyet_tuong)`
+
 **Cách A (KHK chọn): Đổi ở trung khí, khi mặt trời sang cung mới (sau Vũ Thủy dùng Hợi tướng).** 3 sách.
 
 - Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全/2`: 「雨水后日躔娵訾」 Mục 功曹 bản chép in 大雪后, có lẽ là 小雪后 vì mười một mục kia đều ghi trung khí.
@@ -863,12 +865,14 @@ Câu hỏi: Nguyệt tướng đổi lúc nào?
 
 - Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「雨水後四日零八時」
 
-**Kết luận (chưa làm, chờ thêm nguồn).** Ba sách theo cách A, hai sách theo cách B, một sách theo cách C. Lịch KHK tính tiết khí theo vị trí thật của mặt trời (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Áp dụng khi dựng trang Đại Lục Nhâm.
+**Kết luận (thêm mới vào phép tính).** Ba sách theo cách A, hai sách theo cách B, một sách theo cách C. Lịch KHK tính tiết khí theo vị trí thật của mặt trời (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Trang Đại Lục Nhâm đang dùng cách này.
 
 <a id="ln_ngay_dem"></a>
 ### Ranh ngày và đêm khi chọn quý nhân
 
 Câu hỏi: Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm?
+
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (mat_troi)`
 
 **Cách A (KHK chọn): Từ lúc mặt trời mọc tới lúc lặn là ngày.** 2 sách.
 
@@ -879,7 +883,7 @@ Câu hỏi: Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm
 
 - Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「常以星沒爲旦，星出爲暮」
 
-**Kết luận (chưa làm, chờ thêm nguồn).** Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Áp dụng khi dựng trang Đại Lục Nhâm; giờ Mão và giờ Dậu là hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
+**Kết luận (thêm mới vào phép tính).** Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Trang Đại Lục Nhâm đang dùng cách này; giờ Mão và giờ Dậu là hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
 
 ## Thái Ất
 

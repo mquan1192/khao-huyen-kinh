@@ -20,6 +20,7 @@ pub mod html;
 pub mod khung;
 pub mod la_so;
 pub mod lich;
+pub mod luc_nham;
 pub mod man_cho;
 pub mod ngay;
 pub mod nhac_ngay;

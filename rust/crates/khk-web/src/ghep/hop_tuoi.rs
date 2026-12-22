@@ -404,7 +404,8 @@ fn dong_cung(a: &TinhNguoi, b: &TinhNguoi) -> Value {
     json!({
         "ma": "cung", "ten": "Cung mệnh", "ket": vi, "han": han, "muc": muc.ma(), "giai": giai,
         "phu": format!(
-            "Bảng hợp hôn phổ biến ngày nay dùng sao của Bát Trạch, cặp này ra {}. Hiệp Kỷ quyển 2 phân biệt \
+            "Bảng hợp hôn phổ biến ngày nay dùng sao của Bát Trạch, có trong 八宅明鏡 (Bát Trạch Minh Cảnh) quyển \
+             thượng; cặp này ra {}. Hiệp Kỷ quyển 2 phân biệt \
              hai bảng: bảng dùng cho hợp hôn là tiểu du niên, tức kết quả ở trên.",
             super::chuoi(&dai["vi"])
         ),

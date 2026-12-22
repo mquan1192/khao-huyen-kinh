@@ -8,6 +8,8 @@ Nội dung giữ nguyên như `yaml.safe_load` của bản Python đọc đượ
 
 - phong_thuy.json: mỗi tệp knowledge/phong_thuy/*.yaml là một khóa (tên tệp bỏ đuôi).
 - van_khan.json: nguon, hanh_khien, và "bai" là danh sách các lễ theo thứ tự tên tệp (như `load_bai`).
+- luc_nham.json: thien_tuong, nguyet_tuong, khoa_the, cach_doc của knowledge/luc_nham/ (bộ mẫu và lá số trong
+  sách chỉ để kiểm, không nhúng).
 - the_co_thu.json: "doc" là knowledge/cards.yaml, "works" là các mã sách trong sources/works.yaml.
 """
 from __future__ import annotations
@@ -32,9 +34,11 @@ def noi_dung() -> dict[str, object]:
     vk_dir = REPO / "knowledge/van_khan"
     vk = {"nguon": _doc(vk_dir / "nguon.yaml"), "hanh_khien": _doc(vk_dir / "hanh_khien.yaml"),
           "bai": [_doc(p) for p in sorted((vk_dir / "bai").glob("*.yaml"))]}
+    ln = {ten: _doc(REPO / f"knowledge/luc_nham/{ten}.yaml")
+          for ten in ("thien_tuong", "nguyet_tuong", "khoa_the", "cach_doc")}
     works = [w["id"] for w in _doc(REPO / "sources/works.yaml")["works"]]
     the = {"doc": _doc(REPO / "knowledge/cards.yaml"), "works": works}
-    return {"phong_thuy.json": pt, "van_khan.json": vk, "the_co_thu.json": the}
+    return {"phong_thuy.json": pt, "van_khan.json": vk, "luc_nham.json": ln, "the_co_thu.json": the}
 
 
 def _json(v: object) -> str:

@@ -25,9 +25,9 @@
 | 🌌 **Xem lá số** | Nhập ngày giờ sinh một lần, xem cả lá số Tử Vi 12 cung (độ sáng sao, tứ hóa năm sinh và lưu niên, đại hạn), tứ trụ Bát Tự (thập thần, tàng can, đại vận, thần sát), hướng nhà hợp tuổi và Sổ vận mệnh. Mỗi lá số có phần "Cách đọc" và "Đọc theo thứ tự" chỉ từng bước. |
 | 📅 **Lịch và chọn ngày** | Lịch vạn niên dạng tháng: âm lịch, can chi, tiết khí, trực, sao, giờ hoàng đạo, tuổi xung, thần sát của từng ngày. Chọn ngày cho 93 việc (cưới hỏi, làm nhà, khai trương...) theo Khâm Định Hiệp Kỷ Biện Phương Thư. Tiết khí tính từ lịch thiên văn JPL DE440s. |
 | 🧭 **Phong thủy** | Năm bước từ người ở tới kết luận: vòng la bàn 24 sơn, Bát Trạch theo Dương Trạch Thập Thư, phi tinh Huyền Không theo Thẩm Thị Huyền Không Học, thế đất và thế nước, Thước Lỗ Ban, cách sửa khi nhà không hợp hướng. So được 2 đến 3 căn khi đang chọn nhà, có cả nhà đất và chung cư. Không chấm điểm nhà. |
-| ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số cho việc đang hỏi; mục Công cụ khác có Lục Hào, Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
+| ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa Dịch Số, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi, bàn Lục Nhâm có sáu bước đọc kèm câu sách; mục Công cụ khác có Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư cho người đã quen. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, từ Tết, giỗ tới nhập trạch, khai trương; tự điền ngày âm và can chi, tải ra file .md hoặc in. |
-| 📖 **Tra nghĩa tại chỗ** | Từ điển 513 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
+| 📖 **Tra nghĩa tại chỗ** | Từ điển 518 thuật ngữ viết bằng lời thường; chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt và nghĩa. |
 | 🔍 **Rõ nguồn** | 52 điểm tính đã đối chiếu nhiều sách; chỗ sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào, vì sao. Trang chỉ lập bảng và giải nghĩa, không phán tương lai. |
 | 📱 **Dễ dùng** | Chạy tốt trên điện thoại; nút riêng cho Sáng, Tối, Tự động và ba cỡ chữ. Ngày sinh chỉ nhớ trên máy người dùng, máy chủ không ghi lại. Kết quả xuất được ra Markdown kèm hình Mermaid. |
 
@@ -54,7 +54,7 @@
 |:---:|:---:|:---:|:---:|:---:|
 | **146 bộ** | **109 bộ** (80 đọc hết, 29 đọc phần dùng tới) | **6,2 triệu** | **62.381**, 99,83% khớp từng chữ với bản gốc | **52** |
 
-Kèm theo: 165 thẻ lời sách có bản dịch Việt, 513 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
+Kèm theo: 165 thẻ lời sách có bản dịch Việt, 518 mục từ điển, 20 bài văn khấn. Số liệu sách lấy từ sổ đọc sách ngày 12/12/2026 (`web/static/nguon.json`); bảng đối chiếu từng điểm ở [`docs/DOI_CHIEU_SACH.md`](docs/DOI_CHIEU_SACH.md), bảng kiểm chứng từng môn ở [`docs/KIEM_CHUNG.md`](docs/KIEM_CHUNG.md).
 
 > [!NOTE]
 > Khảo Huyền Kinh là công cụ tra cứu cá nhân, chỉ để tham khảo. Trang kể lại điều sách cổ viết, không thay cho lời khuyên chuyên môn về sức khỏe, pháp lý, tài chính hay kết cấu nhà.

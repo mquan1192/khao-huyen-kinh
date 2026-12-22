@@ -66,7 +66,7 @@ const HAN_GROUPS = [
     ["正", "Chính", "ngay, chính"], ["殺", "Sát", "giết"], ["印", "Ấn", "con dấu"],
     ["父", "Phụ", "cha"], ["母", "Mẫu", "mẹ"], ["兄", "Huynh", "anh"], ["弟", "Đệ", "em trai"], ["孫", "Tôn", "cháu"],
     ["妻", "Thê", "vợ"], ["鬼", "Quỷ", "ma quỷ"], ["世", "Thế", "đời; hào Thế là phía mình"],
-    ["青", "Thanh", "xanh"], ["龍", "Long", "rồng"], ["朱", "Chu", "đỏ son"], ["雀", "Tước", "chim sẻ"], ["勾", "Câu", "cái móc"],
+    ["青", "Thanh", "xanh"], ["龍", "Long", "rồng"], ["朱", "Chu", "đỏ son"], ["雀", "Tước", "chim sẻ"], ["勾", "Câu", "cái móc"], ["常", "Thường", "bình thường, luôn luôn"],
     ["陳", "Trần", "bày ra"], ["螣", "Đằng", "rắn bay"], ["蛇", "Xà", "rắn"], ["虎", "Hổ", "hổ"], ["玄", "Huyền", "đen, sâu kín"],
     ["武", "Vũ", "võ, mạnh"], ["純", "Thuần", "thuần một"], ["遊", "Du", "đi rong"], ["魂", "Hồn", "hồn"], ["歸", "Quy", "trở về"],
   ]],

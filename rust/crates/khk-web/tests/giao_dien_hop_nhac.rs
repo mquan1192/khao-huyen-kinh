@@ -123,3 +123,31 @@ async fn nhac_ngay_va_tep() {
     let sai = "nten=a&nngay=2027-02-30";
     assert_eq!(post(port, "/phan/nhac-ngay", sai, DOAN).await.0, 422);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn luc_nham() {
+    let port = mo();
+    let f = "question=%3Cu%3Eviec&cast_time=2026-12-22T09%3A30&noi=hcm&nam_sinh=1992&buoi=&gio_ty=next_day";
+    let (ma, dau, than) = post(port, "/phan/luc-nham", f, DOAN).await;
+    assert_eq!(ma, 200, "{than}");
+    assert!(dau.contains("cache-control: no-store"));
+    assert!(than.contains("&lt;u&gt;viec") && !than.contains("<u>"));
+    assert!(than.contains("ngày Canh Ngọ, giờ Tân Tỵ") && than.contains("Nguyệt tướng"));
+    assert_eq!(than.matches("id=\"ln-c").count(), 12);
+    // Không có JavaScript: cả trang, thẻ Lục Nhâm đang mở.
+    let (ma, _, than) = post(port, "/phan/luc-nham", f, "").await;
+    assert_eq!(ma, 200);
+    assert!(than.starts_with("<!doctype html>"));
+    assert!(than.contains("data-tab=\"luc-nham\" aria-pressed=\"true\""));
+    for sai in [
+        "question=&cast_time=2026-12-22T09%3A30",
+        "question=x&cast_time=2026-13-22T09%3A30",
+        "question=x&cast_time=2026-12-22T25%3A30",
+        "question=x&cast_time=",
+        "question=x&cast_time=99999-12-22T09%3A30",
+        "question=x&cast_time=2026-12-22T09%3A30&nam_sinh=92",
+    ] {
+        let (ma, _, than) = post(port, "/phan/luc-nham", sai, DOAN).await;
+        assert!((400..500).contains(&ma), "{sai}: {ma} {than}");
+    }
+}

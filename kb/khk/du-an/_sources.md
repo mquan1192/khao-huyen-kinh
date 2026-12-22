@@ -7,8 +7,8 @@ Tổng 294 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 17974 | `2c52c6ecbdc1` | `modules/tai-lieu.md` | current |
-| `docs/DOI_CHIEU_SACH.md` | 122326 | `9c079eda30e4` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
+| `README.md` | 18063 | `89be2296634c` | `modules/tai-lieu.md` | current |
+| `docs/DOI_CHIEU_SACH.md` | 122460 | `317cac6d784c` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 114425 | `94c0e63e42c3` | `modules/tai-lieu.md` | current |
 | `docs/anh/bat-tu.jpg` | 72766 | `a92ee8f22131` | `modules/tai-lieu.md` | current |
@@ -22,7 +22,7 @@ Tổng 294 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
-| `docs/rust/GIAO_DIEN.md` | 26406 | `5590c70662d3` | `modules/tai-lieu.md` | current |
+| `docs/rust/GIAO_DIEN.md` | 27551 | `56e8e8e0a471` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 10985 | `82dee3a38fa1` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 14519 | `45f70223863f` | `modules/tai-lieu.md` | current |
@@ -148,7 +148,7 @@ Tổng 294 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-van-menh/scripts/tests/test_so_van_menh.py` | 7306 | `985535eeda85` | `modules/khk-van-menh.md` | current |
 | `sources/README.md` | 5075 | `633f81100c38` | `modules/so-nguon.md` | current |
 | `sources/doc_sach_tong_hop.json` | 46668 | `d78c4f79e274` | `modules/so-nguon.md` | current |
-| `sources/doi_chieu.yaml` | 116506 | `a58478af6333` | `modules/doi-chieu-sach.md` | current |
+| `sources/doi_chieu.yaml` | 116638 | `4915e3497eae` | `modules/doi-chieu-sach.md` | current |
 | `sources/engine_index.json` | 25580 | `19da932bfc56` | `modules/so-nguon.md` | current |
 | `sources/thu_muc.yaml` | 17326 | `2fad93907707` | `modules/so-nguon.md` | current |
 | `sources/tools/doi_chieu.py` | 13562 | `3a55b72bdd16` | `modules/doi-chieu-sach.md` | current |
@@ -169,15 +169,15 @@ Tổng 294 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/css/man.css` | 637 | `69e7b8e94e61` | `modules/web-api.md` | current |
 | `web/giao-dien/css/nen.css` | 16164 | `c324da3883a7` | `modules/web-api.md` | current |
 | `web/giao-dien/css/phong-thuy.css` | 27937 | `a0b66b642e29` | `modules/web-api.md` | current |
-| `web/giao-dien/css/tra-cuu.css` | 10247 | `867ccbcd5ca9` | `modules/web-api.md` | current |
+| `web/giao-dien/css/tra-cuu.css` | 12871 | `406afd430263` | `modules/web-api.md` | current |
 | `web/giao-dien/css/trang-chu.css` | 18983 | `73fcff364262` | `modules/web-api.md` | current |
 | `web/giao-dien/css/tu-dien.css` | 3376 | `d51913b5d39d` | `modules/web-api.md` | current |
 | `web/giao-dien/css/van-khan.css` | 6459 | `43a9149b6d1a` | `modules/web-api.md` | current |
 | `web/giao-dien/css/ve.css` | 5544 | `948f4a898b76` | `modules/web-api.md` | current |
-| `web/giao-dien/du-lieu/chu-han.json` | 18668 | `2e286e9c0c02` | `modules/web-api.md` | current |
+| `web/giao-dien/du-lieu/chu-han.json` | 18722 | `51a290a0c47f` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/nguon.json` | 57588 | `535baab5cc74` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/tim-loi-thuong.json` | 11745 | `61ab79888b49` | `modules/web-api.md` | current |
-| `web/giao-dien/du-lieu/tu-dien.json` | 87123 | `a81b542d3f4f` | `modules/web-api.md` | current |
+| `web/giao-dien/du-lieu/tu-dien.json` | 88737 | `5ea2429e32ea` | `modules/web-api.md` | current |
 | `web/giao-dien/fx.js` | 2027 | `e06cc07b0592` | `modules/web-api.md` | current |
 | `web/giao-dien/hop-nhac.js` | 4617 | `a3590f62a6af` | `modules/web-api.md` | current |
 | `web/giao-dien/la-so.js` | 13551 | `7a601faf64b5` | `modules/web-api.md` | current |
@@ -240,9 +240,9 @@ Tổng 294 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/fonts/notoserif-vietnamese.woff2` | 14704 | `fb6a5ed734c2` | `modules/web-api.md` | current |
 | `web/static/fx.css` | 29701 | `3ba6449caff2` | `modules/web-api.md` | current |
 | `web/static/fx.js` | 10432 | `1c8fb7c2387b` | `modules/web-api.md` | current |
-| `web/static/glossary-data.js` | 87549 | `1ceeb081c9dd` | `modules/web-api.md` | current |
+| `web/static/glossary-data.js` | 89262 | `218842ba137c` | `modules/web-api.md` | current |
 | `web/static/glossary.js` | 18546 | `5904fbdc8863` | `modules/web-api.md` | current |
-| `web/static/han.js` | 29638 | `605c774076a9` | `modules/web-api.md` | current |
+| `web/static/han.js` | 29692 | `18c397a3d11e` | `modules/web-api.md` | current |
 | `web/static/hom-nay.css` | 7011 | `20644f4e8723` | `modules/web-api.md` | current |
 | `web/static/hom-nay.html` | 3855 | `3b51e3963ccd` | `modules/web-api.md` | current |
 | `web/static/hom-nay.js` | 9806 | `224dd8bd0816` | `modules/web-api.md` | current |

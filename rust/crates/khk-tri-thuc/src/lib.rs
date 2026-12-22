@@ -17,6 +17,8 @@ mod py;
 pub mod the_co_thu;
 pub mod van_khan;
 
+pub use du_lieu::luc_nham;
+
 use std::fmt;
 
 /// Lỗi của các hàm tri thức.

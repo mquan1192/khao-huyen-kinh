@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `c75a38e312e1` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `e5852752189b` · State: current
 
 ## Quy tắc chọn
 
@@ -62,7 +62,7 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `ln_thiep_hai` | Lục Nhâm | Phép thiệp hại (涉害) | Khi nhiều khắc cùng hợp hoặc cùng không hợp âm dương với can ngày, lấy thần nào làm sơ truyền? | A |  | knowledge/tools/luc_nham.py (khoa) |
 | `ln_quy_nhan` | Lục Nhâm | Quý nhân ngày và đêm trong Lục Nhâm | Can Canh lấy quý nhân nào, và quý nhân nào dùng cho ban ngày? | A |  | knowledge/tools/luc_nham.py (thien_tuong) |
 | `ln_thuan_nghich` | Lục Nhâm | Chiều xếp mười hai thiên tướng | Khi nào xếp thuận, khi nào xếp nghịch? | A |  | knowledge/tools/luc_nham.py (thien_tuong) |
-| `ln_nguyet_tuong` | Lục Nhâm | Ngày đổi nguyệt tướng | Nguyệt tướng đổi lúc nào? | none |  |  |
-| `ln_ngay_dem` | Lục Nhâm | Ranh ngày và đêm khi chọn quý nhân | Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm? | none |  |  |
+| `ln_nguyet_tuong` | Lục Nhâm | Ngày đổi nguyệt tướng | Nguyệt tướng đổi lúc nào? | A |  | rust/crates/khk-tam-thuc/src/luc_nham.rs (nguyet_tuong) |
+| `ln_ngay_dem` | Lục Nhâm | Ranh ngày và đêm khi chọn quý nhân | Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm? | A |  | rust/crates/khk-tam-thuc/src/luc_nham.rs (mat_troi) |
 
 Câu trích và lý do từng điểm: `docs/DOI_CHIEU_SACH.md`. Sinh lại: `python sources/tools/doi_chieu.py --write`.
