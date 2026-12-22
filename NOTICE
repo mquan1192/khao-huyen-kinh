@@ -6,6 +6,8 @@ Mã nguồn và nội dung do dự án viết được cấp phép theo Apache L
 Phần không thuộc giấy phép trên, giữ giấy phép gốc:
 - Phông chữ Inter, Lexend, Noto Serif: SIL Open Font License 1.1
   (web/static/assets/fonts/OFL-Inter.txt, web/static/fonts/OFL-*.txt).
+- Đường nét sáu chữ Tất Đàn trong web/giao-dien/kinh-luan.js: rút từ phông Noto Sans Siddham
+  (Copyright 2022 The Noto Project Authors, https://github.com/notofonts/siddham), SIL Open Font License 1.1.
 - Bộ skill Q Kit trong .claude/ (repo mquan1192/ai-skills): giấy phép và ghi công
   bên thứ ba nằm trong từng thư mục skill (NOTICES.md, LICENSE*).
 - Skill rust-best-practices, rust-review, rust-port trong .claude/skills/ và cấu hình

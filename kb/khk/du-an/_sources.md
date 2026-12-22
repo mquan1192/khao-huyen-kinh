@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-Tổng 296 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
+Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn hóa về LF).
 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Tổng 296 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
-| `docs/rust/GIAO_DIEN.md` | 27551 | `56e8e8e0a471` | `modules/tai-lieu.md` | current |
+| `docs/rust/GIAO_DIEN.md` | 28269 | `62dd92252d6a` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 10985 | `82dee3a38fa1` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 14519 | `45f70223863f` | `modules/tai-lieu.md` | current |
@@ -169,7 +169,7 @@ Tổng 296 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/css/la-so.css` | 23381 | `3192ff8bb0fd` | `modules/web-api.md` | current |
 | `web/giao-dien/css/lich.css` | 18184 | `72bc54ee853d` | `modules/web-api.md` | current |
 | `web/giao-dien/css/man.css` | 637 | `69e7b8e94e61` | `modules/web-api.md` | current |
-| `web/giao-dien/css/nen.css` | 16164 | `c324da3883a7` | `modules/web-api.md` | current |
+| `web/giao-dien/css/nen.css` | 17096 | `c43c40bd842e` | `modules/web-api.md` | current |
 | `web/giao-dien/css/phong-thuy.css` | 27937 | `a0b66b642e29` | `modules/web-api.md` | current |
 | `web/giao-dien/css/tra-cuu.css` | 12871 | `406afd430263` | `modules/web-api.md` | current |
 | `web/giao-dien/css/trang-chu.css` | 18983 | `73fcff364262` | `modules/web-api.md` | current |
@@ -182,6 +182,7 @@ Tổng 296 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/du-lieu/tu-dien.json` | 88737 | `5ea2429e32ea` | `modules/web-api.md` | current |
 | `web/giao-dien/fx.js` | 2027 | `e06cc07b0592` | `modules/web-api.md` | current |
 | `web/giao-dien/hop-nhac.js` | 4617 | `a3590f62a6af` | `modules/web-api.md` | current |
+| `web/giao-dien/kinh-luan.js` | 13132 | `fe2ffbf18f0a` | `modules/web-api.md` | current |
 | `web/giao-dien/la-so.js` | 13551 | `7a601faf64b5` | `modules/web-api.md` | current |
 | `web/giao-dien/lg.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
 | `web/giao-dien/lich.js` | 1820 | `d2071e6692d4` | `modules/web-api.md` | current |
