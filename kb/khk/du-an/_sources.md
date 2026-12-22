@@ -25,8 +25,8 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/rust/GIAO_DIEN.md` | 29030 | `7a6ac21a8467` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 10985 | `82dee3a38fa1` | `modules/tai-lieu.md` | current |
-| `docs/rust/PHAT_HANH.md` | 14519 | `45f70223863f` | `modules/tai-lieu.md` | current |
-| `docs/rust/TRANG_THAI.md` | 8917 | `34ad29ceb36a` | `modules/tai-lieu.md` | current |
+| `docs/rust/PHAT_HANH.md` | 15893 | `611e7c4f17dd` | `modules/tai-lieu.md` | current |
+| `docs/rust/TRANG_THAI.md` | 9033 | `d1cac3d8687f` | `modules/tai-lieu.md` | current |
 | `knowledge/README.md` | 2187 | `d75b44ae8622` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 10793 | `026027aed667` | `modules/phong-thuy.md` | current |

@@ -29,6 +29,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R5c | Bản phát hành Rust đầu tiên `v2.0.0` (Environment `release` và 6 secret do chủ dự án đặt 20/12/2026) | Xong | Đã lên GitHub và R2 `qplat-releases/khk/v2.0.0/`; kiểm SHA-256 và chữ ký đạt 21/12 | #170 |
 | R5d | `v2.0.1`: ô tìm Từ điển (#171), canonical theo `QHOME_URL_KHK`; bản nâng trên LXC `web` (qmystic.qhome.cloud, v2.0.0 đã chạy thử từ 21/12, đỉnh 39 MB) | Đang làm | | |
 | R6a | Đóng băng bộ ca mẫu đã khớp Python để test Rust đối chiếu mà không cần Python (mục "Bộ mẫu đóng băng") | Xong | 16 bộ ca của các môn (`khk-cli`), 6 hồ sơ API (`khk-web`), 1,9 MB; `trach-nhat-text` trước đây so nhầm đường, nay so đúng: 116/116 khớp | |
+| R6b | Cất bản Python lên R2 `khk/luu-tru/` bằng tag `vX.Y.Z-python` (PHAT_HANH.md § 9) | Đang làm | | |
 | R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |
 
 ## Số đo
