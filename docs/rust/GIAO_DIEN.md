@@ -34,11 +34,14 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 Điều hướng:
 
 - Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng chín trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px (tablet ngang, 1080, 1440): thanh trên kính lỏng: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm" (Hỏi một việc, Hợp tuổi, Nhắc ngày, Mộng và điềm, Công cụ khác, Về QMystic). Không có thanh dưới.
+- Từ 1024 px: thanh trên: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm". Từ 1536 px thêm Hỏi một việc, Hợp tuổi, Nhắc ngày; từ 1800 px thêm Mộng và điềm, Khuôn mặt. "Thêm" chứa các trang chưa hiện trên thanh, ở màn rộng nhất còn Công cụ khác và Về QMystic. Không có thanh dưới.
+- Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
 - Nút tròn ở góc phải mở bảng Giao diện (Sáng, Tối, Tự động) và Cỡ chữ (Nhỏ, Vừa, Lớn).
 - Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
 
-Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080 và 1440, sáng và tối.
+Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080, 1440, 1920 (1080p) và 2560 (2K), sáng và tối.
+
+Bề rộng nội dung theo biến `--le` (lề hai bên, `css/nen.css`): màn 1280 px là 1168, 1440 là 1278, 1920 là 1608, 2560 là 2168 px (rộng nhất). Từ 1600 và 2200 px các lưới thêm cột; từ 2200 px cỡ chữ gốc tăng từ 17 lên 18,5 px (cỡ Vừa).
 
 ## 3. Kiến trúc
 
@@ -75,7 +78,7 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 - Icon là icon nét dễ hiểu (sprite SVG như D2: lá số 12 ô, lịch có ngôi sao, tờ lịch, đồng xu, nén nhang, la bàn, sách, lưới, chữ i). Không dùng chữ Hán làm icon. Chữ Hán của mục (命, 擇, 曆, 卦, 祝, 羅) chỉ hiện ở góc ô khi rê chuột, đưa tiêu điểm hoặc giữ tay.
 - Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
 - Trời sao (`sky.js`): canvas cố định dưới cực quang, có Bắc Đẩu và Nam Đẩu, đứng yên. Bấm chuột hoặc chạm không sinh vòng sáng, không làm sao và chòm sao sáng lên (anh Quân bỏ hiệu ứng này ngày 22/12/2026).
-- Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026 cho mọi trang): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột, đậm khoảng 43%; dưới 1024 px chỉ ló một cột ở mép phải, đậm khoảng 26%. Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
+- Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026; ngày 23/12/2026 đổi thành chỉ ở Trang chủ, sát hai mép, mờ hơn): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột nằm trong lề trang, đậm 32%; dưới 1024 px chỉ ló một cột ở mép phải, đậm 20%. Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
 - Không có vùng sáng theo con trỏ (anh Quân bỏ ngày 22/12/2026).
 - Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng giữ kính trong. `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.

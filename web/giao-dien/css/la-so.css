@@ -310,3 +310,15 @@ button.chip{min-height:40px;align-items:center;cursor:pointer}
   .hoa{forced-color-adjust:none;background:Canvas;color:CanvasText;border:1px solid CanvasText}
   .chon label:has(:checked),.ls-che-do label:has(:checked),.ls-tab button[aria-selected=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
+@media (min-width:1600px){
+  .ls-nhap{grid-template-columns:minmax(0,1fr) 460px}
+  .ls-form>.o:first-child,.ls-form .o-ngay{grid-column:auto}
+  .ls-wrap{grid-template-columns:minmax(0,1fr) 460px}
+  .laso{grid-template-rows:repeat(4,minmax(156px,auto));gap:8px}
+}
+@media (min-width:2200px){
+  .ls-nhap,.ls-wrap{grid-template-columns:minmax(0,1fr) 600px}
+  .laso{grid-template-rows:repeat(4,minmax(196px,auto));gap:10px}
+  .cung{font-size:.84rem;padding:12px 12px 10px}.sao{font-size:.94rem}
+}
