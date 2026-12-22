@@ -108,7 +108,7 @@ pub fn trang_danh_sach(bc: &BoiCanh<'_>, ds: &Value, loi: Option<&str>) -> Strin
                             for le in mang(ds, "le").iter().filter(|l| s(l, "nhom") == s(g, "key")) {
                                 h.the("li", &[], |h| {
                                     let href = bc.lien_ket(&format!("van-khan?bai={}", s(le, "id")));
-                                    h.the("a", &[("class", "wg fx-spot vk-le"), ("href", &href)], |h| {
+                                    h.the("a", &[("class", "wg vk-le"), ("href", &href)], |h| {
                                         h.the("span", &[], |h| {
                                             h.the_chu("strong", &[], s(le, "ten"));
                                             h.the_chu("small", &[("class", "mu")], &bo_ma_nguon(s(le, "khi")));
@@ -454,7 +454,7 @@ fn dau_bai(h: &mut Html, bc: &BoiCanh<'_>, b: &Value, phat: bool) {
 }
 
 fn bai_khan(h: &mut Html, p: &Value) {
-    h.the("article", &[("class", "wg fx-spot vk-bai")], |h| {
+    h.the("article", &[("class", "wg vk-bai")], |h| {
         h.the("header", &[("class", "vk-bai-dau")], |h| {
             h.the("div", &[], |h| {
                 h.the_chu("h2", &[("class", "vk-h2")], s(p, "ten"));

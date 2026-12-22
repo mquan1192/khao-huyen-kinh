@@ -218,7 +218,7 @@ async fn van_khan_khop_api() {
     assert_eq!(ma, 200);
     let le = ds["le"].as_array().expect("le");
     assert_eq!(le.len(), 20);
-    assert_eq!(html.matches("class=\"wg fx-spot vk-le\"").count(), 20);
+    assert_eq!(html.matches("class=\"wg vk-le\"").count(), 20);
     for l in le {
         assert!(html.contains(&format!(
             "href=\"/van-khan?bai={}\"",
