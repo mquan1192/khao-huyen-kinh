@@ -34,6 +34,9 @@ impl std::fmt::Debug for BoiCanh<'_> {
     }
 }
 
+/// Số phiên bản ở chân trang, lấy lúc build từ cùng tệp mà bản phát hành và `/api/health` dùng.
+const PHIEN_BAN: &str = include_str!("../../../../skills/khao-huyen-kinh/VERSION");
+
 impl<'a> BoiCanh<'a> {
     /// `goc` là `KHK_BASE_PATH` (`""`, `"/khk"`, `"/khk/"` đều được; dấu `/` thừa bị bỏ).
     pub fn new(goc: &str, tai_san: &'a dyn TaiSan) -> Self {
@@ -645,6 +648,7 @@ fn dung_trang(
             h.the_chu("a", &[("class", "skip"), ("href", "#noi-dung")], "Vào nội dung");
             thanh_tren(h, bc, man);
             h.the("main", &[("id", "noi-dung")], noi_dung);
+            h.the_chu("footer", &[("class", "chan")], &format!("QMystic v{}", PHIEN_BAN.trim()));
             // Lời báo ngắn sau khi gửi biểu mẫu ("Đã có kết quả" hoặc lời báo lỗi), do `core.js` ghi;
             // trình đọc màn hình đọc dòng này thay vì đọc cả phần kết quả.
             h.the(
@@ -855,6 +859,10 @@ mod tests {
         assert!(!html.contains("data-tt="));
         assert!(html.contains("<a class=\"nut\" href=\"/khk/\">Về Trang chủ</a>"));
         assert!(html.contains("id=\"qm-tt\""));
+        assert!(html.contains(&format!(
+            "<footer class=\"chan\">QMystic v{}</footer>",
+            super::PHIEN_BAN.trim()
+        )));
     }
 
     #[test]
