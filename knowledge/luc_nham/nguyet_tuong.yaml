@@ -1,0 +1,19 @@
+# Mười hai thần (nguyệt tướng) của Đại Lục Nhâm: đổi ở trung khí nào, chủ việc gì.
+# Nguồn: 六壬大全 quyển 2, mục 十二神釋, bản Wikisource chữ giản thể, đọc ngày 22/12/2026.
+# - trung_khi: nguyệt tướng nhận việc từ trung khí này đến trung khí kế tiếp.
+# - Câu của Công Tào bản chép ghi 大雪 (tiết), các thần khác đều đổi ở trung khí và 六壬指南 quyển 1 ghi 小雪, nên lấy Tiểu Tuyết.
+version: 1
+trang: 六壬大全/2
+than:
+  - {chi: 亥, han: 登明, ten: Đăng Minh, trung_khi: Vũ Thủy, moc: {han_van: "雨水后日躔娵訾，正月将"}, chu_viec: {han_van: "所主祯祥、征召、阴私事", dich: "Điềm lành, việc triệu gọi, chuyện kín"}}
+  - {chi: 戌, han: 河魁, ten: Hà Khôi, trung_khi: Xuân Phân, moc: {han_van: "春分后日躔降娄，二月将"}, chu_viec: {han_van: "所主诈欺、印绶及奴婢逃亡；若发用，旧事重新之象", dich: "Lừa dối, ấn tín, người giúp việc bỏ đi; làm sơ truyền thì việc cũ làm lại"}}
+  - {chi: 酉, han: 從魁, ten: Tòng Khôi, trung_khi: Cốc Vũ, moc: {han_van: "谷雨后日躔大梁，三月将"}, chu_viec: {han_van: "所主阴私、解散、赏赐，又主金刀、奴婢、信息", dich: "Chuyện kín, tan rã, ban thưởng; dao kéo, người giúp việc, tin tức"}}
+  - {chi: 申, han: 傳送, ten: Truyền Tống, trung_khi: Tiểu Mãn, moc: {han_van: "小满后日躔实沉，四月将"}, chu_viec: {han_van: "所主道路、疾病、信耗事", dich: "Đường đi, ốm đau, tin tức"}}
+  - {chi: 未, han: 小吉, ten: Tiểu Cát, trung_khi: Hạ Chí, moc: {han_van: "夏至后日躔鹑首，五月将"}, chu_viec: {han_van: "所主酒食、婚姻、祠祀事", dich: "Ăn uống, cưới hỏi, cúng tế"}}
+  - {chi: 午, han: 勝光, ten: Thắng Quang, trung_khi: Đại Thử, moc: {han_van: "大暑后日躔鹑火，六月将"}, chu_viec: {han_van: "所主光怪、丝绵，又主文书、官事", dich: "Ánh sáng lạ, tơ bông; giấy tờ, việc quan"}}
+  - {chi: 巳, han: 太乙, ten: Thái Ất, trung_khi: Xử Thử, moc: {han_van: "处暑后日躔鹑首，七月将", ghi: "Bản chép ghi 鹑首, trùng với Tiểu Cát; cung Tỵ là 鹑尾."}, chu_viec: {han_van: "所主斗争、口舌、忧惊、怪异事", dich: "Tranh đấu, cãi vã, lo sợ, chuyện lạ"}}
+  - {chi: 辰, han: 天罡, ten: Thiên Cương, trung_khi: Thu Phân, moc: {han_van: "秋分后日躔寿星，八月将"}, chu_viec: {han_van: "所主斗讼、死丧、田宅旧事", dich: "Đánh nhau, kiện tụng, tang tóc, chuyện cũ về nhà ruộng"}}
+  - {chi: 卯, han: 太衝, ten: Thái Xung, trung_khi: Sương Giáng, moc: {han_van: "霜降后日躔大火，九月将"}, chu_viec: {han_van: "所主驿马、船车", dich: "Đi xa, xe thuyền"}}
+  - {chi: 寅, han: 功曹, ten: Công Tào, trung_khi: Tiểu Tuyết, moc: {han_van: "日躔析木，十月将"}, chu_viec: {han_van: "所主木器、文书、婚姻、才帛、官吏之事", dich: "Đồ gỗ, giấy tờ, cưới hỏi, của cải, việc quan lại"}}
+  - {chi: 丑, han: 大吉, ten: Đại Cát, trung_khi: Đông Chí, moc: {han_van: "冬至后日躔星纪，十一月将"}, chu_viec: {han_van: "所主田宅、园圃及闘争事", dich: "Nhà ruộng, vườn tược, tranh chấp"}}
+  - {chi: 子, han: 神后, ten: Thần Hậu, trung_khi: Đại Hàn, moc: {han_van: "大寒后日躔元枵，十二月将"}, chu_viec: {han_van: "所主阴私、暗昧、妇女之事", dich: "Chuyện kín, chuyện mờ ám, việc của phụ nữ"}}

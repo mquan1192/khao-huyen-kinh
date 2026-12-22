@@ -15,3 +15,10 @@ bo:
   - {han: "奇門遁甲元靈經", ngay_doc: 2026-12-12, phan: "Các bài 凡占 về cầu tài, thăng chức, người xem lấy can giờ hay can ngày", chung: [skills/khk-tam-thuc/references/reading-order.md, "奇門遁甲元靈經"]}
   - {han: "事林廣記", ngay_doc: 2026-12-12, phan: "Biệt tập quyển 5: 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法", chung: [knowledge/phong_thuy/thuoc_lo_ban.yaml, "nguon: slqj"]}
   - {han: "魯班經", ngay_doc: 2026-12-12, phan: "Quyển 1: 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 論曲尺根由 (chép tay từ ảnh bản khắc 1750 và 1870 trên Internet Archive)", chung: [knowledge/phong_thuy/thuoc_lo_ban.yaml, "nguon: lbk"]}
+  - {han: "六壬大全", ngay_doc: 2026-12-22, phan: "Bản giản thể: quyển 1, 2, 5 đến 10 đọc trọn; một phần quyển 3 và 4", chung: [knowledge/luc_nham/khoa_the.yaml, "六壬大全/7"]}
+  - {han: "六壬指南", ngay_doc: 2026-12-22, phan: "Quyển 1: 大六壬心印賦 và lời chú", chung: [sources/doi_chieu.yaml, "liuren_zhinan"]}
+  - {han: "壬學瑣記", ngay_doc: 2026-12-22, phan: "Các mục về quý nhân, ngày đêm, nguyệt tướng", chung: [sources/doi_chieu.yaml, "renxue_suoji"]}
+  - {han: "大六壬類集", ngay_doc: 2026-12-22, phan: "圖書集成 quyển 717: phép dựng khóa, mười một ví dụ", chung: [sources/doi_chieu.yaml, "liuren_leiji"]}
+  - {han: "黃帝金匱玉衡經", ngay_doc: 2026-12-22, phan: "Kinh thứ tư về thiệp hại", chung: [sources/doi_chieu.yaml, "jinkui_yuheng"]}
+  - {han: "黃帝授三子玄女經", ngay_doc: 2026-12-22, phan: "Bảng quý nhân ngày và đêm ở đầu sách", chung: [sources/doi_chieu.yaml, "xuannv_jing"]}
+  - {han: "虎鈐經", ngay_doc: 2026-12-22, phan: "Quyển 12, phép Lục Nhâm", chung: [sources/doi_chieu.yaml, "huqian_jing"]}

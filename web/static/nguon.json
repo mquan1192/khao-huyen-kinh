@@ -51,15 +51,15 @@
   }
  ],
  "doc": {
-  "ngay": "2026-12-12",
-  "bo": 102,
+  "ngay": "2026-12-22",
+  "bo": 109,
   "toan_bo": 80,
-  "mot_phan": 22,
-  "chua_doc": 38,
+  "mot_phan": 29,
+  "chua_doc": 37,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 47
+  "diem": 52
  },
  "sach": [
   {
@@ -1084,7 +1084,108 @@
    "ban": "co",
    "url": "https://zh.wikisource.org/wiki/六壬大全_(四庫全書本)",
    "noi": "ws",
-   "doc": null
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Bản giản thể: quyển 1, 2, 5 đến 10 đọc trọn; một phần quyển 3 và 4"
+   }
+  },
+  {
+   "han": "六壬指南",
+   "vi": "Lục Nhâm Chỉ Nam",
+   "mon": "luc_nham",
+   "soan": "Trang Wikisource ghi Thanh Trình Khởi Loan (程起鸞)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/六壬指南",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 1: 大六壬心印賦 và lời chú"
+   }
+  },
+  {
+   "han": "壬學瑣記",
+   "vi": "Nhâm Học Tỏa Ký",
+   "mon": "luc_nham",
+   "soan": "Thanh Trình Thụ Huân (程樹勛)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/壬学琐记",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Các mục về quý nhân, ngày đêm, nguyệt tướng"
+   }
+  },
+  {
+   "han": "大六壬類集",
+   "vi": "Đại Lục Nhâm Loại Tập",
+   "mon": "luc_nham",
+   "soan": "Chép trong 欽定古今圖書集成, Nghệ Thuật Điển quyển 717, đời Thanh",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第717卷",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "圖書集成 quyển 717: phép dựng khóa, mười một ví dụ"
+   }
+  },
+  {
+   "han": "黃帝金匱玉衡經",
+   "vi": "Hoàng Đế Kim Quỹ Ngọc Hành Kinh",
+   "mon": "luc_nham",
+   "soan": "Khuyết danh, chép trong Đạo Tạng",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/黃帝金匱玉衡經",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Kinh thứ tư về thiệp hại"
+   }
+  },
+  {
+   "han": "黃帝授三子玄女經",
+   "vi": "Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh",
+   "mon": "luc_nham",
+   "soan": "Khuyết danh, chép trong Đạo Tạng",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/黃帝授三子玄女經",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Bảng quý nhân ngày và đêm ở đầu sách"
+   }
+  },
+  {
+   "han": "虎鈐經",
+   "vi": "Hổ Kiềm Kinh",
+   "mon": "luc_nham",
+   "soan": "Tống Hứa Động (許洞)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/虎鈐經",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 12, phép Lục Nhâm"
+   }
   },
   {
    "han": "太乙金鏡式經",

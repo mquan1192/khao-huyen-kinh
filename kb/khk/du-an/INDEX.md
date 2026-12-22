@@ -42,13 +42,13 @@
 | `modules/khk-trach-nhat.md` | `skills/khk-trach-nhat/` | `61263230b5eb` | current | tự động |
 | `modules/khk-tu-vi.md` | `skills/khk-tu-vi/` | `18b781979a8c` | current | tự động |
 | `modules/khk-van-menh.md` | `skills/khk-van-menh/` | `f092b16c0413` | current | tự động |
-| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `f5de8245069e` | current | tự động |
-| `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `7d080ccbb5ec` | current | tự động |
-| `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `2aa90c7282fe` | current | tự động |
+| `modules/so-nguon.md` | `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` | `9edbdd101106` | current | tự động |
+| `modules/doi-chieu-sach.md` | `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` | `d12ba579301f` | current | tự động |
+| `modules/the-tri-thuc.md` | `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` | `79cc3f3415da` | current | tự động |
 | `modules/van-khan.md` | `knowledge/van_khan/`, `knowledge/tools/van_khan.py` | `b72fbc2c237f` | current | tự động |
 | `modules/phong-thuy.md` | `knowledge/phong_thuy/`, `knowledge/tools/phong_thuy.py` | `31c535d6ff5b` | current | tự động |
-| `modules/web-api.md` | `web/` | `046a53ab9eb7` | current | tự động |
-| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `7d17e866346b` | current | tự động |
+| `modules/web-api.md` | `web/` | `68c5424bc2de` | current | tự động |
+| `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` | `bae573c0f732` | current | tự động |
 | `notes.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/cap-nhat-kb.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |
 | `topics/quy-tac-chon-di-ban.md` | quyết định của chủ dự án, ghi chú viết tay | — | current | viết tay |

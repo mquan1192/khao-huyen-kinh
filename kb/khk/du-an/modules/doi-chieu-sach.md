@@ -2,13 +2,13 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `7d080ccbb5ec` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `d12ba579301f` · State: current
 
 ## Quy tắc chọn
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 47 điểm đối chiếu
+## 52 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -59,5 +59,10 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `km_thu_tu_doc` | Kỳ Môn | Thứ tự đọc một bàn Kỳ Môn | Đọc bàn Kỳ Môn bắt đầu từ ô nào, các ô khác xem lúc nào? | A |  | skills/khk-tam-thuc/references/reading-order.md; web/static/huong-dan.js (HELP_DOC ky-mon-kq, kymonDoc) |
 | `km_minh_la_can_nao` | Kỳ Môn | Người hỏi ứng với can nào | Khi xem việc theo giờ lập bàn, người hỏi (mình) là can giờ hay can ngày? | A | có | skills/khk-tam-thuc/references/reading-order.md (bước 1); web/static/huong-dan.js (kymonDoc) |
 | `km_ky_mon_hoi_hop` | Kỳ Môn | Cửa và ba kỳ cùng ô | Trong ô của việc, cửa và kỳ cái nào nặng hơn? | A |  | web/static/huong-dan.js (kymonDoc, bước cửa và bước kỳ) |
+| `ln_thiep_hai` | Lục Nhâm | Phép thiệp hại (涉害) | Khi nhiều khắc cùng hợp hoặc cùng không hợp âm dương với can ngày, lấy thần nào làm sơ truyền? | A |  | knowledge/tools/luc_nham.py (khoa) |
+| `ln_quy_nhan` | Lục Nhâm | Quý nhân ngày và đêm trong Lục Nhâm | Can Canh lấy quý nhân nào, và quý nhân nào dùng cho ban ngày? | A |  | knowledge/tools/luc_nham.py (thien_tuong) |
+| `ln_thuan_nghich` | Lục Nhâm | Chiều xếp mười hai thiên tướng | Khi nào xếp thuận, khi nào xếp nghịch? | A |  | knowledge/tools/luc_nham.py (thien_tuong) |
+| `ln_nguyet_tuong` | Lục Nhâm | Ngày đổi nguyệt tướng | Nguyệt tướng đổi lúc nào? | none |  |  |
+| `ln_ngay_dem` | Lục Nhâm | Ranh ngày và đêm khi chọn quý nhân | Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm? | none |  |  |
 
 Câu trích và lý do từng điểm: `docs/DOI_CHIEU_SACH.md`. Sinh lại: `python sources/tools/doi_chieu.py --write`.

@@ -7,8 +7,8 @@ Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 17974 | `3cfcc5c4b438` | `modules/tai-lieu.md` | current |
-| `docs/DOI_CHIEU_SACH.md` | 113338 | `44f40ab404a2` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
+| `README.md` | 17974 | `2c52c6ecbdc1` | `modules/tai-lieu.md` | current |
+| `docs/DOI_CHIEU_SACH.md` | 122147 | `7decdd209dd4` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 114425 | `94c0e63e42c3` | `modules/tai-lieu.md` | current |
 | `docs/anh/bat-tu.jpg` | 72766 | `a92ee8f22131` | `modules/tai-lieu.md` | current |
@@ -27,7 +27,7 @@ Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/rust/KHAC_BIET.md` | 10985 | `82dee3a38fa1` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 14519 | `45f70223863f` | `modules/tai-lieu.md` | current |
 | `docs/rust/TRANG_THAI.md` | 8917 | `34ad29ceb36a` | `modules/tai-lieu.md` | current |
-| `knowledge/README.md` | 1997 | `f523a2fbfb48` | `modules/the-tri-thuc.md` | current |
+| `knowledge/README.md` | 2083 | `19d2d6e148db` | `modules/the-tri-thuc.md` | current |
 | `knowledge/cards.yaml` | 77728 | `baff504d41ea` | `modules/the-tri-thuc.md` | current |
 | `knowledge/phong_thuy/README.md` | 10067 | `f0c72f023cb9` | `modules/phong-thuy.md` | current |
 | `knowledge/phong_thuy/bo_tri.yaml` | 26895 | `4e4a118f2ee1` | `modules/phong-thuy.md` | current |
@@ -148,11 +148,11 @@ Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `skills/khk-van-menh/scripts/tests/test_so_van_menh.py` | 7306 | `985535eeda85` | `modules/khk-van-menh.md` | current |
 | `sources/README.md` | 5075 | `633f81100c38` | `modules/so-nguon.md` | current |
 | `sources/doc_sach_tong_hop.json` | 46668 | `d78c4f79e274` | `modules/so-nguon.md` | current |
-| `sources/doi_chieu.yaml` | 108112 | `9ad90587003f` | `modules/doi-chieu-sach.md` | current |
-| `sources/engine_index.json` | 24737 | `3ccffeb7414f` | `modules/so-nguon.md` | current |
+| `sources/doi_chieu.yaml` | 116326 | `22e11af1ae13` | `modules/doi-chieu-sach.md` | current |
+| `sources/engine_index.json` | 25508 | `596ee802b0c4` | `modules/so-nguon.md` | current |
 | `sources/thu_muc.yaml` | 17326 | `2fad93907707` | `modules/so-nguon.md` | current |
-| `sources/tools/doi_chieu.py` | 13257 | `5eff1dfa72b0` | `modules/doi-chieu-sach.md` | current |
-| `sources/works.yaml` | 26578 | `80d772f97ae9` | `modules/so-nguon.md` | current |
+| `sources/tools/doi_chieu.py` | 13562 | `3a55b72bdd16` | `modules/doi-chieu-sach.md` | current |
+| `sources/works.yaml` | 30238 | `f7c52a379d81` | `modules/so-nguon.md` | current |
 | `web/Dockerfile` | 1199 | `1e6858e209e6` | `modules/web-api.md` | current |
 | `web/README.md` | 47512 | `d867190435f0` | `modules/web-api.md` | current |
 | `web/bat_trach.py` | 8467 | `97ed169fe9e3` | `modules/web-api.md` | current |
@@ -174,7 +174,7 @@ Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/css/van-khan.css` | 6459 | `43a9149b6d1a` | `modules/web-api.md` | current |
 | `web/giao-dien/css/ve.css` | 5544 | `948f4a898b76` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/chu-han.json` | 18668 | `2e286e9c0c02` | `modules/web-api.md` | current |
-| `web/giao-dien/du-lieu/nguon.json` | 54501 | `92f0bac9e749` | `modules/web-api.md` | current |
+| `web/giao-dien/du-lieu/nguon.json` | 57110 | `ff2be8fcc4ef` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/tim-loi-thuong.json` | 11745 | `61ab79888b49` | `modules/web-api.md` | current |
 | `web/giao-dien/du-lieu/tu-dien.json` | 87123 | `a81b542d3f4f` | `modules/web-api.md` | current |
 | `web/giao-dien/fx.js` | 2027 | `e06cc07b0592` | `modules/web-api.md` | current |
@@ -252,7 +252,7 @@ Tổng 292 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/static/kinh-long.js` | 5274 | `37b3f424c13f` | `modules/web-api.md` | current |
 | `web/static/lich.js` | 9569 | `7c5a4234e558` | `modules/web-api.md` | current |
 | `web/static/liquid-glass.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
-| `web/static/nguon.json` | 54501 | `92f0bac9e749` | `modules/web-api.md` | current |
+| `web/static/nguon.json` | 57110 | `ff2be8fcc4ef` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.css` | 35660 | `f2ebff96cead` | `modules/web-api.md` | current |
 | `web/static/phong-thuy.js` | 84281 | `d682085432c8` | `modules/web-api.md` | current |
 | `web/static/style.css` | 63719 | `a5b778516ea6` | `modules/web-api.md` | current |

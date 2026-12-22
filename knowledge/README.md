@@ -8,3 +8,5 @@
 - **Ranh giới**: thẻ là lời sách, không phải kết luận của KHK về một lá số. Không ghép thẻ thành lời phán.
 
 Tra nhanh: `python knowledge/tools/cards.py --key 紫微 --key 七殺`
+
+Bộ mẫu và lời sách Đại Lục Nhâm ở [`luc_nham/`](luc_nham/README.md).

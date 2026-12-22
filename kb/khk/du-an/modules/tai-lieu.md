@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `7d17e866346b` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `bae573c0f732` · State: current
 
 ## README (`README.md`)
 
@@ -23,19 +23,20 @@
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
 - Tóm tắt (`docs/DOI_CHIEU_SACH.md:11`)
-- Bát Tự (`docs/DOI_CHIEU_SACH.md:63`)
-- Tử Vi (`docs/DOI_CHIEU_SACH.md:410`)
-- Lục Hào (`docs/DOI_CHIEU_SACH.md:438`)
-- Chọn ngày (`docs/DOI_CHIEU_SACH.md:506`)
-- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:625`)
-- Thái Ất (`docs/DOI_CHIEU_SACH.md:779`)
-- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:823`)
-- Hướng nhà (`docs/DOI_CHIEU_SACH.md:859`)
-- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:947`)
-- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:987`)
-- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:994`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1000`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1013`)
+- Bát Tự (`docs/DOI_CHIEU_SACH.md:68`)
+- Tử Vi (`docs/DOI_CHIEU_SACH.md:415`)
+- Lục Hào (`docs/DOI_CHIEU_SACH.md:443`)
+- Chọn ngày (`docs/DOI_CHIEU_SACH.md:511`)
+- Kỳ Môn (`docs/DOI_CHIEU_SACH.md:630`)
+- Lục Nhâm (`docs/DOI_CHIEU_SACH.md:784`)
+- Thái Ất (`docs/DOI_CHIEU_SACH.md:884`)
+- Thất Chính Tứ Dư (`docs/DOI_CHIEU_SACH.md:928`)
+- Hướng nhà (`docs/DOI_CHIEU_SACH.md:964`)
+- Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1052`)
+- Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1098`)
+- Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1105`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1111`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1124`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 
