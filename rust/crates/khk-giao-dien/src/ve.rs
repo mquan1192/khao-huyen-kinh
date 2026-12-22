@@ -434,9 +434,12 @@ pub fn noi_dung(h: &mut Html) {
                         n(r, "chua_doc")
                     ),
                 );
+                // Sách đọc tay (có `phan`) không có số chữ, số câu trích trong sổ.
+                let tay = mang(d, "sach").iter().filter(|b| !s(&b["doc"], "phan").is_empty()).count();
+                let chua_tinh = format!("chưa tính {tay} bộ đọc tay");
                 let trieu = r.get("chu").and_then(Value::as_f64).unwrap_or(0.0) / 1e6;
-                thong_so(h, &format!("{} triệu", thap_phan(trieu, 1)), "chữ Hán đã đọc", "");
-                thong_so(h, &so_vn(n(r, "phieu")), "câu trích nguyên văn", "");
+                thong_so(h, &format!("{} triệu", thap_phan(trieu, 1)), "chữ Hán đã đọc", &chua_tinh);
+                thong_so(h, &so_vn(n(r, "phieu")), "câu trích nguyên văn", &chua_tinh);
                 thong_so(h, &n(r, "diem").to_string(), "điểm đối chiếu nhiều sách", "");
             });
             h.the("section", &[("class", "wg ve-cach"), ("aria-label", "Cách làm")], |h| {

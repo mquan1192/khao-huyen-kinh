@@ -57,8 +57,8 @@
  "doc": {
   "ngay": "2026-12-22",
   "bo": 125,
-  "toan_bo": 80,
-  "mot_phan": 45,
+  "toan_bo": 89,
+  "mot_phan": 36,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
@@ -443,7 +443,7 @@
    "url": "https://zh.wikisource.org/wiki/周公解夢",
    "noi": "ws",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn 27 mục"
@@ -475,7 +475,7 @@
    "url": "https://archive.org/details/20260504_20260504_0158",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -491,7 +491,7 @@
    "url": "https://archive.org/details/20260506_20260506_1047",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -507,7 +507,7 @@
    "url": "https://archive.org/details/20260504_20260504_0354",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -664,7 +664,7 @@
    "url": "https://archive.org/details/20260507_20260507_0930",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -680,7 +680,7 @@
    "url": "https://archive.org/details/20260508_20260508_0108",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -696,7 +696,7 @@
    "url": "https://archive.org/details/20260507_20260507_2304",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc hết 1.721 tờ (chép tay từ ảnh), vài bảng lớn chỉ chép quy luật"
@@ -1382,7 +1382,7 @@
    "url": "https://archive.org/details/20260504_20260504_1247",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"
@@ -1398,7 +1398,7 @@
    "url": "https://archive.org/details/20260504_20260504_1528",
    "noi": "khac",
    "doc": {
-    "cach": "tay",
+    "cach": "toan_bo",
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn (chép tay từ ảnh)"

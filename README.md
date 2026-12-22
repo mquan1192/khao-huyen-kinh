@@ -32,7 +32,7 @@
 
 | 125/161 | 6,2 triệu | 62.381 | 99,83% | 61 |
 |:---:|:---:|:---:|:---:|:---:|
-| bộ cổ thư đã đọc (80 đọc hết) | chữ Hán đã đọc | câu trích nguyên văn | câu trích khớp từng chữ với bản gốc | điểm tính đã đối chiếu nhiều sách |
+| bộ cổ thư đã đọc (89 đọc hết) | chữ Hán đã đọc (chưa tính 34 bộ đọc tay) | câu trích nguyên văn (chưa tính 34 bộ đọc tay) | câu trích khớp từng chữ với bản gốc | điểm tính đã đối chiếu nhiều sách |
 
 <sub>Theo sổ đọc sách ngày 22/12/2026 (<a href="web/giao-dien/du-lieu/nguon.json"><code>nguon.json</code></a>, sinh từ <code>du-lieu/so-nguon/</code>). Lý do chọn ở từng điểm: <a href="docs/DOI_CHIEU_SACH.md"><code>DOI_CHIEU_SACH.md</code></a>.</sub>
 
