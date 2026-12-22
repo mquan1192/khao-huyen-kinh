@@ -6,7 +6,7 @@
 
 ## Tổng số
 
-- `du-lieu/so-nguon/works.yaml`: 54 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `du-lieu/so-nguon/works.yaml`: 55 bộ KHK đã dùng hoặc đã tìm bản chép.
 - `du-lieu/so-nguon/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`du-lieu/so-nguon/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
@@ -24,7 +24,7 @@
 | Phong thủy (`phong_thuy`) | 5 | 23 |
 | Thái Ất (`thai_at`) | 2 | 0 |
 | Thất Chính (`that_chinh`) | 4 | 9 |
-| Trạch Nhật (`trach_nhat`) | 8 | 5 |
+| Trạch Nhật (`trach_nhat`) | 9 | 5 |
 | Tử Vi (`tu_vi`) | 3 | 1 |
 
 ## Sách trong works.yaml
@@ -85,6 +85,7 @@
 | `xuanze_yaolue` | Tuyển Trạch Yếu Lược (Triều Tiên) | 選擇要略 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `donggong_xuanze` | Đổng Công Tuyển Trạch Nhật Yếu Lãm | 董公選擇日要覽 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `zhougong_jiemeng` | Chu Công Giải Mộng | 周公解夢 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `mengjie_quanshu` | Mộng Giải Toàn Thư | 夢解全書 | `trach_nhat` | PUBLIC_FACSIMILE_LOCATED |
 
 ## Quy ước
 

@@ -8,13 +8,13 @@
 
 use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
 use khk_giao_dien::cong_cu::{self, DauVao};
-use khk_giao_dien::mong_diem::{self, DiemMong, MucMong};
+use khk_giao_dien::mong_diem::{self, CauKhac, DiemMong, MucMong};
 use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tieu_luc_nham, tu_dien, ve};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_lich::{LateZiRule, am_lich};
 use khk_tam_thuc::luc_nham::Buoi;
 use khk_tam_thuc::luc_nham_hoan_canh::GioiTinh;
-use khk_tri_thuc::tap_chiem;
+use khk_tri_thuc::tap_chiem::{self, DoiChieu};
 use serde_json::{Map, Value};
 
 use super::{BieuMau, Doan, Phan, YeuCau};
@@ -334,6 +334,10 @@ fn phan_giai_mong(f: &BieuMau) -> Result<String, Loi> {
             muc: d.muc,
             han: d.han,
             vi: d.vi,
+            khac: d.doi_chieu.map(|k| match k {
+                DoiChieu::ChepSai(han) => CauKhac { han, vi: None },
+                DoiChieu::NoiNguoc { han, vi } => CauKhac { han, vi: Some(vi) },
+            }),
         })
         .collect();
     Ok(mong_diem::ket_qua_mong(&tieu_de, &diem))

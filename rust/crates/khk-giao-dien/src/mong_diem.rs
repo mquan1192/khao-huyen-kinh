@@ -50,6 +50,15 @@ pub struct MucMong<'a> {
     pub so: usize,
 }
 
+/// Câu của Mộng Giải Toàn Thư khi khác câu đang hiện.
+#[derive(Debug, Clone, Copy)]
+pub struct CauKhac<'a> {
+    /// Câu Hán của sách kia.
+    pub han: &'a str,
+    /// Lời điềm của sách kia; `None` khi chỉ là chỗ bản chép sai chữ.
+    pub vi: Option<&'a str>,
+}
+
 /// Một điềm mộng.
 #[derive(Debug, Clone, Copy)]
 pub struct DiemMong<'a> {
@@ -59,6 +68,8 @@ pub struct DiemMong<'a> {
     pub han: &'a str,
     /// "Thấy gì: điềm gì".
     pub vi: &'a str,
+    /// Câu của sách thứ hai, nếu khác.
+    pub khac: Option<CauKhac<'a>>,
 }
 
 /// Dữ liệu dựng trang.
@@ -313,11 +324,19 @@ pub fn ket_qua_mong(tieu_de: &str, diem: &[DiemMong<'_>]) -> String {
                             h.the_chu("span", &[], loi);
                         }
                         chu_han(h, d.han, "han nho");
+                        if let Some(k) = d.khac {
+                            let loi = match k.vi {
+                                Some(vi) => format!("Mộng Giải Toàn Thư ghi khác: {vi}"),
+                                None => "Câu trên chép sai chữ, đọc theo Mộng Giải Toàn Thư".to_owned(),
+                            };
+                            h.the_chu("small", &[("class", "mu")], &loi);
+                            chu_han(h, k.han, "han nho");
+                        }
                     });
                 }
             });
         });
-        nguon(h, "Theo Chu Công Giải Mộng, chỉ có một sách nên xem cho biết. Lời Việt là bản dịch tóm, chưa có người hiệu đính. Câu nào nói về bệnh thì vẫn nên đi khám.");
+        nguon(h, "Theo Chu Công Giải Mộng, soát chữ với Mộng Giải Toàn Thư, chỉ nên xem cho biết. Lời Việt là bản dịch tóm, chưa có người hiệu đính. Câu nào nói về bệnh thì vẫn nên đi khám.");
     });
     h.xong()
 }
@@ -437,10 +456,15 @@ mod tests {
             muc: "Rồng, rắn",
             han: "蛇入懷中生貴子",
             vi: "Rắn vào lòng: sinh con quý",
+            khac: Some(CauKhac {
+                han: "蛇入懷中主凶",
+                vi: Some("xấu"),
+            }),
         }];
         let k = ket_qua_mong("<i>rắn", &d);
         assert!(k.contains("&lt;i&gt;rắn") && k.contains("1 điềm"));
         assert!(k.contains("<b>Rắn vào lòng</b><span>sinh con quý</span>"));
+        assert!(k.contains("Mộng Giải Toàn Thư ghi khác: xấu"));
         assert!(ket_qua_mong("<i>", &[]).contains("“&lt;i&gt;”"));
         let k = ket_qua_diem(&loai(), 3);
         assert!(k.contains("giờ Mão, 5–7h") && k.contains("Phải &lt;b&gt;"));

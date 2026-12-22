@@ -52,14 +52,14 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 114,
+  "bo": 115,
   "toan_bo": 80,
-  "mot_phan": 34,
+  "mot_phan": 35,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 56
+  "diem": 58
  },
  "sach": [
   {
@@ -443,6 +443,22 @@
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc trọn 27 mục"
+   }
+  },
+  {
+   "han": "夢解全書",
+   "vi": "Mộng Giải Toàn Thư",
+   "mon": "trach_nhat",
+   "soan": "Không rõ người soạn",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260503_20260503_0924",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 2, phần điềm mộng và điềm theo giờ (chép tay từ ảnh bản khắc)"
    }
   },
   {
