@@ -1,5 +1,5 @@
 //! Màn Phong thủy của giao diện mới: danh mục tĩnh cho `GET /phong-thuy`, phép tính của
-//! `POST /phan/phong-thuy` và `POST /phan/phong-thuy-thuoc`. Gọi đúng các hàm mà `POST /api/phong-thuy`
+//! `POST /phan/phong-thuy` , `POST /phan/phong-thuy-thuoc` và `POST /phan/phong-thuy-bep`. Gọi đúng các hàm mà `POST /api/phong-thuy`
 //! và `POST /api/bat-trach` gọi (cùng thân yêu cầu như bản cũ gửi), rồi đưa kết quả cho
 //! `khk_giao_dien::phong_thuy` dựng HTML.
 
@@ -9,6 +9,7 @@ use khk_giao_dien::BoiCanh;
 use khk_giao_dien::phong_thuy::{self as pt, DanhMuc, KetQua, NgayLap, vao::Thuoc, vao::Vao};
 use khk_lich::thoi_gian::Ngay;
 use khk_tri_thuc::api::{self as tri_thuc, ApiLoi};
+use khk_tri_thuc::phong_thuy::{CuaBep, cua_bep, the_nha_tranh};
 use serde_json::{Value, json};
 
 use super::{BieuMau, Doan};
@@ -53,6 +54,7 @@ pub(super) fn trang(bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&str>) -> Re
             the_nuoc,
             boi_mach,
             thuoc,
+            the_nha: the_nha_tranh(),
             nam_nay,
         },
         ket_qua,
@@ -122,5 +124,23 @@ pub(super) fn tinh_thuoc(f: &BieuMau, _bc: &BoiCanh<'_>, _hom_nay: Ngay) -> Doan
         Doan::loi(html)
     } else {
         Doan::ok(html)
+    }
+}
+
+/// `POST /phan/phong-thuy-bep`: 422 khi giá trị ô không phải tên quẻ.
+pub(super) fn tinh_bep(f: &BieuMau, _bc: &BoiCanh<'_>, _hom_nay: Ngay) -> Doan {
+    let v = pt::VaoBep::doc(f);
+    let co = |s| Some(s).filter(|s: &&str| !s.is_empty());
+    let (Some(cua), Some(chu)) = (co(v.cua), co(v.chu)) else {
+        return Doan::ok(pt::doan_bep(None));
+    };
+    match cua_bep(&CuaBep {
+        cua,
+        chu,
+        bep: co(v.bep),
+        menh: co(v.menh),
+    }) {
+        Ok(r) => Doan::ok(pt::doan_bep(Some(Ok(&r)))),
+        Err(_) => Doan::loi(pt::doan_bep(Some(Err("Chọn phương trong danh sách")))),
     }
 }

@@ -28,6 +28,14 @@
   $$("input[data-mac-dinh=gio]").forEach((i) => { if (!i.value) i.value = `${nay.getFullYear()}-${p2(nay.getMonth() + 1)}-${p2(nay.getDate())}T${p2(nay.getHours())}:${p2(nay.getMinutes())}`; });
   $$("input[data-mac-dinh=nam]").forEach((i) => { if (!i.value) i.value = String(nay.getFullYear()); });
 
+  $$("select[data-mac-dinh=canh]").forEach((i) => { i.value = String(Math.ceil(nay.getHours() / 2) % 12); });
+
+  // ---- Mộng và điềm: nút vừa bấm giữ dấu đang chọn ----
+  document.addEventListener("submit", (e) => {
+    $$(".md-nut[aria-pressed]").forEach((b) => b.removeAttribute("aria-pressed"));
+    if (e.submitter && e.submitter.matches(".md-nut")) e.submitter.setAttribute("aria-pressed", "true");
+  });
+
   // ---- Điền ví dụ ----
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-vi-du]");

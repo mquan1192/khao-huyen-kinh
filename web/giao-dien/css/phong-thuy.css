@@ -377,3 +377,12 @@
   .pt-in table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}.pt-in th,.pt-in td{border:.5pt solid #888;padding:3pt 5pt;text-align:left;vertical-align:top}
   .pt-in-cuoi{margin-top:16pt;font-style:italic;font-size:10pt}
 }
+
+/* Cửa, phòng, bếp */
+.pt-bep{display:grid;gap:14px}
+.pt-bep p{margin:0}
+.pt-tlb-kq.lan{box-shadow:var(--rim),inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 55%,transparent)}
+.pt-bep-h{margin:18px 0 10px;font-size:1rem;color:var(--tx)}
+.cb-kq~.pt-fix{margin-top:10px}
+.pt-bep-h+.pt-fix{margin-top:0}
+.cb-kq .han,.pt-bep .pt-fix .han,[data-o=bep] .pt-fix .han{justify-self:start;text-align:left}

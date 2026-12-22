@@ -106,6 +106,8 @@ pub enum Man {
     HopTuoi,
     /// `/nhac-ngay`: nhắc rằm, lễ, giỗ bằng lịch điện thoại.
     NhacNgay,
+    /// `/mong-diem`: giải mộng, điềm lạ theo giờ.
+    MongDiem,
     /// `/cong-cu`: Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư, các môn khác.
     CongCu,
     /// `/ve`: Về `QMystic`.
@@ -114,7 +116,7 @@ pub enum Man {
 
 impl Man {
     /// Mọi trang, theo thứ tự mục từ trái sang phải.
-    pub const TAT_CA: [Self; 12] = [
+    pub const TAT_CA: [Self; 13] = [
         Self::TrangChu,
         Self::LaSo,
         Self::ChonNgay,
@@ -125,6 +127,7 @@ impl Man {
         Self::Hoi,
         Self::HopTuoi,
         Self::NhacNgay,
+        Self::MongDiem,
         Self::CongCu,
         Self::Ve,
     ];
@@ -143,20 +146,21 @@ impl Man {
         Self::TuDien,
     ];
 
-    /// Tám trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
+    /// Chín trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
     /// thanh trên.
-    pub const THEM: [Self; 8] = [
+    pub const THEM: [Self; 9] = [
         Self::VanKhan,
         Self::PhongThuy,
         Self::TuDien,
         Self::Hoi,
         Self::HopTuoi,
         Self::NhacNgay,
+        Self::MongDiem,
         Self::CongCu,
         Self::Ve,
     ];
 
-    /// Vị trí trong thứ tự mục (0–11).
+    /// Vị trí trong thứ tự mục (0–12).
     pub fn thu_tu(self) -> usize {
         Self::TAT_CA
             .iter()
@@ -177,6 +181,7 @@ impl Man {
             Self::Hoi => "hoi",
             Self::HopTuoi => "hop-tuoi",
             Self::NhacNgay => "nhac-ngay",
+            Self::MongDiem => "mong-diem",
             Self::CongCu => "cong-cu",
             Self::Ve => "ve",
         }
@@ -209,6 +214,7 @@ impl Man {
             Self::Hoi => "Hỏi một việc",
             Self::HopTuoi => "Hợp tuổi",
             Self::NhacNgay => "Nhắc ngày",
+            Self::MongDiem => "Mộng và điềm",
             Self::CongCu => "Công cụ khác",
             Self::Ve => "Về QMystic",
         }
@@ -227,6 +233,7 @@ impl Man {
             Self::Hoi => "i-hoi",
             Self::HopTuoi => "i-hoptuoi",
             Self::NhacNgay => "i-nhac",
+            Self::MongDiem => "i-mong",
             Self::CongCu => "i-congcu",
             Self::Ve => "i-ve",
         }
@@ -248,7 +255,7 @@ impl Man {
             Self::TrangChu => "css/trang-chu.css",
             Self::LaSo => "css/la-so.css",
             Self::TuDien => "css/tu-dien.css",
-            Self::Hoi | Self::CongCu => "css/tra-cuu.css",
+            Self::Hoi | Self::MongDiem | Self::CongCu => "css/tra-cuu.css",
             Self::HopTuoi | Self::NhacNgay => "css/hop-nhac.css",
             Self::Ve => "css/ve.css",
             Self::ChonNgay | Self::Lich => "css/lich.css",
@@ -263,7 +270,7 @@ impl Man {
             Self::TrangChu => Some("trang-chu.js"),
             Self::LaSo => Some("la-so.js"),
             Self::TuDien => Some("tu-dien.js"),
-            Self::Hoi | Self::CongCu => Some("tra-cuu.js"),
+            Self::Hoi | Self::MongDiem | Self::CongCu => Some("tra-cuu.js"),
             Self::HopTuoi | Self::NhacNgay => Some("hop-nhac.js"),
             Self::Ve => Some("ve.js"),
             Self::ChonNgay => Some("chon-ngay.js"),
@@ -713,7 +720,12 @@ mod tests {
                     | Man::VanKhan
                     | Man::PhongThuy
                     | Man::TuDien => 2,
-                    Man::Hoi | Man::HopTuoi | Man::NhacNgay | Man::CongCu | Man::Ve => 1,
+                    Man::Hoi
+                    | Man::HopTuoi
+                    | Man::NhacNgay
+                    | Man::MongDiem
+                    | Man::CongCu
+                    | Man::Ve => 1,
                 };
                 assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
             }
@@ -744,7 +756,9 @@ mod tests {
                 | Man::VanKhan
                 | Man::PhongThuy
                 | Man::TuDien => 2,
-                Man::Hoi | Man::HopTuoi | Man::NhacNgay | Man::CongCu | Man::Ve => 1,
+                Man::Hoi | Man::HopTuoi | Man::NhacNgay | Man::MongDiem | Man::CongCu | Man::Ve => {
+                    1
+                }
             };
             assert_eq!(hien_tai, can, "{man:?}: aria-current");
             // Một giọt kính trên mỗi thanh.
@@ -823,6 +837,6 @@ mod tests {
         assert_eq!(Man::tu_duong_dan("/nha-cua"), None);
         assert_eq!(Man::tu_duong_dan("la-so"), None);
         assert!(Man::THEM.iter().all(|m| m.trong_them_duoi()));
-        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 5);
+        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 6);
     }
 }

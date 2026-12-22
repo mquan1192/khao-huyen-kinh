@@ -29,6 +29,8 @@ pub struct DanhMuc<'a> {
     pub boi_mach: &'a Value,
     /// `{"action": "thuoc_lo_ban"}` không số đo: bảng tám cung.
     pub thuoc: &'a Value,
+    /// Các thế nhà nên tránh của Bát Trạch Minh Kính.
+    pub the_nha: &'a Value,
     /// Năm hiện tại (giá trị sẵn của ô Năm cần xem).
     pub nam_nay: i32,
 }
@@ -112,6 +114,18 @@ fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, dm: &DanhMuc<'_>, ket_qua: Option<&s
                     ("action", &action),
                     ("data-phan", "1"),
                     ("data-dich", "#pt-tlb-kq"),
+                ],
+                |_| {},
+            );
+            let action = bc.lien_ket("phan/phong-thuy-bep");
+            h.the(
+                "form",
+                &[
+                    ("id", "pt-bep"),
+                    ("method", "post"),
+                    ("action", &action),
+                    ("data-phan", "1"),
+                    ("data-dich", "#pt-bep-kq"),
                 ],
                 |_| {},
             );
@@ -744,6 +758,7 @@ fn buoc3(h: &mut Html, dm: &DanhMuc<'_>) {
     };
     let boi = |h: &mut Html| boi_mach(h, dm.boi_mach);
     let thuoc = |h: &mut Html| thuoc_cua(h, dm.thuoc);
+    let bep = |h: &mut Html| super::bep::tam(h, dm.the_nha);
     cac_tam(
         h,
         "Phần cần xem",
@@ -753,6 +768,7 @@ fn buoc3(h: &mut Html, dm: &DanhMuc<'_>) {
             ("nuoc", "Sông, rạch", &nuoc),
             ("boi", "Bồi bổ, giữ mạch", &boi),
             ("thuoc", "Thước cửa", &thuoc),
+            ("bep", "Cửa, phòng, bếp", &bep),
         ],
     );
 }

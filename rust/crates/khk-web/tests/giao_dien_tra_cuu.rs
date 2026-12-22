@@ -549,3 +549,57 @@ async fn loi_va_thoat_chu_va_khong_js() {
     assert!(trang.contains("data-man=\"cong-cu\"") && trang.contains("data-kq=\"lich\""));
     khong_noi_tuyen(&trang);
 }
+
+/// Các đoạn từ đợt sách mới: giải mộng, điềm lạ, bấm nhanh, quẻ trong sách.
+#[tokio::test(flavor = "multi_thread")]
+async fn doan_tu_sach_moi() {
+    let port = mo();
+    let (ma, html) = phan(port, "giai-mong", &[("tu", "rắn")]).await;
+    assert_eq!(ma, 200, "{html}");
+    assert!(html.contains("lang=\"zh-Hant\"") || html.contains("data-h="));
+    kiem_thuat_ngu(&html);
+    let (ma, html) = phan(port, "giai-mong", &[("tu", "<img src=x onerror=1>")]).await;
+    assert_eq!(ma, 200);
+    assert!(!html.contains("<img"));
+    for sai in [("tu", ""), ("muc", "999")] {
+        let (ma, loi) = phan(port, "giai-mong", &[sai]).await;
+        assert_eq!(ma, 422, "{sai:?}: {loi}");
+    }
+    let (ma, html) = phan(port, "bam-nhanh", &[("cast_time", "2026-12-22T09:40")]).await;
+    assert_eq!(ma, 200, "{html}");
+    assert!(html.contains("data-kq=\"bam-nhanh\""));
+    assert_eq!(phan(port, "bam-nhanh", &[]).await.0, 422);
+    let (ma, trang) = get(port, "/mong-diem").await;
+    assert_eq!(ma, 200);
+    khong_noi_tuyen(&trang);
+    kiem_thuat_ngu(&trang);
+    // Gửi thẳng: cả trang, đúng màn.
+    let (ma, trang) = post(
+        port,
+        "/phan/giai-mong",
+        "application/x-www-form-urlencoded",
+        &bieu_mau(&[("tu", "nước")]),
+        "",
+    )
+    .await;
+    assert_eq!(ma, 200);
+    assert!(trang.starts_with("<!doctype html>") && trang.contains("data-man=\"mong-diem\""));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn que_mau_an_du_14() {
+    let port = mo();
+    for (ma_que, ten) in khk_giao_dien::hoi::QUE_MAU {
+        let (ma, html) = phan(port, "que-mau", &[("mau", ma_que)]).await;
+        assert_eq!(ma, 200, "{ten}: {html}");
+        assert_eq!(html.matches("<li class=\"lh-h").count(), 6, "{ten}");
+        assert!(html.contains("Kết quả sách ghi"), "{ten}");
+        assert!(
+            !html.contains("archive.org") && !html.contains("KHK"),
+            "{ten}"
+        );
+        khong_noi_tuyen(&html);
+        kiem_thuat_ngu(&html);
+    }
+    assert_eq!(phan(port, "que-mau", &[("mau", "la")]).await.0, 422);
+}

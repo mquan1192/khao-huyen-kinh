@@ -310,6 +310,9 @@
     const sao = {};
     for (const li of $$("li", ul)) sao[li.dataset.q] = { vi: li.textContent, tot: li.dataset.tot === "1" };
     const co = Object.keys(sao).length > 0;
+    // Tấm Cửa, phòng, bếp: điền sẵn cung mệnh của người chủ (phương Phục Vị) khi chưa tự chọn.
+    const menh = $("[name=b_menh]"), pv = $$("li", ul).find((li) => li.textContent.startsWith("Phục Vị"));
+    if (menh && pv && !menh.dataset.tay) menh.value = pv.dataset.q;
     for (const g of sonG) { const x = sao[g.dataset.que]; g.classList.toggle("g-tot", co && !!x && x.tot); g.classList.toggle("g-xau", co && !!x && !x.tot); }
     for (const s of $$("select[data-pt-phuong]", form)) for (const op of $$("option[data-chu]", s)) {
       const x = sao[op.value];
@@ -423,6 +426,10 @@
     for (const x of [...tf("don"), ...tf("so"), ...tf("tho")]) x.addEventListener("input", guiThuoc);
     if (tf("so")[0].value) guiThuoc();
   }
+
+  // ---------- Cửa, phòng, bếp ----------
+  const oMenh = $("[name=b_menh]");
+  if (oMenh) oMenh.addEventListener("input", () => { oMenh.dataset.tay = "1"; });
 
   // ---------- Mở trang ----------
   for (const b of $$(".pt-gui")) b.hidden = true;
