@@ -6,7 +6,7 @@ Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 56 điểm trên 46 bộ sách. 16 điểm có sách chép khác nhau; 6 điểm số sách không phân định được, phải quyết bằng suy luận; 14 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 58 điểm trên 46 bộ sách. 17 điểm có sách chép khác nhau; 7 điểm số sách không phân định được, phải quyết bằng suy luận; 16 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -39,6 +39,8 @@ Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng
 | Chọn ngày | [Thiên Xá (天赦)](#tn_thien_xa) | A: 7 | A | Giữ nguyên |
 | Chọn ngày | [Thiên Ân (天恩)](#tn_thien_an) | A: 4 | A | Giữ nguyên |
 | Chọn ngày | [Mẫu Thương (母倉)](#tn_mau_thuong) | A: 4 | A | Giữ nguyên |
+| Chọn ngày | [Cửu Khảm, Cửu Tiêu (九坎, 九焦)](#tn_cuu_kham) | A: 4 | A | Đổi phép tính |
+| Chọn ngày | [Thiên Hỏa (天火)](#tn_thien_hoa) | A: 2, B: 2 | A | Đổi phép tính |
 | Chọn ngày | [Tam Sát (三煞)](#tn_tam_sat) | A: 4 | A | Giữ nguyên |
 | Chọn ngày | [Hoàng đạo, hắc đạo (黃道黑道)](#tn_hoang_dao) | A: 5 | A | Giữ nguyên |
 | Chọn ngày | [Nguyệt Yếm (月厭)](#tn_nguyet_yem) | A: 5 | A | Giữ nguyên |
@@ -615,6 +617,41 @@ Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (母倉)`
 
 **Kết luận (giữ nguyên).** Các sách chép cùng một bảng. Cả ba còn thêm ngày Tỵ, Ngọ sau khi Thổ vượng (mười tám ngày cuối mỗi mùa); phần này engine của KHK ghi là tính theo ngữ cảnh. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
+<a id="tn_cuu_kham"></a>
+### Cửu Khảm, Cửu Tiêu (九坎, 九焦)
+
+Câu hỏi: Cửu Khảm và Cửu Tiêu ở chi nào trong từng tháng?
+
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (九坎, 九焦)`
+
+**Cách A (KHK chọn): Tháng Giêng tới tháng Chạp lần lượt Thìn, Sửu, Tuất, Mùi, Mão, Tý, Dậu, Ngọ, Dần, Hợi, Thân, Tỵ.** 4 sách.
+
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷05`: 「九坎者正月在辰逆行四季五月在卯逆行四仲九月在寅逆行四孟」
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷4`: 「正月在辰逆行四季五月在卯逆行四仲九月在寅逆行四孟」 Câu này chép ở cả mục 九坎 và mục 九焦.
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「辰丑戌未卯子酉午寅亥申巳」 Hàng 九空; hai hàng 九焦 và 九坎 ghi 九空同 (giống Cửu Không).
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「辰丑戌未卯子酉午寅亥申巳」 Hàng 九焦, chua thêm 九坎.
+
+**Kết luận (đổi phép tính).** Bốn sách chép cùng một bảng. Bảng cũ của KHK (辰子申未卯亥戌午寅丑酉巳) lệch ở các tháng Hai, Ba, Sáu, Bảy, Mười, Mười Một mà không sách nào chép như vậy, nên đã sửa ngày 22/12/2026. Ảnh hưởng các việc 鼓鑄, 補垣塞穴, 取魚, 乘船渡水, 栽種.
+
+<a id="tn_thien_hoa"></a>
+### Thiên Hỏa (天火)
+
+Câu hỏi: Thiên Hỏa từ tháng Giêng ở Tý rồi đi thuận hay đi nghịch?
+
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (天火)`
+
+**Cách A (KHK chọn): Đi nghịch. Bốn tháng một vòng Tý, Dậu, Ngọ, Mão, trùng với Tai Sát.** 2 sách.
+
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷06`: 「是故天火亦應逆行四仲」 Sách dẫn câu cũ 天火者正月在子順行四仲 rồi bác, gộp Thiên Hỏa vào Tai Sát; quyển 10 xếp 天火 dưới 災煞, kiêng 苫葢.
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「天火子酉午卯子酉午卯子酉午卯」 Hàng 月災殺 của cùng bảng cũng chua 天火.
+
+**Cách B: Đi thuận. Bốn tháng một vòng Tý, Mão, Ngọ, Dậu.** 2 sách.
+
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原), trang `御定星厯考原 (四庫全書本)/卷4`: 「天火者正月在子順行四仲」
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「天獄同。忌造盖屋，作竈，裁衣。」 Hàng 天火; hàng 天獄 chép 子卯午酉 cho mỗi bốn tháng.
+
+**Kết luận (quyết bằng suy luận, đổi phép tính).** Hai sách mỗi bên. KHK lấy phép nên kiêng của Hiệp Kỷ Biện Phương Thư, mà sách này bàn riêng việc thuận nghịch rồi kết luận đi nghịch, nên bảng phải theo kết luận đó. Tinh Lịch Khảo Nguyên là sách soạn trước, được Hiệp Kỷ dẫn lại và sửa. Bảng cũ của KHK theo cách B, đã sửa ngày 22/12/2026. Chỉ ảnh hưởng việc 苫蓋 (lợp mái).
+
 <a id="tn_tam_sat"></a>
 ### Tam Sát (三煞)
 
@@ -1162,13 +1199,13 @@ Chỗ tính trong KHK: `rust/crates/khk-tri-thuc/src/phong_thuy/mod.rs (nien_tin
 - Thái Ất Bí Thư (太乙秘書): 5 điểm
 - Ngũ Hành Đại Nghĩa (五行大義): 2 điểm
 - Ngũ Hành Tinh Kỷ (五行精紀): 15 điểm
-- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 26 điểm
-- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 20 điểm
+- Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書): 28 điểm
+- Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 22 điểm
 - Tinh Mệnh Tổng Quát (星命總括): 2 điểm
 - Tinh Học Đại Thành (星學大成): 10 điểm
 - Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh (黃帝授三子玄女經): 1 điểm
-- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要): 15 điểm
-- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略): 10 điểm
+- Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要): 17 điểm
+- Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略): 12 điểm
 - Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 4 điểm
 - Dương Trạch Tam Yếu (陽宅三要): 5 điểm
 - Dương Trạch Thập Thư (陽宅十書): 4 điểm
@@ -1191,6 +1228,7 @@ Các môn dưới đây mới có một sách có bản công khai, nên chưa c
 ## Sách có bản công khai nhưng chưa góp được vào phép tính
 
 - Chu Công Giải Mộng (周公解夢): Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
+- Mộng Giải Toàn Thư (夢解全書): Sách giải mộng, không có bảng tính để bỏ phiếu. Quyển 2 dùng để soát chữ của 周公解夢: khóa doi_chieu trong du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
 - Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo từng tháng sinh thành 106 thẻ lời sách (du-lieu/tri-thuc/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
 - Địa Lý Biện Chính (地理辨正): Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến 5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
 

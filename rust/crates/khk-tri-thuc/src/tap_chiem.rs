@@ -6,6 +6,20 @@ use serde_json::Value;
 
 use crate::du_lieu::tap_chiem as goc;
 
+/// Câu tương ứng ở 夢解全書 (Mộng Giải Toàn Thư) khi khác câu của 周公解夢.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DoiChieu {
+    /// Bản chép 周公解夢 sai chữ; lời Việt đã dịch theo câu này.
+    ChepSai(&'static str),
+    /// Hai sách nói ngược nhau.
+    NoiNguoc {
+        /// Câu Hán của sách kia.
+        han: &'static str,
+        /// Lời điềm của sách kia.
+        vi: &'static str,
+    },
+}
+
 /// Một điềm mộng.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Diem {
@@ -15,6 +29,8 @@ pub struct Diem {
     pub han: &'static str,
     /// Lời Việt, dạng "thấy gì: điềm gì".
     pub vi: &'static str,
+    /// Chỗ khác với 夢解全書, nếu có.
+    pub doi_chieu: Option<DoiChieu>,
 }
 
 /// Một trong 27 mục của 周公解夢.
@@ -43,6 +59,17 @@ fn mang(v: &'static Value) -> &'static [Value] {
     v.as_array().map_or(&[], Vec::as_slice)
 }
 
+fn doi_chieu(d: &'static Value, han: &str) -> Option<DoiChieu> {
+    if let Some(dung) = d["chep_sai"][han].as_str() {
+        return Some(DoiChieu::ChepSai(dung));
+    }
+    let n = &d["noi_nguoc"][han];
+    n["han"].as_str().map(|han| DoiChieu::NoiNguoc {
+        han,
+        vi: chuoi(&n["vi"]),
+    })
+}
+
 /// Mọi điềm được hiện, theo thứ tự của sách.
 fn dong() -> &'static [Dong] {
     static O: OnceLock<Vec<Dong>> = OnceLock::new();
@@ -67,6 +94,7 @@ fn dong() -> &'static [Dong] {
                         muc: chuoi(&m["vi"]),
                         han: chuoi(&x[0]),
                         vi,
+                        doi_chieu: doi_chieu(&d["doi_chieu"], chuoi(&x[0])),
                     },
                     khong_dau: bo_dau(&thuong),
                     thuong,
@@ -139,6 +167,7 @@ pub fn tim(tu: &str) -> Vec<Diem> {
     let tu_khong_dau = bo_dau(&tu);
     let dung = |d: &Dong| {
         d.diem.han.contains(tu.as_str())
+            || matches!(d.diem.doi_chieu, Some(DoiChieu::ChepSai(h)) if h.contains(tu.as_str()))
             || co_tron_tu(&d.thuong, &tu)
             || cung_nghia.is_some_and(|t| co_tron_tu(&d.thuong, t))
     };
@@ -264,6 +293,31 @@ mod tests {
         assert_eq!(tim("lợn")[..], tim("heo")[..tim("lợn").len()]);
         assert!(tim("  ").is_empty() && tim("(").is_empty());
         assert_eq!(tim("xe máy điện").len(), 0);
+    }
+
+    #[test]
+    fn doi_chieu_voi_mong_giai_toan_thu() {
+        let d = &goc()["giai_mong"]["doi_chieu"];
+        let so = |k: &str| d[k].as_object().expect("bảng").len();
+        let (mut sai, mut nguoc) = (0, 0);
+        for x in dong() {
+            match x.diem.doi_chieu {
+                Some(DoiChieu::ChepSai(h)) => {
+                    assert_ne!(h, x.diem.han);
+                    sai += 1;
+                }
+                Some(DoiChieu::NoiNguoc { han, vi }) => {
+                    assert!(han != x.diem.han && !vi.is_empty(), "{han}");
+                    nguoc += 1;
+                }
+                None => {}
+            }
+        }
+        // Khóa gõ sai sẽ không gắn được vào điềm nào.
+        assert_eq!((sai, nguoc), (so("chep_sai"), so("noi_nguoc")));
+        assert_eq!((sai, nguoc), (26, 9));
+        // Chữ 剔 chỉ có ở câu đã sửa (bản chép ghi 刷).
+        assert!(tim("剔牙").iter().any(|d| d.vi.starts_with("Xỉa răng")));
     }
 
     #[test]
