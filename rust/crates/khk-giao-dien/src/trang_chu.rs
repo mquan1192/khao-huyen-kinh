@@ -288,7 +288,10 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &TrangChu<'_>) {
             h.the("div", &[("class", "wg-grid")], |h| {
                 tu_tru(h, &the["ganzhi"]);
                 tiet_khi(h, &the["solar_term"]);
-                que_gio(h, &the["mai_hoa"]);
+                // Tháng nhuận không lập được quẻ Mai Hoa: bỏ ô này.
+                if the["mai_hoa"]["main"].is_object() {
+                    que_gio(h, &the["mai_hoa"]);
+                }
                 ky_mon(h, &the["qimen"]);
                 if let Some(l) = d.lich {
                     o_ngay(h, l);

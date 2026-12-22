@@ -415,6 +415,22 @@ async fn trang_chu_khop_api() {
     }
 }
 
+/// Tháng nhuận không lập được quẻ Mai Hoa: trang chủ vẫn mở, chỉ bỏ ô Quẻ giờ; API giữ lỗi cũ.
+#[cfg(feature = "test-hooks")]
+#[tokio::test(flavor = "multi_thread")]
+async fn trang_chu_thang_nhuan() {
+    // 30/06/2028 thuộc tháng 5 nhuận.
+    let gio = "2028-06-30 08:30";
+    let port = mo(&[("KHK_DEBUG_CLOCK", "1"), ("KHK_TEST_NOW", gio)]);
+    let html = trang(port, "/", &[]).await;
+    assert!(html.contains("Kỳ Môn"));
+    assert!(!html.contains("Quẻ giờ"));
+    let (ma, _, than) = get(port, "/api/hom-nay", &[]).await;
+    assert_eq!(ma, 500);
+    let than = String::from_utf8(than).expect("UTF-8");
+    assert!(than.contains("HOM_NAY_FAILED") && than.contains("Mai Hoa: ngày rơi vào tháng nhuận"));
+}
+
 const HTML: (&str, &str) = ("Accept", "text/html,application/xhtml+xml,*/*;q=0.8");
 
 #[tokio::test(flavor = "multi_thread")]

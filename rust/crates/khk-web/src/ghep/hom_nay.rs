@@ -132,6 +132,53 @@ fn py_round(x: f64, n: usize) -> f64 {
     khk_bat_tu::py_round(x, n)
 }
 
+/// Khóa giữ lời báo trong `mai_hoa` khi không lập được quẻ của canh giờ.
+const KHOA_LOI: &str = "loi";
+
+/// Phần quẻ Mai Hoa của canh giờ, rút từ kết quả của môn.
+fn tom_mai_hoa(mh: &Map<String, Value>) -> Value {
+    let rel: Map<String, Value> = match mh.get("relations") {
+        Some(Value::Object(o)) => o
+            .iter()
+            .filter(|(_, x)| x.is_object())
+            .map(|(k, x)| {
+                (
+                    k.clone(),
+                    x.get("relation_vi").cloned().unwrap_or(Value::Null),
+                )
+            })
+            .collect(),
+        _ => Map::new(),
+    };
+    let season_vi = mh
+        .get("season")
+        .and_then(|s| s.get("season_vi"))
+        .cloned()
+        .unwrap_or(Value::Null);
+    let tom = |x: &Value| json!({"vi": x["vi"], "han": x["han"], "element_vi": x["element_vi"]});
+    json!({
+        "main": {"han": mh["main"]["name"], "vi": mh["main"]["name_vi"], "bits": mh["main"]["bits"]},
+        "changed": {"han": mh["changed"]["name"], "vi": mh["changed"]["name_vi"], "bits": mh["changed"]["bits"]},
+        "mutual": mh["mutual"]["name"], "moving_line": mh["moving_line"],
+        "body": tom(&mh["body"]),
+        "use": tom(&mh["use"]),
+        "relations_vi": rel,
+        "season_vi": season_vi,
+    })
+}
+
+/// Lời báo khi không lập được quẻ Mai Hoa: `/api/hom-nay` trả lỗi như trước (tháng nhuận).
+///
+/// # Errors
+///
+/// `HOM_NAY_FAILED` (500).
+pub(crate) fn can_du_mon(v: &Value) -> Result<(), ApiError> {
+    match v["mai_hoa"][KHOA_LOI].as_str() {
+        Some(loi) => Err(ApiError::new(500, "HOM_NAY_FAILED", loi)),
+        None => Ok(()),
+    }
+}
+
 /// `build(t)` của `hom_nay.py`; `t` là giờ Việt Nam, đã bỏ giây.
 ///
 /// # Errors
@@ -162,14 +209,19 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
         )?,
         "Kỳ Môn",
     )?;
-    let mh = ok_hay_loi(
+    // Tháng nhuận Mai Hoa không lập được quẻ (sách không nói số tháng): giữ các phần khác để trang
+    // chủ vẫn mở, ghi lời báo cho `/api/hom-nay`.
+    let mai_hoa = match ok_hay_loi(
         run.json(
             "mai-hoa",
             &json!({"question": "Quẻ của canh giờ", "method": "time", "cast_time": stamp,
                     "utc_offset": UTC_OFFSET, "late_zi_rule": LATE_ZI}),
         )?,
         "Mai Hoa",
-    )?;
+    ) {
+        Ok(mh) => tom_mai_hoa(&mh),
+        Err(e) => json!({ KHOA_LOI: e.message }),
+    };
     let (day, idx) = slot_of(t);
     let (start, end) = slot_window(t);
     let i = usize::try_from(idx).unwrap_or(0);
@@ -189,25 +241,6 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
             .collect(),
         _ => return Err(Loi::NoiBo("KeyError")),
     };
-    let rel: Map<String, Value> = match mh.get("relations") {
-        Some(Value::Object(o)) => o
-            .iter()
-            .filter(|(_, x)| x.is_object())
-            .map(|(k, x)| {
-                (
-                    k.clone(),
-                    x.get("relation_vi").cloned().unwrap_or(Value::Null),
-                )
-            })
-            .collect(),
-        _ => Map::new(),
-    };
-    let season_vi = mh
-        .get("season")
-        .and_then(|s| s.get("season_vi"))
-        .cloned()
-        .unwrap_or(Value::Null);
-    let tom = |x: &Value| json!({"vi": x["vi"], "han": x["han"], "element_vi": x["element_vi"]});
     Ok(json!({
         "ok": true, "schema": SCHEMA,
         "slot": {"date": day, "index": idx, "branch": CHI[i], "branch_vi": CHI_VI[i],
@@ -226,15 +259,7 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
             "yuan_vi": qimen["yuan_vi"], "zhifu_vi": qimen["zhifu"]["vi"], "zhishi_vi": qimen["zhishi"]["vi"],
             "palaces": palaces,
         },
-        "mai_hoa": {
-            "main": {"han": mh["main"]["name"], "vi": mh["main"]["name_vi"], "bits": mh["main"]["bits"]},
-            "changed": {"han": mh["changed"]["name"], "vi": mh["changed"]["name_vi"], "bits": mh["changed"]["bits"]},
-            "mutual": mh["mutual"]["name"], "moving_line": mh["moving_line"],
-            "body": tom(&mh["body"]),
-            "use": tom(&mh["use"]),
-            "relations_vi": rel,
-            "season_vi": season_vi,
-        },
+        "mai_hoa": mai_hoa,
         "boundaries": {"rule_type": "TRADITIONAL_RULE", "predictive_claim": false, "personal_data": false,
                        "note": "Chỉ an theo sách cho canh giờ hiện tại, không phán cát hung."},
     }))

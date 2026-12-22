@@ -63,16 +63,16 @@ async fn get(port: u16, duong_dan: &str, them: &[(&str, &str)]) -> (u16, String,
 
 fn ngay_cua_the(than: &[u8]) -> String {
     let v: serde_json::Value = serde_json::from_slice(than).expect("JSON");
-    v["slot"]["date"].as_str().expect("slot.date").to_owned()
+    v["date"].as_str().expect("date").to_owned()
 }
 
 #[tokio::test(flavor = "multi_thread")]
 async fn dong_ho_thu() {
     let gio = format!("{NGAY_THU} 10:30");
     let port = mo(&[("KHK_DEBUG_CLOCK", "1"), ("KHK_TEST_NOW", &gio)]);
-    let (ma, _, theo_env) = get(port, "/api/hom-nay", &[]).await;
+    let (ma, _, theo_env) = get(port, "/api/lich-ngay", &[]).await;
     assert_eq!(ma, 200);
-    let (ma, _, theo_header) = get(port, "/api/hom-nay", &[("X-KHK-Test-Now", &gio)]).await;
+    let (ma, _, theo_header) = get(port, "/api/lich-ngay", &[("X-KHK-Test-Now", &gio)]).await;
     assert_eq!(ma, 200);
     if cfg!(feature = "test-hooks") {
         assert_eq!(ngay_cua_the(&theo_env), NGAY_THU);

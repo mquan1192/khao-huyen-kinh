@@ -112,7 +112,10 @@ async fn nhac_ngay_va_tep() {
         assert!(dau.contains("cache-control: no-store"));
         assert!(than.starts_with("BEGIN:VCALENDAR\r\n"));
         assert!(than.contains("URL:https://vi.du/van-khan?bai="));
-        assert_eq!(than.matches("SUMMARY:Giỗ ông nội").count(), 2);
+        // Hai năm tới thường có hai ngày giỗ; chạy test sát ngày giỗ thì có khi một hoặc ba, vì năm âm dài
+        // ngắn khác nhau.
+        let so = than.matches("SUMMARY:Giỗ ông nội").count();
+        assert!((1..=3).contains(&so), "{so}");
     }
     // Lỗi nhập khi tải tệp: cả trang có lời báo, không phải tệp hỏng.
     let (ma, dau, than) = post(port, "/phan/nhac-ngay-tep", "gten=a&gd=x&gm=1", "").await;

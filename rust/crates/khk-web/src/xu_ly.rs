@@ -725,6 +725,7 @@ impl<'a> YeuCau<'a> {
         let t = khk_lich::thoi_gian::Moc::tu_micro(us - us.rem_euclid(60_000_000));
         let may = Arc::clone(&self.may_arc);
         let v = chan(move || may.hom_nay.lay(t, Chay)).await?;
+        hom_nay::can_du_mon(&v)?;
         Ok((200, self.gui_json(200, &v)))
     }
 
