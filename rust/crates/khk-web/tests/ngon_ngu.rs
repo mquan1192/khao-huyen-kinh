@@ -145,6 +145,8 @@ fn cac_gio() -> Vec<String> {
             thu_tu += 1;
         }
     }
+    // Tháng nhuận: không có ô Quẻ giờ.
+    gio.push("2028-06-30 08:30".to_owned());
     gio
 }
 
