@@ -1335,7 +1335,10 @@ def van_khan() -> list[dict | str]:
            {"bai": "giao_thua", "ngay": "2027–02–05"}, {"bai": "giao_thua", "ngay": ""},
            {"bai": "giao_thua", "ngay": "2027-02-05", "tin_chu": "A"}, {"bai": "giao_thua", "action": "x"},
            {"bai": "giao_thua", "action": None}, {"bai": "giao_thua", "_today": "1967-06-01"},
-           {"bai": "cai_tang", "_today": "2101-03-01"}, {"bai": "khong_co", "ngay": "x"}]
+           {"bai": "cai_tang", "_today": "2101-03-01"}, {"bai": "khong_co", "ngay": "x"},
+           # 2100 không nhuận: 29/02 là ngày sai, 28/02 và 01/03 liền nhau.
+           {"bai": "giao_thua", "ngay": "2100-02-28"}, {"bai": "giao_thua", "ngay": "2100-02-29"},
+           {"bai": "giao_thua", "ngay": "2100-03-01"}]
     ca += sai
     ca += ["{", "null", "[]", "1", '"x"', "", '{"bai": "giao_thua", "phat": NaN}', '{"a": 1,}']
     return ca

@@ -28,6 +28,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R5b | Đạt hợp đồng trang của LXC `web` (khk.qhome.cloud): `GET /healthz`, chạy ở gốc `/`, nghe 127.0.0.1:8090, `/var/lib/khk`, `/etc/qhome/sites.env` (PHAT_HANH.md § 7) | Xong | RSS 16 MB khi rảnh, đỉnh 27 MB khi 16 yêu cầu cùng lúc (136 lượt, mọi môn); đề xuất `ram_mb: 128` | |
 | R5c | Bản phát hành Rust đầu tiên `v2.0.0` (Environment `release` và 6 secret do chủ dự án đặt 20/12/2026) | Xong | Đã lên GitHub và R2 `qplat-releases/khk/v2.0.0/`; kiểm SHA-256 và chữ ký đạt 21/12 | #170 |
 | R5d | `v2.0.1`: ô tìm Từ điển (#171), canonical theo `QHOME_URL_KHK`; bản nâng trên LXC `web` (qmystic.qhome.cloud, v2.0.0 đã chạy thử từ 21/12, đỉnh 39 MB) | Đang làm | | |
+| R6a | Đóng băng bộ ca mẫu đã khớp Python để test Rust đối chiếu mà không cần Python (mục "Bộ mẫu đóng băng") | Xong | 16 bộ ca của các môn (`khk-cli`), 6 hồ sơ API (`khk-web`), 1,9 MB; `trach-nhat-text` trước đây so nhầm đường, nay so đúng: 116/116 khớp | |
 | R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |
 
 ## Số đo
@@ -58,6 +59,21 @@ cargo build --release -p khk-cli
 cd ..
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B rust/tools/golden.py lich
 ```
+
+## Bộ mẫu đóng băng
+
+Khi gỡ bản Python, test Rust vẫn cần kết quả để đối chiếu. `golden.py <môn> --chup` và `golden_web.py --chup` ghi kết quả của bản Rust thành tệp mẫu, chỉ khi mọi ca vừa khớp bản Python (trừ khác biệt đã biết trong `KHAC_BIET.md`):
+
+| Tệp mẫu | Test đọc | Nội dung mỗi dòng |
+|---|---|---|
+| `rust/crates/khk-cli/tests/mau/<môn>.jsonl.gz` | `cargo test -p khk-cli --test doi_chieu_mau` | Đầu vào, mã băm kết quả; 10 dòng mỗi môn giữ kết quả đầy đủ |
+| `rust/crates/khk-web/tests/mau/<hồ sơ>.jsonl.gz` | `cargo test -p khk-web --features test-hooks --test doi_chieu_mau` | Yêu cầu API, mã trạng thái, các header được so, mã băm thân |
+
+- Hai test nằm trong bước `cargo test` của `rust.yml`. Kết quả được so theo từng byte.
+- Số phiên bản trong thân API được thay bằng chữ cố định trước khi băm, nên tăng `VERSION` không làm lệch mẫu.
+- Trang HTML và tệp tĩnh không nằm trong mẫu; các test `giao_dien*.rs` kiểm phần đó.
+- Hồ sơ `ket-noi` (trần kết nối, thời gian chờ) là test `ket_noi` trong `khk-web`, không có tệp mẫu.
+- Khi cố ý đổi kết quả: còn bản Python thì sửa cả hai bên rồi chạy `--chup`; đã gỡ Python thì chạy test với `KHK_GHI_MAU=1`. PR phải nêu lý do đổi mẫu.
 
 ## Số đo máy chủ web
 
