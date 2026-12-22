@@ -74,14 +74,16 @@ main .lg,.pop-set,.pop-them{--lg-tint:var(--the)}
 .wg{position:relative;border-radius:var(--r);padding:var(--pad);background:var(--the);box-shadow:var(--rim),var(--sh);border:0}
 
 /* khung */
-.top,main,.dock{position:relative;z-index:2}
+.top,main,.chan,.dock{position:relative;z-index:2}
 /* bảng nổi nằm ở lớp trên cùng, cố định theo khung nhìn (cuộn trang vẫn thấy) */
 #cai-dat,#them,#giai{position:fixed}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 4px;max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1.05rem;letter-spacing:.01em}
 .nut-tron{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);box-shadow:var(--rim);cursor:pointer;transition:transform .3s var(--spring)}
 .nut-tron:active{transform:scale(.9)}.nut-tron:disabled{opacity:.3}
-main{padding:10px 16px 128px;max-width:1240px;margin:0 auto}
+main{padding:10px 16px 28px;max-width:1240px;margin:0 auto}
+/* chân trang: số phiên bản; chừa chỗ cho thanh dưới */
+.chan{padding:0 16px 112px;text-align:center;font-size:.76rem;color:var(--mu)}
 .scr{display:flex;flex-direction:column;gap:var(--gap)}.scr[hidden]{display:none}
 
 .dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,1fr);width:min(366px,calc(100vw - 24px));padding:6px;border-radius:30px;--lg-tint:rgb(246 245 251/.5)}
@@ -138,7 +140,7 @@ main{padding:10px 16px 128px;max-width:1240px;margin:0 auto}
 .giai .p-x{display:block;margin-top:6px;font-size:.82rem;color:var(--mu)}
 
 @media (min-width:720px){
-  main{padding:16px 28px 128px}
+  main{padding:16px 28px 28px}
   .dock{width:min(440px,calc(100vw - 48px))}
 }
 /* từ 1024 px: thanh trên thay thanh dưới */
@@ -146,7 +148,8 @@ main{padding:10px 16px 128px;max-width:1240px;margin:0 auto}
   :root{--gap:24px;--pad:22px}
   .dock{display:none}
   .top{padding:18px 32px 8px}
-  main{padding:20px 36px 56px}
+  main{padding:20px 36px 28px}
+  .chan{padding-bottom:28px}
   .nav-tren{display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;margin-left:auto}
   .nt{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:.88rem;font-weight:500;color:color-mix(in srgb,var(--tx) 82%,transparent);cursor:pointer;white-space:nowrap;transition:color .25s}
   .nt[aria-current],.nt.is-on{color:var(--vi)}

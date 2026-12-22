@@ -105,7 +105,7 @@
 
 /* ---- bản in: trắng đen, đủ bài khấn, sắm lễ, trình tự ---- */
 @media print{
-  .top,.dock,.cuc-quang,#troi,.skip,#them,#cai-dat,#giai,.vk-ve,.vk-tab,.vk-ra,.vk-them,.vk-phat,.vk-truong,.vk-ngay,.vk-goi-y,.vk-bai-dau button{display:none!important}
+  .top,.dock,.chan,.cuc-quang,#troi,.skip,#them,#cai-dat,#giai,.vk-ve,.vk-tab,.vk-ra,.vk-them,.vk-phat,.vk-truong,.vk-ngay,.vk-goi-y,.vk-bai-dau button{display:none!important}
   html,body{background:#fff!important;color:#000!important}
   main{padding:0}
   .wg{background:none;box-shadow:none;border:0;padding:0 0 12px;color:#000}
