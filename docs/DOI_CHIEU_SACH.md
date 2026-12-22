@@ -1185,6 +1185,7 @@ Các môn dưới đây mới có một sách có bản công khai, nên chưa c
 
 ## Sách có bản công khai nhưng chưa góp được vào phép tính
 
+- Chu Công Giải Mộng (周公解夢): Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở knowledge/tap_chiem/giai_mong.yaml.
 - Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo từng tháng sinh thành 106 thẻ lời sách (knowledge/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
 - Địa Lý Biện Chính (地理辨正): Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến 5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
 

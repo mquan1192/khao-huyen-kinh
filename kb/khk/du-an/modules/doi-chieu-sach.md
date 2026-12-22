@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `130dc13c9e43` · State: current
+- Nguồn: `sources/doi_chieu.yaml`, `docs/DOI_CHIEU_SACH.md`, `sources/tools/doi_chieu.py` · Số file: 3 · Dấu nguồn: `8c3afa34fac9` · State: current
 
 ## Quy tắc chọn
 

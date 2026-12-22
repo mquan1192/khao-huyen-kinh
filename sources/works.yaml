@@ -567,3 +567,14 @@ works:
       - {kind: transcription, site: zh.wikisource, title: "董公選擇日要覽", url: "https://zh.wikisource.org/wiki/董公選擇日要覽"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
     note: "Gốc của lối xem ngày theo Đổng Công còn dùng ở Việt Nam. Sách đi theo từng tháng, từng ngày trực (建除), không chép bảng thần sát riêng. Bản chép không ghi bản gốc. Có phiếu trong sources/doi_chieu.yaml."
+  - id: zhougong_jiemeng
+    han: 周公解夢
+    vi: Chu Công Giải Mộng
+    mon: trach_nhat
+    attribution: {text: "Gán cho Chu Công (周公旦); không rõ người soạn và thời soạn", confidence: uncertain}
+    roadmap: GD3
+    match: [周公解夢]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "周公解夢", url: "https://zh.wikisource.org/wiki/周公解夢"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "27 mục, 988 câu bảy chữ. Bản chép không ghi bản gốc và có vài chữ nhầm (蛟 thay 咬). Dùng ở knowledge/tap_chiem/."

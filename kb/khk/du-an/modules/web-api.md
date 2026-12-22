@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `web/` · Số file: 145 · Dấu nguồn: `55112ee3b276` · State: current
+- Nguồn: `web/` · Số file: 145 · Dấu nguồn: `59b18df84d27` · State: current
 
 ## Các mục của web/README.md
 

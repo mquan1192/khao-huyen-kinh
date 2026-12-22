@@ -2,11 +2,11 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `413cccab800a` · State: current
+- Nguồn: `sources/works.yaml`, `sources/thu_muc.yaml`, `sources/doc_sach_tong_hop.json`, `sources/engine_index.json`, `sources/README.md`, `web/nguon_khac.yaml` · Số file: 6 · Dấu nguồn: `c504bea77519` · State: current
 
 ## Tổng số
 
-- `sources/works.yaml`: 52 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `sources/works.yaml`: 53 bộ KHK đã dùng hoặc đã tìm bản chép.
 - `sources/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`sources/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
@@ -24,7 +24,7 @@
 | Phong thủy (`phong_thuy`) | 5 | 23 |
 | Thái Ất (`thai_at`) | 2 | 0 |
 | Thất Chính (`that_chinh`) | 4 | 9 |
-| Trạch Nhật (`trach_nhat`) | 6 | 5 |
+| Trạch Nhật (`trach_nhat`) | 7 | 5 |
 | Tử Vi (`tu_vi`) | 3 | 1 |
 
 ## Sách trong works.yaml
@@ -83,6 +83,7 @@
 | `xuanze_jiyao` | Tuyển Trạch Kỷ Yếu (Triều Tiên) | 選擇紀要 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `xuanze_yaolue` | Tuyển Trạch Yếu Lược (Triều Tiên) | 選擇要略 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 | `donggong_xuanze` | Đổng Công Tuyển Trạch Nhật Yếu Lãm | 董公選擇日要覽 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
+| `zhougong_jiemeng` | Chu Công Giải Mộng | 周公解夢 | `trach_nhat` | PUBLIC_TRANSCRIPTION_LOCATED |
 
 ## Quy ước
 

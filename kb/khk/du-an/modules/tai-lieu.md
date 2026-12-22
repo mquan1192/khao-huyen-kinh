@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `c85c82abb5ca` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `b749124d1ee5` · State: current
 
 ## README (`README.md`)
 
@@ -35,8 +35,8 @@
 - Sách đã dùng để đối chiếu (`docs/DOI_CHIEU_SACH.md:1130`)
 - Môn chưa đối chiếu chéo được (`docs/DOI_CHIEU_SACH.md:1179`)
 - Sách có bản công khai nhưng chưa góp được vào phép tính (`docs/DOI_CHIEU_SACH.md:1186`)
-- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1191`)
-- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1204`)
+- Sách nền đã đọc mà chưa có điểm chung với phép tính (`docs/DOI_CHIEU_SACH.md:1192`)
+- Sách chưa có bản công khai (`docs/DOI_CHIEU_SACH.md:1205`)
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 

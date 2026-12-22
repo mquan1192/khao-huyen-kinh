@@ -1186,6 +1186,10 @@ items:
       hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
 # Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
 not_used:
+  - source_id: zhougong_jiemeng
+    ly_do: >-
+      Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở
+      knowledge/tap_chiem/giai_mong.yaml.
   - source_id: qiongtong_baojian
     ly_do: >-
       Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn

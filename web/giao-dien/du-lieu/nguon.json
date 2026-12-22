@@ -52,9 +52,9 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 112,
+  "bo": 113,
   "toan_bo": 80,
-  "mot_phan": 32,
+  "mot_phan": 33,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
@@ -412,6 +412,22 @@
    "url": "https://zh.wikisource.org/wiki/董公選擇日要覽",
    "noi": "ws",
    "doc": null
+  },
+  {
+   "han": "周公解夢",
+   "vi": "Chu Công Giải Mộng",
+   "mon": "trach_nhat",
+   "soan": "Gán cho Chu Công (周公旦); không rõ người soạn và thời soạn",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://zh.wikisource.org/wiki/周公解夢",
+   "noi": "ws",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn 27 mục"
+   }
   },
   {
    "han": "日書",
