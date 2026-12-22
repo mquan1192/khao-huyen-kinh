@@ -1,0 +1,109 @@
+# Mười hai thiên tướng của Đại Lục Nhâm: chủ việc gì, tốt hay xấu, và sách nói gì khi tướng đứng ở từng cung.
+# Nguồn: 六壬大全 quyển 2, mục 十二將釋 và bài 賦 của từng tướng; bản Wikisource chữ giản thể, đọc ngày 22/12/2026.
+# - han_van: chép nguyên văn. dich: dịch sát nghĩa, chưa có người hiệu đính.
+# - cung: nghĩa của tướng khi đứng ở cung địa bàn đó, gộp bài 賦 và lời giải ngay dưới bài, thứ tự Tý đến Hợi.
+# - Thứ tự mười hai tướng là thứ tự xếp quanh bàn, bắt đầu từ Quý Nhân.
+# - Hành ghi ở đây là hành riêng của tướng; khi xét sinh khắc sách dặn lấy hành của thần (địa chi) mà tướng cưỡi.
+version: 1
+trang: 六壬大全/2
+nguyen_tac:
+  - {han_van: 凡壬课吉凶系于天将，五行虽各有所属，而用者专取天盘乘神决之。, dich: "Tốt xấu của khóa nằm ở thiên tướng. Mỗi tướng có hành riêng, nhưng khi dùng thì lấy hành của thần mà tướng cưỡi trên thiên bàn."}
+  - {han_van: 生日为吉，虽凶将亦为吉，克日为凶，虽吉将亦为凶，紧要不离“生”、“克”二字。, dich: "Sinh cho can ngày là tốt, dù là tướng xấu; khắc can ngày là xấu, dù là tướng tốt. Cốt yếu ở hai chữ sinh và khắc."}
+  - {han_van: 吉将喜生扶，忌克制；凶将反此。, dich: "Tướng tốt cần được sinh trợ, kỵ bị khắc; tướng xấu thì ngược lại."}
+tuong:
+  - chu: 貴
+    ten: Quý Nhân
+    han: 天乙貴人
+    goc: Kỷ Sửu Thổ
+    tinh: tot
+    chu_viec: {han_van: 贵人专主钱财、喜庆、诏命之事，君子拜命迁官，小人田宅财物。, dich: "Chủ tiền tài, việc vui, lệnh bổ nhiệm. Người làm quan thì được phong, thăng chức; người thường thì có nhà đất, của cải."}
+    phu: 天乙居中，后六前五。在子也解息，必嘱事于仆童。在丑也升堂，宜投书于公府。
+    cung: {子: "Nghỉ ngơi, việc phải nhờ người dưới chuyển lời", 丑: "Lên công đường, hợp nộp đơn, gửi thư đến cửa quan", 寅: "Ngồi bên bàn, đến nhà gặp được", 卯: "Lên xe, trình bày việc ở ngoài đường; người ở ghế chức vụ khó tiến thêm", 辰: "Vào ngục, trong lòng giận; gặp quý nhân không lợi", 巳: "Được sinh, trên dưới vui; lợi việc thăng tiến", 午: "Được sinh, trên dưới vui; lợi việc thăng tiến", 未: "Dự tiệc, có ăn uống, lợi nhỏ", 申: "Đang đi đường, hợp việc đi cầu cạnh", 酉: "Vào phòng riêng, không yên; việc cách trở", 戌: "Vào ngục, trong lòng giận; gặp quý nhân không lợi", 亥: "Về cung nghỉ, còn gọi là lên cửa trời; lợi việc tiến thủ"}
+  - chu: 蛇
+    ten: Đằng Xà
+    han: 螣蛇
+    goc: Đinh Tỵ Hỏa
+    tinh: xau
+    chu_viec: {han_van: 蛇主文字、虚誉、公信、小财、水火之交，其戾主火烛、惊恐、怪梦、火光、釡鸣、官司、口舌、血光事, dich: "Mặt tốt: giấy tờ, tiếng khen hão, tin công, của nhỏ. Mặt xấu: lửa, sợ hãi, mộng lạ, kiện tụng, cãi vã, chuyện máu me."}
+    phu: 坠水兮在子，从心无患。卯当门，申衔劔，总是成灾；戌入塜，辰乘龙，并云释难。
+    cung: {子: "Rơi xuống nước, tai họa không thành", 丑: "Cuộn mình ẩn vào hang, lo rồi tự tan", 寅: "Mọc sừng, đang vượng thì lợi việc tiến lên", 卯: "Chắn cửa, trong nhà không yên, hại người", 辰: "Cưỡi rồng, chuyện xấu tiêu", 巳: "Bay lên không, lợi việc tiến lên", 午: "Cưỡi sương mù, lợi việc tiến lên", 未: "Vào rừng, đề phòng kiện cáo, cãi vã", 申: "Ngậm gươm, thành tai họa", 酉: "Nhe răng, người nữ ốm đau, cãi vã, chuyện lạ", 戌: "Vào mộ, lo âu tan", 亥: "Nhắm mắt, không hại được người"}
+  - chu: 雀
+    ten: Chu Tước
+    han: 朱雀
+    goc: Bính Ngọ Hỏa
+    tinh: xau
+    chu_viec: {han_van: 雀吉，得地主文章、印信、勑命、服色、王庭事；失地则凶，主火烛、焚煌、口舌、生病、公讼、文字、财物、损失马畜、灾伤等事。, dich: "Đúng chỗ thì chủ văn chương, ấn tín, lệnh bổ nhiệm. Sai chỗ thì chủ lửa, cãi vã, ốm đau, kiện tụng, mất của, mất gia súc."}
+    phu: 朱雀南方，文书可防。损翼在子，自伤灾难；掩目在丑，用静得昌。
+    cung: {子: "Gãy cánh, tự mình chịu hại", 丑: "Che mắt, giữ yên thì tốt", 寅: "Làm tổ, giấy tờ chậm; có thuyết là tin xa tới", 卯: "Đậu rừng, giấy tờ nằm yên, có ý oán", 辰: "Mắc lưới, giấy tờ thất lạc", 巳: "Bay lượn ban ngày, có thư tin tới", 午: "Ngậm lệnh bài, dính kiện tụng", 未: "Tới mộ, chuyện buồn", 申: "Mài mỏ, chuyện lạ, tin đang trên đường", 酉: "Kêu đêm, dính việc quan, cãi vã, ốm đau", 戌: "Mắc lưới, giấy tờ thất lạc", 亥: "Xuống nước, nên giữ yên, không nên dâng kế, nộp bài"}
+  - chu: 合
+    ten: Lục Hợp
+    han: 六合
+    goc: Ất Mão Mộc
+    tinh: tot
+    chu_viec: {han_van: 六合主婚姻、喜庆、信息、求望、交易、胎产、媒妁、牙保、阴私、财物、交契、木植、舟车之象。, dich: "Chủ cưới hỏi, việc vui, tin tức, cầu xin, mua bán, sinh nở, mai mối, bảo lãnh, chuyện kín, tiền của, giao kèo, cây gỗ, xe thuyền."}
+    phu: 六合之神，婚姻嘉会。在亥为待命平和，在巳则不谐惊悖。
+    cung: {子: "Trở mặt, trong ơn có oán, vợ chồng không hòa", 丑: "Trang điểm, cưới hỏi sắp thành", 寅: "Lên xe, mọi việc thông, cưới hỏi tốt", 卯: "Vào nhà, cưới hỏi thuận", 辰: "Trái lễ, cưới hỏi sinh kiện", 巳: "Không hòa, có điều kinh sợ", 午: "Lên nhà trên, cưới hỏi thuận", 未: "Nhận sính lễ, cưới hỏi sắp thành", 申: "Kết tóc, có mai mối mà thành", 酉: "Lẻn đi, chuyện không rõ ràng", 戌: "Quên thẹn, cưới hỏi sinh kiện", 亥: "Chờ lệnh, yên hòa, cưới hỏi tốt"}
+  - chu: 勾
+    ten: Câu Trần
+    han: 勾陳
+    goc: Mậu Thìn Thổ
+    tinh: xau
+    chu_viec: {han_van: 勾陈主兵戈、官讼、公事、印信、虎符、留连、皮革，或争田宅、土舎、财帛。占望信息，财帛出行，俱主留滞。, dich: "Chủ binh khí, kiện tụng, việc công, ấn tín, tranh nhà đất, tiền của. Hỏi tin tức, tiền bạc, đi xa thì đều chậm."}
+    phu: 或逢勾陈发用，斗讼争官。吏过受钺，暗遭辱害。
+    cung: {子: "Vào nhà tối, bị hại ngầm", 丑: "Nhận rìu, bị làm nhục", 寅: "Bị giam, nên dâng thư trình bày", 卯: "Đứng ở cửa, trong nhà không yên", 辰: "Lên công đường, dính tới quan lại nhà ngục", 巳: "Nâng ấn, có đổi chức, thăng chức", 午: "Trở mặt, bị người khác làm lụy", 未: "Vào trạm, kiện cáo dây dưa", 申: "Ra cửa, việc lật đi lật lại, có thay đổi", 酉: "Bị gươm, bị trách phạt", 戌: "Xuống ngục, kiện cáo dây dưa", 亥: "Vén áo, việc lật đi lật lại, có thay đổi"}
+  - chu: 龍
+    ten: Thanh Long
+    han: 青龍
+    goc: Giáp Dần Mộc
+    tinh: tot
+    chu_viec: {han_van: 青龙主文字、财帛、舟车、林木、衣服、书契、官府、升迁、僧道、髙人、婚姻、喜庆、媒妁、胎产、宴会、果药之属。, dich: "Chủ giấy tờ, tiền của, xe thuyền, cây gỗ, áo quần, khế ước, việc quan, thăng chức, cưới hỏi, việc vui, sinh nở, tiệc tùng."}
+    phu: 午焚身，辰掩目，縁财有不测之忧；子入海，亥逰江，因动有非常之庆。
+    cung: {子: "Vào biển, nhờ đi lại, hoạt động mà có việc vui lớn", 丑: "Cuộn trong bùn, việc tính chưa thành", 寅: "Cưỡi mây, lợi kinh doanh, tiến tới", 卯: "Đuổi sấm, lợi kinh doanh, có tiền của", 辰: "Che mắt, vì tiền mà có điều lo bất ngờ", 巳: "Bay trên trời, người có chức hợp hành động", 午: "Cháy mình, vì tiền mà có điều lo bất ngờ", 未: "Mất vảy, nên ở yên, động thì xấu", 申: "Gãy sừng, nên ở yên, động thì xấu", 酉: "Nằm trên cạn, nên lui về giữ", 戌: "Người dưới tranh của", 亥: "Dạo sông, nhờ đi lại, hoạt động mà có việc vui lớn"}
+  - chu: 空
+    ten: Thiên Không
+    han: 天空
+    goc: Mậu Tuất Thổ
+    tinh: xau
+    chu_viec: {han_van: 天空主奴婢、公吏、市井、小人、财帛、言约、私契，其戾主奴婢、口舌、脱空、不实、虚伪、巧诈、是非、毁败之事, dich: "Chủ người giúp việc, nha lại, người chợ búa, tiền của, lời hứa, giấy viết tay. Mặt xấu: chuyện không có thật, dối trá, thị phi, hỏng việc."}
+    phu: 天空司直，欺情诈弊。伏室在子，患生于妇女；居家在戌，事因于奴婢。
+    cung: {子: "Nấp trong phòng, rắc rối từ phụ nữ", 丑: "Đứng hầu, mạo lời người trên", 寅: "Bị kìm lại, rồi phải trái cũng rõ", 卯: "Bị khinh lấn, có kẻ hung hăng ép", 辰: "Dữ, có kẻ hung hăng ép", 巳: "Chịu nhục, rồi phải trái cũng rõ", 午: "Biết chữ, thật giả khó phân", 未: "Tiến lên, có lợi về tiền hàng", 申: "Khua lưỡi, thật giả khó phân", 酉: "Nói khéo, mắc mưu kẻ gian", 戌: "Ở nhà mình, việc do người giúp việc mà ra", 亥: "Nói vu, mắc mưu kẻ gian"}
+  - chu: 虎
+    ten: Bạch Hổ
+    han: 白虎
+    goc: Canh Thân Kim
+    tinh: xau
+    chu_viec: {han_van: 白虎主道路、信息、兵戈、动众、威权、财帛、犬马、金银、寳物，其戾主孝服、哭泣、死丧、疾病、怪异、凶恶、杀伐、灾害, dich: "Chủ đường đi, tin tức, binh khí, huy động nhiều người, uy quyền, tiền của, vàng bạc. Mặt xấu: tang tóc, ốm đau, hung dữ, tai họa."}
+    phu: 白虎道路，官灾疾病。溺水亥子，望音书不至；焚身巳午，虽灾祸反昌。
+    cung: {子: "Chìm nước, chờ tin không tới", 丑: "Nằm ngoài đồng, mất trâu bò", 寅: "Lên núi, nắm quyền lớn", 卯: "Đứng ở cửa, hại người trong nhà", 辰: "Cắn người, không thấy điều lành", 巳: "Cháy mình, tai họa hóa ra tốt", 午: "Cháy mình, tai họa hóa ra tốt", 未: "Nằm ngoài đồng, mất trâu bò", 申: "Ngậm công văn, sắp có tin vui", 酉: "Đứng ở cửa, hại người trong nhà", 戌: "Sa hố, thoát nạn gông cùm", 亥: "Chìm nước, chờ tin không tới"}
+  - chu: 常
+    ten: Thái Thường
+    han: 太常
+    goc: Kỷ Mùi Thổ
+    tinh: tot
+    chu_viec: {han_van: 太常主文章、印绶、公裳、服饰、信息、交关、酒食、宴乐、绢帛、田地、五榖之属。, dich: "Chủ văn chương, ấn và dây ấn, áo mũ, tin tức, giao dịch, ăn uống, tiệc vui, vải lụa, ruộng đất, thóc lúa."}
+    phu: 太常筵宴，酒食相奉。遭枷在子，必值决罚；侧目在寅，须遭佞谗。
+    cung: {子: "Đeo gông, vì ăn uống mà bị phạt", 丑: "Nhận tước, thăng chức", 寅: "Bị lườm, có kẻ gièm pha", 卯: "Rơi mũ, mất của", 辰: "Đeo ấn, lại được thăng", 巳: "Đúc ấn, được triệu vời, có việc vui", 午: "Lên xe, được đổi chức", 未: "Nâng chén, được triệu vời, có việc vui", 申: "Ngậm chén, thăng chức", 酉: "Lập giấy tờ, trước thuận sau phòng tranh chấp", 戌: "Trái lệnh, trên dưới sinh kiện", 亥: "Nhận chiếu, người trên quý mà phải ngừa kẻ dưới ghét"}
+  - chu: 玄
+    ten: Huyền Vũ
+    han: 玄武
+    goc: Quý Hợi Thủy
+    tinh: xau
+    chu_viec: {han_van: 玄武主聪明多智、文章巧伎、求望财物、干谒贵人。其戾主失脱、盗贼、奸诈、小人、女子、阴私、不明、走失、疾病、鬼魅、梦想、离别等事。, dich: "Chủ thông minh nhiều mưu, tài khéo, cầu của, gặp quý nhân. Mặt xấu: mất của, trộm cướp, gian dối, chuyện mờ ám, người bỏ đi, ốm đau, ly biệt."}
+    phu: 元武遗阴贼走失。散发在子，有捕盗之心。升堂在丑，有干求之意。
+    cung: {子: "Xõa tóc, có ý đi bắt trộm", 丑: "Lên công đường, có ý cầu cạnh", 寅: "Vào rừng, khó tìm", 卯: "Nhòm cửa, nhà có trộm", 辰: "Lạc đường, tự bị kìm lại", 巳: "Ngoảnh lại, sợ hão", 午: "Chặn đường, định hại người mà mình bị thương", 未: "Không phòng bị, hỏng ở chỗ ăn uống", 申: "Gãy chân, mất thế, bắt được", 酉: "Rút gươm, định hại người mà mình bị thương", 戌: "Bị giam, mất thế, bắt được", 亥: "Ẩn kín ở nơi sâu"}
+  - chu: 陰
+    ten: Thái Âm
+    han: 太陰
+    goc: Tân Dậu Kim
+    tinh: tot
+    chu_viec: {han_van: 太阴主妇女、才帛、金银、钱物、阴私、喜庆、婚姻。其戾为阴私损失、谋事迟滞未成、逺信未至、病疾未痊。, dich: "Chủ phụ nữ, vải lụa, vàng bạc, tiền của, chuyện kín, việc vui, cưới hỏi. Mặt xấu: mất mát ngầm, việc chậm, tin xa chưa tới, bệnh chưa khỏi."}
+    phu: 太阴所为蔽匿，其来祸福不寜。垂帘在子，则妾妇相侮；守局在丑，则尊卑相蒙。
+    cung: {子: "Buông rèm, phụ nữ trong nhà lấn nhau", 丑: "Giữ cục, trên dưới che giấu nhau", 寅: "Trượt chân, giấy tờ, tiền của động ngầm", 卯: "Đi kín, hợp người giữ lẽ ngay", 辰: "Bị cuốn vào tranh chấp, kiện tụng", 巳: "Nằm gối, lo cãi vã, trộm cắp", 午: "Bỏ khăn, giấy tờ, tiền của động ngầm", 未: "Đọc sách, hợp người giữ lẽ ngay", 申: "Cầm quyền, hợp người giữ lẽ ngay", 酉: "Đóng cửa, hợp người giữ lẽ ngay", 戌: "Bị dòm ngó, đề phòng gièm pha", 亥: "Để trần, lo cãi vã, trộm cắp"}
+  - chu: 后
+    ten: Thiên Hậu
+    han: 天后
+    goc: Nhâm Tý Thủy
+    tinh: tot
+    chu_viec: {han_van: 天后主宫庭、阴私、喜庆、妇人、财物、婚姻、胎产与赏赦、庆贺、恩泽。, dich: "Chủ việc trong cung, chuyện kín, việc vui, phụ nữ, tiền của, cưới hỏi, sinh nở, ban thưởng, ân huệ."}
+    phu: 天后妇女，敝匿阴私。守闺在子，治事在亥，动止多宜。临门在卯，倚户在酉，奸淫不足。
+    cung: {子: "Ở trong phòng, nên tĩnh", 丑: "Nhìn trộm, lo sợ, chuyện kín", 寅: "Chải tóc, thong thả", 卯: "Đứng ở cửa, tình ý không ngay", 辰: "Hỏng trang điểm, buồn hoặc bị nhục", 巳: "Để trần, buồn hoặc bị nhục", 午: "Nằm gối, than thở, chuyện thai nghén", 未: "Tắm gội, phụ nữ lo sợ", 申: "Sửa dung nhan, thong thả", 酉: "Tựa cửa, tình ý không ngay", 戌: "Vén rèm, than thở, mất đồ, kiện tụng", 亥: "Lo việc, nên động"}

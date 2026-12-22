@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` · Số file: 3 · Dấu nguồn: `2aa90c7282fe` · State: current
+- Nguồn: `knowledge/cards.yaml`, `knowledge/README.md`, `knowledge/tools/cards.py` · Số file: 3 · Dấu nguồn: `79cc3f3415da` · State: current
 
 ## 165 thẻ
 
