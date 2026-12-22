@@ -34,7 +34,8 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R6d | Gỡ bản Python, `artifact/`, giao diện cũ và biến `KHK_GIAO_DIEN`; gom dữ liệu về `du-lieu/`; skill gọi `khk`; CI và các bước kiểm chỉ dùng cargo; trang KB sinh bằng `khk-cong-cu` | Xong | Bộ mẫu của mọi môn và 6 hồ sơ API vẫn khớp | #183 |
 | R7a | `v2.1.0`: gộp các tính năng từ sách mới, bản đồ khuôn mặt, tiếng Anh và tiếng Nhật; trang Lịch đi qua chỗ tính (`KHK_MAX_CONCURRENCY`), bộ đệm kết quả có trần tổng 16 MB | Xong | 32 người cùng mở lịch cả năm: đỉnh RAM từ 443 MB xuống 69 MB, mọi yêu cầu trả 200 (PHAT_HANH.md § 7) | #188 |
 | R7b | `v2.1.1`: thay `v2.1.0` (tag có nhưng phát hành dừng ở bước test, không có gói); trang chủ mở được trong tháng nhuận, bỏ ô Quẻ giờ; test không còn phụ thuộc giờ chạy; gồm cả #189, #190, #191 | Xong | Bộ test ở cấu hình mặc định đạt ở 49 thời điểm giả lập từ 12/2026 đến 12/2029 | #192 |
-| R7c | Deploy gộp `v2.1.1` lên LXC `web` | Chưa | | |
+| R7c | `v2.1.2`: `v2.1.1` cộng số phiên bản ở chân trang mọi trang (#193), không đổi phép tính. Chủ dự án chốt ngày 22/12/2026; thay `v2.1.1` (đã phát hành, chưa deploy) trong hàng chờ | Xong | Số ở chân trang lấy từ tệp `VERSION` lúc build | #194 |
+| R7d | Deploy gộp `v2.1.2` lên LXC `web` | Chưa | | |
 
 ## Số đo
 
