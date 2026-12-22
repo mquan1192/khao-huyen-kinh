@@ -1,0 +1,87 @@
+# Lá số in sẵn trong sách, dùng để kiểm phép tính ở knowledge/tools/luc_nham.py và ở crate Rust.
+# - tuong: nguyệt tướng; gio: giờ hỏi. Sách in "X日 Y時 Z將" thì Z là nguyệt tướng.
+# - thien_tuong: ba tướng cưỡi sơ, trung, mạt truyền; buoi: quý nhân ngày (ngay) hay đêm (dem) mà sách đã dùng, suy từ lá số in.
+# - thiep_hai: manh nghĩa là lá số chỉ khớp khi xét mạnh, trọng, quý trước (xem ln_thiep_hai trong sources/doi_chieu.yaml).
+version: 1
+la_so:
+  - {trang: 六壬大全/7, han_van: 甲子日卯时子将, ngay: 甲子, tuong: 子, gio: 卯, tam_truyen: 午卯子, thien_tuong: 龍雀后, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丁丑日子时申将, ngay: 丁丑, tuong: 申, gio: 子, tam_truyen: 巳丑酉, thien_tuong: 常勾貴, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 丙戌日巳时申将, ngay: 丙戌, tuong: 申, gio: 巳, tam_truyen: 申亥寅, thien_tuong: 合貴玄, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 乙亥日辰时酉将, ngay: 乙亥, tuong: 酉, gio: 辰, tam_truyen: 寅未子, thien_tuong: 陰龍貴, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 壬辰日巳时辰将, ngay: 壬辰, tuong: 辰, gio: 巳, tam_truyen: 戌酉申, thien_tuong: 虎常玄, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丁卯日丑时亥将, ngay: 丁卯, tuong: 亥, gio: 丑, tam_truyen: 亥酉未, thien_tuong: 雀貴陰, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 庚子日戌时申将, ngay: 庚子, tuong: 申, gio: 戌, tam_truyen: 午辰寅, thien_tuong: 蛇合龍, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 庚戌日辰时申将, ngay: 庚戌, tuong: 申, gio: 辰, tam_truyen: 辰申子}
+  - {trang: 六壬大全/7, han_van: 甲午日辰时午将, ngay: 甲午, tuong: 午, gio: 辰, tam_truyen: 辰午申, thien_tuong: 合龍虎, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 乙卯日寅时子将, ngay: 乙卯, tuong: 子, gio: 寅, tam_truyen: 亥酉未, thien_tuong: 后玄虎, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 壬辰日巳时申将, ngay: 壬辰, tuong: 申, gio: 巳, tam_truyen: 戌丑辰, thien_tuong: 龍常后, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 壬申日申时亥将, ngay: 壬申, tuong: 亥, gio: 申, tam_truyen: 巳申亥, thien_tuong: 貴合空, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 戊申日卯时辰将, ngay: 戊申, tuong: 辰, gio: 卯, tam_truyen: 戌酉午, thien_tuong: 玄常龍, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丁丑日辰时丑将, ngay: 丁丑, tuong: 丑, gio: 辰, tam_truyen: 子辰戌, thien_tuong: 蛇龍后, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丙辰日卯时辰将, ngay: 丙辰, tuong: 辰, gio: 卯, tam_truyen: 亥午午, thien_tuong: 貴龍龍, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 甲寅日辰时丑将, ngay: 甲寅, tuong: 丑, gio: 辰, tam_truyen: 丑亥亥, thien_tuong: 貴陰陰, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丁未日丑时辰将, ngay: 丁未, tuong: 辰, gio: 丑, tam_truyen: 亥戌戌, thien_tuong: 陰后后, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 己未日未时酉将, ngay: 己未, tuong: 酉, gio: 未, tam_truyen: 酉酉酉, thien_tuong: 合合合, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 癸丑日午时午将, ngay: 癸丑, tuong: 午, gio: 午, tam_truyen: 丑戌未, thien_tuong: 勾虎陰, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丙辰日申时申将, ngay: 丙辰, tuong: 申, gio: 申, tam_truyen: 巳申寅, thien_tuong: 空玄合, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丁丑日未时未将, ngay: 丁丑, tuong: 未, gio: 未, tam_truyen: 丑戌未, thien_tuong: 雀后常, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 壬辰日酉时酉将, ngay: 壬辰, tuong: 酉, gio: 酉, tam_truyen: 亥辰戌, thien_tuong: 空蛇虎, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 庚戌日寅时申将, ngay: 庚戌, tuong: 申, gio: 寅, tam_truyen: 寅申寅, thien_tuong: 虎蛇虎, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 辛丑日巳时亥将, ngay: 辛丑, tuong: 亥, gio: 巳, tam_truyen: 亥未辰, thien_tuong: 龍蛇陰, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 乙丑日酉时戌将, ngay: 乙丑, tuong: 戌, gio: 酉, tam_truyen: 寅卯辰, thien_tuong: 雀合勾, buoi: ngay}
+  - {trang: 六壬大全/7, han_van: 丙辰日寅时未将, ngay: 丙辰, tuong: 未, gio: 寅, tam_truyen: 寅未子, thien_tuong: 龍陰合, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 戊寅日戌时卯将, ngay: 戊寅, tuong: 卯, gio: 戌, tam_truyen: 子巳戌, thien_tuong: 龍陰合, buoi: dem}
+  - {trang: 六壬大全/7, han_van: 癸酉日酉时巳将, ngay: 癸酉, tuong: 巳, gio: 酉, tam_truyen: 巳丑酉, thien_tuong: 貴勾常, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 丁亥日巳时戌将, ngay: 丁亥, tuong: 戌, gio: 巳, tam_truyen: 巳戌卯, thien_tuong: 空蛇常, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 辛巳日丑时戌将, ngay: 辛巳, tuong: 戌, gio: 丑, tam_truyen: 寅亥申, thien_tuong: 貴合空, buoi: dem}
+  - {trang: 六壬大全/8, han_van: 丙子日未时子将, ngay: 丙子, tuong: 子, gio: 未, tam_truyen: 巳戌卯, thien_tuong: 空蛇常, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 辛丑日辰时亥将, ngay: 辛丑, tuong: 亥, gio: 辰, tam_truyen: 卯戌巳, thien_tuong: 玄勾后, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 壬子日巳时戌将, ngay: 壬子, tuong: 戌, gio: 巳, tam_truyen: 巳戌卯, thien_tuong: 貴龍陰, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 丙戌日申时亥将, ngay: 丙戌, tuong: 亥, gio: 申, tam_truyen: 申亥寅, thien_tuong: 合貴玄, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 壬申日未时巳将, ngay: 壬申, tuong: 巳, gio: 未, tam_truyen: 午辰寅, thien_tuong: 后蛇合, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 丙申日卯时子将, ngay: 丙申, tuong: 子, gio: 卯, tam_truyen: 巳寅亥, thien_tuong: 空合貴, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 戊子日戊时卯将, ngay: 戊子, tuong: 卯, gio: 戌, tam_truyen: 巳戌卯, thien_tuong: 陰合常, buoi: dem}
+  - {trang: 六壬大全/8, han_van: 戊申日子时申将, ngay: 戊申, tuong: 申, gio: 子, tam_truyen: 子申辰, thien_tuong: 龍蛇玄, buoi: dem}
+  - {trang: 六壬大全/8, han_van: 壬午日巳时丑将, ngay: 壬午, tuong: 丑, gio: 巳, tam_truyen: 戌午寅, thien_tuong: 虎后合, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 甲寅日亥时未将, ngay: 甲寅, tuong: 未, gio: 亥, tam_truyen: 戌午寅, thien_tuong: 合后虎, buoi: dem}
+  - {trang: 六壬大全/8, han_van: 甲申日卯时子将, ngay: 甲申, tuong: 子, gio: 卯, tam_truyen: 巳寅亥, thien_tuong: 勾蛇陰, buoi: ngay}
+  - {trang: 六壬大全/8, han_van: 乙未日卯时寅将, ngay: 乙未, tuong: 寅, gio: 卯, tam_truyen: 戌卯午, thien_tuong: 陰合空, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 戊子日午时酉将, ngay: 戊子, tuong: 酉, gio: 午, tam_truyen: 卯午酉, thien_tuong: 陰虎勾, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 甲戌日卯时亥将, ngay: 甲戌, tuong: 亥, gio: 卯, tam_truyen: 戌午寅, thien_tuong: 合虎后, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 丙申日辰时丑将, ngay: 丙申, tuong: 丑, gio: 辰, tam_truyen: 巳寅亥, thien_tuong: 空合貴, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 辛未日申时辰将, ngay: 辛未, tuong: 辰, gio: 申, tam_truyen: 卯亥未, thien_tuong: 合虎后, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 戊戌日辰时午将, ngay: 戊戌, tuong: 午, gio: 辰, tam_truyen: 子寅辰, thien_tuong: 后蛇合, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 乙卯日午时未将, ngay: 乙卯, tuong: 未, gio: 午, tam_truyen: 辰巳午, thien_tuong: 勾龍空, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 乙亥日巳时子将, ngay: 乙亥, tuong: 子, gio: 巳, tam_truyen: 午丑申}
+  - {trang: 六壬大全/9, han_van: 甲子日卯时亥将, ngay: 甲子, tuong: 亥, gio: 卯, tam_truyen: 戌午寅, thien_tuong: 合虎后, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 甲子日丑时申将, ngay: 甲子, tuong: 申, gio: 丑, tam_truyen: 寅酉辰, thien_tuong: 虎雀玄, buoi: dem}
+  - {trang: 六壬大全/9, han_van: 壬申日子时未将, ngay: 壬申, tuong: 未, gio: 子, tam_truyen: 午丑申, thien_tuong: 玄雀虎, buoi: dem}
+  - {trang: 六壬大全/9, han_van: 己巳日寅时酉将, ngay: 己巳, tuong: 酉, gio: 寅, tam_truyen: 酉辰亥, thien_tuong: 蛇常合, buoi: dem}
+  - {trang: 六壬大全/9, han_van: 庚辰日辰时亥将, ngay: 庚辰, tuong: 亥, gio: 辰, tam_truyen: 午丑申, thien_tuong: 虎貴龍, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 癸酉日午时亥将, ngay: 癸酉, tuong: 亥, gio: 午, tam_truyen: 未子巳, thien_tuong: 雀虎貴, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 丙午日午时卯将, ngay: 丙午, tuong: 卯, gio: 午, tam_truyen: 子酉午, thien_tuong: 蛇陰虎, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 己卯日子时酉将, ngay: 己卯, tuong: 酉, gio: 子, tam_truyen: 子酉午, thien_tuong: 勾蛇陰, buoi: dem}
+  - {trang: 六壬大全/9, han_van: 癸丑日卯时子将, ngay: 癸丑, tuong: 子, gio: 卯, tam_truyen: 戌未辰, thien_tuong: 虎陰蛇, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 丁卯日辰时戌将, ngay: 丁卯, tuong: 戌, gio: 辰, tam_truyen: 卯酉卯, thien_tuong: 常雀常, buoi: ngay}
+  - {trang: 六壬大全/9, han_van: 甲子日丑时巳将, ngay: 甲子, tuong: 巳, gio: 丑, tam_truyen: 辰申子, thien_tuong: 玄龍蛇, buoi: ngay}
+  - {trang: 六壬大全/10, han_van: 壬申日丑时午将, ngay: 壬申, tuong: 午, gio: 丑, tam_truyen: 辰酉寅, thien_tuong: 后空蛇, buoi: dem}
+  - {trang: 六壬大全/10, han_van: 戊子日申时午将, ngay: 戊子, tuong: 午, gio: 申, tam_truyen: 丑亥酉, thien_tuong: 貴陰常, buoi: ngay}
+  - {trang: 六壬大全/10, han_van: 辛丑日寅时丑将, ngay: 辛丑, tuong: 丑, gio: 寅, tam_truyen: 子亥戌, thien_tuong: 陰玄常, buoi: dem}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 甲辰日午時酉將占, ngay: 甲辰, tuong: 酉, gio: 午, tam_truyen: 申亥寅}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 辛酉日卯時申將占, ngay: 辛酉, tuong: 申, gio: 卯, tam_truyen: 未子巳}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 甲辰日卯時亥時占, ngay: 甲辰, tuong: 亥, gio: 卯, tam_truyen: 子申辰}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 甲戌日寅時亥將占, ngay: 甲戌, tuong: 亥, gio: 寅, tam_truyen: 申巳寅}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 庚戌日申時亥將占, ngay: 庚戌, tuong: 亥, gio: 申, tam_truyen: 寅巳申}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 乙未日子時亥將占, ngay: 乙未, tuong: 亥, gio: 子, tam_truyen: 戌卯午}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 戊午日卯時辰將占, ngay: 戊午, tuong: 辰, gio: 卯, tam_truyen: 寅午午}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 辛丑日申時亥將占, ngay: 辛丑, tuong: 亥, gio: 申, tam_truyen: 巳丑丑}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 甲寅日寅時亥將占, ngay: 甲寅, tuong: 亥, gio: 寅, tam_truyen: 丑亥亥}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 己未日申時亥將占, ngay: 己未, tuong: 亥, gio: 申, tam_truyen: 亥戌戌}
+  - {trang: 欽定古今圖書集成/博物彙編/藝術典/第717卷, han_van: 辛丑日巳時亥將占, ngay: 辛丑, tuong: 亥, gio: 巳, tam_truyen: 亥未辰}
+  # Lá số dưới đây chỉ ra được khi xét mạnh trước quý; đếm độ sâu thì sơ truyền là Dần (寅子戌).
+  - {trang: 六壬大全/9, han_van: 庚辰日午时辰将, ngay: 庚辰, tuong: 辰, gio: 午, tam_truyen: 午辰寅, thien_tuong: 龍合蛇, buoi: ngay, thiep_hai: manh}
+# Lá số in sai trong bản chép, không dùng để kiểm.
+in_sai:
+  - {trang: 六壬大全/7, han_van: 戊寅日午时寅将占, sach: 丑午酉, ghi: "Sách in ngược giờ và tướng: giờ Dần tướng Ngọ thì ra đúng 丑午酉. Cổ kim đồ thư tập thành quyển 717 chép cùng ví dụ là giờ Dần tướng Ngọ."}
+  - {trang: 六壬大全/9, han_van: 甲子日未时酉将, sach: 酉亥丑, ghi: "Bốn khóa in kèm là của ngày Đinh Tỵ, không phải ngày Giáp Tý."}
+  - {trang: 六壬大全/9, han_van: 庚子日戌时亥将, sach: 戌酉申, ghi: "Bàn in kèm lùi một cung, tức là giờ Hợi tướng Tuất; tính như vậy thì ra đúng 戌酉申."}

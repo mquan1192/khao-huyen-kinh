@@ -495,6 +495,41 @@
    "artifact/ENGINE/SOURCES/EXTERNAL_SOURCE_REGISTRY_C9_C10_2026-09-11.md"
   ]
  },
+ "liuren_zhinan": {
+  "han": "六壬指南",
+  "count": 4,
+  "files": [
+   "artifact/ENGINE/CURRENT_RUN4204/DLR/MONTH_GENERAL_PROFILE.yaml",
+   "artifact/ENGINE/CURRENT_RUN4204/DLR/dlr_four_lessons.py",
+   "artifact/ENGINE/CURRENT_RUN4204/REGISTRIES/SOURCE_REGISTRY_RUN3804.yaml",
+   "artifact/ENGINE/CURRENT_RUN4204/REPORT/IMPLEMENTATION_PHASE2_RUN3405_3804.md"
+  ]
+ },
+ "renxue_suoji": {
+  "han": "壬學瑣記",
+  "count": 0,
+  "files": []
+ },
+ "liuren_leiji": {
+  "han": "大六壬類集",
+  "count": 0,
+  "files": []
+ },
+ "jinkui_yuheng": {
+  "han": "黃帝金匱玉衡經",
+  "count": 0,
+  "files": []
+ },
+ "xuannv_jing": {
+  "han": "黃帝授三子玄女經",
+  "count": 0,
+  "files": []
+ },
+ "huqian_jing": {
+  "han": "虎鈐經",
+  "count": 0,
+  "files": []
+ },
  "xuanze_jiyao": {
   "han": "選擇紀要",
   "count": 1,

@@ -443,8 +443,75 @@ works:
     match: [六壬大全]
     editions:
       - {kind: transcription, site: zh.wikisource, title: "六壬大全 (四庫全書本)", url: "https://zh.wikisource.org/wiki/六壬大全_(四庫全書本)"}
+      - {kind: transcription, site: zh.wikisource, title: "六壬大全", url: "https://zh.wikisource.org/wiki/六壬大全"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
-    note: "Sách Lục Nhâm (thức thứ ba của Tam thức); KHK chưa tính Lục Nhâm. Quyển 1 có bảng thần sát theo can, theo chi, theo tháng (bảng chép dồn cột nên chỉ trích những dòng đọc được trọn). Bản chép Tứ khố hay viết 巳 thành 己. Có phiếu trong sources/doi_chieu.yaml."
+    note: "Sách Lục Nhâm (thức thứ ba của Tam thức); bộ mẫu 720 khóa ở knowledge/luc_nham/ dựng theo sách này, bản chữ giản thể chia 12 trang 六壬大全/1 đến /12. Quyển 1 có bảng thần sát theo can, theo chi, theo tháng (bảng chép dồn cột nên chỉ trích những dòng đọc được trọn). Bản chép Tứ khố hay viết 巳 thành 己. Có phiếu trong sources/doi_chieu.yaml."
+  - id: liuren_zhinan
+    han: 六壬指南
+    vi: Lục Nhâm Chỉ Nam
+    mon: luc_nham
+    attribution: {text: "Trang Wikisource ghi Thanh Trình Khởi Loan (程起鸞)", confidence: uncertain}
+    roadmap: GD6
+    match: [六壬指南]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "六壬指南", url: "https://zh.wikisource.org/wiki/六壬指南"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể, năm quyển; dùng quyển 1 (大六壬心印賦 và lời chú). Có phiếu trong sources/doi_chieu.yaml."
+  - id: renxue_suoji
+    han: 壬學瑣記
+    vi: Nhâm Học Tỏa Ký
+    mon: luc_nham
+    attribution: {text: "Thanh Trình Thụ Huân (程樹勛)", confidence: established}
+    roadmap: GD6
+    match: [壬學瑣記]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "壬学琐记", url: "https://zh.wikisource.org/wiki/壬学琐记"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Bản chép chữ giản thể; sách bàn các chỗ sách Lục Nhâm chép lệch nhau. Có phiếu trong sources/doi_chieu.yaml."
+  - id: liuren_leiji
+    han: 大六壬類集
+    vi: Đại Lục Nhâm Loại Tập
+    mon: luc_nham
+    attribution: {text: "Chép trong 欽定古今圖書集成, Nghệ Thuật Điển quyển 717, đời Thanh", confidence: uncertain}
+    roadmap: GD6
+    match: [大六壬類集]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "欽定古今圖書集成/博物彙編/藝術典/第717卷", url: "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第717卷"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Trang ghép từ ảnh, câu ngắt bằng máy. Có phiếu trong sources/doi_chieu.yaml."
+  - id: jinkui_yuheng
+    han: 黃帝金匱玉衡經
+    vi: Hoàng Đế Kim Quỹ Ngọc Hành Kinh
+    mon: luc_nham
+    attribution: {text: "Khuyết danh, chép trong Đạo Tạng", confidence: traditional}
+    roadmap: GD6
+    match: [黃帝金匱玉衡經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "黃帝金匱玉衡經", url: "https://zh.wikisource.org/wiki/黃帝金匱玉衡經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Sách Lục Nhâm cổ, có mười kinh kèm ví dụ. Có phiếu trong sources/doi_chieu.yaml."
+  - id: xuannv_jing
+    han: 黃帝授三子玄女經
+    vi: Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh
+    mon: luc_nham
+    attribution: {text: "Khuyết danh, chép trong Đạo Tạng", confidence: traditional}
+    roadmap: GD6
+    match: [黃帝授三子玄女經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "黃帝授三子玄女經", url: "https://zh.wikisource.org/wiki/黃帝授三子玄女經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Mở đầu bằng bảng quý nhân ngày và đêm. Có phiếu trong sources/doi_chieu.yaml."
+  - id: huqian_jing
+    han: 虎鈐經
+    vi: Hổ Kiềm Kinh
+    mon: luc_nham
+    attribution: {text: "Tống Hứa Động (許洞)", confidence: established}
+    roadmap: GD6
+    match: [虎鈐經]
+    editions:
+      - {kind: transcription, site: zh.wikisource, title: "虎鈐經", url: "https://zh.wikisource.org/wiki/虎鈐經"}
+    status: PUBLIC_TRANSCRIPTION_LOCATED
+    note: "Binh thư; quyển 12 chép phép Lục Nhâm. Có phiếu trong sources/doi_chieu.yaml."
   - id: xuanze_jiyao
     han: 選擇紀要
     vi: Tuyển Trạch Kỷ Yếu (Triều Tiên)

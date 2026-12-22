@@ -2,11 +2,11 @@
 
 File này sinh tự động từ `sources/doi_chieu.yaml` bằng `python sources/tools/doi_chieu.py --write`. Đừng sửa tay.
 
-Ngày đọc các bản chép: 2026-12-19. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc (không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.
+Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc (không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.
 
 **Cách chọn.** Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-Đã đối chiếu 47 điểm trên 37 bộ sách. 10 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 9 điểm làm thay đổi phép tính của KHK.
+Đã đối chiếu 52 điểm trên 43 bộ sách. 14 điểm có sách chép khác nhau; 5 điểm số sách không phân định được, phải quyết bằng suy luận; 12 điểm làm thay đổi phép tính của KHK.
 
 ## Tóm tắt
 
@@ -49,6 +49,11 @@ Ngày đọc các bản chép: 2026-12-19. Mọi câu trích chép đúng từng
 | Kỳ Môn | [Thứ tự đọc một bàn Kỳ Môn](#km_thu_tu_doc) | A: 2 | A | Thêm mới vào phép tính |
 | Kỳ Môn | [Người hỏi ứng với can nào](#km_minh_la_can_nao) | A: 2, B: 1 | A | Thêm mới vào phép tính |
 | Kỳ Môn | [Cửa và ba kỳ cùng ô](#km_ky_mon_hoi_hop) | A: 2 | A | Thêm mới vào phép tính |
+| Lục Nhâm | [Phép thiệp hại (涉害)](#ln_thiep_hai) | A: 5, B: 1 | A | Thêm mới vào phép tính |
+| Lục Nhâm | [Quý nhân ngày và đêm trong Lục Nhâm](#ln_quy_nhan) | A: 3, B: 1, C: 1 | A | Thêm mới vào phép tính |
+| Lục Nhâm | [Chiều xếp mười hai thiên tướng](#ln_thuan_nghich) | A: 4 | A | Thêm mới vào phép tính |
+| Lục Nhâm | [Ngày đổi nguyệt tướng](#ln_nguyet_tuong) | A: 3, B: 2, C: 1 | chưa có | Chưa làm, chờ thêm nguồn |
+| Lục Nhâm | [Ranh ngày và đêm khi chọn quý nhân](#ln_ngay_dem) | A: 2, B: 1 | chưa có | Chưa làm, chờ thêm nguồn |
 | Thái Ất | [Thái Ất đi cung (太乙行宮)](#ta_hanh_cung) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Tích niên Thái Ất (太乙積年)](#ta_tich_nien) | A: 2 | A | Giữ nguyên |
 | Thái Ất | [Thiên Mục, chủ toán, khách toán (天目, 主算, 客算)](#ta_thien_muc) | A: 2 | A | Giữ nguyên |
@@ -776,6 +781,106 @@ Chỗ tính trong KHK: `web/static/huong-dan.js (kymonDoc, bước cửa và bư
 
 **Kết luận (thêm mới vào phép tính).** Tìm trên zh.wikisource ngày 12/12/2026. Hai sách cùng chiều, Bảo Giám nói rõ cửa nặng hơn kỳ. Yên Ba thêm: sao dữ dù gặp kỳ và cửa vẫn không dùng (假令凶宿得奇門，萬事皆凶不堪使). KHK chưa chấm điểm, chỉ đưa vào hướng dẫn đọc.
 
+## Lục Nhâm
+
+<a id="ln_thiep_hai"></a>
+### Phép thiệp hại (涉害)
+
+Câu hỏi: Khi nhiều khắc cùng hợp hoặc cùng không hợp âm dương với can ngày, lấy thần nào làm sơ truyền?
+
+Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (khoa)`
+
+**Cách A (KHK chọn): Lấy thần bị khắc nhiều nhất trên đường về bản cung; bằng nhau mới xét mạnh, trọng.** 5 sách.
+
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全/1`: 「路逢多克为用取。孟深仲浅季当休，复等柔辰刚日宜」 Quyển 7 nói rõ hơn: 「不论孟仲季比用，止取涉度害克位之最深者」. Riêng lá số 庚辰日午时辰将 ở quyển 9 lại khớp cách B.
+- Hoàng Đế Kim Quỹ Ngọc Hành Kinh (黃帝金匱玉衡經), trang `黃帝金匱玉衡經`: 「以其始入涉害深者為用」 Kinh thứ tư; ví dụ xét thần bắt đầu vào cung khắc mình nên hại sâu.
+- Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「涉害深者爲用」 Sâu bằng nhau thì xét can trước, chi sau.
+- Hổ Kiềm Kinh (虎鈐經), trang `虎鈐經/卷十二`: 「自有涉害俱深以先見者為用」 Câu trước nói lấy chỗ hại sâu.
+- Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「以涉害深者為用」 Ví dụ 甲辰日卯時亥時占 đếm từng lần bị khắc: 戌 bốn lần, 子 năm lần, lấy 子.
+
+**Cách B: Lấy thần đứng trên cung mạnh trước, rồi tới trọng, không đếm số lần bị khắc.** 1 sách.
+
+- Lục Nhâm Chỉ Nam (六壬指南), trang `六壬指南/1`: 「先以寅申巳亥上乘之神为用，则涉之深而建名曰见机」
+
+**Kết luận (thêm mới vào phép tính).** Năm sách lấy độ sâu, một sách lấy mạnh trọng trước. Bộ mẫu knowledge/luc_nham/bo_mau.json tính theo cách A. Hai cách chỉ khác nhau ở 17 trong 720 khóa; 17 khóa đó ghi thêm kết quả của cách B ở trường di_ban.
+
+<a id="ln_quy_nhan"></a>
+### Quý nhân ngày và đêm trong Lục Nhâm
+
+Câu hỏi: Can Canh lấy quý nhân nào, và quý nhân nào dùng cho ban ngày?
+
+Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
+
+**Cách A (KHK chọn): Canh theo Giáp Mậu; ban ngày Giáp Mậu Canh dùng Sửu, ban đêm dùng Mùi.** 3 sách.
+
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全/4`: 「甲戊庚牛羊」 Chữ nhỏ ghi 丑未: chữ trước là ngày, chữ sau là đêm; thiên tướng của các lá số quyển 7 đến 10 khớp thứ tự này.
+- Nhâm Học Tỏa Ký (壬學瑣記), trang `壬学琐记`: 「甲戊庚日旦大吉，夕小吉；乙己昼神后，夜传送」 Dẫn 六壬元女經.
+- Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh (黃帝授三子玄女經), trang `黃帝授三子玄女經`: 「庚旦大吉，夕小吉」 Câu đầy đủ là 甲戊庚; bản chép ngắt câu sau chữ 戊.
+
+**Cách B: Canh theo Tân; ban ngày dùng Ngọ, ban đêm dùng Dần.** 1 sách.
+
+- Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「庚辛之日，旦理勝光，暮理功曹」
+
+**Cách C: Canh theo Mậu nhưng Giáp ban ngày dùng Mùi, ban đêm dùng Sửu.** 1 sách.
+
+- Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「甲貴未丑詳，乙貴申子是」 Sách nói chữ trước là quý nhân ngày; Bính, Nhâm, Ất, Tân cũng đảo ngày đêm so với cách A.
+
+**Kết luận (thêm mới vào phép tính).** Ba sách theo cách A, hai cách kia mỗi cách một sách. 75 lá số trong sách có ghi tam truyền hoặc thiên tướng đã được tính lại, các lá có thiên tướng khớp cách A.
+
+<a id="ln_thuan_nghich"></a>
+### Chiều xếp mười hai thiên tướng
+
+Câu hỏi: Khi nào xếp thuận, khi nào xếp nghịch?
+
+Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
+
+**Cách A (KHK chọn): Quý nhân đứng trên cung địa bàn Hợi đến Thìn thì xếp thuận, Tỵ đến Tuất thì xếp nghịch.** 4 sách.
+
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全/2`: 「顺治谓在天门之前，地戸之后；逆治谓在地户之前，天门之后。」 Thiên môn là Hợi, địa hộ là Tỵ.
+- Lục Nhâm Chỉ Nam (六壬指南), trang `六壬指南/1`: 「若居地户之前、天门之后则逆行」
+- Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「自乾亥至震辰為陽順行」
+- Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「天乙在東方、西方，則南方爲前，北方爲後；在南方、北方，則東方爲前，西方爲後」 Nói bằng phương hướng, suy ra cùng một kết quả.
+
+**Kết luận (thêm mới vào phép tính).** Bốn sách cùng một cách.
+
+<a id="ln_nguyet_tuong"></a>
+### Ngày đổi nguyệt tướng
+
+Câu hỏi: Nguyệt tướng đổi lúc nào?
+
+**Cách A (KHK chọn): Đổi ở trung khí, khi mặt trời sang cung mới (sau Vũ Thủy dùng Hợi tướng).** 3 sách.
+
+- Lục Nhâm Đại Toàn (六壬大全), trang `六壬大全/2`: 「雨水后日躔娵訾」 Mục 功曹 bản chép in 大雪后, có lẽ là 小雪后 vì mười một mục kia đều ghi trung khí.
+- Lục Nhâm Chỉ Nam (六壬指南), trang `六壬指南/1`: 「正月雨水后日躔娵訾之次入亥宫」
+- Nhâm Học Tỏa Ký (壬學瑣記), trang `壬学琐记`: 「今时宪书则以定气为主，故太阳即于交中气日时过宫，便换月将」 Giải thích vì sao sách cũ ghi chậm một đến năm ngày: sách cũ dùng bình khí.
+
+**Cách B: Đổi theo tháng, tháng Giêng dùng Hợi tướng.** 2 sách.
+
+- Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「以十二月合神爲月將」
+- Hổ Kiềm Kinh (虎鈐經), trang `虎鈐經/卷十二`: 「假令正月占，以正月合神登明為月將」
+
+**Cách C: Đổi sau trung khí vài ngày, theo vị trí mặt trời trong các tú.** 1 sách.
+
+- Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「雨水後四日零八時」
+
+**Kết luận (chưa làm, chờ thêm nguồn).** Ba sách theo cách A, hai sách theo cách B, một sách theo cách C. Lịch KHK tính tiết khí theo vị trí thật của mặt trời (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Áp dụng khi dựng trang Đại Lục Nhâm.
+
+<a id="ln_ngay_dem"></a>
+### Ranh ngày và đêm khi chọn quý nhân
+
+Câu hỏi: Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm?
+
+**Cách A (KHK chọn): Từ lúc mặt trời mọc tới lúc lặn là ngày.** 2 sách.
+
+- Đại Lục Nhâm Loại Tập (大六壬類集), trang `欽定古今圖書集成/博物彙編/藝術典/第717卷`: 「以占時遇日出之時用之」
+- Nhâm Học Tỏa Ký (壬學瑣記), trang `壬学琐记`: 「则以太阳出入为准可知矣」 Cùng chỗ chép cách chia cứng: 「或以卯至申时用阳贵，酉至寅时用阴贵」.
+
+**Cách B: Từ lúc sao lặn tới lúc sao mọc là ngày.** 1 sách.
+
+- Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷十`: 「常以星沒爲旦，星出爲暮」
+
+**Kết luận (chưa làm, chờ thêm nguồn).** Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Áp dụng khi dựng trang Đại Lục Nhâm; giờ Mão và giờ Dậu là hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
+
 ## Thái Ất
 
 <a id="ta_hanh_cung"></a>
@@ -954,16 +1059,21 @@ Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH)`
 - Quả Lão Tinh Tông (果老星宗): 9 điểm
 - Hoàng Kim Sách (黃金策): 1 điểm
 - Hỏa Châu Lâm (火珠林): 3 điểm
+- Hổ Kiềm Kinh (虎鈐經): 2 điểm
+- Hoàng Đế Kim Quỹ Ngọc Hành Kinh (黃帝金匱玉衡經): 1 điểm
 - Lý Hư Trung Mệnh Thư (李虛中命書): 4 điểm
-- Lục Nhâm Đại Toàn (六壬大全): 5 điểm
+- Lục Nhâm Đại Toàn (六壬大全): 9 điểm
+- Đại Lục Nhâm Loại Tập (大六壬類集): 5 điểm
+- Lục Nhâm Chỉ Nam (六壬指南): 3 điểm
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註): 4 điểm
 - Kỳ Môn Bảo Giám (奇門寶鑑): 1 điểm
 - Kỳ Môn Độn Giáp Thống Tông (奇門遁甲統宗): 8 điểm
 - Kỳ Môn Độn Giáp Nguyên Linh Kinh (奇門遁甲元靈經): 1 điểm
+- Nhâm Học Tỏa Ký (壬學瑣記): 3 điểm
 - Tam Mệnh Thông Hội (三命通會): 16 điểm
 - Tam Mệnh Chỉ Mê Phú (三命指迷賦): 4 điểm
 - Thần Phong Thông Khảo (神峰通考): 14 điểm
-- Thái Bạch Âm Kinh (太白陰經): 4 điểm
+- Thái Bạch Âm Kinh (太白陰經): 9 điểm
 - Thái Ất Kim Kính Thức Kinh (太乙金鏡式經): 3 điểm
 - Thái Ất Bí Thư (太乙秘書): 5 điểm
 - Ngũ Hành Đại Nghĩa (五行大義): 2 điểm
@@ -972,6 +1082,7 @@ Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH)`
 - Khâm Định Tinh Lịch Khảo Nguyên (欽定星曆考原): 20 điểm
 - Tinh Mệnh Tổng Quát (星命總括): 2 điểm
 - Tinh Học Đại Thành (星學大成): 10 điểm
+- Hoàng Đế Thụ Tam Tử Huyền Nữ Kinh (黃帝授三子玄女經): 1 điểm
 - Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要): 15 điểm
 - Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略): 10 điểm
 - Yên Ba Điếu Tẩu Ca (煙波釣叟歌): 4 điểm

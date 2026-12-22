@@ -175,6 +175,10 @@ def _raw(page: str) -> str:
         text = subprocess.run(args, capture_output=True, text=True).stdout
         if text and not text.lstrip().startswith("<!DOCTYPE"):
             m = re.match(r"\s*#(?:REDIRECT|重定向)\s*\[\[([^\]|]+)", text, re.I)
+            if "<pages index=" in text and "action=raw" in args:    # trang ghép từ ảnh: chữ chỉ có ở bản dựng
+                args[-1] = "action=render"
+                html = subprocess.run(args, capture_output=True, text=True).stdout
+                return re.sub(r"<[^>]+>", "", html)
             return _raw(m.group(1).strip()) if m else text
         time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"không tải được {page}")

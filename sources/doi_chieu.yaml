@@ -5,7 +5,7 @@
 # suy_luan: true là bắt buộc khi cách KHK chọn không phải cách có nhiều sách nhất một cách rõ ràng (ít hơn hoặc ngang phiếu).
 # Mỗi câu trích chép đúng từng chữ từ bản chép (kể cả chữ giản thể, chữ chép nhầm); không sửa.
 version: 1
-access_date: 2026-12-19
+access_date: 2026-12-22
 rule: >-
   Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì
   suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần.
@@ -984,6 +984,120 @@ items:
     khk: A
     change: added
     ly_do: "Tìm trên zh.wikisource ngày 12/12/2026. Hai sách cùng chiều, Bảo Giám nói rõ cửa nặng hơn kỳ. Yên Ba thêm: sao dữ dù gặp kỳ và cửa vẫn không dùng (假令凶宿得奇門，萬事皆凶不堪使). KHK chưa chấm điểm, chỉ đưa vào hướng dẫn đọc."
+  # ------------------------------------------------------------------ Lục Nhâm
+  - id: ln_thiep_hai
+    mon: luc_nham
+    ten: Phép thiệp hại (涉害)
+    hoi: Khi nhiều khắc cùng hợp hoặc cùng không hợp âm dương với can ngày, lấy thần nào làm sơ truyền?
+    khk_ref: knowledge/tools/luc_nham.py (khoa)
+    readings:
+      - key: A
+        value: Lấy thần bị khắc nhiều nhất trên đường về bản cung; bằng nhau mới xét mạnh, trọng
+        votes:
+          - {source_id: liuren_daquan, page: 六壬大全/1, quote: "路逢多克为用取。孟深仲浅季当休，复等柔辰刚日宜", note: "Quyển 7 nói rõ hơn: 「不论孟仲季比用，止取涉度害克位之最深者」. Riêng lá số 庚辰日午时辰将 ở quyển 9 lại khớp cách B."}
+          - {source_id: jinkui_yuheng, page: 黃帝金匱玉衡經, quote: "以其始入涉害深者為用", note: "Kinh thứ tư; ví dụ xét thần bắt đầu vào cung khắc mình nên hại sâu."}
+          - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "涉害深者爲用", note: "Sâu bằng nhau thì xét can trước, chi sau."}
+          - {source_id: huqian_jing, page: 虎鈐經/卷十二, quote: "自有涉害俱深以先見者為用", note: "Câu trước nói lấy chỗ hại sâu."}
+          - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "以涉害深者為用", note: "Ví dụ 甲辰日卯時亥時占 đếm từng lần bị khắc: 戌 bốn lần, 子 năm lần, lấy 子."}
+      - key: B
+        value: Lấy thần đứng trên cung mạnh trước, rồi tới trọng, không đếm số lần bị khắc
+        votes:
+          - {source_id: liuren_zhinan, page: 六壬指南/1, quote: "先以寅申巳亥上乘之神为用，则涉之深而建名曰见机"}
+    chon: A
+    khk: A
+    change: added
+    ly_do: >-
+      Năm sách lấy độ sâu, một sách lấy mạnh trọng trước. Bộ mẫu knowledge/luc_nham/bo_mau.json tính theo cách A. Hai cách
+      chỉ khác nhau ở 17 trong 720 khóa; 17 khóa đó ghi thêm kết quả của cách B ở trường di_ban.
+  - id: ln_quy_nhan
+    mon: luc_nham
+    ten: Quý nhân ngày và đêm trong Lục Nhâm
+    hoi: Can Canh lấy quý nhân nào, và quý nhân nào dùng cho ban ngày?
+    khk_ref: knowledge/tools/luc_nham.py (thien_tuong)
+    readings:
+      - key: A
+        value: Canh theo Giáp Mậu; ban ngày Giáp Mậu Canh dùng Sửu, ban đêm dùng Mùi
+        votes:
+          - {source_id: liuren_daquan, page: 六壬大全/4, quote: "甲戊庚牛羊", note: "Chữ nhỏ ghi 丑未: chữ trước là ngày, chữ sau là đêm; thiên tướng của các lá số quyển 7 đến 10 khớp thứ tự này."}
+          - {source_id: renxue_suoji, page: 壬学琐记, quote: "甲戊庚日旦大吉，夕小吉；乙己昼神后，夜传送", note: "Dẫn 六壬元女經."}
+          - {source_id: xuannv_jing, page: 黃帝授三子玄女經, quote: "庚旦大吉，夕小吉", note: "Câu đầy đủ là 甲戊庚; bản chép ngắt câu sau chữ 戊."}
+      - key: B
+        value: Canh theo Tân; ban ngày dùng Ngọ, ban đêm dùng Dần
+        votes:
+          - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "庚辛之日，旦理勝光，暮理功曹"}
+      - key: C
+        value: Canh theo Mậu nhưng Giáp ban ngày dùng Mùi, ban đêm dùng Sửu
+        votes:
+          - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "甲貴未丑詳，乙貴申子是", note: "Sách nói chữ trước là quý nhân ngày; Bính, Nhâm, Ất, Tân cũng đảo ngày đêm so với cách A."}
+    chon: A
+    khk: A
+    change: added
+    ly_do: >-
+      Ba sách theo cách A, hai cách kia mỗi cách một sách. 75 lá số trong sách có ghi tam truyền hoặc thiên tướng đã được
+      tính lại, các lá có thiên tướng khớp cách A.
+  - id: ln_thuan_nghich
+    mon: luc_nham
+    ten: Chiều xếp mười hai thiên tướng
+    hoi: Khi nào xếp thuận, khi nào xếp nghịch?
+    khk_ref: knowledge/tools/luc_nham.py (thien_tuong)
+    readings:
+      - key: A
+        value: Quý nhân đứng trên cung địa bàn Hợi đến Thìn thì xếp thuận, Tỵ đến Tuất thì xếp nghịch
+        votes:
+          - {source_id: liuren_daquan, page: 六壬大全/2, quote: "顺治谓在天门之前，地戸之后；逆治谓在地户之前，天门之后。", note: "Thiên môn là Hợi, địa hộ là Tỵ."}
+          - {source_id: liuren_zhinan, page: 六壬指南/1, quote: "若居地户之前、天门之后则逆行"}
+          - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "自乾亥至震辰為陽順行"}
+          - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "天乙在東方、西方，則南方爲前，北方爲後；在南方、北方，則東方爲前，西方爲後", note: "Nói bằng phương hướng, suy ra cùng một kết quả."}
+    chon: A
+    khk: A
+    change: added
+    ly_do: Bốn sách cùng một cách.
+  - id: ln_nguyet_tuong
+    mon: luc_nham
+    ten: Ngày đổi nguyệt tướng
+    hoi: Nguyệt tướng đổi lúc nào?
+    readings:
+      - key: A
+        value: Đổi ở trung khí, khi mặt trời sang cung mới (sau Vũ Thủy dùng Hợi tướng)
+        votes:
+          - {source_id: liuren_daquan, page: 六壬大全/2, quote: "雨水后日躔娵訾", note: "Mục 功曹 bản chép in 大雪后, có lẽ là 小雪后 vì mười một mục kia đều ghi trung khí."}
+          - {source_id: liuren_zhinan, page: 六壬指南/1, quote: "正月雨水后日躔娵訾之次入亥宫"}
+          - {source_id: renxue_suoji, page: 壬学琐记, quote: "今时宪书则以定气为主，故太阳即于交中气日时过宫，便换月将", note: "Giải thích vì sao sách cũ ghi chậm một đến năm ngày: sách cũ dùng bình khí."}
+      - key: B
+        value: Đổi theo tháng, tháng Giêng dùng Hợi tướng
+        votes:
+          - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "以十二月合神爲月將"}
+          - {source_id: huqian_jing, page: 虎鈐經/卷十二, quote: "假令正月占，以正月合神登明為月將"}
+      - key: C
+        value: Đổi sau trung khí vài ngày, theo vị trí mặt trời trong các tú
+        votes:
+          - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "雨水後四日零八時"}
+    chon: A
+    khk: none
+    change: open
+    ly_do: >-
+      Ba sách theo cách A, hai sách theo cách B, một sách theo cách C. Lịch KHK tính tiết khí theo vị trí thật của mặt trời
+      (định khí), đúng trường hợp 壬學瑣記 nói thì đổi ngay ở trung khí. Áp dụng khi dựng trang Đại Lục Nhâm.
+  - id: ln_ngay_dem
+    mon: luc_nham
+    ten: Ranh ngày và đêm khi chọn quý nhân
+    hoi: Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm?
+    readings:
+      - key: A
+        value: Từ lúc mặt trời mọc tới lúc lặn là ngày
+        votes:
+          - {source_id: liuren_leiji, page: "欽定古今圖書集成/博物彙編/藝術典/第717卷", quote: "以占時遇日出之時用之"}
+          - {source_id: renxue_suoji, page: 壬学琐记, quote: "则以太阳出入为准可知矣", note: "Cùng chỗ chép cách chia cứng: 「或以卯至申时用阳贵，酉至寅时用阴贵」."}
+      - key: B
+        value: Từ lúc sao lặn tới lúc sao mọc là ngày
+        votes:
+          - {source_id: taibai_yinjing, page: 太白陰經/卷十, quote: "常以星沒爲旦，星出爲暮"}
+    chon: A
+    khk: none
+    change: open
+    ly_do: >-
+      Hai sách theo giờ mặt trời mọc và lặn, một sách theo sao. Áp dụng khi dựng trang Đại Lục Nhâm; giờ Mão và giờ Dậu là
+      hai giờ cần tính mặt trời mọc, lặn theo nơi xem.
 # Sách có bản công khai nhưng chưa góp được vào phép tính, và vì sao.
 not_used:
   - source_id: qiongtong_baojian
