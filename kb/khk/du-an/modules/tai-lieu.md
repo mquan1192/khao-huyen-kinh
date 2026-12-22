@@ -2,7 +2,7 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `a5e0b9ba659d` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `d87ee6a95f0a` · State: current
 
 ## README (`README.md`)
 
@@ -107,17 +107,17 @@
 - 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
 - 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:42`)
 - 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:69`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:84`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:99`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:107`)
-- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:120`)
-- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:130`)
-- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:140`)
-- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:150`)
-- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:158`)
-- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:167`)
-- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:183`)
-- 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:193`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:85`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:100`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:108`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:121`)
+- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:131`)
+- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:141`)
+- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:151`)
+- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:159`)
+- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:168`)
+- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:184`)
+- 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:194`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 
