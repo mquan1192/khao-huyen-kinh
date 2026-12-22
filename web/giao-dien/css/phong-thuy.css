@@ -382,7 +382,7 @@
 .pt-bep{display:grid;gap:14px}
 .pt-bep p{margin:0}
 .pt-tlb-kq.lan{box-shadow:var(--rim),inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 55%,transparent)}
-.pt-bep-h{margin:18px 0 10px;font-size:1rem;color:var(--tx)}
+.pt-bep .pt-bep-h{margin:22px 0 10px;font-size:1rem;color:var(--tx)}
 .cb-kq~.pt-fix{margin-top:10px}
-.pt-bep-h+.pt-fix{margin-top:0}
+.pt-bep .pt-bep-h+.pt-fix{margin-top:0}
 .cb-kq .han,.pt-bep .pt-fix .han,[data-o=bep] .pt-fix .han{justify-self:start;text-align:left}

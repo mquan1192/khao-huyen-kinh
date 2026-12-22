@@ -170,7 +170,7 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/css/lich.css` | 18184 | `72bc54ee853d` | `modules/web-api.md` | current |
 | `web/giao-dien/css/man.css` | 637 | `69e7b8e94e61` | `modules/web-api.md` | current |
 | `web/giao-dien/css/nen.css` | 17096 | `c43c40bd842e` | `modules/web-api.md` | current |
-| `web/giao-dien/css/phong-thuy.css` | 28339 | `416bcc10a1a9` | `modules/web-api.md` | current |
+| `web/giao-dien/css/phong-thuy.css` | 28355 | `9e75ceafc987` | `modules/web-api.md` | current |
 | `web/giao-dien/css/tra-cuu.css` | 17693 | `dbdbe850b046` | `modules/web-api.md` | current |
 | `web/giao-dien/css/trang-chu.css` | 18983 | `73fcff364262` | `modules/web-api.md` | current |
 | `web/giao-dien/css/tu-dien.css` | 3376 | `d51913b5d39d` | `modules/web-api.md` | current |
