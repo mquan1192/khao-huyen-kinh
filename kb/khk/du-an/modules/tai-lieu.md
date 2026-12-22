@@ -2,23 +2,23 @@
 
 <!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
 
-- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `b7440d870cc1` · State: current
+- Nguồn: `README.md`, `docs/`, `CLAUDE.md`, `migration_tools/verify_source.py` · Số file: 22 · Dấu nguồn: `73c8f679d4cc` · State: current
 
 ## README (`README.md`)
 
 - ✨ Dùng để làm gì (`README.md:21`)
-- 📸 Ảnh màn hình (`README.md:34`)
-- 📚 Con số (`README.md:51`)
-- 🧱 Kỹ thuật (`README.md:64`)
-- Skill cho Claude (ngoài gói niêm phong) (`README.md:72`)
-- Web và API nhúng (`README.md:92`)
-- Sổ nguồn cổ thư (`README.md:102`)
-- Thẻ tri thức cổ thư (`README.md:108`)
-- Văn khấn (`README.md:112`)
-- Phong thủy (`README.md:116`)
-- KB dự án và bộ skill cho Claude Code (`README.md:122`)
-- Kiểm tra trước khi merge (thay cho CI) (`README.md:134`)
-- Giấy phép (`README.md:153`)
+- 📸 Ảnh màn hình (`README.md:35`)
+- 📚 Con số (`README.md:52`)
+- 🧱 Kỹ thuật (`README.md:65`)
+- Skill cho Claude (ngoài gói niêm phong) (`README.md:73`)
+- Web và API nhúng (`README.md:93`)
+- Sổ nguồn cổ thư (`README.md:103`)
+- Thẻ tri thức cổ thư (`README.md:109`)
+- Văn khấn (`README.md:113`)
+- Phong thủy (`README.md:117`)
+- KB dự án và bộ skill cho Claude Code (`README.md:123`)
+- Kiểm tra trước khi merge (thay cho CI) (`README.md:135`)
+- Giấy phép (`README.md:154`)
 
 ## Đối chiếu chéo giữa các sách (`docs/DOI_CHIEU_SACH.md`)
 
@@ -105,19 +105,20 @@
 
 - 1. Mục tiêu và phạm vi (`docs/rust/GIAO_DIEN.md:7`)
 - 2. Bố cục (theo D2, gần cấu trúc cũ) (`docs/rust/GIAO_DIEN.md:14`)
-- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:42`)
-- 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:69`)
-- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:85`)
-- 6. Kiểm (`docs/rust/GIAO_DIEN.md:100`)
-- 7. Chia việc (`docs/rust/GIAO_DIEN.md:108`)
-- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:121`)
-- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:131`)
-- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:141`)
-- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:151`)
-- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:159`)
-- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:168`)
-- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:184`)
-- 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:194`)
+- 3. Kiến trúc (`docs/rust/GIAO_DIEN.md:43`)
+- 4. Hệ thiết kế (theo D2) (`docs/rust/GIAO_DIEN.md:70`)
+- 5. Ngân sách và cách đo (`docs/rust/GIAO_DIEN.md:86`)
+- 6. Kiểm (`docs/rust/GIAO_DIEN.md:101`)
+- 7. Chia việc (`docs/rust/GIAO_DIEN.md:109`)
+- 8. Ghi chú khi làm R4a (`docs/rust/GIAO_DIEN.md:122`)
+- 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn) (`docs/rust/GIAO_DIEN.md:132`)
+- 10. Ghi chú khi làm R4e (Từ điển, Hỏi một việc, Công cụ khác, Về QMystic) (`docs/rust/GIAO_DIEN.md:142`)
+- 11. Ghi chú khi làm R4b (Lá số) (`docs/rust/GIAO_DIEN.md:152`)
+- 12. Ghi chú khi làm R4d (Phong thủy) (`docs/rust/GIAO_DIEN.md:160`)
+- 13. Ghi chú khi làm R4f (`docs/rust/GIAO_DIEN.md:169`)
+- 14. Hợp tuổi và Nhắc ngày (22/12/2026) (`docs/rust/GIAO_DIEN.md:185`)
+- 15. Đại Lục Nhâm (22/12/2026) (`docs/rust/GIAO_DIEN.md:195`)
+- 16. Bốn tính năng từ đợt đọc sách 22/12/2026 (`docs/rust/GIAO_DIEN.md:205`)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

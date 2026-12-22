@@ -1,6 +1,7 @@
 //! Hỏi một việc (`/hoi`, bản D2): gieo một quẻ cho việc đang hỏi, bằng Mai Hoa (theo giờ hoặc theo
-//! số), Lục Hào (sáu số của sáu lần gieo, có nút gieo bằng ba đồng xu) hoặc Đại Lục Nhâm (theo giờ hỏi). Biểu mẫu gửi tới
-//! `POST /phan/{mai-hoa,luc-hao,luc-nham}`; kết quả (xem [`crate::que`], [`crate::luc_nham`]) chèn vào cột bên phải.
+//! số), Lục Hào (sáu số của sáu lần gieo, có nút gieo bằng ba đồng xu) Đại Lục Nhâm (theo giờ hỏi)
+//! hoặc Tiểu Lục Nhâm (bấm nhanh). Biểu mẫu gửi tới
+//! `POST /phan/{mai-hoa,luc-hao,luc-nham,bam-nhanh}`; kết quả (xem [`crate::que`], [`crate::luc_nham`]) chèn vào cột bên phải.
 //!
 //! Việc hỏi và các số gieo không nằm trong URL; trình duyệt không lưu gì.
 
@@ -109,6 +110,33 @@ const TRUONG_LUC_NHAM: [Truong; 7] = [
     .nang_cao(),
 ];
 
+/// Ô của Tiểu Lục Nhâm.
+const TRUONG_BAM_NHANH: [Truong; 2] = [
+    Truong::moi("question", "Việc muốn xem", Kieu::Chu).mau("tìm chìa khóa, chờ người về"),
+    Truong::moi("cast_time", "Lúc hỏi", Kieu::ThoiGian)
+        .goi_y("giờ Việt Nam")
+        .bat_buoc()
+        .mac_dinh(MacDinh::BayGio),
+];
+
+/// Mười bốn quẻ có kết quả trong sách (mã của `knowledge/luc_hao/que_mau.yaml`).
+pub const QUE_MAU: [(&str, &str); 14] = [
+    ("cau_hon_phe_hap", "Hỏi cưới có thành không"),
+    ("lui_hon_ly", "Đã từ hôn, có nối lại được không"),
+    ("cau_tai_ich", "Cầu tài, được ngay trong ngày"),
+    ("cau_tai_tieu_suc", "Cầu tài, ứng vào ngày khác"),
+    ("doi_no_khon", "Hôm nay có người trả bạc không"),
+    ("buon_ban_hang_du", "Đi xa buôn bán"),
+    ("thi_hoi_hang", "Thi Hương"),
+    ("cong_danh_dong_nhan", "Có ra làm quan được không"),
+    ("thang_quan_lam", "Thăng chức, thăng ngay"),
+    ("thang_quan_su_hoan", "Thăng chức, đi rồi lại về"),
+    ("cha_o_xa_cau_hang", "Cha làm quan ở xa có yên không"),
+    ("cho_van_thu_bi", "Ngày nào nhận được giấy tờ"),
+    ("hoi_mua_mach", "Mưa lâu có hại lúa mạch không"),
+    ("hoi_mua_ky_te", "Ngày nào mưa"),
+];
+
 /// Mô tả của một môn trong `GET /api/mon` (hoặc `None`).
 pub(crate) fn tim_mon<'v>(mon: &'v [Value], key: &str) -> Option<&'v Value> {
     mon.iter().find(|m| s(m, "key") == key)
@@ -134,6 +162,41 @@ pub(crate) fn nut_dong_xu(h: &mut Html) {
     });
 }
 
+/// Chọn một quẻ trong sách để học cách đọc.
+fn quai_mau(h: &mut Html, bc: &BoiCanh<'_>) {
+    let action = bc.lien_ket("phan/que-mau");
+    h.the("details", &[("class", "bm-nc lh-chon")], |h| {
+        h.the_chu("summary", &[], "Học đọc qua 14 quẻ trong sách");
+        h.the(
+            "form",
+            &[
+                ("class", "bm"),
+                ("method", "post"),
+                ("action", &action),
+                ("data-phan", "que-mau"),
+                ("data-dich", "#ket-qua"),
+            ],
+            |h| {
+                h.the("label", &[("class", "bm-o")], |h| {
+                    h.the_chu("span", &[("class", "bm-nhan")], "Quẻ trong sách");
+                    h.the("select", &[("name", "mau")], |h| {
+                        for (ma, ten) in QUE_MAU {
+                            h.the_chu("option", &[("value", ma)], ten);
+                        }
+                    });
+                });
+                h.the("div", &[("class", "bm-nut")], |h| {
+                    h.the_chu(
+                        "button",
+                        &[("type", "submit"), ("class", "nut")],
+                        "Xem quẻ này",
+                    );
+                });
+            },
+        );
+    });
+}
+
 /// Thẻ Lục Nhâm.
 fn bang_luc_nham(h: &mut Html, bc: &BoiCanh<'_>) {
     h.the(
@@ -151,11 +214,31 @@ fn bang_luc_nham(h: &mut Html, bc: &BoiCanh<'_>) {
                     );
 }
 
-/// Nội dung `<main>`. `tab` là `mai-hoa`, `luc-hao` hoặc `luc-nham` (thẻ đang mở); `ket_qua` là đoạn HTML của một
+/// Thẻ Bấm nhanh (Tiểu Lục Nhâm).
+fn bang_bam_nhanh(h: &mut Html, bc: &BoiCanh<'_>) {
+    h.the(
+        "section",
+        &[
+            ("class", "wg hq-bang"),
+            ("data-bang", "bam-nhanh"),
+            ("aria-label", "Bấm nhanh"),
+        ],
+        |h| {
+            h.the_chu(
+                "p",
+                &[("class", "mu hq-dan")],
+                "Tiểu Lục Nhâm: đếm tháng, ngày, giờ trên sáu cung, hợp với việc nhỏ cần biết ngay. Theo sách Ngọc Hạp Ký.",
+            );
+            bieu_mau(h, bc, "bam-nhanh", "#ket-qua", &TRUONG_BAM_NHANH, None, |_| {});
+        },
+    );
+}
+
+/// Nội dung `<main>`. `tab` là `mai-hoa`, `luc-hao`, `luc-nham` hoặc `bam-nhanh` (thẻ đang mở); `ket_qua` là đoạn HTML của một
 /// lần gửi biểu mẫu không có JavaScript.
 pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qua: Option<&str>) {
     let tab = match tab {
-        "luc-hao" | "luc-nham" => tab,
+        "luc-hao" | "luc-nham" | "bam-nhanh" => tab,
         _ => "mai-hoa",
     };
     let mo_ta = loi_thuong("Mai Hoa Dịch Số").unwrap_or("Lập một quẻ cho việc đang hỏi.");
@@ -171,7 +254,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                 "div",
                 &[("class", "sub"), ("role", "group"), ("aria-label", "Cách hỏi"), ("data-tabs", "hq")],
                 |h| {
-                    for (ma, ten) in [("mai-hoa", "Mai Hoa"), ("luc-hao", "Lục Hào"), ("luc-nham", "Lục Nhâm")] {
+                    for (ma, ten) in [("mai-hoa", "Mai Hoa"), ("luc-hao", "Lục Hào"), ("luc-nham", "Lục Nhâm"), ("bam-nhanh", "Bấm nhanh")] {
                         h.the_chu(
                             "button",
                             &[
@@ -226,9 +309,11 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                                 tim_mon(mon, "luc-hao").and_then(|m| m.get("vi_du")),
                                 nut_dong_xu,
                             );
+                            quai_mau(h, bc);
                         },
                     );
                     bang_luc_nham(h, bc);
+                    bang_bam_nhanh(h, bc);
                 });
                 h.the(
                     "div",

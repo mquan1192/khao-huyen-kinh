@@ -56,7 +56,7 @@ luat:
     may: [am_dong, nhat_pha]
     cach_tinh: "Hào tĩnh bị ngày xung. Hào vượng hoặc tướng theo tháng thì thành ám động (coi như động ngầm); hào hưu tù thì là nhật phá."
     y: "Ám động là việc xảy ra mà mình chưa hay. Nguyên thần ám động thì mừng, kỵ thần ám động thì lo."
-    luu_y: "Khi đoán quẻ, chính 增刪卜易 không giữ chặt lệ này: trong 14 quẻ sách nói hào bị ngày xung mà động, có 5 quẻ hào ấy hưu tù theo tháng. Trang nên ghi hào bị ngày xung, nêu cả hai tên."
+    luu_y: "Khi đoán quẻ, chính 增刪卜易 không giữ chặt lệ này: trong 14 quẻ sách nói hào bị ngày xung mà động, có 5 quẻ hào ấy hưu tù theo tháng."
     nguon:
       - {trang: 增刪卜易/22, han_van: "靜爻旺相日辰沖之爲暗動，靜爻休囚日辰沖之爲破，暗動者有喜有忌。"}
       - {trang: 增刪卜易, han_van: "世臨午火﹐子日沖之﹐休囚爲日破﹐不爲暗動"}
@@ -107,7 +107,7 @@ luat:
     may: []
     cach_tinh: "Dần Tỵ Thân; Sửu Tuất Mùi; Tý Mão; Thìn, Ngọ, Dậu, Hợi tự hình."
     y: "Một mình tam hình ít nghiệm. Chỉ đáng lo khi dụng thần đã yếu lại bị hào khác khắc."
-    luu_y: "增刪卜易 nói cả đời chỉ nghiệm một quẻ. 卜筮正宗 còn nói lục hại thử không nghiệm nên không chép. Nên để ở dòng tham khảo."
+    luu_y: "增刪卜易 nói cả đời chỉ nghiệm một quẻ. 卜筮正宗 còn nói lục hại thử không nghiệm nên không chép."
     nguon:
       - {trang: 增刪卜易/21, han_van: "獨犯三刑得驗者少，占過數十年只驗得一卦。"}
       - {trang: "archive.org/6_20260507, tờ 53", han_van: "卦中三刑俱全不動用神不傷損有生扶從無有驗六害屢試無驗故不錄出"}
@@ -137,7 +137,7 @@ luat:
     may: []
     cach_tinh: "Phép cũ: bỏ hào yếu lấy hào vượng, bỏ hào tĩnh lấy hào động, bỏ hào bị phá, bị không, bị khắc."
     y: "Hai sách thử lại thì thấy ngày ứng thường rơi vào hào đang không vong hoặc nguyệt phá. 卜筮正宗 còn ưu tiên hào trì Thế và hào được ngày tháng."
-    luu_y: "Hai lời ngược nhau về hào không, hào phá. Trang nên nêu cả hai, để người xem tự chọn."
+    luu_y: "Hai lời ngược nhau về hào không, hào phá."
     nguon:
       - {trang: 增刪卜易, han_van: "捨其休囚﹐用其旺相﹐捨其靜爻﹐而用動爻﹐捨其月破﹐而用不破﹐捨其旬空﹐用其不空﹐捨其被傷﹐用其不傷。此古法也。"}
       - {trang: 增刪卜易, han_van: "得其驗者﹐應乎旬空月破﹐捨其不空﹐而用旬空﹐捨其不破﹐而用月破。"}
@@ -148,7 +148,7 @@ luat:
     may: []
     cach_tinh: "Xét hào dụng thần: tĩnh thì ngày cùng chi hoặc ngày xung; động thì ngày cùng chi hoặc ngày hợp; quá vượng thì ngày mộ hoặc xung; yếu thì lúc được sinh, được vượng; bị hợp thì ngày xung mở; nguyệt phá thì lúc hết phá hoặc được hợp; tuần không thì lúc ra khỏi tuần hoặc bị xung; hóa tiến thì ngày cùng chi hoặc hợp; hóa thoái thì ngày cùng chi hoặc xung."
     y: "Việc gần tính theo ngày giờ, việc xa tính theo năm tháng."
-    luu_y: "Một hào thường ra hai, ba ngày có thể. Trang nên liệt kê các ngày kèm lý do, không chốt một ngày."
+    luu_y: "Một hào thường ra hai, ba ngày có thể. Vì vậy chỉ liệt kê các ngày kèm lý do, không chốt một ngày."
     nguon:
       - {trang: 增刪卜易/26又3, han_van: "靜而逢值逢沖：如主事爻臨子水不動，後逢子日午日而應之"}
       - {trang: 增刪卜易/26又3, han_van: "動而逢合逢值：如主事爻臨子水發動，後遇丑日子日而應之"}

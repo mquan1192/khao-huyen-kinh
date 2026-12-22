@@ -7,6 +7,8 @@ use serde_json::Value;
 const PHONG_THUY: &str = include_str!("../du_lieu/phong_thuy.json");
 const VAN_KHAN: &str = include_str!("../du_lieu/van_khan.json");
 const LUC_NHAM: &str = include_str!("../du_lieu/luc_nham.json");
+const TAP_CHIEM: &str = include_str!("../du_lieu/tap_chiem.json");
+const LUC_HAO: &str = include_str!("../du_lieu/luc_hao.json");
 const THE_CO_THU: &str = include_str!("../du_lieu/the_co_thu.json");
 
 fn doc(o: &'static OnceLock<Value>, s: &'static str) -> &'static Value {
@@ -31,6 +33,18 @@ pub(crate) fn van_khan() -> &'static Value {
 pub fn luc_nham() -> &'static Value {
     static O: OnceLock<Value> = OnceLock::new();
     doc(&O, LUC_NHAM)
+}
+
+/// `giai_mong`, `diem_theo_gio`, `tieu_luc_nham` của `knowledge/tap_chiem/`.
+pub(crate) fn tap_chiem() -> &'static Value {
+    static O: OnceLock<Value> = OnceLock::new();
+    doc(&O, TAP_CHIEM)
+}
+
+/// `quy_tac` (15 luật) và `que_mau` (14 quẻ có kết quả) của `knowledge/luc_hao/`.
+pub fn luc_hao() -> &'static Value {
+    static O: OnceLock<Value> = OnceLock::new();
+    doc(&O, LUC_HAO)
 }
 
 /// `doc` (`knowledge/cards.yaml`) và `works` (mã sách của `sources/works.yaml`).

@@ -546,3 +546,20 @@ async fn loi_phep_tinh_tra_422() {
     assert_eq!(ma, 422);
     assert!(html.contains("data-o=\"tlb\"") && html.contains("class=\"loi\""));
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn cua_phong_bep() {
+    let port = mo();
+    let o = [
+        ("b_cua", "乾"),
+        ("b_chu", "坤"),
+        ("b_bep", "艮"),
+        ("b_menh", "坎"),
+    ];
+    let html = doan(port, "phong-thuy-bep", &o).await;
+    for x in ["Sách khen cách này", "Người chủ mệnh Khảm", "Bàn thờ đặt ở"] {
+        assert!(html.contains(x), "thiếu {x}: {html}");
+    }
+    let html = doan(port, "phong-thuy-bep", &[]).await;
+    assert!(html.contains("Chọn cửa chính và phòng chính"));
+}

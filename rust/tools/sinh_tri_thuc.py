@@ -10,6 +10,9 @@ Nội dung giữ nguyên như `yaml.safe_load` của bản Python đọc đượ
 - van_khan.json: nguon, hanh_khien, và "bai" là danh sách các lễ theo thứ tự tên tệp (như `load_bai`).
 - luc_nham.json: thien_tuong, nguyet_tuong, khoa_the, cach_doc của knowledge/luc_nham/ (bộ mẫu và lá số trong
   sách chỉ để kiểm, không nhúng).
+- tap_chiem.json: giai_mong, diem_theo_gio, tieu_luc_nham của knowledge/tap_chiem/.
+- luc_hao.json: quy_tac, que_mau của knowledge/luc_hao/; luc_hao_kiem.json: bang_64_que và que_sach.json, chỉ
+  dùng trong test của khk-dich.
 - the_co_thu.json: "doc" là knowledge/cards.yaml, "works" là các mã sách trong sources/works.yaml.
 """
 from __future__ import annotations
@@ -36,9 +39,16 @@ def noi_dung() -> dict[str, object]:
           "bai": [_doc(p) for p in sorted((vk_dir / "bai").glob("*.yaml"))]}
     ln = {ten: _doc(REPO / f"knowledge/luc_nham/{ten}.yaml")
           for ten in ("thien_tuong", "nguyet_tuong", "khoa_the", "cach_doc")}
+    tc = {ten: _doc(REPO / f"knowledge/tap_chiem/{ten}.yaml")
+          for ten in ("giai_mong", "diem_theo_gio", "tieu_luc_nham")}
+    lh_dir = REPO / "knowledge/luc_hao"
+    lh = {ten: _doc(lh_dir / f"{ten}.yaml") for ten in ("quy_tac", "que_mau")}
+    lh_kiem = {"bang_64_que": _doc(lh_dir / "bang_64_que.yaml"),
+               "que_sach": json.loads((lh_dir / "que_sach.json").read_text(encoding="utf-8"))}
     works = [w["id"] for w in _doc(REPO / "sources/works.yaml")["works"]]
     the = {"doc": _doc(REPO / "knowledge/cards.yaml"), "works": works}
-    return {"phong_thuy.json": pt, "van_khan.json": vk, "luc_nham.json": ln, "the_co_thu.json": the}
+    return {"phong_thuy.json": pt, "van_khan.json": vk, "luc_nham.json": ln, "tap_chiem.json": tc,
+            "luc_hao.json": lh, "luc_hao_kiem.json": lh_kiem, "the_co_thu.json": the}
 
 
 def _json(v: object) -> str:

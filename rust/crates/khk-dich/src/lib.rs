@@ -8,6 +8,7 @@
 //! - Tên quẻ lấy từ bảng sinh sẵn [`ten_que`], không đọc lại bảng Wikisource lúc chạy.
 //! - Vạch quẻ luôn từ dưới lên (hào 1 = hào sơ). 1 = dương, 0 = âm.
 
+pub mod luc_hao_sau;
 mod ten_que;
 
 use serde_json::{Map, Value, json};

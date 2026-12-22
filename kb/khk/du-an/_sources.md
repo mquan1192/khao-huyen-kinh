@@ -7,7 +7,7 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | Path | Size | Dấu | Knowledge files | State |
 |---|---|---|---|---|
 | `CLAUDE.md` | 3298 | `24d8acb91cf9` | `modules/tai-lieu.md` | current |
-| `README.md` | 18063 | `483c92b7ad45` | `modules/tai-lieu.md` | current |
+| `README.md` | 18404 | `c0651d00f059` | `modules/tai-lieu.md` | current |
 | `docs/DOI_CHIEU_SACH.md` | 131942 | `a24ecca1226b` | `modules/doi-chieu-sach.md`, `modules/tai-lieu.md` | current |
 | `docs/KIEM_CHUNG.md` | 32797 | `37bb4d645a0a` | `modules/tai-lieu.md` | current |
 | `docs/TRANG_THAI.md` | 114425 | `94c0e63e42c3` | `modules/tai-lieu.md` | current |
@@ -22,7 +22,7 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md` | 7366 | `43bdad02c674` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/FABLE_KET_QUA_THANH_MON_THUY_PHAP.md` | 18371 | `75941fcdac72` | `modules/tai-lieu.md` | current |
 | `docs/doi_chieu/HUYEN_KHONG_THANH_MON_THUY_PHAP.md` | 23161 | `062dee17377a` | `modules/tai-lieu.md` | current |
-| `docs/rust/GIAO_DIEN.md` | 29030 | `7a6ac21a8467` | `modules/tai-lieu.md` | current |
+| `docs/rust/GIAO_DIEN.md` | 31304 | `f2ea43923ed5` | `modules/tai-lieu.md` | current |
 | `docs/rust/KE_HOACH.md` | 10081 | `fc6a2a8697f0` | `modules/tai-lieu.md` | current |
 | `docs/rust/KHAC_BIET.md` | 10985 | `82dee3a38fa1` | `modules/tai-lieu.md` | current |
 | `docs/rust/PHAT_HANH.md` | 15893 | `611e7c4f17dd` | `modules/tai-lieu.md` | current |
@@ -164,14 +164,14 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/anh/yinyang.svg` | 5535 | `eb37cbfec577` | `modules/web-api.md` | current |
 | `web/giao-dien/boot.js` | 4502 | `317c44758808` | `modules/web-api.md` | current |
 | `web/giao-dien/chon-ngay.js` | 10731 | `3475b8fac1f6` | `modules/web-api.md` | current |
-| `web/giao-dien/core.js` | 10607 | `a3f713298091` | `modules/web-api.md` | current |
+| `web/giao-dien/core.js` | 10882 | `e860d62e34bb` | `modules/web-api.md` | current |
 | `web/giao-dien/css/hop-nhac.css` | 6667 | `b730d4053467` | `modules/web-api.md` | current |
 | `web/giao-dien/css/la-so.css` | 23381 | `3192ff8bb0fd` | `modules/web-api.md` | current |
 | `web/giao-dien/css/lich.css` | 18184 | `72bc54ee853d` | `modules/web-api.md` | current |
 | `web/giao-dien/css/man.css` | 637 | `69e7b8e94e61` | `modules/web-api.md` | current |
 | `web/giao-dien/css/nen.css` | 17096 | `c43c40bd842e` | `modules/web-api.md` | current |
-| `web/giao-dien/css/phong-thuy.css` | 27937 | `a0b66b642e29` | `modules/web-api.md` | current |
-| `web/giao-dien/css/tra-cuu.css` | 12871 | `406afd430263` | `modules/web-api.md` | current |
+| `web/giao-dien/css/phong-thuy.css` | 28355 | `9e75ceafc987` | `modules/web-api.md` | current |
+| `web/giao-dien/css/tra-cuu.css` | 17693 | `dbdbe850b046` | `modules/web-api.md` | current |
 | `web/giao-dien/css/trang-chu.css` | 18983 | `73fcff364262` | `modules/web-api.md` | current |
 | `web/giao-dien/css/tu-dien.css` | 3376 | `d51913b5d39d` | `modules/web-api.md` | current |
 | `web/giao-dien/css/van-khan.css` | 6459 | `43a9149b6d1a` | `modules/web-api.md` | current |
@@ -187,9 +187,9 @@ Tổng 297 file nguồn. Dấu = 12 ký tự đầu sha256 (dòng mới chuẩn 
 | `web/giao-dien/lg.js` | 6130 | `4e60c187f41b` | `modules/web-api.md` | current |
 | `web/giao-dien/lich.js` | 1820 | `d2071e6692d4` | `modules/web-api.md` | current |
 | `web/giao-dien/logo.svg` | 2906 | `8bbc22b2074b` | `modules/web-api.md` | current |
-| `web/giao-dien/phong-thuy.js` | 21362 | `197b5d42d9e4` | `modules/web-api.md` | current |
+| `web/giao-dien/phong-thuy.js` | 21836 | `350f6b342a69` | `modules/web-api.md` | current |
 | `web/giao-dien/sky.js` | 5250 | `7b8d4915151f` | `modules/web-api.md` | current |
-| `web/giao-dien/tra-cuu.js` | 8876 | `af2429304cc3` | `modules/web-api.md` | current |
+| `web/giao-dien/tra-cuu.js` | 9306 | `d60c07c7b63f` | `modules/web-api.md` | current |
 | `web/giao-dien/trang-chu.js` | 2598 | `f1d3dd943d74` | `modules/web-api.md` | current |
 | `web/giao-dien/tu-dien.js` | 6544 | `90b3bd728ba3` | `modules/web-api.md` | current |
 | `web/giao-dien/van-khan.js` | 5740 | `f8404d7efbc2` | `modules/web-api.md` | current |

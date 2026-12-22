@@ -291,7 +291,7 @@ fn kin_vi(han_kin: &str) -> &str {
 }
 
 /// Một dòng hào của bảng Lục Hào.
-fn hao_dong(h: &mut Html, l: &Value, dung: &[i64]) {
+fn hao_dong(h: &mut Html, l: &Value, dung: &[i64], them: &[Value]) {
     let la_dong = l.get("moving") == Some(&Value::Bool(true));
     let la_lien = l.get("yang") == Some(&Value::Bool(true));
     let so = n(l, "line");
@@ -341,6 +341,7 @@ fn hao_dong(h: &mut Html, l: &Value, dung: &[i64]) {
             if l["time"].get("xunkong") == Some(&Value::Bool(true)) {
                 ghi.push("tuần không".to_owned());
             }
+            ghi.extend(them.iter().filter_map(Value::as_str).map(str::to_owned));
             if co_dung {
                 ghi.push("dụng thần".to_owned());
             }
@@ -369,10 +370,125 @@ fn hao_dong(h: &mut Html, l: &Value, dung: &[i64]) {
     });
 }
 
+/// Phần xét sâu và quẻ trong sách đi kèm kết quả Lục Hào.
+#[derive(Debug, Clone, Copy)]
+pub struct LucHaoSau<'a> {
+    /// `hao`, `than_an`, `luat`, `ung_ky`; `null` khi không xét được.
+    pub xet: &'a Value,
+    /// `hoi`, `y`, `ket_qua`, `nguon` khi đây là quẻ chép từ sách.
+    pub mau: Option<&'a Value>,
+}
+
+/// "Lời sách" gập sẵn: các câu nguyên văn và chỗ trích.
+fn trich_sach(h: &mut Html, x: &Value) {
+    let ds = mang(x, "nguon");
+    if ds.is_empty() {
+        return;
+    }
+    h.the("details", &[("class", "hd-loi")], |h| {
+        h.the_chu("summary", &[], "Lời sách");
+        for c in ds {
+            h.the("blockquote", &[("class", "hd-trich")], |h| {
+                h.the_chu("span", &[("lang", "zh-Hant")], s(c, "han_van"));
+                h.the_chu("small", &[], s(c, "trang"));
+            });
+        }
+    });
+}
+
+/// Các luật gặp trong quẻ, mỗi luật kèm chỗ xảy ra.
+fn dau_hieu(h: &mut Html, ds: &[Value]) {
+    if ds.is_empty() {
+        return;
+    }
+    h.the("section", &[("class", "wg lh-sau")], |h| {
+        h.the_chu("h3", &[], "Dấu hiệu trong quẻ");
+        h.the("ul", &[], |h| {
+            for l in ds {
+                h.the("li", &[], |h| {
+                    h.the("p", &[("class", "lh-sau-d")], |h| {
+                        h.the_chu("b", &[], s(l, "ten"));
+                        h.chu(" ");
+                        han(h, s(l, "han"));
+                        h.the_chu("small", &[], s(l, "cho"));
+                    });
+                    h.the_chu("p", &[], s(l, "y"));
+                    if !s(l, "luu_y").is_empty() {
+                        h.the_chu("p", &[("class", "mu")], s(l, "luu_y"));
+                    }
+                    trich_sach(h, l);
+                });
+            }
+        });
+        h.the_chu(
+            "p",
+            &[("class", "mu")],
+            "Trang chỉ ghi điều sách nói về từng dấu hiệu, không kết luận việc thành hay hỏng.",
+        );
+    });
+}
+
+/// Các ngày có thể ứng của hào dụng thần.
+fn ung_ky(h: &mut Html, u: &Value) {
+    if !u.is_object() {
+        return;
+    }
+    let l = &u["luat"];
+    h.the("section", &[("class", "wg lh-sau")], |h| {
+        h.the("h3", &[], |h| {
+            h.chu(s(l, "ten"));
+            h.chu(" ");
+            han(h, s(l, "han"));
+        });
+        for x in mang(u, "hao") {
+            h.the_chu("p", &[("class", "lh-uk-t")], s(x, "ten"));
+            h.the("ul", &[("class", "lh-uk")], |h| {
+                for d in mang(x, "ngay") {
+                    h.the("li", &[], |h| {
+                        h.the("b", &[], |h| {
+                            h.chu(&format!("Ngày {} ", s(d, "chi")));
+                            han(h, s(d, "han"));
+                        });
+                        h.the_chu(
+                            "small",
+                            &[],
+                            &format!("{}: {}", s(d, "quan_he"), s(d, "ly_do")),
+                        );
+                    });
+                }
+            });
+        }
+        h.the_chu(
+            "p",
+            &[("class", "mu")],
+            &format!("{} {}", s(l, "y"), s(l, "luu_y")),
+        );
+        trich_sach(h, l);
+    });
+}
+
+/// Lời đoán và kết quả của một quẻ chép từ sách.
+fn quai_sach(h: &mut Html, m: &Value) {
+    h.the("section", &[("class", "wg lh-sau lh-mau")], |h| {
+        h.the_chu("h3", &[], "Sách đọc quẻ này");
+        h.the_chu("p", &[], s(m, "y"));
+        h.the("p", &[], |h| {
+            h.the_chu("b", &[], "Kết quả sách ghi: ");
+            h.chu(s(m, "ket_qua"));
+        });
+        trich_sach(h, m);
+        h.the_chu(
+            "p",
+            &[("class", "mu")],
+            "Lời đoán của người xưa, trang chép lại để học cách đọc, không xác nhận.",
+        );
+    });
+}
+
 /// Kết quả Lục Hào.
 #[expect(clippy::too_many_lines, reason = "một trang kết quả dựng tuần tự")]
 #[expect(clippy::many_single_char_names, reason = "tên ngắn theo khóa JSON")]
-pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
+pub fn luc_hao(r: &Value, sau: &LucHaoSau<'_>, ban_chu_dung: &str) -> String {
     let (main, changed, t) = (&r["main"], &r["changed"], &r["time"]);
     let dong: Vec<i64> = mang(r, "moving_lines")
         .iter()
@@ -409,6 +525,9 @@ pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
                 }
             });
             h.the("p", &[("class", "wg kq-tt")], |h| {
+                if let Some(m) = sau.mau {
+                    h.the_chu("b", &[], &format!("{}. ", s(m, "hoi")));
+                }
                 h.chu(&format!(
                     "Cung {}, {}. ",
                     s(main, "palace_vi"),
@@ -416,7 +535,15 @@ pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
                 ));
                 thuat_ngu(h, "Nguyệt kiến", "Nguyệt kiến");
                 h.chu(" ");
-                han(h, s(t, "month_ganzhi"));
+                let thang = s(t, "month_ganzhi");
+                han(
+                    h,
+                    if thang.is_empty() {
+                        s(t, "month_branch")
+                    } else {
+                        thang
+                    },
+                );
                 h.chu(", ");
                 thuat_ngu(h, "Nhật thần", "nhật thần");
                 h.chu(" ");
@@ -440,7 +567,9 @@ pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
                         }
                     });
                     for l in mang(main, "lines").iter().rev() {
-                        hao_dong(h, l, &ds_dung);
+                        let i = usize::try_from(n(l, "line") - 1).unwrap_or(usize::MAX);
+                        let them = mang(sau.xet, "hao").get(i).and_then(Value::as_array);
+                        hao_dong(h, l, &ds_dung, them.map_or(&[], Vec::as_slice));
                     }
                 });
                 h.the("p", &[("class", "lh-chu mu")], |h| {
@@ -485,19 +614,34 @@ pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
                 let q = &r["quai_than"];
                 if !s(q, "branch_vi").is_empty() {
                     let vt: Vec<i64> = mang(q, "lines").iter().filter_map(Value::as_i64).collect();
+                    let an: Vec<i64> = mang(sau.xet, "than_an")
+                        .iter()
+                        .filter_map(Value::as_i64)
+                        .collect();
+                    let cho = if !vt.is_empty() {
+                        format!("ở hào {}", noi_chuoi_so(&vt))
+                    } else if !an.is_empty() {
+                        format!("ẩn dưới hào {}", noi_chuoi_so(&an))
+                    } else {
+                        "không có trong quẻ".to_owned()
+                    };
                     hang(
                         h,
                         "",
                         chu("Quái thân".to_owned()),
                         chu(format!(
-                            "{}, ở hào {}. {}",
+                            "{}, {cho}. {}",
                             s(q, "branch_vi"),
-                            noi_chuoi_so(&vt),
                             s(&q["variant"], "vi")
                         )),
                     );
                 }
             });
+            if let Some(m) = sau.mau {
+                quai_sach(h, m);
+            }
+            dau_hieu(h, mang(sau.xet, "luat"));
+            ung_ky(h, &sau.xet["ung_ky"]);
             h.the("details", &[("class", "wg hd")], |h| {
                 h.the("summary", &[], |h| {
                     h.the_chu("span", &[("class", "hd-q"), ("aria-hidden", "true")], "?");
@@ -511,7 +655,6 @@ pub fn luc_hao(r: &Value, ban_chu_dung: &str, dau_vao: &str) -> String {
             });
             ban_chu(h, ban_chu_dung, true);
             canh_bao(h, r);
-            let _ = dau_vao;
         },
     );
     h.xong()
@@ -523,7 +666,7 @@ fn noi_chuoi_so(v: &[i64]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{luc_hao, mai_hoa};
+    use super::{LucHaoSau, luc_hao, mai_hoa};
     use serde_json::json;
 
     fn mau_mai_hoa(ten: &str) -> serde_json::Value {
@@ -569,7 +712,35 @@ mod tests {
         let r = json!({"main": q, "changed": q, "moving_lines": [3],
             "time": {"month_ganzhi": "己亥", "day_ganzhi": "庚子", "xunkong_vi": ["Thìn", "Tỵ"]},
             "useful": {"kin": "妻財", "lines": [4]}, "quai_than": {"branch_vi": "Tuất", "lines": [6], "variant": {"vi": "ghi chú"}}});
-        let s = luc_hao(&r, "bản chữ", "{}");
+        let nguon = json!([{"han_van": "動", "trang": "Tăng San <i>"}]);
+        let xet = json!({
+            "hao": [[], [], ["tiến thần"], [], [], []], "than_an": [],
+            "luat": [{"ten": "Tiến thần", "han": "進神", "cho": "hào 3", "y": "Ý <b>", "luu_y": "", "nguon": nguon}],
+            "ung_ky": {"luat": {"ten": "Ứng kỳ", "han": "應期", "y": "y", "luu_y": "l", "nguon": nguon},
+                "hao": [{"ten": "Hào 4", "ngay": [{"chi": "Mão", "han": "卯", "quan_he": "cùng chi với hào", "ly_do": "hào tĩnh"}]}]}
+        });
+        let mau = json!({"hoi": "Cầu tài", "y": "đọc", "ket_qua": "được", "nguon": nguon});
+        let s = luc_hao(
+            &r,
+            &LucHaoSau {
+                xet: &xet,
+                mau: Some(&mau),
+            },
+            "bản chữ",
+        );
+        assert!(s.contains("[lâm nguyệt kiến, tiến thần]"));
+        assert!(s.contains("Ý &lt;b&gt;") && s.contains("Tăng San &lt;i&gt;"));
+        assert!(s.contains("Ngày Mão") && s.contains("Kết quả sách ghi"));
+        // Thiếu phần xét sâu vẫn dựng được bảng cũ.
+        let cu = luc_hao(
+            &r,
+            &LucHaoSau {
+                xet: &serde_json::Value::Null,
+                mau: None,
+            },
+            "",
+        );
+        assert!(!cu.contains("Dấu hiệu trong quẻ") && !cu.contains("Sách đọc quẻ này"));
         assert_eq!(s.matches("<li class=\"lh-h").count(), 6);
         assert!(s.contains("Hào 6") && s.contains("Hào 1"));
         assert!(s.contains("Quan Quỷ &lt;b&gt;"));
