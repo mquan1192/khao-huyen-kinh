@@ -153,3 +153,19 @@ Chạy trong container, toolchain 1.100.1, musl 1.2.4:
 Nhận xét: musl libm không làm đổi chữ số nào trong kết quả của bộ ca mẫu hiện có.
 
 Chưa kiểm: lần chạy thật trên GitHub Actions, bước `publish` với R2 thật, và mẫu systemd trên máy chủ thật.
+
+## 9. Bản Python cất trên R2
+
+Trước khi gỡ bản Python khỏi repo, cả repo ở commit cuối còn bản Python được đóng thành một gói và cất ở `qplat-releases/khk/luu-tru/` (`.github/workflows/luu-tru.yml`, `release/archive-repo.sh`). Lịch sử git không bị viết lại, nên commit đó cũng vẫn lấy được từ git.
+
+Đẩy gói lên: tạo tag `vX.Y.Z-python` trên commit đó của `main` rồi đẩy tag. Workflow `release.yml` bỏ qua các tag dạng này; kênh `channels/khk.json` và các bản `khk/vX.Y.Z/` không bị động tới.
+
+| Tệp | Nội dung |
+|---|---|
+| `khk-python-<12 ký tự đầu của commit>.tar.gz` | Mọi tệp của commit, một thư mục gốc cùng tên |
+| `….tar.gz.sha256` | Mã băm |
+| `….tar.gz.minisig` | Chữ ký bằng khóa phát hành; lời chú tin cậy ghi commit, tên tệp và mã băm |
+
+- Workflow giải nén lại gói vừa đóng và để git so từng tệp với commit, rồi mới ký và đẩy. Tệp đã có trên R2 không bao giờ bị ghi đè, và `prune-r2.sh` không dọn thư mục này.
+- Kiểm gói sau khi tải ba tệp về một thư mục: `release/archive-repo.sh verify <tên không có .tar.gz> <thư mục> release/minisign.pub`.
+- Chạy lại bản Python từ gói: giải nén, cài `pyyaml`, `python3 -B web/server.py`.

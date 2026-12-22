@@ -1,5 +1,5 @@
-# lib.sh: helpers shared by publish.sh and prune-r2.sh. POSIX sh; sourced,
-# never run. See docs/rust/PHAT_HANH.md.
+# lib.sh: helpers shared by publish.sh, prune-r2.sh and archive-repo.sh.
+# POSIX sh; sourced, never run. See docs/rust/PHAT_HANH.md.
 #
 # Storage is chosen by KHK_STORE:
 #   s3        the R2 bucket through the S3 API (aws CLI). Needs R2_ACCOUNT_ID,
@@ -179,6 +179,30 @@ store_delete() {
       rm -f -- "$STORE_DIR/$1" || return 1
       rmdir "$(dirname "$STORE_DIR/$1")" 2>/dev/null || true ;; # the version folder, once empty
   esac
+}
+
+# put_checked KEY FILE once|replace: upload, then read back and compare.
+put_checked() {
+  _want=$(sha256_of "$2")
+  if dry_run; then
+    say "would put $(store_name "$1") ($(size_of "$2") bytes, sha256 $_want)"
+    return 0
+  fi
+  if [ "$3" = once ]; then
+    _rc=0; store_put_new "$1" "$2" || _rc=$?
+    case $_rc in
+      0) ;;
+      3) say "exists  $1; comparing" ;;
+      *) fail "upload failed: $1" ;;
+    esac
+  else
+    store_put "$1" "$2" || fail "upload failed: $1"
+  fi
+  _back=$(mktemp)
+  store_get "$1" "$_back" || fail "read-back failed: $1"
+  _got=$(sha256_of "$_back"); rm -f "$_back"
+  [ "$_got" = "$_want" ] || fail "$1 in the bucket differs from this build (sha256 $_got, expected $_want); a published file is never replaced"
+  say "put     $(store_name "$1") (sha256 $_want, read back)"
 }
 
 # ---- channel -------------------------------------------------------------
