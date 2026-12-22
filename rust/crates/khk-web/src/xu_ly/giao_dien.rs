@@ -1,7 +1,7 @@
 //! Giao diện mới (`KHK_GIAO_DIEN=moi`): trang dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở
 //! `/a/*`, đoạn HTML ở `POST /phan/<ten>`.
 //!
-//! - `GET /` và mười một trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
+//! - `GET /` và mười hai trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
 //!   `Cache-Control: no-cache`. Thẻ Hôm nay của Trang chủ tính như `GET /api/hom-nay` và `GET /api/lich-ngay`.
 //! - `GET /a/<tên băm>`: tài sản nén sẵn (xem [`crate::tai_san`]).
 //! - `POST /phan/<ten>`: thân `application/x-www-form-urlencoded`; đi qua cùng các lớp phòng vệ với
@@ -93,6 +93,11 @@ const PHAN: &[Phan] = &[
         ten: "phong-thuy-thuoc",
         man: Man::PhongThuy,
         tinh: |f, bc, ngay| Ok(phong_thuy::tinh_thuoc(f, bc, ngay)),
+    },
+    Phan {
+        ten: "phong-thuy-bep",
+        man: Man::PhongThuy,
+        tinh: |f, bc, ngay| Ok(phong_thuy::tinh_bep(f, bc, ngay)),
     },
 ];
 

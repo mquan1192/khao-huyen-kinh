@@ -424,6 +424,7 @@ dependencies = [
  "flate2",
  "khk-bat-tu",
  "khk-cli",
+ "khk-dich",
  "khk-giao-dien",
  "khk-lich",
  "khk-ngon-ngu",

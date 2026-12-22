@@ -160,19 +160,23 @@
   // ---- Biểu mẫu gửi đoạn: form[data-phan] POST tới /phan/<tên>, nhận đoạn HTML rồi chèn vào chỗ kết quả.
   //      Không có JS thì biểu mẫu POST thẳng và máy chủ trả cả trang. Dữ liệu nằm trong thân yêu cầu, không trong URL.
   //      Trình đọc màn hình đọc dòng trạng thái #qm-tt ("Đã có kết quả" hoặc lời báo lỗi), không đọc cả phần kết quả.
-  let lastForm = null;
+  let lastForm = null, lastNut = null;
   const tt = $("#qm-tt");
   const baoTT = (t) => { if (tt) { tt.textContent = ""; setTimeout(() => { tt.textContent = t; }, 50); } };
-  async function sendForm(form) {
+  async function sendForm(form, nut) {
     lastForm = form;
+    lastNut = nut;
     const dest = $(form.dataset.dich || "#ket-qua") || form;
     const headers = { "Content-Type": "application/x-www-form-urlencoded", "X-KHK-Phan": "1" };
     const ma = QM.ma();
     if (ma) headers.Authorization = "Bearer " + ma;
+    // Nút gửi có tên (mỗi lựa chọn một nút) thì gửi kèm giá trị, như trình duyệt làm khi không có JS.
+    const than = new URLSearchParams(new FormData(form));
+    if (nut && nut.name) than.append(nut.name, nut.value);
     dest.setAttribute("aria-busy", "true");
     form.classList.add("dang-gui");
     try {
-      const res = await fetch(form.action, { method: "POST", headers, body: new URLSearchParams(new FormData(form)), credentials: "same-origin" });
+      const res = await fetch(form.action, { method: "POST", headers, body: than, credentials: "same-origin" });
       if (!(res.headers.get("content-type") || "").startsWith("text/html")) throw new Error("không phải đoạn HTML");
       const html = await res.text();
       const tpl = document.createElement("template");
@@ -198,10 +202,10 @@
       if (v) store.set("qm-ma", String(v).trim());
       // Không có biểu mẫu nào vừa gửi bằng fetch (trang mở từ một lần gửi không JS): để biểu mẫu mã
       // POST thẳng, nó mang sẵn các ô đã nhập.
-      if (lastForm) { e.preventDefault(); sendForm(lastForm); }
+      if (lastForm) { e.preventDefault(); sendForm(lastForm, lastNut); }
       return;
     }
-    if (f.matches("form[data-phan]")) { e.preventDefault(); sendForm(f); }
+    if (f.matches("form[data-phan]")) { e.preventDefault(); sendForm(f, e.submitter); }
   });
 
   // ---- Hôm nay: hết canh giờ thì tải lại trang (chỉ khi trang đang được xem). Máy chủ ghi số giây còn lại

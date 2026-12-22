@@ -14,10 +14,11 @@ mod du_lieu;
 pub mod nhac_ngay;
 pub mod phong_thuy;
 mod py;
+pub mod tap_chiem;
 pub mod the_co_thu;
 pub mod van_khan;
 
-pub use du_lieu::luc_nham;
+pub use du_lieu::{luc_hao, luc_nham};
 
 use std::fmt;
 

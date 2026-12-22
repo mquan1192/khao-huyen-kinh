@@ -1,4 +1,4 @@
-//! Bốn trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Công cụ khác, Về `QMystic`.
+//! Năm trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Công cụ khác, Về `QMystic`.
 //!
 //! - `GET` dựng trang (không có dữ liệu cá nhân): Từ điển và Về `QMystic` tĩnh; Hỏi một việc và Công cụ
 //!   khác dựng biểu mẫu từ bảng môn của `GET /api/mon`.
@@ -8,18 +8,24 @@
 
 use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
 use khk_giao_dien::cong_cu::{self, DauVao};
-use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tu_dien, ve};
-use khk_lich::LateZiRule;
+use khk_giao_dien::mong_diem::{self, DiemMong, MucMong};
+use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tieu_luc_nham, tu_dien, ve};
 use khk_lich::thoi_gian::{Moc, Ngay};
+use khk_lich::{LateZiRule, am_lich};
 use khk_tam_thuc::luc_nham::Buoi;
+use khk_tam_thuc::luc_nham_hoan_canh::GioiTinh;
+use khk_tri_thuc::tap_chiem;
 use serde_json::{Map, Value};
 
 use super::{BieuMau, Doan, Phan, YeuCau};
 use crate::api::{self, ApiError, Loi};
+use crate::ghep::luc_hao;
 use crate::ghep::luc_nham::{self, CauHoi, NOI};
 
 /// Độ dài tối đa của việc đang hỏi (ký tự).
 const VIEC_TOI_DA: usize = 200;
+/// Độ dài tối đa của thứ tìm trong sách giải mộng (ký tự).
+const MONG_TOI_DA: usize = 60;
 
 /// Các đoạn của bốn trang tra cứu.
 pub(super) const PHAN_TRA_CUU: &[Phan] = &[
@@ -34,9 +40,29 @@ pub(super) const PHAN_TRA_CUU: &[Phan] = &[
         tinh: |f, bc, n| phan_luc_hao(f, bc, n).map(Doan::ok),
     },
     Phan {
+        ten: "que-mau",
+        man: Man::Hoi,
+        tinh: |f, _, _| phan_que_mau(f).map(Doan::ok),
+    },
+    Phan {
         ten: "luc-nham",
         man: Man::Hoi,
         tinh: |f, bc, n| phan_luc_nham(f, bc, n).map(Doan::ok),
+    },
+    Phan {
+        ten: "bam-nhanh",
+        man: Man::Hoi,
+        tinh: |f, _, _| phan_bam_nhanh(f).map(Doan::ok),
+    },
+    Phan {
+        ten: "giai-mong",
+        man: Man::MongDiem,
+        tinh: |f, _, _| phan_giai_mong(f).map(Doan::ok),
+    },
+    Phan {
+        ten: "diem-la",
+        man: Man::MongDiem,
+        tinh: |f, _, _| phan_diem_la(f).map(Doan::ok),
     },
     Phan {
         ten: "tam-thuc",
@@ -175,8 +201,29 @@ fn phan_luc_hao(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
     let chu = chay("luc-hao", &dau_vao, "text")?;
     Ok(que::luc_hao(
         &r,
+        &que::LucHaoSau {
+            xet: &luc_hao::sau(&r),
+            mau: None,
+        },
         chu.get("text").and_then(Value::as_str).unwrap_or_default(),
-        &dau_vao.to_string(),
+    ))
+}
+
+/// Một quẻ trong sách: an bằng cùng phép tính, kèm lời đoán và kết quả sách ghi.
+fn phan_que_mau(f: &BieuMau) -> Result<String, Loi> {
+    let m = luc_hao::mau(o(f, "mau")).ok_or_else(|| sai("Chọn một quẻ trong danh sách"))?;
+    let dau_vao = luc_hao::dau_vao_mau(m).ok_or(Loi::NoiBo("que_mau"))?;
+    let mut r = chay("luc-hao", &dau_vao, "json")?;
+    // Ghi chú nguồn viết cho người tự gieo ("người gieo tự khai"), không hợp với quẻ chép từ sách.
+    r.remove("warnings");
+    let r = Value::Object(r);
+    Ok(que::luc_hao(
+        &r,
+        &que::LucHaoSau {
+            xet: &luc_hao::sau(&r),
+            mau: Some(&luc_hao::mau_de_hien(m)),
+        },
+        "",
     ))
 }
 
@@ -230,8 +277,96 @@ fn phan_luc_nham(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
         },
         gio_ty: LateZiRule::parse(o(f, "gio_ty")).unwrap_or(LateZiRule::NextDay),
         nam_sinh,
+        gioi: match o(f, "gioi_tinh") {
+            "nam" => Some(GioiTinh::Nam),
+            "nu" => Some(GioiTinh::Nu),
+            _ => None,
+        },
     })?;
     Ok(khk_giao_dien::luc_nham::ket_qua(&r))
+}
+
+/// Tiểu Lục Nhâm: giờ Việt Nam đổi sang tháng, ngày âm lịch; từ 23 giờ tính ngày hôm sau.
+fn phan_bam_nhanh(f: &BieuMau) -> Result<String, Loi> {
+    let luc = doc_luc(o(f, "cast_time")).ok_or_else(|| sai("Chọn đủ ngày và giờ hỏi"))?;
+    let sang_ngay = luc.gio() == 23;
+    let n = if sang_ngay {
+        luc.cong_micro(super::US_PER_HOUR).ngay()
+    } else {
+        luc.ngay()
+    };
+    let am = am_lich::solar_to_lunar(i64::from(n.ngay), i64::from(n.thang), i64::from(n.nam))
+        .map_err(|_| sai("Lịch âm của trang chưa có năm này"))?;
+    let gio = usize::try_from(luc.gio().div_ceil(2) % 12).unwrap_or_default();
+    let so = |x: i64| usize::try_from(x).unwrap_or_default();
+    let b = tap_chiem::bam(so(am.month), so(am.day), gio).ok_or(Loi::NoiBo("tieu_luc_nham"))?;
+    let viec: String = o(f, "question").chars().take(VIEC_TOI_DA).collect();
+    Ok(tieu_luc_nham::ket_qua(&tieu_luc_nham::KetQua {
+        viec: &viec,
+        am: (am.month, am.day),
+        nhuan: am.is_leap,
+        sang_ngay,
+        gio,
+        buoc: [b.thang, b.ngay, b.gio],
+        cung: tap_chiem::sau_cung(),
+        cach: tap_chiem::cach_bam(),
+    }))
+}
+
+fn phan_giai_mong(f: &BieuMau) -> Result<String, Loi> {
+    let (tieu_de, diem) = if let Ok(stt) = o(f, "muc").parse::<usize>() {
+        let m = tap_chiem::cac_muc()
+            .into_iter()
+            .find(|m| m.stt == stt)
+            .ok_or_else(|| sai("Sách không có mục này"))?;
+        (m.vi.to_owned(), tap_chiem::theo_muc(stt))
+    } else {
+        let tu: String = o(f, "tu").chars().take(MONG_TOI_DA).collect();
+        if tu.is_empty() {
+            return Err(sai("Gõ thứ đã thấy trong mơ"));
+        }
+        let diem = tap_chiem::tim(&tu);
+        (viet_hoa(&tu), diem)
+    };
+    let diem: Vec<DiemMong<'_>> = diem
+        .iter()
+        .map(|d| DiemMong {
+            muc: d.muc,
+            han: d.han,
+            vi: d.vi,
+        })
+        .collect();
+    Ok(mong_diem::ket_qua_mong(&tieu_de, &diem))
+}
+
+fn phan_diem_la(f: &BieuMau) -> Result<String, Loi> {
+    let id = o(f, "loai");
+    let loai = tap_chiem::loai_diem()
+        .iter()
+        .find(|l| l["id"] == id)
+        .ok_or_else(|| sai("Chọn điều vừa gặp"))?;
+    let gio = o(f, "gio")
+        .parse::<usize>()
+        .ok()
+        .filter(|g| *g < 12)
+        .ok_or_else(|| sai("Chọn giờ"))?;
+    Ok(mong_diem::ket_qua_diem(loai, gio))
+}
+
+fn trang_mong_diem(bc: &BoiCanh<'_>, ten_phan: &str, ket_qua: Option<&str>) -> String {
+    let muc: Vec<MucMong<'_>> = tap_chiem::cac_muc()
+        .into_iter()
+        .map(|m| MucMong {
+            stt: m.stt,
+            ten: m.vi,
+            so: m.so,
+        })
+        .collect();
+    let vao = mong_diem::DauVao {
+        muc: &muc,
+        loai: tap_chiem::loai_diem(),
+    };
+    mong_diem::trang(bc, &vao, ten_phan, ket_qua)
 }
 
 fn phan_lich(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi> {
@@ -257,7 +392,9 @@ fn phan_the_co_thu(f: &BieuMau, _: &BoiCanh<'_>, _: Ngay) -> Result<String, Loi>
 /// Công cụ mở sẵn của Công cụ khác theo tên đoạn vừa gửi.
 fn tab_cu(ten_phan: &str) -> &str {
     match ten_phan {
-        "tam-thuc" | "lich" | "the-co-thu" | "luc-hao" | "mai-hoa" | "luc-nham" => ten_phan,
+        "tam-thuc" | "lich" | "the-co-thu" | "luc-hao" | "mai-hoa" | "luc-nham" | "bam-nhanh" => {
+            ten_phan
+        }
         _ => "luc-hao",
     }
 }
@@ -277,6 +414,7 @@ impl YeuCau<'_> {
             Man::TuDien => tu_dien::trang(&bc),
             Man::Ve => ve::trang(&bc),
             Man::Hoi => hoi::trang(&bc, &mon(), tab_cu(ten_phan), ket_qua),
+            Man::MongDiem => trang_mong_diem(&bc, ten_phan, ket_qua),
             Man::CongCu => {
                 let khoa = khk_tri_thuc::the_co_thu::cac_khoa();
                 let mon = mon();

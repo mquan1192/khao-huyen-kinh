@@ -4,6 +4,7 @@
 //! Bản Rust của `knowledge/tools/phong_thuy.py`; dữ liệu là các tệp `knowledge/phong_thuy/*.yaml`
 //! đã đổi sẵn sang JSON. Tên hàm giữ như bản Python để dễ đối chiếu.
 
+mod cua_bep;
 mod huyen_khong;
 mod lo_ban;
 mod xem_nha;
@@ -12,6 +13,7 @@ use std::collections::BTreeSet;
 
 use serde_json::{Map, Value, json};
 
+pub use cua_bep::{CuaBep, cua_bep, the_nha_tranh};
 pub use huyen_khong::{phi_tinh, sao_thang};
 pub use lo_ban::{thuoc_lo_ban, thuoc_lo_ban_bang};
 pub use xem_nha::xem_nha;

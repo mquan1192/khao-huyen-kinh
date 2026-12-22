@@ -27,7 +27,7 @@ pub const TUONG: [&str; 12] = [
     "貴", "蛇", "雀", "合", "勾", "龍", "空", "虎", "常", "玄", "陰", "后",
 ];
 /// Tam hình: chi mà mỗi chi hình; Thìn, Ngọ, Dậu, Hợi tự hình.
-const HINH: [usize; 12] = [3, 10, 5, 0, 4, 8, 6, 1, 2, 9, 7, 11];
+pub(crate) const HINH: [usize; 12] = [3, 10, 5, 0, 4, 8, 6, 1, 2, 9, 7, 11];
 /// Quý nhân (ngày, đêm) của mười can.
 const QUY: [(usize, usize); 10] = [
     (1, 7),
@@ -372,7 +372,7 @@ pub fn thien_tuong(can: usize, lech: usize, buoi: Buoi) -> ThienTuong {
 
 /// Tên (chữ Hán, như `knowledge/luc_nham/khoa_the.yaml`) các khóa thể mà bàn trúng, chỉ xét những khóa
 /// nhìn bàn là biết: khóa của phép lấy sơ truyền đứng đầu, rồi các khóa khác theo thứ tự trong sách. Khóa cần
-/// mùa, tháng, năm sinh, và 引從, 亨通, 和美, 沖破, 蕪淫, 殃咎, 鬼墓 (điều kiện trong sách chưa đủ rõ) không xét.
+/// mùa, năm, tháng, tuổi hoặc xét thêm quan hệ sinh khắc ở [`crate::luc_nham_hoan_canh`].
 pub fn khoa_the(
     ban: &BanKhoa,
     ngay: usize,
