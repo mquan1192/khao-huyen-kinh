@@ -34,6 +34,7 @@ pub(crate) fn kiem() -> Result<Vec<String>, Loi> {
     loi.extend(PhongThuy::doc()?.kiem());
     loi.extend(kiem_van_khan()?);
     loi.extend(kiem_luc_nham()?);
+    loi.extend(kiem_khuon_mat(&tep("tuong_phap/khuon_mat")?));
     Ok(loi)
 }
 
@@ -847,9 +848,59 @@ fn kiem_luc_nham() -> Result<Vec<String>, Loi> {
     Ok(loi)
 }
 
+// ---- Bản đồ khuôn mặt ----
+
+/// Tuổi 1 đến 99 mỗi tuổi đúng một vùng, vùng nằm trong khung hình, bên và cung có thật, đủ mười hai cung.
+fn kiem_khuon_mat(d: &Value) -> Vec<String> {
+    let mut loi = Vec::new();
+    let so = |v: &Value| v.as_i64().unwrap_or_default();
+    let cung: HashSet<&str> = d.o("cung").ds().iter().map(|c| c.o("ma").chu()).collect();
+    if cung.len() != 12 {
+        loi.push(format!("khuon_mat: có {} cung, phải là 12", cung.len()));
+    }
+    let mut tuoi: Vec<i64> = Vec::new();
+    for v in d.o("vung").ds() {
+        let ten = v.o("vi").chu();
+        tuoi.extend(so(v.o("tu"))..=so(v.o("den")));
+        let cho: Vec<i64> = v.o("cho").ds().iter().map(so).collect();
+        if !matches!(cho[..], [x, y] if (0..=400).contains(&x) && (0..=468).contains(&y)) {
+            loi.push(format!("khuon_mat: {ten} nằm ngoài hình"));
+        }
+        if !["giua", "trai", "phai", "vanh"].contains(&v.o("ben").chu()) {
+            loi.push(format!("khuon_mat: {ten} sai bên"));
+        }
+        if v.get("cung").is_some_and(|c| !cung.contains(c.chu())) {
+            loi.push(format!("khuon_mat: {ten} trỏ tới cung không có"));
+        }
+    }
+    tuoi.sort_unstable();
+    if !tuoi.into_iter().eq(1..=99) {
+        loi.push("khuon_mat: tuổi 1 đến 99 phải có đúng một vùng".to_owned());
+    }
+    loi
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn khuon_mat_du_tuoi() {
+        let chu = serde_yaml_ng::to_string(&tep("tuong_phap/khuon_mat").unwrap()).unwrap();
+        for (cu, moi, loi) in [
+            ("tu: 99", "tu: 99", ""),
+            ("tu: 28", "tu: 29", "đúng một vùng"),
+            ("cung: menh", "cung: khong", "cung không có"),
+            ("ben: giua", "ben: x", "sai bên"),
+        ] {
+            let ra = kiem_khuon_mat(&serde_yaml_ng::from_str(&chu.replacen(cu, moi, 1)).unwrap());
+            if loi.is_empty() {
+                assert!(ra.is_empty(), "{ra:?}");
+            } else {
+                assert!(ra.join("\n").contains(loi), "{cu}: {ra:?}");
+            }
+        }
+    }
 
     #[test]
     fn kho_tri_thuc_hop_le() {

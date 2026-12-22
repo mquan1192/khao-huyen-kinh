@@ -9,7 +9,7 @@ use crate::duong;
 use crate::gia::{Gia, Loi, chu_cua, chu_hoac_rong, doc, doc_chu, json_thut, vat};
 
 /// Thứ tự và tên môn trên trang (môn hay dùng đứng trước).
-const MON: [(&str, &str); 12] = [
+const MON: [(&str, &str); 13] = [
     ("tu_vi", "Tử Vi"),
     ("bat_tu", "Bát Tự"),
     ("trach_nhat", "Chọn ngày và lịch"),
@@ -20,6 +20,7 @@ const MON: [(&str, &str); 12] = [
     ("luc_nham", "Lục Nhâm"),
     ("thai_at", "Thái Ất"),
     ("that_chinh", "Thất Chính, thiên văn"),
+    ("tuong_phap", "Tướng pháp"),
     ("nen_tang", "Dịch học, tượng số"),
     ("kinh_su", "Kinh sử, loại thư, bút ký"),
 ];

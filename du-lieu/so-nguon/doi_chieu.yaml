@@ -1239,6 +1239,13 @@ not_used:
     ly_do: >-
       Sách giải mộng, không có bảng tính để bỏ phiếu. Quyển 2 dùng để soát chữ của 周公解夢: khóa doi_chieu trong
       du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
+  - source_id: shuijing_ji
+    ly_do: >-
+      Sách tướng, KHK chỉ lấy vị trí các vùng trên mặt theo tuổi và mười hai cung để tra
+      (du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml); không có phép tính nào dùng tới.
+  - source_id: shenxiang_quanbian
+    ly_do: >-
+      Sách tướng, dùng để soát tuổi của các vùng trên mặt chép từ 水鏡集; không có phép tính nào dùng tới.
   - source_id: qiongtong_baojian
     ly_do: >-
       Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn

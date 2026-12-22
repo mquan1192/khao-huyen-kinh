@@ -18,6 +18,7 @@ pub mod hoi;
 pub mod hop_tuoi;
 pub mod html;
 pub mod khung;
+pub mod khuon_mat;
 pub mod la_so;
 pub mod lich;
 pub mod luc_nham;

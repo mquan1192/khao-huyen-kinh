@@ -17,7 +17,7 @@ use std::sync::Arc;
 
 use khk_web::{CauHinh, May};
 
-const TRANG: [&str; 13] = [
+const TRANG: [&str; 14] = [
     "/",
     "/la-so",
     "/chon-ngay",
@@ -29,6 +29,7 @@ const TRANG: [&str; 13] = [
     "/hop-tuoi",
     "/nhac-ngay",
     "/mong-diem",
+    "/khuon-mat",
     "/cong-cu",
     "/ve",
 ];

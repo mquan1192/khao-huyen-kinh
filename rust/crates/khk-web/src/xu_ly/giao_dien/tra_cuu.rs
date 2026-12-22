@@ -1,4 +1,4 @@
-//! Năm trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Công cụ khác, Về `QMystic`.
+//! Sáu trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Khuôn mặt, Công cụ khác, Về `QMystic`.
 //!
 //! - `GET` dựng trang (không có dữ liệu cá nhân): Từ điển và Về `QMystic` tĩnh; Hỏi một việc và Công cụ
 //!   khác dựng biểu mẫu từ bảng môn của `GET /api/mon`.
@@ -9,7 +9,7 @@
 use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
 use khk_giao_dien::cong_cu::{self, DauVao};
 use khk_giao_dien::mong_diem::{self, CauKhac, DiemMong, MucMong};
-use khk_giao_dien::{BoiCanh, Man, hoi, que, tam_thuc, tieu_luc_nham, tu_dien, ve};
+use khk_giao_dien::{BoiCanh, Man, hoi, khuon_mat, que, tam_thuc, tieu_luc_nham, tu_dien, ve};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_lich::{LateZiRule, am_lich};
 use khk_tam_thuc::luc_nham::Buoi;
@@ -419,6 +419,17 @@ impl YeuCau<'_> {
             Man::Ve => ve::trang(&bc),
             Man::Hoi => hoi::trang(&bc, &mon(), tab_cu(ten_phan), ket_qua),
             Man::MongDiem => trang_mong_diem(&bc, ten_phan, ket_qua),
+            Man::KhuonMat => {
+                let d = khk_tri_thuc::khuon_mat();
+                let ds = |k: &str| d[k].as_array().map_or(&[][..], Vec::as_slice);
+                khuon_mat::trang(
+                    &bc,
+                    &khuon_mat::DauVao {
+                        vung: ds("vung"),
+                        cung: ds("cung"),
+                    },
+                )
+            }
             Man::CongCu => {
                 let khoa = khk_tri_thuc::the_co_thu::cac_khoa();
                 let mon = mon();
