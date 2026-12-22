@@ -23,7 +23,7 @@ loai:
     vi: "Máy mắt (nháy mắt)"
     han: "占眼跳法"
     gio:
-      子: {han: "左有責人、右有酒食。", vi: {trai: "Có người quý", phai: "Được mời ăn uống"}, nghi: "責 đọc là 貴"}
+      子: {han: "左有責人、右有酒食。", vi: {trai: "Có người quý", phai: "Được mời ăn uống"}, nghi: "責 đọc là 貴, Mộng Giải Toàn Thư chép 貴人"}
       丑: {han: "在有憂疑，右有人悲。", vi: {trai: "Có chuyện lo nghĩ", phai: "Có người buồn"}, nghi: "在 đọc là 左"}
       寅: {han: "左遠人來，右喜慶事。", vi: {trai: "Người xa đến", phai: "Có việc mừng"}}
       卯: {han: "左貴人來，有平和吉。", vi: {trai: "Người quý đến", phai: "Yên ổn, tốt"}, nghi: "câu thiếu chữ 右"}
@@ -55,7 +55,7 @@ loai:
     vi: "Ù tai"
     han: "占耳鳴法"
     gio:
-      子: {han: "左主友思，右主失財。", vi: {trai: "Bạn bè nhớ đến", phai: "Mất của"}, nghi: "友思 có thể là 女思 (người nữ nhớ đến)"}
+      子: {han: "左主友思，右主失財。", vi: {trai: "Người nữ nhớ đến", phai: "Mất của"}, nghi: "友思 đọc là 女思, theo Mộng Giải Toàn Thư"}
       丑: {han: "左主口舌，右主爭訟。", vi: {trai: "Có cãi vã", phai: "Có tranh kiện"}}
       寅: {han: "左主失財，右主心急。", vi: {trai: "Mất của", phai: "Trong lòng nóng ruột"}}
       卯: {han: "左生坎坷，右主客至。", vi: {trai: "Gặp trắc trở", phai: "Có khách đến"}, nghi: "生 đọc là 主"}

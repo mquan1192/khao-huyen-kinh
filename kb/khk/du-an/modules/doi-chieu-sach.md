@@ -8,7 +8,7 @@
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 56 điểm đối chiếu
+## 58 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,8 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `tn_thien_xa` | Trạch Nhật | Thiên Xá (天赦) | Ngày Thiên Xá là những ngày nào? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (天赦) |
 | `tn_thien_an` | Trạch Nhật | Thiên Ân (天恩) | Ngày Thiên Ân là những ngày nào? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (天恩) |
 | `tn_mau_thuong` | Trạch Nhật | Mẫu Thương (母倉) | Ngày Mẫu Thương theo mùa là những chi nào? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (母倉) |
+| `tn_cuu_kham` | Trạch Nhật | Cửu Khảm, Cửu Tiêu (九坎, 九焦) | Cửu Khảm và Cửu Tiêu ở chi nào trong từng tháng? | A |  | rust/crates/khk-trach-nhat/data/xjbf.json (九坎, 九焦) |
+| `tn_thien_hoa` | Trạch Nhật | Thiên Hỏa (天火) | Thiên Hỏa từ tháng Giêng ở Tý rồi đi thuận hay đi nghịch? | A | có | rust/crates/khk-trach-nhat/data/xjbf.json (天火) |
 | `km_cuc_tiet_khi` | Kỳ Môn | Số cục theo tiết khí (陰陽遁局) | Mỗi tiết khí dùng ba cục nào cho thượng, trung, hạ nguyên? | A |  | rust/crates/khk-tam-thuc/src/ky_mon.rs (JU_TABLE) |
 | `ta_hanh_cung` | Thái Ất | Thái Ất đi cung (太乙行宮) | Thái Ất ở mỗi cung mấy năm, có vào cung giữa không? | A |  | rust/crates/khk-tam-thuc/src/thai_at.rs (year_chart) |
 | `pt_dai_du_nien` | Phong thủy | Bài Đại Du Niên (大遊年歌) | Tám sao du niên xếp vào tám hướng theo bài nào? | A |  | rust/crates/khk-web/src/ghep/bat_trach.rs (YOU_NIAN) |

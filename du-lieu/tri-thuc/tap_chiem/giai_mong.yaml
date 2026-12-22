@@ -3,6 +3,48 @@
 nguon: {source_id: zhougong_jiemeng, page: "周公解夢"}
 # Điềm nên ẩn khi đưa lên trang: nói tới tự làm hại mình mà sách lại khen, hoặc nói thẳng chuyện phòng the.
 nen_an: [持刀自殺者大吉, 刀斧自傷大吉利, 刀斧自傷主大吉, 與婦人交有邪祟, 交接男子主失財, 見婦人陰主口舌, 與尼姑交主失財, 與神女通得貴子, 婦人赤身主大吉, 男子裸體命通達]
+# Đối chiếu với 夢解全書 (Mộng Giải Toàn Thư) quyển 2, chép tay từ ảnh bản khắc: câu Hán của KHK: câu của sách kia.
+# `chep_sai`: bản chép 周公解夢 sai chữ, lời Việt dịch theo câu của 夢解全書. `noi_nguoc`: hai sách nói khác nhau, giữ cả hai.
+doi_chieu:
+  source_id: mengjie_quanshu
+  page: "archive.org/20260503_20260503_0924, tờ 24–51"
+  chep_sai:
+    鐘豉大鳴福祿至: 鐘鼓大鳴祿位至
+    見鼓不嗚凶必至: 見鼓不鳴凶必至
+    松生腹上位三公: 松生屋上位三公
+    旌劍引入山主凶: 旌旗引入山主凶
+    笏硫憂凶三不祥: 笏破憂凶主不祥
+    后妃呼召飲有疾: 后妃呼召主有疾
+    居出宅主妻喜事: 居舊宅主妻喜事
+    灶下吹者家破敗: 灶下炊者家破敗
+    自吹臼中妻妾亡: 自炊臼中妻妾亡
+    得布帛遠親來至: 得布帛者遠信至
+    花壓妻妾生外心: 花靨妻妾主外心
+    刷牙者病患不生: 剔牙者病患不主
+    毛肩忽持官事至: 毛扇忽持官事吉
+    入盆甕器大富貴: 火盆甕器大富貴
+    人與鑿者得失金: 人與金者得拾金
+    人送帶者主得位: 人送箒者主得位
+    入獄愛災主榮貴: 入獄受杖主榮貴
+    被刀刺火出快利: 被刀刺血出快利
+    砍刺見血主大吉: 砍指見血主大吉
+    蛇蛟人主得大財: 蛇咬人主得大財
+    蛇多者主陰司事: 蛇多者主陰私事
+    鶴駕車主征代事: 寉駕車主征伐事
+    狼啖腳者主不得: 狼啖脚者主不行
+    蝦變魚主失財物: 蝦蟇变魚主失物
+    蜂蝶交戲事不成: 蝴蝶交戲事不成
+    食薤者有重傷至: 食薤者主重喪至
+  noi_nguoc:
+    修平田地大吉昌: {han: 修平田地大有凶, vi: "rất xấu"}
+    被油污衣大恩澤: {han: 被油汚衣失恩澤, vi: "mất ơn"}
+    食瓜子主生貴子: {han: 食瓜子主子孫疾, vi: "con cháu ốm"}
+    牛出門好事立至: {han: 牛出門主官事至, vi: "dính việc quan"}
+    馬舞庭前凶事散: {han: 馬舞庭前凶事至, vi: "việc xấu đến"}
+    城中行凶出門吉: {han: 城中行吉出門凶, vi: "đi trong thành tốt, ra cửa xấu"}
+    燒人臭穢主大吉: {han: 燒人臭穢主大旱, vi: "hạn hán lớn"}
+    見饅頭未食主氣: {han: 見饅頭未食心喜, vi: "trong lòng vui"}
+    買人田宅主進職: {han: 置人田宅主退職, vi: "mất chức"}
 muc:
   - {stt: 1, vi: "Trời, mặt trời, mặt trăng, sao", han: "天地日月星辰", diem: [
       ["天門開貴人薦引", "Cửa trời mở: có người quý tiến cử"],
@@ -113,7 +155,7 @@ muc:
       ["砍伐大樹多得財", "Đốn cây lớn: được nhiều của"],
       ["草木茂盛家道興", "Cây cỏ tươi tốt: nhà lên"],
       ["門中生果樹有子", "Trước cửa cây ra quả: có con"],
-      ["松生腹上位三公", "Tùng mọc trên bụng: làm tới bậc tam công"],
+      ["松生腹上位三公", "Tùng mọc trên nóc nhà: làm tới bậc tam công"],
       ["家中生松事轉豐", "Nhà mọc tùng: việc càng thuận"],
       ["家中生柏多吉利", "Nhà mọc bách: nhiều điều tốt"],
       ["庭前竹木喜重重", "Tre trúc trước sân: nhiều việc mừng"],
@@ -174,7 +216,7 @@ muc:
       ["女著冠帶主生子", "Con gái đội mũ thắt đai: sinh con trai"],
       ["洗笏染服新官來", "Rửa hốt, nhuộm áo: quan mới đến"],
       ["執笏見貴人大吉", "Cầm hốt gặp người quý: rất tốt"],
-      ["笏硫憂凶三不祥", "Hốt sứt mẻ: lo, xấu, không lành"],
+      ["笏硫憂凶三不祥", "Hốt vỡ: lo, xấu, không lành"],
       ["與人笏綬主官遷", "Cho người hốt và dải ấn: lên chức"],
       ["腰帶者主官至吉", "Thắt đai lưng: được chức, tốt"],
       ["文書用印有名聲", "Giấy tờ đóng ấn: có tiếng tăm"],
@@ -216,7 +258,7 @@ muc:
       ["君王對仗有異吉", "Đứng trước nghi trượng của vua: có điều tốt lạ"],
       ["旌旂有龍大吉利", "Cờ có hình rồng: rất lợi"],
       ["抱旌節主貴人扶", "Ôm cờ tiết: được người quý nâng đỡ"],
-      ["旌劍引入山主凶", "Cờ và kiếm dẫn vào núi: xấu"],
+      ["旌劍引入山主凶", "Cờ dẫn vào núi: xấu"],
       ["造旌蓋主大吉利", "Làm cờ lọng: rất lợi"],
       ["羽蓋蓋身主富貴", "Lọng lông che người: giàu sang"],
       ["旂旛迎接大富貴", "Cờ phướn ra đón: rất giàu sang"],
@@ -256,7 +298,7 @@ muc:
     ]}
   - {stt: 6, vi: "Vua quan, thần thánh gọi đến", han: "帝王文武呼召", diem: [
       ["帝王宣召有驚喜", "Vua cho gọi: có việc mừng bất ngờ"],
-      ["后妃呼召飲有疾", "Hoàng hậu, phi tần gọi: ăn uống sinh bệnh"],
+      ["后妃呼召飲有疾", "Hoàng hậu, phi tần gọi: có bệnh"],
       ["太子召大喜吉利", "Thái tử gọi: rất mừng"],
       ["天子賜坐有財吉", "Vua cho ngồi: có của, tốt"],
       ["見老君言有仙分", "Thấy Lão Quân nói chuyện: có duyên với đạo"],
@@ -310,7 +352,7 @@ muc:
       ["屋宅更新主大吉", "Sửa mới nhà cửa: rất tốt"],
       ["風吹屋動主遷移", "Gió thổi nhà lay: dời chỗ ở"],
       ["遷入他人新宅吉", "Dọn vào nhà mới của người khác: tốt"],
-      ["居出宅主妻喜事", "Ra khỏi nhà: vợ có việc mừng"],
+      ["居出宅主妻喜事", "Ở nhà cũ: vợ có việc mừng"],
       ["搬移破屋主美妻", "Dọn sang nhà hư: vợ đẹp"],
       ["人或典房主官位", "Người ta cho thuê nhà: có chức"],
       ["家道貧窮大吉利", "Nhà nghèo túng: lại rất lợi"],
@@ -380,7 +422,7 @@ muc:
       ["灶下水流得橫財", "Nước chảy dưới bếp: được của bất ngờ"],
       ["灶下燃火有聲名", "Lửa cháy dưới bếp: có tiếng tăm"],
       ["灶釜破敗有死亡", "Bếp, nồi vỡ hỏng: có người mất"],
-      ["灶下吹者家破敗", "Ngồi thổi lửa dưới bếp: nhà sa sút"],
+      ["灶下吹者家破敗", "Nấu nướng dưới bếp: nhà sa sút"],
       ["灶下鳴器主口舌", "Đồ dùng dưới bếp kêu: cãi vã"],
       ["屋有二灶事不成", "Nhà có hai bếp: việc không thành"],
       ["修造廚灶大吉利", "Sửa bếp: rất lợi"],
@@ -415,7 +457,7 @@ muc:
       ["人賜絹帛大吉昌", "Được cho lụa: rất tốt"],
       ["與人絲帛大凶惡", "Cho người tơ lụa: rất xấu"],
       ["得他人麻布衣凶", "Nhận áo vải gai của người: xấu"],
-      ["得布帛遠親來至", "Được vải lụa: bà con xa đến"],
+      ["得布帛遠親來至", "Được vải lụa: có tin xa đến"],
       ["與人衣服官事至", "Cho người quần áo: dính việc quan"],
       ["尋絲絹主進入口", "Tìm tơ lụa: thêm người trong nhà"],
       ["紡績者主壽命長", "Kéo sợi: sống lâu"],
@@ -436,12 +478,12 @@ muc:
       ["金釵耀主生貴子", "Trâm vàng sáng chói: sinh con quý"],
       ["花釵妻妾有姦佞", "Trâm hoa: vợ có chuyện dối trá"],
       ["銀釧夫妻主相毆", "Vòng bạc: vợ chồng xô xát"],
-      ["花壓妻妾生外心", "Hoa trĩu cành: vợ có lòng khác"],
+      ["花壓妻妾生外心", "Hoa dán má: vợ có lòng khác"],
       ["人與梳篦得美妾", "Được người cho lược: được vợ đẹp"],
       ["牙木梳舊事盡去", "Lược ngà, lược gỗ: việc cũ qua hết"],
       ["見篦子貴人提攜", "Thấy lược bí: được người quý dìu dắt"],
       ["得篦子者美女至", "Được lược bí: người đẹp đến"],
-      ["刷牙者病患不生", "Đánh răng: không mắc bệnh"],
+      ["刷牙者病患不生", "Xỉa răng: không mắc bệnh"],
       ["得胭脂粉主生女", "Được phấn son: sinh con gái"],
       ["見脂粉主大財利", "Thấy phấn son: được lợi lớn"],
       ["得粉僕妻生嬌女", "Được phấn: vợ sinh con gái xinh"],
@@ -474,7 +516,7 @@ muc:
       ["見好枕有貴人扶", "Thấy gối đẹp: được người quý giúp"],
       ["見手帕主有口舌", "Thấy khăn tay: có chuyện cãi vã"],
       ["手中縛布病患至", "Tay buộc vải: ốm đau"],
-      ["毛肩忽持官事至", "Đòn gánh trên vai: dính việc quan"],
+      ["毛肩忽持官事至", "Cầm quạt lông: việc quan tốt"],
       ["鼎鼐者主得大財", "Vạc, đỉnh: được của lớn"],
       ["釜溢者主得大財", "Nồi trào: được của lớn"],
       ["玉石器主有人助", "Đồ bằng ngọc: có người giúp"],
@@ -487,7 +529,7 @@ muc:
       ["櫡主益田宅奴僕", "Đũa: thêm ruộng nhà, người giúp việc"],
       ["盆主益倉庫大吉", "Chậu: thêm kho tàng, rất tốt"],
       ["棳盆脫底主財散", "Chậu gỗ thủng đáy: của tản đi"],
-      ["入盆甕器大富貴", "Chui vào chậu, vại: rất giàu sang"],
+      ["入盆甕器大富貴", "Chậu lửa, vại sành: rất giàu sang"],
       ["洗面盆者美妾至", "Chậu rửa mặt: người đẹp đến"],
       ["大小盆者主團圓", "Chậu lớn chậu nhỏ: đoàn tụ"],
       ["得盆子者所求得", "Được chậu: cầu gì được nấy"],
@@ -505,8 +547,8 @@ muc:
       ["人與秤者主權位", "Được người cho cân: có quyền vị"],
       ["繩索主長命大吉", "Dây thừng: sống lâu, rất tốt"],
       ["繩索斷者主凶惡", "Dây đứt: xấu"],
-      ["人與鑿者得失金", "Được người cho đục: được vàng, mất vàng"],
-      ["人送帶者主得位", "Được người tặng đai: được chức"],
+      ["人與鑿者得失金", "Được người cho vàng: nhặt được vàng"],
+      ["人送帶者主得位", "Được người tặng chổi: được chức"],
     ]}
   - {stt: 12, vi: "Thuyền xe, đi lại", han: "船車遊行物件", diem: [
       ["船飛行主大富貴", "Thuyền bay: rất giàu sang"],
@@ -623,7 +665,7 @@ muc:
       ["食一切菜者凶至", "Ăn các thứ rau: chuyện xấu đến"],
       ["食茄者主妻有子", "Ăn cà: vợ có con"],
       ["食蔥韭主有爭鬥", "Ăn hành, hẹ: có tranh cãi"],
-      ["食薤者有重傷至", "Ăn kiệu: bị thương nặng"],
+      ["食薤者有重傷至", "Ăn kiệu: có tang lớn"],
       ["食蒜者主災害至", "Ăn tỏi: tai họa đến"],
       ["食菜見菜黃主凶", "Ăn rau, thấy rau vàng: xấu"],
       ["食油鹽醬酸豉吉", "Ăn dầu, muối, tương, giấm: tốt"],
@@ -749,10 +791,10 @@ muc:
       ["殺死他人大富貴", "Giết người khác: rất giàu sang"],
       ["持刀自殺者大吉", "Cầm dao tự sát: rất tốt"],
       ["殺人血污衣得財", "Giết người, máu dính áo: được của"],
-      ["被刀刺火出快利", "Bị dao đâm ra lửa: được lợi nhanh"],
+      ["被刀刺火出快利", "Bị dao đâm chảy máu: được lợi nhanh"],
       ["持刀相殺見血吉", "Cầm dao đánh nhau thấy máu: tốt"],
       ["刀傷出血主酒食", "Dao làm bị thương chảy máu: được mời ăn uống"],
-      ["砍刺見血主大吉", "Chém đâm thấy máu: rất tốt"],
+      ["砍刺見血主大吉", "Đứt ngón tay thấy máu: rất tốt"],
       ["炙身見血流大吉", "Đốt ngải thấy máu chảy: rất tốt"],
       ["刀斧自傷主大吉", "Tự làm mình bị thương vì dao rìu: rất tốt"],
       ["持刀斫人自失財", "Cầm dao chém người: mất của"],
@@ -785,7 +827,7 @@ muc:
   - {stt: 21, vi: "Bắt giam, hình phạt, nhà ngục", han: "捕禁刑罰獄具", diem: [
       ["牢獄崩壞有赦吉", "Nhà ngục sập: được tha, tốt"],
       ["坐獄中必有恩赦", "Ngồi trong ngục: được ân xá"],
-      ["入獄愛災主榮貴", "Vào ngục chịu nạn: vẻ vang, quý"],
+      ["入獄愛災主榮貴", "Vào ngục chịu đòn: vẻ vang, quý"],
       ["獄中死者官事散", "Chết trong ngục: việc quan tan"],
       ["使人入獄得財吉", "Sai người vào ngục: được của, tốt"],
       ["入牢獄主有大貴", "Vào nhà lao: rất quý"],
@@ -922,7 +964,7 @@ muc:
       ["蛇隨人去妻外心", "Rắn đi theo người: vợ có lòng khác"],
       ["蛇入谷道主口舌", "Rắn chui vào thân: cãi vã"],
       ["蛇遶身者生貴子", "Rắn quấn mình: sinh con quý"],
-      ["蛇多者主陰司事", "Rắn nhiều: có chuyện cõi âm"],
+      ["蛇多者主陰司事", "Rắn nhiều: có chuyện giấu giếm"],
       ["蛇赤黑口舌青吉", "Rắn đỏ, đen: cãi vã; rắn xanh: tốt"],
       ["蛇黃白主有官事", "Rắn vàng, trắng: dính việc quan"],
       ["鳳凰主有貴人助", "Phượng hoàng: người quý giúp"],
@@ -959,7 +1001,7 @@ muc:
       ["虎入宅中官職重", "Cọp vào nhà: chức quan lớn"],
       ["虎狼不動見官吉", "Cọp, sói không động: thấy quan, tốt"],
       ["豹狼惡狗有盜賊", "Beo, sói, chó dữ: có trộm cướp"],
-      ["狼啖腳者主不得", "Sói cắn chân: không được việc"],
+      ["狼啖腳者主不得", "Sói cắn chân: đi không được"],
       ["駱駝豹豸得重印", "Lạc đà, beo: được ấn lớn"],
       ["熊羆主身生貴子", "Gấu: sinh con quý"],
       ["群兔上天得貴位", "Bầy thỏ lên trời: được ngôi quý"],
@@ -1024,7 +1066,7 @@ muc:
       ["大魚揚動主聲名", "Cá lớn vùng vẫy: có tiếng tăm"],
       ["小魚生子大吉利", "Cá nhỏ đẻ con: rất lợi"],
       ["乾魚下水命復通", "Cá khô xuống nước: vận lại thông"],
-      ["蝦變魚主失財物", "Tôm biến thành cá: mất của"],
+      ["蝦變魚主失財物", "Ếch nhái biến thành cá: mất của"],
       ["身坐魚蟲病患除", "Mình ngồi giữa cá, sâu bọ: khỏi bệnh"],
       ["螃蟹主百病消散", "Cua: trăm bệnh tan"],
       ["蝦蛤鳴走有口舌", "Cóc nhái kêu chạy: có cãi vã"],
@@ -1033,7 +1075,7 @@ muc:
       ["蛤蜊主老來生子", "Sò nghêu: về già sinh con"],
       ["飛蛾入燈他人敗", "Thiêu thân vào đèn: người khác thua"],
       ["蚤飛不繭主小吉", "Tằm bay chưa thành kén: tốt nhỏ"],
-      ["蜂蝶交戲事不成", "Ong bướm đùa nhau: việc không thành"],
+      ["蜂蝶交戲事不成", "Bướm đùa nhau: việc không thành"],
       ["蜂螫人腳有財喜", "Ong chích chân: có của, có việc mừng"],
       ["蜣蜋作堆主失財", "Bọ hung tụ đống: mất của"],
       ["蜻蜓對飛美人來", "Chuồn chuồn bay đôi: người đẹp đến"],
