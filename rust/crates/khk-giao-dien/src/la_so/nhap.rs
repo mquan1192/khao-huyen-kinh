@@ -1,5 +1,5 @@
 //! Biểu mẫu ngày giờ sinh của trang Lá số: đọc, kiểm, dựng dữ liệu gửi cho Tử Vi, Bát Tự, Sổ vận mệnh
-//! đúng như `submitLaSo` của `web/static/app-laso.js`.
+//! đúng như `submitLaSo` của `app-laso.js`.
 
 use serde_json::{Map, Value, json};
 

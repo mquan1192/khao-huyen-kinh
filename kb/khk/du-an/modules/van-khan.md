@@ -1,8 +1,8 @@
 # Văn khấn
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `knowledge/van_khan/`, `knowledge/tools/van_khan.py` · Số file: 24 · Dấu nguồn: `b72fbc2c237f` · State: current
+- Nguồn: `du-lieu/tri-thuc/van_khan/` · State: current
 
 ## 20 lễ
 
@@ -85,9 +85,9 @@
 | `vtc_dn` | Văn khấn Tết Đoan ngọ theo Văn khấn cổ truyền | `bao` |
 | `bqt_dn` | Văn khấn mùng 5 tháng 5, bài cúng Tết Đoan Ngọ | `bao` |
 
-Điền bài: `python knowledge/tools/van_khan.py --bai <mã>`; kiểm: `--check`. Web: `web/van_khan_api.py`.
+Điền bài: `khk van-khan`. Mã: `rust/crates/khk-tri-thuc/src/van_khan.rs`.
 
 ## Quy ước
 
-- Quy ước (`knowledge/van_khan/README.md:10`)
-- File (`knowledge/van_khan/README.md:20`)
+- Quy ước
+- File

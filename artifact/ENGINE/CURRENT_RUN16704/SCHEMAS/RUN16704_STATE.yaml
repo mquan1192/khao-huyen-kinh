@@ -1,7 +1,0 @@
-through_run: 16704
-next_run: 16705
-cycle: C33
-macro_batch: C33.5
-status: COMPLETE_PENDING_CYCLE_CHECKPOINT
-canonical_promotion: false
-empirical_state: NO_RELIABLE_BASIS_NO_REAL_DATASET

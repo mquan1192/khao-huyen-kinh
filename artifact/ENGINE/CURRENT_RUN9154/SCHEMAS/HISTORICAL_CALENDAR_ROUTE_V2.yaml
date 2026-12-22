@@ -1,4 +1,0 @@
-schema_id: HISTORICAL_CALENDAR_ROUTE_V2
-required_for_parallel_authority_period: [date, jurisdiction]
-fallback_policy: NONE
-allowed_states: [ROUTABLE, AMBIGUOUS_JURISDICTION, TABLE_NOT_READY, OUT_OF_COVERAGE]

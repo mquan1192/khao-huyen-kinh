@@ -1,1 +1,0 @@
-Cold-boot verified FULL Run27854. Continue approved horizon Run26655–32054 from Run27855/K2. Preserve V0.x policy, Context Guardian, K1 bounded Ziwei timing profile, Jielan blocker, and no deterministic metaphysical claims. Use Work only if Chat cannot safely process required source/facsimile/data. Return a verified delta for Chat fresh-merge.

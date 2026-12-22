@@ -1,15 +1,15 @@
 ---
 name: khk-van-menh
-description: Lập và cập nhật "Sổ vận mệnh cá nhân" theo Khảo Huyền Kinh, gộp lá số Tử Vi, Bát Tự, lời sách cổ và nhật ký sự kiện của một người. Dùng khi anh/chị muốn xem tổng thể lá số của mình hay người nhà, dòng thời gian đại hạn và đại vận, năm nay đang ở vận nào, hoặc ghi lại sự kiện để đối chiếu với vận hạn. Sổ được tạo bằng scripts/so_van_menh.py; model chỉ hỏi, chạy và giải thích.
+description: Lập và cập nhật "Sổ vận mệnh cá nhân" theo Khảo Huyền Kinh, gộp lá số Tử Vi, Bát Tự, lời sách cổ và nhật ký sự kiện của một người. Dùng khi anh/chị muốn xem tổng thể lá số của mình hay người nhà, dòng thời gian đại hạn và đại vận, năm nay đang ở vận nào, hoặc ghi lại sự kiện để đối chiếu với vận hạn. Sổ được tạo bằng lệnh khk van-menh; model chỉ hỏi, chạy và giải thích.
 ---
 
 # KHK — Sổ vận mệnh cá nhân
 
-Lớp dùng hằng ngày cho anh và gia đình. Sổ ghép đầu ra của `khk-tu-vi` và `khk-bat-tu` (engine niêm phong, kiểm checksum) với thẻ nguyên văn trong `knowledge/cards.yaml`. Script không an sao và không tính quy tắc mới; nó chỉ ghép, xếp dòng thời gian và đặt nhật ký cạnh vận hạn.
+Lớp dùng hằng ngày cho anh và gia đình. Sổ ghép đầu ra của `khk-tu-vi` và `khk-bat-tu` với thẻ nguyên văn trong `du-lieu/tri-thuc/cards.yaml`. Lệnh không an sao và không tính quy tắc mới; nó chỉ ghép, xếp dòng thời gian và đặt nhật ký cạnh vận hạn.
 
 ## Nguyên tắc cứng
 
-1. **Hỏi trước, không tự điền.** Thiếu ngày giờ sinh, giới tính, loại lịch, múi giờ (sinh trước 1976), hoặc quy tắc giờ Tý (sinh 23:xx) thì hỏi. Script trả `ask_user`, hỏi đúng các câu đó.
+1. **Hỏi trước, không tự điền.** Thiếu ngày giờ sinh, giới tính, loại lịch, múi giờ (sinh trước 1976), hoặc quy tắc giờ Tý (sinh 23:xx) thì hỏi. Lệnh trả `ask_user`, hỏi đúng các câu đó.
 2. **Không tính tay, không sửa sổ.** Mọi số liệu lấy từ output. Thấy lạ thì báo.
 3. **Hồ sơ là dữ liệu riêng.** Lưu ở `profiles/<tên>.json` (đã nằm trong `.gitignore`). Không commit, không dán hồ sơ hay sổ vào nơi công khai.
 4. **Nhật ký chỉ đặt cạnh, không giải thích nhân quả.** Không nói "vì đại vận X nên xảy ra Y", không chấm điểm năm tốt/xấu, không đoán sự kiện tương lai. Có thể nói: "sự kiện này rơi vào đại vận X, lưu niên Y; theo sách, X được mô tả là …".
@@ -43,13 +43,12 @@ Hỏi theo `skills/khk-tu-vi/references/intake.md` và `skills/khk-bat-tu/refere
 - Mẫu: `examples/profile.example.json`.
 
 ### Bước 2 — Chạy
+Lệnh chạy từ thư mục gốc repo. Chưa có `khk` thì build một lần: `(cd rust && cargo build --release --locked -p khk-cli)`, rồi gọi `rust/target/release/khk`. Bản phát hành trên GitHub cũng có sẵn tệp `khk` cho Linux.
+
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python skills/khk-van-menh/scripts/so_van_menh.py \
-  --input profiles/quan.json --output profiles/quan.md          # sổ Markdown
-PYTHONDONTWRITEBYTECODE=1 python skills/khk-van-menh/scripts/so_van_menh.py \
-  --input profiles/quan.json --format json                      # dữ liệu đầy đủ
+khk van-menh --input profiles/quan.json --output profiles/quan.md   # sổ Markdown
+khk van-menh --input profiles/quan.json --format json               # dữ liệu đầy đủ
 ```
-Chỉ cần Python 3.10+ và `pyyaml`.
 
 ### Bước 3 — Trình bày
 Sổ có 7 mục: (1) thông tin và quy ước, (2) Tử Vi, (3) Bát Tự, (4) dòng thời gian đại hạn và đại vận, (5) lời sách, (6) nhật ký đặt cạnh vận hạn, (7) lưu ý và ranh giới. Sổ Markdown viết bằng lời thường cho người chưa học thuật số: không in mã máy, can chi đọc tiếng Việt kèm chữ Hán (Bính Ngọ 丙午), ngày viết dd/mm/yyyy. Mã quy ước, trạng thái và mã cảnh báo xem ở `--format json`. Đưa file sổ cho anh/chị, rồi tóm tắt ngắn:

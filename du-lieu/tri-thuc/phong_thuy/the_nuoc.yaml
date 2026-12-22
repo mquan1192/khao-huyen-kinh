@@ -1,0 +1,45 @@
+# Thế nước ở đồng bằng (sông, rạch, kênh, mương quanh nhà): bảng kiểm theo sách, không chấm điểm.
+# Nguồn chính: tlk (Thủy Long Kinh), quyển 671 của Cổ kim đồ thư tập thành, Nghệ thuật điển: bài 自然水法 và lời của các
+# hình (圖說; hình không có trên Wikisource, KHK chỉ dùng phần lời). Thêm qtdl (Quản Thị Địa Lý Chỉ Mông) quyển 663 và
+# tkd (Táng Kinh Dực) quyển 670. Đọc ngày 28/11/2026, mỗi sách một bản. Câu Hán chép nguyên văn, chỉ bỏ dấu ngoặc.
+# Kiểm: khk-cong-cu -- kiem
+#
+# - loai: cat (sách nói tốt), hung (sách nói kỵ), ghi (sách nói tùy).
+# - viec: điều người dùng tự xem. dich: lời sách bằng tiếng Việt, đã bỏ phần đoán về con trưởng, con út, đỗ đạt.
+# - Thủy Long Kinh nói cho cả nhà ở và mộ (安墳立宅). KHK chỉ dùng cho nhà ở, không chấm huyệt.
+# - "Trước nhà" là phía mặt tiền; "ôm" là dòng nước cong vòng, phía lõm quay về nhà.
+version: 1
+nguon: tlk
+nhom:
+  - key: dang
+    ten: Dáng dòng nước
+    ghi: Sách tóm một câu, nước uốn khúc và quay về nhà thì tốt (無非屈曲有情意).
+  - key: truoc
+    ten: Nước trước nhà
+  - key: chat
+    ten: Nước trong hay đục, lặng hay xiết
+  - key: ra
+    ten: Chỗ nước chảy đi
+muc:
+  - {id: uon_khuc, nhom: dang, loai: cat, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "屈曲流來秀水朝", viec: "Dòng nước uốn khúc chảy về phía nhà", dich: "Nước uốn khúc chảy tới là nước đẹp chầu về."}
+  - {id: om_nha, nhom: dang, loai: cat, nguon: tlk, quyen: 671, muc_sach: 界水無情圖說, han: "只要水抱左右前後，委曲向內，就身圍繞", viec: "Sông rạch cong ôm lấy khu đất, phía lõm quay về nhà", dich: "Đất bằng chỉ cần nước ôm trái phải trước sau, uốn vào trong, vòng sát quanh mình."}
+  - {id: vong_lai, nhom: dang, loai: cat, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "三回五度轉顧穴，悠悠眷戀不忍別", viec: "Nước đi rồi còn vòng lại vài lần mới đi hẳn", dich: "Nước ba lần, năm lượt quay lại nhìn, lững lờ lưu luyến không nỡ rời."}
+  - {id: thang_tuot, nhom: dang, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "直來直去損人丁", viec: "Kênh, rạch chạy thẳng tới rồi thẳng đi", dich: "Nước thẳng tới thẳng đi thì hao người."}
+  - {id: ban_co, nhom: dang, loai: hung, nguon: tlk, quyen: 671, muc_sach: 界水無情圖說, han: "一直如箭，略無回顧之情，若井字，若碁格", viec: "Kênh mương đào thẳng, cắt nhau như ô bàn cờ", dich: "Nước thẳng như tên, không chút quay lại, giống chữ tỉnh, giống ô bàn cờ. Sách nói dù có nhánh nước chen vào cũng chỉ giống mà không phải."}
+  - {id: phan_cung, nhom: dang, loai: hung, nguon: tlk, quyen: 671, muc_sach: 水城反跳圖說, han: "此穴前水反圈，如仰瓦，如反弓", viec: "Dòng nước cong ngược, phía lồi chĩa về nhà", dich: "Nước trước mặt cong ngược như viên ngói ngửa, như cây cung quay lưng. Sách nói khí không tụ, phát một lúc rồi lui."}
+  - {id: chu_bat, nhom: dang, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "八字分開男女淫，川流三派業已傾", viec: "Nước trước nhà rẽ làm hai như chữ bát, hoặc chảy ba dòng song song", dich: "Nước tách ra như chữ bát (八), hoặc chảy ba dòng như chữ xuyên (川): sách xếp vào kỵ, cơ nghiệp nghiêng đổ."}
+  - {id: song_lon_thang, nhom: dang, loai: ghi, nguon: tlk, quyen: 671, muc_sach: 幹水成垣圖說, han: "大江大河一二十里而來，不見回頭環繞，中間雖有屈曲，決不結穴", viec: "Nhà sát sông lớn chảy một mạch, không vòng lại", dich: "Sông lớn chảy mười, hai mươi dặm mà không quay đầu ôm lại thì dù có khúc cong cũng không tụ khí; phải tới chỗ nước vòng lớn mới là chỗ mạch dừng."}
+  - {id: tu_truoc, nhom: truoc, loai: cat, nguon: tlk, quyen: 671, muc_sach: 流神聚水圖說, han: "務得局前水蓄積，方為吉壤", viec: "Trước nhà có chỗ nước tụ lại (ao, vũng sông, hồ)", dich: "Phải có nước tích lại ở phía trước mới là đất tốt. Sách xếp thế nước tụ trước mặt đứng đầu (惟水聚堂第一)."}
+  - {id: tu_qua_rong, nhom: truoc, loai: ghi, nguon: tlk, quyen: 671, muc_sach: 流神聚水圖說, han: "但蕩不宜太寬", viec: "Chỗ nước tụ trước nhà quá rộng, mênh mông", dich: "Vũng nước không nên quá rộng: nước của nhiều nhà chứ không riêng một khu, sách nói phúc cũng không chuyên."}
+  - {id: ngang_vua, nhom: truoc, loai: ghi, nguon: tlk, quyen: 671, muc_sach: 曲水朝堂圖說, han: "其穴前橫界深水，太闊則氣蕩，太狹則氣促", viec: "Dòng nước chảy ngang trước nhà rất rộng hoặc rất hẹp", dich: "Nước sâu chắn ngang phía trước: rộng quá thì khí loãng, hẹp quá thì khí gấp."}
+  - {id: dam_thang, nhom: truoc, loai: hung, nguon: tlk, quyen: 671, muc_sach: 來水撞城圖說, han: "直則衝，曲則朝", viec: "Có dòng nước chảy thẳng vào trước nhà", dich: "Nước thẳng thì là đâm, nước cong thì là chầu. Sách gọi nước đâm thẳng vào trước mặt là mũi tên, họa đến nhanh."}
+  - {id: ban_ben, nhom: truoc, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "衝心射脅孤寡夭", viec: "Dòng nước chĩa vào giữa nhà hoặc vào hông nhà", dich: "Nước đâm giữa, bắn vào sườn: sách xếp vào kỵ nặng."}
+  - {id: chay_xien, nhom: truoc, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "飄飄斜出是桃花", viec: "Nước trước nhà chảy xiên, lướt qua rồi đi luôn", dich: "Nước lướt xiên ra ngoài sách gọi là nước đào hoa, người trong nhà ham chơi, phá của."}
+  - {id: trong_lang, nhom: chat, loai: cat, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "澄清停蓄甚為佳", viec: "Nước trong, chảy chậm, có chỗ dừng", dich: "Nước trong, lặng, tích lại là rất tốt."}
+  - {id: rong_bang_om, nhom: chat, loai: cat, nguon: qtdl, quyen: 663, muc_sach: 三吉五凶第八十六, han: "寬、平、遶三，吉也", viec: "Nước rộng rãi, mặt bằng lặng, chảy vòng", dich: "Rộng, bằng, ôm là ba điều tốt của nước: rộng thì chứa được, bằng thì không trôi tuột, ôm thì không quay lưng."}
+  - {id: chay_xiet, nhom: chat, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "急瀉急流財不聚", viec: "Nước chảy xiết, đổ dốc", dich: "Nước trút gấp, chảy xiết thì của không tụ."}
+  - {id: nuoc_duc, nhom: chat, loai: hung, nguon: tlk, quyen: 671, muc_sach: 自然水法, han: "汙濁生子蠢愚鈍", viec: "Nước đục bẩn, hôi", dich: "Nước bẩn đục: sách xếp vào kỵ, đối với câu nước trong thì sinh người sáng sủa."}
+  - {id: nam_xau, nhom: chat, loai: hung, nguon: qtdl, quyen: 663, muc_sach: 三吉五凶第八十六, han: "瀑潦濁〈一作渴〉瀨灘，五凶也", viec: "Thác đổ, nước đọng không nguồn, ghềnh cạn nhiều đá, nước réo ồn", dich: "Năm điều xấu của nước: thác đổ, nước đọng trên đường (không nguồn, mau cạn), nước đục, nước xiết, ghềnh cạn nhiều đá."}
+  - {id: ra_khuat, nhom: ra, loai: cat, nguon: tkd, quyen: 670, muc_sach: 水口篇十, han: "或隔水山來纏裹，大轉大摺，不見水去方佳", viec: "Đứng ở nhà không nhìn thấy chỗ nước chảy đi", dich: "Có gò bên kia nước vòng lại bọc lấy, nước chuyển lớn gấp lớn, không trông thấy nước đi mới tốt."}
+  - {id: ra_cong, nhom: ra, loai: cat, nguon: tlk, quyen: 671, muc_sach: 流神聚水圖說, han: "只要屈曲不見直去為吉。局前亦宜蓄水，不至徑來徑去", viec: "Nước chảy đi theo đường cong, có chỗ dừng rồi mới đi", dich: "Nước nào rồi cũng chảy đi; chỉ cần đi uốn khúc, không thấy đi thẳng là tốt. Phía trước nên có chỗ chứa nước, để nước không tới thẳng đi thẳng."}
+  - {id: ra_thang, nhom: ra, loai: hung, nguon: tlk, quyen: 671, muc_sach: 界水無情圖說, han: "蕩然直去無關闌，其內豈有真龍", viec: "Nước chảy thẳng tuột ra xa, không có gì chắn", dich: "Nước trống trải chảy thẳng đi, không có gì ngăn giữ, thì bên trong làm gì có mạch thật."}

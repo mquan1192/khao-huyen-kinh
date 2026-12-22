@@ -1,8 +1,8 @@
-//! Sổ vận mệnh cá nhân KHK: bản Rust của `skills/khk-van-menh/scripts/so_van_menh.py`.
+//! Sổ vận mệnh cá nhân KHK: bản Rust của `so_van_menh.py`.
 //!
 //! Sổ chỉ ghép, không an sao, không tính thêm quy tắc: lá Tử Vi và lá Bát Tự lấy nguyên từ hai môn
 //! đã có (người gọi đưa vào qua [`NguonLaSo`], như bản Python gọi `TV.run` và `BT.run`), lời sách
-//! lấy nguyên văn từ `knowledge/cards.yaml` (bảng sinh sẵn ở `the_sach.rs`), nhật ký chỉ được đặt
+//! lấy nguyên văn từ `du-lieu/tri-thuc/cards.yaml` (bảng sinh sẵn ở `the_sach.rs`), nhật ký chỉ được đặt
 //! cạnh vận hạn đang chạy lúc đó. Kết quả là JSON giống hệt bản Python ([`lap_so`], [`ket_qua`]);
 //! bản đọc cho người là Markdown ([`markdown`]).
 

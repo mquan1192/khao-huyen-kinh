@@ -1,7 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: ZIWEI_OPERATOR_SIGNATURE_V1
-fields: [operator, inputs, direction, start_rule, offsets, locator, witness]
-comparison:
-  same_locator_same_witness_different_signature: INTRA_PASSAGE_SIGNATURE_CONFLICT
-  same_operator_different_signature: CROSS_WITNESS_SIGNATURE_CONFLICT
-  same_signature: SIGNATURE_MATCH

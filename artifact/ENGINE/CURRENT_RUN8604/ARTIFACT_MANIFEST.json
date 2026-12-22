@@ -1,8 +1,0 @@
-{
-  "run": 8604,
-  "status": "CANDIDATE",
-  "phase": "C6_PRODUCTION_REPRODUCIBILITY_HARDENING",
-  "module": "PRODUCTION/readiness_matrix.py",
-  "validation_target": 12,
-  "next_run": 8654
-}

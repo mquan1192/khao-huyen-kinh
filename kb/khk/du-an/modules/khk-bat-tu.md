@@ -1,30 +1,23 @@
 # khk-bat-tu: KHK — Bát Tự
 
-<!-- Trang sinh tự động: python sources/tools/kb_dong_bo.py --write. Đừng sửa tay; sửa file nguồn rồi sinh lại. -->
+<!-- Trang sinh tự động (trong rust/): cargo run -q -p khk-cong-cu -- sinh. Đừng sửa tay; sửa tệp nguồn rồi sinh lại. -->
 
-- Nguồn: `skills/khk-bat-tu/` · Số file: 8 · Dấu nguồn: `48412b86a468` · State: current
+- Nguồn: `skills/khk-bat-tu/` · State: current
 
 ## Dùng khi nào
 
-Lập và giải thích lá số Bát Tự (Tứ Trụ, Tử Bình) theo Khảo Huyền Kinh. Dùng khi người dùng nhắc tới Bát Tự, Tứ Trụ, can chi ngày sinh, nhật chủ, thập thần, tàng can, nguyệt lệnh, cách cục, đại vận, lưu niên, hoặc muốn xem vận theo Bát Tự. Mọi phép tính chạy bằng scripts/bat_tu_cli.py trên lịch tiết khí JPL và operator Bát Tự của engine KHK đã niêm phong; model chỉ hỏi và giải thích.
+Lập và giải thích lá số Bát Tự (Tứ Trụ, Tử Bình) theo Khảo Huyền Kinh. Dùng khi người dùng nhắc tới Bát Tự, Tứ Trụ, can chi ngày sinh, nhật chủ, thập thần, tàng can, nguyệt lệnh, cách cục, đại vận, lưu niên, hoặc muốn xem vận theo Bát Tự. Mọi phép tính chạy bằng lệnh khk bat-tu trên lịch tiết khí JPL; model chỉ hỏi và giải thích.
 
 ## Các mục của SKILL.md
 
-- Nguyên tắc cứng (`skills/khk-bat-tu/SKILL.md:17`)
-- Lệnh (`skills/khk-bat-tu/SKILL.md:27`)
+- Nguyên tắc cứng
+- Lệnh
 
-## File
+## Tài liệu kèm
 
-| File | Dòng | Nội dung |
-|---|---|---|
-| `skills/khk-bat-tu/SKILL.md` | 34 | KHK — Bát Tự |
-| `skills/khk-bat-tu/references/boundaries.md` | 22 | Ranh giới KHK cho Bát Tự |
-| `skills/khk-bat-tu/references/intake.md` | 12 | Hỏi gì trước khi lập Bát Tự |
-| `skills/khk-bat-tu/references/reading-order.md` | 20 | Thứ tự giải thích |
-| `skills/khk-bat-tu/scripts/bat_tu_cli.py` | 356 | KHK Bát Tự CLI: tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên, |
-| `skills/khk-bat-tu/scripts/bo_sung.py` | 391 | Phần bổ sung cho lá Bát Tự: nạp âm, thập nhị trường sinh, tuần không, hợp xung hình hại, thần sát. |
-
-Test: 34 hàm `test_` trong `skills/khk-bat-tu/`.
+- `skills/khk-bat-tu/references/boundaries.md`: Ranh giới KHK cho Bát Tự
+- `skills/khk-bat-tu/references/intake.md`: Hỏi gì trước khi lập Bát Tự
+- `skills/khk-bat-tu/references/reading-order.md`: Thứ tự giải thích
 
 ## Sách trong sổ nguồn
 
@@ -44,7 +37,7 @@ Test: 34 hàm `test_` trong `skills/khk-bat-tu/`.
 | Tam Mệnh Chỉ Mê Phú | 三命指迷賦 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Ngũ Hành Đại Nghĩa | 五行大義 | PUBLIC_TRANSCRIPTION_LOCATED |
 
-Chi tiết: `sources/works.yaml`.
+Chi tiết: `du-lieu/so-nguon/works.yaml`.
 
 ## Điểm đối chiếu sách
 
@@ -66,4 +59,4 @@ Chi tiết: `sources/works.yaml`.
 | `bt_tieu_van` | Tiểu vận (小運) | none |  |
 | `bt_ranh_nam` | Ranh năm và ranh tháng (立春, 節) | A |  |
 
-Lý do từng điểm: `docs/DOI_CHIEU_SACH.md`, dữ liệu ở `sources/doi_chieu.yaml`.
+Lý do từng điểm: `docs/DOI_CHIEU_SACH.md`, dữ liệu ở `du-lieu/so-nguon/doi_chieu.yaml`.

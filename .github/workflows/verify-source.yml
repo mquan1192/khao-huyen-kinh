@@ -1,20 +1,28 @@
+# Kiểm dữ liệu nguồn của KHK: sổ sách, đối chiếu, thẻ, văn khấn, phong thủy, tệp sinh và trang KB.
+# Không dùng secret; token chỉ đọc. Phần mã Rust kiểm ở rust.yml.
 name: verify-khao-huyen-kinh
+
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: '3.12'
-      - run: python migration_tools/verify_source.py
-      - run: pip install pytest pyyaml
-      - name: Test skills (no bytecode into sealed artifact/)
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -m pytest -p no:cacheprovider -q skills sources knowledge web
-      - name: Re-verify sealed package after tests
-        run: python migration_tools/verify_source.py
-      # compileall writes new __pycache__ files, so it must stay after every verify step.
-      - run: python -m compileall -q artifact/ENGINE artifact/EXTERNAL_PERSONA
+          persist-credentials: false
+      - name: Dữ liệu và tệp sinh (khk-cong-cu kiem)
+        working-directory: rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo run --locked -q -p khk-cong-cu -- kiem
+      - name: Ô tìm của Từ điển
+        run: node web/tests/tu_dien_tim.cjs

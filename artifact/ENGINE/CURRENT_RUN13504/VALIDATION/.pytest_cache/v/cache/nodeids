@@ -1,7 +1,0 @@
-[
-  "test_run13504.py::test_architecture_order",
-  "test_run13504.py::test_identity_firewall",
-  "test_run13504.py::test_missing_profile_blocks",
-  "test_run13504.py::test_named_profiles_route",
-  "test_run13504.py::test_provenance_present"
-]

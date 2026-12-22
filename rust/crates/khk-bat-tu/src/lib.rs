@@ -1,7 +1,7 @@
 //! Bát Tự (Tử Bình): tứ trụ, tàng can, thập thần, nguyệt lệnh, đại vận, lưu niên, nạp âm,
 //! thập nhị trường sinh, tuần không, hợp xung hình hại, thần sát.
 //!
-//! Bản Rust của `skills/khk-bat-tu/scripts/bat_tu_cli.py` (schema `KHK_BAT_TU_CLI_V1`) và
+//! Bản Rust của `bat_tu_cli.py` (schema `KHK_BAT_TU_CLI_V1`) và
 //! `bo_sung.py`, cộng chín operator Bát Tự của engine (Run22504-28104).
 //!
 //! - Lịch (tiết khí, tứ trụ, số ngày tới tiết) lấy từ [`khk_lich`].

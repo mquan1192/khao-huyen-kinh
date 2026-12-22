@@ -2,6 +2,8 @@
   "schema": "KHAO_HUYEN_KINH_REMOTE_SOURCE_PROFILE_V1",
   "status": "CANDIDATE",
   "repository": "mquan1192/khao-huyen-kinh",
+  "source_commit": "aecfdd7269855b0a06c711649816d8579bb67d90",
+  "archive_tag": "v2.0.1-python",
   "canonical_root": "artifact",
   "required_workflow": "verify-khao-huyen-kinh",
   "boot_entry": "artifact/INIT_KHAO_HUYEN_KINH.md",

@@ -6,6 +6,7 @@
 mod doi_chieu;
 mod duong;
 mod gia;
+mod kb;
 mod sinh;
 mod so_nguon;
 mod tri_thuc;
@@ -18,7 +19,7 @@ use std::process::ExitCode;
 use gia::{Loi, doc};
 
 const CACH_DUNG: &str = "cách dùng (trong rust/): cargo run -q -p khk-cong-cu -- <lệnh>
-  sinh               ghi lại các tệp sinh từ dữ liệu gốc (JSON nhúng, the_sach.rs, bảng đối chiếu)
+  sinh               ghi lại các tệp sinh từ dữ liệu gốc (JSON nhúng, the_sach.rs, bảng đối chiếu, trang KB)
   kiem               kiểm dữ liệu gốc và các tệp sinh, không ghi gì
   truc-tuyen [chữ]   tải lại trang Wikisource, kiểm câu trích còn đúng nguyên văn; [chữ] lọc theo tên trang hoặc tệp";
 
@@ -43,7 +44,9 @@ fn chay(args: &[&str]) -> Result<(Vec<String>, bool), Loi> {
             let cau = if ghi.is_empty() {
                 vec!["Tệp sinh đã khớp dữ liệu gốc, không ghi gì.".to_owned()]
             } else {
-                ghi.into_iter().map(|t| format!("đã ghi {t}")).collect()
+                ghi.into_iter()
+                    .map(|t| format!("đã ghi hoặc gỡ {t}"))
+                    .collect()
             };
             Ok((cau, true))
         }
@@ -52,6 +55,11 @@ fn chay(args: &[&str]) -> Result<(Vec<String>, bool), Loi> {
             for t in sinh::tep_lech()? {
                 loi.push(format!("{} lệch dữ liệu gốc, chạy lệnh sinh", t.duong));
             }
+            loi.extend(
+                sinh::tep_thua()?
+                    .into_iter()
+                    .map(|t| format!("{t} thừa, chạy lệnh sinh")),
+            );
             let dat = loi.is_empty();
             if dat {
                 loi.push("Dữ liệu gốc hợp lệ, tệp sinh khớp.".to_owned());

@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: CANDIDATE_GENERATOR_V2
-requirements: candidate-space definition, constraints, ranking model, top-k budget, diversity rule, equal-budget baseline
-policy: ranking score is not probability; combined numerical+symbolic model requires separate walk-forward validation.

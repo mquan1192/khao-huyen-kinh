@@ -1,5 +1,5 @@
 //! Trang Lá số (`/la-so`, bản D2): nhập ngày giờ sinh một lần, xem Tử Vi, Bát Tự, Sổ vận mệnh; hướng
-//! dẫn đọc theo thứ tự; xuất Markdown. Nội dung giữ như bản cũ (`web/static/app-laso.js`,
+//! dẫn đọc theo thứ tự; xuất Markdown. Nội dung giữ như bản cũ (`app-laso.js`,
 //! `app-render.js`, `huong-dan.js`, `xuat-md.js`), trình bày lại theo D2.
 //!
 //! - [`trang`]: trang `GET /la-so` (biểu mẫu, thẻ Cách dùng, chỗ chèn kết quả).

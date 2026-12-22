@@ -1,9 +1,9 @@
 //! Trạch Nhật KHK: tìm ngày giờ cho một việc theo 欽定協紀辨方書.
 //!
-//! Bản Rust của chuỗi operator engine mà `skills/khk-trach-nhat/scripts/trach_nhat_cli.py` nạp qua gate
+//! Bản Rust của chuỗi operator engine mà `trach_nhat_cli.py` nạp qua gate
 //! `CURRENT_RUN32354/ORCHESTRATION/practical_source_operator_gate_p1.py` (engine run 42854), cùng shim lịch
 //! `swisseph_kh_shim.py` (bảng tiết khí JPL của `khk-lich`). Bảng YAML của engine được
-//! `rust/tools/sinh_trach_nhat.py` đổi sang `data/xjbf.json` và nhúng vào tệp chạy. Lớp CLI (kiểm đầu vào,
+//! `sinh_trach_nhat.py` (bản Python đã lưu trữ) đổi sang `data/xjbf.json` và nhúng vào tệp chạy. Lớp CLI (kiểm đầu vào,
 //! dịch sang tiếng Việt, âm lịch, cảnh báo) nằm ở `khk-cli`.
 //!
 //! Thứ tự xếp hạng là mô hình hình thức (`FORMAL_MODEL`), không phải xác suất.

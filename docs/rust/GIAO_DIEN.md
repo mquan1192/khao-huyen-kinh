@@ -59,6 +59,8 @@ Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080 
 
 ### 3.3. Bật giao diện mới
 
+Từ 22/12/2026 (chặng R6) giao diện cũ và biến `KHK_GIAO_DIEN` đã bị gỡ: biến này đặt giá trị gì cũng bị bỏ qua, `/index.html` và `/hom-nay.html` chuyển 308 về Trang chủ, `web/static` chỉ còn icon trang và `/assets/*` cho dashboard. Dữ liệu trong `web/giao-dien/du-lieu/` do `khk-cong-cu -- sinh` ghi từ `du-lieu/`. Đoạn dưới là cách chạy trong lúc chuyển đổi.
+
 Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc định là `moi`; `KHK_GIAO_DIEN=cu` phục vụ giao diện `web/static` như cũ. `rust/tools/golden_web.py` tự đặt `cu` cho máy chủ Rust để vẫn so khớp với `web/server.py`. Ở chế độ `moi`, `/index.html` chuyển 308 về Trang chủ mới; các tệp khác của `web/static` vẫn phục vụ như ở `cu`, vì dashboard qhome.cloud dùng `/assets/*` (font, logo, có CORS) và thẻ nhúng `/hom-nay.html`. `/api/*` giữ nguyên. `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang mới: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
 
 ### 3.4. Bảo mật
@@ -95,7 +97,7 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 | LCP, 4G mô phỏng, 390 px | < 1 giây |
 | Tương phản chữ (WCAG 2.2 AA) | ≥ 4,5:1 chữ thường, ≥ 3:1 chữ lớn |
 
-- `rust/tools/ngan_sach.py`: đo kích thước gzip theo từng trang, đếm lớp kính, báo vượt ngưỡng (mã thoát 1).
+- `rust/crates/khk-web/tests/ngan_sach.rs` (trước 22/12/2026 là `rust/tools/ngan_sach.py`): đo kích thước gzip theo từng trang, đếm lớp kính, vượt ngưỡng thì test đỏ.
 - `rust/tools/chup_giao_dien.js` (Playwright có sẵn trong container): chụp mọi trang ở 390, 768, 1080 và 1440 px, sáng và tối, ghi lỗi console. Ảnh không commit; ảnh đưa vào báo cáo PR.
 
 ## 6. Kiểm
@@ -194,7 +196,7 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 
 ## 15. Đại Lục Nhâm (22/12/2026)
 
-- Thẻ thứ ba của Hỏi một việc, chỉ có ở bản Rust. Phép tính: `khk-tam-thuc/src/luc_nham.rs`; ghép lời: `khk-web/src/ghep/luc_nham.rs`; hiển thị: `khk-giao-dien/src/luc_nham.rs`. Lời và câu sách ở `knowledge/luc_nham/`, chép sang `luc_nham.json` bằng `rust/tools/sinh_tri_thuc.py`.
+- Thẻ thứ ba của Hỏi một việc, chỉ có ở bản Rust. Phép tính: `khk-tam-thuc/src/luc_nham.rs`; ghép lời: `khk-web/src/ghep/luc_nham.rs`; hiển thị: `khk-giao-dien/src/luc_nham.rs`. Lời và câu sách ở `du-lieu/tri-thuc/luc_nham/`, chép sang `luc_nham.json` bằng `rust/tools/sinh_tri_thuc.py`.
 - Phép tính khớp 720 khóa mẫu và 75 lá số in trong 六壬大全. Phép thiệp hại lấy độ sâu; quyển 9 có một lá số (庚辰日午时辰将) theo cách khác, bản khác của khóa này hiện ở mục ghi chú.
 - Nguyệt tướng đổi đúng giờ trung khí. Quý nhân ngày hay đêm theo giờ mặt trời mọc, lặn ở nơi hỏi; người dùng tự chọn được ở Tùy chọn.
 - Trang xét 56 trên 62 khóa: 31 khóa nhận ra từ bàn (`luc_nham.rs`) và 25 khóa xét thêm năm, tháng, mùa, ngày Lập, bản mệnh, hành niên (`luc_nham_hoan_canh.rs`). Cả 25 khóa có test theo ví dụ in dưới định nghĩa trong sách. Ví dụ của 刑傷 chỉ trúng khi lấy sơ truyền theo dị bản của phép thiệp hại. Sáu khóa chưa xét ghi lý do ở trường `chua_xet` của `khoa_the.yaml`; trang nêu tên sáu khóa ấy.
@@ -205,7 +207,7 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 ## 16. Bốn tính năng từ đợt đọc sách 22/12/2026
 
 - Cả bốn chỉ có ở bản Rust. `/api/*` giữ nguyên; phần mới chỉ nằm trong trang và các đoạn `/phan/*`.
-- **Mộng và điềm** (`/mong-diem`, `khk-giao-dien/src/mong_diem.rs`, dữ liệu `knowledge/tap_chiem/`): `phan/giai-mong` tìm trong 988 điềm của Chu Công Giải Mộng, chỉ xét phần nói về thứ thấy trong mơ, khớp đúng dấu trước rồi mới khớp không dấu. Điềm có `nen_an` không hiện. `phan/diem-la` tra 12 loại điềm theo giờ của Ngọc Hạp Ký. Mỗi điềm một sách làm chứng, trang ghi rõ chỉ để tham khảo.
+- **Mộng và điềm** (`/mong-diem`, `khk-giao-dien/src/mong_diem.rs`, dữ liệu `du-lieu/tri-thuc/tap_chiem/`): `phan/giai-mong` tìm trong 988 điềm của Chu Công Giải Mộng, chỉ xét phần nói về thứ thấy trong mơ, khớp đúng dấu trước rồi mới khớp không dấu. Điềm có `nen_an` không hiện. `phan/diem-la` tra 12 loại điềm theo giờ của Ngọc Hạp Ký. Mỗi điềm một sách làm chứng, trang ghi rõ chỉ để tham khảo.
 - **Bấm nhanh** (thẻ thứ tư của Hỏi một việc, `phan/bam-nhanh`): Tiểu Lục Nhâm theo tháng, ngày, giờ âm lịch. Hỏi từ 23 giờ tính sang ngày sau. Tháng nhuận tính như tháng thường; sách không nói tới.
 - **Cửa, phòng, bếp** (tấm trong bước ba của Phong thủy, `phan/phong-thuy-bep`): phép tính ở `khk-tri-thuc/src/phong_thuy/cua_bep.rs`, tên sao khớp 64 cặp cửa và phòng chính của Dương Trạch Tam Yếu. Chỗ đặt gian bếp hai sách khác nhau, trang nêu cả hai.
 - **Lục Hào, xét sâu**: phép xét ở `khk-dich/src/luc_hao_sau.rs`, ghép lời ở `khk-web/src/ghep/luc_hao.rs`. Kết quả thêm tiến thần, thoái thần, phản ngâm, phục ngâm, ám động, nhật phá, quái thân ở hào ẩn, các ngày có thể ứng kèm lý do. Hào tĩnh bị ngày xung ghi theo lệ vượng tướng, lời ghi nêu cả hai tên vì sách không giữ chặt lệ này.

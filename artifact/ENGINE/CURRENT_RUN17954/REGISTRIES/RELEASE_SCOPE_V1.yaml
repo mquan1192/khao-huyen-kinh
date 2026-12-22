@@ -1,8 +1,0 @@
-artifact_kind: STANDALONE_RESEARCH_DESIGN_RELEASE
-calendar: DISABLED_BLOCKED_BY_TABLE
-canonical_promotion: false
-predictive_claim: false
-public_contract: '1.0'
-claim_firewall: BOUND
-chat_memory_dependency: false
-c37_gate: READY_PENDING_FULL_CHECKPOINT

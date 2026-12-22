@@ -6,7 +6,7 @@ use serde_yaml_ng::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, cac_tep_yaml, chuoi_json, doc, goc, json_thut, vat};
-use crate::{doi_chieu, so_nguon, tu_dien};
+use crate::{doi_chieu, kb, so_nguon, tu_dien};
 
 /// Một tệp sinh: đường dẫn từ gốc repo và nội dung đúng.
 #[derive(Debug)]
@@ -48,6 +48,20 @@ fn tri_thuc() -> Result<Vec<(&'static str, Value)>, Loi> {
         .into_iter()
         .map(|t| Ok((t.to_owned(), doc(&format!("{goc}/luc_nham/{t}.yaml"))?)))
         .collect::<Result<Vec<_>, Loi>>()?;
+    let luc_hao = |t: &str| doc(&format!("{goc}/luc_hao/{t}"));
+    let quy_tac_que_mau = vat([
+        ("quy_tac", luc_hao("quy_tac.yaml")?),
+        ("que_mau", luc_hao("que_mau.yaml")?),
+    ]);
+    // Chỉ dùng trong test của `khk-dich`.
+    let luc_hao_kiem = vat([
+        ("bang_64_que", luc_hao("bang_64_que.yaml")?),
+        ("que_sach", luc_hao("que_sach.json")?),
+    ]);
+    let tap_chiem = ["giai_mong", "diem_theo_gio", "tieu_luc_nham"]
+        .into_iter()
+        .map(|t| Ok((t.to_owned(), doc(&format!("{goc}/tap_chiem/{t}.yaml"))?)))
+        .collect::<Result<Vec<_>, Loi>>()?;
     let ma_sach: Vec<Value> = doc(duong::WORKS)?
         .o("works")
         .ds()
@@ -65,6 +79,9 @@ fn tri_thuc() -> Result<Vec<(&'static str, Value)>, Loi> {
         ),
         ("van_khan", van_khan),
         ("luc_nham", vat_tu(luc_nham)),
+        ("tap_chiem", vat_tu(tap_chiem)),
+        ("luc_hao", quy_tac_que_mau),
+        ("luc_hao_kiem", luc_hao_kiem),
         ("the_co_thu", the),
     ])
 }
@@ -74,7 +91,7 @@ fn the_sach() -> Result<String, Loi> {
     let d = doc(&format!("{}/cards.yaml", duong::TRI_THUC))?;
     let the = d.o("cards").ds();
     let mut ra = format!(
-        "//! Thẻ lời sách của `knowledge/cards.yaml`, sinh bởi `rust/tools/sinh_the_sach.py`. Không sửa tay.\n\n\
+        "//! Thẻ lời sách của `du-lieu/tri-thuc/cards.yaml`, sinh bởi `khk-cong-cu -- sinh`. Không sửa tay.\n\n\
          use crate::the::The;\n\n\
          /// Mọi thẻ, đúng thứ tự trong `cards.yaml`.\n\
          #[rustfmt::skip]\n\
@@ -120,6 +137,7 @@ pub(crate) fn cac_tep() -> Result<Vec<Tep>, Loi> {
         con.into_iter()
             .map(|(duong, noi_dung)| Tep { duong, noi_dung }),
     );
+    ra.extend(kb::cac_tep()?);
     Ok(ra)
 }
 
@@ -133,25 +151,37 @@ pub(crate) fn tep_lech() -> Result<Vec<Tep>, Loi> {
         .collect())
 }
 
-/// Ghi lại các tệp lệch; trả đường dẫn đã ghi.
+/// Trang KB không còn nguồn nào sinh ra.
+pub(crate) fn tep_thua() -> Result<Vec<String>, Loi> {
+    kb::trang_thua(&cac_tep()?)
+}
+
+/// Ghi lại các tệp lệch, gỡ trang KB thừa; trả đường dẫn đã đụng tới.
 pub(crate) fn ghi() -> Result<Vec<String>, Loi> {
-    tep_lech()?
+    let thua = tep_thua()?;
+    for t in &thua {
+        std::fs::remove_file(goc().join(t)).map_err(|e| Loi(format!("{t}: {e}")))?;
+    }
+    let mut ra = tep_lech()?
         .into_iter()
         .map(|t| {
             std::fs::write(goc().join(&t.duong), &t.noi_dung)
                 .map_err(|e| Loi(format!("{}: {e}", t.duong)))?;
             Ok(t.duong)
         })
-        .collect()
+        .collect::<Result<Vec<_>, Loi>>()?;
+    ra.extend(thua);
+    Ok(ra)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::tep_lech;
+    use super::{tep_lech, tep_thua};
 
     #[test]
     fn tep_sinh_khop_du_lieu_goc() {
         let lech: Vec<String> = tep_lech().unwrap().into_iter().map(|t| t.duong).collect();
+        assert_eq!(tep_thua().unwrap(), Vec::<String>::new());
         assert_eq!(
             lech,
             Vec::<String>::new(),

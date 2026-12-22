@@ -1,6 +1,0 @@
-public_contract: '1.0'
-python: '>=3.11'
-profile_contract: NAMED_PROFILE_WHERE_REQUIRED
-silent_schema_upgrade: false
-historical_special_test_runners: PRESERVED
-canonical_project_promotion: SEPARATE_AUTHORITY_ACTION

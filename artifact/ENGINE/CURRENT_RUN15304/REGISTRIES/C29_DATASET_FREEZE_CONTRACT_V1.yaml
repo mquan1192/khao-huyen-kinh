@@ -1,7 +1,0 @@
-status: C29_DATASET_FREEZE_CONTRACT_READY
-through_run: 15304
-required_manifest: [dataset_id, schema_version, provenance, observation_cutoff, content_sha256, row_count]
-mutation_after_freeze: FORBIDDEN
-new_bytes_require_new_dataset_id_or_version: true
-real_dataset_present: false
-canonical_promotion: false

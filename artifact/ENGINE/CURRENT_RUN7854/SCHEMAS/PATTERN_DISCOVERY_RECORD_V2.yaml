@@ -1,4 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: PATTERN_DISCOVERY_RECORD_V2
-features: [differences, parity, residues, range, pair_support]
-policy: discovery_only until frozen and tested on holdout/walk-forward; trial count must be preserved by experiment registry.

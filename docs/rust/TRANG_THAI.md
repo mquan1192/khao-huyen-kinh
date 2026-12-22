@@ -29,9 +29,10 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R5c | Bản phát hành Rust đầu tiên `v2.0.0` (Environment `release` và 6 secret do chủ dự án đặt 20/12/2026) | Xong | Đã lên GitHub và R2 `qplat-releases/khk/v2.0.0/`; kiểm SHA-256 và chữ ký đạt 21/12 | #170 |
 | R5d | `v2.0.1`: ô tìm Từ điển (#171), canonical theo `QHOME_URL_KHK`; bản nâng trên LXC `web` (qmystic.qhome.cloud, v2.0.0 đã chạy thử từ 21/12, đỉnh 39 MB) | Đang làm | | |
 | R6a | Đóng băng bộ ca mẫu đã khớp Python để test Rust đối chiếu mà không cần Python (mục "Bộ mẫu đóng băng") | Xong | 16 bộ ca của các môn (`khk-cli`), 6 hồ sơ API (`khk-web`), 1,9 MB; `trach-nhat-text` trước đây so nhầm đường, nay so đúng: 116/116 khớp | |
-| R6b | Cất bản Python lên R2 `khk/luu-tru/` bằng tag `vX.Y.Z-python` (PHAT_HANH.md § 9) | Đang làm | | |
-| R6c | Công cụ của repo bằng Rust (`khk-cong-cu`): sinh dữ liệu từ YAML, kiểm sổ nguồn, thẻ, phong thủy, văn khấn, và kiểm câu trích với Wikisource | Xong | 9 tệp sinh khớp từng byte với bản Python; `kiem` chạy trong `cargo test` | |
-| R5 | Chuyển skill Claude sang `khk`, gỡ bản Python, prompt deploy | Chưa | | |
+| R6b | Cất bản Python lên R2 `khk/luu-tru/` bằng tag `vX.Y.Z-python` (PHAT_HANH.md § 9) | Đang làm | Quy trình ở PR #180; chờ tag `v2.0.1-python` trỏ vào `aecfdd7` | #180 |
+| R6c | Công cụ của repo bằng Rust (`khk-cong-cu`): sinh dữ liệu từ YAML, kiểm sổ nguồn, thẻ, phong thủy, văn khấn, và kiểm câu trích với Wikisource | Xong | 9 tệp sinh khớp từng byte với bản Python; `kiem` chạy trong `cargo test` | #183 |
+| R6d | Gỡ bản Python, `artifact/`, giao diện cũ và biến `KHK_GIAO_DIEN`; gom dữ liệu về `du-lieu/`; skill gọi `khk`; CI và các bước kiểm chỉ dùng cargo; trang KB sinh bằng `khk-cong-cu` | Xong | Bộ mẫu của mọi môn và 6 hồ sơ API vẫn khớp | #183 |
+| R7 | Deploy gộp lên LXC `web` cùng các tính năng từ sách mới | Chưa | | |
 
 ## Số đo
 
@@ -59,12 +60,12 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo build --release -p khk-cli
 cd ..
-PYTHONDONTWRITEBYTECODE=1 python3 -I -B rust/tools/golden.py lich
+node web/tests/tu_dien_tim.cjs
 ```
 
 ## Bộ mẫu đóng băng
 
-Khi gỡ bản Python, test Rust vẫn cần kết quả để đối chiếu. `golden.py <môn> --chup` và `golden_web.py --chup` ghi kết quả của bản Rust thành tệp mẫu, chỉ khi mọi ca vừa khớp bản Python (trừ khác biệt đã biết trong `KHAC_BIET.md`):
+Test Rust đối chiếu với kết quả của bản Python mà không cần Python. Trước khi gỡ, `golden.py <môn> --chup` và `golden_web.py --chup` đã ghi kết quả của bản Rust thành tệp mẫu, chỉ khi mọi ca vừa khớp bản Python (trừ khác biệt đã biết trong `KHAC_BIET.md`):
 
 | Tệp mẫu | Test đọc | Nội dung mỗi dòng |
 |---|---|---|

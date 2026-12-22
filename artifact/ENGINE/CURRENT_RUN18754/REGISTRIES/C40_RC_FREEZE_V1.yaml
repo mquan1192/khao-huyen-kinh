@@ -1,8 +1,0 @@
-status: FROZEN
-public_contract: '1.0'
-feature_creep: false
-allowed_changes:
-- P0
-- P1_ENABLED_SCOPE
-- DOC_TEST_PARITY
-- PACKAGING_INTEGRITY

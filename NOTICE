@@ -4,8 +4,7 @@ Copyright 2026 mquan1192
 Mã nguồn và nội dung do dự án viết được cấp phép theo Apache License 2.0 (tệp LICENSE).
 
 Phần không thuộc giấy phép trên, giữ giấy phép gốc:
-- Phông chữ Inter, Lexend, Noto Serif: SIL Open Font License 1.1
-  (web/static/assets/fonts/OFL-Inter.txt, web/static/fonts/OFL-*.txt).
+- Phông chữ Inter: SIL Open Font License 1.1 (web/static/assets/fonts/OFL-Inter.txt).
 - Đường nét sáu chữ Tất Đàn trong web/giao-dien/kinh-luan.js: rút từ phông Noto Sans Siddham
   (Copyright 2022 The Noto Project Authors, https://github.com/notofonts/siddham), SIL Open Font License 1.1.
 - Bộ skill Q Kit trong .claude/ (repo mquan1192/ai-skills): giấy phép và ghi công
@@ -14,11 +13,11 @@ Phần không thuộc giấy phép trên, giữ giấy phép gốc:
   lint trong rust/lints-beautifulrust/: chép từ github.com/morganlinton/BeautifulRust
   (commit 3557764), MIT, (c) 2026 Morgan Linton (rust/lints-beautifulrust/LICENSE-BeautifulRust).
   Không chép bản tóm tắt Effective Rust (CC BY-NC-ND 4.0) và Bevy.
-- Nguyên văn cổ thư trong sources/ và knowledge/: các đoạn ngắn chép từ zh.wikisource,
+- Nguyên văn cổ thư trong du-lieu/: các đoạn ngắn chép từ zh.wikisource,
   sách đã hết thời hạn bảo hộ; nguồn và vị trí ghi kèm từng thẻ. Bản dịch tiếng Việt
   do dự án làm.
 - Văn khấn: lời soạn lại theo khung chung của nhiều bản, không chép nguyên bản in nào
-  (knowledge/van_khan/nguon.yaml).
+  (du-lieu/tri-thuc/van_khan/nguon.yaml).
 
 Nội dung KHK chỉ để tra cứu và tham khảo theo sách cổ, không phải lời khuyên
 cho quyết định về sức khỏe, pháp lý hay tài chính.

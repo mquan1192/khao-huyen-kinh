@@ -1,1 +1,0 @@
-Cold-boot from FULL Run34454. Verify checksum/static/root regression plus Run4304/4354 special runners. Expected: R2 CLOSED_VERIFIED; cumulative 4081/4081; V0.23.x-DEV; no release/promotion; empirical NO_RELIABLE_BASIS_NO_REAL_DATASET; Run34455 unopened and approved for R3 terminal closure.

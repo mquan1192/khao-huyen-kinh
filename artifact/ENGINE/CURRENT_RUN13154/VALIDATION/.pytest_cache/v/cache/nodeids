@@ -1,8 +1,0 @@
-[
-  "test_run13154.py::test_checkpoint",
-  "test_run13154.py::test_empirical_guard",
-  "test_run13154.py::test_next",
-  "test_run13154.py::test_no_full_dlr",
-  "test_run13154.py::test_partial_100",
-  "test_run13154.py::test_partial_64"
-]

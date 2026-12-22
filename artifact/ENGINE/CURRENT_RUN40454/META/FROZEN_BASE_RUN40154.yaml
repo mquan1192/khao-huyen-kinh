@@ -1,5 +1,0 @@
-base_run: 40154
-base_status: HANDOFF_VERIFIED_SAFE
-run40155_at_base: UNOPENED
-release_action_at_base: NONE
-rc_gate_at_base: QUALIFIED_FOR_RC_DECISION

@@ -1,4 +1,4 @@
-//! Máy chủ `khk-web`: cùng API và trang tĩnh với `web/server.py` + `web/khk_api.py`, nhưng tính
+//! Máy chủ `khk-web`: cùng API và trang tĩnh với `server.py` + `khk_api.py`, nhưng tính
 //! ngay trong tiến trình bằng các crate Rust (qua `khk_cli::chay_mon`) thay vì chạy CLI Python.
 //! Các API ghép (`xem-ngay`, `lich-thang`, `bat-trach`, `xuat-md`, `van-khan`, `phong-thuy`), thẻ
 //! "Hôm nay" và lịch ngày ở module `ghep`, port từ các tệp cùng tên trong `web/`.
@@ -24,7 +24,7 @@ use std::time::Duration;
 use axum::Router;
 use tokio::net::TcpSocket;
 
-pub use cau_hinh::{CauHinh, GiaoDien};
+pub use cau_hinh::CauHinh;
 pub use ket_noi::{KetNoi, NhanKetNoi};
 pub use xu_ly::May;
 

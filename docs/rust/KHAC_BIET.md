@@ -1,5 +1,7 @@
 # Khác biệt có chủ ý giữa bản Rust và bản Python
 
+Bản Python đã gỡ khỏi `main` ngày 22/12/2026; `golden.py`, `golden_web.py` nằm trong gói lưu trữ. Kết quả đã khớp được giữ trong bộ mẫu `tests/mau`. Bảng dưới giữ nguyên để tra lý do.
+
 Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (`rust/tools/golden.py`). Các khác biệt dưới đây là cố ý, được `golden.py` tính riêng thành "khác biệt đã biết". Thêm mục mới phải ghi lý do và được chủ dự án duyệt.
 
 | # | Trường hợp | Python | Rust | Lý do |

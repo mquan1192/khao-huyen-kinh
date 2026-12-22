@@ -1,9 +1,0 @@
-claim_id:
-claim_type: HISTORICAL | TRADITIONAL | COMPUTATIONAL | ASTRONOMICAL | EMPIRICAL
-statement:
-system:
-school:
-sources: []
-confidence: HIGH | MEDIUM | LOW | SPECULATIVE
-verification_status: VERIFIED | PARTIALLY_VERIFIED | UNVERIFIED | CONFLICTED
-notes:

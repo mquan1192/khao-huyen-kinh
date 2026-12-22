@@ -1,12 +1,12 @@
-//! Hai API mỏng của web: `POST /api/phong-thuy` (`web/phong_thuy_api.py`) và
-//! `POST /api/van-khan` (`web/van_khan_api.py`). Kiểm trường, gọi hàm tri thức, đổi lỗi.
+//! Hai API mỏng của web: `POST /api/phong-thuy` (`phong_thuy_api.py`) và
+//! `POST /api/van-khan` (`van_khan_api.py`). Kiểm trường, gọi hàm tri thức, đổi lỗi.
 
 use khk_lich::thoi_gian::Ngay;
 use serde_json::{Map, Value, json};
 
 use crate::{Loi, phong_thuy as pt, van_khan as vk};
 
-/// Lỗi trả cho trình duyệt, như `ApiError` của `web/khk_api.py`.
+/// Lỗi trả cho trình duyệt, như `ApiError` của `khk_api.py`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ApiLoi {
     /// Lỗi có mã và mã HTTP.

@@ -1,0 +1,49 @@
+# Lời sách Bát Trạch Minh Kính (八宅明鏡, đề Nhược Quán đạo nhân 箬冠道人) về bếp, giường, chỗ thờ, nhà vệ sinh và
+# các thế nhà nên tránh. Nguồn: ảnh bản khắc 1760 trên Internet Archive (20260507_20260507_0702), chép tay ngày
+# 22/12/2026. Tờ tính theo trình xem của trang đó: quyển thượng tờ = lá + 281, quyển hạ tờ = lá + 330.
+# Bỏ các câu về chuồng trại, cối giã. Câu Hán hay nói nặng; phần `dich` dịch nhẹ lời, không phải lời báo trước.
+# Kiểm: khk-cong-cu -- kiem
+version: 1
+nguon: btmk
+bo_tri:
+  - {id: bep_ngoi, viec: bep, theo: phuong_xau, to: 292, han: "竈屋方位宜壓本命之絶六禍五方", viec_lam: "Bếp đặt ở phương xấu của người chủ", dich: "Gian bếp nên đè lên bốn phương xấu của mệnh chủ: Tuyệt Mệnh, Lục Sát, Họa Hại, Ngũ Quỷ."}
+  - {id: bep_mieng, viec: mieng_bep, theo: phuong_tot, to: 292, han: "竈口宜向本命之生天延伏方", viec_lam: "Miệng bếp quay về phương tốt của người chủ", dich: "Miệng bếp nên quay về Sinh Khí, Thiên Y, Diên Niên, Phục Vị của mệnh chủ."}
+  - {id: bep_mieng_la_gi, viec: mieng_bep, theo: null, to: 304, han: "火門者鍋底納柴燒火之方", viec_lam: "Miệng bếp là chỗ đút củi", dich: "Miệng bếp là chỗ đút củi nhóm lửa dưới đáy nồi."}
+  - {id: bep_dong, viec: mieng_bep, theo: phuong_tot, to: 304, han: "如東命人火門朝東卦則吉向西卦則凶西命人火門向西卦則吉向東卦則凶", viec_lam: "Mệnh Đông quay miệng bếp về nhóm Đông, mệnh Tây về nhóm Tây", dich: "Người mệnh Đông thì miệng bếp quay về bốn quẻ Đông là tốt, quay về bốn quẻ Tây là xấu; người mệnh Tây thì ngược lại."}
+  - {id: cua_lon, viec: cua, theo: phuong_tot, to: 301, han: "大門宜安於本命之四吉方不可安於本命之四凶方", viec_lam: "Cửa lớn mở ở phương tốt", dich: "Cửa lớn nên đặt ở bốn phương tốt của mệnh chủ, không đặt ở bốn phương xấu."}
+  - {id: giuong, viec: giuong, theo: phuong_tot, to: 303, han: "陽宅諸事惟牀易爲其立法有四宜合命之吉方為最", viec_lam: "Giường ở phương tốt của người nằm", dich: "Trong các việc sửa nhà, kê giường là dễ nhất. Có bốn cách tính, hợp phương tốt của mệnh là quan trọng nhất."}
+  - {id: phong_rieng, viec: giuong, theo: phuong_tot, to: 303, han: "東命弟居東西命兄居西無不福壽", viec_lam: "Chia phòng theo mệnh từng người", dich: "Em mệnh Đông ở phía đông, anh mệnh Tây ở phía tây, ai cũng được phúc thọ."}
+  - {id: giuong_xa, viec: giuong, theo: null, to: 324, han: "安牀不宜擔梁", viec_lam: "Không kê giường dưới xà nhà", dich: "Không kê giường ngay dưới xà."}
+  - {id: giuong_cua, viec: giuong, theo: null, to: 325, han: "牀怕房門相冲以一屏風抵之乃佳", viec_lam: "Giường bị cửa phòng chiếu thẳng thì đặt bình phong", dich: "Giường ngại cửa phòng chiếu thẳng vào; đặt một tấm bình phong che là được."}
+  - {id: tho, viec: ban_tho, theo: phuong_tot, to: 305, han: "土地祠神祖先祠堂皆香火也安本命之吉方則得福", viec_lam: "Bàn thờ ở phương tốt của người chủ", dich: "Thờ thổ địa, thần, tổ tiên đều là hương hỏa; đặt ở phương tốt của mệnh chủ thì được phúc."}
+  - {id: ve_sinh, viec: ve_sinh, theo: phuong_xau, to: 315, han: "本命之四凶方宜安竈座坑厠井碓磨等壓之", viec_lam: "Nhà vệ sinh đặt ở phương xấu của người chủ", dich: "Bốn phương xấu của mệnh chủ nên đặt bếp, nhà vệ sinh, giếng để đè."}
+the_nha:
+  - {id: truoc_cao_sau_thap, to: 312, ten: 過頭屋, han: "前高後低", viec: "Nhà trước cao, sau thấp"}
+  - {id: hai_ben_dam, to: 312, ten: 推車屋, han: "屋後兩傍有直屋", viec: "Hai bên sau nhà có hai dãy nhà chạy dọc"}
+  - {id: sau_nha_dai, to: 312, ten: 直射煞, han: "屋後有直屋", viec: "Sau nhà có dãy nhà đâm thẳng tới"}
+  - {id: giua_cao, to: 312, ten: 衝天煞, han: "左右屋低中高", viec: "Hai bên thấp, giữa vọt cao"}
+  - {id: goc_mai_doi, to: 312, ten: 埋兒煞, han: "四簷屋角相對", viec: "Bốn góc mái chụm vào nhau trong sân"}
+  - {id: xa_dam_mai, to: 313, ten: 穿心煞, han: "屋前如有梁木搭披暗沖簷架者", viec: "Trước nhà có xà, cây gác đâm vào mái hiên"}
+  - {id: sau_nha_ten, to: 313, ten: 暗箭煞, han: "屋後如箭暗沖者", viec: "Sau nhà có vật như mũi tên chĩa vào"}
+  - {id: chu_cong, to: 313, ten: 工字煞, han: "廳後高軒又有正房如工字樣", viec: "Nhà nối thành hình chữ Công (工)"}
+  - {id: nha_ben_mot_phia, to: 313, ten: 亡字煞, han: "前後兩進有一邊側廂者", viec: "Hai lớp nhà chỉ có chái ở một bên"}
+  - {id: tuong_dau_hoi, to: 313, ten: 金字煞, han: "不論前後天井兩傍如有山牆對照", viec: "Đầu hồi nhà khác chĩa vào sân", ghi: "Sách thêm: ở phía tây thì nặng hơn."}
+  - {id: vat_chan_cua, to: 313, ten: 孤獨煞, han: "不論前後門首或楹柱或牆垜或屋尖當門者", viec: "Cột, trụ tường hoặc góc mái đứng ngay trước cửa"}
+  - {id: ba_cua_pham, to: 313, ten: null, han: "一家連開三門如品字", viec: "Ba cửa mở liền nhau thành hình chữ Phẩm (品)", ghi: "Sách nói dễ cãi vã."}
+  - {id: hai_cua_doi, to: 313, ten: 相罵門, han: "兩門對面謂相罵門", viec: "Hai cửa đối thẳng mặt nhau", ghi: "Sách nói trong nhà không hòa."}
+  - {id: hon_non_bo, to: 313, ten: 墜胎煞, han: "臥房前不宜堆假山土山", viec: "Hòn non bộ, ụ đất ngay trước phòng ngủ"}
+  - {id: da_truoc_cua, to: 313, ten: 磊落煞, han: "亂石當門", viec: "Đá lộn xộn trước cửa"}
+  - {id: rung_truoc, to: 314, ten: null, han: "住宅前有深林", viec: "Trước nhà có cụm cây rậm tối"}
+  - {id: gan_chua, to: 314, ten: null, han: "住屋前後有寺廟", viec: "Sát trước hoặc sau nhà có chùa, miếu"}
+  - {id: duong_chu_xuyen, to: 314, ten: null, han: "面前有路川字形", viec: "Trước nhà có đường chia ba như chữ Xuyên (川)"}
+  - {id: cot_giuong, to: 314, ten: 懸針煞, han: "牀橫有柱", viec: "Có cột đứng ngang giường"}
+menh_vi_du:
+  to: 386
+  ghi: "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của KHK."
+  nam:
+    - {nguyen: thuong, can_chi: 甲子, nam: 坎, nu: 艮}
+    - {nguyen: thuong, can_chi: 乙丑, nam: 離, nu: 乾}
+    - {nguyen: trung, can_chi: 甲子, nam: 巽, nu: 坤}
+    - {nguyen: trung, can_chi: 乙丑, nam: 震, nu: 震}
+    - {nguyen: ha, can_chi: 甲子, nam: 兌, nu: 艮}
+    - {nguyen: ha, can_chi: 乙丑, nam: 乾, nu: 離}

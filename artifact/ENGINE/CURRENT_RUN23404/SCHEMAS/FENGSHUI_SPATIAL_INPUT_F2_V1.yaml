@@ -1,9 +1,0 @@
-required:
-  - sitting_bearing
-  - facing_bearing
-zones:
-  item_required: [zone_type, bearing]
-  supported_types: [MAIN_DOOR, BEDROOM, BED, KITCHEN, DESK, ALTAR, LIVING, OTHER]
-site_observation_optional: [dragon, site, sand, water]
-resident_profile_optional: true
-privacy: DO_NOT_PERSIST_PERSONAL_INPUT_BEYOND_EXPLICIT_SESSION_STATE

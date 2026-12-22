@@ -1,8 +1,0 @@
-phase: LR-I/I1
-state: CLOSED_CANDIDATE
-wrong_profile: FAIL_CLOSED
-missing_source: FAIL_CLOSED
-input_boundaries: FAIL_CLOSED
-dependent_vote: FAIL_CLOSED
-random_pattern_trap: FAIL_CLOSED
-claim_overreach: FAIL_CLOSED

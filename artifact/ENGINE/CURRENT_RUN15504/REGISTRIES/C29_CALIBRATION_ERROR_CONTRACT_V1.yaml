@@ -1,7 +1,0 @@
-status: C29_CALIBRATION_ERROR_CONTRACT_READY
-through_run: 15504
-calibration_requires: PROBABILISTIC_FORECAST_WITH_DEFINED_EVENT
-ranking_scores: NOT_CALIBRATION_ELIGIBLE
-error_slices_required: [TIME, REGIME, PROFILE, MISSINGNESS, CONFIDENCE_BIN_IF_PROBABILISTIC]
-metric_predeclaration_required: true
-canonical_promotion: false

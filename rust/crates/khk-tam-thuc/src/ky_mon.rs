@@ -1,6 +1,6 @@
 //! Kỳ Môn Độn Giáp: địa bàn và bảng cục của engine, thiên bàn, cửu tinh, bát môn, bát thần (phép 轉盤).
 //!
-//! Bản Rust của `skills/khk-tam-thuc/scripts/khk_qimen.py` và ba operator engine mà CLI nạp:
+//! Bản Rust của `khk_qimen.py` và ba operator engine mà CLI nạp:
 //! `CURRENT_RUN9604/QIMEN/qimen_core.py` (địa bàn), `CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py`
 //! (bảng cục theo tiết, nguyên theo chi phù đầu) và `CURRENT_RUN13304/QIMEN/qimen_boundary_gate_c22.py`.
 

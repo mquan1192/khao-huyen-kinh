@@ -1,4 +1,4 @@
-//! Lịch một ngày cho thẻ "Lịch" (`GET /api/lich-ngay`), như `web/lich_ngay.py`: âm lịch, can chi,
+//! Lịch một ngày cho thẻ "Lịch" (`GET /api/lich-ngay`), như `lich_ngay.py`: âm lịch, can chi,
 //! hoàng đạo hay hắc đạo, trực, việc nên làm và kiêng theo Trạch Nhật, hướng Hỷ thần, Tài thần,
 //! Phúc thần. Không có dữ liệu cá nhân; kết quả giữ theo ngày (giờ Việt Nam).
 
@@ -259,7 +259,7 @@ fn ngay_cua_thang(d: Ngay, run: Chay, nho_thang: &l::BoNho) -> Result<Value, Loi
     }
 }
 
-/// `build(d, run)` của `web/lich_ngay.py`.
+/// `build(d, run)` của `lich_ngay.py`.
 ///
 /// # Errors
 ///

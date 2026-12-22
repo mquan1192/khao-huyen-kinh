@@ -1,8 +1,0 @@
-{
-  "run": 8654,
-  "status": "CANDIDATE",
-  "phase": "C6_PRODUCTION_REPRODUCIBILITY_HARDENING",
-  "module": "PRODUCTION/horizon_replan.py",
-  "validation_target": 12,
-  "next_run": 8655
-}

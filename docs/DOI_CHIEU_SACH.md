@@ -1,6 +1,6 @@
 # Đối chiếu chéo giữa các sách
 
-File này sinh tự động từ `sources/doi_chieu.yaml` bằng `python sources/tools/doi_chieu.py --write`. Đừng sửa tay.
+File này sinh tự động từ `du-lieu/so-nguon/doi_chieu.yaml` bằng `cargo run -q -p khk-cong-cu -- sinh` (trong `rust/`). Đừng sửa tay.
 
 Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc (không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.
 
@@ -76,7 +76,7 @@ Ngày đọc các bản chép: 2026-12-22. Mọi câu trích chép đúng từng
 
 Câu hỏi: Can Canh và can Tân có quý nhân ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_AT)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (THIEN_AT)`
 
 **Cách A (KHK chọn): Giáp Mậu Canh ở Sửu Mùi; Tân ở Dần Ngọ.** 10 sách.
 
@@ -108,7 +108,7 @@ Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này 
 
 Câu hỏi: Mỗi chi chứa những can nào?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bat_tu_cli.py (HIDDEN_STEMS)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/lib.rs (HIDDEN_STEMS)`
 
 **Cách A (KHK chọn): Tý Quý; Sửu Kỷ Quý Tân; Dần Giáp Bính Mậu; Mão Ất; Thìn Mậu Ất Quý; Tỵ Bính Mậu Canh; Ngọ Đinh Kỷ; Mùi Kỷ Đinh Ất; Thân Canh Nhâm Mậu; Dậu Tân; Tuất Mậu Tân Đinh; Hợi Nhâm Giáp.** 2 sách.
 
@@ -126,7 +126,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bat_tu_cli.py (HIDDEN_STEMS)`
 
 Câu hỏi: Lộc của Mậu và Kỷ ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_LOC)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (LOC)`
 
 **Cách A (KHK chọn): Giáp Dần, Ất Mão, Bính Mậu Tỵ, Đinh Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý.** 11 sách.
 
@@ -149,7 +149,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_LOC)`
 
 Câu hỏi: Can âm (Ất Đinh Kỷ Tân Quý) có Nhận không?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (than_sat_targets)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (cac_sao)`
 
 **Cách A (KHK chọn): Chỉ năm can dương có Nhận, ở chi đứng ngay sau Lộc.** 3 sách.
 
@@ -187,7 +187,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (than_sat_targets)`
 
 Câu hỏi: Mậu và Kỷ khởi vòng trường sinh ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_SINH)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (SINH)`
 
 **Cách A (KHK chọn): Mậu theo Bính, sinh ở Dần; Kỷ theo Đinh, sinh ở Dậu.** 3 sách.
 
@@ -218,7 +218,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_SINH)`
 
 Câu hỏi: Can âm có đi nghịch (chỗ can dương sinh là chỗ can âm tử) không?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (truong_sinh)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (truong_sinh)`
 
 **Cách A (KHK chọn): Có. Can dương đi thuận, can âm đi nghịch.** 4 sách.
 
@@ -239,7 +239,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (truong_sinh)`
 
 Câu hỏi: Thiên Đức của mười hai tháng ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_DUC)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (THIEN_DUC)`
 
 **Cách A (KHK chọn): Giêng Đinh, hai Thân (Khôn), ba Nhâm, tư Tân, năm Hợi (Càn), sáu Giáp, bảy Quý, tám Dần (Cấn), chín Bính, mười Ất, một Tỵ (Tốn), chạp Canh.** 10 sách.
 
@@ -265,7 +265,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_THIEN_DUC)`
 
 Câu hỏi: Nguyệt Đức của mười hai tháng ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (NGUYET_DUC)`
 
 **Cách A (KHK chọn): Dần Ngọ Tuất ở Bính; Thân Tý Thìn ở Nhâm; Hợi Mão Mùi ở Giáp; Tỵ Dậu Sửu ở Canh.** 8 sách.
 
@@ -285,7 +285,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC)`
 
 Câu hỏi: Nguyệt Đức Hợp của mười hai tháng ở can nào?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (NGUYET_DUC_HOP)`
 
 **Cách A (KHK chọn): Dần Ngọ Tuất ở Tân; Thân Tý Thìn ở Đinh; Hợi Mão Mùi ở Kỷ; Tỵ Dậu Sửu ở Ất.** 8 sách.
 
@@ -298,14 +298,14 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NGUYET_DUC_HOP)`
 - Tuyển Trạch Kỷ Yếu (Triều Tiên) (選擇紀要), trang `選擇紀要/上編`: 「月德合辛巳丁乙辛巳丁乙辛巳丁乙」 Hàng 月德合 của bảng tháng; bản chép viết 己 thành 巳.
 - Tuyển Trạch Yếu Lược (Triều Tiên) (選擇要略), trang `選擇要略/上`: 「辛己丁己辛己丁乙辛己丁乙」 Hàng 月德合 của bảng 日吉. Tháng Tư chép 己, các tháng Tám, Chạp cùng nhóm đều là 乙, có lẽ chép nhầm một chữ.
 
-**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào bo_sung.py (_NGUYET_DUC_HOP), chỉ nêu vị trí, không phán cát hung. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
+**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách cùng một bảng, không có dị bản; các chữ 巳, 已 thay 己 là chép nhầm. Đây là can ngũ hợp với Nguyệt Đức (丙辛, 壬丁, 甲己, 庚乙). KHK đã thêm vào phần bổ sung Bát Tự, chỉ nêu vị trí, không phán cát hung. Bổ sung 19/12/2026: thêm phiếu của Tuyển Trạch Kỷ Yếu, Tuyển Trạch Yếu Lược, cùng cách đã chọn.
 
 <a id="bt_sao_tam_hop"></a>
 ### Dịch Mã, Hàm Trì, Kiếp Sát (các sao theo tam hợp)
 
 Câu hỏi: Dịch Mã, Hàm Trì, Kiếp Sát an theo chi năm ra sao?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_by_cuc)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (cuc)`
 
 **Cách A (KHK chọn): Thân Tý Thìn có Mã ở Dần, Hàm Trì ở Dậu, Kiếp Sát ở Tỵ; ba nhóm còn lại xoay theo.** 6 sách.
 
@@ -323,7 +323,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_by_cuc)`
 
 Câu hỏi: Đổi số ngày tới tiết ra tuổi vào vận thế nào?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bat_tu_cli.py (đại vận)`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/engine.rs (start_age, progress)`
 
 **Cách A (KHK chọn): Ba ngày tính một năm.** 6 sách.
 
@@ -341,7 +341,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bat_tu_cli.py (đại vận)`
 
 Câu hỏi: Ba mươi cặp can chi ứng với hành nạp âm nào; có cặp nào các sách chép khác hành không?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NAP_AM, nap_am); artifact/ENGINE/CURRENT_RUN4304/ZIWEI/ziwei_core.py (NAYIN_PAIRS, NAYIN_ELEMENT) dùng qua skills/khk-tu-`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (nap_am); rust/crates/khk-tu-vi/src/dong_co.rs (NAP_AM)`
 
 **Cách A (KHK chọn): Một bảng ba mươi cặp, cùng một dãy hành ở mọi sách (甲子乙丑 Kim ... 壬戌癸亥 Thủy).** 10 sách.
 
@@ -363,7 +363,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_NAP_AM, nap_am); 
 
 Câu hỏi: Cô Thần, Quả Tú tính theo chi năm, ba chi một phương, ở chi nào?
 
-Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_PHUONG, than_sat_targets: co_than, qua_tu theo year_branch); skills/khk-tu-vi/scripts/sao_phu.py (CO_THAN, QUA_TU, lớp SA`
+Chỗ tính trong KHK: `rust/crates/khk-bat-tu/src/bo_sung.rs (cac_sao); rust/crates/khk-tu-vi/src/sao_phu.rs (CO_THAN, QUA_TU)`
 
 **Cách A (KHK chọn): Theo chi năm: 亥子丑 Cô 寅 Quả 戌; 寅卯辰 Cô 巳 Quả 丑; 巳午未 Cô 申 Quả 辰; 申酉戌 Cô 亥 Quả 未.** 8 sách.
 
@@ -376,7 +376,7 @@ Chỗ tính trong KHK: `skills/khk-bat-tu/scripts/bo_sung.py (_PHUONG, than_sat_
 - Lạc Lục Tử Tam Mệnh Tiêu Tức Phú chú (珞琭子三命消息賦註), trang `珞琭子三命消息賦註 (四庫全書本)/卷下`: 「嵗星者太嵗也不可在孤神之上假令寅卯辰人遇太嵗在巳是也」 徐子平 chú
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷36`: 「合婚者乃謂亥子丑年正月生男命為孤辰主妨妻九月生女命為寡宿主妨夫」 Thuật lại lệ hợp hôn của thuật sĩ rồi bác bỏ
 
-**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: bảy sách độc lập cùng một bảng; hai chỗ trông lệch là chữ chép nhầm. Hai nơi tính trong KHK (bo_sung.py và sao_phu.py) nhất quán.
+**Kết luận (giữ nguyên).** Đối chiếu trên kho local ngày 2026-11-26: bảy sách độc lập cùng một bảng; hai chỗ trông lệch là chữ chép nhầm. Hai nơi tính trong KHK (bo_sung.rs và sao_phu.rs) nhất quán.
 
 <a id="bt_tieu_van"></a>
 ### Tiểu vận (小運)
@@ -400,7 +400,7 @@ Chỗ tính trong KHK: `KHK chưa có (không thấy 小運/tieu_van trong repo)
 
 Câu hỏi: Lập mệnh Bát Tự thì tháng tính theo tiết hay theo sóc, năm đổi ở Lập Xuân hay mồng một?
 
-Chỗ tính trong KHK: `skills/khk-lich/scripts/khk_lich.py (four_pillars: lichun = tiết 315 gần nhất đã qua, year_num = lichun.utc.year; month_branch theo prev_jie)`
+Chỗ tính trong KHK: `rust/crates/khk-lich/src/lib.rs (four_pillars, lap_xuan_truoc)`
 
 **Cách A (KHK chọn): Theo tiết khí: tháng đổi ở 12 tiết, Lập Xuân mở tháng Dần; năm đi theo tháng Dần nên đổi ở Lập Xuân (giao xuân).** 11 sách.
 
@@ -425,7 +425,7 @@ Chỗ tính trong KHK: `skills/khk-lich/scripts/khk_lich.py (four_pillars: lichu
 
 Câu hỏi: Can Bính, Đinh có Khôi Việt ở Hợi Dậu hay Hợi Tuất?
 
-Chỗ tính trong KHK: `skills/khk-tu-vi/scripts/tuvi_cli.py (KHOI_VIET_VARIANTS)`
+Chỗ tính trong KHK: `rust/crates/khk-tu-vi/src/dong_co.rs (KHOI_VIET)`
 
 **Cách T (KHK chọn): Bảng Tử Vi Toàn Thư: Giáp Mậu Canh Sửu Mùi; Ất Kỷ Tý Thân; Tân Dần Ngọ; Nhâm Quý Mão Tỵ; Bính Đinh Hợi Tuất (猪狗).** 1 sách.
 
@@ -438,7 +438,7 @@ Chỗ tính trong KHK: `skills/khk-tu-vi/scripts/tuvi_cli.py (KHOI_VIET_VARIANTS
 
 Câu hỏi: Sao Mệnh chủ và Thân chủ theo chi nào?
 
-Chỗ tính trong KHK: `skills/khk-tu-vi/scripts/sao_phu.py (MENH_CHU, THAN_CHU; 子午 Thân chủ xử lý riêng ở dòng ~126 là 火星/鈴星)`
+Chỗ tính trong KHK: `rust/crates/khk-tu-vi/src/sao_phu.rs (MENH_CHU, THAN_CHU, than_chu)`
 
 **Cách A (KHK chọn): Mệnh chủ: 子貪狼, 丑亥巨門, 寅戌祿存, 卯酉文曲, 辰申廉貞, 巳未武曲, 午破軍. Thân chủ: 子午火/鈴, 丑未天相, 寅申天梁, 卯酉天同, 辰戌文昌, 巳亥天機.** 1 sách.
 
@@ -453,7 +453,7 @@ Chỗ tính trong KHK: `skills/khk-tu-vi/scripts/sao_phu.py (MENH_CHU, THAN_CHU;
 
 Câu hỏi: Có tính quái thân không, và dùng nó ra sao?
 
-Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (quai_than)`
+Chỗ tính trong KHK: `rust/crates/khk-cli/src/luc_hao.rs (quai_than)`
 
 **Cách A (KHK chọn): Có. Hào Thế dương thì đếm từ Tý, hào Thế âm thì đếm từ Ngọ, đếm từ hào sơ tới hào Thế; coi quái thân như thân thứ sáu.** 4 sách.
 
@@ -473,7 +473,7 @@ Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (quai_than)`
 
 Câu hỏi: Khi dụng thần không hiện trên quẻ thì tìm ở đâu?
 
-Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (useful.fushen)`
+Chỗ tính trong KHK: `rust/crates/khk-cli/src/luc_hao.rs (build); rust/crates/khk-dich/src/lib.rs (fushen_locate)`
 
 **Cách A (KHK chọn): Tìm ở quẻ đầu của cung (quẻ thuần); hào ấy nằm phục dưới hào cùng vị trí của quẻ đang xem.** 4 sách.
 
@@ -489,7 +489,7 @@ Chỗ tính trong KHK: `skills/khk-luc-hao/scripts/luc_hao_cli.py (useful.fushen
 
 Câu hỏi: Những cặp hào nào hóa tiến, những cặp nào hóa thoái?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
+Chỗ tính trong KHK: `rust/crates/khk-dich/src/luc_hao_sau.rs`
 
 **Cách A (KHK chọn): Bảy cặp tiến (亥子, 寅卯, 巳午, 申酉, 丑辰, 辰未, 未戌); thoái là chiều ngược lại.** 1 sách.
 
@@ -506,7 +506,7 @@ Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
 
 Câu hỏi: Quẻ hóa thế nào thì gọi là phản ngâm?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
+Chỗ tính trong KHK: `rust/crates/khk-dich/src/luc_hao_sau.rs`
 
 **Cách A (KHK chọn): Quẻ phản ngâm khi hóa sang quẻ đối cung; hào phản ngâm khi địa chi hóa ra xung với chính nó.** 2 sách.
 
@@ -520,7 +520,7 @@ Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
 
 Câu hỏi: Quẻ hóa thế nào thì gọi là phục ngâm?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
+Chỗ tính trong KHK: `rust/crates/khk-dich/src/luc_hao_sau.rs`
 
 **Cách A (KHK chọn): Quẻ trong hoặc quẻ ngoài đổi giữa Càn và Chấn, hào động mà địa chi hóa ra vẫn như cũ.** 1 sách.
 
@@ -533,7 +533,7 @@ Chỗ tính trong KHK: `knowledge/tools/luc_hao.py; chưa có trên trang`
 
 Câu hỏi: Tám quẻ nạp can nào, và nạp chi từng hào thế nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (NAJIA, profile ZENSHAN_BUYI_WIKISOURCE_AUGMENTED_NAJIA_K3; cảnh báo NAJIA_EDITORIAL_LAYER ở ski`
+Chỗ tính trong KHK: `rust/crates/khk-dich/src/lib.rs (najia)`
 
 **Cách A (KHK chọn): 乾 nạp 甲壬, 坤 乙癸, 震 庚, 巽 辛, 坎 戊, 離 己, 艮 丙, 兌 丁; chi theo bảng 渾天甲子.** 7 sách.
 
@@ -552,7 +552,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirit
 
 Câu hỏi: Lục thú khởi từ con nào theo can ngày?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirits_k3.py (SPIRITS, START; gọi từ skills/khk-luc-hao/scripts/luc_hao_cli.py:161)`
+Chỗ tính trong KHK: `rust/crates/khk-dich/src/lib.rs (six_spirits)`
 
 **Cách A (KHK chọn): 甲乙青龍, 丙丁朱雀, 戊勾陳, 己螣蛇, 庚辛白虎, 壬癸玄武; chạy từ hào sơ lên thượng.** 3 sách.
 
@@ -569,7 +569,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN28254/LIUYAO/najia_six_spirit
 
 Câu hỏi: Ngày Thiên Xá là những ngày nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天赦)`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (天赦)`
 
 **Cách A (KHK chọn): Mùa xuân ngày Mậu Dần, mùa hạ ngày Giáp Ngọ, mùa thu ngày Mậu Thân, mùa đông ngày Giáp Tý.** 7 sách.
 
@@ -588,7 +588,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMUL
 
 Câu hỏi: Ngày Thiên Ân là những ngày nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (天恩)`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (天恩)`
 
 **Cách A (KHK chọn): Mười lăm ngày. Giáp Tý tới Mậu Thìn, Kỷ Mão tới Quý Mùi, Kỷ Dậu tới Quý Sửu.** 4 sách.
 
@@ -604,7 +604,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMUL
 
 Câu hỏi: Ngày Mẫu Thương theo mùa là những chi nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (母倉)`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (母倉)`
 
 **Cách A (KHK chọn): Xuân Hợi Tý, hạ Dần Mão, thu Thìn Tuất Sửu Mùi, đông Thân Dậu.** 4 sách.
 
@@ -620,7 +620,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMUL
 
 Câu hỏi: Tam Sát theo tam hợp nằm ở ba chi nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml (劫煞, 災煞, 月煞 theo tháng); factor_engine.py MONTH_KEYS. Chưa có Tam Sát theo NĂM`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (劫煞, 災煞, 月煞 theo tháng); chưa có Tam Sát theo năm`
 
 **Cách A (KHK chọn): 申子辰 sát ở 巳午未; 寅午戌 ở 亥子丑; 巳酉丑 ở 寅卯辰; 亥卯未 ở 申酉戌 (Kiếp Sát, Tai Sát, Tuế Sát).** 4 sách.
 
@@ -636,7 +636,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_
 
 Câu hỏi: Thanh Long khởi ở giờ nào theo chi ngày, và thứ tự mười hai thần?
 
-Chỗ tính trong KHK: `web/xem_ngay.py (HOANG_DAO_SEQ, HOANG_DAO_GOOD, HOANG_DAO_START)`
+Chỗ tính trong KHK: `rust/crates/khk-web/src/ghep/xem_ngay.rs (HOANG_DAO_SEQ, hoang_dao)`
 
 **Cách A (KHK chọn): Thứ tự 青龍 明堂 天刑 朱雀 金匱 天德 白虎 玉堂 天牢 玄武 司命 勾陳; 寅申 khởi 子, 卯酉 khởi 寅, 辰戌 khởi 辰, 巳亥 khởi 午, 子午 khởi 申, 丑未 khởi 戌.** 5 sách.
 
@@ -653,7 +653,7 @@ Chỗ tính trong KHK: `web/xem_ngay.py (HOANG_DAO_SEQ, HOANG_DAO_GOOD, HOANG_DA
 
 Câu hỏi: Nguyệt Yếm của mười hai tháng ở chi nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_PROFILE_XJBF_V20_31.yaml (trường 月厭 theo từng tháng; MONTH_KEYS trong factor_engine.py dòng 9)`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (月厭 theo từng tháng)`
 
 **Cách A (KHK chọn): 月厭 tháng 1 tại 戌, đi nghịch 12 chi (1戌 2酉 3申 4未 5午 6巳 7辰 8卯 9寅 10丑 11子 12亥); 厭對 = chi đối xung (tháng 1 tại 辰, đi nghịch).** 5 sách.
 
@@ -670,7 +670,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/MONTH_FACTOR_
 
 Câu hỏi: Nguyệt Ân theo tháng, Tứ Tướng và Thời Đức theo mùa ở can chi nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMULAS_XJBF_V3.yaml (factor 月恩 MONTH_STEM_LOOKUP; 四相 SEASON_STEM_SET; 時徳 SEASON_BRANCH_SET)`
+Chỗ tính trong KHK: `rust/crates/khk-trach-nhat/data/xjbf.json (月恩, 四相, 時徳)`
 
 **Cách A (KHK chọn): 月恩 theo tháng 1..12 = 丙 丁 庚 己 戊 辛 壬 癸 庚 乙 甲 辛 (thiên can do chi tháng kiến sinh ra, dương sinh dương, âm sinh âm); 四相 xuân 丙丁, hạ 戊己, thu 壬癸, đông 甲乙; 時德 xuân 午, hạ 辰, thu 子, đông 寅.** 4 sách.
 
@@ -688,7 +688,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN4204/TRACH_NHAT/FACTOR_FORMUL
 
 Câu hỏi: Mỗi tiết khí dùng ba cục nào cho thượng, trung, hạ nguyên?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN13254/QIMEN/qimen_auto_router_c22.py (JU_TABLE)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon.rs (JU_TABLE)`
 
 **Cách A (KHK chọn): Đông chí và Kinh trập 1 7 4, Tiểu hàn 2 8 5, Đại hàn và Xuân phân 3 9 6, Lập xuân 8 5 2 ... Hạ chí và Bạch lộ 9 3 6, Tiểu thử 8 2 5 ... Đại tuyết 4 7 1.** 3 sách.
 
@@ -705,7 +705,7 @@ Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này 
 
 Câu hỏi: Sáu nghi tới cung nào thì gọi là kích hình?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (LIUYI_JIXING; patterns của từng cung có key 六儀擊刑)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon.rs (liuyi_jixing)`
 
 **Cách A (KHK chọn): 甲子 (戊) tới cung 3, 甲戌 (己) cung 2, 甲申 (庚) cung 8, 甲午 (辛) cung 9, 甲辰 (壬) cung 4, 甲寅 (癸) cung 4.** 5 sách.
 
@@ -715,14 +715,14 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (LIUYI_JIXING; 
 - Khâm Định Hiệp Kỷ Biện Phương Thư (欽定協紀辨方書), trang `欽定協紀辨方書 (四庫全書本)/卷35`: 「六儀擊刑何太凶甲子直符愁向東戌刑在未申刑虎寅己辰辰午刑午」 Chép bài ca, không tính phiếu riêng.
 - Thái Bạch Âm Kinh (太白陰經), trang `太白陰經/卷九`: 「假令陽遁甲子，天蓬爲直符，加卯時爲擊刑，謂子卯刑，故也。」 Chỉ nêu một ví dụ 甲子 gặp 卯 rồi liệt kê tam hình (辰午酉亥四位自刑)
 
-**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK đã thêm điểm này vào khk_qimen.py (LIUYI_JIXING), chỉ gọi tên cách khi can nghi đang làm trực phù rơi đúng cung, không phán tốt xấu.
+**Kết luận (thêm mới vào phép tính).** Đối chiếu trên kho local ngày 2026-11-26: sáu sách độc lập cùng một bảng; một bản trong Cổ Kim Đồ Thư Tập Thành chép 甲辰 tới cung 3, có lẽ nhầm chữ 三 với 四. KHK đã thêm điểm này vào phần Kỳ Môn, chỉ gọi tên cách khi can nghi đang làm trực phù rơi đúng cung, không phán tốt xấu.
 
 <a id="km_bat_than"></a>
 ### Tên tám thần (八神)
 
 Câu hỏi: Vị thứ năm và thứ sáu của tám thần gọi là 白虎 玄武 hay 勾陳 朱雀?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (SPIRITS; dòng 86-87 đặt thần)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon.rs (SPIRITS, plates)`
 
 **Cách A (KHK chọn): 直符 螣蛇 太陰 六合 白虎 玄武 九地 九天, dương độn thuận, âm độn nghịch.** 3 sách.
 
@@ -742,7 +742,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (SPIRITS; dòng
 
 Câu hỏi: Cung 5 và sao Thiên Cầm gửi ở Khôn 2 hay có lúc gửi Cấn 8?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (_lodge: 5 thành 2; RING; palaces lodged_in=2)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon.rs (lodge, RING)`
 
 **Cách A (KHK chọn): Cung 5 và Thiên Cầm luôn gửi Khôn 2, dương độn hay âm độn đều vậy.** 4 sách.
 
@@ -758,7 +758,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen.py (_lodge: 5 thà
 
 Câu hỏi: Chín sao và tám cửa vốn ở cung nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN9604/QIMEN/qimen_core.py (STARS, DOORS); khk_qimen.py nhận STARS/DOORS qua tham số plates()`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon.rs (star_of, door_of)`
 
 **Cách A (KHK chọn): Sao: 蓬1 芮2 沖3 輔4 禽5(寄2) 心6 柱7 任8 英9. Cửa: 休1 死2 傷3 杜4 開6 驚7 生8 景9 (theo Hậu thiên: Khảm1 Khôn2 Chấn3 Tốn4 Càn6 Đoài7 Cấn8 Ly9).** 7 sách.
 
@@ -777,7 +777,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN9604/QIMEN/qimen_core.py (STA
 
 Câu hỏi: Định cục theo phù đầu có siêu thần, tiếp khí, đặt nhuận, hay chỉ theo tiết đang hành (sách bổ)?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, ZHIRUN_MIN_DAYS); tam_thuc_cli.py qimen(): profile mặc định CHAOJIE, CHAIBU là dị bản (other_arrangement, ghi chú ARRANGEMENT_VARIANT)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/ky_mon_cuc.rs (block_for, ZHIRUN_MIN_DAYS); mặc định siêu tiếp, sách bổ là dị bản`
 
 **Cách A (KHK chọn): 超神接氣置閏: phù đầu thượng nguyên (甲子 己卯 甲午 己酉) tới trước tiết thì dùng ngay tiết sắp tới (超); trùng ngày là 正授; tới sau tiết là 接; siêu không quá khoảng 10 ngày, tiếp không quá 5; chỉ đặt nhuận (lặp lại ba nguyên của tiết) ở 芒種 và 大雪 khi siêu từ 9 ngày trở lên (sách ghi 9, 10, 11 ngày).** 5 sách.
 
@@ -794,7 +794,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qimen_ju.py (block_for, 
 
 Câu hỏi: Đọc bàn Kỳ Môn bắt đầu từ ô nào, các ô khác xem lúc nào?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md; web/static/huong-dan.js (HELP_DOC ky-mon-kq, kymonDoc)`
+Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md; rust/crates/khk-giao-dien/src/tam_thuc.rs`
 
 **Cách A (KHK chọn): Ô Trực phù, Trực sử (hoặc ô đang dùng) trước, rồi mới rà các ô khác.** 2 sách.
 
@@ -808,7 +808,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md; web/sta
 
 Câu hỏi: Khi xem việc theo giờ lập bàn, người hỏi (mình) là can giờ hay can ngày?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md (bước 1); web/static/huong-dan.js (kymonDoc)`
+Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md (bước 1); rust/crates/khk-giao-dien/src/tam_thuc.rs`
 
 **Cách A (KHK chọn): Can giờ trên thiên bàn, tức ô Trực phù.** 2 sách.
 
@@ -826,7 +826,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/references/reading-order.md (bước
 
 Câu hỏi: Trong ô của việc, cửa và kỳ cái nào nặng hơn?
 
-Chỗ tính trong KHK: `web/static/huong-dan.js (kymonDoc, bước cửa và bước kỳ)`
+Chỗ tính trong KHK: `rust/crates/khk-giao-dien/src/tam_thuc.rs`
 
 **Cách A (KHK chọn): Cửa tốt gặp kỳ là tốt nhất; có cửa không kỳ vẫn dùng; có kỳ không cửa thì chọn giờ khác.** 2 sách.
 
@@ -842,7 +842,7 @@ Chỗ tính trong KHK: `web/static/huong-dan.js (kymonDoc, bước cửa và bư
 
 Câu hỏi: Khi nhiều khắc cùng hợp hoặc cùng không hợp âm dương với can ngày, lấy thần nào làm sơ truyền?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (khoa)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (lap_khoa)`
 
 **Cách A (KHK chọn): Lấy thần bị khắc nhiều nhất trên đường về bản cung; bằng nhau mới xét mạnh, trọng.** 5 sách.
 
@@ -856,14 +856,14 @@ Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (khoa)`
 
 - Lục Nhâm Chỉ Nam (六壬指南), trang `六壬指南/1`: 「先以寅申巳亥上乘之神为用，则涉之深而建名曰见机」
 
-**Kết luận (thêm mới vào phép tính).** Năm sách lấy độ sâu, một sách lấy mạnh trọng trước. Bộ mẫu knowledge/luc_nham/bo_mau.json tính theo cách A. Hai cách chỉ khác nhau ở 17 trong 720 khóa; 17 khóa đó ghi thêm kết quả của cách B ở trường di_ban.
+**Kết luận (thêm mới vào phép tính).** Năm sách lấy độ sâu, một sách lấy mạnh trọng trước. Bộ mẫu du-lieu/tri-thuc/luc_nham/bo_mau.json tính theo cách A. Hai cách chỉ khác nhau ở 17 trong 720 khóa; 17 khóa đó ghi thêm kết quả của cách B ở trường di_ban.
 
 <a id="ln_quy_nhan"></a>
 ### Quý nhân ngày và đêm trong Lục Nhâm
 
 Câu hỏi: Can Canh lấy quý nhân nào, và quý nhân nào dùng cho ban ngày?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (thien_tuong)`
 
 **Cách A (KHK chọn): Canh theo Giáp Mậu; ban ngày Giáp Mậu Canh dùng Sửu, ban đêm dùng Mùi.** 3 sách.
 
@@ -886,7 +886,7 @@ Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
 
 Câu hỏi: Khi nào xếp thuận, khi nào xếp nghịch?
 
-Chỗ tính trong KHK: `knowledge/tools/luc_nham.py (thien_tuong)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (thien_tuong)`
 
 **Cách A (KHK chọn): Quý nhân đứng trên cung địa bàn Hợi đến Thìn thì xếp thuận, Tỵ đến Tuất thì xếp nghịch.** 4 sách.
 
@@ -946,7 +946,7 @@ Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/luc_nham.rs (mat_troi)`
 
 Câu hỏi: Thái Ất ở mỗi cung mấy năm, có vào cung giữa không?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (taiyi_palace)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/thai_at.rs (year_chart)`
 
 **Cách A (KHK chọn): Mỗi cung ba năm, đi tám cung, không vào cung giữa, hai mươi bốn năm một vòng.** 2 sách.
 
@@ -960,7 +960,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (taiyi_palace)`
 
 Câu hỏi: Số tích niên tính từ mốc nào và chia thế nào để ra cục?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (EPOCH_YEAR=724, EPOCH_ACCUMULATED=1_937_281, year_chart; hàm chia _one_based(acc,360) rồi 72 ở dòng 99-100)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/thai_at.rs (EPOCH_YEAR, EPOCH_ACCUMULATED, year_chart)`
 
 **Cách A (KHK chọn): Mốc 開元十二年甲子(724)=1.937.281 tính; năm khác cộng/trừ 1 mỗi năm; chia 360 (周紀/大周), rồi 72 (元法) ra cục.** 2 sách.
 
@@ -974,7 +974,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (EPOCH_YEAR=724
 
 Câu hỏi: Thiên Mục đi mười sáu thần thế nào ở dương độn và âm độn?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, TIANMU_YIN, RING16, count_suan, ju_chart)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/thai_at.rs (tianmu_yang, RING16, count_suan)`
 
 **Cách A (KHK chọn): Thiên Mục đi vòng 16 thần, 18 bước/vòng: dương độn khởi 武德 (武德,太蔟,陰主,陰德x2,大義...), âm độn khởi 呂申 (呂申,高叢,太陽,大炅x2,大神...); ở lại hai năm tại 陰德 (dương) và 大炅 (âm); chủ toán/khách toán là số bảng của từng cục (thí dụ dương 1: 7/13).** 2 sách.
 
@@ -990,7 +990,7 @@ Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_taiyi.py (TIANMU_YANG, T
 
 Câu hỏi: Mười hai cung chia theo mốc nào?
 
-Chỗ tính trong KHK: `skills/khk-tam-thuc/scripts/khk_qizheng.py (ci_of)`
+Chỗ tính trong KHK: `rust/crates/khk-tam-thuc/src/that_chinh.rs (ci_of)`
 
 **Cách A (KHK chọn): Chia theo độ của hai mươi tám tú. Thìn từ Chẩn 10, Mão từ Đê 1, Dần từ Vĩ 3, Sửu từ Đẩu 4, Tý từ Nữ 2, Hợi từ Nguy 12, Tuất từ Khuê 1, Dậu từ Vị 3, Thân từ Tất 6, Mùi từ Tỉnh 8, Ngọ từ Liễu 3, Tỵ từ Trương 15.** 4 sách.
 
@@ -1008,7 +1008,7 @@ Trang khác trên zh.wikisource cũng chép câu then chốt của điểm này 
 
 Câu hỏi: Mười hai thứ và hai mươi tám tú ứng với nước nào?
 
-Chỗ tính trong KHK: `KHK chưa có (khk_qizheng.py chỉ có bảng 十二次-chi-cung, dòng 49, không có nước/châu)`
+Chỗ tính trong KHK: `KHK chưa có (that_chinh.rs chỉ có bảng 十二次 theo chi và cung, không có nước, châu)`
 
 **Cách A (KHK chọn): Mười hai thứ ứng quốc: 角亢鄭 壽星辰 兗, 氐房心宋 大火卯 豫, 尾箕燕 析木寅, 斗牛吳 星紀丑, 女虛危齊 玄枵子, 室壁衛 娵訾亥, 奎婁魯 降婁戌, 胃昴畢趙 大梁酉, 觜參晉 實沈申, 井鬼秦 鶉首未, 柳星張周 鶉火午, 翼軫楚 鶉尾巳.** 4 sách.
 
@@ -1026,14 +1026,14 @@ Chỗ tính trong KHK: `KHK chưa có (khk_qizheng.py chỉ có bảng 十二次
 
 Câu hỏi: Tám sao du niên xếp vào tám hướng theo bài nào?
 
-Chỗ tính trong KHK: `web/bat_trach.py (YOU_NIAN)`
+Chỗ tính trong KHK: `rust/crates/khk-web/src/ghep/bat_trach.rs (YOU_NIAN)`
 
 **Cách A (KHK chọn): Càn lục thiên ngũ họa tuyệt diên sinh; Khảm ngũ thiên sinh diên tuyệt họa lục; sáu câu còn lại xoay theo.** 4 sách.
 
 - Dương Trạch Thập Thư (陽宅十書), trang `Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/81`: 「乾六天五禍絕延生」 Trang ảnh đã chép chữ của 欽定古今圖書集成 藝術典 第676卷; bảy câu kia ở cùng trang.
 - Ngọc Hạp Ký (玉匣記), trang `玉匣記`: 「乾六天五禍絕延生，巽天五六禍生絕延，坎五天生延絕禍六，離六五絕延禍生天。艮六絕禍生延天五，坤天延絕生禍五六，震延生禍絕五天六，兌生禍延絕六五天。」
 - Bát Trạch Minh Kính (八宅明鏡), trang `archive.org/20260507_20260507_0702, tờ 288 (卷上 葉七)`: 「乾六天五禍絶延生，坎五天生延絶禍六，艮六絶禍生延天五，震延生禍絶五天六，巽天五六禍生絶延，離六五絶延禍生天，坤天延絶生禍五六，兊生禍延絶六五天」 Mục 遊年歌, chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng (1760); bản khắc viết 絶, 兊.
-- Dương Trạch Tam Yếu (陽宅三要), trang `archive.org/20260507_20260507_0914, tờ 7`: 「乾六天五禍絶延生」 Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Đủ tám câu; tên sao của 64 cặp cửa và phòng chính ở quyển 2, 3 đều ra đúng bài này (test knowledge/tests/test_cua_bep.py).
+- Dương Trạch Tam Yếu (陽宅三要), trang `archive.org/20260507_20260507_0914, tờ 7`: 「乾六天五禍絶延生」 Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Đủ tám câu; tên sao của 64 cặp cửa và phòng chính ở quyển 2, 3 đều ra đúng bài này (test `cua_bep` của crate khk-tri-thuc).
 
 **Kết luận (giữ nguyên).** Ba sách chép tám câu giống nhau; Bát Trạch Minh Kính đọc trên ảnh bản khắc 1760, chỉ khác dạng chữ 絶, 兊. Bảng trùng bảng KHK đang dùng (test so từng câu). KHK giữ nguyên. Bổ sung 22/12/2026: thêm Dương Trạch Tam Yếu là sách thứ tư.
 
@@ -1042,7 +1042,7 @@ Chỗ tính trong KHK: `web/bat_trach.py (YOU_NIAN)`
 
 Câu hỏi: Mệnh quái nam nữ khởi từ cung nào theo tam nguyên, số 5 gửi cung nào?
 
-Chỗ tính trong KHK: `web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan)`
+Chỗ tính trong KHK: `rust/crates/khk-web/src/ghep/bat_trach.rs (YUAN_EPOCH, fu_yuan)`
 
 **Cách A (KHK chọn): Nam: thượng nguyên khởi 1 (Khảm), trung 4 (Tốn), hạ 7 (Đoài), nghịch, 5 ký Khôn. Nữ: 5, 2, 8, thuận, 5 ký Cấn. Đông tứ = Chấn Tốn Khảm Ly; Tây tứ = Càn Khôn Cấn Đoài..** 6 sách.
 
@@ -1065,7 +1065,7 @@ Chỗ tính trong KHK: `web/bat_trach.py (START, YUAN_EPOCH, EAST, fu_yuan)`
 
 Câu hỏi: Mỗi quẻ quản ba sơn nào?
 
-Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI_DIRECTIONAL_PROFILES_V1.yaml (XIEJI_24SHAN_V1.groups)`
+Chỗ tính trong KHK: `du-lieu/tri-thuc/phong_thuy/son_van.yaml (son24)`
 
 **Cách A (KHK chọn): 8 quẻ x 3 sơn: 戌乾亥/壬子癸/丑艮寅/甲卯乙/辰巽巳/丙午丁/未坤申/庚酉辛 (24 = 8 can + 4 duy + 12 chi, bỏ 戊己).** 8 sách.
 
@@ -1085,7 +1085,7 @@ Chỗ tính trong KHK: `artifact/ENGINE/CURRENT_RUN17154/REGISTRIES/C35_FENGSHUI
 
 Câu hỏi: Bếp đặt ở phương tốt hay phương xấu, tính từ đâu?
 
-Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (xem_nha); knowledge/phong_thuy/noi_hinh.yaml (bep_phuong_tot)`
+Chỗ tính trong KHK: `rust/crates/khk-tri-thuc/src/phong_thuy/xem_nha.rs; du-lieu/tri-thuc/phong_thuy/noi_hinh.yaml (bep_phuong_tot)`
 
 **Cách A (KHK chọn): Bếp đặt ở phương xấu của người chủ.** 2 sách.
 
@@ -1096,14 +1096,14 @@ Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (xem_nha); knowledge/phong
 
 - Dương Trạch Tam Yếu (陽宅三要), trang `archive.org/20260507_20260507_0914, tờ 14`: 「故灶宜安生氣天乙延年三吉之方不宜凶方」 Chép tay từ ảnh. Sách tính vị trí bếp theo cửa của gian bếp, sao khởi từ cửa lớn.
 
-**Kết luận (giữ nguyên).** Hai sách theo cách A, một sách theo cách B; KHK giữ cách A. Hai lối đo khác nhau: cách A lấy mệnh người chủ và tách chỗ đặt bếp (phương xấu) với miệng bếp (phương tốt), cách B lấy cửa lớn làm gốc và không xét mệnh. KHK chưa có phần hướng miệng bếp; dữ liệu của cả hai lối đã chép ở knowledge/phong_thuy/bat_trach_minh_canh.yaml và cua_chu_bep.yaml, khi đưa lên trang phải ghi rõ tên sách của từng lối.
+**Kết luận (giữ nguyên).** Hai sách theo cách A, một sách theo cách B; KHK giữ cách A. Hai lối đo khác nhau: cách A lấy mệnh người chủ và tách chỗ đặt bếp (phương xấu) với miệng bếp (phương tốt), cách B lấy cửa lớn làm gốc và không xét mệnh. KHK chưa có phần hướng miệng bếp; dữ liệu của cả hai lối đã chép ở du-lieu/tri-thuc/phong_thuy/bat_trach_minh_canh.yaml và cua_chu_bep.yaml, khi đưa lên trang phải ghi rõ tên sách của từng lối.
 
 <a id="pt_tam_nguyen"></a>
 ### Tam nguyên và năm mốc (三元)
 
 Câu hỏi: Một vòng tam nguyên bao nhiêu năm, năm Giáp Tý nào vào thượng nguyên?
 
-Chỗ tính trong KHK: `web/bat_trach.py (YUAN_EPOCH); knowledge/tools/phong_thuy.py (NIEN_EPOCH, VAN_YEARS)`
+Chỗ tính trong KHK: `rust/crates/khk-web/src/ghep/bat_trach.rs (YUAN_EPOCH); rust/crates/khk-tri-thuc/src/phong_thuy/mod.rs (NIEN_EPOCH, VAN_YEARS)`
 
 **Cách A (KHK chọn): Ba nguyên, mỗi nguyên 60 năm, 180 năm một vòng; các năm Giáp Tý 1504, 1684, 1864, 2044 vào thượng nguyên.** 5 sách.
 
@@ -1113,14 +1113,14 @@ Chỗ tính trong KHK: `web/bat_trach.py (YUAN_EPOCH); knowledge/tools/phong_thu
 - Dương Trạch Thập Thư (陽宅十書), trang `Page:Gujin Tushu Jicheng, Volume 476 (1700-1725).djvu/75`: 「第一甲子六十年為上元，第二甲子六十年為中元，第三甲子六十年為下元」 Cùng trang: 「弘治十七年甲子以後，「上元」」 (năm 1504, sớm hơn 1684 đúng 180 năm).
 - Dương Trạch Tam Yếu (陽宅三要), trang `archive.org/20260507_20260507_0914, tờ 19`: 「康熙二十三年甲子又為上元乾隆九年為中元」 Chép tay từ ảnh bản khắc Tảo Diệp Sơn Phòng. Năm 1684 và 1744.
 
-**Kết luận (giữ nguyên).** Bốn sách cùng một vòng 180 năm và cùng mốc: Dương Trạch Thập Thư lấy năm 1504, Hiệp Kỷ và Tinh Lịch Khảo Nguyên lấy năm 1684, Tuyển Trạch Kỷ Yếu (Triều Tiên) kể tới năm 1864; ba mốc cách nhau đúng 180 năm. KHK lấy 1504 làm mốc ở Bát Trạch và 1864 ở Huyền Không, cùng một vòng. Chia mỗi nguyên ba vận, mỗi vận 20 năm thì chưa sách nào ở đây nói; KHK theo riêng Thẩm Thị Huyền Không Học và đã ghi là một nguồn (knowledge/phong_thuy/huyen_khong.yaml, van_20). Bổ sung 22/12/2026: Dương Trạch Tam Yếu cùng mốc 1684.
+**Kết luận (giữ nguyên).** Bốn sách cùng một vòng 180 năm và cùng mốc: Dương Trạch Thập Thư lấy năm 1504, Hiệp Kỷ và Tinh Lịch Khảo Nguyên lấy năm 1684, Tuyển Trạch Kỷ Yếu (Triều Tiên) kể tới năm 1864; ba mốc cách nhau đúng 180 năm. KHK lấy 1504 làm mốc ở Bát Trạch và 1864 ở Huyền Không, cùng một vòng. Chia mỗi nguyên ba vận, mỗi vận 20 năm thì chưa sách nào ở đây nói; KHK theo riêng Thẩm Thị Huyền Không Học và đã ghi là một nguồn (du-lieu/tri-thuc/phong_thuy/huyen_khong.yaml, van_20). Bổ sung 22/12/2026: Dương Trạch Tam Yếu cùng mốc 1684.
 
 <a id="pt_sao_nam"></a>
 ### Sao năm và đường bay (年家九星)
 
 Câu hỏi: Sao năm khởi từ sao nào, đổi mỗi năm ra sao, bay ra tám phương theo đường nào?
 
-Chỗ tính trong KHK: `knowledge/tools/phong_thuy.py (nien_tinh, LUO_PATH)`
+Chỗ tính trong KHK: `rust/crates/khk-tri-thuc/src/phong_thuy/mod.rs (nien_tinh, LUO_PATH)`
 
 **Cách A (KHK chọn): Năm Giáp Tý thượng nguyên Nhất Bạch vào giữa, trung nguyên Tứ Lục, hạ nguyên Thất Xích, mỗi năm lùi một sao; sao vào giữa rồi bay thuận: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn.** 4 sách.
 
@@ -1190,8 +1190,8 @@ Các môn dưới đây mới có một sách có bản công khai, nên chưa c
 
 ## Sách có bản công khai nhưng chưa góp được vào phép tính
 
-- Chu Công Giải Mộng (周公解夢): Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở knowledge/tap_chiem/giai_mong.yaml.
-- Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo từng tháng sinh thành 106 thẻ lời sách (knowledge/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
+- Chu Công Giải Mộng (周公解夢): Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
+- Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo từng tháng sinh thành 106 thẻ lời sách (du-lieu/tri-thuc/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
 - Địa Lý Biện Chính (地理辨正): Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến 5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
 
 ## Sách nền đã đọc mà chưa có điểm chung với phép tính

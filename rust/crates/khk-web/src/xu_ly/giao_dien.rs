@@ -1,4 +1,4 @@
-//! Giao diện mới (`KHK_GIAO_DIEN=moi`): trang dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở
+//! Các trang: dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở
 //! `/a/*`, đoạn HTML ở `POST /phan/<ten>`.
 //!
 //! - `GET /` và mười hai trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
@@ -306,7 +306,7 @@ impl YeuCau<'_> {
         )
     }
 
-    /// `GET` ngoài `/api/*` khi `KHK_GIAO_DIEN=moi`; `duong_dan` đã bỏ tiền tố `KHK_BASE_PATH`.
+    /// `GET` ngoài `/api/*`; `duong_dan` đã bỏ tiền tố `KHK_BASE_PATH`.
     pub(super) async fn giao_dien_get(&self, duong_dan: &str) -> Result<(u16, Response), Loi> {
         let khong_co = || Loi::from(ApiError::new(404, "NOT_FOUND", "không có trang này"));
         if let Some(ten) = duong_dan.strip_prefix("/a/") {
@@ -325,9 +325,9 @@ impl YeuCau<'_> {
             if let Some(p) = duong_dan.strip_prefix("/phan/").and_then(tim_phan) {
                 return Ok(self.chuyen(303, p.man.duong_dan()));
             }
-            // Trang cũ `/index.html` → Trang chủ mới. Các tệp khác của `web/static` vẫn phục vụ như ở `cu`:
-            // `/assets/*` (font, logo, dữ liệu cho dashboard qhome.cloud, có CORS) và `/hom-nay.html` (thẻ nhúng).
-            if duong_dan == "/index.html" {
+            // Trang của giao diện cũ (`/index.html`, thẻ nhúng `/hom-nay.html`) → Trang chủ. `web/static` còn
+            // favicon và `/assets/*` (font, logo cho dashboard qhome.cloud, có CORS).
+            if matches!(duong_dan, "/index.html" | "/hom-nay.html") {
                 return Ok(self.chuyen(308, Man::TrangChu.duong_dan()));
             }
             return self.tinh(duong_dan).map_err(|_| khong_co());
@@ -636,7 +636,7 @@ mod tests_phan {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn doan_va_trang_day_du() {
-        let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_BASE_PATH", "/khk/")]);
+        let port = mo(&[("KHK_BASE_PATH", "/khk/")]);
         // Có JS: chỉ đoạn, đã thoát.
         let (ma, dau, than) = post(port, "/khk/phan/thu", "x=%3Cb%3E", &[DOAN]).await;
         assert_eq!(ma, 200);
@@ -663,7 +663,7 @@ mod tests_phan {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn ma_truy_cap() {
-        let port = mo(&[("KHK_GIAO_DIEN", "moi"), ("KHK_TOKEN", "bi-mat")]);
+        let port = mo(&[("KHK_TOKEN", "bi-mat")]);
         let (ma, _, than) = post(port, "/phan/thu", "x=1", &[DOAN]).await;
         assert_eq!(ma, 401);
         assert!(than.contains("data-ma"), "biểu mẫu nhập mã: {than}");
@@ -676,11 +676,5 @@ mod tests_phan {
             post(port, "/phan/thu?token=bi-mat", "x=3", &[DOAN]).await.0,
             200
         );
-    }
-
-    #[tokio::test(flavor = "multi_thread")]
-    async fn chi_co_o_giao_dien_moi() {
-        let port = mo(&[("KHK_GIAO_DIEN", "cu")]);
-        assert_eq!(post(port, "/phan/thu", "x=1", &[DOAN]).await.0, 404);
     }
 }

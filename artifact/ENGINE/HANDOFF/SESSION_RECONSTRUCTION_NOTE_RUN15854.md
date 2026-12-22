@@ -1,3 +1,0 @@
-# Session Reconstruction Note — Run15854
-
-Boot from root 00_READ_ME_FIRST.md and ARTIFACT_MANIFEST.json. Restore Context Guardian and Progress contracts, then read FINAL_CAPABILITY_MATRIX_RUN15854, FINAL_DEBT_RUN15804 and FINAL_CONFLICTS_RUN15804. Preserve the special validation cwd contracts for Run4304 and Run4354. Treat C27/C28/C29/C30 tooling as qualification infrastructure, not evidence of predictive power. Historical Vietnam calendar remains table-blocked. XJBF 129/129 refers to candidate rule-body materialization under preserved profiles, not 129 universal executable operators. Do not open Run15855 until a new horizon is explicitly approved.

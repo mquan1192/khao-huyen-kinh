@@ -1,7 +1,0 @@
-[
-  "test_run13954.py::test_corrupt",
-  "test_run13954.py::test_dependency_unavailable",
-  "test_run13954.py::test_missing",
-  "test_run13954.py::test_no_silent_fallback",
-  "test_run13954.py::test_partial_table"
-]

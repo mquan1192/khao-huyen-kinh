@@ -1,4 +1,4 @@
-//! `khk trach-nhat`: cùng hợp đồng với `skills/khk-trach-nhat/scripts/trach_nhat_cli.py`.
+//! `khk trach-nhat`: cùng hợp đồng với `trach_nhat_cli.py`.
 //!
 //! Bản Python tự gói mọi lỗi (kể cả JSON hỏng, gốc không phải object) thành
 //! `{"ok": false, "schema", "error", "ask_user"}`; `ValueError` thoát khỏi `build()` thành `INVALID_INPUT`.

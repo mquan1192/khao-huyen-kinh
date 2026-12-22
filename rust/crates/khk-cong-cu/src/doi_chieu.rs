@@ -420,7 +420,7 @@ pub(crate) fn ve() -> Result<String, Loi> {
     Ok(ra.join("\n"))
 }
 
-const LOI_DAU: &str = "File này sinh tự động từ `{nguon}` bằng `python sources/tools/doi_chieu.py --write`. Đừng sửa tay.";
+const LOI_DAU: &str = "File này sinh tự động từ `{nguon}` bằng `cargo run -q -p khk-cong-cu -- sinh` (trong `rust/`). Đừng sửa tay.";
 const CACH_CHEP: &str = "Mọi câu trích chép đúng từng chữ từ bản chép trên zh.wikisource, kể cả chữ giản thể và chữ bản chép viết nhầm; kiểm lại bằng `--online`. Câu trích từ một hàng bảng của Wikisource bỏ ký hiệu bảng `|`. Phiếu có trang bắt đầu bằng `archive.org/` là chép tay từ ảnh bản khắc (không có bản chữ để máy kiểm); ghi chú của phiếu nói tờ nào.";
 
 #[cfg(test)]

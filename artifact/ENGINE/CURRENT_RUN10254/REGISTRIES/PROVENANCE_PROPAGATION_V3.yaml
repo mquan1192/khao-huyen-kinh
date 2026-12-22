@@ -1,2 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-policy: weakest-link grade + explicit conflict propagation; no majority normalization

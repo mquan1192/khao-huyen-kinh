@@ -1,7 +1,0 @@
-status: FORMAL_MODEL
-id: FORMAL_DATE_RANKER_D2_V0_10_DEV
-not_traditional_six_level_classifier: true
-not_predictive: true
-auto_pick_requires:
-- traditional publication YI_ONLY or retained-special-JI
-- zero unresolved inputs

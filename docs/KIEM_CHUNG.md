@@ -79,7 +79,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Hợp xung hình hại và 14 thần sát: không có thư viện ngoài để so. Kiểm bằng ca lấy từ chính ví dụ trong sách (vd 「如甲子人禄在寅，辰为金舆」, 「如辛丑人得庚寅，寅为丑孤辰」) và đếm tay.
 - Chưa an vì bản chép không đủ: Văn Xương, Học Đường, Từ Quán, Thái Cực, Tam Kỳ, Nguyên Thần, Thiên La Địa Võng.
 
-**Đối chiếu chéo chín bộ sách ngày 2026-11-26** (`sources/doi_chieu.yaml`, bản đọc `docs/DOI_CHIEU_SACH.md`)
+**Đối chiếu chéo chín bộ sách ngày 2026-11-26** (`du-lieu/so-nguon/doi_chieu.yaml`, bản đọc `docs/DOI_CHIEU_SACH.md`)
 - Sách dùng: 淵海子平, 三命通會, 神峰通考, 滴天髓, 滴天髓闡微, 李虛中命書, 珞琭子三命消息賦註, 玉照定真經, cùng 協紀辨方書, 星學大成, 張果星宗 ở các bảng thần sát dùng chung.
 - 10 điểm: Thiên Ất, can tàng, Lộc, Dương Nhận, trường sinh của Thổ, can âm đi nghịch, Thiên Đức, Nguyệt Đức, các sao theo tam hợp, tuổi vào vận.
 - Kết quả: cả 10 điểm, cách KHK đang dùng là cách nhiều sách nhất hoặc cách có lý do suy luận rõ; không phải đổi phép tính nào.
@@ -296,6 +296,5 @@ Chiều thuận hoặc nghịch hành khớp ở mọi điểm.
 
 ## Cách chạy lại các đối chiếu
 
-- Test trong repo: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider -q skills sources knowledge web`.
+- Test trong repo: `cargo test --workspace` (chạy trong `rust/`). Các tên `test_*.py` và lệnh `python …` ở trên là của bản Python đã lưu trữ; kết quả của bản đó được giữ trong bộ mẫu `rust/crates/*/tests/mau`.
 - Các đối chiếu cần thư viện ngoài (lunar-python, iztro, pyswisseph, Skyfield + DE440s) không nằm trong test. Các con số ở trên là kết quả chạy ngày ghi kèm.
-- Hai ca `test_cross_check_lunar_python` (Bát Tự, lịch tháng) tự chạy khi máy có cài lunar-python, không thì bỏ qua.

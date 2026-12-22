@@ -1,4 +1,4 @@
-//! `khk lich`: cùng hợp đồng với `skills/khk-lich/scripts/lich_cli.py`.
+//! `khk lich`: cùng hợp đồng với `lich_cli.py`.
 
 use khk_lich::thoi_gian::Moc;
 use khk_lich::{LateZiRule, LichError, Sex, days_to_relevant_jie, four_pillars, terms_in_year};

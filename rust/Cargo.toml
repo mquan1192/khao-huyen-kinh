@@ -1,6 +1,5 @@
 # Workspace Rust của KHK (QMystic). Kế hoạch: docs/rust/KE_HOACH.md.
-# Mỗi crate thay một phần mã Python; kết quả phải khớp bản Python trên bộ ca mẫu
-# (rust/tools/golden.py) trước khi bản Python bị gỡ.
+# Kết quả mỗi môn được giữ bằng bộ ca mẫu đã khớp bản Python (tests/mau, `doi_chieu_mau.rs`).
 [workspace]
 resolver = "3"
 members = ["crates/khk-lich", "crates/khk-cli", "crates/khk-dich", "crates/khk-bat-tu", "crates/khk-tu-vi", "crates/khk-tam-thuc", "crates/khk-van-menh", "crates/khk-tri-thuc", "crates/khk-trach-nhat", "crates/khk-web", "crates/khk-giao-dien", "crates/khk-cong-cu"]

@@ -1,8 +1,0 @@
-{
-  "run": 8454,
-  "status": "CANDIDATE",
-  "phase": "C6_PRODUCTION_REPRODUCIBILITY_HARDENING",
-  "module": "PRODUCTION/repro_bundle_v2.py",
-  "validation_target": 12,
-  "next_run": 8504
-}

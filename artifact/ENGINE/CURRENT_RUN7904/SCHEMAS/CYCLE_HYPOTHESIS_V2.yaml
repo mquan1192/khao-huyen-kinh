@@ -1,5 +1,0 @@
-status: NEW_KNOWLEDGE_CANDIDATE
-schema_id: CYCLE_HYPOTHESIS_V2
-fields: [period, strength, index_basis, frozen]
-index_basis: [EVENT_INDEX, PHYSICAL_TIME]
-policy: event-index period must not be described as days/hours without timestamp-duration mapping.

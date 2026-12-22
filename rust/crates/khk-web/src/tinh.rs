@@ -1,4 +1,4 @@
-//! Tệp tĩnh từ `web/static`: kiểu nội dung như `mimetypes` của Python, `ETag` theo SHA-256 nội
+//! Tệp tĩnh từ `web/static` (favicon, `/assets/*`): kiểu nội dung như `mimetypes` của Python, `ETag` theo SHA-256 nội
 //! dung, `If-None-Match` theo RFC 9110.
 //!
 //! Mặc định phục vụ bản nhúng lúc build (`build.rs`, bảng [`TEP_NHUNG`]); `KHK_STATIC_DIR` đặt thì
@@ -16,7 +16,7 @@ use sha2::{Digest, Sha256};
 use crate::bo_dem::hex;
 
 /// Bảng đuôi tệp → kiểu, sinh từ `mimetypes._types_map_default` của Python 3.13 cộng ba kiểu
-/// `web/server.py` thêm (`.woff2`, `.svg`, `.webmanifest`). Không đọc `/etc/mime.types`.
+/// `server.py` thêm (`.woff2`, `.svg`, `.webmanifest`). Không đọc `/etc/mime.types`.
 const KIEU: [(&str, &str); 155] = [
     (".3g2", "audio/3gpp2"),
     (".3gp", "audio/3gpp"),
@@ -270,12 +270,12 @@ pub(crate) struct TepNhung {
 
 include!(concat!(env!("OUT_DIR"), "/tinh_nhung.rs"));
 
-/// Vị trí của thư mục tĩnh trong repo (`STATIC` của `web/server.py`).
+/// Vị trí của thư mục tĩnh trong repo (`STATIC` của `server.py`).
 const GOC_NHUNG: [&str; 2] = ["web", "static"];
 
 /// Tìm tệp nhúng cho đường dẫn yêu cầu, cùng cách hiểu với [`tim_tep`] khi thư mục là `web/static`
 /// của repo: `.` và phần rỗng bỏ qua, `..` lùi một bậc (kể cả ra ngoài thư mục tĩnh rồi vào lại,
-/// như `/../static/index.html`), không giải mã `%`. Lên quá thư mục repo thì không vào lại được (tên
+/// như `/../static/favicon-32.png`), không giải mã `%`. Lên quá thư mục repo thì không vào lại được (tên
 /// thư mục repo không biết lúc chạy); bản nhúng không có liên kết mềm.
 pub(crate) fn tim_nhung(duong_dan: &str) -> Option<&'static TepNhung> {
     let mut tren_repo = false;
@@ -438,27 +438,26 @@ mod tests {
         let goc = thu_muc_repo();
         let goc_that = goc.canonicalize().unwrap();
         for duong_dan in [
-            "/index.html",
-            "/app.js",
+            "/favicon-32.png",
             "/khong-co",
-            "/../server.py",
-            "/%2e%2e/server.py",
-            "/assets/../index.html",
+            "/../giao-dien/core.js",
+            "/%2e%2e/giao-dien/core.js",
+            "/assets/../favicon-32.png",
             "/assets",
             "/assets/",
             "/assets/..",
-            "/fonts",
-            "/APP.JS",
-            "/app%2Ejs",
-            "/index.html/",
-            "/index.html/x/..",
-            "/khong-co/../app.js",
-            "/./fonts/./OFL-Lexend.txt",
-            "/fonts//OFL-Lexend.txt",
-            "//app.js",
-            "/../static/index.html",
-            "/../../web/static/app.js",
-            "/../../../web/static/app.js",
+            "/assets/fonts",
+            "/FAVICON-32.PNG",
+            "/favicon-32%2Epng",
+            "/favicon-32.png/",
+            "/favicon-32.png/x/..",
+            "/khong-co/../favicon-32.png",
+            "/./assets/./fonts/OFL-Inter.txt",
+            "/assets//fonts/OFL-Inter.txt",
+            "//favicon-32.png",
+            "/../static/favicon-32.png",
+            "/../../web/static/favicon-32.png",
+            "/../../../web/static/favicon-32.png",
             "/assets/brand/qn-home.svg",
             "/",
             "",
