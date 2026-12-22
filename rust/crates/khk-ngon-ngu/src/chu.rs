@@ -82,9 +82,10 @@ fn doi_so(s: &str) -> Cow<'_, str> {
     {
         return Cow::Owned(format!("{y}-{m:0>2}-{d:0>2}"));
     }
+    let toi = |x: &str, het: u8| x.parse::<u8>().is_ok_and(|v| (1..=het).contains(&v));
     if let [d, m] = cot[..]
-        && so(d)
-        && so(m)
+        && toi(d, 31)
+        && toi(m, 12)
     {
         return Cow::Owned(format!("{m}/{d}"));
     }
@@ -96,6 +97,68 @@ fn doi_so(s: &str) -> Cow<'_, str> {
         return Cow::Owned(s.replacen(',', ".", 1));
     }
     Cow::Borrowed(s)
+}
+
+/// Bản Nhật: hai dấu của một cặp ngoặc cùng cỡ. Dấu mở có dấu đóng nằm ở thẻ khác thì dùng cỡ hẹp, vì
+/// dấu đóng ấy đứng riêng nên giữ nguyên.
+fn can_ngoac(s: &str) -> String {
+    let mut chu: Vec<char> = s.chars().collect();
+    let mut mo = Vec::new();
+    for i in 0..chu.len() {
+        match chu[i] {
+            '(' | '（' | '［' => mo.push(i),
+            ')' | '）' if mo.last().is_some_and(|m| chu[*m] != '［') => {
+                let rong = mo.pop().is_some_and(|m| chu[m] == '（');
+                chu[i] = if rong { '）' } else { ')' };
+            }
+            ']' if mo.last().is_some_and(|m| chu[*m] == '［') => {
+                mo.pop();
+                chu[i] = '］';
+            }
+            _ => {}
+        }
+    }
+    for m in mo {
+        if chu[m] == '（' {
+            chu[m] = '(';
+        }
+    }
+    chu.into_iter().collect()
+}
+
+/// Bản Nhật: "Khôn (坤)" thành "坤（坤）", nên ngoặc chỉ lặp lại chữ đứng ngay trước thì bỏ.
+fn bo_ngoac_lap(s: &str) -> String {
+    let mut ra = String::with_capacity(s.len());
+    let mut con = s;
+    while let Some(i) = con.find(['(', '（']) {
+        let (truoc, sau) = con.split_at(i);
+        ra.push_str(truoc);
+        let mo = if sau.starts_with('(') {
+            1
+        } else {
+            '（'.len_utf8()
+        };
+        let trong = &sau[mo..];
+        let het = trong.find([')', '）']).filter(|h| {
+            let han = &trong[..*h];
+            !han.is_empty() && han.chars().all(la_han) && ra.trim_end().ends_with(han)
+        });
+        if let Some(h) = het {
+            let dong = trong[h..].chars().next().map_or(0, char::len_utf8);
+            ra.truncate(ra.trim_end().len());
+            con = &trong[h + dong..];
+        } else {
+            ra.push_str(&sau[..mo]);
+            con = trong;
+        }
+    }
+    ra.push_str(con);
+    ra
+}
+
+/// Ngoặc tròn trong cụm mở và đóng đủ cặp.
+fn du_ngoac(s: &str) -> bool {
+    s.matches('(').count() == s.matches(')').count()
 }
 
 fn hoa_dau(s: &str) -> String {
@@ -135,6 +198,10 @@ impl Bo {
     /// Dịch một đoạn chữ, giữ khoảng trắng hai đầu. Câu nào chưa có trong bảng thì giữ tiếng Việt.
     pub fn dich<'a>(&mut self, chu: &'a str) -> Cow<'a, str> {
         let giua = chu.trim();
+        // Dấu câu đứng riêng sau một thẻ.
+        if self.ngu == Ngu::Ja && matches!(giua, "." | ",") {
+            return Cow::Borrowed(if giua == "." { "。" } else { "、" });
+        }
         if giua.is_empty() || !co_chu(giua) && !giua.contains(['/', ',']) {
             return Cow::Borrowed(chu);
         }
@@ -149,7 +216,7 @@ impl Bo {
         let ra = if let Some(t) = self.theo_canh(&gon) {
             t
         } else if self.ngu == Ngu::Ja {
-            self.doan_nhat(&gon)
+            bo_ngoac_lap(&can_ngoac(&self.doan_nhat(&gon)))
         } else {
             self.doan(&gon, 0)
         };
@@ -333,6 +400,8 @@ impl Bo {
             (bo_cham, "", &s[bo_cham.len()..]),
             (muc, &s[..s.len() - muc.len()], ""),
             (loi, truoc, sau),
+            // Câu đứng sau "Tử Vi: " viết thường chữ đầu.
+            (&hoa_dau(loi), truoc, sau),
         ] {
             for m in &bang.mau {
                 if let Some(ra) = self.khop(m, chuoi) {
@@ -373,9 +442,12 @@ impl Bo {
         if let Some(t) = lay(s) {
             return Some(t.to_owned());
         }
-        // Câu kết thúc bằng ngoặc hay nháy rồi mới tới dấu chấm: chỉ bỏ dấu chấm.
-        if let Some(t) = s.strip_suffix('.').and_then(lay) {
-            return Some(format!("{t}{}", self.dau_cuoi(".")));
+        // Câu kết thúc bằng ngoặc hay nháy rồi mới tới dấu câu: chỉ bỏ dấu câu.
+        let tran = s.trim_end_matches(['.', ':', ';', ',']);
+        if tran.len() < s.len()
+            && let Some(t) = lay(tran)
+        {
+            return Some(format!("{t}{}", self.dau_cuoi(&s[tran.len()..])));
         }
         // Dấu đầu mục ("### ", "- ", "▲ ") trước một câu kết thúc bằng ngoặc: chỉ bỏ dấu đầu mục.
         let muc = bo_dau_muc(s);
@@ -439,6 +511,32 @@ impl Bo {
             .map_or_else(|| s.to_owned(), |d| d.theo(self.ngu).to_owned())
     }
 
+    /// Dòng tóm tắt của trang Chọn ngày: "Cưới gả · 2027 · Chú rể Kim Ất Hợi". Tên người ở giữa vai và can chi
+    /// giữ nguyên.
+    pub(crate) fn tom_tat(&mut self, s: &str) -> String {
+        let phan: Vec<String> = s
+            .split(" · ")
+            .enumerate()
+            .map(|(i, p)| {
+                let tu: Vec<&str> = p.split(' ').collect();
+                if i < 2 || tu.len() < 3 {
+                    return self.dich(p).into_owned();
+                }
+                let (nguoi, can_chi) = tu.split_at(tu.len() - 2);
+                let nguoi = (1..=nguoi.len())
+                    .rev()
+                    .find_map(|k| {
+                        let vai = nguoi[..k].join(" ");
+                        let moi = self.chu_go(&vai);
+                        (moi != vai).then(|| [&[moi.as_str()], &nguoi[k..]].concat().join(" "))
+                    })
+                    .unwrap_or_else(|| nguoi.join(" "));
+                format!("{nguoi} {}", self.dich(&can_chi.join(" ")))
+            })
+            .collect();
+        phan.join(" · ")
+    }
+
     /// Lấp chỗ trống thứ `i` của mẫu bằng phần đầu của `con`, thử từng vị trí của đoạn chữ kế tiếp.
     fn lap(&mut self, m: &Mau, i: usize, con: &str, o: &mut Vec<String>) -> Option<()> {
         if i == m.o.len() {
@@ -457,10 +555,21 @@ impl Bo {
             };
             let o_nay = &con[..den];
             // Dấu chấm cuối câu không thuộc con số: để lượt tra đã bỏ dấu hai đầu lo.
-            let dich = if o_nay.is_empty() || la_so(o_nay) && o_nay.ends_with(['.', ',']) {
+            // Chữ người dùng gõ không nuốt sang vế sau dấu " · ".
+            // Cụm dịch tiếp không mang theo dấu câu ở cuối hay nửa cặp ngoặc.
+            let bo_qua = la_so(o_nay) && o_nay.ends_with(['.', ','])
+                || m.o[i] == Loai::Go && o_nay.contains(" · ")
+                || m.o[i] == Loai::Cum
+                    && (cuoi && o_nay.ends_with('.')
+                        || o_nay.ends_with([',', ';', ':'])
+                        || !du_ngoac(o_nay));
+            let dich = if o_nay.is_empty() || bo_qua {
                 None
             } else if m.o[i] == Loai::Go {
                 Some(self.chu_go(o_nay))
+            } else if la_so(o_nay) && m.khuc[i].ends_with("bậc ") {
+                // "bậc 3/7" là bậc 3 trên 7, không phải ngày 3 tháng 7.
+                Some(o_nay.to_owned())
             } else if la_so(o_nay) {
                 Some(doi_so(o_nay).into_owned())
             } else if m.o[i] == Loai::So {
@@ -554,12 +663,15 @@ fn bo_dau_muc(s: &str) -> &str {
     s.trim_start_matches(['#', '-', '≈', '▲', ' '])
 }
 
-/// Tách dấu ở hai đầu.
+/// Tách dấu ở hai đầu; dấu đóng của ngoặc mở bên trong ở lại với phần lõi.
 fn lot(s: &str) -> (&str, &str, &str) {
     let loi = s.trim_start_matches(DAU_RIA);
     let truoc = &s[..s.len() - loi.len()];
-    let loi = loi.trim_end_matches(DAU_RIA);
-    (truoc, loi, &s[truoc.len() + loi.len()..])
+    let mut dai = loi.trim_end_matches(DAU_RIA).len();
+    if !du_ngoac(&loi[..dai]) && loi[dai..].starts_with(')') && du_ngoac(&loi[..=dai]) {
+        dai += 1;
+    }
+    (truoc, &loi[..dai], &loi[dai..])
 }
 
 /// Tách `s` ở mọi dấu của `bo`; phần rỗng không xuất hiện.

@@ -4,6 +4,8 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 
+use serde_json::Value;
+
 use crate::chu::Bo;
 use crate::{Ngu, bang, dau_bang};
 
@@ -23,7 +25,6 @@ const THUOC_TINH: [&str; 10] = [
 
 /// Ngữ cảnh đứng trước câu trong bảng, dạng "gioi:Nam".
 const GIOI: &str = "gioi";
-const SAO_MAO: &str = "data-h=\"昴\"";
 const KHUON_MAT: &str = "mat";
 
 fn bo_thoat(s: &str) -> Cow<'_, str> {
@@ -53,9 +54,38 @@ fn thoat(ra: &mut String, s: &str) {
     }
 }
 
+/// Chữ đứng sau thẻ này nói về giới tính: ô chọn, hoặc dòng đầu của lá số ("Nam · 15/05/1990").
+fn la_o_gioi(the: &str, ten: &str) -> bool {
+    let nam = [" value=\"nam\"", " value=\"male\""];
+    matches!(ten, "input" | "option") && nam.iter().any(|v| the.contains(v))
+        || the.contains(" class=\"ls-ai\"")
+}
+
+/// Hai chữ Hán cùng âm Việt thì xem ô chữ Hán đứng cạnh: 昴 (sao Mão) với 卯, 經 (Kinh) với 驚.
+fn canh_theo_han(chu: &str, truoc: &str, sau: &str) -> Option<&'static str> {
+    match chu.trim() {
+        "Kinh" if truoc.ends_with("經</b><span>") => Some("kinh"),
+        "Mão" => {
+            let o = sau.split("</dd>").next()?;
+            o.contains("data-h=\"昴\"").then_some("tu")
+        }
+        _ => None,
+    }
+}
+
+/// Nút chữ Hán (`class="han …"`) có chữ trùng phần cuối của `ra`: số byte từ sau thẻ mở tới hết thẻ đóng.
+fn nut_han_lap(ra: &str, the: &str, con: &str) -> Option<usize> {
+    let han = the.split_once(" data-h=\"")?.1.split('"').next()?;
+    let lop = the.split_once("class=\"")?.1.split('"').next()?;
+    let la_nut = lop.split(' ').any(|l| l == "han");
+    let dong = format!("{han}</button>");
+    (la_nut && ra.ends_with(' ') && ra.trim_end().ends_with(han) && con.starts_with(&dong))
+        .then_some(dong.len())
+}
+
 /// Dịch một trang hoặc một đoạn HTML.
 pub fn dich_html(html: &str, ngu: Ngu) -> String {
-    dich(html, &mut Bo::new(ngu), true)
+    dich(html, &mut Bo::new(ngu), Cach::CaCau)
 }
 
 /// Như [`dich_html`], kèm các câu còn giữ tiếng Việt và các vế chưa có trong bảng (để soát độ phủ).
@@ -63,7 +93,7 @@ pub fn dich_html_ghi_thieu(html: &str, ngu: Ngu) -> (String, BTreeSet<String>, B
     let mut bo = Bo::new(ngu);
     bo.thieu = Some(BTreeSet::new());
     bo.thieu_cau = Some(BTreeSet::new());
-    let ra = dich(html, &mut bo, true);
+    let ra = dich(html, &mut bo, Cach::CaCau);
     (
         ra,
         bo.thieu_cau.unwrap_or_default(),
@@ -71,7 +101,16 @@ pub fn dich_html_ghi_thieu(html: &str, ngu: Ngu) -> (String, BTreeSet<String>, B
     )
 }
 
-fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
+/// Cách dịch câu có thuật ngữ nằm trong thẻ riêng.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Cach {
+    /// Gộp cả câu rồi dịch một lần.
+    CaCau,
+    /// Dịch từng khúc chữ giữa các thẻ.
+    TungKhuc,
+}
+
+fn dich(html: &str, bo: &mut Bo, cach: Cach) -> String {
     let mut ra = String::with_capacity(html.len() + html.len() / 8);
     let mut con = html;
     // Thẻ đang bỏ qua (`<script>`, `<style>`, hoặc thẻ có `translate="no"`): tên thẻ và độ sâu.
@@ -81,13 +120,13 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
     let mut canh_trang = bo.canh;
     // Thẻ `.term` không có `data-t`: ghi chữ gốc vào `data-t` để giải nghĩa vẫn tra theo tiếng Việt.
     while let Some(i) = con.find('<') {
-        if ghep
+        if cach == Cach::CaCau
             && bo_qua.is_none()
             && let Some((ca_cau, dai)) = cau_co_thuat_ngu(con, bo)
         {
             ra.push_str(&ca_cau.unwrap_or_else(|| {
                 let thieu = bo.thieu_cau.take();
-                let tung_khuc = dich(&con[..dai], bo, false);
+                let tung_khuc = dich(&con[..dai], bo, Cach::TungKhuc);
                 bo.thieu_cau = thieu;
                 if let Some(t) = &mut bo.thieu_cau {
                     t.append(&mut bo.thieu_ghep);
@@ -97,21 +136,15 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
             con = &con[dai..];
             continue;
         }
-        let truoc = bo.canh;
-        // Sao Mão (昴) và chi Mão (卯) viết giống nhau: xem ô chữ Hán đứng ngay sau.
-        if con[..i].trim() == "Mão"
-            && con[i..]
-                .split("</dd>")
-                .next()
-                .unwrap_or("")
-                .contains(SAO_MAO)
-        {
-            bo.canh = Some("tu");
-        }
-        ghi_chu(&mut ra, &con[..i], bo, bo_qua.is_some());
-        bo.canh = truoc;
-        if bo.canh == Some(GIOI) && !con[..i].trim().is_empty() {
-            bo.canh = canh_trang;
+        let chu = &con[..i];
+        if bo_qua.is_some() {
+            ra.push_str(chu);
+        } else {
+            let truoc = bo.canh;
+            bo.canh = canh_theo_han(chu, &ra, &con[i..]).or(truoc);
+            ghi_chu(&mut ra, chu, bo);
+            let het_gioi = truoc == Some(GIOI) && !chu.trim().is_empty();
+            bo.canh = if het_gioi { canh_trang } else { truoc };
         }
         con = &con[i..];
         let Some(het) = cuoi_the(con) else { break };
@@ -145,16 +178,21 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
             am_doc = Some(am);
             continue;
         }
-        // Ô chọn giới tính: "Nam" ở đây là nam giới. Trang Khuôn mặt: tên vùng trùng tên sao, tên cung khác.
-        if matches!(ten, "input" | "option") {
-            canh_trang = canh_trang.or(bo.canh.filter(|c| *c != GIOI));
-            let gioi = the.contains(" value=\"nam\"") || the.contains(" value=\"male\"");
-            bo.canh = if gioi { Some(GIOI) } else { canh_trang };
-        } else if the.contains(" class=\"ls-ai\"") {
-            canh_trang = canh_trang.or(bo.canh.filter(|c| *c != GIOI));
+        if the.contains(" data-man=\"khuon-mat\"") {
+            canh_trang = Some(KHUON_MAT);
+            bo.canh = canh_trang;
+        } else if la_o_gioi(the, ten) {
             bo.canh = Some(GIOI);
-        } else if the.contains(" data-man=\"khuon-mat\"") {
-            bo.canh = Some(KHUON_MAT);
+        } else if matches!(ten, "input" | "option") {
+            bo.canh = canh_trang;
+        }
+        // Bản Nhật viết tên bằng chữ Hán sẵn, nên nút chữ Hán lặp lại đúng tên đứng ngay trước thì bỏ.
+        if bo.ngu() == Ngu::Ja
+            && let Some(dai) = nut_han_lap(&ra, the, con)
+        {
+            ra.truncate(ra.trim_end().len());
+            con = &con[dai..];
+            continue;
         }
         ghi_the(&mut ra, the, ten, con, bo);
         if ten == "small"
@@ -167,7 +205,11 @@ fn dich(html: &str, bo: &mut Bo, ghep: bool) -> String {
             bo_qua = Some((ten.to_owned(), 1));
         }
     }
-    ghi_chu(&mut ra, con, bo, bo_qua.is_some());
+    if bo_qua.is_some() {
+        ra.push_str(con);
+    } else {
+        ghi_chu(&mut ra, con, bo);
+    }
     ra
 }
 
@@ -275,9 +317,9 @@ fn cuoi_the(s: &str) -> Option<usize> {
     })
 }
 
-fn ghi_chu(ra: &mut String, chu: &str, bo: &mut Bo, giu: bool) {
+fn ghi_chu(ra: &mut String, chu: &str, bo: &mut Bo) {
     let du_lieu_tho = chu.trim_start().starts_with('{') && chu.contains("&quot;:");
-    if giu || du_lieu_tho || chu.trim().is_empty() {
+    if du_lieu_tho || chu.trim().is_empty() {
         ra.push_str(chu);
         return;
     }
@@ -305,6 +347,11 @@ fn ghi_the(ra: &mut String, the: &str, ten: &str, sau: &str, bo: &mut Bo) {
         {
             let goc = bo_thoat(gia_tri);
             thoat(ra, &bo.dich(&goc));
+        } else if khoa == "data-tom" {
+            let goc = bo_thoat(gia_tri).into_owned();
+            thoat(ra, &bo.tom_tat(&goc));
+        } else if khoa == "data-vai" {
+            thoat(ra, &dich_nhan_json(&bo_thoat(gia_tri), bo));
         } else if gia_tri.contains("/a/")
             && matches!(khoa, "src" | "data-tu-dien" | "data-chu-han")
             && (has_ext(gia_tri, "js") || has_ext(gia_tri, "json"))
@@ -327,6 +374,33 @@ fn ghi_the(ra: &mut String, the: &str, ten: &str, sau: &str, bo: &mut Bo) {
         ra.push('"');
     }
     ra.push_str(con);
+}
+
+/// JSON trong thuộc tính mà JavaScript đọc: chỉ dịch các khóa `vi` và `*_vi`.
+fn dich_nhan_json(json: &str, bo: &mut Bo) -> String {
+    fn di(v: &mut Value, bo: &mut Bo) {
+        match v {
+            Value::Array(a) => a.iter_mut().for_each(|x| di(x, bo)),
+            Value::Object(o) => {
+                for (khoa, x) in o.iter_mut() {
+                    match x {
+                        Value::String(s) if khoa == "vi" || khoa.ends_with("_vi") => {
+                            *s = bo.dich(s).into_owned();
+                        }
+                        _ => di(x, bo),
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    serde_json::from_str(json).map_or_else(
+        |_| json.to_owned(),
+        |mut v| {
+            di(&mut v, bo);
+            v.to_string()
+        },
+    )
 }
 
 fn has_ext(s: &str, duoi: &str) -> bool {

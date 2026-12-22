@@ -65,8 +65,7 @@ flowchart LR
 | Mục | Hiện tại (ngày 22/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới | Hợp tuổi, Nhắc ngày, Đại Lục Nhâm, giải mộng và điềm lạ, cửa phòng bếp, Lục Hào xét sâu, bản đồ khuôn mặt |
-| Đang làm | Giao diện tiếng Anh và tiếng Nhật |
+| Đã merge, chờ đợt deploy tới | Hợp tuổi, Nhắc ngày, Đại Lục Nhâm, giải mộng và điềm lạ, cửa phòng bếp, Lục Hào xét sâu, bản đồ khuôn mặt, giao diện tiếng Anh và tiếng Nhật |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 

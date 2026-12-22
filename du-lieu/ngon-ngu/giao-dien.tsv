@@ -10,7 +10,7 @@ Bát môn theo cửu cung	Eight Gates by the nine palaces	八門（九宮順）
 Bảo Quang	Bao Guang	宝光
 Chúc	Bless	祝う
 Chỉ an theo sách cho canh giờ hiện tại, không phán cát hung	Boards are only set by the book for the current double hour; no judgement of good or bad	今の刻の盤を書物どおりに立てるだけで、吉凶は判断しません
-Chọn ngày	Choose a date	日選び
+Chọn ngày	Good dates	日選び
 Chủ	Host	主
 Các mục	Sections	項目
 Các trang khác	Other pages	その他のページ
@@ -287,7 +287,7 @@ lưng quay {x}	back facing {1}	背は{1}向き
 Đại xá	Grant an amnesty	大赦
 Đắp đê	Build dikes	堤防を築く
 Đặt cối giã, cối xay	Set up a mortar or millstone	臼を据える
-Động thổ	Groundbreaking	地鎮、着工
+Động thổ	Break ground	地鎮、着工
 Đủ {n} việc theo sách	All {1} activities in the books	書物にある{1}の用事すべて
 đến	to	終了
 Ủ rượu, lên men	Brewing and fermenting	醸造
@@ -576,7 +576,7 @@ Ba phép xem lớn của người xưa	Three great methods of the ancients	古�
 Bản dịch là bản máy dịch, chưa có người hiệu đính; luôn đọc kèm nguyên văn	The translation is machine-made and not yet reviewed; always read it with the original	訳は機械翻訳で未校閲です。必ず原文と併せて読んでください
 Bấm Điền ví dụ để xem thử với số liệu mẫu	Tap Fill example to try it with sample data	「例を入れる」で見本の値を試せます
 Chọn một phép ở ô Thức	Choose a method in the Board box	「式」の欄で方法を選ぶ
-Chọn một sao của {x} hoặc một tên của {x} (thập thần, can ngày, tháng sinh	Choose a {1} star or a {2} item (ten gods, day stem, birth month)	{1}の星か、{2}の項目（十神、日干、生まれ月）を選びます
+Chọn một sao của {x} hoặc một tên của {x} (thập thần, can ngày, tháng sinh)	Choose a {1} star or a {2} item (ten gods, day stem, birth month)	{1}の星か、{2}の項目（十神、日干、生まれ月）を選びます
 Chọn ngày giờ cho một việc như cưới hỏi, làm nhà, khai trương	Choose the date and hour for an activity such as a wedding, building or opening a business	結婚、建築、開業などの日時を選びます
 Các công cụ chuyên sâu cho người đã quen	Specialised tools for experienced users	慣れた人向けの専門ツール
 Cách gieo quẻ {n} vạch để hỏi về một việc	Casting a {1}-line hexagram to ask about one matter	{1}本の爻の卦を投げて一つの事を問う方法
@@ -589,8 +589,8 @@ Gõ thời điểm hoặc năm tùy việc đã chọn, rồi bấm Tính	Enter 
 {x}, {x} và {x}	{1}, {2} and {3}	{1}、{2}、{3}
 Lịch tiết khí	Solar terms	節気の暦
 Môn đã có trang riêng	Methods with their own page	専用ページのある占法
-Mỗi thẻ có câu nguyên văn chữ Hán, bản dịch và chỗ trích (sách, quyển, bài	Each card has the original Chinese, a translation and the citation (book, scroll, chapter)	各カードに漢文の原文、訳、出典（書名、巻、篇）があります
-Người mới nên dùng Lá số, Chọn ngày hoặc Lịch	Beginners should use Birth chart, Choose a date or Calendar	初めての人は命盤、日選び、暦をお使いください
+Mỗi thẻ có câu nguyên văn chữ Hán, bản dịch và chỗ trích (sách, quyển, bài)	Each card has the original Chinese, a translation and the citation (book, scroll, chapter)	各カードに漢文の原文、訳、出典（書名、巻、篇）があります
+Người mới nên dùng Lá số, Chọn ngày hoặc Lịch	Beginners should use Birth chart, Good dates or Calendar	初めての人は命盤、日選び、暦をお使いください
 Người mới nên dùng mục Lịch	Beginners should use Calendar	初めての人は「暦」をお使いください
 Năm ({x})	Year ({1})	年（{1}）
 Số ngày tới tiết (khởi đại vận)	Days to the solar term (first luck pillar)	節気までの日数（大運の起点）
@@ -732,11 +732,11 @@ KHK chưa có bản in, câu theo sách này là theo các trang trích lại	KH
 KHK không chạy bằng các thư viện này	KHK does not run on these libraries	KHKはこれらのライブラリで動いているわけではない
 Khuyết danh; bản chép ghi 海昌 許松如 đề	Anonymous; the copy is credited to 海昌 許松如	作者不詳。写本に海昌 許松如の題がある
 Khuyết danh; bản khắc đời Minh	Anonymous; Ming edition	作者不詳。明刻本
-Khuyết danh; chép trong Tứ Khố Toàn Thư	Anonymous; in the Siku Quanshu ·	作者不詳。『四庫全書』所収 ·
-Khuyết danh; chép trong Vạn Lịch Tục Đạo Tạng	Anonymous; in the Wanli supplement to the Daoist Canon ·	作者不詳。『万暦続道蔵』所収 ·
-Khuyết danh	Anonymous ·	作者不詳 ·
+Khuyết danh; chép trong Tứ Khố Toàn Thư	Anonymous; in the Siku Quanshu	作者不詳。『四庫全書』所収
+Khuyết danh; chép trong Vạn Lịch Tục Đạo Tạng	Anonymous; in the Wanli supplement to the Daoist Canon	作者不詳。『万暦続道蔵』所収
+Khuyết danh	Anonymous	作者不詳
 Khuyết danh, chép trong Đạo Tạng	Anonymous, in the Daoist Canon	作者不詳、『道蔵』所収
-Khuyết danh, thành sách khoảng đời Hán	Anonymous, compiled around the Han ·	作者不詳、漢代ごろに成立 ·
+Khuyết danh, thành sách khoảng đời Hán	Anonymous, compiled around the Han	作者不詳、漢代ごろに成立
 Không ai chứng minh được thuật số đúng hay sai, vì vậy KHK chọn cách kiểm lại được: mỗi phép tính đều chỉ ra sách nào, quyển nào	Nobody can prove divination right or wrong, so KHK chose what can be checked: every calculation names its book and volume	術数の当否は誰にも証明できない。そのためKHKは確かめられる方法を選び、どの計算にも書名と巻を示す
 Không có nhãn là chưa đọc	No label means not read yet	印のないものは未読
 Không có trong Hiệp Kỷ Biện Phương Thư	Not in the Xie Ji Bian Fang Shu	『協紀弁方書』には記載なし
@@ -748,11 +748,11 @@ Kinh thứ tư về thiệp hại	The fourth canon, on Wading through Harm	涉�
 Kinh độ {n} sao mốc của nhị thập bát tú	Longitudes of the {1} determinative stars of the lunar mansions	二十八宿の距星{1}個の黄経
 Kiểm chéo	Cross-check	相互照合
 Kết quả chỉ để tham khảo	Results are for reference only	結果は参考用です
-Loại thư tổng hợp, KHK chỉ dùng mục thước cửa	A general encyclopaedia; KHK uses only the section on door rulers ·	総合的な類書。KHKは門尺の項だけを使用 ·
+Loại thư tổng hợp, KHK chỉ dùng mục thước cửa	A general encyclopaedia; KHK uses only the section on door rulers	総合的な類書。KHKは門尺の項だけを使用
 Lá số mẫu đã công bố	Published sample charts	公表された命盤の見本
 Lập Xuân và Xuân Phân 2024 khớp tới phút	Start of Spring and Spring Equinox 2024 match to the minute	2024年の立春と春分は分まで一致
 Lịch thiên văn của NASA JPL	NASA JPL ephemeris	NASA JPLの天体暦
-Lịch đời Thanh	Qing calendar ·	清代の暦 ·
+Lịch đời Thanh	Qing calendar	清代の暦
 Lọc sách	Filter books	書物を絞り込む
 Lối miền Nam làm gốc, ghi chỗ miền Bắc, miền Trung làm khác	Based on southern custom, noting where the north and the centre differ	南部の作法を基本とし、北部と中部の違いを記載
 Lớp sao theo sách Việt trên lá số Tử Vi	The star layer from Vietnamese books on the Zi Wei chart	紫微斗数の命盤に重ねるベトナム書の星
@@ -799,7 +799,7 @@ Thư viện lịch của 6tail	6tail's calendar library	6tailの暦ライブラ�
 Thư viện thiên văn	Astronomy library	天文ライブラリ
 Thư viện thiên văn Swiss Ephemeris	Swiss Ephemeris astronomy library	天文ライブラリ Swiss Ephemeris
 Thất Chính, thiên văn	Seven Governors, astronomy	七政、天文
-Thẻ tre đời Tần, khai quật năm {n}	Qin bamboo slips, excavated in {1} ·	秦代の竹簡、{1}年に出土 ·
+Thẻ tre đời Tần, khai quật năm {n}	Qin bamboo slips, excavated in {1}	秦代の竹簡、{1}年に出土
 Tra cứu theo sách cổ, để tham khảo	Looks things up in old books, for reference	古書に基づく調べもの。参考用です
 Trang gốc	Source page	出典ページ
 Triệu Cửu Phong, đời Thanh	Zhao Jiufeng, Qing	趙九峰、清代

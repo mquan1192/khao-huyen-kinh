@@ -109,6 +109,7 @@
 - 15. Đại Lục Nhâm (22/12/2026)
 - 16. Bốn tính năng từ đợt đọc sách 22/12/2026
 - 17. Khuôn mặt (22/12/2026)
+- 18. Tiếng Anh và tiếng Nhật (22/12/2026)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

@@ -180,7 +180,7 @@ mod tests {
 
     #[test]
     fn bang_dung_dang() {
-        let mut thay = HashMap::new();
+        let mut thay = std::collections::HashSet::new();
         for tep in [THUAT_NGU, JS].iter().chain(CAU) {
             for (i, d) in tep.lines().enumerate() {
                 if d.is_empty() || d.starts_with('#') {
@@ -192,7 +192,7 @@ mod tests {
             }
         }
         for d in doc(THUAT_NGU).chain(CAU.iter().flat_map(|t| doc(t))) {
-            assert!(thay.insert(d.vi, ()).is_none(), "trùng câu gốc: {}", d.vi);
+            assert!(thay.insert(d.vi), "trùng câu gốc: {}", d.vi);
         }
     }
 

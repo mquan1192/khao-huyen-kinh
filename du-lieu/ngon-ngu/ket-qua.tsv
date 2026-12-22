@@ -86,7 +86,7 @@ Chữ thường bên dưới là sao phụ, đi kèm sao chính	The regular text
 Chữ trên của cột Trụ ngày là Nhật chủ, đại diện cho người xem	The upper character of the Day pillar is the Day Master, which stands for the person	日柱の上の字が日主で、本人を表します
 Chữ đậm là sao chính	Bold text marks a major star	太字は主星です
 Chữ ấy là mình	That character is you	その字が自分です
-Các chữ Hán nhỏ ở cuối cột là những can ẩn trong chi (tàng can	The small Chinese characters at the foot of a pillar are the stems hidden in the branch	柱の下の小さな漢字は、支に隠れた干（蔵干）です
+Các chữ Hán nhỏ ở cuối cột là những can ẩn trong chi (tàng can)	The small Chinese characters at the foot of a pillar are the stems hidden in the branch	柱の下の小さな漢字は、支に隠れた干（蔵干）です
 Các sao chính cách nhau mấy ô là theo bài 「安南北斗諸星訣」 trong bản chép Toàn Thư	The spacing of the major stars follows the verse 「安南北斗諸星訣」 in the copied Quan Shu text	主星どうしの間隔は『全書』写本の「安南北斗諸星訣」に従います
 Các sao có dấu ᵛ đặt theo sách Việt (Tân Biên); Toàn Thư không có bài đặt các sao này	Stars marked ᵛ are placed by the Vietnamese book Tan Bien; Quan Shu has no verse for them	ᵛの付いた星はベトナムの書『新編』に従って置きます。『全書』にはこれらの星を置く歌訣がありません
 Cách xem lá số	How to read the chart	命盤の見方
@@ -167,10 +167,10 @@ Mở Sổ vận mệnh	Open the Life record	運命の記録を開く
 Nhãn Triệt: hai ô bị coi là "trống", tính theo can năm sinh	Jie label: two palaces counted as "empty", from the birth year stem	截の札：「空」とみなす二宮。生まれ年の干で決まります
 Nhãn Tuần: hai ô bị coi là "trống", tính theo năm sinh	Xun label: two palaces counted as "empty", from the birth year	旬の札：「空」とみなす二宮。生まれ年で決まります
 Nhãn màu Lộc, Quyền, Khoa, Kỵ tính theo năm sinh	The colored labels Lu, Quan, Ke, Ji come from the birth year	色付きの札（禄、権、科、忌）は生まれ年によります
-Nhãn màu tính theo năm sinh: Lộc (tiền bạc, thuận lợi), Quyền (quyền hành), Khoa (danh tiếng, học hành), Kỵ (vướng mắc	Colored labels come from the birth year: Lu (money, ease), Quan (authority), Ke (reputation, study), Ji (obstacles)	色付きの札は生まれ年によります。禄（財、順調）、権（権力）、科（名声、学業）、忌（障り）
+Nhãn màu tính theo năm sinh: Lộc (tiền bạc, thuận lợi), Quyền (quyền hành), Khoa (danh tiếng, học hành), Kỵ (vướng mắc)	Colored labels come from the birth year: Lu (money, ease), Quan (authority), Ke (reputation, study), Ji (obstacles)	色付きの札は生まれ年によります。禄（財、順調）、権（権力）、科（名声、学業）、忌（障り）
 Nhãn viền đứt là tứ hóa của riêng năm ấy	Labels with a dashed border are the four transformations of that year only	破線枠の札は、その年だけの四化です
 Nhãn viền đứt tính theo năm đang xem	Labels with a dashed border follow the year being viewed	破線枠の札は、見ている年によります
-Nhãn ĐH là vận đang đi, TH là năm đang xem	Label ĐH is the current decade, TH the year being viewed	札のĐHは現在の大限、THは見ている年です
+Nhãn ĐH là vận đang đi, TH là năm đang xem	Label DX is the current decade, XX the year being viewed	札の大は現在の大限、小は見ている年です
 Nhận can âm	Ren of yin stems	陰干の刃
 Nhật chủ	Day Master	日主
 Nhật chủ {x}	Day Master {1}	日主 {1}
@@ -227,7 +227,6 @@ Sao phụ nhỏ, luôn ở ô đối diện {x}	Small minor star, always opposit
 Sao phụ thuộc nhóm sao dữ (sát tinh)	Minor star of the harsh group (Sha)	凶星（煞星）の仲間の副星
 Sao phụ thuộc nhóm sao dữ (sát tinh), đi đôi với Địa Không	Minor star of the harsh group (Sha), paired with Di Kong	凶星（煞星）の仲間の副星。地空と対
 Sao phụ thuộc nhóm sao dữ (sát tinh), đi đôi với {x}	Minor star of the harsh group (Sha), paired with {1}	凶星（煞星）の仲間の副星。{1}と対
-Sao phụ thuộc nhóm sao dữ (sát tinh	Minor star of the harsh group (Sha)	凶星（煞星）の仲間の副星
 Sao phụ thuộc nhóm sao tốt	Minor star of the good group	吉星の仲間の副星
 Sao phụ thuộc nhóm sao tốt, đi đôi với {x}	Minor star of the good group, paired with {1}	吉星の仲間の副星。{1}と対
 Sao phụ và tứ hóa đặt theo bản chép điện tử, chưa so với bản in	Minor stars and the four transformations follow an electronic text, not checked against print	副星と四化は電子テキストに従い、刊本とは未照合です
@@ -236,7 +235,7 @@ Sao sáng là tốt	A bright star is good	明るい星ならよい
 Sao tối lại thêm sao dữ là xấu	A dim star joined by harsh stars is bad	暗い星に凶星が加わると悪い
 Sau cùng mới tới năm đang xem	The year being viewed comes last	見ている年は最後です
 Sau cùng xem hàng Đại vận và năm đang xem	Last, look at the Luck pillars row and the year being viewed	最後に大運の行と見ている年を見ます
-Sau cùng xem năm đang xem: ô có nhãn TH ({x}) và ô có nhãn TT ({x})	Last, look at the year being viewed: the palace labeled TH ({1}) and the one labeled TT ({2})	最後に見ている年を見ます。札THの宮（{1}）と札TTの宮（{2}）です
+Sau cùng xem năm đang xem: ô có nhãn TH ({x}) và ô có nhãn TT ({x})	Last, look at the year being viewed: the palace labeled XX ({1}) and the one labeled TS ({2})	最後に見ている年を見ます。札小の宮（{1}）と札歳の宮（{2}）です
 Sau cùng xem thẻ năm đang xem	Last, look at the card for the year being viewed	最後に、見ている年のカードを見ます
 Sách chỉ ghi cách an, không nói tốt xấu	The book gives only the placement rule, not good or bad	書物は置き方だけを記し、吉凶は述べていません
 Sách dặn không xét riêng một sao	The books warn against judging a single star alone	書物は一つの星だけで見ないよう戒めています
@@ -245,7 +244,7 @@ Sách dặn đại vận xem chữ dưới	The books say to read the lower chara
 Sách gọi là sao phúc	The books call it a star of blessing	書物では福の星と呼びます
 Sách gọi là sao tiền tài	The books call it a star of money	書物では財の星と呼びます
 Sách gọi là sao tướng, chủ quyết liệt	The books call it a general's star, for decisiveness	書物では将の星と呼び、果断を表します
-Sách gọi là sao ấn (giữ ấn, giữ chức	The books call it the seal star (holding seal and office)	書物では印の星と呼びます（印を守り、職を守る）
+Sách gọi là sao ấn (giữ ấn, giữ chức)	The books call it the seal star (holding seal and office)	書物では印の星と呼びます（印を守り、職を守る）
 Sách gọi là thần hao hụt	The books call it a spirit of loss	書物では耗の神と呼びます
 Sách gọi là thần đưa tin	The books call it a messenger spirit	書物では知らせを運ぶ神と呼びます
 Sách gọi là đế tinh (sao vua), chủ sự tôn quý	The books call it the emperor star, for high dignity	書物では帝星と呼び、尊貴を表します
@@ -319,21 +318,21 @@ Tải file .md	Download .md file	.mdファイルを保存
 Tứ hóa lưu niên	Annual four transformations	流年四化
 Tứ hóa năm sinh	Birth year four transformations	生年四化
 Tự hình	Self-punishment	自刑
-Viền đứt	Dashed border:	破線枠：
-Vòng Tràng Sinh ở ô này	Chang Sheng cycle in this palace:	この宮の長生十二運：
+Viền đứt	Dashed border	破線枠
+Vòng Tràng Sinh ở ô này	Chang Sheng cycle in this palace	この宮の長生十二運
 Vượng	Prosperous	旺
 Vận	Luck	運
-Vận {n} năm của ô này: từ {n} tới {n} tuổi (tuổi mụ	{1}-year period of this palace: ages {2} to {3} (East Asian count)	この宮の{1}年運：{2}歳から{3}歳（数え年）
+Vận {n} năm của ô này: từ {n} tới {n} tuổi (tuổi mụ)	{1}-year period of this palace: ages {2} to {3} (East Asian count)	この宮の{1}年運：{2}歳から{3}歳（数え年）
 Vận tháng, vận ngày, vận giờ (lưu nguyệt, lưu nhật, lưu thời: 流月, 流日, 流時) chưa tính, còn chờ so thêm các bản sách	Monthly, daily and hourly luck (流月, 流日, 流時) are not calculated yet, pending comparison with more editions	月運、日運、時運（流月、流日、流時）はまだ計算していません。ほかの版との照合を待っています
 Với nguyệt lệnh {x}, các can hiện trên bốn trụ không khớp quy tắc thành cách hay phá cách nào KHK đang có	With month command {1}, the stems shown on the four pillars match no rule KHK has for a pattern forming or breaking	月令{1}で四柱に現れた干は、KHKが持つ成格、破格のどの規則にも当てはまりません
 Với năm thì xem chữ trên	For the year, read the upper character	年は上の字を見ます
 Xem Mệnh và Thân trước	Look at Life and Body first	まず命宮と身宮を見ます
-Xem ba ô {x} (con cái), {x} (tiền bạc), {x} (nhà đất	Look at three palaces: {1} (children), {2} (money), {3} (property)	三つの宮を見ます。{1}（子）、{2}（財）、{3}（不動産）
+Xem ba ô {x} (con cái), {x} (tiền bạc), {x} (nhà đất)	Look at three palaces: {1} (children), {2} (money), {3} (property)	三つの宮を見ます。{1}（子）、{2}（財）、{3}（不動産）
 Xem ba ô chiếu về {x}: {x} (tiền bạc), {x} (công việc), {x} (ra ngoài)	Look at the three palaces facing {1}: {2} (money), {3} (work), {4} (going out)	{1}宮に会する三宮を見ます。{2}（財）、{3}（仕事）、{4}（外出）
 Xem hàng Đại vận	Look at the Luck pillars row	大運の行を見ます
 Xem mục Hợp xung: chữ nào hợp nhau, chữ nào xung nhau	Look at Combinations and clashes: which characters combine, which clash	「合と冲」を見ます。どの字が合し、どの字が冲するか
-Xem tiếp {x} (nhà đất), {x} (bạn bè, người giúp việc), {x} (sức khỏe	Next, {1} (property), {2} (friends, helpers), {3} (health)	続いて{1}（不動産）、{2}（友人、使用人）、{3}（健康）を見ます
-Xem vận {n} năm đang đi: ô {x}, có nhãn ĐH	Look at the current {1}-year period: the {2} palace, labeled ĐH	現在の{1}年運を見ます。札ĐHの付いた{2}宮です
+Xem tiếp {x} (nhà đất), {x} (bạn bè, người giúp việc), {x} (sức khỏe)	Next, {1} (property), {2} (friends, helpers), {3} (health)	続いて{1}（不動産）、{2}（友人、使用人）、{3}（健康）を見ます
+Xem vận {n} năm đang đi: ô {x}, có nhãn ĐH	Look at the current {1}-year period: the {2} palace, labeled DX	現在の{1}年運を見ます。札大の付いた{2}宮です
 Xem ô {x}, chuyện vợ chồng	Look at the {1} palace, about marriage	{1}宮を見ます。夫婦のことです
 Xem ô {x}, nói về phúc phần và đời sống tinh thần	Look at the {1} palace, about blessings and inner life	{1}宮を見ます。福分と心の暮らしを表します
 bản chép viết 井泉水 (Tỉnh Tuyền Thủy); lịch Việt và một số sách viết	the copied text has 井泉水 (Jing Quan Shui); Vietnamese almanacs and some books have 泉中水	写本は井泉水、ベトナムの暦と一部の書は泉中水と書きます
@@ -380,7 +379,7 @@ tiểu hạn {x}	minor limit {1}	小限 {1}
 Ô {x}, chạm để xem giải thích	{1} palace, tap to see the explanation	{1}宮、押すと説明が見られます
 Ô {x} có {x}	{1} palace holds {2}	{1}宮に{2}
 Ô {x} không có sao chính	{1} palace has no major star	{1}宮に主星なし
-Ô có nhãn ĐH là vận đang đi, TH là năm đang xem	The palace labeled ĐH is the current decade, TH the year being viewed	札ĐHの宮は現在の大限、THは見ている年です
+Ô có nhãn ĐH là vận đang đi, TH là năm đang xem	The palace labeled DX is the current decade, XX the year being viewed	札大の宮は現在の大限、小は見ている年です
 Ô có viền vàng là vận đang đi	The palace with the gold border is the current period	金枠の宮が現在の運です
 Ô giữa ghi ngày sinh âm lịch và năm đang xem	The center shows the lunar birth date and the year being viewed	中央に旧暦の生年月日と見ている年を記します
 Ô nào cũng xem cùng ô đối diện và hai ô tam hợp	Every palace is read with the opposite one and the two in triple harmony	どの宮も、向かいの宮と三合の二宮と合わせて見ます
@@ -400,11 +399,11 @@ tiểu hạn {x}	minor limit {1}	小限 {1}
 Ô quan trọng nhất, nói về chính người xem: tính tình, nền tảng cả đời	The most important palace, about the person: temperament and lifelong foundation	最も大切な宮。本人の性質と一生の土台を表します
 Ô viền vàng là vận {n} năm đang đi	The gold-bordered palace is the current {1}-year period	金枠の宮は現在の{1}年運です
 Ô xem cùng	Read together with	合わせて見る宮
-ĐH	ĐH	ĐH
-ĐH TH	ĐH TH	ĐH TH
-ĐH TT	ĐH TT	ĐH TT
+ĐH	DX	大
+ĐH TH	DX XX	大 小
+ĐH TT	DX TS	大 歳
 Đây là giải nghĩa từng chữ trên lá số, không phải lời đoán	This explains each term on the chart; it is not a prediction	命盤の語を一つずつ説明したもので、占断ではありません
-Đây là vận {n} năm đang đi (năm {n}	This is the current {1}-year period (year {2})	現在の{1}年運です（{2}年）
+Đây là vận {n} năm đang đi (năm {n})	This is the current {1}-year period (year {2})	現在の{1}年運です（{2}年）
 Đại hạn, tiểu hạn (大限, 小限) tính theo tuổi bằng cách tính thông dụng, có nêu tên rõ; không phải nguyên văn sách	Major and minor limits (大限, 小限) are counted by age with a common, named method; not original wording of the books	大限と小限は広く使われる方法（名を明示）で年齢から数えます。書物の原文ではありません
 Đại vận	Luck pillars	大運
 Đại vận xem chi, năm xem can ({x}, bài 论大运)	For luck pillars read the branch, for years the stem ({1}, chapter 论大运)	大運は支を、年は干を見ます（{1}、论大运）
@@ -479,9 +478,9 @@ Kiểu xem	View	見方
 Kỵ việc này vì có	Avoid for this activity because it has	この用事を忌む理由
 Lịch dùng để chọn ngày tính theo bảng tiết khí của KHK (số liệu thiên văn JPL)	Days are chosen with KHK's solar term table (JPL astronomical data)	日選びの暦はKHKの節気表（JPLの天文データ）で計算します
 Ngày có thần tốt cho việc này nhưng chưa đủ điều kiện, nên cần xem lại	The day has good spirits for this activity but does not meet every condition, so look again	この用事の吉神はありますが、条件が足りないため見直しが必要です
-Ngày kỵ việc này ({n} điểm), ngày xung tuổi người chính ({n} điểm), hoặc cả hai ({n} điểm	Days to avoid for this activity ({1} points), days clashing with the main person's birth year ({2} points), or both ({3} points)	この用事を忌む日（{1}点）、主となる人の生まれ年と冲の日（{2}点）、その両方（{3}点）
+Ngày kỵ việc này ({n} điểm), ngày xung tuổi người chính ({n} điểm), hoặc cả hai ({n} điểm)	Days to avoid for this activity ({1} points), days clashing with the main person's birth year ({2} points), or both ({3} points)	この用事を忌む日（{1}点）、主となる人の生まれ年と冲の日（{2}点）、その両方（{3}点）
 Ngày tốt nhất	Best days	最もよい日
-Ngày vừa có thần tốt vừa có thần xấu cho việc này ({n} điểm), hoặc không có thần nào nói về việc này ({n} điểm	The day has both good and bad spirits for this activity ({1} points), or none that speak of it ({2} points)	この用事の吉神と凶神がともにある日（{1}点）、またはどの神もない日（{2}点）
+Ngày vừa có thần tốt vừa có thần xấu cho việc này ({n} điểm), hoặc không có thần nào nói về việc này ({n} điểm)	The day has both good and bad spirits for this activity ({1} points), or none that speak of it ({2} points)	この用事の吉神と凶神がともにある日（{1}点）、またはどの神もない日（{2}点）
 Ngày đủ điều kiện theo sách và có giờ dùng được	The day meets the book's conditions and has usable hours	書物の条件を満たし、使える時刻がある日
 Ngày đủ điều kiện theo sách và hợp tuổi người chính (tam hợp, lục hợp…)	The day meets the book's conditions and matches the main person's birth year (triple harmony, six harmony…)	書物の条件を満たし、主となる人の生まれ年と合う日（三合、六合など）
 Ngũ Mộ	Wu Mu	五墓
@@ -665,7 +664,7 @@ Sách nói gì	What the books say	書物の言葉
 Sách viết cho việc kết giao nói chung, không riêng hôn nhân	The book writes of friendship in general, not only marriage	書物は交わり一般について述べ、婚姻に限りません
 Sách đó bác cả hai lối, vì phép gốc xét theo ngày sinh, không theo nạp âm của năm	That book rejects both, because the original method uses the day of birth, not the Na Yin of the year	その書物は両方とも退けます。もとの法は生まれた日で見るもので、年の納音によらないからです
 Trung bình	Average	中くらい
-Tuyển Trạch Yếu Lược, sách Triều Tiên thế kỷ {n}, tính cung hợp hôn của nam theo cách khác: Người thứ nhất là cung {x}, hai người thành {x}	Tuyển Trạch Yếu Lược (選択要略), a Korean book of the {1}th century, finds the man's marriage trigram another way: the first person is {2}, and the two make {3}	{1}世紀朝鮮の書『選択要略』は男の合婚の宮を別の法で求めます。一人目は{2}となり、二人で{3}です
+Tuyển Trạch Yếu Lược, sách Triều Tiên thế kỷ {n}, tính cung hợp hôn của nam theo cách khác: Người thứ nhất là cung {x}, hai người thành {x}	The Taekil Yoryak (選択要略), a Korean book of the {1}th century, finds the man's marriage trigram another way: the first person is {2}, and the two make {3}	{1}世紀朝鮮の書『選択要略』は男の合婚の宮を別の法で求めます。一人目は{2}となり、二人で{3}です
 Tính từ {x} thì là năm {x}, cung {x}	Counted from {1}, the year is {2} and the trigram {3}	{1}から数えると{2}年、{3}となります
 {x} không nói tháng nhuận, ở đây tính như tháng thường	{1} does not mention leap months; here they are treated as ordinary months	『{1}』は閏月に触れていません。ここでは普通の月として数えます
 Tục nay cho mệnh tương sinh là hợp, tương khắc là kỵ	Custom today takes generating lives as a match and controlling lives as one to avoid	今の習わしでは相生の命を合う、相剋の命を避けるとします
@@ -719,7 +718,7 @@ Dụng được Thể sinh (Thể bị hao)	Use is generated by Body (Body is dr
 Ghi chú	Note	注
 Ghi chú: sách chỉ kể những trường hợp khí của Thể thịnh hoặc suy; hành của quẻ Thể trong mùa này không thuộc hai nhóm đó	Note: the book lists only the cases where Body's qi is strong or weak; the element of the Body trigram this season is in neither group	注：書物は体の気が盛か衰の場合だけを挙げます。この季節の体卦の五行はどちらにも入りません
 Hào động	Moving line	動爻
-Hình bên phải là quẻ biến (về sau	The figure on the right is the changed hexagram (later)	右の図は変卦（のち）です
+Hình bên phải là quẻ biến (về sau)	The figure on the right is the changed hexagram (later)	右の図は変卦（のち）です
 Hình bên trái là quẻ chủ (lúc đầu)	The figure on the left is the primary hexagram (at the start)	左の図は本卦（はじめ）です
 Hỏi: {x}	Question: {1}	問い：{1}
 Hỗ dưới	Lower mutual	下互
@@ -856,7 +855,7 @@ Tìm dòng có chữ Thế và dòng có chữ Ứng	Find the row marked Self an
 {x} thử nhiều lần thấy hào có khí thì không tan, chỉ đôi khi hào hưu tù mới tan	{1} tested many times: a line with qi does not scatter; only sometimes does a weak line scatter	『{1}』は何度も試し、気のある爻は散らず、休囚の爻がまれに散るだけだとします
 Tốt xấu vẫn phải xem dụng thần	Good or bad still depends on the Useful God	吉凶はやはり用神で見ます
 Việc lật đi lật lại: thành rồi hỏng, đi rồi quay về	Things turn over and back: done then undone, gone then returned	事が何度も覆る：成っては壊れ、行っては戻る
-Ví dụ hỏi tiền thì tìm dòng 妻財 ({x}	For example, for money find the 妻財 row ({1})	例えば財を問うなら妻財の行（{1}）を探します
+Ví dụ hỏi tiền thì tìm dòng 妻財 ({x})	For example, for money find the 妻財 row ({1})	例えば財を問うなら妻財の行（{1}）を探します
 Vạch động màu đỏ	Moving lines are red	動爻は赤です
 Xung rồi hợp: tan rồi lại thành, trước nhạt sau đậm	Clash then combine: scattered then joined, cool first and warm later	冲のち合：散ってからまた成り、初めは薄く後に厚い
 lâm nguyệt kiến	holds the month command	月建に臨む
@@ -964,7 +963,7 @@ Có tội gặp tha, bệnh gặp thầy giỏi, gửi thư và gặp quý nhân
 Có từ hai chỗ khắc trở lên, chọn thần cùng âm dương với can ngày	Two or more controls; choose the spirit of the same yin or yang as the day stem	剋が二つ以上あり、日干と陰陽の同じ神を選ぶ
 Cưới hỏi không tốt; bỏ đi thì thoát, khó bắt; tìm người thì sai	Marriage is not good; runaways escape and are hard to catch; the search for a person goes wrong	婚姻はよくない。逃げる者は逃れて捕らえにくく、人捜しは外れる
 Cưới được người hiền, có dịp may lạ, bệnh gặp thầy giỏi; tướng xấu cưỡi lên cũng bớt xấu	One marries a worthy person, has rare luck, and the sick find a good doctor; even a bad general riding here is less harmful	賢い人を娶り、珍しい幸運があり、病は良医に会う。凶将が乗っても凶は減る
-Cả bốn khóa đều trên khắc dưới (vô lộc), hoặc đều dưới khắc trên (tuyệt tự	All four lessons are upper-controls-lower (no salary), or all lower-controls-upper (no heir)	四課がすべて上剋下（無禄）か、すべて下剋上（絶嗣）
+Cả bốn khóa đều trên khắc dưới (vô lộc), hoặc đều dưới khắc trên (tuyệt tự)	All four lessons are upper-controls-lower (no salary), or all lower-controls-upper (no heir)	四課がすべて上剋下（無禄）か、すべて下剋上（絶嗣）
 Cầu không toại, động thì nhiều nghi; tam truyền có thần cứu mới khỏi nguy	Requests fail and action brings doubt; only a rescuing spirit in the three transmissions averts danger	求めても叶わず、動けば疑いが多い。三伝に救う神があってはじめて危うきを免れる
 Của bị gièm hại; cưới hỏi có kẻ phá; giữ thai cẩn thận	Wealth is harmed by slander; someone spoils the marriage; take care in pregnancy	財は讒言に損なわれ、婚姻は邪魔が入り、産は慎む
 Của và danh có thể được; thai chậm, người đi còn vướng, bệnh và kiện chưa xong	Wealth and name can be had; pregnancy is late, the traveler is delayed, illness and lawsuits are not over	財と名は得られる。産は遅く、旅人は妨げられ、病と訴訟は終わらない
@@ -1045,7 +1044,7 @@ mất mát ngầm, việc chậm, tin xa chưa tới, bệnh chưa khỏi	hidden
 tang tóc, ốm đau, chuyện lạ, hung dữ, tai họa	mourning, illness, strange events, violence, disaster	喪、病、怪異、凶暴、災禍
 Mọi việc sáng sủa, ít tốn sức mà thành	Everything is bright and succeeds with little effort	万事明るく、労少なくして成る
 Mọi việc thiếu một phần, còn vướng víu	Everything lacks one part and is still entangled	万事に一分足りず、まだもつれる
-Mỗi ô	Each cell:	各欄：
+Mỗi ô	Each cell	各欄
 Nghĩa từng khóa ở mục Các khóa của bàn	The meaning of each lesson is under Lessons of the board	課の意味は「盤の課」にあります
 Nguyệt tướng	Month general	月将
 Nguyệt tướng {x} ({x}) dùng từ {x} lúc {n} {n}, đổi đúng giờ trung khí	Month general {1} ({2}) applies from {3}, {4} {5}, changing exactly at the mid-month solar term	月将{1}（{2}）は{3}の{4} {5}から用い、中気の時刻ちょうどに替わります
@@ -1096,7 +1095,7 @@ Sơ truyền là chi bị chi ngày hoặc chỗ của can ngày hình, đứng 
 Sơ truyền là dịch mã của năm, tháng, ngày hoặc bản mệnh; tam truyền có {x} và có {x}	The first transmission is the traveling horse of the year, month, day or birth branch; the three transmissions include {1} and {2}	初伝が年、月、日または本命の駅馬で、三伝に{1}と{2}がある
 Sơ truyền là mộ của can ngày, hoặc ở thế tù, tử theo mùa; {x} đứng trên cung trường sinh của can ngày	The first transmission is the tomb of the day stem, or is trapped or dead for the season; {1} stands on the birth palace of the day stem	初伝が日干の墓か、季節に対し囚か死で、{1}が日干の長生の宮に立つ
 Sơ truyền là thái tuế, trung và mạt là tháng, ngày thì việc từ xa thành gần, tới nhanh	The first transmission is the year branch and the middle and last are month and day: the matter comes from far to near and arrives fast	初伝が太歳、中と末が月と日なら、事は遠くから近くなり早く来る
-Sơ truyền là thần trên can hoặc trên chi, và là mộ của can chi ngày hoặc là quỷ (khắc can ngày, cùng âm dương	The first transmission is the spirit above the stem or branch, and is the tomb of the day stem or branch, or its ghost (controls the day stem, same yin or yang)	初伝が干上神か支上神で、日の干支の墓か、鬼（日干を剋し陰陽が同じ）である
+Sơ truyền là thần trên can hoặc trên chi, và là mộ của can chi ngày hoặc là quỷ (khắc can ngày, cùng âm dương)	The first transmission is the spirit above the stem or branch, and is the tomb of the day stem or branch, or its ghost (controls the day stem, same yin or yang)	初伝が干上神か支上神で、日の干支の墓か、鬼（日干を剋し陰陽が同じ）である
 Sơ truyền là đức của can, đức của chi, thiên đức hoặc nguyệt đức, có tướng tốt cưỡi	The first transmission is the virtue of the stem, of the branch, of heaven or of the month, ridden by a good general	初伝が干徳、支徳、天徳または月徳で、吉将が乗る
 Sơ truyền rơi vào không vong: sách nói lo hay mừng đều không thật	The first transmission falls in the void: the book says neither worry nor joy is real	初伝が空亡に落ちる：書物は憂いも喜びも実がないと述べます
 Sơ truyền trên khắc dưới: việc từ ngoài tới, lợi nam, lợi người đi trước, người dưới gặp nạn nhỏ	The first transmission is upper-controls-lower: the matter comes from outside, favors men and the one who moves first, and those below meet small trouble	初伝が上剋下：事は外から来て、男と先に動く者に利があり、目下は小さな難に会う
@@ -1106,9 +1105,9 @@ Sơ truyền ở trường sinh thì mưu việc toại; trường sinh đứng 
 Sơ truyền: {x}	First transmission: {1}	初伝：{1}
 Tai ương tan	Disasters disperse	災いが散る
 Tam truyền cách nhau một chi, thuận hoặc nghịch	The three transmissions skip one branch each, forward or reverse	三伝が一支おきに、順または逆に並ぶ
-Tam truyền khắc nối nhau về can ngày; hoặc can ngày và chi ngày đều gặp mộ của mình (mộ đứng lên trên, hoặc đứng trên mộ	The three transmissions control one another in a chain down to the day stem; or day stem and branch both meet their tombs (tomb standing above, or standing on the tomb)	三伝が順に剋して日干に至る。または日干と日支がともに自らの墓に会う（墓が上に臨むか、墓の上に立つ）
+Tam truyền khắc nối nhau về can ngày; hoặc can ngày và chi ngày đều gặp mộ của mình (mộ đứng lên trên, hoặc đứng trên mộ)	The three transmissions control one another in a chain down to the day stem; or day stem and branch both meet their tombs (tomb standing above, or standing on the tomb)	三伝が順に剋して日干に至る。または日干と日支がともに自らの墓に会う（墓が上に臨むか、墓の上に立つ）
 Tam truyền là ba chi liền nhau, thuận hoặc nghịch	The three transmissions are three adjacent branches, forward or reverse	三伝が隣り合う三支で、順または逆に並ぶ
-Tam truyền sinh nối nhau về can ngày; hoặc thần trên can và thần trên chi đều sinh, đều là chỗ vượng của can chi (tính cả sinh chéo, vượng chéo	The three transmissions generate one another in a chain down to the day stem; or the spirits above stem and branch both generate them, or are both their strong places (crosswise too)	三伝が順に生じて日干に至る。または干上神と支上神がともに干支を生じるか、ともにその旺の所である（交差も含む）
+Tam truyền sinh nối nhau về can ngày; hoặc thần trên can và thần trên chi đều sinh, đều là chỗ vượng của can chi (tính cả sinh chéo, vượng chéo)	The three transmissions generate one another in a chain down to the day stem; or the spirits above stem and branch both generate them, or are both their strong places (crosswise too)	三伝が順に生じて日干に至る。または干上神と支上神がともに干支を生じるか、ともにその旺の所である（交差も含む）
 Tam truyền đều là {x}, {x}, {x}, {x}	The three transmissions are all {1}, {2}, {3} or {4}	三伝がみな{1}、{2}、{3}、{4}のいずれか
 Tam truyền đều là {x} ({x}, {x}, {x}, {x}), trong đó có chi mang chữ {x} của tuần hoặc thiên mã của tháng	The three transmissions are all {1} ({2}, {3}, {4}, {5}), one of them carrying the {6} of the decade or the month's heavenly horse	三伝がみな{1}（{2}、{3}、{4}、{5}）で、その中に旬の{6}か月の天馬がある
 Tam truyền đủ một bộ tam hợp: {x}, {x}, {x}, {x}	The three transmissions form a full triple harmony: {1}, {2}, {3}, {4}	三伝が三合を一組そろえる：{1}、{2}、{3}、{4}
@@ -1141,7 +1140,7 @@ Trong có thai, việc mang ý mới	A child within, and matters carry new meani
 Trong nhà có chuyện giấu	Something is hidden in the home	家の中に隠し事がある
 Trong nhà nam nữ, trên dưới dễ lẫn lộn	In the home, men and women, high and low, easily mix	家の中で男女上下が乱れやすい
 Trung truyền	Middle transmission	中伝
-Trung truyền là {x}, đứng trên {x} (thường là {x}, {x}, {x}	The middle transmission is {1}, standing on {2} (usually {3}, {4}, {5})	中伝が{1}で、{2}に立つ（多くは{3}、{4}、{5}）
+Trung truyền là {x}, đứng trên {x} (thường là {x}, {x}, {x})	The middle transmission is {1}, standing on {2} (usually {3}, {4}, {5})	中伝が{1}で、{2}に立つ（多くは{3}、{4}、{5}）
 Trung truyền: {x}	Middle transmission: {1}	中伝：{1}
 Trên can: {x}	Above the stem: {1}	干上：{1}
 Trên chi: {x}	Above the branch: {1}	支上：{1}
@@ -1379,9 +1378,9 @@ Chấm xanh là tướng tốt, chấm đỏ là tướng xấu	A blue dot is a 
 Thân chủ {x}	Body ruler {1}	身主 {1}
 Sách xét ô này cùng ô đối diện và hai ô tam hợp (tam phương tứ chính): {x}	The books read this palace with the opposite one and the two in triple harmony (three harmonies and opposite): {1}	書物はこの宮を向かいの宮と三合の二宮と合わせて見ます（三方四正）：{1}
 Sách xét ô này cùng ô đối diện và hai ô tam hợp (tam phương tứ chính)	The books read this palace with the opposite one and the two in triple harmony (three harmonies and opposite)	書物はこの宮を向かいの宮と三合の二宮と合わせて見ます（三方四正）
-TH tiểu hạn	TH minor limit	TH 小限
-TT Thái Tuế	TT Tai Sui	TT 太歳
-ĐH đại hạn	ĐH decade	ĐH 大限
+TH tiểu hạn	XX minor limit	小 小限
+TT Thái Tuế	TS Tai Sui	歳 太歳
+ĐH đại hạn	DX decade	大 大限
 Thân cũng ở ô này	Body is also in this palace	身宮もこの宮にある
 Thân cư Mệnh	Body in the Life palace	身宮は命宮
 Thân cư {x}	Body in the {1} palace	身宮は{1}宮
@@ -1425,7 +1424,7 @@ Lưng nhà ở {x}	Back of the house at {1}	家の背は{1}
 - Phương của cửa, bếp, phòng tính từ giữa nhà nhìn ra	Directions of door, stove and rooms are taken looking out from the middle of the house	門、かまど、部屋の方位は家の中央から外を見て取ります
 - Phần cao đặt ở phương tốt, phần thấp ở phương xấu	Put the high part in a good direction and the low part in a bad one	高い部分は吉方に、低い部分は凶方に置く
 - Sửa cửa phải chọn ngày	Door repairs need a chosen day	門を直すには日を選ぶ
-- Xét theo {x} của {x} (dttt)	Follows {1} in {2} (dttt)	『{2}』（dttt）の{1}によります
+- Xét theo {x} của {x} (dttt)	Follows {1} in {2}	『{2}』の{1}によります
 - Đổi cửa, đổi lối vào	Change the door or the entrance	門や入口を替える
 {n} cách sửa	{1} remedies	直し方 {1}
 {n} điều hợp	{1} good points	合うこと {1}
@@ -1454,7 +1453,7 @@ Chính thần	Direct spirit	正神
 Chưa chọn gì	Nothing chosen yet	まだ選んでいません
 Chưa có điều nào sách nói hợp	Nothing the books call good yet	書物が合うとすることはまだありません
 Chọn màu sơn, rèm, đồ đạc theo hành của mệnh: dùng màu của hành mình và của hành sinh ra hành mình	Choose paint, curtains and furniture by the element of the life trigram: colors of your own element and of the element that generates it	塗装、カーテン、家具を命の五行で選ぶ。自分の五行の色と、それを生じる五行の色を使う
-Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ	Choose a day on KHK's Choose a date page (activities House repair, Groundbreaking)	KHKの「日選び」のページで日を選びます（用事は「家の修理」「起工」）
+Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ)	Choose a day on KHK's Good dates page (activities House repair, Break ground)	KHKの「日選び」のページで日を選びます（用事は「家の修理」「起工」）
 Chủ nhà {n}	Head of household {1}	家の主 {1}
 Chủ nhà cung {x}	Head of household, trigram {1}	家の主は{1}
 tục chọn {x}	custom picks {1}	習わしでは{1}を選ぶ
@@ -1486,7 +1485,7 @@ Giữa	Center	中央
 Gương bát quái	Bagua mirror	八卦鏡
 Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa	Bronze mirrors engraved with the eight trigrams date from the Tang; the inscription reads 八卦壽像備，衛神永保命 (to protect the body) and is not advice to hang one over a door	八卦を刻んだ銅鏡は唐代からあり、銘は「八卦壽像備，衛神永保命」（身を護るため）で、門の前に掛けよという教えではありません
 Hai thứ này khác nhau	These two are different	この二つは別のものです
-Hành của cung	Element of the trigram:	宮の五行：
+Hành của cung	Element of the trigram	宮の五行
 Hướng (cửa căn hộ)	Facing (apartment door)	向（住戸の玄関）
 Hướng (mặt nhà)	Facing (front of the house)	向（家の正面）
 Hướng {n} ({x})	Facing {1} ({2})	向 {1}（{2}）
@@ -1513,7 +1512,7 @@ Môn Quang	Men Guang	門光
 Mỗi chặng lại chia ba, mỗi phần {n} năm, gọi là một vận	Each stage divides into three parts of {1} years, called periods	各段階はさらに三つに分かれ、{1}年ごとを一つの運と呼びます
 Mỗi nguyên chia {n} vận, mỗi vận {n} năm, cả vòng {n} vận ứng cửu tinh, theo {x} (tttkh quyển {n}: "又分为三运，每运二十年…如同治三年甲子交上元")	Each cycle has {1} periods of {2} years; the full round of {3} periods matches the nine stars, after {4} (tttkh volume {5}: "又分为三运，每运二十年…如同治三年甲子交上元")	各元は{1}運に分かれ、一運は{2}年、全体で{3}運が九星に応じます。『{4}』（tttkh巻{5}：「又分为三运，每运二十年…如同治三年甲子交上元」）による
 Mỗi năm một trong chín sao vào ô giữa, tám sao còn lại xếp ra tám phương theo thứ tự cố định	Each year one of the nine stars enters the center and the other eight take the eight directions in a fixed order	毎年、九星の一つが中央に入り、残る八つが決まった順に八方へ並びます
-Mỗi quái quản {n} sơn, {n} sơn chia đều mỗi sơn {n} độ, {x} ở giữa chính {x} (xkbf quyển {n}, quyển {n}	Each trigram governs {1} mountains; the {2} mountains take {3} degrees each, with {4} centered on true {5} (xkbf volumes {6} and {7})	各卦は{1}山を司り、{2}山は{3}度ずつ、{4}が真{5}の中央です（xkbf巻{6}、巻{7}）
+Mỗi quái quản {n} sơn, {n} sơn chia đều mỗi sơn {n} độ, {x} ở giữa chính {x} (xkbf quyển {n}, quyển {n})	Each trigram governs {1} mountains; the {2} mountains take {3} degrees each, with {4} centered on true {5} (Xie Ji volumes {6} and {7})	各卦は{1}山を司り、{2}山は{3}度ずつ、{4}が真{5}の中央です（『協紀弁方書』巻{6}、巻{7}）
 Mỗi sao có một hành, mỗi phương cũng có một hành	Each star has an element, and so does each direction	星にはそれぞれ五行があり、方位にもそれぞれ五行があります
 Mỗi vận mang tên một trong chín sao	Each period bears the name of one of the nine stars	各運には九星の一つの名が付きます
 Một sách nói thẳng; các sách khác KHK đã đọc chỉ nói tam nguyên {n} năm	One book says so directly; the other books KHK has read speak only of the three cycles of {1} years	一書が直接述べ、KHKが読んだほかの書物は{1}年の三元だけを述べます
@@ -1535,10 +1534,10 @@ Năm {n}, phương cửa chính ({x}) có sao {x}	In {1} the main door direction
 Bát Trạch không xét sao năm; đây chỉ là chỗ để xem, chưa có lời sách	Ba Zhai does not consider annual stars; this is only for viewing, with no book text yet	八宅は年の星を見ません。ここは見るためだけの欄で、書物の言葉はまだありません
 Năm {n} bắt đầu vòng mới, vận {n}	In {1} a new round begins with period {2}	{1}年から新しい輪、第{2}運が始まります
 Năm màu ứng năm phương, năm hành là cách xếp có từ sách cổ (Chu lễ, Khảo công ký: đông xanh, nam đỏ, tây trắng, bắc đen, đất vàng)	Matching five colors to five directions and five elements comes from old books (Zhou Li, Kao Gong Ji: east green, south red, west white, north black, earth yellow)	五色を五方と五行に当てる並べ方は古書にあります（『周礼』考工記：東は青、南は赤、西は白、北は黒、地は黄）
-Năm phong thủy đổi ở {x}, không ở Tết: xkbf và yhj gọi {x} là lúc "新舊歲官交承"	The feng shui year changes at {1}, not at Tet: xkbf and yhj call {2} the moment "新舊歲官交承"	風水の年は旧正月ではなく{1}に替わります。xkbfとyhjは{2}を「新舊歲官交承」の時と呼びます
+Năm phong thủy đổi ở {x}, không ở Tết: xkbf và yhj gọi {x} là lúc "新舊歲官交承"	The feng shui year changes at {1}, not at Tet: Xie Ji and Yu Xia Ji call {2} the moment "新舊歲官交承"	風水の年は旧正月ではなく{1}に替わります。『協紀弁方書』と『玉匣記』は{2}を「新舊歲官交承」の時と呼びます
 Phong thủy: xem căn nhà	Feng shui: reading a house	風水：家を見る
 {x} ({x}) vào đây thì sách nói nhiều việc xấu, tiền của tan	With {1} ({2}) here the book speaks of many troubles and money scattering	{1}（{2}）がここに入れば凶事が多く、財が散ると書物は述べる
-Phái {x} xét khác: xem phi tinh ở bước {n} ({x}	The {1} school looks at it differently: see the flying stars in step {2} ({3})	{1}派の見方は異なります。手順{2}の飛星を見てください（『{3}』）
+Phái {x} xét khác: xem phi tinh ở bước {n} ({x})	The {1} school looks at it differently: see the flying stars in step {2} ({3})	{1}派の見方は異なります。手順{2}の飛星を見てください（『{3}』）
 Phương hợp nước, phương hợp đất cao	Directions suited to water and to high ground	水に合う方位、高い土地に合う方位
 Phương khắc sao	The direction controls the star	方位が星を剋す
 Phương sao tốt thì nhà nên cao lớn, phương sao xấu thì thấp nhỏ	In a good star's direction the house should be high and large, in a bad star's low and small	吉星の方位は家を高く大きく、凶星の方位は低く小さくする
@@ -1575,7 +1574,7 @@ sao khắc phương, sách gọi là nước lửa nấu nhau: kiện tụng, tr
 Sao năm {n}: Nhất Bạch vào giữa	Annual star of {1}: One White in the center	{1}年の星：一白が中央に入る
 Sao năm {n}: {x} vào giữa	Annual star of {1}: {2} in the center	{1}年の星：{2}が中央に入る
 Sao năm vào giữa: {x}	Annual star in the center: {1}	中央に入る年の星：{1}
-Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, {x}, {x}, {x}, {x}, {x}, {x}, {x}, {x} (xkbf quyển {n}, yhj)	The annual star enters the center and flies forward along the Luo Shu: center, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8} (xkbf volume {9}, yhj)	年の星は中宮に入り、洛書に沿って順に飛ぶ：中央、{1}、{2}、{3}、{4}、{5}、{6}、{7}、{8}（xkbf巻{9}、yhj）
+Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, {x}, {x}, {x}, {x}, {x}, {x}, {x}, {x} (xkbf quyển {n}, yhj)	The annual star enters the center and flies forward along the Luo Shu: center, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8} (Xie Ji volume {9}, Yu Xia Ji)	年の星は中宮に入り、洛書に沿って順に飛ぶ：中央、{1}、{2}、{3}、{4}、{5}、{6}、{7}、{8}（『協紀弁方書』巻{9}、『玉匣記』）
 Sao năm đổi ở {x} (khoảng {n} dương lịch), không đổi ở Tết	The annual star changes at {1} (about {2}, solar), not at Tet	年の星は旧正月ではなく{1}（新暦{2}ごろ）に替わります
 Sao tốt	Good star	吉星
 Sao và phương sinh nhau thì sách cho là tốt hơn, khắc nhau thì kém đi	The books rate it better when star and direction generate each other, and worse when they control each other	書物は星と方位が相生なら良くなり、相剋なら劣るとします
@@ -1596,10 +1595,10 @@ Sách nói đây là nói {x} ({x}); nếu là {x} ({x}) thì xấu nhiều tố
 Sách phong thủy đã đọc không nhắc	The feng shui books read do not mention it	読んだ風水書には触れられていません
 Sách ví như bông tuyết rơi vào lò lửa: của cải tan, tai họa nối nhau	The book likens it to a snowflake falling into a furnace: wealth melts, disasters follow each other	書物は雪片が炉に落ちるようだと言う：財は溶け、災いが続く
 Sách xét theo cửa và hướng nhà, không xét riêng lưng nhà	The book considers the door and the facing of the house, not the back separately	書物は門と家の向を見て、家の背を別には見ません
-Tam nguyên {n} năm, mỗi nguyên {n} năm; {x} {n} là Thượng nguyên (xkbf quyển {n}, dttt quyển {n}), nên {n} và {n} cũng là Thượng nguyên	The three cycles take {1} years, {2} years each; {3} {4} begins an Upper cycle (xkbf volume {5}, dttt volume {6}), so {7} and {8} do too	三元は{1}年、一元は{2}年。{3}の{4}年が上元の始まり（xkbf巻{5}、dttt巻{6}）で、{7}年と{8}年も上元です
+Tam nguyên {n} năm, mỗi nguyên {n} năm; {x} {n} là Thượng nguyên (xkbf quyển {n}, dttt quyển {n}), nên {n} và {n} cũng là Thượng nguyên	The three cycles take {1} years, {2} years each; {3} {4} begins an Upper cycle (Xie Ji volume {5}, Yang Zhai Shi Shu volume {6}), so {7} and {8} do too	三元は{1}年、一元は{2}年。{3}の{4}年が上元の始まり（『協紀弁方書』巻{5}、『陽宅十書』巻{6}）で、{7}年と{8}年も上元です
 {x} ({x}) là sao tốt nhưng ở đây tốt mà không trọn: lúc đầu tốt, về sau xấu	{1} ({2}) is a good star but here the good is incomplete: good at first, bad later	{1}（{2}）は吉星だがここでは吉が全うしない：初めは吉、後に凶
 {x} ở đây thì nhà hưng vượng, thêm ruộng đất, con cháu đông, mọi việc thuận	{1} here makes the house prosper: more land, many descendants, everything smooth	{1}がここにあれば家は栄え、田地が増え、子孫が多く、万事順調
-Theo cung mệnh	By life trigram:	命卦による：
+Theo cung mệnh	By life trigram	命卦による
 Theo sách	By the book	書物による
 Thiên {n} không có bình phong	Chapter {1} has no screen	第{1}篇に屏風はありません
 Thầy đời nay biết phép dời cửa thì tới được chỗ tận cùng của phép {x}	A teacher of today who knows how to move the door reaches the depth of {1}'s method	今の師で門を移す法を知る者は、{1}の法の奥に至る
@@ -1608,7 +1607,7 @@ Tra cứu theo sách cổ, để tham khảo; không thay cho việc xem nhà th
 Trang chỉ kể điều sách nói, không cộng điểm	The page only tells what the books say and adds no score	書物の述べることだけを記し、点数は付けません
 Treo chuông gió ở cửa, cửa sổ hoặc ban công	Hang a wind chime at the door, window or balcony	門、窓、ベランダに風鈴を掛ける
 Treo hoặc đặt quả hồ lô (bằng gỗ, đồng hay quả bầu khô) ở đầu giường, chỗ người ốm, tin là giữ sức khỏe	Hang or place a gourd (wood, bronze or a dried one) at the bedhead or by the sick, believed to keep health	瓢箪（木、銅、または乾かした実）を枕元や病人のそばに掛けるか置き、健康を保つと信じる
-Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường	Hang a round mirror with a rim of eight trigrams above the main door frame, facing what points at the house (a road, a roof corner, a wall end)	八卦の縁の付いた丸い鏡を玄関の枠の上に掛け、家に突き当たるもの（道、屋根の角、壁の端）へ向ける
+Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường)	Hang a round mirror with a rim of eight trigrams above the main door frame, facing what points at the house (a road, a roof corner, a wall end)	八卦の縁の付いた丸い鏡を玄関の枠の上に掛け、家に突き当たるもの（道、屋根の角、壁の端）へ向ける
 Trong nhà có tường ngăn và mở cửa trên tường đó thì sao của phần bên trong tính lại từ cửa đó, không dính tới phần bên ngoài	If the house has a partition wall with a door in it, the stars of the inner part are counted again from that door and do not depend on the outer part	家の中に仕切り壁があり、そこに門を開ければ、内側の星はその門から数え直し、外側とは関わらない
 Trong sách sử, 貔貅 là tên một loài thú dữ (Sử ký, Ngũ Đế bản kỷ: Hoàng Đế dạy 熊羆貔貅貙虎 để đánh trận), không phải vật đặt trong nhà	In the histories 貔貅 is the name of a fierce animal (Shi Ji, Basic Annals of the Five Emperors: Huang Di trained 熊羆貔貅貙虎 for battle), not an object to place in a house	史書で貔貅は猛獣の名です（『史記』五帝本紀：黄帝は熊羆貔貅貙虎を教えて戦わせた）。家に置く物ではありません
 Tám hướng	Eight directions	八方
@@ -1655,7 +1654,7 @@ vận {n} từ {n} đến {n}	period {1}, {2} to {3}	第{1}運 {2}年から{3}�
 Ý sách: cửa không hợp thì dời cửa sang phương sao tốt	The book's idea: if the door does not suit, move it to a good star's direction	書物の趣旨：門が合わなければ吉星の方位に移す
 Đây là vận cuối của vòng	This is the last period of the round	輪の最後の運です
 Đặt tượng tỳ hưu ở phòng khách hoặc bàn làm việc, đầu quay ra cửa, tin là giữ tiền của	Place a Pi Xiu statue in the living room or on the desk, head toward the door, believed to keep money	貔貅の像を居間か机に、頭を門へ向けて置き、財を守ると信じる
-Độ đo bằng la bàn theo {x} từ, đọc ở vòng Chính châm (正針) như xkbf dặn khi định hướng; KHK không tự đổi sang {x} thật	Degrees are read by compass from magnetic {1}, on the Zheng Zhen ring (正針) as xkbf advises for the facing; KHK does not convert to true {2}	度数は磁{1}を基準に羅盤で測り、xkbfが定向で説くとおり正針の輪で読みます。KHKは真{2}に換算しません
+Độ đo bằng la bàn theo {x} từ, đọc ở vòng Chính châm (正針) như xkbf dặn khi định hướng; KHK không tự đổi sang {x} thật	Degrees are read by compass from magnetic {1}, on the Zheng Zhen ring (正針) as Xie Ji advises for the facing; KHK does not convert to true {2}	度数は磁{1}を基準に羅盤で測り、『協紀弁方書』が定向で説くとおり正針の輪で読みます。KHKは真{2}に換算しません
 điều hợp	good points	合うこと
 điều kỵ	points to avoid	忌むこと
 đúng tâm sơn	exactly on the center of the mountain	山の中心ちょうど
@@ -1709,7 +1708,7 @@ Cửa tốt gặp ba kỳ thì mọi việc đều nên; lại phải soát các
 Dòng Thiên là can của thiên bàn (bàn xoay theo giờ)	The Heaven line is the stem of the heaven plate (which turns with the hour)	「天」の行は天盤の干です（盤は時刻とともに回ります）
 Dòng chữ nhỏ cuối ô là tên cách (can trên gặp can dưới)	The small text at the foot of a cell is the pattern name (upper stem meeting lower stem)	欄の下の小さな字は格の名です（上の干が下の干に会う）
 Dòng kế là sao, chữ vàng là cửa (môn), tên cạnh tên cung là thần	The next line is the star, the gold text the gate, and the name beside the palace name the spirit	次の行が星、金色の字が門、宮の名の横が神です
-Dòng Địa là can của địa bàn (bàn đứng yên	The Earth line is the stem of the earth plate (which stands still)	「地」の行は地盤の干です（盤は動きません）
+Dòng Địa là can của địa bàn (bàn đứng yên)	The Earth line is the stem of the earth plate (which stands still)	「地」の行は地盤の干です（盤は動きません）
 Dữ liệu JSON	JSON data	JSONデータ
 Giả như sao dữ gặp kỳ và cửa, mọi việc vẫn xấu, không dùng được ({x})	If a harsh star meets a marvel and a gate, everything is still bad and it cannot be used ({1})	凶星が奇と門に会っても万事なお凶で、用いられない（『{1}』）
 Hai ô không có tên cách thì sách vẫn dặn xem cách, sinh khắc, hình, mộ ở hai ô này trước	Even if the two cells have no pattern name, the book says to look first at pattern, generating and controlling, punishment and tomb in them	二つの欄に格の名がなくても、書物はまずこの二つで格、生剋、刑、墓を見るよう説きます
@@ -1718,7 +1717,7 @@ Hình cách (庚加己)	Punishment pattern (庚加己)	刑格（庚加己）
 Thái Bạch nhập Huỳnh (庚加丙)	Tai Bai enters Ying (庚加丙)	太白入熒（庚加丙）
 Hệ đời Hán đặt {x} chí ở giữa {x}	The Han system puts {1} zhi in the middle of {2}	漢代の体系は{1}至を{2}の中央に置きます
 Hệ đời Hán đặt Đông chí ở giữa Tinh Kỷ	The Han system puts the Winter Solstice in the middle of Xing Ji	漢代の体系は冬至を星紀の中央に置きます
-Hỏi tiền bạc xem ô có Sinh môn ({x} {n}), hỏi chức việc xem ô có Khai môn ({x} {n}	For money, look at the cell with the Life gate ({1} {2}); for work, the cell with the Open gate ({3} {4})	財を問うなら生門の欄（{1} {2}）、職を問うなら開門の欄（{3} {4}）を見ます
+Hỏi tiền bạc xem ô có Sinh môn ({x} {n}), hỏi chức việc xem ô có Khai môn ({x} {n})	For money, look at the cell with the Life gate ({1} {2}); for work, the cell with the Open gate ({3} {4})	財を問うなら生門の欄（{1} {2}）、職を問うなら開門の欄（{3} {4}）を見ます
 Khai môn	Open gate	開門
 Hưu môn	Rest gate	休門
 Thương môn	Harm gate	傷門
@@ -1757,7 +1756,7 @@ Thanh Long phản thủ (甲加丙)	Azure Dragon turns its head (甲加丙)	青�
 Thanh Long đào tẩu (乙加辛)	Azure Dragon flees (乙加辛)	青龍逃走（乙加辛）
 Theo sao mốc (距星) thời Minh–Thanh, kinh độ sao mốc của tú Sâm (參宿三) nhỏ hơn của tú Chủy (觜宿二), nên ở ngày này Sâm đứng trước Chủy; KHK xếp theo kinh độ	By the marker stars (距星) of the Ming and Qing, the marker of Shen (參宿三) has a smaller longitude than that of Zi (觜宿二), so on this date Shen comes before Zi; KHK orders by longitude	明清の距星では参宿の距星（參宿三）の黄経が觜宿の距星（觜宿二）より小さく、この日は参が觜の前に来ます。KHKは黄経の順に並べます
 Thiên bàn, sao, cửa, thần xếp theo phép chuyển bàn (轉盤) của 煙波釣叟歌 và ví dụ trong 遁甲演義; cung {n} gửi {x} {n}	The heaven plate, stars, gates and spirits follow the turning-plate method (轉盤) of 煙波釣叟歌 and the examples in 遁甲演義; palace {1} lodges in {2} {3}	天盤、星、門、神は『煙波釣叟歌』の転盤の法と『遁甲演義』の例に従います。{1}宮は{2}{3}に寄せます
-Thiên	Heaven:	天：
+Thiên	Heaven	天
 {x} là phép xem việc lớn theo năm (vận nước); sách không dùng cho việc riêng hằng ngày	{1} is a method for great affairs by the year (the fortune of the state); the book does not use it for private daily matters	{1}は年ごとに大事（国運）を見る法で、書物は日々の私事には用いません
 Thượng cách (庚加壬)	Upper pattern (庚加壬)	上格（庚加壬）
 Thứ Tinh Kỷ (星紀) bắt đầu ở Đông chí (cách chia {n} cung theo tiết khí, tức kiểu nhiệt đới)	The station Xing Ji (星紀) starts at the Winter Solstice ({1} palaces by solar terms, that is the tropical way)	星紀の次は冬至から始まります（節気で{1}宮に分ける、つまり回帰式）
@@ -1771,7 +1770,7 @@ Trực phù luôn đi tới can giờ, nên ô Trực phù là mình	Zhi Fu alwa
 Trực sử	Zhi Shi	直使
 Tích niên (số năm cộng dồn) theo {x} (太乙金鏡式經) quyển {n}: {n} năm tính tới năm {n} (năm Khai Nguyên thứ {n} đời Đường, {x})	Accumulated years follow {1} (太乙金鏡式經) volume {2}: {3} years up to {4} (Kai Yuan year {5} of the Tang, {6})	積年は『{1}』（太乙金鏡式經）巻{2}による：{4}年（唐の開元{5}年、{6}）まで{3}年
 Viền vàng: ô Trực phù; viền xanh: ô Trực sử	Gold border: the Zhi Fu cell; blue border: the Zhi Shi cell	金枠：直符の欄、青枠：直使の欄
-Xem hai ô ấy có tên cách không (dòng chữ nhỏ cuối ô	See whether those two cells have a pattern name (small text at the foot)	その二つの欄に格の名があるかを見ます（下の小さな字）
+Xem hai ô ấy có tên cách không (dòng chữ nhỏ cuối ô)	See whether those two cells have a pattern name (small text at the foot)	その二つの欄に格の名があるかを見ます（下の小さな字）
 Xem theo giờ lập bàn thì trọng ô của giờ: Trực phù là mình, Trực sử là người đi cùng ({x})	When reading by the hour, the hour's cells weigh most: Zhi Fu is you, Zhi Shi the one going with you ({1})	時で盤を見るなら時の欄を重んじる：直符は自分、直使は同行する人（『{1}』）
 Xem việc cầu tài, các thuyết khác nhau; chia thể dụng thì lấy Sinh môn làm chủ ({x} Nguyên Linh Kinh)	On seeking wealth the views differ; divided into body and use, the Life gate is the key ({1} Yuan Ling Jing)	求財の見方は諸説あり、体用に分ければ生門を主とする（『{1}元霊経』）
 Xem việc thăng chức thì lấy Khai môn mà quyết ({x} Nguyên Linh Kinh)	For promotion, decide by the Open gate ({1} Yuan Ling Jing)	昇進は開門で決する（『{1}元霊経』）
@@ -1782,7 +1781,7 @@ Xem ô Trực phù và ô Trực sử trước	Look at the Zhi Fu and Zhi Shi ce
 Đây là một hệ tọa độ cụ thể do KHK chọn (ghi ở mục frame), không phải '{x} truyền thống' nói chung; phần luận của {x} thì KHK vẫn chưa mở	This is one particular coordinate system chosen by KHK (see frame), not 'traditional {1}' in general; KHK has not opened the interpretation part of {2}	KHKが選んだ一つの具体的な座標系です（frameの項に記載）。「伝統的な{1}」一般ではなく、{2}の論断の部分はまだ公開していません
 Đại cách (庚加癸)	Great pattern (庚加癸)	大格（庚加癸）
 Đằng Xà yêu kiểu (癸加丁)	Soaring Snake writhes (癸加丁)	騰蛇夭矯（癸加丁）
-Địa	Earth:	地：
+Địa	Earth	地
 Đọc tên cách trong hai ô ấy (dòng chữ nhỏ cuối ô)	Read the pattern names in those two cells (small text at the foot)	その二つの欄の格の名を読みます（下の小さな字）
 月孛 (Nguyệt Bột) tính theo điểm Mặt Trăng xa Trái Đất nhất, lấy trung bình theo công thức Meeus; có thể lệch tới khoảng {n}° so với mô hình khác	月孛 (Yue Bei) is taken as the point where the Moon is farthest from Earth, averaged by the Meeus formula; it can differ by about {1}° from other models	月孛は月が地球から最も遠い点とし、Meeusの式の平均値を使います。ほかのモデルとおよそ{1}°ずれることがあります
 紫氣 (Tử Khí) chưa tính, vì chưa có điểm gốc kiểm chứng được	紫氣 (Zi Qi) is not computed, because there is no verifiable starting point	紫氣は、検証できる起点がないため計算していません
@@ -1811,7 +1810,7 @@ Bấm những điều đúng với dòng nước quanh nhà	Tap what is true of 
 Bấm những điều đúng với quanh nhà	Tap what is true of the surroundings	家の周りに当てはまるものを押してください
 Bếp	Stove	かまど
 Bếp chỉ nên ở phương xấu của nhà, không nên ở phương tốt	The stove belongs only in a bad direction of the house, not a good one	かまどは家の凶方にだけ置き、吉方には置かない
-Bếp phải ở bên trái (phía {x}), không đặt bên phải (phía {x}	The stove must be on the left ({1} side), not on the right ({2} side)	かまどは左（{1}の側）に置き、右（{2}の側）には置かない
+Bếp phải ở bên trái (phía {x}), không đặt bên phải (phía {x})	The stove must be on the left ({1} side), not on the right ({2} side)	かまどは左（{1}の側）に置き、右（{2}の側）には置かない
 Bếp đặt bên trái nhà (khi nhìn ra cửa)	Stove on the left of the house (looking out of the door)	かまどが家の左にある（門の外を向いて）
 Bếp đặt ở phương tốt của người chủ ({x}, {x}, {x}, {x})	Stove in one of the owner's good directions ({1}, {2}, {3}, {4})	かまどが主の吉方（{1}、{2}、{3}、{4}）にある
 Bếp ở phương	Stove in the direction	かまどの方位
@@ -1926,9 +1925,9 @@ Hai bên sau nhà có hai dãy nhà chạy dọc	Two rows of houses run lengthwi
 Hai bên thấp, giữa vọt cao	Low at both sides, jutting up in the middle	両脇が低く中央が高く突き出る
 Hai cửa đối thẳng mặt nhau	Two doors face each other directly	二つの戸が真向かいになる
 Hai lớp nhà chỉ có chái ở một bên	Two house blocks with a wing on one side only	二棟の家で片側だけに脇棟がある
-Hai mặt thước	The two sides of the ruler:	尺の両面：
+Hai mặt thước	The two sides of the ruler	尺の両面
 Hai sách cùng một ý	Two books agree	二書が同じ趣旨です
-Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong	Two books tell common people not to use it at the main door, since it draws official trouble and lawsuits; lbk says it suits inner room doors	二書は、官事や訴訟に関わりやすいので庶民の家の大門には使うなと説く。lbkは内側の部屋の戸に合うとする
+Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong	Two books tell common people not to use it at the main door, since it draws official trouble and lawsuits; the Lu Ban Jing says it suits inner room doors	二書は、官事や訴訟に関わりやすいので庶民の家の大門には使うなと説く。『魯班経』は内側の部屋の戸に合うとする
 Hai sách nói khác nhau; KHK ghi cả hai, không chọn	The two books differ; KHK records both and does not choose	二書の説が異なります。KHKは両方を記し、選びません
 Hai tên cùng chỉ một cung tốt	Both names mean the same good palace	二つの名は同じ吉の宮を指します
 {x} của nhà	{1} of the house	家の{1}
@@ -1963,7 +1962,7 @@ Kích thước cửa: đo ở nút Thước cửa	Door size: measure with the Do
 Kết luận	Conclusion	結論
 Liên quan nhà này	Related to this house	この家に関わること
 Loại nhà	Type of house	家の種類
-Lưu ý	Note:	注意：
+Lưu ý	Note	注意
 Lấy số từ la bàn điện thoại	Use the phone's compass	スマートフォンの羅針盤から取り込む
 Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống	A long, straight watercourse: step it, add settling pits, let the water change direction a few times before the drain	水路が長くまっすぐなら、段を付け、溜め桝を置き、下水へ出る前に何度か向きを変えます
 Lối nước trong (trong sân, sát nhà) thì người làm được, nhưng cũng chỉ là nương theo thế có sẵn mà xoay đi một chút	The inner watercourse (in the yard, by the house) can be made by people, but only by following the existing shape and turning it a little	内側の水路（庭や家のそば）は人の手で直せますが、もとの形に沿って少し向きを変えるだけです
@@ -2002,7 +2001,7 @@ Nhà có năm điều hư làm hao nghèo, năm điều thực làm giàu sang	F
 Nhà hình chữ {x} thì sách nói khó giữ nhà, ít người nối dõi	A house shaped like the character {1} is hard to keep, says the book, with few heirs	{1}の字の形の家は守りにくく、跡継ぎが少ないと書物は述べる
 Nhà lấy thế đất làm thân, mạch nước làm máu, đất làm da thịt, cây cỏ làm tóc, nhà cửa làm áo quần, cửa ngõ làm mũ đai	A house takes the land form as body, the water as blood, the soil as flesh, plants as hair, buildings as clothes and gates as hat and belt	家は地形を体、水脈を血、土を皮肉、草木を毛髪、建物を衣服、門を冠帯とする
 Nhà ngay chỗ đường đâm thẳng tới	The house stands where a road runs straight in	道がまっすぐ突き当たる所にある家
-Nhà ngày nay	Houses today:	今の家：
+Nhà ngày nay	Houses today	今の家
 Nhà nằm ngay đường nước chảy qua	The house stands where water flows through	水の通り道にある家
 Nhà nối thành hình chữ Công (工)	Buildings joined in the shape of the character Gong (工)	工の字の形につながった家
 Nhà phía trước thấp, phía sau cao	House low in front, high at the back	前が低く後ろが高い家
@@ -2073,7 +2072,7 @@ Phía bắc có đường lớn	A big road to the north	北に大きな道があ
 Phía bắc có đường lớn thì xấu	A big road to the north is bad	北に大きな道があるのは凶
 Phía nam có đường lớn	A big road to the south	南に大きな道がある
 Phía nam có đường lớn thì giàu sang	A big road to the south means wealth and rank	南に大きな道があれば富貴
-Phía sau có gò đồi, gọi là {x} (sách chép 元武, tránh húy chữ 玄	A hill behind, called {1} (written 元武 in the book, avoiding the taboo character 玄)	後ろに丘があるもので、{1}と呼びます（書物は玄の字を避けて元武と記す）
+Phía sau có gò đồi, gọi là {x} (sách chép 元武, tránh húy chữ 玄)	A hill behind, called {1} (written 元武 in the book, avoiding the taboo character 玄)	後ろに丘があるもので、{1}と呼びます（書物は玄の字を避けて元武と記す）
 Phía sau có gò, đồi	A mound or hill behind	後ろに丘がある
 Phía trước có ao, gọi là {x}	A pond in front, called {1}	前に池があるもので、{1}と呼びます
 Phía trước có ao, hồ	A pond or lake in front	前に池がある
@@ -2091,7 +2090,7 @@ Phương hình họa, phúc đức của Trạch Kinh chia theo {n} lộ, khác 
 Phương tính từ giữa nhà nhìn ra	Directions taken looking out from the middle of the house	家の中央から外を見た方位
 Phải có nước tích lại ở phía trước mới là đất tốt	Land is good only when water gathers in front	前に水が溜まってこそよい土地
 Phải thấp trái cao: mộ phần thì tốt, nhà ở thì không tốt	Low on the right and high on the left: good for graves, not for homes	右が低く左が高いのは墓には吉、家にはよくない
-Phần Kỷ sự (quyển 680) dẫn Lão Học Am Bút Ký: mộ cha Thái Kinh ở núi hình lạc đà, thầy bảo xây tháp trên bướu để giữ, sau nhà vẫn bại; người chép kết rằng thầy tục không tin được (俗師之不可信如此	The Ji Shi section (volume 680) quotes Lao Xue An Bi Ji: the tomb of Cai Jing's father lay on a camel-shaped hill and the master had a pagoda built on the hump to hold it, yet the family still fell; the compiler concludes that common masters cannot be trusted (俗師之不可信如此)	紀事の部（巻680）は『老学庵筆記』を引く：蔡京の父の墓は駱駝の形の山にあり、師は瘤の上に塔を建てて鎮めさせたが、家は後に敗れた。編者は俗師は信じられないと結ぶ（俗師之不可信如此）
+Phần Kỷ sự (quyển 680) dẫn Lão Học Am Bút Ký: mộ cha Thái Kinh ở núi hình lạc đà, thầy bảo xây tháp trên bướu để giữ, sau nhà vẫn bại; người chép kết rằng thầy tục không tin được (俗師之不可信如此)	The Ji Shi section (volume 680) quotes Lao Xue An Bi Ji: the tomb of Cai Jing's father lay on a camel-shaped hill and the master had a pagoda built on the hump to hold it, yet the family still fell; the compiler concludes that common masters cannot be trusted (俗師之不可信如此)	紀事の部（巻680）は『老学庵筆記』を引く：蔡京の父の墓は駱駝の形の山にあり、師は瘤の上に塔を建てて鎮めさせたが、家は後に敗れた。編者は俗師は信じられないと結ぶ（俗師之不可信如此）
 Phần cần xem	Part to view	見る部分
 Phần này dành cho người muốn xem sâu; kết luận ở bước {n} xét theo {x}	This part is for those who want more depth; the conclusion in step {1} follows {2}	この部分は深く見たい人のためのもので、手順{1}の結論は{2}によります
 Quanh nhà	Around the house	家の周り
@@ -2114,7 +2113,7 @@ Rãnh nước trước nhà nên chạy ngang mặt tiền, độ dốc vừa ph
 Rộng, bằng, ôm là ba điều tốt của nước: rộng thì chứa được, bằng thì không trôi tuột, ôm thì không quay lưng	Wide, level and embracing are the three goods of water: wide holds, level does not run off, embracing does not turn away	広い、平ら、抱くは水の三つの吉：広ければ蓄え、平らなら流れ去らず、抱けば背かない
 San nền, đắp sân, trồng cây chắn gió, nắn lối nước đều thuộc việc này	Leveling the ground, raising the yard, planting windbreaks and guiding water all belong here	地をならし、庭を盛り、防風の木を植え、水路を直すことはみなこれに当たります
 Sao tháng	Monthly star	月の星
-Sau cao trước thấp thì nhiều trâu ngựa (của cải	High behind and low in front: many oxen and horses (wealth)	後ろが高く前が低ければ牛馬（財）が多い
+Sau cao trước thấp thì nhiều trâu ngựa (của cải)	High behind and low in front: many oxen and horses (wealth)	後ろが高く前が低ければ牛馬（財）が多い
 Sau nhà chính đừng dựng nhà nhỏ, sách gọi là "đình tang", hao người; người ở trong nhà nhỏ đó càng không tốt	Do not build a small house behind the main one; the book calls it "ting sang", which costs lives; those living in the small house fare worse	母屋の裏に小さな家を建てない。書物は「停喪」と呼び、人を損なうとする。その小さな家に住む人はなおよくない
 Sau nhà có dãy nhà đâm thẳng tới	A row of houses behind runs straight at the house	裏の家並みがまっすぐ突き当たる
 Sau nhà có vật như mũi tên chĩa vào	Something arrow-like behind points at the house	裏に矢のような物があって家を指す
@@ -2125,13 +2124,13 @@ Sách cho phép sửa thế đất, và gọi việc đó là tài thành (裁�
 Sách chê thầy đời sau đặt bếp vào chỗ tốt	The book blames later masters for putting the stove in a good place	書物は後世の師がかまどを吉の所に置くことを難じています
 Sách chú: việc sửa không có khuôn cố định, tùy chỗ mà liệu	The book notes: there is no fixed mold for corrections, judge by the place	書物の注：直し方に定まった型はなく、所に応じて計る
 Sách chỉ cho sửa phần bao quanh và đường nước	The books allow correcting only the surroundings and the watercourse	書物が直してよいとするのは周りと水路だけです
-Sách còn nói thẳng thế đất không làm giả được (窟不可造，的不可培	The book also says outright that a land form cannot be faked (窟不可造，的不可培)	書物はさらに、地形は偽って造れないと明言します（窟不可造，的不可培）
+Sách còn nói thẳng thế đất không làm giả được (窟不可造，的不可培)	The book also says outright that a land form cannot be faked (窟不可造，的不可培)	書物はさらに、地形は偽って造れないと明言します（窟不可造，的不可培）
 Sách cổ nói gì về việc sửa thế đất: làm được gì, chỗ nào không sửa được, điều gì làm đứt mạch	What old books say about correcting the land form: what can be done, what cannot, what cuts the vein	地形を直すことについて古書の述べること：できること、直せない所、脈を断つこと
 Sách dẫn câu cổ: "門上起高樓，家長遭獄囚"	The book quotes an old line: "門上起高樓，家長遭獄囚"	書物は古い句を引く：「門上起高樓，家長遭獄囚」
 Sách dặn dài một trượng thì rộng ít nhất năm thước	The book says that for one zhang of length the width should be at least five chi	長さ一丈なら幅は少なくとも五尺と書物は説く
-Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工	The book adds that the blessing directions deserve twice the labor of the punishment ones (刑禍方用一百工，福德方用二百工)	書物は福徳の方位に刑禍の方位の倍の手間をかけよと添えます（刑禍方用一百工，福德方用二百工）
+Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工)	The book adds that the blessing directions deserve twice the labor of the punishment ones (刑禍方用一百工，福德方用二百工)	書物は福徳の方位に刑禍の方位の倍の手間をかけよと添えます（刑禍方用一百工，福德方用二百工）
 Sách dặn thêm: mạch không thật, chỗ không chính thì không gượng được	The book adds: if the vein is not true or the place not right, it cannot be forced	書物は添える：脈が真でなく、所が正しくなければ無理はできない
-Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋	The book says to examine the land form well and only then build the house (乃架屋)	書物は地形をよく見てから家を建てよと説きます（乃架屋）
+Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋)	The book says to examine the land form well and only then build the house (乃架屋)	書物は地形をよく見てから家を建てよと説きます（乃架屋）
 Sách giải: {x} là tâm trời đất, {x} là đầu {x}, {x} là cửa Quỷ	The book explains: {1} is the heart of heaven and earth, {2} the head of {3}, {4} the Ghost gate	書物の解：{1}は天地の心、{2}は{3}の頭、{4}は鬼門
 Sách giải: khí âm dương do trời tạo, thêm bớt một chút chẳng những vô ích mà còn làm hại	The book explains: yin and yang qi are made by nature; adding or taking a little is not only useless but harmful	書物の解：陰陽の気は天が造るもの。少しでも足し引きすれば益がないばかりか害になる
 Sách gọi nước đâm thẳng vào trước mặt là mũi tên, họa đến nhanh	The book calls water stabbing straight at the front an arrow; harm comes fast	正面をまっすぐ突く水を書物は矢と呼び、禍は速く来るとする
@@ -2146,22 +2145,22 @@ Sách nói dù có nhánh nước chen vào cũng chỉ giống mà không phả
 Sách nói dễ cãi vã	The book says quarrels come easily	口論が起きやすいと書物は述べる
 Sách nói khí không tụ, phát một lúc rồi lui	The book says the qi does not gather; it flares for a time and fades	気が集まらず、一時栄えて退くと書物は述べる
 Sách nói kỵ	The books say to avoid	書物は忌むとする
-Sách nói tiếp: bớt chỗ cao bù chỗ thấp, cắt chỗ dài bù chỗ ngắn (或損高而益低，或截長而補短	The book goes on: take from the high to fill the low, cut the long to fill the short (或損高而益低，或截長而補短)	書物は続ける：高きを減らして低きを補い、長きを断って短きを補う（或損高而益低，或截長而補短）
+Sách nói tiếp: bớt chỗ cao bù chỗ thấp, cắt chỗ dài bù chỗ ngắn (或損高而益低，或截長而補短)	The book goes on: take from the high to fill the low, cut the long to fill the short (或損高而益低，或截長而補短)	書物は続ける：高きを減らして低きを補い、長きを断って短きを補う（或損高而益低，或截長而補短）
 Sách nói trong nhà không hòa	The book says there is discord in the house	家の中が和さないと書物は述べる
 Sách nói tùy lúc	The books say it depends	書物は時によるとする
 Sách thêm: ở phía tây thì nặng hơn	The book adds: on the west side it is worse	書物は添える：西側ならなお重い
 Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8	A Qing book on Wikisource has a comparison: 樂律表微 volume 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; the newspaper Shen Bao of 1924 gives 營造尺 to 魯班尺 as 9 to 8	Wikisourceにある清代の書物に比較があります：『樂律表微』巻1「今木匠曲尺一尺，得營造尺九寸…此名魯班尺」。1924年の『申報』は營造尺と魯班尺を9対8とします
 Sách tính theo thước thợ, không ghi ra cm	The books count in carpenter's units and give no cm	書物は曲尺で数え、cmは記していません
-Sách tóm một câu, nước uốn khúc và quay về nhà thì tốt (無非屈曲有情意	The book sums it up: water that winds and turns back to the house is good (無非屈曲有情意)	書物の一句：曲がって家を顧みる水は吉（無非屈曲有情意）
+Sách tóm một câu, nước uốn khúc và quay về nhà thì tốt (無非屈曲有情意)	The book sums it up: water that winds and turns back to the house is good (無非屈曲有情意)	書物の一句：曲がって家を顧みる水は吉（無非屈曲有情意）
 Sách xét theo cửa, nên mặc định tính theo cửa căn hộ	The books judge by the door, so the default is the apartment door	書物は門で見るため、既定は住戸の玄関です
-Sách xếp thế nước tụ trước mặt đứng đầu (惟水聚堂第一	The book ranks water gathering in front first (惟水聚堂第一)	書物は前に水が集まる形を第一とします（惟水聚堂第一）
+Sách xếp thế nước tụ trước mặt đứng đầu (惟水聚堂第一)	The book ranks water gathering in front first (惟水聚堂第一)	書物は前に水が集まる形を第一とします（惟水聚堂第一）
 Sách đã đọc không có nghi thức nào tên như vậy	The books read have no ritual of that name	読んだ書物にその名の儀式はありません
-Sách	Book:	書物：
+Sách	Book	書物
 Sát chùa, miếu, đình, lò nung, lò rèn hay công sở	Close to a temple, shrine, communal house, kiln, forge or office	寺、廟、亭、窯、鍛冶場、役所のすぐそば
 Sát trước hoặc sau nhà có chùa, miếu	A temple or shrine close in front or behind	家のすぐ前か後ろに寺や廟がある
 Sân rộng và phẳng, lối đi vòng, nước ôm	Yard wide and level, path curved, water embracing	庭が広く平らで、道が巡り、水が抱く
 Sân trong không làm hình chữ Nhất (dài hẹp), sách nói hình này mang sát khí, thiếu sinh khí	Do not make the inner yard a single stroke (long and narrow); the book says this shape carries sha and lacks living qi	中庭を一の字（細長い形）にしない。煞を帯び生気が欠けると書物は述べる
-Sân trong không được đọng nước mái (dễ bệnh dịch, kiết lỵ), không chất đá lộn xộn (dễ đau mắt	The inner yard must not hold roof water (epidemics, dysentery) or heaps of stones (sore eyes)	中庭に屋根の水を溜めない（疫病、赤痢）、石を乱れ積まない（目の病）
+Sân trong không được đọng nước mái (dễ bệnh dịch, kiết lỵ), không chất đá lộn xộn (dễ đau mắt)	The inner yard must not hold roof water (epidemics, dysentery) or heaps of stones (sore eyes)	中庭に屋根の水を溜めない（疫病、赤痢）、石を乱れ積まない（目の病）
 Sân trước trũng thì đắp	Fill the front yard if it is sunken	前庭が窪んでいれば盛る
 Sân trước đọng nước, thấp hơn đường: nâng nền sân	The front yard holds water and is lower than the road: raise it	前庭に水が溜まり道より低い：庭の地面を上げる
 Sông lớn chảy mười, hai mươi dặm mà không quay đầu ôm lại thì dù có khúc cong cũng không tụ khí; phải tới chỗ nước vòng lớn mới là chỗ mạch dừng	A big river that runs ten or twenty li without turning back gathers no qi even with bends; only at the great turn does the vein stop	大河が十里、二十里流れて抱き返さなければ、曲がりがあっても気は集まらない。水が大きく巡る所が脈の止まる所
@@ -2215,9 +2214,9 @@ Trên cửa lớn không được xây lầu, người chủ nhà không lợi	D
 Trước cao sau thấp thì không giữ được nhà cửa	High in front and low behind: the house cannot be kept	前が高く後ろが低ければ家を守れない
 Trước cửa	Before the door	門の前
 Trước cửa có hai cái ao	Two ponds before the door	門の前に池が二つある
-Trước cửa không nên đào ao mới (sách gọi là 血盆	A new pond should not be dug before the door (the book calls it 血盆)	門の前に新しい池を掘らない（書物は血盆と呼ぶ）
+Trước cửa không nên đào ao mới (sách gọi là 血盆)	A new pond should not be dug before the door (the book calls it 血盆)	門の前に新しい池を掘らない（書物は血盆と呼ぶ）
 Trước cửa không để góc mái nhà người khác chĩa vào như mũi tên	Do not leave another house's roof corner pointing at the door like an arrow	よその屋根の角が矢のように門を指すのを避ける
-Trước cửa kỵ có hai ao, sách ví như chữ 哭 (khóc	Two ponds before the door are to be avoided; the book likens them to the character 哭 (weeping)	門の前の二つの池は忌む。書物は哭の字に例える
+Trước cửa kỵ có hai ao, sách ví như chữ 哭 (khóc)	Two ponds before the door are to be avoided; the book likens them to the character 哭 (weeping)	門の前の二つの池は忌む。書物は哭の字に例える
 Trước cửa sau nhà vuông tròn thì rất tốt	Square and rounded land before the door and behind the house is very good	門の前と家の裏が四角く丸く整えば大吉
 Trước hẹp sau rộng thì ở yên ổn	Narrow in front and wide behind: a peaceful home	前が狭く後ろが広ければ安らかに住める
 Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất	Before adding a floor or digging a basement, pond or well, look again at the land around the house in the Land form step	階を足す、地下室や池や井戸を掘る前に、「地形」の手順で家の周りを見直してください
@@ -2229,7 +2228,7 @@ Trước nhà có xà, cây gác đâm vào mái hiên	A beam or pole before the
 Trước nhà có đường chia ba như chữ Xuyên (川)	A road before the house splits in three like the character Chuan (川)	家の前の道が川の字のように三つに分かれる
 Trước rộng sau hẹp giống hình quan tài, sách xếp vào kỵ	Wide in front and narrow behind, like a coffin: the book says to avoid it	前が広く後ろが狭いのは棺の形に似て、書物は忌むとする
 Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính	Front, back, left and right are taken standing inside and looking out of the main door	前後左右は家の中に立ち、玄関の外を向いて取ります
-Trạch Kinh cũng xếp tường rào không trọn vào năm điều hư của nhà (xem mục Năm hư, năm thực	The Zhai Jing also counts incomplete walls among the five emptinesses of a house (see Five emptinesses, five fullnesses)	『宅経』も塀の欠けを家の五虚に数えます（「五虚五実」の項を参照）
+Trạch Kinh cũng xếp tường rào không trọn vào năm điều hư của nhà (xem mục Năm hư, năm thực)	The Zhai Jing also counts incomplete walls among the five emptinesses of a house (see Five emptinesses, five fullnesses)	『宅経』も塀の欠けを家の五虚に数えます（「五虚五実」の項を参照）
 Trấn yểm long mạch	Suppressing the dragon vein	龍脈を鎮める
 Trấn yểm, khai mở long mạch	Suppressing or opening the dragon vein	龍脈を鎮める、開く
 Trấn yểm, khai mở long mạch: sách đã đọc không dạy cách làm, nên KHK chỉ ghi là truyền thuyết	Suppressing or opening the dragon vein: the books read do not teach how, so KHK records it only as legend	龍脈を鎮める、開く：読んだ書物はやり方を教えていないため、KHKは言い伝えとしてだけ記します
@@ -2238,7 +2237,7 @@ Tài, Bệnh, Ly, Nghĩa, Quan, Kiếp, Hại, Bản	Wealth, Illness, Separation
 Tám cung và lời sách	Eight palaces and the book's words	八宮と書物の言葉
 {x}, quyển {n}, 難解二十四篇 (câu hỏi {n})	{1}, volume {2}, 難解二十四篇 (question {3})	{1}、巻{2}、難解二十四篇（問{3}）
 Tên cung gần với mặt sau của Dương Trạch Thập Thư (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), lệch ở cung 2–3 và cung 5 (Nhân Lộc thay Quan Lộc)	The palace names are close to those on the back in Yang Zhai Shi Shu (貴人, 天災, 天禍, 天財, 官祿, 孤獨, 天賊, 宰相), differing at palaces 2–3 and 5 (Ren Lu instead of Guan Lu)	宮の名は『陽宅十書』の裏面（貴人、天災、天禍、天財、官祿、孤獨、天賊、宰相）に近く、第2–3宮と第5宮（官禄の代わりに人禄）が異なります
-Tên cung thứ {n}	Name of palace {1}:	第{1}宮の名：
+Tên cung thứ {n}	Name of palace {1}	第{1}宮の名
 Tên cung trùng {n} chữ của {x} (câu đầu mục, có chữ 本)	The palace names match the {1} characters of {2} (heading line, with 本)	宮の名は『{2}』の{1}字と同じです（冒頭の句、本の字がある）
 Tính theo	Based on	基準
 Tùy tiện nâng cao, mặc sức đào khoét thì làm tổn long thần, hao phúc của chính mình	Raising ground at will and digging freely harms the dragon spirit and drains your own blessing	むやみに高く盛り、思うまま掘れば龍神を損ない、自らの福を減らす
@@ -2273,8 +2272,8 @@ Xét theo {x}	Follows {1}	{1}による
 Xưa nay chưa nói rõ phép sửa long; sửa trúng thì sớm chiều thấy linh	How to correct the dragon has never been explained; done right, it works between dawn and dusk	龍を直す法は昔から明らかに説かれていない。正しく直せば朝夕のうちに験が見える
 chưa đo	not measured	未測定
 của sách {x}	of the book {1}	書物『{1}』の
-lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang	lbk says this character suits the kitchen door, not the outer gate or corridor door	lbkはこの字が台所の戸に合い、外の門や廊下の戸に合わないとする
-lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親	lbk says that for a privy door this character does no harm (廁上無疑是好親)	lbkは厠の戸がこの字に当たっても差し支えないとする（廁上無疑是好親）
+lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang	The Lu Ban Jing says this character suits the kitchen door, not the outer gate or corridor door	『魯班経』はこの字が台所の戸に合い、外の門や廊下の戸に合わないとする
+lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)	The Lu Ban Jing says that for a privy door this character does no harm (廁上無疑是好親)	『魯班経』は厠の戸がこの字に当たっても差し支えないとする（廁上無疑是好親）
 một căn	one house	一軒
 so được {n} đến {n} căn	compares {1} to {2} houses	{1}〜{2}軒を比べられます
 sách nói về mộ phần, chỉ lấy nguyên lý	the book speaks of graves, only the principle is taken	書物は墓について述べ、原理だけを取ります
@@ -2330,14 +2329,14 @@ xấu	bad	凶
 Đắp vá xương núi rốt cuộc không ứng; khơi thông mạch nước thì dẫn được khí thật	Patching the bones of a mountain does not work in the end; clearing the water vein leads the true qi in	山の骨を盛って繕っても結局応じない。水脈を通せば真気を導ける
 Đắp, sửa ở sân trước và hai bên thì sách cho; phía sau nhà, nơi đất cao dẫn tới, thì để nguyên	The books allow filling and correcting in the front yard and at the sides; behind the house, where higher ground leads in, leave it as it is	前庭と両脇で盛り、直すことを書物は許します。家の裏、高い土地の続く所はそのままにします
 Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách	Converting to cm also needs the length of the Ying Zao ruler (營造尺), a figure from modern metrology, not from the books	cmに直すには営造尺の長さも要ります。この数は今の度量衡の資料から取ったもので、書物にはありません
-Đổi ra cm	In cm:	cmでは：
-Độ dài cả thước	Length of the whole ruler:	尺全体の長さ：
+Đổi ra cm	In cm	cmでは
+Độ dài cả thước	Length of the whole ruler	尺全体の長さ
 Độ dài không có trong sách; gần với mức tính thử ở mục Đổi ra cm nếu thước thợ khoảng {n} cm	The length is not in the books; it is close to the trial figure under In cm if the carpenter's ruler is about {1} cm	長さは書物にありません。曲尺がおよそ{1} cmなら、「cmでは」の項の試算に近くなります
 Độ la bàn của hướng ban công	Compass degrees of the balcony	ベランダの向きの度数
 Độ la bàn của hướng cửa chính	Compass degrees of the main door	玄関の向きの度数
 Độ la bàn của hướng cửa căn hộ	Compass degrees of the apartment door	住戸の玄関の向きの度数
 Độ sát ranh hai sơn thì đo lại vài chỗ	If the degree is close to the line between two mountains, measure again in a few places	度数が二つの山の境に近ければ、数か所で測り直してください
-Đủ cả bốn thì sách gọi là đất quý nhất (為最貴地	With all four the book calls it the most precious land (為最貴地)	四つすべてそろえば、書物は最も貴い土地と呼びます（為最貴地）
+Đủ cả bốn thì sách gọi là đất quý nhất (為最貴地)	With all four the book calls it the most precious land (為最貴地)	四つすべてそろえば、書物は最も貴い土地と呼びます（為最貴地）
 Đủ cả như vậy thì sách gọi là rất tốt	With all of these the book calls it very good	これがすべてそろえば、書物は大吉とします
 Đứng trong nhà, nhìn thẳng ra cửa chính, đo độ bằng la bàn	Stand inside, look straight out of the main door and read the compass	家の中に立ち、玄関をまっすぐ見て羅針盤で測ります
 Đứng ở nhà không nhìn thấy chỗ nước chảy đi	From the house you cannot see where the water leaves	家から水の去る所が見えない
@@ -2349,7 +2348,6 @@ xấu	bad	凶
 義 (Nghĩa)	義 (Yi)	義
 Bản	Root	本
 Quan	Office	官
-Sách xét ô này cùng ô đối diện và hai ô tam hợp (tam phương tứ chính	The books read this palace with the opposite one and the two in triple harmony (three harmonies and opposite):	書物はこの宮を向かいの宮と三合の二宮と合わせて見ます（三方四正）：
 Chủ nhà: sinh năm {n} ({x}), nam, cung {x}, {x}	Head of household: born {1} ({2}), male, trigram {3}, {4}	家の主：{1}年（{2}）生まれ、男、{3}、{4}
 Chủ nhà: sinh năm {n} ({x}), nữ, cung {x}, {x}	Head of household: born {1} ({2}), female, trigram {3}, {4}	家の主：{1}年（{2}）生まれ、女、{3}、{4}
 Cửa mặc định ở mặt tiền, tức cùng phương với hướng nhà; cửa ở chỗ khác thì chọn lại phương của cửa	By default the door is on the front, in the same direction the house faces; if it is elsewhere, choose its direction	門は初めは正面、つまり家の向と同じ方位とします。ほかの所にある場合は方位を選び直してください
@@ -3138,7 +3136,7 @@ Anh/chị cho em ngày âm lịch đã tính sẵn sau khi sang ngày (hoặc ch
 Ngoài phạm vi lịch kiểm chứng em không tự cộng ngày được	Outside the verified calendar range the day cannot be moved automatically	検証済みの暦の範囲外では、日を自動で繰り越せません
 Sinh cách giờ giao tiết chưa tới {n} giờ; giờ sinh lệch một chút là trụ tháng có thể đổi (cả trụ năm, nếu tiết đó là Lập Xuân)	Born less than {1} hours from a change of solar term; a small error in the birth time may change the month pillar (and the year pillar, if the term is Start of Spring)	節入りから{1}時間以内の生まれです。生時が少しずれると月柱が変わることがあります（立春なら年柱も）
 Sinh sau {n} giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng	Birth after {1}:00 counted as the next day needs the date moved, but this year lies outside the verified calendar range	{1}時以降の生まれを翌日とするには日の繰り越しが必要ですが、この年は検証済みの暦の範囲外です
-ĐH TH TT	DX XX TS	大限 小限 太歳
+ĐH TH TT	DX XX TS	大 小 歳
 Người sinh trước năm {n}: năm âm lịch tính theo múi giờ UTC+{n}, như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in	People born before {1}: the lunar year uses time zone UTC+{2}, like calendars printed in Vietnam then; not compared day by day with print	{1}年より前の生まれ：旧暦の年は当時ベトナムで印刷された暦と同じUTC+{2}で計算。印刷された暦とは一日ごとには照合していません
 Không có ngày nào đạt mức Hợp trong khoảng này	No day reaches the Suitable level in this period	この期間に「適」に達する日はありません
 các vai: nguoi_mat, chu_tang, khac	roles: nguoi_mat (deceased), chu_tang (chief mourner), khac (other)	役割：nguoi_mat（故人）、chu_tang（喪主）、khac（その他）
@@ -3375,7 +3373,7 @@ Bớt một tuổi	One year less	一歳減らす
 Thêm một tuổi	One year more	一歳増やす
 Danh sách các vùng	List of areas	部位の一覧
 Thuộc vùng {x}	Part of {1}	{1}に属する
-Thuộc vùng	Part of	属する宮：
+Thuộc vùng	Part of	属する宮
 Tuổi ở vùng này	Ages in this area	この部位の年齢
 Tuổi ở vùng này: {n}	Ages in this area: {1}	この部位の年齢：{1}
 {n} đến {n} tuổi	Ages {1} to {2}	{1}～{2}歳
@@ -3558,3 +3556,54 @@ Vùng trên mặt	Areas of the face	顔の部位
 Nguyệt Lệnh	Yue Ling	月令
 左 Phụ	左 Fu	左輔
 âm {n}	lunar {1}	旧暦{1}
+TH	XX	小
+TT	TS	歳
+TH TT	XX TS	小 歳
+Khoa	Ke	科
+Sao	Mansion	宿
+Cang	Kang	亢
+Tinh	Xing	星
+Sinh	Life	生
+Kinh	Fright	驚
+kinh:Kinh	Classic	経
+Can chi	Stems and branches	干支
+T2	Mon	月
+T3	Tue	火
+T4	Wed	水
+T5	Thu	木
+T6	Fri	金
+T7	Sat	土
+CN	Sun	日
+Xem	View	表示
+Xem trong	Search in	期間
+Xem cung	Check the palace	宮を調べる
+Vai	Role	役割
+Tra	Look up	調べる
+Tra theo	Look up by	調べ方
+TP.HCM	Ho Chi Minh City	ホーチミン市
+Phi tinh	Flying stars	飛星
+Tam ban	San Ban	三般
+Nghi	Suitable (Yi)	宜
+Trung {n}	Center {1}	中{1}
+bay	flying	飛ぶ
+La	Luo	羅
+năm sinh âm lịch	lunar birth year	旧暦の生まれ年
+{x}, năm sinh âm lịch	{1}, lunar birth year	{1}、旧暦の生まれ年
+Theo Bát Trạch	Follows Ba Zhai	流派：八宅
+của sách Dương Trạch Thập Thư	, from the book Yang Zhai Shi Shu	、書物：陽宅十書
+Trung cung	Center palace	中宮
+mat:Tuổi ta	Age	数え年
+Xét theo Bát Trạch của Dương Trạch Thập Thư (dttt). Phái Huyền Không xét khác: xem phi tinh ở bước 4 (Thẩm Thị Huyền Không Học)	Follows Ba Zhai in Yang Zhai Shi Shu. The Xuan Kong school judges differently: see the flying stars in step 4 (Shen Shi Xuan Kong Xue)	『陽宅十書』の八宅によります。玄空派の見方は異なります。手順4の飛星をご覧ください（『沈氏玄空学』）
+Tử Vi: vận tháng, vận ngày, vận giờ (lưu nguyệt, lưu nhật, lưu thời: 流月, 流日, 流時) chưa tính, còn chờ so thêm các bản sách	Zi Wei: monthly, daily and hourly luck (流月, 流日, 流時) are not calculated yet, pending comparison of more editions	紫微：月運、日運、時運（流月、流日、流時）はまだ計算しません。さらに版本を照合してからとします
+Bản chép có chỗ sai: 責 đọc là 貴, Mộng Giải Toàn Thư chép 貴人	The copy has an error: 責 is read as 貴; Meng Jie Quan Shu has 貴人	写本に誤りがあります：責は貴と読みます。『夢解全書』は「貴人」と写します
+Bản chép có chỗ sai: 友思 đọc là 女思, theo Mộng Giải Toàn Thư	The copy has an error: 友思 is read as 女思, after Meng Jie Quan Shu	写本に誤りがあります：友思は『夢解全書』に従い女思と読みます
+Người nữ nhớ đến	A woman is thinking of you	女性があなたを思う
+Can	Stem	干
+Chi	Branch	支
+Trung	Middle	中
+Hiểm Họa	Xian Huo	険禍
+Nhân Lộc	Ren Lu	人禄
+Thước {n} cm, đo khoảng thông thủy (lòng cửa, cửa sổ, giếng trời): Thiên Tài	{1} cm ruler, for clear openings (doors, windows, skylights): Tian Cai	{1} cmの尺（戸口、窓、吹き抜けの内法用）：天財
+vai '{x}' không có cho việc này; các vai: {x}	this activity has no such role ({1}); roles: {2}	この用事にその役割（{1}）はありません；役割：{2}
+{x}, quyển {n}	{1}, volume {2}	『{1}』巻{2}
+{x}; quyển {n}, {x}	{1}; volume {2}, {3}	{1}；巻{2}、{3}

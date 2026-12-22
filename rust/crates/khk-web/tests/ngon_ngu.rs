@@ -6,11 +6,11 @@ use std::io::{Read as _, Write as _};
 use std::net::TcpStream;
 use std::sync::Arc;
 
-use khk_ngon_ngu::{Ngu, dich_html_ghi_thieu};
+use khk_ngon_ngu::{Ngu, dich_html, dich_html_ghi_thieu};
 use khk_web::{CauHinh, May};
 
 /// Trang có phần chữ được dịch hết. `/ve` có thư mục sách, để tiếng Việt.
-const TRANG: [&str; 12] = [
+const TRANG: [&str; 13] = [
     "/",
     "/la-so",
     "/chon-ngay",
@@ -139,5 +139,43 @@ async fn moi_cau_co_ban_dich() {
             let (_, thieu, _) = dich_html_ghi_thieu(h, ngu);
             assert!(thieu.is_empty(), "{ten} ({}): {thieu:#?}", ngu.ma());
         }
+    }
+}
+
+/// Chữ La-tinh được đứng trong bản Nhật: tên riêng, đơn vị, mã báo lỗi viết hoa có gạch dưới.
+const LA_TINH: &str = "KHK QMystic GitHub Google Android iPhone Safari Markdown Mermaid Obsidian Typora VS Code \
+    md cm UTC Tokyo Wikisource iztro calendar google com Tiếng Việt English Khảo Huyền Kinh Nhật Nguyệt \
+    Rust API JPL DE Apache Q Kit";
+
+/// Từ tiếng Việt không dấu ("Xem", "Sao") lọt qua phép dò dấu, nên soát thêm bằng bản Nhật.
+#[tokio::test(flavor = "multi_thread")]
+async fn ban_nhat_khong_sot_chu_khong_dau() {
+    let port = mo();
+    let cho: Vec<&str> = LA_TINH.split_whitespace().collect();
+    // Văn khấn, giải mộng và thư mục sách để tiếng Việt trong đợt này.
+    for t in TRANG
+        .iter()
+        .filter(|t| !matches!(**t, "/van-khan" | "/ve" | "/mong-diem"))
+    {
+        let html = dich_html(&lay(port, t, "").await.2, Ngu::Ja);
+        let mut sot = Vec::new();
+        let mut trong_script = false;
+        for khuc in html.split('<').skip(1) {
+            let (the, chu) = khuc.split_once('>').unwrap_or((khuc, ""));
+            if the.starts_with("script") || the.starts_with("style") {
+                trong_script = true;
+            } else if the.starts_with('/') {
+                trong_script = false;
+            }
+            if trong_script || the.contains("translate=\"no\"") {
+                continue;
+            }
+            for tu in chu.split(|c: char| !c.is_alphabetic() || c > '\u{1eff}') {
+                if tu.chars().count() > 1 && !cho.contains(&tu) && tu != "quot" && tu != "amp" {
+                    sot.push(format!("{tu} trong: {chu}"));
+                }
+            }
+        }
+        assert!(sot.is_empty(), "{t}: {sot:#?}");
     }
 }

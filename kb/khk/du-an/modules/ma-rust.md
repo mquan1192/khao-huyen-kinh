@@ -111,6 +111,15 @@ Lịch KHK: 24 tiết khí (bảng JPL DE440s), tứ trụ, khoảng cách tới
 - `rust/crates/khk-lich/src/lib.rs`: Lịch KHK: 24 tiết khí, tháng tiết, tứ trụ (Bát Tự) và khoảng cách tới tiết.
 - `rust/crates/khk-lich/src/thoi_gian.rs`: Ngày giờ dân sự không múi giờ, tính bằng micro giây kể từ 1970-01-01 00:00.
 
+## khk-ngon-ngu
+
+Dịch trang và đoạn HTML của QMystic sang tiếng Anh, tiếng Nhật bằng bảng câu (du-lieu/ngon-ngu)
+
+- `rust/crates/khk-ngon-ngu/src/bang.rs`: Bảng câu, đọc một lần từ các tệp `du-lieu/ngon-ngu/*.tsv` nhúng lúc build.
+- `rust/crates/khk-ngon-ngu/src/chu.rs`: Dịch một đoạn chữ: tra cả đoạn, tách câu, khớp câu mẫu, tách vế, ghép tên riêng.
+- `rust/crates/khk-ngon-ngu/src/html.rs`: Đi qua HTML do `khk-giao-dien` dựng (thẻ đóng đủ, giá trị thuộc tính luôn trong nháy kép) và dịch phần chữ. Mọi chữ dịch được thoát lại trước khi ghi.
+- `rust/crates/khk-ngon-ngu/src/lib.rs`: Tiếng Anh và tiếng Nhật cho `QMystic`.
+
 ## khk-tam-thuc
 
 Tam Thức KHK: Kỳ Môn Độn Giáp (siêu thần tiếp khí), Thái Ất 歲計, Thất Chính Tứ Dư

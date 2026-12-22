@@ -99,3 +99,52 @@ fn chu_nhieu_nghia_theo_cho_dung() {
     assert!(en(mat).contains("Zi Qi"));
     assert!(en("<b>Tử Khí</b>").contains("Si Qi"));
 }
+
+#[test]
+fn tom_tat_giu_ten_nguoi() {
+    let vi = "<div data-tom=\"Cưới gả · 2027 · Chú rể Kim Ất Hợi · Cô dâu Đinh Sửu\"></div>";
+    let en = dich_html(vi, Ngu::En);
+    assert!(
+        en.contains("· 2027 · Groom Kim Yi-Hai · Bride Ding-Chou\""),
+        "{en}"
+    );
+    let hai = "<p>Cô dâu: Xung mệnh · Chú rể: Xung mệnh</p>";
+    assert_eq!(
+        dich_html(hai, Ngu::En),
+        "<p>Bride: Clash with birth sign · Groom: Clash with birth sign</p>"
+    );
+}
+
+#[test]
+fn cau_sau_ten_mon_viet_thuong() {
+    let vi = "<li>Tử Vi: bản chép gốc chỉ cho hai ô bắt đầu của Hỏa, Linh, không nói cách đếm theo giờ sinh</li>";
+    let en = dich_html(vi, Ngu::En);
+    assert!(en.starts_with("<li>Zi Wei: The source text"), "{en}");
+}
+
+#[test]
+fn bac_khong_phai_ngay() {
+    let en = |s: &str| dich_html(s, Ngu::En);
+    assert_eq!(en("<small>bậc 3/7</small>"), "<small>level 3/7</small>");
+    assert_eq!(en("<b>22/12</b>"), "<b>12/22</b>");
+    assert_eq!(en("<b>117/153</b>"), "<b>117/153</b>");
+}
+
+#[test]
+fn ban_nhat_dau_cau_va_chu_han_lap() {
+    let ja = |s: &str| dich_html(s, Ngu::Ja);
+    let nut = "<p>Bát Trạch <button class=\"han\" data-h=\"八宅\">八宅</button>.</p>";
+    assert_eq!(ja(nut), "<p>八宅。</p>");
+    assert!(dich_html(nut, Ngu::En).contains("<button"));
+    // Dấu câu đi liền nhãn, dấu chấm hết câu và ngoặc không lọt vào giữa câu dịch.
+    assert_eq!(ja("<em>Nhà ngày nay: </em>"), "<em>今の家： </em>");
+    assert_eq!(
+        ja("<p>Phía trước có ao, gọi là Chu Tước.</p>"),
+        "<p>前に池があるもので、朱雀と呼びます。</p>"
+    );
+    assert_eq!(
+        ja("<p>(Lục Nhâm Đại Toàn, quyển 3)</p>"),
+        "<p>(『六壬大全』巻3)</p>"
+    );
+    assert_eq!(ja("<p>Khôn (坤)</p>"), "<p>坤</p>");
+}

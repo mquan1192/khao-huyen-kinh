@@ -221,3 +221,12 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Hình là SVG viết sẵn. Mỗi điểm là liên kết tới dòng của nó trong danh sách, nên tắt JavaScript vẫn tra được. Đổi lớp và đổi bên nam nữ bằng `:has()` theo ô chọn. Khi có JavaScript, chạm hình lấy điểm gần nhất trong 34 px, thẻ kết quả chép dòng của danh sách.
 - Xem cho nữ thì mọi vùng có đôi đổi bên, giữa mặt và viền mặt giữ nguyên. Sách chỉ ghi nữ tính từ tai phải; phần còn lại là cách hiểu của KHK, trang có ghi.
 - Tuổi và giới tính chỉ dùng tại máy người xem, không gửi đi, không lưu.
+
+## 18. Tiếng Anh và tiếng Nhật (22/12/2026)
+
+- Hàm dựng trang vẫn viết tiếng Việt. Ngay trước khi gửi, `khk-web/src/xu_ly/giao_dien.rs` đưa HTML qua `khk_ngon_ngu::dich_html`, tra bảng ở `du-lieu/ngon-ngu/` (cách ghi: `README.md` trong thư mục đó). Bản dịch nằm trong bộ đệm kết quả.
+- Người xem chọn bằng ba nút "Tiếng Việt", "English", "日本語" trong tấm cài đặt; lựa chọn lưu ở cookie `qm_lang` trên máy họ. Mặc định tiếng Việt, không đoán theo trình duyệt. Trang có `Vary: Cookie`.
+- Tệp JavaScript, từ điển và bảng chữ Hán có bản dịch ở cùng địa chỉ, thêm `?nn=<ngôn ngữ>-<mã băm của bảng>`.
+- Chữ người dùng gõ mang `translate="no"` hoặc đi qua chỗ trống `{t}`, nên không bị dịch.
+- Vẫn tiếng Việt: bài văn khấn, thẻ cổ thư và lời sách trích, nội dung giải mộng, thư mục sách, `/api/*`, bản Markdown của lá số và bài khấn, tệp lịch `.ics` tải về (bản Markdown của trang Phong thủy theo ngôn ngữ đang chọn). Tìm giải mộng phải gõ tiếng Việt.
+- Bản dịch chưa có người hiệu đính.
