@@ -13,4 +13,6 @@ Sửa YAML xong, chạy trong `rust/`: `cargo run -q -p khk-cong-cu -- sinh` đ�
 
 Bộ mẫu và lời sách Đại Lục Nhâm ở [`luc_nham/`](luc_nham/README.md).
 
+Bản đồ khuôn mặt theo tuổi và mười hai cung ở [`tuong_phap/`](tuong_phap/README.md).
+
 Giải mộng, điềm lạ theo giờ và Tiểu Lục Nhâm ở [`tap_chiem/`](tap_chiem/README.md).

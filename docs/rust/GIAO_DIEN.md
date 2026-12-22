@@ -213,3 +213,11 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - **Lục Hào, xét sâu**: phép xét ở `khk-dich/src/luc_hao_sau.rs`, ghép lời ở `khk-web/src/ghep/luc_hao.rs`. Kết quả thêm tiến thần, thoái thần, phản ngâm, phục ngâm, ám động, nhật phá, quái thân ở hào ẩn, các ngày có thể ứng kèm lý do. Hào tĩnh bị ngày xung ghi theo lệ vượng tướng, lời ghi nêu cả hai tên vì sách không giữ chặt lệ này.
 - `phan/que-mau`: 14 quẻ có kết quả trong Tăng San Bốc Dịch và Bốc Phệ Chính Tông, an bằng cùng phép tính, kèm lời đoán của sách. Test `khk-dich/tests/luc_hao_sach.rs` đối chiếu bảng 64 quẻ, 274 quẻ chép trong sách và 14 quẻ này.
 - Trang ghi điều sách nói, không kết luận việc thành hay hỏng. Bản dịch câu sách chưa hiệu đính.
+
+## 17. Khuôn mặt (22/12/2026)
+
+- Trang `/khuon-mat` (`khk-giao-dien/src/khuon_mat.rs`, `web/giao-dien/khuon-mat.js`, `css/khuon-mat.css`), dữ liệu `du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml`: 80 vùng phủ tuổi 1 đến 99 và mười hai cung, theo Thủy Kính Tập, soát tuổi với Thần Tướng Toàn Biên. Không có trong `/api/*`.
+- Trang chỉ tra vị trí, không chép lời đoán của sách. Chỗ hai sách ghi khác nhau nằm ở khóa `doi_chieu` của tệp dữ liệu.
+- Hình là SVG viết sẵn. Mỗi điểm là liên kết tới dòng của nó trong danh sách, nên tắt JavaScript vẫn tra được. Đổi lớp và đổi bên nam nữ bằng `:has()` theo ô chọn. Khi có JavaScript, chạm hình lấy điểm gần nhất trong 34 px, thẻ kết quả chép dòng của danh sách.
+- Xem cho nữ thì mọi vùng có đôi đổi bên, giữa mặt và viền mặt giữ nguyên. Sách chỉ ghi nữ tính từ tai phải; phần còn lại là cách hiểu của KHK, trang có ghi.
+- Tuổi và giới tính chỉ dùng tại máy người xem, không gửi đi, không lưu.

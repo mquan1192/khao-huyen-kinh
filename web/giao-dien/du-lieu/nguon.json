@@ -42,6 +42,10 @@
    "ten": "Thất Chính, thiên văn"
   },
   {
+   "key": "tuong_phap",
+   "ten": "Tướng pháp"
+  },
+  {
    "key": "nen_tang",
    "ten": "Dịch học, tượng số"
   },
@@ -52,9 +56,9 @@
  ],
  "doc": {
   "ngay": "2026-12-22",
-  "bo": 115,
+  "bo": 117,
   "toan_bo": 80,
-  "mot_phan": 35,
+  "mot_phan": 37,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
@@ -1495,6 +1499,38 @@
     "cach": "toan_bo",
     "chu": 637,
     "phieu": 13
+   }
+  },
+  {
+   "han": "水鏡集",
+   "vi": "Thủy Kính Tập",
+   "mon": "tuong_phap",
+   "soan": "Phạm Lai (范騋), tựa năm 1680",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260503_20260503_1427",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 1: đồ hình tuổi trên mặt, mười hai cung (đọc từ ảnh bản khắc)"
+   }
+  },
+  {
+   "han": "神相全編",
+   "vi": "Thần Tướng Toàn Biên",
+   "mon": "tuong_phap",
+   "soan": "Đề Trần Đoàn (陳摶) truyền, Viên Trung Triệt (袁忠徹) thời Minh soát lại",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260503_20260503_1256",
+   "noi": "khac",
+   "doc": {
+    "cach": "tay",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Quyển 1: bài ca tuổi trên mặt và sáu cung đầu (đọc từ ảnh bản khắc)"
    }
   },
   {

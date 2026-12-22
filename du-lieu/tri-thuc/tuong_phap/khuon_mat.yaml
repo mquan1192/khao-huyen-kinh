@@ -1,0 +1,109 @@
+# Vùng trên mặt ứng với tuổi (流年部位) và mười hai cung (十二宮) theo hai sách tướng khắc gỗ, đọc bằng mắt trên ảnh.
+# Chỉ để tra vị trí. Lời đoán hay dở của sách không chép vào đây.
+# cho: tọa độ trên hình vẽ của trang (khung 400 x 470, người trong hình nhìn thẳng ra, nên bên trái của họ nằm bên phải hình).
+# ben: giua (giữa mặt), trai / phai (bên của người trong hình, theo cách tính cho nam), vanh (viền mặt).
+# cung: mười hai cung nào có vị trí trùng vùng này; do KHK đối chiếu vị trí, sách không ghép hai bảng.
+version: 1
+nguon:
+  - {id: shuijing_ji, han: 水鏡集, vi: Thủy Kính Tập, trang: "archive.org/20260503_20260503_1427, tờ 7 (đồ hình tuổi), tờ 14–16 (mười hai cung)"}
+  - {id: shenxiang_quanbian, han: 神相全編, vi: Thần Tướng Toàn Biên, trang: "archive.org/20260503_20260503_1256, quyển 1, tờ 66–67 (bài ca tuổi), tờ 69 trở đi (mười hai cung, đã đọc sáu cung đầu)"}
+doi_chieu:
+  - "Hai sách khớp nhau về tuổi của các vùng. Chỗ đồ hình 水鏡集 khắc khó đọc (tai phải, 光殿) lấy theo bài ca của 神相全編."
+  - "Đồ hình 水鏡集 ghi 天中 ở cả tuổi 15 và 16, tai phải 人輪 11–12 và 地輪 12–14. Bài ca 神相全編 ghi 火星 15, 天中 16, 人輪 10–11, vành tai 12–13, 地輪 14; trang theo bài ca vì đủ mỗi tuổi một vùng."
+  - "神相全編 ghi 男左女右各分形: nam tính từ tai trái, nữ từ tai phải. Sách không nói các vùng khác của nữ có đổi bên không; trang đổi bên mọi vùng có đôi, giữ nguyên giữa mặt và viền mặt."
+  - "Qua trăm tuổi thì tính lại từ đầu."
+vung:
+  - {tu: 1, den: 2, han: 天輪, vi: Thiên Luân, ben: trai, cho: [372, 172], o: "vành trên của tai"}
+  - {tu: 3, den: 4, han: 天城, vi: Thiên Thành, ben: trai, cho: [378, 216], o: "giữa vành tai"}
+  - {tu: 5, den: 7, han: 天廓, vi: Thiên Quách, ben: trai, cho: [369, 262], o: "dái tai"}
+  - {tu: 8, den: 9, han: 天輪, vi: Thiên Luân, ben: phai, cho: [28, 168], o: "vành trên của tai"}
+  - {tu: 10, den: 11, han: 人輪, vi: Nhân Luân, ben: phai, cho: [21, 198], o: "giữa vành tai"}
+  - {tu: 12, den: 13, han: 輪廓, vi: Luân Quách, ben: phai, cho: [23, 231], o: "vành ngoài của tai"}
+  - {tu: 14, den: 14, han: 地輪, vi: Địa Luân, ben: phai, cho: [32, 263], o: "dái tai"}
+  - {tu: 15, den: 15, han: 火星, vi: Hỏa Tinh, ben: giua, cho: [200, 34], o: "trên cùng của trán, sát chân tóc"}
+  - {tu: 16, den: 16, han: 天中, vi: Thiên Trung, ben: giua, cho: [200, 57], o: "trán, dưới chân tóc"}
+  - {tu: 17, den: 17, han: 日角, vi: Nhật Giác, ben: trai, cho: [236, 68], o: "trán, cạnh đường giữa"}
+  - {tu: 18, den: 18, han: 月角, vi: Nguyệt Giác, ben: phai, cho: [164, 68], o: "trán, cạnh đường giữa"}
+  - {tu: 19, den: 19, han: 天庭, vi: Thiên Đình, ben: giua, cho: [200, 80], o: "nửa trên của trán"}
+  - {tu: 20, den: 20, han: 輔角, vi: Phụ Giác, ben: trai, cho: [263, 72], o: "trán, phía trên lông mày"}
+  - {tu: 21, den: 21, han: 輔角, vi: Phụ Giác, ben: phai, cho: [137, 72], o: "trán, phía trên lông mày"}
+  - {tu: 22, den: 22, han: 司空, vi: Tư Không, ben: giua, cho: [200, 103], o: "giữa trán"}
+  - {tu: 23, den: 23, han: 邊城, vi: Biên Thành, ben: trai, cho: [288, 80], o: "góc trán, gần chân tóc"}
+  - {tu: 24, den: 24, han: 邊城, vi: Biên Thành, ben: phai, cho: [112, 80], o: "góc trán, gần chân tóc"}
+  - {tu: 25, den: 25, han: 中正, vi: Trung Chính, ben: giua, cho: [200, 126], o: "nửa dưới của trán", cung: quan_loc}
+  - {tu: 26, den: 26, han: 丘陵, vi: Khâu Lăng, ben: trai, cho: [333, 106], o: "phía ngoài góc trán, gần thái dương"}
+  - {tu: 27, den: 27, han: 塚墓, vi: Trủng Mộ, ben: phai, cho: [67, 106], o: "phía ngoài góc trán, gần thái dương"}
+  - {tu: 28, den: 28, han: 印堂, vi: Ấn Đường, ben: giua, cho: [200, 150], o: "giữa hai đầu lông mày", cung: menh}
+  - {tu: 29, den: 29, han: 山林, vi: Sơn Lâm, ben: trai, cho: [308, 98], o: "góc trán, phía trên đuôi mày"}
+  - {tu: 30, den: 30, han: 山林, vi: Sơn Lâm, ben: phai, cho: [92, 98], o: "góc trán, phía trên đuôi mày"}
+  - {tu: 31, den: 31, han: 凌雲, vi: Lăng Vân, ben: trai, cho: [236, 112], o: "phía trên đầu lông mày"}
+  - {tu: 32, den: 32, han: 紫氣, vi: Tử Khí, ben: phai, cho: [164, 112], o: "phía trên đầu lông mày"}
+  - {tu: 33, den: 33, han: 繁霞, vi: Phồn Hà, ben: trai, cho: [278, 130], o: "lông mày", cung: huynh_de}
+  - {tu: 34, den: 34, han: 彩霞, vi: Thái Hà, ben: phai, cho: [122, 130], o: "lông mày", cung: huynh_de}
+  - {tu: 35, den: 35, han: 太陽, vi: Thái Dương, ben: trai, cho: [250, 184], o: "mắt, phía đầu mắt", cung: dien_trach}
+  - {tu: 36, den: 36, han: 太陰, vi: Thái Âm, ben: phai, cho: [150, 184], o: "mắt, phía đầu mắt", cung: dien_trach}
+  - {tu: 37, den: 37, han: 中陽, vi: Trung Dương, ben: trai, cho: [275, 184], o: "giữa mắt", cung: dien_trach}
+  - {tu: 38, den: 38, han: 中陰, vi: Trung Âm, ben: phai, cho: [125, 184], o: "giữa mắt", cung: dien_trach}
+  - {tu: 39, den: 39, han: 少陽, vi: Thiếu Dương, ben: trai, cho: [300, 184], o: "mắt, phía đuôi mắt", cung: dien_trach}
+  - {tu: 40, den: 40, han: 少陰, vi: Thiếu Âm, ben: phai, cho: [100, 184], o: "mắt, phía đuôi mắt", cung: dien_trach}
+  - {tu: 41, den: 41, han: 山根, vi: Sơn Căn, ben: giua, cho: [200, 178], o: "gốc mũi, giữa hai mắt", cung: tat_ach}
+  - {tu: 42, den: 42, han: 精舍, vi: Tinh Xá, ben: trai, cho: [226, 199], o: "cạnh sống mũi, gần đầu mắt"}
+  - {tu: 43, den: 43, han: 光殿, vi: Quang Điện, ben: phai, cho: [174, 199], o: "cạnh sống mũi, gần đầu mắt"}
+  - {tu: 44, den: 44, han: 年上, vi: Niên Thượng, ben: giua, cho: [200, 207], o: "sống mũi, phần trên", cung: tai_bach}
+  - {tu: 45, den: 45, han: 壽上, vi: Thọ Thượng, ben: giua, cho: [200, 232], o: "sống mũi, phần dưới", cung: tai_bach}
+  - {tu: 46, den: 46, han: 顴骨, vi: Quyền Cốt, ben: trai, cho: [296, 238], o: "gò má"}
+  - {tu: 47, den: 47, han: 顴骨, vi: Quyền Cốt, ben: phai, cho: [104, 238], o: "gò má"}
+  - {tu: 48, den: 48, han: 準頭, vi: Chuẩn Đầu, ben: giua, cho: [200, 262], o: "chóp mũi", cung: tai_bach}
+  - {tu: 49, den: 49, han: 蘭臺, vi: Lan Đài, ben: trai, cho: [227, 266], o: "cánh mũi", cung: tai_bach}
+  - {tu: 50, den: 50, han: 廷尉, vi: Đình Úy, ben: phai, cho: [173, 266], o: "cánh mũi", cung: tai_bach}
+  - {tu: 51, den: 51, han: 人中, vi: Nhân Trung, ben: giua, cho: [200, 295], o: "rãnh giữa mũi và môi trên"}
+  - {tu: 52, den: 52, han: 仙庫, vi: Tiên Khố, ben: trai, cho: [226, 298], o: "môi trên, cạnh nhân trung"}
+  - {tu: 53, den: 53, han: 仙庫, vi: Tiên Khố, ben: phai, cho: [174, 298], o: "môi trên, cạnh nhân trung"}
+  - {tu: 54, den: 54, han: 食倉, vi: Thực Thương, ben: trai, cho: [252, 302], o: "phía trên khóe miệng"}
+  - {tu: 55, den: 55, han: 祿倉, vi: Lộc Thương, ben: phai, cho: [148, 302], o: "phía trên khóe miệng"}
+  - {tu: 56, den: 56, han: 法令, vi: Pháp Lệnh, ben: trai, cho: [278, 298], o: "nếp từ cánh mũi xuống khóe miệng"}
+  - {tu: 57, den: 57, han: 法令, vi: Pháp Lệnh, ben: phai, cho: [122, 298], o: "nếp từ cánh mũi xuống khóe miệng"}
+  - {tu: 58, den: 58, han: 虎耳, vi: Hổ Nhĩ, ben: trai, cho: [314, 286], o: "má, phía trước dái tai"}
+  - {tu: 59, den: 59, han: 虎耳, vi: Hổ Nhĩ, ben: phai, cho: [86, 286], o: "má, phía trước dái tai"}
+  - {tu: 60, den: 60, han: 水星, vi: Thủy Tinh, ben: giua, cho: [200, 326], o: "miệng"}
+  - {tu: 61, den: 61, han: 承漿, vi: Thừa Tương, ben: giua, cho: [200, 358], o: "chỗ lõm dưới môi dưới"}
+  - {tu: 62, den: 62, han: 地庫, vi: Địa Khố, ben: trai, cho: [230, 404], o: "cằm, cạnh đường giữa"}
+  - {tu: 63, den: 63, han: 地庫, vi: Địa Khố, ben: phai, cho: [170, 404], o: "cằm, cạnh đường giữa"}
+  - {tu: 64, den: 64, han: 陂池, vi: Bi Trì, ben: trai, cho: [280, 350], o: "má dưới, ngang khóe miệng"}
+  - {tu: 65, den: 65, han: 鵝鴨, vi: Nga Áp, ben: phai, cho: [120, 350], o: "má dưới, ngang khóe miệng"}
+  - {tu: 66, den: 66, han: 金縷, vi: Kim Lũ, ben: trai, cho: [253, 360], o: "phía dưới khóe miệng"}
+  - {tu: 67, den: 67, han: 金縷, vi: Kim Lũ, ben: phai, cho: [147, 360], o: "phía dưới khóe miệng"}
+  - {tu: 68, den: 68, han: 歸來, vi: Quy Lai, ben: trai, cho: [305, 328], o: "má dưới, phía ngoài"}
+  - {tu: 69, den: 69, han: 歸來, vi: Quy Lai, ben: phai, cho: [95, 328], o: "má dưới, phía ngoài"}
+  - {tu: 70, den: 70, han: 頌堂, vi: Tụng Đường, ben: giua, cho: [200, 384], o: "cằm, dưới Thừa Tương"}
+  - {tu: 71, den: 71, han: 地閣, vi: Địa Các, ben: giua, cho: [200, 411], o: "chính giữa cằm", cung: no_boc}
+  - {tu: 72, den: 72, han: 奴僕, vi: Nô Bộc, ben: trai, cho: [260, 390], o: "hai bên cằm", cung: no_boc}
+  - {tu: 73, den: 73, han: 奴僕, vi: Nô Bộc, ben: phai, cho: [140, 390], o: "hai bên cằm", cung: no_boc}
+  - {tu: 74, den: 74, han: 腮骨, vi: Tai Cốt, ben: trai, cho: [292, 379], o: "góc hàm"}
+  - {tu: 75, den: 75, han: 腮骨, vi: Tai Cốt, ben: phai, cho: [108, 379], o: "góc hàm"}
+  - {tu: 76, den: 77, han: 子, vi: Tý, ben: vanh, cho: [200, 447], o: "viền mặt, đáy cằm"}
+  - {tu: 78, den: 79, han: 丑, vi: Sửu, ben: vanh, cho: [131, 425], o: "viền mặt, dưới hàm"}
+  - {tu: 80, den: 81, han: 寅, vi: Dần, ben: vanh, cho: [71, 339], o: "viền mặt, góc hàm"}
+  - {tu: 82, den: 83, han: 卯, vi: Mão, ben: vanh, cho: [51, 246], o: "viền mặt, ngang gò má"}
+  - {tu: 84, den: 85, han: 辰, vi: Thìn, ben: vanh, cho: [52, 143], o: "viền mặt, ngang thái dương"}
+  - {tu: 86, den: 87, han: 巳, vi: Tỵ, ben: vanh, cho: [86, 60], o: "viền mặt, góc trán"}
+  - {tu: 88, den: 89, han: 午, vi: Ngọ, ben: vanh, cho: [200, 11], o: "viền mặt, đỉnh trán"}
+  - {tu: 90, den: 91, han: 未, vi: Mùi, ben: vanh, cho: [314, 60], o: "viền mặt, góc trán"}
+  - {tu: 92, den: 93, han: 申, vi: Thân, ben: vanh, cho: [348, 143], o: "viền mặt, ngang thái dương"}
+  - {tu: 94, den: 95, han: 酉, vi: Dậu, ben: vanh, cho: [349, 246], o: "viền mặt, ngang gò má"}
+  - {tu: 96, den: 97, han: 戌, vi: Tuất, ben: vanh, cho: [329, 339], o: "viền mặt, góc hàm"}
+  - {tu: 98, den: 99, han: 亥, vi: Hợi, ben: vanh, cho: [269, 425], o: "viền mặt, dưới hàm"}
+# hinh: các hình bầu dục [x, y, bán kính ngang, bán kính dọc]; tướng mạo là cả khuôn mặt nên không có hình riêng.
+cung:
+  - {ma: menh, han: 命宮, vi: Cung Mệnh, ngan: Mệnh, o: "giữa hai lông mày, phía trên gốc mũi", hinh: [[200, 150, 24, 13]]}
+  - {ma: tai_bach, han: 財帛宮, vi: Cung Tài Bạch, ngan: Tài Bạch, o: "mũi", hinh: [[200, 240, 34, 42]]}
+  - {ma: huynh_de, han: 兄弟宮, vi: Cung Huynh Đệ, ngan: Huynh Đệ, o: "hai lông mày", hinh: [[276, 130, 42, 13], [124, 130, 42, 13]]}
+  - {ma: dien_trach, han: 田宅宮, vi: Cung Điền Trạch, ngan: Điền Trạch, o: "hai mắt", hinh: [[272, 182, 36, 15], [128, 182, 36, 15]]}
+  - {ma: nam_nu, han: 男女宮, vi: Cung Nam Nữ, ngan: Nam Nữ, o: "dưới hai mắt", hinh: [[272, 214, 34, 13], [128, 214, 34, 13]]}
+  - {ma: no_boc, han: 奴僕宮, vi: Cung Nô Bộc, ngan: Nô Bộc, o: "cằm và hai bên cằm", hinh: [[200, 403, 78, 28]]}
+  - {ma: the_thiep, han: 妻妾宮, vi: Cung Thê Thiếp, ngan: Thê Thiếp, o: "đuôi mắt", hinh: [[326, 184, 17, 24], [74, 184, 17, 24]]}
+  - {ma: tat_ach, han: 疾厄宮, vi: Cung Tật Ách, ngan: Tật Ách, o: "gốc mũi, giữa hai mắt", hinh: [[200, 180, 26, 14]]}
+  - {ma: thien_di, han: 遷移宮, vi: Cung Thiên Di, ngan: Thiên Di, o: "góc trán, phía trên đuôi mày", hinh: [[324, 100, 24, 17], [76, 100, 24, 17]]}
+  - {ma: quan_loc, han: 官祿宮, vi: Cung Quan Lộc, ngan: Quan Lộc, o: "giữa trán", hinh: [[200, 108, 34, 22]]}
+  - {ma: phuc_duc, han: 福德宮, vi: Cung Phúc Đức, ngan: Phúc Đức, o: "dải hai bên mặt, từ thái dương xuống cằm", hinh: [[318, 286, 18, 66], [82, 286, 18, 66]]}
+  - {ma: tuong_mao, han: 相貌宮, vi: Cung Tướng Mạo, ngan: Tướng Mạo, o: "cả khuôn mặt", hinh: []}

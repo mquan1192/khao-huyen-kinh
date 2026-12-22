@@ -1229,6 +1229,8 @@ Các môn dưới đây mới có một sách có bản công khai, nên chưa c
 
 - Chu Công Giải Mộng (周公解夢): Sách giải mộng, mỗi điềm một câu, không có bảng tính nào để bỏ phiếu. Đã chép và dịch trọn 988 điềm ở du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
 - Mộng Giải Toàn Thư (夢解全書): Sách giải mộng, không có bảng tính để bỏ phiếu. Quyển 2 dùng để soát chữ của 周公解夢: khóa doi_chieu trong du-lieu/tri-thuc/tap_chiem/giai_mong.yaml.
+- Thủy Kính Tập (水鏡集): Sách tướng, KHK chỉ lấy vị trí các vùng trên mặt theo tuổi và mười hai cung để tra (du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml); không có phép tính nào dùng tới.
+- Thần Tướng Toàn Biên (神相全編): Sách tướng, dùng để soát tuổi của các vùng trên mặt chép từ 水鏡集; không có phép tính nào dùng tới.
 - Cùng Thông Bảo Giám (窮通寶鑑): Sách luận dụng thần điều hậu cho từng can ngày theo từng tháng. KHK không tự định dụng thần (engine chặn QIONGTONG_CLIMATE_V1), nên sách không có bảng tính nào để bỏ phiếu. Đã trích câu mở đầu của từng can ngày theo từng tháng sinh thành 106 thẻ lời sách (du-lieu/tri-thuc/cards.yaml, kind dieu_hau), hiện trong Sổ vận mệnh.
 - Địa Lý Biện Chính (地理辨正): Sách thuộc phái Huyền Không. Bản công khai mới chép tới quyển 2 (Thanh Nang Kinh, Thanh Nang Tự); quyển 3 đến 5 chỉ có tên bài. Phần đã chép không có đoạn nào nói về cung mệnh hay tám sao du niên của Bát Trạch, và KHK chưa có môn Huyền Không, nên chưa có điểm chung để đối chiếu.
 

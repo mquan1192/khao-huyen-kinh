@@ -600,3 +600,25 @@ works:
       - {kind: facsimile, site: archive.org, title: "夢解全書", url: "https://archive.org/details/20260503_20260503_0924", note: "ảnh bản khắc gỗ; quyển 2 ở tờ 24–51"}
     status: PUBLIC_FACSIMILE_LOCATED
     note: "Đọc trên ảnh ngày 2026-12-22: quyển 2, 28 thiên, 1.038 câu. Dùng để soát chữ sai của bản chép 周公解夢 ở du-lieu/tri-thuc/tap_chiem/giai_mong.yaml."
+  - id: shuijing_ji
+    han: 水鏡集
+    vi: Thủy Kính Tập
+    mon: tuong_phap
+    attribution: {text: "Phạm Lai (范騋), tựa năm 1680", confidence: traditional}
+    roadmap: GD3
+    match: [水鏡集]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "水鏡集", url: "https://archive.org/details/20260503_20260503_1427", note: "ảnh bản khắc gỗ; đồ hình tuổi ở tờ 7, mười hai cung ở tờ 14–16"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trên ảnh ngày 2026-12-22: phần tuổi và mười hai cung trên mặt của quyển 1. Dùng ở du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml."
+  - id: shenxiang_quanbian
+    han: 神相全編
+    vi: Thần Tướng Toàn Biên
+    mon: tuong_phap
+    attribution: {text: "Đề Trần Đoàn (陳摶) truyền, Viên Trung Triệt (袁忠徹) thời Minh soát lại", confidence: traditional}
+    roadmap: GD3
+    match: [神相全編]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "神相全編", url: "https://archive.org/details/20260503_20260503_1256", note: "ảnh bản khắc gỗ; bài ca tuổi ở quyển 1, tờ 66–67"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trên ảnh ngày 2026-12-22: bài ca 流年運氣部位歌 và sáu cung đầu của mười hai cung. Dùng để soát tuổi trong du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml."

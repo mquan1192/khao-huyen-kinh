@@ -1,7 +1,7 @@
 //! Các trang: dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở
 //! `/a/*`, đoạn HTML ở `POST /phan/<ten>`.
 //!
-//! - `GET /` và mười hai trang của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
+//! - `GET /` và các trang khác của [`Man::TAT_CA`] (`/la-so`, `/chon-ngay`, `/lich`...): trang HTML, `ETag` theo nội dung,
 //!   `Cache-Control: no-cache`. Thẻ Hôm nay của Trang chủ tính như `GET /api/hom-nay` và `GET /api/lich-ngay`.
 //! - `GET /a/<tên băm>`: tài sản nén sẵn (xem [`crate::tai_san`]).
 //! - `POST /phan/<ten>`: thân `application/x-www-form-urlencoded`; đi qua cùng các lớp phòng vệ với
