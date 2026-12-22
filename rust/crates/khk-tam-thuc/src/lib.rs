@@ -7,6 +7,7 @@
 pub mod ky_mon;
 pub mod ky_mon_cuc;
 pub mod luc_nham;
+pub mod luc_nham_hoan_canh;
 pub mod so;
 pub mod thai_at;
 pub mod that_chinh;
