@@ -7,15 +7,17 @@
 ## (không có tiêu đề) (`README.md`)
 
 - ✨ Dùng để làm gì
-- 📸 Ảnh màn hình
 - 📚 Con số
-- 🧱 Kỹ thuật
-- Lệnh `khk` và skill cho Claude
-- Web và API
-- Dữ liệu trong `du-lieu/`
-- KB dự án và bộ skill cho Claude Code
-- Kiểm tra trước khi merge
-- Giấy phép
+- 🧠 Kỹ thuật nổi bật
+- 🚦 Trạng thái
+- 📸 Giao diện
+- 🚀 Chạy thử
+- 🛠️ Vận hành
+- 📁 Cấu trúc
+- ✅ Kiểm trước khi merge
+- 📚 Tài liệu
+- ⚠️ Giới hạn
+- 📄 Giấy phép
 
 ## Bảng kiểm chứng KHK (`docs/KIEM_CHUNG.md`)
 
@@ -33,6 +35,14 @@
 - Thất Chính Tứ Dư (`skills/khk-tam-thuc`)
 - Bát Trạch (`web/bat_trach.py`, thêm ngày 2026-11-25)
 - Cách chạy lại các đối chiếu
+
+## Kỹ thuật của QMystic (KHK) (`docs/KY_THUAT.md`)
+
+- Bản Python cũ
+- Lệnh `khk` và skill cho Claude
+- Web và API
+- Dữ liệu trong `du-lieu/`
+- KB dự án và bộ skill cho Claude Code
 
 ## Trạng thái KHK: bản Python ở qhome.cloud/khk/ (`docs/TRANG_THAI.md`)
 
