@@ -12,6 +12,27 @@ pub(crate) fn s<'v>(v: &'v Value, k: &str) -> &'v str {
     v.get(k).and_then(Value::as_str).unwrap_or_default()
 }
 
+/// Tên khóa, mã máy lẫn trong câu của engine (câu dùng chung với CLI và skill) và chữ thay vào khi hiện trên trang.
+const MA_MAY: [(&str, &str); 9] = [
+    (" (next_day)", ""),
+    (" (same_day)", ""),
+    (" (cung_sach)", ""),
+    (" từ Đông chí (ci)", " từ Đông chí"),
+    (" (near_boundary)", ""),
+    (" (ghi ở mục frame)", ""),
+    (" (QING_SHIXIAN)", ""),
+    ("của lịch VN_AMLICH_UTC7_V1", "của lịch Việt Nam"),
+    (" (thuoc_tho_cm)", ""),
+];
+
+/// Bỏ tên khóa và mã máy trong một câu của engine.
+pub fn bo_ma_may(cau: &str) -> String {
+    MA_MAY
+        .iter()
+        .fold(cau.to_owned(), |c, (ma, thay)| c.replace(ma, thay))
+        .replace("1968..2100", "1968 đến 2100")
+}
+
 /// Số nguyên của trường `k` (0 nếu không có).
 pub(crate) fn so(v: &Value, k: &str) -> i64 {
     v.get(k).and_then(Value::as_i64).unwrap_or_default()
@@ -131,6 +152,8 @@ fn la_ma_nguon(trong: &str) -> bool {
 /// Ghi chú của engine dạng `[Môn] MA_MAY: câu giải thích` → (câu hiển thị, mã máy). Câu được viết
 /// hoa chữ đầu, giữ tên môn nếu có; không đúng dạng thì giữ nguyên, không mã.
 pub(crate) fn tach_ghi_chu(x: &str) -> (String, String) {
+    let x = bo_ma_may(x);
+    let x = x.as_str();
     let (mon, rest) = match x.strip_prefix('[').and_then(|r| r.split_once("] ")) {
         Some((m, r)) => (Some(m), r),
         None => (None, x),
@@ -222,7 +245,7 @@ pub(crate) fn ghi_chu_gian(h: &mut Html, han: &str) {
 
 #[cfg(test)]
 mod tests {
-    use super::{bo_ma_nguon, khung_gio, o_trong_dau, so_ngay_thang, tach_ghi_chu};
+    use super::{bo_ma_may, bo_ma_nguon, khung_gio, o_trong_dau, so_ngay_thang, tach_ghi_chu};
 
     #[test]
     fn bo_ma_chi_bo_ma_nguon() {
@@ -233,6 +256,16 @@ mod tests {
             "Nam mô A Di Đà Phật! (ba lần)"
         );
         assert_eq!(bo_ma_nguon("a ( b"), "a ( b");
+    }
+
+    #[test]
+    fn ma_may_khong_hien_tren_trang() {
+        assert_eq!(
+            bo_ma_may("Năm 1950 nằm ngoài phạm vi 1968..2100 của lịch VN_AMLICH_UTC7_V1"),
+            "Năm 1950 nằm ngoài phạm vi 1968 đến 2100 của lịch Việt Nam"
+        );
+        assert_eq!(bo_ma_may("tính hôm sau (next_day)."), "tính hôm sau.");
+        assert_eq!(bo_ma_may("Câu thường (ba lần)"), "Câu thường (ba lần)");
     }
 
     #[test]

@@ -43,7 +43,7 @@ nhom:
         chung: [du-lieu/tri-thuc/van_khan/nguon.yaml, "Việt Nam phong tục"]
       - ten: Văn khấn cổ truyền Việt Nam
         phu: NXB Văn hóa Thông tin
-        ghi: Sách được báo trích lại nhiều nhất. KHK chưa có bản in, câu theo sách này là theo các trang trích lại.
+        ghi: Sách được báo trích lại nhiều nhất. QMystic chưa có bản in, câu theo sách này là theo các trang trích lại.
         chung: [du-lieu/tri-thuc/van_khan/nguon.yaml, "Văn khấn cổ truyền Việt Nam"]
       - ten: Báo và đài
         phu: VOH, Pháp Luật TP.HCM, Sài Gòn Giải Phóng, VnExpress, VTC, VOV…
@@ -103,7 +103,7 @@ nhom:
   - key: doi_chieu
     ten: Công cụ đối chiếu
     glyph: 校
-    ghi: Chỉ dùng để so kết quả. KHK không chạy bằng các thư viện này.
+    ghi: Chỉ dùng để so kết quả. QMystic không chạy bằng các thư viện này.
     muc:
       - ten: lunar-python 1.4.9
         phu: Thư viện lịch của 6tail
@@ -128,7 +128,7 @@ nhom:
   - key: tham_khao
     ten: Mã nguồn đã xem
     glyph: 參
-    ghi: Chỉ xem để học phần hay. Phép tính của KHK vẫn lấy từ sách cổ.
+    ghi: Chỉ xem để học phần hay. Phép tính của QMystic vẫn lấy từ sách cổ.
     muc:
       - ten: Nhật Nguyệt
         phu: Âm lịch, Tử Vi, Bát Tự

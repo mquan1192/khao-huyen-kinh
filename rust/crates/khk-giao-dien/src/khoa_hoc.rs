@@ -16,6 +16,7 @@ pub use nang_gio::tam_phong_thuy;
 pub use phieu::SachPhieu;
 pub use thu_mu::{Cau, KetQuaCau, de, doan_mo_khop, ket_qua};
 
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man};
 
@@ -118,21 +119,24 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>, mo: &str, kq: Option<&str>) -> 
                         }
                     },
                 );
-                phan(h, 0, |h| nang_gio::dung(h, vao.du_lieu));
-                phan(h, 1, |h| phieu::dung(h, vao.du_lieu, vao.sach));
-                phan(h, 2, |h| nghien_cuu::dung(h, bc, vao.du_lieu));
-                phan(h, 3, |h| thu_mu::dung(h, bc, kq));
+                phan(h, 0, &giai_nghia::NANG_GIO, |h| nang_gio::dung(h, vao.du_lieu));
+                phan(h, 1, &giai_nghia::PHIEU_NHA, |h| phieu::dung(h, vao.du_lieu, vao.sach));
+                phan(h, 2, &giai_nghia::NGHIEN_CUU, |h| nghien_cuu::dung(h, bc, vao.du_lieu));
+                phan(h, 3, &giai_nghia::THU_MU, |h| thu_mu::dung(h, bc, kq));
             },
         );
     })
 }
 
-fn phan(h: &mut Html, i: usize, noi_dung: impl FnOnce(&mut Html)) {
+fn phan(h: &mut Html, i: usize, g: &giai_nghia::GiaiNghia, noi_dung: impl FnOnce(&mut Html)) {
     let (ma, ten) = TAB[i];
     h.the(
         "section",
         &[("class", "kh-phan"), ("data-bang", ma), ("aria-label", ten)],
-        noi_dung,
+        |h| {
+            giai_nghia::the(h, g);
+            noi_dung(h);
+        },
     );
 }
 

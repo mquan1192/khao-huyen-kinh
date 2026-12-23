@@ -12,6 +12,7 @@ use std::fmt::Write as _;
 
 use serde_json::Value;
 
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 use crate::ngay::{self, NgayDuong};
@@ -284,6 +285,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &TrangChu<'_>) {
                 );
             });
             cac_o(h, bc);
+            giai_nghia::the(h, &giai_nghia::TRANG_CHU);
             h.the_chu("h2", &[("class", "tc-h2")], "Trong ngày");
             h.the("div", &[("class", "wg-grid")], |h| {
                 tu_tru(h, &the["ganzhi"]);

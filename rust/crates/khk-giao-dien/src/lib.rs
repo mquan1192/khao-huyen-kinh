@@ -14,6 +14,7 @@
 pub mod chon_ngay;
 pub mod cong_cu;
 mod dung_chung;
+mod giai_nghia;
 pub mod hoi;
 pub mod hop_tuoi;
 pub mod html;
@@ -41,5 +42,6 @@ pub mod que;
 pub mod tam_thuc;
 pub mod van_khan;
 
+pub use dung_chung::bo_ma_may;
 pub use html::Html;
 pub use khung::{BoiCanh, Man, TaiSan};

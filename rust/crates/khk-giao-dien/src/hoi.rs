@@ -8,8 +8,8 @@
 use serde_json::Value;
 
 use crate::bieu_mau::{Kieu, MUI_GIO, MacDinh, Truong, bieu_mau, s};
+use crate::giai_nghia;
 use crate::html::Html;
-use crate::huong_dan::{LUC_HAO, LUC_NHAM, MAI_HOA, the_huong_dan};
 use crate::khung::{self, BoiCanh, Man};
 use crate::tu_dien::loi_thuong;
 
@@ -203,7 +203,7 @@ fn bang_luc_nham(h: &mut Html, bc: &BoiCanh<'_>) {
                         "section",
                         &[("class", "wg hq-bang"), ("data-bang", "luc-nham"), ("aria-label", "Lục Nhâm")],
                         |h| {
-                            the_huong_dan(h, LUC_NHAM, false);
+                            giai_nghia::the(h, &giai_nghia::LUC_NHAM);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],
@@ -224,6 +224,7 @@ fn bang_bam_nhanh(h: &mut Html, bc: &BoiCanh<'_>) {
             ("aria-label", "Bấm nhanh"),
         ],
         |h| {
+            giai_nghia::the(h, &giai_nghia::BAM_NHANH);
             h.the_chu(
                 "p",
                 &[("class", "mu hq-dan")],
@@ -273,7 +274,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                         "section",
                         &[("class", "wg hq-bang"), ("data-bang", "mai-hoa"), ("aria-label", "Mai Hoa")],
                         |h| {
-                            the_huong_dan(h, MAI_HOA, false);
+                            giai_nghia::the(h, &giai_nghia::MAI_HOA);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],
@@ -294,7 +295,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                         "section",
                         &[("class", "wg hq-bang"), ("data-bang", "luc-hao"), ("aria-label", "Lục Hào")],
                         |h| {
-                            the_huong_dan(h, LUC_HAO, false);
+                            giai_nghia::the(h, &giai_nghia::LUC_HAO);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],

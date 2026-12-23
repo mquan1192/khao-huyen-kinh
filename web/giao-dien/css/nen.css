@@ -198,6 +198,25 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
   :root[data-fs=s]{font-size:16.5px}:root[data-fs=m]{font-size:18.5px}:root[data-fs=l]{font-size:21px}
   .nt{min-height:44px;padding:0 16px}
 }
+/* thẻ "Hướng dẫn và giải nghĩa", trang nào cũng có (giai_nghia.rs) */
+.gn{padding:0}
+.gn>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 var(--pad);cursor:pointer;font-weight:600;font-size:.92rem}
+.gn summary::-webkit-details-marker{display:none}
+.gn>summary::after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border:solid var(--mu);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.gn[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.gn summary:focus-visible{outline:2.5px solid var(--focus);outline-offset:-2px;border-radius:14px}
+.gn-q{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:.8rem;color:var(--vi);box-shadow:inset 0 0 0 1.5px currentColor}
+.gn-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 36px;padding:6px var(--pad) 20px;font-size:.92rem;line-height:1.6}
+.gn-luoi h2{margin:0 0 6px;font-size:.86rem;font-weight:600;color:var(--mu);letter-spacing:0}
+.gn-luoi :is(p,ol,ul,dl,dd){margin:0}
+.gn-luoi :is(ol,ul){padding-left:1.25em;display:grid;gap:6px}
+.gn-luoi section:has(>dl){grid-column:1/-1}
+.gn-luoi dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 36px}
+.gn-luoi dt{font-weight:600}
+.gn-hoi>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:10px;font-weight:600}
+.gn-hoi>summary::before{content:"+";color:var(--vi)}
+.gn-hoi[open]>summary::before{content:"–"}
+.gn-hoi>p{padding-bottom:8px}
 /* chuyển trang có hướng (boot.js đặt data-vt, data-dir lúc rời trang và lúc mở trang mới): sang mục bên phải
    thì giọt kính và nội dung cùng trượt sang phải, sang trái thì ngược lại; cùng thời lượng, cùng đường cong.
    Đổi giao diện: vòng tròn lan từ chỗ chạm. Giảm chuyển động: đổi ngay. */

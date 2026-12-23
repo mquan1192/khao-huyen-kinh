@@ -270,3 +270,11 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - **Nghiên cứu**: thẻ theo môn, bốn biểu đồ. Nguồn ghi mức đã đọc trong `nghien_cuu.yaml`.
 - **Thử mù**: `POST /phan/thu-mu` ra đề, `POST /phan/thu-mu-cham` chấm. Máy chủ không giữ trạng thái: đề dựng lại từ ngày giờ sinh và số `hat`, đáp án không nằm trong HTML của đề. Bốn lời mồi lấy từ lá số của ngày sinh ngẫu nhiên. Cung hai chính tinh lấy sao đứng trước theo thứ tự sách, cung trống mượn cung đối diện; đây là quy ước của KHK. Điểm các lần làm lưu ở `localStorage` (`qm-thu-mu`).
 - Cuối bước 2 của trang Phong thủy có tấm "Đo được" (`data-o="do"`) cùng số liệu, chấm tím là hướng tốt theo cung chủ nhà. Chung cư tính theo cửa căn hộ thì không hiện tấm này, vì cửa thường mở vào hành lang.
+
+## 20. Hướng dẫn và giải nghĩa (23/12/2026)
+
+- Trang nào cũng có thẻ gập "Hướng dẫn và giải nghĩa"; trang nhiều công cụ thì mỗi công cụ một thẻ (24 thẻ). Nội dung ở `khk-giao-dien/src/giai_nghia.rs`, kiểu `.gn` trong `css/nen.css`.
+- Thẻ có các phần: Đây là gì, Cách dùng, Đọc kết quả, Từ hay gặp, Câu hỏi hay gặp. Hai phần cuối bỏ trống được.
+- Lời viết cho người chưa biết huyền học, câu ngắn, không hứa đoán đúng. Tính năng mới phải có thẻ; test `moi_trang_co_the_huong_dan` đếm thẻ ở từng trang.
+- Thẻ thay các mục "Cách dùng" cũ ở Lá số, Phong thủy, Về và các công cụ. Các thẻ "Cách đọc", "Đọc theo thứ tự nào" cạnh kết quả giữ nguyên.
+- Câu của phần tính có tên khóa và mã máy (`next_day`, `VN_AMLICH_UTC7_V1`…). Trang bỏ các mã đó bằng `dung_chung::bo_ma_may`; CLI và `/api/*` giữ nguyên.

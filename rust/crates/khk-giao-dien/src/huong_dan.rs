@@ -1,5 +1,5 @@
-//! Thẻ hướng dẫn của Hỏi một việc và Công cụ khác: "Cách dùng" trên biểu mẫu, "Cách đọc" và "Đọc theo
-//! thứ tự nào" cạnh kết quả, lời sách đi kèm. Nội dung giữ nguyên từ `huong-dan.js`.
+//! Thẻ hướng dẫn của Hỏi một việc và Công cụ khác: "Cách đọc" và "Đọc theo
+//! thứ tự nào" cạnh kết quả, lời sách đi kèm. Thẻ trên biểu mẫu nằm ở [`crate::giai_nghia`]. Nội dung giữ nguyên từ `huong-dan.js`.
 
 use crate::dung_chung::{ghi_chu_gian, ma_han};
 use crate::html::Html;
@@ -7,63 +7,6 @@ use crate::khung::chu_han;
 
 /// Thẻ hướng dẫn: tiêu đề và các bước.
 pub(crate) type Huong = (&'static str, &'static [&'static str]);
-
-pub(crate) const LUC_HAO: Huong = (
-    "Cách dùng",
-    &[
-        "Lục Hào là cách xem một việc bằng quẻ gieo: gieo sáu lần, mỗi lần được một vạch (hào), xếp từ dưới lên.",
-        "Gõ việc muốn xem. Ô Lúc gieo quẻ đã điền sẵn giờ hiện tại.",
-        "Ghi sáu số 6, 7, 8 hoặc 9 theo quy ước của cách gieo mình dùng, từ hào dưới cùng lên. Chưa gieo thì bấm Điền ví dụ để xem thử.",
-        "Dụng thần là hào đại diện cho việc hỏi. Theo sách: hỏi tiền là Thê Tài, hỏi công việc là Quan Quỷ, hỏi nhà cửa, giấy tờ là Phụ Mẫu. Chưa chắc thì để trống.",
-        "Trang an quẻ theo sách Tăng San Bốc Dịch, không nói việc thành hay hỏng.",
-    ],
-);
-
-pub(crate) const MAI_HOA: Huong = (
-    "Cách dùng",
-    &[
-        "Gõ việc muốn hỏi vào ô Việc muốn xem.",
-        "Ô Lúc khởi quẻ đã điền sẵn giờ hiện tại. Bấm Tính.",
-        "Trang lập quẻ và ghi Thể, Dụng theo sách. Trang không nói việc tốt hay xấu.",
-    ],
-);
-
-pub(crate) const LUC_NHAM: Huong = (
-    "Cách dùng",
-    &[
-        "Lục Nhâm xem một việc từ ngày giờ lúc hỏi. Không cần gieo xu hay chọn số.",
-        "Gõ việc muốn xem. Ô Lúc hỏi đã điền sẵn giờ hiện tại, bấm Tính.",
-        "Kết quả có bàn 12 cung và sáu bước đọc. Bước nào cũng kèm câu sách để đối chiếu.",
-        "Trang ghi lại điều sách nói về bàn này, không nói việc thành hay hỏng.",
-    ],
-);
-
-pub(crate) const TAM_THUC: Huong = (
-    "Cách dùng",
-    &[
-        "Tam Thức gồm ba phép cổ: Kỳ Môn Độn Giáp, Thái Ất, Thất Chính Tứ Dư. Đây là công cụ cho người đã quen.",
-        "Chọn một phép ở ô Thức. Kỳ Môn và Thất Chính cần thời điểm; Thái Ất chỉ cần năm.",
-        "Trang lập bàn theo sách và ghi nguồn, không đoán việc tốt xấu.",
-    ],
-);
-
-pub(crate) const LICH: Huong = (
-    "Cách dùng",
-    &[
-        "Trang này tra lịch theo tiết khí, phần nền của Bát Tự. Người mới nên dùng mục Lịch.",
-        "Ô Tra có ba việc: bốn trụ của một thời điểm, 24 tiết khí của một năm, và số ngày tới tiết để tính tuổi khởi vận 10 năm.",
-        "Gõ thời điểm hoặc năm tùy việc đã chọn, rồi bấm Tính.",
-    ],
-);
-
-pub(crate) const THE_CO_THU: Huong = (
-    "Cách dùng",
-    &[
-        "Chọn một sao của Tử Vi hoặc một tên của Bát Tự (thập thần, can ngày, tháng sinh).",
-        "Mỗi thẻ có câu nguyên văn chữ Hán, bản dịch và chỗ trích (sách, quyển, bài).",
-        "Bản dịch là bản máy dịch, chưa có người hiệu đính; luôn đọc kèm nguyên văn.",
-    ],
-);
 
 pub(crate) const MAI_HOA_KQ: Huong = (
     "Cách đọc quẻ",
@@ -112,9 +55,9 @@ pub(crate) const LUC_HAO_THU_TU: Huong = (
     &[
         "Đọc tên quẻ chủ và quẻ biến ở trên cùng.",
         "Tìm dòng có chữ Thế và dòng có chữ Ứng. Thế là mình, Ứng là người hoặc việc bên kia.",
-        "Tìm Dụng thần, dòng ứng với điều mình hỏi. Ví dụ hỏi tiền thì tìm dòng 妻財 (Thê Tài).",
+        "Tìm Dụng thần, dòng ứng với điều mình hỏi. Ví dụ hỏi tiền thì tìm dòng Thê Tài.",
         "Đọc ghi chú trong ngoặc vuông cuối dòng ấy. Ghi chú cho biết tháng và ngày gieo giúp hay cản dòng đó.",
-        "Dòng có dấu ○ hoặc ㄨ là vạch động. Phần sau mũi tên cho biết vạch ấy đổi thành gì.",
+        "Dòng ghi chữ Động là vạch động. Phần sau mũi tên cho biết vạch ấy đổi thành gì.",
         "Tên sáu thần ở đầu dòng (như Thanh Long) chỉ thêm sắc thái. Sách không dùng để quyết.",
     ],
 );

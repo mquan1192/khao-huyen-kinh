@@ -98,6 +98,29 @@ async fn gui(port: u16, dong: &str, them: &[(&str, &str)], than: &str) -> (u16, 
     .expect("luồng")
 }
 
+/// Trang nào cũng có thẻ "Hướng dẫn và giải nghĩa"; trang nhiều công cụ thì mỗi công cụ một thẻ.
+#[tokio::test(flavor = "multi_thread")]
+async fn moi_trang_co_the_huong_dan() {
+    let port = mo(&[]);
+    for d in TRANG {
+        let t = trang(port, d, &[]).await;
+        let so = match d {
+            "/hoi" | "/khoa-hoc" => 4,
+            "/cong-cu" => 5,
+            "/mong-diem" => 2,
+            _ => 1,
+        };
+        assert_eq!(t.matches("data-gn=\"").count(), so, "{d}");
+        for phan in ["Đây là gì", "Cách dùng", "Đọc kết quả"] {
+            assert_eq!(
+                t.matches(&format!("<h2>{phan}</h2>")).count(),
+                so,
+                "{d}: {phan}"
+            );
+        }
+    }
+}
+
 async fn trang(port: u16, duong_dan: &str, them: &[(&str, &str)]) -> String {
     let (ma, dau, than) = get(port, duong_dan, them).await;
     assert_eq!(ma, 200, "{duong_dan}");

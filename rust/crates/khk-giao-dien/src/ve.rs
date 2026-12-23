@@ -9,6 +9,7 @@ use std::sync::OnceLock;
 use serde_json::Value;
 
 use crate::bieu_mau::{mang, n, s};
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man};
 
@@ -52,15 +53,6 @@ const CACH_LAM: [(&str, &str, &str, &str); 5] = [
         "Không phán",
         "Chỉ lập bảng và giải nghĩa từng chữ. Không đoán tương lai.",
     ),
-];
-
-/// Cách dùng (từ thẻ "Cách dùng" của trang chủ cũ).
-const CACH_DUNG: [&str; 5] = [
-    "Mở Lá số, gõ ngày giờ sinh, rồi bấm nút Xem lá số.",
-    "Phía trên lá số có phần Cách đọc, và nút chỉ từng bước ngay trên lá số.",
-    "Chạm vào chữ có gạch chấm để xem nghĩa. Mọi thuật ngữ đều có trong Từ điển.",
-    "Chữ nhỏ quá thì mở nút tròn ở góc trên, chọn cỡ chữ Lớn.",
-    "Ngày sinh đã nhập chỉ được nhớ trên máy này.",
 ];
 
 fn ban(k: &str) -> &'static str {
@@ -456,14 +448,7 @@ pub fn noi_dung(h: &mut Html) {
                     });
                 }
             });
-            h.the("section", &[("class", "wg ve-dung"), ("aria-labelledby", "ve-cd")], |h| {
-                h.the_chu("h2", &[("id", "ve-cd"), ("class", "ve-h2")], "Cách dùng");
-                h.the("ol", &[], |h| {
-                    for b in CACH_DUNG {
-                        h.the_chu("li", &[], b);
-                    }
-                });
-            });
+            giai_nghia::the(h, &giai_nghia::VE);
             thu_tich(h, d);
             for g in mang(d, "nhom") {
                 nhom_khac(h, g);

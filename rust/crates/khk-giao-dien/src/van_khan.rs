@@ -8,6 +8,7 @@
 use serde_json::Value;
 
 use crate::dung_chung::{bo_ma_nguon, dung, mang, s, so};
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 use crate::tim_kiem::Dau;
@@ -53,6 +54,7 @@ fn mo_ta(h: &mut Html) {
             "Chọn lễ để xem bài khấn, sắm lễ và trình tự.",
         );
     });
+    giai_nghia::the(h, &giai_nghia::VAN_KHAN);
 }
 
 /// Trang danh sách lễ; `loi` là thông báo khi mở một lễ không được (mã lạ, ngày sai).
@@ -314,7 +316,7 @@ pub fn trang_bai(bc: &BoiCanh<'_>, b: &Value, phat: bool) -> String {
                         h.the_chu(
                             "button",
                             &[("type", "button"), ("class", "nut-phu"), ("data-md", "1")],
-                            "Tải file .md",
+                            "Tải tệp .md",
                         );
                         h.the_chu(
                             "button",

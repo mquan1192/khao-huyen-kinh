@@ -55,11 +55,11 @@ pub(super) fn dung(h: &mut Html, bc: &BoiCanh<'_>, kq: Option<&str>) {
     h.the("div", &[("class", "kh-tm")], |h| {
         h.the("div", &[("class", "kh-tm-t")], |h| {
             h.the("div", &[("class", "wg kh-h")], |h| {
-                h.the_chu("h2", &[], "Lá số của bạn có nhận ra bạn không?");
+                h.the_chu("h2", &[], "Lá số có nhận ra mình không?");
                 h.the("ol", &[("class", "kh-cach")], |h| {
                     for c in [
-                        "Nhập ngày giờ sinh. Trang lập lá số Tử Vi của bạn.",
-                        "Mỗi câu có 5 lời: 1 lời của lá số bạn, 4 lời của lá số người khác. Chọn lời giống bạn nhất.",
+                        "Nhập ngày giờ sinh. Trang lập lá số Tử Vi từ ngày giờ đó.",
+                        "Mỗi câu có 5 lời: 1 lời của lá số mình, 4 lời của lá số người khác. Chọn lời giống mình nhất.",
                         "Làm đủ 12 câu rồi chấm. Đoán mò trúng trung bình 2,4 câu.",
                     ] {
                         h.the_chu("li", &[], c);
@@ -229,14 +229,14 @@ pub fn ket_qua(cau: &[KetQuaCau<'_>]) -> String {
             &format!("Đoán mò cũng đúng từ {dung} câu trở lên trong {}% số lần làm.", so_vi(tu_tro_len(tong, dung))),
         );
         hinh(h, tong, dung);
-        h.the_chu("p", &[("class", "mu kh-nho")], "Cột: % số lần đoán mò đúng ngần ấy câu. Cột đậm là kết quả của bạn.");
+        h.the_chu("p", &[("class", "mu kh-nho")], "Cột: % số lần đoán mò đúng ngần ấy câu. Cột đậm là kết quả lần này.");
         h.the_chu(
             "p",
             &[],
             if dung >= DANG_KE {
                 "Cao hơn đoán mò thường gặp. Đáng để ý, nhưng một người thì vẫn có thể là may. Nhờ thêm người làm để biết chắc hơn."
             } else if dung <= 3 {
-                "Nằm trong mức đoán mò. Lần này lá số không nhận ra bạn rõ hơn lá số của người khác."
+                "Nằm trong mức đoán mò. Lần này lá số không nhận ra mình rõ hơn lá số của người khác."
             } else {
                 "Nhỉnh hơn trung bình nhưng đoán mò vẫn hay đạt. Chưa kết luận được gì."
             },

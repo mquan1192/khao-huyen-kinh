@@ -15,7 +15,7 @@ muc:
     ten: Gương bát quái
     han: 八卦鏡
     tuc: "Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường)."
-    sach: "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa có trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa."
+    sach: "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa."
     luu_y: "Tục dặn không treo trong nhà và không chĩa thẳng vào cửa nhà hàng xóm. Chung cư nên hỏi ban quản lý trước khi treo ra hành lang."
     khi: {the_dat: [duong_dam, dau_duong, mai_dam, tuong_dam]}
   - id: binh_phong

@@ -15,6 +15,7 @@ use crate::dung_chung::{
     TIEU_DE_THU, dung, khung_gio, mang, ngay_thang, o_trong_dau, s, so, so_ngay_thang, tach_iso,
     thu_so,
 };
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 use crate::tim_kiem::Dau;
@@ -75,6 +76,7 @@ fn mo_ta_trang(h: &mut Html) {
             "Âm lịch, can chi, tiết khí, giờ hoàng đạo từng ngày. Chạm một ngày để xem chi tiết.",
         );
     });
+    giai_nghia::the(h, &giai_nghia::LICH);
 }
 
 /// Nút chuyển bằng liên kết hoặc ô mờ khi hết khoảng năm.

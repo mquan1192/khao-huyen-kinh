@@ -33,7 +33,7 @@ muc:
     han: "門所宜開，路所宜行，房樓所宜高大，主人所宜居"
     dich: "Ở các phương sao tốt của mình thì nên mở cửa, đi lối, làm phần nhà cao lớn, và là chỗ người chủ nên ở."
     khi: {sao_xau: [o]}
-    nay: "Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần bố trí."
+    nay: "Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần Cửa, phòng, bếp."
   - id: bep_phuong_xau
     ten: Dời bếp sang phương xấu
     quyen: 677

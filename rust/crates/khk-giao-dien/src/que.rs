@@ -92,14 +92,14 @@ fn xuat_md(h: &mut Html, loai: &str, dau_vao: &str) {
                 h.the_chu(
                     "small",
                     &[("class", "mu")],
-                    "File Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub.",
+                    "Tệp Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub.",
                 );
             });
             h.the("div", &[("class", "xuat-nut")], |h| {
                 h.the_chu(
                     "button",
                     &[("type", "button"), ("class", "nut"), ("data-xuat-tai", "1")],
-                    "Tải file .md",
+                    "Tải tệp .md",
                 );
                 h.the_chu(
                     "button",
@@ -143,7 +143,7 @@ fn ban_chu(h: &mut Html, ban_chu: &str, mo: bool) {
     };
     h.the("details", tt, |h| {
         h.the_chu("summary", &[], "Bản chữ đầy đủ");
-        h.the_chu("pre", &[], ban_chu);
+        h.the_chu("pre", &[], &crate::dung_chung::bo_ma_may(ban_chu));
     });
 }
 

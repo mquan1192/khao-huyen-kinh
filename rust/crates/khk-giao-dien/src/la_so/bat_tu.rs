@@ -479,8 +479,13 @@ fn luu_nien(h: &mut Html, r: &Value) {
                 h.chu(&format!("{na}: "));
                 let tg = s(&ln["stem_ten_god"], "vi");
                 giai::chu(h, tg, tg);
-                h.chu(&format!(" · đại vận đang đi {} ", can_chi_vi(dang)));
-                han(h, dang, "");
+                if dang.is_ascii() {
+                    // Engine trả một mã khi tuổi còn nhỏ hơn tuổi khởi vận.
+                    h.chu(" · chưa vào đại vận đầu tiên");
+                } else {
+                    h.chu(&format!(" · đại vận đang đi {} ", can_chi_vi(dang)));
+                    han(h, dang, "");
+                }
             });
             let mut sat: Vec<Sat<'_>> = Vec::new();
             for x in ds(ln, "than_sat_hits") {

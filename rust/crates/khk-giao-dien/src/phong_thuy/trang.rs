@@ -11,6 +11,7 @@ use super::chung::{
     CUNG, cung_vi, doan_quet, ds, f, ghi_chu, goi_y, goi_y_quet, han, kl_trong, n, phuong, s, so1,
     thuat,
 };
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man};
 
@@ -57,15 +58,6 @@ const BUOC: [(&str, &str); 5] = [
         "Tổng hợp và cách sửa",
         "Điều sách nói hợp, điều sách nói kỵ, và cách sửa có trong sách.",
     ),
-];
-
-/// "Cách dùng" của bản cũ (`huong-dan.js`, mục `phong-thuy`).
-const CACH_DUNG: [&str; 5] = [
-    "Chọn lối vào: Đang chọn nhà để so 2 đến 3 căn, hoặc Nhà đang ở.",
-    "Chạm tên một bước để mở, điền từ bước 1 xuống bước 5. Dòng chữ nhỏ dưới tên bước cho biết đã điền gì.",
-    "Bước 2: đứng trong nhà, nhìn thẳng ra cửa chính, đo độ bằng la bàn rồi gõ vào ô. Độ sát ranh hai sơn thì đo lại vài chỗ.",
-    "Thẻ Kết luận ở trên cùng tóm tắt căn nhà. Bước 5 kể đủ từng điều; chạm một dòng để xem lời sách và cách sửa. Trang không cộng điểm.",
-    "Chạm chữ có gạch chấm để xem nghĩa. Lựa chọn chỉ lưu trên máy này.",
 ];
 
 /// Dựng cả trang; `ket_qua` là đoạn của `POST /phan/phong-thuy` (hoặc `-thuoc`) khi biểu mẫu gửi
@@ -218,17 +210,7 @@ fn bieu_mau(h: &mut Html, dm: &DanhMuc<'_>) {
             ("o", "Nhà đang ở", "một căn"),
         ],
     );
-    h.the("details", &[("class", "wg pt-dung")], |h| {
-        h.the("summary", &[], |h| {
-            khung::bieu_tuong(h, "i-ve");
-            h.chu("Cách dùng");
-        });
-        h.the("ol", &[], |h| {
-            for x in CACH_DUNG {
-                h.the_chu("li", &[], x);
-            }
-        });
-    });
+    giai_nghia::the(h, &giai_nghia::PHONG_THUY);
     h.the("div", &[("class", "pt-cols")], |h| {
         h.the(
             "aside",

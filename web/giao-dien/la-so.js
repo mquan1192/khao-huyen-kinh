@@ -150,7 +150,7 @@
     async function lay() {
       const k = String(ve.checked);
       if (luu && luuKhoa === k) return luu;
-      noi("Đang soạn file…");
+      noi("Đang soạn tệp…");
       const headers = { "Content-Type": "application/json", "Accept": "application/json" };
       const ma = window.QM.ma();
       if (ma) headers.Authorization = "Bearer " + ma;
@@ -160,7 +160,7 @@
           body: JSON.stringify({ kind: "la-so", input: JSON.parse(khung.dataset.xuat), mermaid: ve.checked }) });
         r = await res.json();
       } catch (e) { r = { ok: false, error: { message: "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." } }; }
-      if (!r || !r.ok) { noi((r && r.error && r.error.message) || "Chưa soạn được file."); return null; }
+      if (!r || !r.ok) { noi((r && r.error && r.error.message) || "Chưa soạn được tệp."); return null; }
       luu = r; luuKhoa = k;
       return r;
     }
@@ -178,7 +178,7 @@
       const r = await lay();
       if (!r) return;
       try { await navigator.clipboard.writeText(r.text); noi("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
-      catch (e) { noi("Máy không cho chép. Dùng nút Tải file."); }
+      catch (e) { noi("Máy không cho chép. Dùng nút Tải tệp."); }
     });
   }
 
