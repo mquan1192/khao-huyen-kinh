@@ -10,6 +10,7 @@ use std::sync::OnceLock;
 
 use serde_json::Value;
 
+use crate::giai_nghia;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 
@@ -257,6 +258,7 @@ pub fn noi_dung(h: &mut Html) {
                     "Gõ một chữ vào ô tìm, ví dụ Mệnh hoặc Tham Lang. Mỗi mục có lời giải thích ngắn; dòng nhỏ bên dưới là phần chi tiết và tên sách.",
                 );
             });
+            giai_nghia::the(h, &giai_nghia::TU_DIEN);
             h.the("div", &[("class", "lg td-tim"), ("role", "search")], |h| {
                 h.the("span", &[("class", "lg__lens"), ("aria-hidden", "true")], |_| {});
                 bieu_tuong(h, "i-tim");

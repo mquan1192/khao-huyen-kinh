@@ -13,38 +13,6 @@ pub(crate) struct The {
 /// Một câu sách: chữ Hán, nghĩa, chỗ trích.
 pub(crate) type Cau = (&'static str, &'static str, &'static str);
 
-pub(crate) const CACH_DUNG: The = The {
-    ma: "la-so",
-    tieu_de: "Cách dùng",
-    buoc: &[
-        "Chọn Dương lịch hoặc Âm lịch, theo ngày sinh mình biết.",
-        "Gõ ngày, tháng, năm và giờ sinh. Chọn Nam hoặc Nữ.",
-        "Bấm Xem lá số. Lá số hiện ngay bên dưới, kèm cách đọc.",
-    ],
-    hoi: &[
-        (
-            "Chọn Dương lịch hay Âm lịch?",
-            "Chọn đúng loại lịch của ngày sinh mình nhớ. Giấy khai sinh ghi ngày dương lịch.",
-        ),
-        (
-            "Không nhớ giờ sinh thì sao?",
-            "Lá số cần giờ sinh: mỗi giờ (2 tiếng) cho ra một lá số khác. Nên hỏi người nhà cho đúng giờ.",
-        ),
-        (
-            "Sinh từ 23 giờ tới trước 0 giờ?",
-            "Giờ Tý bắt đầu từ 23 giờ. Sách có hai cách tính ngày cho giờ này, nên trang sẽ hỏi chọn một cách.",
-        ),
-        (
-            "Tuổi trên lá số là tuổi gì?",
-            "Tuổi mụ: lấy năm đang xem trừ năm sinh âm lịch, rồi cộng thêm 1.",
-        ),
-        (
-            "Ngày sinh đã nhập có được lưu không?",
-            "Chỉ được nhớ trên máy này, để lần sau khỏi gõ lại.",
-        ),
-    ],
-};
-
 pub(crate) const TU_VI: The = The {
     ma: "tuvi",
     tieu_de: "Cách đọc lá số Tử Vi",

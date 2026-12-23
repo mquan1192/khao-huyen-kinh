@@ -4,6 +4,7 @@
 use serde_json::Value;
 
 use crate::bieu_mau::{kq_cho, s};
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, chu_han};
 
@@ -119,6 +120,7 @@ fn bang_mong(h: &mut Html, bc: &BoiCanh<'_>, muc: &[MucMong<'_>]) {
             ("aria-label", "Giải mộng"),
         ],
         |h| {
+            giai_nghia::the(h, &giai_nghia::GIAI_MONG);
             mo_bieu_mau(h, bc, "giai-mong", |h| {
                 h.the("label", &[("class", "bm-o")], |h| {
                     h.the_chu("span", &[("class", "bm-nhan")], "Mơ thấy gì");
@@ -180,6 +182,7 @@ fn bang_diem(h: &mut Html, bc: &BoiCanh<'_>, loai: &[Value]) {
             ("aria-label", "Điềm lạ"),
         ],
         |h| {
+            giai_nghia::the(h, &giai_nghia::DIEM_LA);
             mo_bieu_mau(h, bc, "diem-la", |h| {
                 h.the("label", &[("class", "bm-o")], |h| {
                     h.the_chu("span", &[("class", "bm-nhan")], "Xảy ra lúc nào");

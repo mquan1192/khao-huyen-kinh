@@ -1331,7 +1331,7 @@
     "ban": 1,
     "han": "妄增高，恣穿鑿，傷龍神，消己福",
     "dich": "Tùy tiện nâng cao, mặc sức đào khoét thì làm tổn long thần, hao phúc của chính mình. Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋).",
-    "nay": "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất."
+    "nay": "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở phần Quanh nhà, bước 3."
    },
    {
     "id": "duong_cat",
@@ -1643,7 +1643,7 @@
     "ban": 2,
     "han": "宅水溝東南流，五實",
     "dich": "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm.",
-    "nay": "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
+    "nay": "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần Cửa, phòng, bếp). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
    }
   ],
   "truyen_thuyet": {
@@ -1654,7 +1654,7 @@
      "ten": "Trấn yểm long mạch",
      "han": "鎮壓龍脈",
      "ke": "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La.",
-     "sach": "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc.",
+     "sach": "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở phần Cách sửa trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc.",
      "luu_y": "QMystic không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
     },
     {
@@ -1721,7 +1721,7 @@
       "o"
      ]
     },
-    "nay": "Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần bố trí."
+    "nay": "Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần Cửa, phòng, bếp."
    },
    {
     "id": "bep_phuong_xau",
@@ -3499,7 +3499,7 @@
    {
     "key": "bep",
     "ten": "Bếp",
-    "ghi": "Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần bố trí theo cung mệnh."
+    "ghi": "Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần Cửa, phòng, bếp."
    },
    {
     "key": "sinh_hoat",
@@ -4525,7 +4525,7 @@
     "sao": "破軍",
     "lbk": "病字臨門招疫疾，外門神鬼入中庭，若在中門逢此字，災須輕可免危聲",
     "slqj": "病門開者能招病，婢走奴亡家巳尽，急改向東及向西，庶幾可保妻兒命",
-    "nghia": "Sinh bệnh tật. lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."
+    "nghia": "Sinh bệnh tật. Lỗ Ban Kinh nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."
    },
    {
     "so": 3,
@@ -4547,7 +4547,7 @@
     "sao": "巨門",
     "lbk": "義字臨門孝順生，一字中字最為真，若在都門招三婦，廊門淫婦戀花聲",
     "slqj": "義門開者出孝義，又主門闌多喜氣，湏信狀元從此來，作事和諧五福備",
-    "nghia": "Con cháu hiếu thuận, nhiều việc vui. lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."
+    "nghia": "Con cháu hiếu thuận, nhiều việc vui. Lỗ Ban Kinh dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."
    },
    {
     "so": 5,
@@ -4558,7 +4558,7 @@
     "sao": "文曲",
     "lbk": "官字臨門自要詳，莫教安在大門場，須妨公事親州府，富貴中庭房自昌",
     "slqj": "官門開者喜加官，仕宦逢之乃喜歡，庶人莫用僧尼忌，犯著時時訟事関",
-    "nghia": "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong."
+    "nghia": "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; Lỗ Ban Kinh nói hợp cửa phòng trong."
    },
    {
     "so": 6,
@@ -4783,7 +4783,7 @@
    },
    {
     "chu_de": "Đổi ra cm",
-    "chon": "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng",
+    "chon": "Trang không tự đổi. Nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ đang dùng",
     "ly_do": "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Cách hiểu của trang): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
    },
    {
@@ -4864,7 +4864,7 @@
     "ten": "Gương bát quái",
     "han": "八卦鏡",
     "tuc": "Treo một gương tròn có viền tám quẻ phía trên khung cửa chính, mặt gương quay ra chỗ đâm vào nhà (đường, góc mái, đầu tường).",
-    "sach": "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa có trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa.",
+    "sach": "Dương Trạch Thập Thư không có gương bát quái. Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa trong sách). Gương đồng khắc tám quẻ có từ đời Đường, minh văn ghi 八卦壽像備，衛神永保命 (để hộ thân), không phải lời dặn treo trước cửa.",
     "luu_y": "Tục dặn không treo trong nhà và không chĩa thẳng vào cửa nhà hàng xóm. Chung cư nên hỏi ban quản lý trước khi treo ra hành lang.",
     "khi": {
      "the_dat": [

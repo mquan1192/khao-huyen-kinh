@@ -145,7 +145,7 @@ muc:
     ban: 1
     han: "妄增高，恣穿鑿，傷龍神，消己福"
     dich: "Tùy tiện nâng cao, mặc sức đào khoét thì làm tổn long thần, hao phúc của chính mình. Sách dặn xét kỹ thế đất rồi mới dựng nhà (乃架屋)."
-    nay: "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất."
+    nay: "Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở phần Quanh nhà, bước 3."
   - id: duong_cat
     nhom: dut_mach
     ten: Đường và mương cắt ngang mạch
@@ -364,7 +364,7 @@ muc:
     ban: 2
     han: "宅水溝東南流，五實"
     dich: "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm."
-    nay: "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
+    nay: "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần Cửa, phòng, bếp). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
 truyen_thuyet:
   nhan: Truyền thuyết, chưa có sách
   muc:
@@ -372,7 +372,7 @@ truyen_thuyet:
       ten: Trấn yểm long mạch
       han: 鎮壓龍脈
       ke: "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La."
-      sach: "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc."
+      sach: "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở phần Cách sửa trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc."
       luu_y: "QMystic không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
     - id: xay_thap_tran
       ten: Xây tháp để trấn

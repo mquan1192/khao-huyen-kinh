@@ -18,7 +18,7 @@ works:
     han: 子平真詮
     vi: Tử Bình Chân Thuyên
     mon: bat_tu
-    attribution: {text: "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản engine dùng", confidence: established}
+    attribution: {text: "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản dùng để tính", confidence: established}
     roadmap: GD1
     match: [子平真詮]
     editions: []

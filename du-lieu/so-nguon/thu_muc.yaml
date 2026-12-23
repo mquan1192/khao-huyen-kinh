@@ -40,7 +40,7 @@ works:
   - {han: "神寶經", vi: "Thần Bảo Kinh", mon: phong_thuy, soan: "Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, quyển 667", ws: "欽定古今圖書集成/博物彙編/藝術典/第667卷", wp: null}
   - {han: "葬經翼", vi: "Táng Kinh Dực", mon: phong_thuy, soan: "Minh Mậu Hy Ung (繆希雍); chép trong Cổ kim đồ thư tập thành, quyển 670", ws: "欽定古今圖書集成/博物彙編/藝術典/第670卷", wp: null}
   - {han: "水龍經", vi: "Thủy Long Kinh", mon: phong_thuy, soan: "Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, quyển 671–674", ws: "欽定古今圖書集成/博物彙編/藝術典/第671卷", wp: null}
-  - {han: "事林廣記", vi: "Sự Lâm Quảng Ký", mon: phong_thuy, soan: "Nam Tống Trần Nguyên Lượng (陳元靚); bản khắc đời Nguyên. Loại thư tổng hợp, KHK chỉ dùng mục thước cửa", ws: "事林廣記", wp: null}
+  - {han: "事林廣記", vi: "Sự Lâm Quảng Ký", mon: phong_thuy, soan: "Nam Tống Trần Nguyên Lượng (陳元靚); bản khắc đời Nguyên. Loại thư tổng hợp, QMystic chỉ dùng mục thước cửa", ws: "事林廣記", wp: null}
   - {han: "沈氏玄空學", vi: "Thẩm Thị Huyền Không Học", mon: phong_thuy, soan: "Thẩm Trúc Nhưng (沈竹礽), in 1925", ws: null, wp: null, url: "https://www.shicihui.com/book/shenshixuankongxue"}
   # ---------------- luc_hao ----------------
   - {han: "卜法詳考", vi: "Bốc Pháp Tường Khảo", mon: luc_hao, soan: "Thanh Hồ Hú (胡煦)", ws: "卜法詳考 (四庫全書本)", wp: null}

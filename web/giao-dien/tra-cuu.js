@@ -87,7 +87,7 @@
   async function laySoan(box) {
     const tb = $(".xuat-tb", box);
     const say = (t) => { tb.textContent = t; };
-    say("Đang soạn file…");
+    say("Đang soạn tệp…");
     const headers = { "Content-Type": "application/json", Accept: "application/json" };
     const ma = window.QM.ma();
     if (ma) headers.Authorization = "Bearer " + ma;
@@ -95,9 +95,9 @@
       const res = await fetch(document.documentElement.dataset.goc + "api/xuat-md", { method: "POST", headers, credentials: "same-origin",
         body: JSON.stringify({ kind: box.dataset.xuat, input: JSON.parse(box.dataset.dauVao), mermaid: $("[data-xuat-hinh]", box).checked }) });
       const r = await res.json();
-      if (!r.ok) { say((r.error && r.error.message) || "Chưa soạn được file."); return null; }
+      if (!r.ok) { say((r.error && r.error.message) || "Chưa soạn được tệp."); return null; }
       return { r, say };
-    } catch (x) { say("Chưa soạn được file."); return null; }
+    } catch (x) { say("Chưa soạn được tệp."); return null; }
   }
   document.addEventListener("click", async (e) => {
     const box = e.target.closest(".xuat");
@@ -116,7 +116,7 @@
       say(`Đã tải ${r.filename}`);
     } else {
       try { await navigator.clipboard.writeText(r.text); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
-      catch (x) { say("Máy không cho chép. Dùng nút Tải file."); }
+      catch (x) { say("Máy không cho chép. Dùng nút Tải tệp."); }
     }
   });
 

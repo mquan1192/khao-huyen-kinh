@@ -63,7 +63,7 @@ Bảng đặt sao {x} theo ngày sinh được dựng lại từ bản chép đi
 Bất đắc địa	Unfavorable	不得地
 Bậc sáng từ {n} (Miếu, sáng nhất) tới {n} (Hãm, tối nhất)	Brightness runs from {1} (Temple, brightest) to {2} (Fallen, dimmest)	明るさは{1}（廟、最も明るい）から{2}（陥、最も暗い）まで
 Bắt đầu từ ô {x}, ô có viền đậm	Start from the {1} palace, the one with the bold border	太枠の{1}宮から始めます
-Bỏ chọn nếu app đọc không vẽ được Mermaid	Clear this if your reader cannot draw Mermaid	閲覧アプリがMermaidを描けない場合は外してください
+Bỏ chọn nếu ứng dụng đọc chỉ hiện mã thay cho hình	Clear this if your reader cannot draw Mermaid	閲覧アプリがMermaidを描けない場合は外してください
 Bốn cột là năm, tháng, ngày, giờ sinh	The four columns are the year, month, day and hour of birth	四つの柱は生まれた年、月、日、時です
 Bốn ô chính có sao tốt thì định là quý; ba phương ít sao dữ chầu về mới là đẹp (Toàn Thư, quyển {n})	Good stars in the four main palaces mark high standing; it is best when few harsh stars face in from the three sides (Quan Shu, volume {1})	四正の宮に吉星があれば貴とし、三方から凶星が少なく会するのが美しい（『全書』巻{1}）
 Can hợp	Stem combination	干合
@@ -100,7 +100,7 @@ Dưới mỗi chữ Hán là hành của chữ: {x}, {x}, {x}, {x} hoặc {x}	Un
 Dưỡng	Nurture	養
 Dễ hiểu lầm ({n})	Easily misread ({1})	誤解しやすい点（{1}）
 Dị bản, không tính điểm	Variant reading, not scored	異説。点数には入れません
-File Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub	Markdown file (.md): opens in Obsidian, Typora, VS Code, GitHub	Markdownファイル（.md）：Obsidian、Typora、VS Code、GitHubで開けます
+Tệp Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub	Markdown file (.md): opens in Obsidian, Typora, VS Code, GitHub	Markdownファイル（.md）：Obsidian、Typora、VS Code、GitHubで開けます
 Ghi chú nguồn ({n})	Source notes ({1})	出典の注記（{1}）
 Giải thích từng ô	Each palace explained	宮ごとの説明
 Giờ sinh sát ranh giữa hai giờ, hoặc chưa chắc; nên xem thêm lá số của giờ kề bên và so sánh trước khi kết luận	The birth time is close to the boundary between two hours, or uncertain; also look at the chart of the neighboring hour and compare before concluding	生まれた時刻が二つの刻の境に近いか、確かではありません。隣の刻の命盤も見て、比べてから結論を出してください
@@ -178,8 +178,8 @@ Dương {x}	Yang {1}	陽{1}
 Âm {x}	Yin {1}	陰{1}
 Nên đọc ô này trước	Read this palace first	この宮を先に読みます
 Nói về bản thân lúc về sau	About yourself in later life	後半生の自分を表します
-Năm 1950 nằm ngoài phạm vi 1968..2100 của lịch VN_AMLICH_UTC7_V1; QMystic chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này	The year 1950 is outside the range 1968..2100 of the calendar VN_AMLICH_UTC7_V1; QMystic does not convert Vietnamese calendar dates outside it	1950年は暦VN_AMLICH_UTC7_V1の範囲1968..2100の外です。QMysticは範囲外の年のベトナム暦を換算していません
-Năm {n} nằm ngoài phạm vi {n}..{n} của lịch VN_AMLICH_UTC7_V1; QMystic chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này	The year {1} is outside the range {2}..{3} of the calendar VN_AMLICH_UTC7_V1; QMystic does not convert Vietnamese calendar dates outside it	{1}年は暦VN_AMLICH_UTC7_V1の範囲{2}..{3}の外です。QMysticは範囲外の年のベトナム暦を換算していません
+Năm 1950 nằm ngoài phạm vi 1968 đến 2100 của lịch {x}; QMystic chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này	The year 1950 is outside the range 1968–2100 of the {1} calendar; QMystic does not convert Vietnamese calendar dates outside it	1950年は{1}の暦の範囲1968–2100の外です。QMysticは範囲外の年のベトナム暦を換算していません
+Năm {n} nằm ngoài phạm vi {n} đến {n} của lịch {x}; QMystic chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này	The year {1} is outside the range {2}–{3} of the {4} calendar; QMystic does not convert Vietnamese calendar dates outside it	{1}年は{4}の暦の範囲{2}–{3}の外です。QMysticは範囲外の年のベトナム暦を換算していません
 Năm {n} {x}	Year {1} {2}	{1}年 {2}
 Năm can {x}: bản chép mạng của Toàn Thư ghi {x}, {x} (丙丁猪狗), thay cho {x}, {x} của bản khắc (丙丁猪鷄, cũng là bài {x} quý nhân phổ biến)	Year stem {1}: the online copy of Quan Shu has {2}, {3} (丙丁猪狗) in place of {4}, {5} in the woodblock edition (丙丁猪鷄, also the common verse on the {6} nobleman)	年干{1}：『全書』のネット写本は、木版本の{4}、{5}（丙丁猪鷄、広く知られる{6}貴人の歌も同じ）に代えて{2}、{3}（丙丁猪狗）とします
 Năm can {x} thì các sách chép tứ hóa khác nhau	For the year stem {1}, books differ on the four transformations	年干{1}の四化は書物によって異なります
@@ -314,7 +314,7 @@ Tên nhỏ trên mỗi cột (như {x}) cho biết chữ đó liên quan thế n
 Tên ấy cho biết chữ đó là gì với mình	That name tells what the character is to you	その名は、その字が自分にとって何かを示します
 Tìm Nhật chủ trước: chữ trên của cột Trụ ngày	Find the Day Master first: the upper character of the Day pillar	まず日主を探します。日柱の上の字です
 Tìm Nhật chủ trước: chữ trên của cột Trụ ngày, ở đây là {x} (hành {x})	Find the Day Master first: the upper character of the Day pillar, here {1} ({2} element)	まず日主を探します。日柱の上の字、ここでは{1}（五行は{2}）です
-Tải file .md	Download .md file	.mdファイルを保存
+Tải tệp .md	Download .md file	.mdファイルを保存
 Tứ hóa lưu niên	Annual four transformations	流年四化
 Tứ hóa năm sinh	Birth year four transformations	生年四化
 Tự hình	Self-punishment	自刑
@@ -373,7 +373,7 @@ theo tuần của trụ năm	by the decade of the Year pillar	年柱の旬によ
 tiểu hạn	minor limit	小限
 tiểu hạn {x}	minor limit {1}	小限 {1}
 ° dị bản	° variant	° 異説
-đại vận đang đi B E F O R E _ F I R S T _ D A Y U N	· current luck pillar: before the first one	· 現在の大運：最初の大運の前
+chưa vào đại vận đầu tiên	· before the first luck pillar	· 最初の大運の前
 đại vận đang đi {x}	· current luck pillar {1}	· 現在の大運 {1}
 Ô {x}	{1} palace	{1}宮
 Ô {x}, chạm để xem giải thích	{1} palace, tap to see the explanation	{1}宮、押すと説明が見られます
@@ -783,7 +783,7 @@ Du hồn	wandering soul	遊魂
 Bát thuần	pure hexagram	八純
 Các sách khác nhau, nên chỉ báo là hào động gặp ngày xung	The books differ, so this only reports a moving line that meets the day's clash	書物により説が異なるため、動爻が日の冲に会ったことだけを示します
 Có sách coi là tan, hết sức	Some books take it as scattered, with no strength	散って力が尽きたとする書物もあります
-Dòng có dấu ○ hoặc ㄨ là vạch động	A row marked ○ or ㄨ is a moving line	○かㄨの付いた行が動爻です
+Dòng ghi chữ Động là vạch động	A row marked ○ or ㄨ is a moving line	○かㄨの付いた行が動爻です
 Dấu hiệu trong quẻ	Signs in the hexagram	卦に見えるしるし
 không có trong quẻ	not in the hexagram	卦にない
 ẩn dưới hào {n}	hidden under line {1}	第{1}爻の下に伏す
@@ -791,7 +791,7 @@ không có trong quẻ	not in the hexagram	卦にない
 ở hào {n}	on line {1}	第{1}爻
 {x} và {x} cũng dùng; {x} cho là không nghiệm, chỉ dùng hào Thế	{1} and {2} use it too; {3} finds it does not hold and uses only the Self line	『{1}』と『{2}』も用います。『{3}』は当たらないとし、世爻だけを用います
 Dụng thần vượng thì lật lại nhưng vẫn xong việc	With a strong Useful God it reverses but still succeeds	用神が旺なら、覆っても事は成ります
-Dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại Gieo từ {n} tới {n}: tính sang ngày hôm sau (next_day) hay giữ ngày cũ (same_day)?	The input is not valid; check the fields and try again. Cast between {1} and {2}: count as the next day (next_day) or keep the same day (same_day)?	入力に誤りがあります。各欄を確かめてやり直してください。{1}から{2}に立てた卦は、翌日（next_day）とするか、当日（same_day）とするか
+Dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại Gieo từ {n} tới {n}: tính sang ngày hôm sau hay giữ ngày cũ?	The input is not valid; check the fields and try again. Cast between {1} and {2}: count as the next day or keep the same day?	入力に誤りがあります。各欄を確かめてやり直してください。{1}から{2}に立てた卦は、翌日とするか、当日とするか
 Ghi chú cho biết tháng và ngày gieo giúp hay cản dòng đó	The notes tell whether the month and day of casting help or hinder that line	注記は、占った月と日がその爻を助けるか妨げるかを示します
 Ghi chú nguồn, không phải lỗi	Source note, not an error	出典の注記で、誤りではありません
 chưa chọn dụng thần; muốn luận quẻ thì cần hỏi lại người gieo	no Useful God is chosen; to interpret the hexagram, ask the person who cast it	用神が未選択です。卦を論じるには、占う人に確かめる必要があります
@@ -855,7 +855,7 @@ Tìm dòng có chữ Thế và dòng có chữ Ứng	Find the row marked Self an
 {x} thử nhiều lần thấy hào có khí thì không tan, chỉ đôi khi hào hưu tù mới tan	{1} tested many times: a line with qi does not scatter; only sometimes does a weak line scatter	『{1}』は何度も試し、気のある爻は散らず、休囚の爻がまれに散るだけだとします
 Tốt xấu vẫn phải xem dụng thần	Good or bad still depends on the Useful God	吉凶はやはり用神で見ます
 Việc lật đi lật lại: thành rồi hỏng, đi rồi quay về	Things turn over and back: done then undone, gone then returned	事が何度も覆る：成っては壊れ、行っては戻る
-Ví dụ hỏi tiền thì tìm dòng 妻財 ({x})	For example, for money find the 妻財 row ({1})	例えば財を問うなら妻財の行（{1}）を探します
+Ví dụ hỏi tiền thì tìm dòng {x}	For example, for money find the 妻財 row ({1})	例えば財を問うなら妻財の行（{1}）を探します
 Vạch động màu đỏ	Moving lines are red	動爻は赤です
 Xung rồi hợp: tan rồi lại thành, trước nhạt sau đậm	Clash then combine: scattered then joined, cool first and warm later	冲のち合：散ってからまた成り、初めは薄く後に厚い
 lâm nguyệt kiến	holds the month command	月建に臨む
@@ -1399,7 +1399,7 @@ Bảng nạp giáp QMystic dùng do người chép Wikisource thêm vào đầu 
 ## Người ở	## Residents	## 住む人
 ## Thời vận	## Luck of the time	## 時運
 Tọa {x} hướng {x}	Sitting {1}, facing {2}	{1}坐{2}向
-### Cách sửa có trong sách	### Remedies found in the books	### 書物にある直し方
+### Cách sửa trong sách	### Remedies found in the books	### 書物にある直し方
 ### Ghi lại để biết	### Notes	### 控え
 ### Sách nói hợp	### What the books call good	### 書物が合うとすること
 ### Sách nói kỵ	### What the books say to avoid	### 書物が忌むこと
@@ -1465,8 +1465,7 @@ xanh lá	green	緑
 trắng, xám, bạc	white, gray, silver	白、灰、銀
 vàng, nâu	yellow, brown	黄、茶
 đỏ, hồng, tím	red, pink, purple	赤、桃、紫
-Cách sửa có trong sách	Remedies found in the books	書物にある直し方
-Cách sửa trong sách	Remedies in the books	書物の直し方
+Cách sửa trong sách	Remedies found in the books	書物にある直し方
 Câu về đất cao và nước là lời án của người soạn lại sách	The line on high ground and water is a comment by the book's later editor	高い土地と水についての句は、書物を編み直した人の按語です
 Có {n} điều sách nói hợp, {n} điều sách nói kỵ, {n} điều ghi lại	{1} points the books call good, {2} the books say to avoid, {3} notes	書物が合うとすること{1}、忌むこと{2}、控え{3}
 Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau	Some take the element from the life trigram, others from the Na Yin of the birth year; the two may give different colors	五行を命卦から取る所もあれば、生まれ年の納音から取る所もあり、色が異なることがあります
@@ -1629,7 +1628,7 @@ phương {x} là phương linh thần, sách nói hợp chỗ thấp, có nướ
 Vận là gì, đang ở vận nào	What a period is and which one we are in	運とは何か、今はどの運か
 Vận là gì	What a period is	運とは何か
 Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó	For an apartment, the bedroom door can be treated as the inner door of that part	集合住宅の住戸では、寝室の戸をその部分の内側の門とみなせます
-Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa có trong sách)	For a road or roof corner pointing at the house, the book uses an inscribed stone (see Remedies found in the books)	突き当たる道や屋根の角には、書物は文字を刻んだ石を用います（「書物にある直し方」を参照）
+Với đường đâm và góc mái chĩa vào, sách dùng đá có chữ (xem Cách sửa trong sách)	For a road or roof corner pointing at the house, the book uses an inscribed stone (see Remedies found in the books)	突き当たる道や屋根の角には、書物は文字を刻んだ石を用います（「書物にある直し方」を参照）
 Vợ chồng khác cung thì sách lấy cung người chồng	When husband and wife have different trigrams, the book uses the husband's	夫婦の命卦が異なるときは、書物は夫の宮を取ります
 Xem đủ kết quả	See the full result	結果をすべて見る
 Xét theo {x} của {x}	Follows {1} in {2}	『{2}』の{1}による
@@ -1697,7 +1696,7 @@ Chín ô là chín cung, xếp theo hướng: {x} ở trên, {x} ở dưới	The
 Chỉ gọi tên cách theo 煙波釣叟歌 (can trên can), không nói tốt xấu	Patterns are only named after 煙波釣叟歌 (stem over stem), without judging good or bad	格は『煙波釣叟歌』（干加干）によって名を示すだけで、吉凶は述べません
 Chỉ từng ô theo thứ tự	Point to each cell in order	欄を順に示す
 Chọn giờ thì kỳ và cửa gặp nhau là tốt nhất	When choosing an hour, it is best when a marvel and a gate meet	時を選ぶには奇と門が会うのが最もよい
-Cung theo sách (cung_sach) tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với cách chia đều mười hai thứ từ Đông chí (ci); sao sát ranh dưới 0,8° (near_boundary) thì các sách chép tròn độ có thể xếp sang cung bên cạnh	The palaces by the book (cung_sach) use degrees of the twenty-eight mansions as copied in 張果星宗, 星學大成, 星命總括 (from the Shou Shi Li table in 元史, volume 54). Their borders are fixed to stars, so today they differ by about 14° from the even division into twelve from the Winter Solstice (ci); stars within 0,8° of a border (near_boundary) may be put in the next palace by books that round degrees	書物による宮（cung_sach）は、張果星宗、星學大成、星命總括に写された二十八宿の度（もとは『元史』巻五十四の授時暦の表）で数えます。境が星に固定されているため、冬至から十二次を等分する方法（ci）とは今およそ14°ずれます。境から0,8°以内の星（near_boundary）は、度を丸める書物では隣の宮に入ることがあります
+Cung theo sách tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với cách chia đều mười hai thứ từ Đông chí; sao sát ranh dưới 0,8° thì các sách chép tròn độ có thể xếp sang cung bên cạnh	The palaces by the book use degrees of the twenty-eight mansions as copied in 張果星宗, 星學大成, 星命總括 (from the Shou Shi Li table in 元史, volume 54). Their borders are fixed to stars, so today they differ by about 14° from the even division into twelve from the Winter Solstice; stars within 0,8° of a border may be put in the next palace by books that round degrees	書物による宮（cung_sach）は、張果星宗、星學大成、星命總括に写された二十八宿の度（もとは『元史』巻五十四の授時暦の表）で数えます。境が星に固定されているため、冬至から十二次を等分する方法（ci）とは今およそ14°ずれます。境から0,8°以内の星（near_boundary）は、度を丸める書物では隣の宮に入ることがあります
 Cách tính Tham tướng 參將 (lấy Đại tướng 大將 nhân {n}, giữ hàng đơn vị) và cách đổi toán 算 {n}, {n}, {n} thành cung {n}, {n}, {n} là suy ra từ ví dụ trong sách; sách không viết thành công thức	The way to find Can Jiang 參將 (Da Jiang 大將 times {1}, keeping the units digit) and to turn the counts 算 {2}, {3}, {4} into palaces {5}, {6}, {7} is inferred from examples in the book, which gives no formula	参将の求め方（大将に{1}を掛けて一の位を取る）と、算{2}、{3}、{4}を宮{5}、{6}、{7}に替える方法は書物の例から推したもので、書物に公式はありません
 Cách đọc bàn {x}	How to read the {1} board	{1}盤の読み方
 Có cửa không có kỳ vẫn dùng được; có kỳ không có cửa thì nên chọn giờ khác ({x}, phàm lệ)	A gate without a marvel can still be used; with a marvel but no gate, choose another hour ({1}, general rules)	門があって奇がなくても使える。奇があって門がなければ別の時を選ぶ（『{1}』凡例）
@@ -1777,14 +1776,14 @@ Xem ô Trực phù ({x} {n}) và ô Trực sử ({x} {n}) trước	Look first at
 Xem ô Trực phù và ô Trực sử trước	Look at the Zhi Fu and Zhi Shi cells first	まず直符の欄と直使の欄を見ます
 Ô Trực phù là mình, vì Trực phù luôn đi tới can giờ	The Zhi Fu cell is you, because Zhi Fu always goes to the hour stem	直符は常に時干へ行くため、直符の欄が自分です
 Ô mình dùng đã tốt thì các ô khác cũng không được có vết xấu	Even when your own cell is good, the other cells must have no fault either	自分の用いる欄がよくても、ほかの欄に瑕があってはなりません
-Đây là một hệ tọa độ cụ thể do QMystic chọn (ghi ở mục frame), không phải '{x} truyền thống' nói chung; phần luận của {x} thì QMystic vẫn chưa mở	This is one particular coordinate system chosen by QMystic (see frame), not 'traditional {1}' in general; QMystic has not opened the interpretation part of {2}	QMysticが選んだ一つの具体的な座標系です（frameの項に記載）。「伝統的な{1}」一般ではなく、{2}の論断の部分はまだ公開していません
+Đây là một hệ tọa độ cụ thể do QMystic chọn, không phải '{x} truyền thống' nói chung; phần luận của {x} thì QMystic vẫn chưa mở	This is one particular coordinate system chosen by QMystic, not 'traditional {1}' in general; QMystic has not opened the interpretation part of {2}	QMysticが選んだ一つの具体的な座標系です。「伝統的な{1}」一般ではなく、{2}の論断の部分はまだ公開していません
 Đại cách (庚加癸)	Great pattern (庚加癸)	大格（庚加癸）
 Đằng Xà yêu kiểu (癸加丁)	Soaring Snake writhes (癸加丁)	騰蛇夭矯（癸加丁）
 Địa	Earth	地
 Đọc tên cách trong hai ô ấy (dòng chữ nhỏ cuối ô)	Read the pattern names in those two cells (small text at the foot)	その二つの欄の格の名を読みます（下の小さな字）
 月孛 (Nguyệt Bột) tính theo điểm Mặt Trăng xa Trái Đất nhất, lấy trung bình theo công thức Meeus; có thể lệch tới khoảng {n}° so với mô hình khác	月孛 (Yue Bei) is taken as the point where the Moon is farthest from Earth, averaged by the Meeus formula; it can differ by about {1}° from other models	月孛は月が地球から最も遠い点とし、Meeusの式の平均値を使います。ほかのモデルとおよそ{1}°ずれることがあります
 紫氣 (Tử Khí) chưa tính, vì chưa có điểm gốc kiểm chứng được	紫氣 (Zi Qi) is not computed, because there is no verifiable starting point	紫氣は、検証できる起点がないため計算していません
-羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; QMystic mặc định theo cách gọi Tống–Minh vì sách luận {x} dùng cách này; cách gọi đời Thanh (QING_SHIXIAN) đổi chỗ hai tên	羅睺/計都 (Luo Hou, Ji Du) are named in two opposite ways; QMystic follows the Song–Ming naming by default because the books on {1} use it; the Qing naming (QING_SHIXIAN) swaps the two	羅睺/計都には正反対の二つの呼び方があります。{1}の書物が用いるため、QMysticは宋明の呼び方を既定とします。清代の呼び方（QING_SHIXIAN）では二つの名が入れ替わります
+羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; QMystic mặc định theo cách gọi Tống–Minh vì sách luận {x} dùng cách này; cách gọi đời Thanh đổi chỗ hai tên	羅睺/計都 (Luo Hou, Ji Du) are named in two opposite ways; QMystic follows the Song–Ming naming by default because the books on {1} use it; the Qing naming swaps the two	羅睺/計都には正反対の二つの呼び方があります。{1}の書物が用いるため、QMysticは宋明の呼び方を既定とします。清代の呼び方では二つの名が入れ替わります
 Cách hiểu của trang): nếu thước thợ khoảng {n} cm thì thước Lỗ Ban khoảng {n} cm, mỗi cung khoảng {n} cm; nếu {n} cm thì khoảng {n} cm	(This site's reading): if the carpenter's ruler is about {1} cm, the Lu Ban ruler is about {2} cm and each palace about {3} cm; if {4} cm, about {5} cm	（当サイトの解釈）：曲尺がおよそ{1} cmなら魯班尺はおよそ{2} cm、一宮およそ{3} cm。{4} cmならおよそ{5} cm
 Cách hiểu của trang: sách nói về mộ.	This site's reading: the book speaks of graves.	当サイトの解釈：書物は墓について述べています。
 + Thêm vợ hoặc chồng	+ Add a spouse	+ 夫または妻を加える
@@ -1852,7 +1851,7 @@ Chỗ thừa thì cắt bớt, chỗ thiếu thì thêm vào cho vừa	Trim the 
 Chỗ trũng tụ khí không đào ra được, chỗ nhô kết khí không đắp nên được	A hollow that gathers qi cannot be dug, a rise that forms qi cannot be piled up	気の集まる窪みは掘って造れず、気の結ぶ高まりは盛って造れない
 Chỗ ở có gió lùa thì nên tránh thì tránh	If a living area has a draft, avoid it where you can	居所に隙間風があれば、避けられるなら避ける
 Chủ nhà thường không tự quyết được; nên biết để cân nhắc khi mua	An owner usually cannot decide this alone; it is worth knowing when buying	家の主だけでは決められないことが多く、買うときの判断材料として知っておくとよい事柄です
-Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào ({x} thiên {n}, đã có ở Cách sửa có trong sách)	In the books the word zhen (鎮) means only a mountain guarding a region (作鎮一方) or an inscribed stone set at a house hit by a road or roof ({1} chapter {2}, already in Remedies found in the books)	書物で「鎮」の字は、一帯を守る山（作鎮一方）か、道や屋根が突き当たる家に置く文字入りの石（『{1}』第{2}篇、「書物にある直し方」に記載）だけを指します
+Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào ({x} thiên {n}, đã có ở phần Cách sửa trong sách)	In the books the word zhen (鎮) means only a mountain guarding a region (作鎮一方) or an inscribed stone set at a house hit by a road or roof ({1} chapter {2}, already in Remedies found in the books)	書物で「鎮」の字は、一帯を守る山（作鎮一方）か、道や屋根が突き当たる家に置く文字入りの石（『{1}』第{2}篇、「書物にある直し方」に記載）だけを指します
 Con cháu hiếu thuận, nhiều việc vui	Children are dutiful, many happy events	子孫は孝順で、喜び事が多い
 Cung mệnh người chủ	Life trigram of the owner	主の命卦
 Cuối mạch không có nước tụ thì đào ao	If no water gathers at the end of the vein, dig a pond	脈の終わりに水が集まらなければ池を掘る
@@ -1910,7 +1909,7 @@ Dòng nước uốn khúc chảy về phía nhà	A winding stream comes toward t
 Dùng công đào bỏ phần chĩa thẳng cho thành thế cong	Use labor to dig away the part that points straight and make it curve	まっすぐ指す部分を掘り取り、曲がった形にします
 {x} cũng dặn không đào ao mới trước cửa	{1} also says not to dig a new pond before the door	『{1}』も門の前に新しい池を掘るなと説く
 {x} không ghi độ dài	{1} gives no length	『{1}』は長さを記していません
-{x} thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí)	{1} only gives drainage directions by each person's life trigram (see the layout part)	『{1}』は各人の命卦による排水の方位だけを示します（配置の部分を参照）
+{x} thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần Cửa, phòng, bếp)	{1} only gives drainage directions by each person's life trigram (see the layout part)	『{1}』は各人の命卦による排水の方位だけを示します（配置の部分を参照）
 Ghi chú và chỗ còn suy luận	Notes and what is still inferred	注記と推論の残る所
 Ghi lại để biết, không phải lời sách	Recorded for information; these are not the books' words	参考として記したもので、書物の言葉ではありません
 Giếng không được đặt ngay trước cửa lớn, chủ việc kiện tụng	A well must not be right in front of the main door; it means lawsuits	井戸を大門のすぐ前に置いてはならない。訴訟を主る
@@ -1926,7 +1925,7 @@ Hai cửa đối thẳng mặt nhau	Two doors face each other directly	二つの
 Hai lớp nhà chỉ có chái ở một bên	Two house blocks with a wing on one side only	二棟の家で片側だけに脇棟がある
 Hai mặt thước	The two sides of the ruler	尺の両面
 Hai sách cùng một ý	Two books agree	二書が同じ趣旨です
-Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong	Two books tell common people not to use it at the main door, since it draws official trouble and lawsuits; the Lu Ban Jing says it suits inner room doors	二書は、官事や訴訟に関わりやすいので庶民の家の大門には使うなと説く。『魯班経』は内側の部屋の戸に合うとする
+Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; Lỗ Ban Kinh nói hợp cửa phòng trong	Two books tell common people not to use it at the main door, since it draws official trouble and lawsuits; the Lu Ban Jing says it suits inner room doors	二書は、官事や訴訟に関わりやすいので庶民の家の大門には使うなと説く。『魯班経』は内側の部屋の戸に合うとする
 Hai sách nói khác nhau; QMystic ghi cả hai, không chọn	The two books differ; QMystic records both and does not choose	二書の説が異なります。QMysticは両方を記し、選びません
 Hai tên cùng chỉ một cung tốt	Both names mean the same good palace	二つの名は同じ吉の宮を指します
 {x} của nhà	{1} of the house	家の{1}
@@ -1944,7 +1943,8 @@ Khai mở long mạch	Opening the dragon vein	龍脈を開く
 Khai ruộng đào ao, mối kiến đục khoét, rễ cây ăn lan, mưa gió sấm sét làm bờ sụp thì mạch đứt	Clearing fields, digging ponds, termites, spreading roots, and rain, wind and thunder that collapse banks all cut the vein	田を開き池を掘ること、白蟻の穴、木の根の広がり、風雨や雷による崩れで脈は断たれる
 Khai ruộng, đào ao làm lở bờ	Clearing fields and digging ponds collapses the banks	田を開き池を掘って土手を崩す
 Khác với ao mới đào ngay trước cửa mà {x} xếp vào kỵ: ở đây là chỗ nước hai bên vốn đã chảy về mà chưa có nơi tụ	This differs from a new pond right before the door, which {1} says to avoid: here water from both sides already flows in but has nowhere to gather	『{1}』が忌むとする門前の新しい池とは異なります。ここは両側の水がもともと流れて来るのに集まる所がない場合です
-Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng	No automatic conversion; enter the size in carpenter's units, or in cm with the length of the ruler you use	自動では換算しません。曲尺の寸法で入力するか、cmと自分の曲尺の長さを入力します
+Trang không tự đổi	No automatic conversion	自動では換算しません
+Nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ đang dùng	Enter the size in carpenter's units, or in cm with the length of the ruler in use	曲尺の寸法で入力するか、cmと使う曲尺の長さを入力します
 Không đắp đất lạ lên phía mạch tới	Do not pile foreign earth on the side the vein comes from	脈の来る側によその土を盛らない
 Không ở chùa miếu; không ở gần đền miếu, lò nung, lò rèn, công đường	Do not live in a temple or shrine, nor near a shrine, kiln, forge or government office	寺や廟に住まない。廟、窯、鍛冶場、役所の近くに住まない
 Không ở chỗ bị đường đâm thẳng vào	Do not live where a road runs straight in	道がまっすぐ突き当たる所に住まない
@@ -2139,7 +2139,7 @@ Sách không đo đạc cụ thể nên chỉ xem cho biết	The book gives no m
 Sách kết: tìm đất phải lấy việc tích đức làm gốc	The book concludes: in seeking land, virtue is the root	書物の結び：地を求めるには徳を積むことを本とする
 Sách kể như một lời răn, không phải lời dặn làm theo	The book tells it as a warning, not as advice to follow	書物は戒めとして語り、行えとは説いていません
 Sách kể đây là những cách thế đất đổi theo năm tháng	The book tells these as ways the land form changes over the years	書物はこれらを年月とともに地形が変わる例として述べます
-Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần bố trí theo cung mệnh	The book says the stove belongs only in the owner's bad directions (火唵說); see also the layout by life trigram	書物はかまどを主の凶方にだけ置くよう説きます（火唵說）。命卦による配置も参照してください
+Sách nói bếp chỉ nên đặt ở phương xấu của người chủ (火唵說), xem thêm phần Cửa, phòng, bếp	The book says the stove belongs only in the owner's bad directions (火唵說); see also the layout by life trigram	書物はかまどを主の凶方にだけ置くよう説きます（火唵說）。命卦による配置も参照してください
 Sách nói dù có nhánh nước chen vào cũng chỉ giống mà không phải	The book says that even if a branch of water comes in it only resembles the form and is not it	水の枝が入っても似ているだけで、それではないと書物は述べる
 Sách nói dễ cãi vã	The book says quarrels come easily	口論が起きやすいと書物は述べる
 Sách nói khí không tụ, phát một lúc rồi lui	The book says the qi does not gather; it flares for a time and fades	気が集まらず、一時栄えて退くと書物は述べる
@@ -2218,7 +2218,7 @@ Trước cửa không để góc mái nhà người khác chĩa vào như mũi t
 Trước cửa kỵ có hai ao, sách ví như chữ 哭 (khóc)	Two ponds before the door are to be avoided; the book likens them to the character 哭 (weeping)	門の前の二つの池は忌む。書物は哭の字に例える
 Trước cửa sau nhà vuông tròn thì rất tốt	Square and rounded land before the door and behind the house is very good	門の前と家の裏が四角く丸く整えば大吉
 Trước hẹp sau rộng thì ở yên ổn	Narrow in front and wide behind: a peaceful home	前が狭く後ろが広ければ安らかに住める
-Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở bước Thế đất	Before adding a floor or digging a basement, pond or well, look again at the land around the house in the Land form step	階を足す、地下室や池や井戸を掘る前に、「地形」の手順で家の周りを見直してください
+Trước khi nâng tầng, đào hầm, đào ao, khoan giếng: xem lại thế đất quanh nhà ở phần Quanh nhà, bước {n}	Before adding a floor or digging a basement, pond or well, look again at the land around the house in step {1}, Around the house	階を足す、地下室や池や井戸を掘る前に、手順{1}「家の周り」で家の周りを見直してください
 Trước mặt có dòng nước thẳng như vậy thì hoặc có ao hồ hứng lấy, hoặc có gò ngang che lại, mới tạm tránh được họa	If straight water comes like that, harm can be avoided for now only if a pond catches it or a mound lies across	前にそのようなまっすぐな水があるときは、池や湖が受けるか、横たわる丘が遮って、はじめて禍をひとまず免れる
 Trước mặt nếu nước hơi cong ngược ra thì cũng chưa hại: có thể dùng sức người sửa cho tròn, hoặc ở hai bên sân mở hai nhánh nước dẫn vào thành vũng trong, thì không còn thấy chỗ cong ngược nữa	If the water in front curves slightly outward it does no harm yet: round it by labor, or open two branches at the sides of the yard into an inner pool, and the wrong curve is no longer seen	前の水が少し外へ反るだけならまだ害はない。人の手で丸く直すか、庭の両脇に二筋の水を開いて内の溜まりへ引けば、反りは見えなくなる
 Trước nhà có chỗ nước tụ lại (ao, vũng sông, hồ)	Water gathers before the house (pond, river pool, lake)	家の前に水の集まる所がある（池、川の淀み、湖）
@@ -2271,8 +2271,8 @@ Xét theo {x}	Follows {1}	{1}による
 Xưa nay chưa nói rõ phép sửa long; sửa trúng thì sớm chiều thấy linh	How to correct the dragon has never been explained; done right, it works between dawn and dusk	龍を直す法は昔から明らかに説かれていない。正しく直せば朝夕のうちに験が見える
 chưa đo	not measured	未測定
 của sách {x}	of the book {1}	書物『{1}』の
-lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang	The Lu Ban Jing says this character suits the kitchen door, not the outer gate or corridor door	『魯班経』はこの字が台所の戸に合い、外の門や廊下の戸に合わないとする
-lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)	The Lu Ban Jing says that for a privy door this character does no harm (廁上無疑是好親)	『魯班経』は厠の戸がこの字に当たっても差し支えないとする（廁上無疑是好親）
+Lỗ Ban Kinh dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang	The Lu Ban Jing says this character suits the kitchen door, not the outer gate or corridor door	『魯班経』はこの字が台所の戸に合い、外の門や廊下の戸に合わないとする
+Lỗ Ban Kinh nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)	The Lu Ban Jing says that for a privy door this character does no harm (廁上無疑是好親)	『魯班経』は厠の戸がこの字に当たっても差し支えないとする（廁上無疑是好親）
 một căn	one house	一軒
 so được {n} đến {n} căn	compares {1} to {2} houses	{1}〜{2}軒を比べられます
 sách nói về mộ phần, chỉ lấy nguyên lý	the book speaks of graves, only the principle is taken	書物は墓について述べ、原理だけを取ります
@@ -2412,7 +2412,7 @@ Chưa đặt được các sao sau	These stars could not be placed	次の星は�
 Cách đọc lá số, từng bước	How to read the chart, step by step	命盤の読み方、順を追って
 {x} đủ bộ	{1} complete	{1}がそろう
 Dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại	The input is not right. Check the fields and try again	入力が正しくありません。各欄を確認して、もう一度お試しください
-Dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại Giờ từ {n} tới {n}: tính sang ngày hôm sau (next_day) hay giữ ngày cũ (same_day)?	The input is not right. Check the fields and try again. Hours from {1} to {2}: count as the next day (next_day) or keep the same day (same_day)?	入力が正しくありません。各欄を確認してください。{1}から{2}は翌日とするか（next_day）、当日とするか（same_day）を選んでください
+Dữ liệu nhập chưa đúng, kiểm lại các ô rồi thử lại Giờ từ {n} tới {n}: tính sang ngày hôm sau hay giữ ngày cũ?	The input is not right. Check the fields and try again. Hours from {1} to {2}: count as the next day or keep the same day?	入力が正しくありません。各欄を確認してください。{1}から{2}は翌日とするか、当日とするかを選んでください
 Ngày âm lịch do người xem tự nhập, nằm ngoài khoảng lịch QMystic kiểm được; QMystic không tự đối chiếu được ngày này	The lunar date was entered by hand and lies outside the range QMystic can verify; QMystic cannot check it	旧暦の日付は手入力で、QMysticが確かめられる範囲の外にあります。QMysticではこの日付を照合できません
 Năm xem can Canh: các sách chép tứ hóa khác nhau; tứ hóa lưu niên ở đây dùng bảng Toàn Thư; có ba cách hay gặp: (1) Âm Khoa, Đồng Kỵ (bản chép mạng của Toàn Thư, QMystic đang dùng); (2) Đồng Khoa, Tướng Kỵ (bản khắc của Toàn Thư, cả bài ca lẫn lá số mẫu); (3) Đồng Khoa, Âm Kỵ (sách Việt); phái Trung Châu còn dùng Phủ Khoa, Đồng Kỵ	The year viewed has stem Geng: books differ on the four transformations; the Quan Shu table is used here; there are three common versions: (1) Yin Ke, Tong Ji (the online copy of Quan Shu, used by QMystic); (2) Tong Ke, Xiang Ji (the woodblock edition of Quan Shu, both the verse and the sample charts); (3) Tong Ke, Yin Ji (Vietnamese books); the Zhongzhou school also uses Fu Ke, Tong Ji	見ている年の天干は庚です。四化は書物により異なり、ここでは『全書』の表を用います。よく見る説は三つあります。(1) 太陰化科・天同化忌（『全書』のネット写本、QMysticが採用）、(2) 天同化科・天相化忌（『全書』の木版本、歌と例の命盤とも）、(3) 天同化科・太陰化忌（ベトナムの書）。中州派は天府化科・天同化忌も用います
 Năm xem can Nhâm: các sách chép tứ hóa khác nhau; tứ hóa lưu niên ở đây dùng bảng Toàn Thư; bản khác chép: Tả Phù Khoa thay cho Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)	The year viewed has stem Ren: books differ on the four transformations; the Quan Shu table is used here. Other versions: Zuo Fu Ke instead of Tian Fu Ke (iztro, Nhat Nguyet, most Vietnamese software)	見ている年の天干は壬です。四化は書物により異なり、ここでは『全書』の表を用います。ほかの版：天府化科の代わりに左輔化科（iztro、日月、ベトナムの多くのソフト）
@@ -2751,7 +2751,7 @@ Nhà lưng nam mặt bắc, cửa ở phương {x} (sơn {x}) là tốt	Back sou
 Nhà lưng tây mặt đông, cửa ở phương {x} (sơn {x}) cũng tốt	Back west and front east, a door in the {1} (mountain {2}) is also good	西を背に東に面する家は{1}（{2}山）の戸口も良い
 Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên {n})	Toilets and storerooms are also placed in bad directions, following the sentence 凶星宜碾磨豬圈之類 (chapter {1})	便所や物置も、凶星宜碾磨豬圈之類の句（第{1}篇）により凶方に置きます
 Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà	House at a T-junction with a road running at it: place planters or a stone edge, or offset the door so the path does not lead straight in	三叉路で道が突き当たる家：植木鉢や石の縁を置くか、戸口をずらして道がまっすぐ家に入らないようにする
-Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần bố trí	The owner's bedroom goes in that person's good-star direction; spouses of different groups follow the room division in the layout section	主人の寝室はその人の吉星の方位に置きます。夫婦の組が違うときは、配置の部の間取りの分け方に従います
+Phòng ngủ của người chủ đặt ở phương sao tốt của người đó; vợ chồng khác nhóm thì theo cách chia gian ở phần Cửa, phòng, bếp	The owner's bedroom goes in that person's good-star direction; spouses of different groups follow the room division in the layout section	主人の寝室はその人の吉星の方位に置きます。夫婦の組が違うときは、配置の部の間取りの分け方に従います
 Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào	The book does not say where to place the stone; it is read as the side being pointed at	書物は石を置く場所を述べていません。向かってこられる側と解します
 Sách nói ao sau nhà (trước có ao, sau có ao)	The book speaks of a pond behind the house (pond in front, pond behind)	書物は家の後ろの池（前にも後ろにも池）について述べます
 Sách đặt đá ở chỗ đường đâm tới	The book places the stone where the road runs at the house	書物は道が突き当たる所に石を置きます
@@ -3528,9 +3528,9 @@ Ngày âm lịch này không tồn tại (hoặc năm đó không có tháng nhu
 Anh/chị kiểm tra lại giúp em	Please check it again	もう一度ご確認ください
 Anh/chị có ngày dương lịch của ngày sinh không	Do you have the solar calendar date of birth	生年月日の新暦の日付は分かりますか
 Thất Chính chỉ có bảng {n}–{n} (bỏ ngày đầu/cuối)	The Seven Governors table covers only {1}–{2} (without the first and last day)	七政の表は{1}–{2}年のみです（最初と最後の日を除く）
-năm {n} nằm ngoài phạm vi {n}..{n} của lịch {x}	year {1} is outside the range {2}–{3} of the {4} calendar	{1}年は{4}の暦の範囲{2}～{3}の外です
+năm {n} nằm ngoài phạm vi {n} đến {n} của lịch {x}	year {1} is outside the range {2}–{3} of the {4} calendar	{1}年は{4}の暦の範囲{2}～{3}の外です
 năm xem phải từ {n} đến {n}	the year viewed must be from {1} to {2}	見る年は{1}から{2}までです
-giờ từ {n} tới {n}: cần chọn tính sang hôm sau (next_day) hoặc giữ ngày cũ (same_day)	between {1} and {2}: choose to count it as the next day (next_day) or keep the same day (same_day)	{1}から{2}の間は、翌日として数える（next_day）か、当日のままにする（same_day）かを選んでください
+giờ từ {n} tới {n}: cần chọn tính sang hôm sau hoặc giữ ngày cũ	between {1} and {2}: choose to count it as the next day or keep the same day	{1}から{2}の間は、翌日として数えるか、当日のままにするかを選んでください
 sinh trước {n}: múi giờ Việt Nam từng khác UTC{n}, cần khai rõ	born before {1}: the time zone of Vietnam was once different from UTC{2}, so it must be stated	{1}より前の生まれ：ベトナムの時間帯はUTC{2}と異なっていたため、明記が必要です
 sinh sau {n} giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng	a birth after {1}:00 counted as the next day needs one more day, and this year is outside the verified calendar range	{1}時以降の生まれを翌日と数えるには日を加える必要がありますが、この年は検証済みの暦の範囲外です
 năm xem (query_year) trước năm sinh	the year viewed is before the year of birth	見る年が生まれた年より前です
@@ -3651,7 +3651,7 @@ Nhìn trần, góc tường, sau tủ, chân tường nhà tắm	Look at ceiling
 Nhà ẩm mốc đi cùng mức tăng 30–50% các vấn đề hô hấp và hen	Damp, mouldy homes go with 30–50% more respiratory problems and asthma	湿気とカビのある家では、呼吸器の不調とぜんそくが30～50%多くなります
 Khói bếp có đường ra ngoài	Kitchen fumes have a way out	台所の煙が外へ抜ける
 Mở máy hút, xem ống có dẫn ra ngoài trời không	Turn on the hood and check that the duct leads outdoors	換気扇を回し、ダクトが屋外に出ているか確かめます
-Trẻ ở nhà nấu gas có tỉ số odds mắc hen 1,32	Children in homes that cook with gas have an odds ratio of 1.32 for asthma	ガスで調理する家の子どもは、ぜんそくのオッズ比が1.32です
+Trẻ ở nhà nấu gas mắc hen nhiều hơn trẻ nhà khác, tỉ số chênh (OR) 1,32	Children in homes that cook with gas have an odds ratio of 1.32 for asthma	ガスで調理する家の子どもは、ぜんそくのオッズ比が1.32です
 Gió đi xuyên qua nhà	Air flows through the home	風が家を通り抜ける
 Mở cửa hai phía đối nhau, giơ tờ giấy mỏng xem có bay không	Open windows on opposite sides and hold up a thin sheet of paper: does it move?	向かい合う窓を開け、薄い紙が揺れるか見ます
 22 nhà phố ở TP.HCM được đo: gió trong nhà chỉ 0,1–0,2 m/s, thấp hơn mức dễ chịu	In 22 row houses measured in Ho Chi Minh City, indoor air moved at only 0.1–0.2 m/s, below the comfortable level	ホーチミン市の町家22軒の測定では、室内の風は毎秒0.1～0.2mで、快適な水準を下回りました

@@ -1753,7 +1753,7 @@ fn buoc5(h: &mut Html, kq: &KetQua<'_>) {
         h.the_chu(
             "button",
             &[("type", "button"), ("class", "pt-nut"), ("data-pt", "md")],
-            "Tải file .md",
+            "Tải tệp .md",
         );
         h.the_chu(
             "button",

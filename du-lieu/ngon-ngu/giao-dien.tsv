@@ -609,7 +609,7 @@ Tứ trụ của một thời điểm	Four Pillars of a time	ある時刻の四�
 cho {n} tiết khí	for the {1} solar terms	{1}節気用
 cho tứ trụ, khởi đại vận	for the Four Pillars and the first luck pillar	四柱、大運の起点用
 chữ Hán là khóa tra trong sổ thẻ	the Chinese character is the key in the card file	漢字はカードの検索キー
-Ô Tra có ba việc: bốn trụ của một thời điểm, {n} tiết khí của một năm, và số ngày tới tiết để tính tuổi khởi vận {n} năm	The Look up box has three tasks: the four pillars of a time, the {1} solar terms of a year, and the days to a solar term to find the age when the {2}-year luck starts	「調べる」の欄には三つあります：ある時刻の四柱、一年の{1}節気、{2}年運の起点の年齢を出すための節気までの日数
+Ô Tra có ba việc: tứ trụ của một thời điểm, {n} tiết khí của một năm, và số ngày tới tiết để tính tuổi khởi vận {n} năm	The Look up box has three tasks: the four pillars of a time, the {1} solar terms of a year, and the days to a solar term to find the age when the {2}-year luck starts	「調べる」の欄には三つあります：ある時刻の四柱、一年の{1}節気、{2}年運の起点の年齢を出すための節気までの日数
 Đây là công cụ cho người đã quen	This is a tool for experienced users	慣れた人向けのツールです
 Bấm vào điều vừa gặp	Tap what just happened	起きた事を押す
 Bắt giam, hình phạt, nhà ngục	Arrest, punishment, prison	逮捕、刑罰、牢獄
@@ -939,7 +939,7 @@ Nhà chiêm tinh	Astrologers	占星術師
 Đoán mò	Guessing	当てずっぽう
 Phần trăm người theo số câu đúng	Share of people by number of correct answers	正解数ごとの人数の割合
 Số câu đúng (trục ngang), % số người (cột)	Correct answers (horizontal), % of people (bars)	横軸は正解数、棒は人数の割合%
-Đoạn này đúng với bạn tới đâu	How well does this describe you	この文章はどれくらい当てはまりますか
+Đoạn này đúng với mình tới đâu	How well does this describe you	この文章はどれくらい当てはまりますか
 Chấm từ 1 (sai) tới 5 (rất đúng)	Rate from 1 (wrong) to 5 (very true)	1（違う）から5（とても当てはまる）で評価
 Sinh viên 4,26	Students 4.26	学生 4.26
 Bạn	You	あなた
@@ -951,7 +951,7 @@ Vì vậy thấy lời giải "đúng quá" chưa đủ để biết lá số đ
 Phần Thử mù loại bỏ điều này	The Blind test removes this effect	ブラインドテストではこの影響を除いています
 Trong nhà, điều gì đi cùng bệnh nhiều hơn	What at home goes with more illness	家の中で病気の増加と関わるもの
 Mức tăng nguy cơ	Increase in risk	リスクの増加
-Tỉ số odds, khoảng tin cậy 95%	Odds ratio, 95% confidence interval	オッズ比、95%信頼区間
+Tỉ số chênh (OR), khoảng tin cậy 95%	Odds ratio, 95% confidence interval	オッズ比、95%信頼区間
 Ba nghiên cứu dùng thước đo khác nhau nên không so thanh này với thanh kia	The three studies use different measures, so do not compare one bar with another	三つの研究は尺度が違うので、棒どうしは比べられません
 Đây là điều đi cùng nhau, chưa chắc cái này gây ra cái kia	These things occur together; one does not necessarily cause the other	同時に見られるという結果で、原因とは限りません
 Cây trong nhà có lọc được không khí	Do house plants clean the air	観葉植物は空気をきれいにするか
@@ -962,11 +962,11 @@ Tính từ mức 10 đến 1.000 cây trên mỗi mét vuông	From an estimate o
 {n} trong {n} nguồn mới đọc bản tóm tắt	For {1} of {2} sources only the abstract was read	{2}件のうち{1}件は要約のみを読みました
 Muốn biết lá số có nhận ra mình không	Does your chart recognise you	命盤はあなたを言い当てるでしょうか
 Thử mù trước khi xem	Take the blind test first	見る前にブラインドテスト
-Lá số của bạn có nhận ra bạn không	Does your chart recognise you	あなたの命盤はあなたを言い当てるか
+Lá số có nhận ra mình không	Does your chart recognise you	あなたの命盤はあなたを言い当てるか
 Nhập ngày giờ sinh	Enter your date and time of birth	生年月日と時刻を入力します
-Trang lập lá số Tử Vi của bạn	The page draws your Zi Wei chart	紫微斗数の命盤を作成します
-Mỗi câu có 5 lời: 1 lời của lá số bạn, 4 lời của lá số người khác	Each question has 5 statements: 1 from your chart, 4 from other people's charts	各問に5つの文があります。1つはあなたの命盤、4つは他人の命盤のものです
-Chọn lời giống bạn nhất	Pick the one most like you	自分に最も近いものを選びます
+Trang lập lá số Tử Vi từ ngày giờ đó	The page draws your Zi Wei chart	紫微斗数の命盤を作成します
+Mỗi câu có 5 lời: 1 lời của lá số mình, 4 lời của lá số người khác	Each question has 5 statements: 1 from your chart, 4 from other people's charts	各問に5つの文があります。1つはあなたの命盤、4つは他人の命盤のものです
+Chọn lời giống mình nhất	Pick the one most like you	自分に最も近いものを選びます
 Làm đủ 12 câu rồi chấm	Answer all 12, then check	12問すべて答えてから採点します
 Đoán mò trúng trung bình 2,4 câu	Guessing gets 2.4 right on average	当てずっぽうなら平均2.4問です
 Nên thử trước khi đọc lá số	Best done before you read your chart	命盤を読む前に試してください
@@ -984,12 +984,12 @@ Trúng {n}/{n} câu	{1} of {2} right	{2}問中{1}問正解
 Đoán mò cũng đúng từ {n} câu trở lên trong {n}% số lần làm	Guessing also gets {1} or more right in {2}% of attempts	当てずっぽうでも{2}%の確率で{1}問以上正解します
 Cơ hội đoán mò đúng từng số câu	Chance of each score by guessing	当てずっぽうで各正解数になる確率
 Cột: % số lần đoán mò đúng ngần ấy câu	Bars: % of guessing attempts with that score	棒：当てずっぽうでその正解数になる割合%
-Cột đậm là kết quả của bạn	The strong bar is your result	濃い棒があなたの結果です
+Cột đậm là kết quả lần này	The strong bar is your result	濃い棒があなたの結果です
 Cao hơn đoán mò thường gặp	Higher than guessing usually gets	当てずっぽうの普通の結果より高い値です
 Đáng để ý, nhưng một người thì vẫn có thể là may	Worth noting, but for one person it can still be luck	注目に値しますが、一人だけなら偶然もありえます
 Nhờ thêm người làm để biết chắc hơn	Ask more people to be surer	確かめるには、もっと多くの人に試してもらいましょう
 Nằm trong mức đoán mò	Within the range of guessing	当てずっぽうの範囲内です
-Lần này lá số không nhận ra bạn rõ hơn lá số của người khác	This time your chart did not recognise you better than other people's charts	今回、あなたの命盤は他人の命盤よりよく言い当てたとは言えません
+Lần này lá số không nhận ra mình rõ hơn lá số của người khác	This time your chart did not recognise you better than other people's charts	今回、あなたの命盤は他人の命盤よりよく言い当てたとは言えません
 Nhỉnh hơn trung bình nhưng đoán mò vẫn hay đạt	A little above average, but guessing often gets there too	平均より少し上ですが、当てずっぽうでもよく出る結果です
 Chưa kết luận được gì	No conclusion can be drawn	まだ結論は出せません
 Xem đáp án từng câu	See the answer to each question	各問の答えを見る
@@ -1007,3 +1007,220 @@ hp:TN	SW	南西
 hp:T	W	西
 hp:TB	NW	北西
 Nhà cửa, đất đai	Home and land	家と土地
+Mình	You	自分
+9–10 là Rất hợp, 7–8 là Hợp, 5–6 là Khá, 3–4 là Cân nhắc, 0–2 là Tránh	9–10 is Very good match, 7–8 Good match, 5–6 Fair, 3–4 Consider, 0–2 Avoid	9–10はとても合う、7–8は合う、5–6はまずまず、3–4は要検討、0–2は避ける
+Ba chữ nối nhau: đầu việc, giữa việc, kết việc	Three linked characters: the start, the middle and the end of the matter	続いた三つの字。事の始まり、途中、終わり
+Ba truyền ở bước 3 và 4 là phần chính: việc khởi, đi tới đâu, kết ra sao	The three transmissions in steps 3 and 4 are the main part: how it starts, where it goes, how it ends	手順3と4の三伝が中心です。事の起こり、進み方、結末を示します
+Bài khấn tự thay vào chỗ trống	The prayer fills in the blanks by itself	祭文の空欄は自動で埋まります
+Bàn chín ô theo giờ, xưa dùng để chọn lúc và chọn hướng đi	A nine-square board for the hour, once used to choose a time and a direction	刻ごとの九マスの盤。昔は時と方角を選ぶのに使いました
+Bàn theo năm, xưa dùng để xem việc chung của cả nước	A board for the year, once used to look at the affairs of the whole country	年ごとの盤。昔は国全体の事を見るのに使いました
+Bát Tự gọi là đại vận, Tử Vi gọi là đại hạn	Ba Zi and Zi Wei use different Vietnamese names for it	八字では大運、紫微では大限と呼びます
+Bấm Chạy một ngày để xem mặt trời đi quanh nhà	Press Play one day to watch the sun move around the house	「一日を再生」を押すと、太陽が家の周りを動きます
+Bấm Gieo bằng ba đồng xu cho đủ sáu lần, hoặc tự gieo rồi ghi sáu số 6, 7, 8, 9 từ hào dưới cùng lên	Press Cast with three coins until all six throws are done, or cast by yourself and write six numbers 6, 7, 8, 9 from the bottom line up	「三枚の硬貨で投げる」を六回押すか、自分で投げて6、7、8、9の数字を一番下の爻から六つ書きます
+Bấm Thêm người nếu có người khác	Press Add a person if there is someone else	ほかの人がいれば「人を追加」を押します
+Bấm Tra	Press Look up	「調べる」を押します
+Bấm Tìm ngày hợp	Press Find good dates	「合う日を探す」を押します
+Bấm Xem trước để thấy các ngày dương sẽ được nhắc trước khi tải	Press Preview to see the solar dates before downloading	「プレビュー」を押すと、保存の前に通知される新暦の日が見られます
+Bấm nhanh là Tiểu Lục Nhâm, cách đếm trên đốt ngón tay của người xưa	The quick count is Xiao Liu Ren, an old way of counting on the finger joints	早見は小六壬、指の節で数える昔の方法です
+Bấm nút Chỉ từng bước trên lá số để trang dẫn đi từng ô	Press Step by step on the chart and the page leads through each square	「命盤で順に示す」を押すと、マスを一つずつ案内します
+Bấm tên nguồn để mở bài gốc	Press a source name to open the original article	出典の名前を押すと元の論文が開きます
+Bằng 1 là như nhau, lớn hơn 1 là nhóm đang xét mắc nhiều hơn	1 means the same; above 1 means the group studied falls ill more often	1なら同じ、1より大きければ調べた集団のほうが多くかかります
+Bị nhiều lần hoặc kéo dài thì nên đi khám	If it happens often or lasts long, see a doctor	何度も起きる、長く続くときは受診してください
+Bốn cặp can chi của năm, tháng, ngày, giờ	The four stem-branch pairs of the year, month, day and hour	年、月、日、時の四つの干支
+Bốn khóa	Four lessons	四課
+Chi của ngày đối với chi năm sinh, như ngày Tý xung tuổi Ngọ	The branch of the day is opposite the branch of the birth year, as a Rat day against the year of the Horse	日の支が生まれ年の支と向かい合うこと。子の日は午年と冲します
+Chưa biết tìm gì thì mở từng nhóm để đọc	Not sure what to look for? Open each group and read	探す言葉が決まらないときは、組ごとに開いて読みます
+Chưa rõ gõ gì thì chạm một chữ gợi ý, hoặc xem theo mục của sách	Not sure what to type? Tap a suggested word, or browse the sections of the book	何を入れるか迷ったら、候補の言葉に触れるか、書物の項目から見ます
+Chạm chữ có gạch chấm hoặc chữ Hán để xem nghĩa	Tap a word with a dotted underline or a Chinese character to see its meaning	点線の付いた言葉や漢字に触れると意味が出ます
+Chạm một giờ trên vòng tròn để xem giờ đó là hoàng đạo hay hắc đạo	Tap an hour on the ring to see whether it is auspicious or inauspicious	輪の刻に触れると、黄道か黒道かがわかります
+Chạm một ngày trên lịch để xem lý do và giờ tốt	Tap a day on the calendar to see the reasons and the good hours	暦の日に触れると、理由と良い刻が見られます
+Chạm một ngày để xem chi tiết ở bảng bên cạnh hoặc bên dưới	Tap a day to see the details in the panel beside or below	日に触れると、横か下の欄に詳細が出ます
+Chấm màu cho biết ngày hoàng đạo, ngày có tiết khí và ngày kỵ dân gian	Colored dots mark auspicious days, days with a solar term and folk taboo days	色の点は黄道日、節気のある日、民間の忌み日を示します
+Chỉ có một sách chép phép này, nên xem cho biết	Only one book records this method, so take it as a curiosity	この方法を載せた書物は一つだけなので、参考程度に見てください
+Chỉ cần xem ngày tháng thì dùng mục Lịch	If you only need the date, use Calendar	日付だけ見たいときは「暦」を使います
+Chọn Cưới hỏi hoặc Làm ăn	Choose Marriage or Business	「結婚」か「仕事」を選びます
+Chọn Dụng thần	Choose the Useful God	用神を選びます
+Chọn bừa trúng trung bình 2,4 câu trên 12	Guessing at random gets 2.4 of 12 right on average	当てずっぽうなら12問のうち平均2.4問が当たります
+Chọn giờ nhắc và số năm, rồi bấm Tải lịch nhắc	Choose the reminder time and the number of years, then press Download reminders	通知の時刻と年数を選び、「通知の予定を保存」を押します
+Chọn giờ xảy ra ở ô Xảy ra lúc nào	Choose the hour under When did it happen	「いつ起きたか」で刻を選びます
+Chọn loại ngày cần nhắc	Choose the kinds of day to be reminded of	通知したい日の種類を選びます
+Chọn nhóm lễ rồi chạm tên lễ	Choose a group of ceremonies, then tap a ceremony	行事の組を選び、行事の名前に触れます
+Chọn thành phố rồi chọn hướng mặt nhà	Choose a city, then the direction the house faces	都市を選び、家の向きを選びます
+Chọn tháng và năm rồi bấm Xem, hoặc mở cả năm	Choose the month and year and press View, or open the whole year	月と年を選んで「表示」を押すか、一年分を開きます
+Chọn việc ở ô Tra: tứ trụ của một thời điểm, 24 tiết khí của một năm, hoặc số ngày tới tiết để tính tuổi khởi vận 10 năm	Choose under Look up: the Four Pillars of a moment, the 24 solar terms of a year, or the days to the next term used to find when the first 10-year period starts	「調べる」で選びます。ある時点の四柱、一年の二十四節気、または大運の始まる年齢を出すための節までの日数です
+Chọn việc, rồi chọn cả năm hoặc một khoảng ngày	Choose the activity, then the whole year or a range of days	用事を選び、一年全体か期間を選びます
+Chọn xem theo Tuổi hoặc 12 cung, và chọn Nam hoặc Nữ	Choose to view by Age or 12 palaces, and Male or Female	「年齢」か「十二宮」、男か女を選びます
+Chọn Ổn, Cần hỏi hoặc Không ổn	Choose Fine, Ask or Not good	「良い」「要確認」「問題あり」から選びます
+Chỗ giữa hai đầu lông mày, sách gọi là cung Mệnh	The spot between the eyebrows, which the books call the Life palace	眉と眉の間。書物では命宮と呼びます
+Các cách ra khác nhau là thường	It is normal for the methods to disagree	方法ごとに結果が違うのは普通です
+Các phái có khi nói khác nhau	The schools sometimes disagree	流派によって説が違うことがあります
+Các ô Tứ trụ, Kỳ Môn đổi theo giờ, mỗi giờ xưa dài 2 tiếng	The Four Pillars and Qi Men boxes change with the hour; each old hour lasts two hours	四柱、奇門の欄は刻ごとに変わります。昔の一刻は2時間です
+Cách làm trên iPhone và Android có ở cuối trang	Steps for iPhone and Android are at the bottom of the page	iPhoneとAndroidでの手順はページの下にあります
+Cách thử giấu đáp án, để mong muốn của người thử không làm lệch kết quả	A test that hides the answers, so that what the person hopes for does not change the result	答えを隠して試す方法。試す人の期待で結果がゆがまないようにします
+Câu hỏi hay gặp	Common questions	よくある質問
+Câu đầu là lời thường	The first sentence is in plain words	最初の文はやさしい言葉です
+Có sách cổ bác phép hợp hôn	Some old books reject marriage matching	合婚の方法を否定する古い書物もあります
+Cúng giỗ: Văn khấn và Nhắc ngày	Offerings for ancestors: Prayers and Reminders	法事と供え物は「祭文」と「リマインダー」
+Cần ngày cưới, làm nhà, khai trương: Chọn ngày	Need a date for a wedding, building or opening a shop: Good dates	結婚、建築、開業の日が要るときは「日選び」
+Danh sách những điều nên kiểm khi đi xem nhà, chọn vì có ảnh hưởng tới sức khỏe và an toàn	A list of things to check when viewing a house, chosen because they affect health and safety	家を見に行くときに確かめる項目。健康と安全に関わるものを選びました
+Dòng nhỏ bên dưới là nghĩa theo sách, kèm tên sách	The small line below gives the meaning in the books, with the book title	下の小さな行は書物での意味と書名です
+Dùng khi muốn biết trang dựa vào câu nào	Use it to find which sentence the site relies on	このサイトがどの文に基づくかを知りたいときに使います
+Ghi chú cuối dòng cho biết ngày và tháng gieo giúp hay cản dòng đó	The note at the end of a line tells whether the day and month of the cast help or hinder it	行末の注は、投げた日と月がその爻を助けるか抑えるかを示します
+Gia tiên	Family ancestors	家の先祖
+Gió mùa nóng càng nhiều thì nhà càng dễ mát	More wind in the hot season means a house that cools more easily	暑い季節の風が多いほど、家は涼しくなりやすいです
+Giờ hỏi đã điền sẵn	The time of the question is already filled in	占う時刻は入力済みです
+Giờ tính theo múi giờ ở Tùy chọn, để sẵn là giờ Việt Nam	Times follow the time zone under Options, set to Vietnam time	時刻は「オプション」の時間帯に従います。初めはベトナム時間です
+Gõ ngày sinh và chọn Nam hoặc Nữ cho từng người, rồi bấm Xem hợp tuổi	Type the birth date and choose Male or Female for each person, then press Check compatibility	それぞれの生年月日を入れて男か女を選び、「相性を見る」を押します
+Gõ từ vào ô tìm, có dấu hay không dấu đều được	Type a word in the search box, with or without Vietnamese accents	検索欄に言葉を入れます。声調記号はなくてもかまいません
+Gõ việc muốn xem rồi bấm Tính	Type the question and press Calculate	占う事を入れて「計算」を押します
+Hai chi hợp đôi là lục hợp, hai chi đối nhau là lục xung	Two branches that pair up are a combination; two opposite branches are a clash	組になる二つの支が六合、向かい合う二つの支が六冲です
+Hai chi không có mặt trong tuần mười ngày chứa ngày gieo	The two branches missing from the ten-day cycle that holds the day of the cast	投げた日を含む十日の旬に入らない二つの支
+Hai câu gần giống nhau có khi nói ngược nhau	Two similar lines sometimes say opposite things	似た二つの文が逆のことを言う場合もあります
+Hai lá số viết lại thành chữ, đọc như một cuốn sổ và tải về được	Both charts written out in words, to read like a booklet and download	二つの命盤を文章にしたもの。冊子のように読み、保存できます
+Hai nhóm người theo cung mệnh, mỗi nhóm hợp bốn hướng	Two groups of people by life trigram; each group suits four directions	命卦で分けた二つの組。それぞれ四つの方角が合います
+Hành này nuôi hành kia là sinh, chế hành kia là khắc	When one element feeds another it is generating; when it restrains another it is controlling	ある行が別の行を養うのが相生、抑えるのが相剋です
+Hóa vàng	Burning votive paper	紙銭を焼く
+Hơn mức này nhiều mới đáng để ý	Only a score well above this is worth noticing	これを大きく超えて初めて注目に値します
+Hưu, Sinh, Thương, Đỗ, Cảnh, Tử, Kinh, Khai: tám cửa của bàn Kỳ Môn, xoay theo giờ	Rest, Life, Harm, Delusion, Scenery, Death, Fear, Open: the eight gates of the Qi Men board, which turn with the hour	休、生、傷、杜、景、死、驚、開。奇門の盤の八つの門で、刻ごとに回ります
+Hương linh	The spirit of the dead	故人の霊
+Hướng dẫn và giải nghĩa	Guide and meanings	使い方と意味
+Hợp với việc nhỏ cần biết ngay, như có nên ghé hay không, đồ mất ở đâu	Good for small things you need to know at once, such as whether to stop by or where a lost item is	寄るべきか、なくした物はどこかなど、すぐ知りたい小さな事に向きます
+Khoảng mà con số thật nhiều khả năng nằm trong đó	The range in which the true number most likely lies	本当の値が入っている見込みの高い範囲
+Khoảng tin cậy 95%	95% confidence interval	95%信頼区間
+Kim Lâu, Hoang Ốc, Tam Tai là tục Việt, báo riêng và không cộng vào điểm	Kim Lau, Huang Wu and San Zai are Vietnamese customs, shown apart and not added to the score	金楼、荒屋、三災はベトナムの習わしで、別に示し、点数には入れません
+Kéo thanh tuổi, hoặc chạm một điểm trên mặt	Drag the age slider, or tap a point on the face	年齢のつまみを動かすか、顔の点に触れます
+Kết quả là lời sách xưa để tham khảo	The results are words from old books, for reference	結果は昔の書物の言葉で、参考用です
+Kết quả là một câu của sách cho đúng giờ đó	The result is the line in the book for that hour	結果はその刻について書物にある一文です
+Kết quả là một trong sáu cung, kèm lời sách của cung đó	The result is one of six palaces, with the words of the book for it	結果は六つの宮の一つで、書物の言葉が付きます
+Kết quả là để biết lệ xưa, không phải lý do để bỏ một cuộc hôn nhân	The result shows an old custom; it is no reason to call off a marriage	結果は昔の習わしを知るためのもので、結婚をやめる理由にはなりません
+Kỳ Môn cho ra bàn chín ô	Qi Men gives a nine-square board	奇門では九マスの盤が出ます
+Lá số là bảng lập từ ngày giờ sinh	A birth chart is a table drawn from the date and hour of birth	命盤は生まれた日と時刻から作る表です
+Lúc khấn, mở chế độ đọc toàn màn hình cho chữ to, hoặc in ra giấy	When praying, open the full-screen reading mode for large text, or print it	祭文を読むときは全画面の読み上げ表示で字を大きくするか、紙に印刷します
+Lịch này ghi ngày dương kèm ngày âm và những điều sách xưa gắn cho ngày đó	This calendar shows the solar date with the lunar date and what the old books attach to that day	この暦は新暦の日に旧暦の日と、昔の書物がその日に付けた事柄を添えます
+Lịch điện thoại chỉ có ngày dương, nên dễ quên rằm, giỗ	Phone calendars only show solar dates, so full-moon days and death anniversaries are easy to forget	携帯の暦は新暦だけなので、満月の日や命日を忘れがちです
+Lựa chọn có được lưu không?	Are my choices saved?	選んだ内容は保存されますか?
+Mai Hoa là cách lập quẻ từ giờ hỏi hoặc từ một con số	Mei Hua builds a hexagram from the time of the question or from a number	梅花は占う時刻か数字から卦を立てる方法です
+Muốn biết phần nào đo được: Khoa học	To see what can be measured: Science	測れる部分を知りたいときは「科学」
+Muốn hiểu về mình: Lá số	To learn about yourself: Birth chart	自分を知りたいときは「命盤」
+Muốn xem thử thì bấm Điền ví dụ	To see a sample, press Fill example	試すときは「例を入れる」を押します
+Muốn xem về mình thì mở Lá số	To read about yourself, open Birth chart	自分のことを見るには「命盤」を開きます
+Muốn đủ sáu bước đọc thì mở Tùy chọn, điền năm sinh và giới tính người hỏi	For all six reading steps, open Options and fill in the birth year and sex of the person asking	六つの手順をすべて見るには「オプション」を開き、占う人の生まれ年と性別を入れます
+Màu nào nghĩa gì ghi ngay dưới lịch	The meaning of each color is written just below the calendar	色の意味は暦のすぐ下に書いてあります
+Mười hai tên như Kiến, Trừ, Mãn, xoay vòng theo ngày	Twelve names such as Establish, Remove and Full, turning day by day	建、除、満などの十二の名が日ごとに回ります
+Mười hai vùng, mỗi vùng nói về một việc như tiền của, anh em, công danh	Twelve areas, each about one matter such as money, siblings or career	十二の区域。それぞれ財産、兄弟、仕事などを表します
+Mười hai vị như Quý Nhân, Bạch Hổ, mỗi vị chỉ một loại người hoặc việc	Twelve figures such as the Noble One and the White Tiger, each standing for a kind of person or matter	貴人、白虎などの十二の神。それぞれ人や事の種類を示します
+Mỗi cách cho một mức: hợp, trung bình hoặc kỵ	Each method gives one level: good, middling or bad	方法ごとに、合う、普通、忌むのどれかが出ます
+Mỗi lễ có ghi chỗ miền Bắc, miền Trung làm khác	Each ceremony notes where the North and Central regions do it differently	北部と中部で違う点は行事ごとに書いてあります
+Mỗi sách so một cách, nên trang ghi riêng từng cách	Each book compares in its own way, so the page lists each method separately	書物ごとに比べ方が違うので、方法を分けて示します
+Mỗi thẻ là một câu chép từ sách cổ về một sao Tử Vi hoặc một tên của Bát Tự	Each card is a sentence copied from an old book about a Zi Wei star or a Ba Zi term	一枚の札は、紫微の星か八字の用語について古い書物から写した一文です
+Mỗi trực hợp một số việc	Each day officer suits certain activities	それぞれの直に合う用事があります
+Một chặng 10 năm của đời người	A ten-year stretch of life	人生の十年ごとの区切り
+Một ngày có cả điều tốt lẫn điều xấu là thường	It is normal for a day to have both good and bad points	一日に良い点と悪い点の両方があるのは普通です
+Một người làm một lần thì vẫn có thể do may	One person doing it once can still be lucky	一人が一度試しただけでは、まぐれの場合もあります
+Một trong 24 phần của la bàn, mỗi phần 15 độ	One of the 24 parts of the compass, 15 degrees each	羅盤の24区分の一つ。それぞれ15度です
+Một trong 28 sao luân phiên, mỗi ngày một sao	One of 28 stars taking turns, one star a day	日ごとに一つずつ回る28の星の一つ
+Một vạch của quẻ	One line of a hexagram	卦の一本の線
+Mới xem lần đầu thì đọc Tử Vi trước, bắt đầu từ ô Mệnh	On a first visit, read Zi Wei first, starting from the Life square	初めての方は紫微から、命のマスを最初に読みます
+Mở Vì sao để đọc lý do và lời sách cổ về cùng điều đó	Open Why to read the reason and what the old books say about the same thing	「理由」を開くと、わけと同じ事についての昔の書物の言葉が読めます
+Mở tệp vừa tải để thêm vào lịch	Open the downloaded file to add it to the calendar	保存したファイルを開いて暦に加えます
+Mức đúng khi chọn bừa, dùng làm mốc để so	The score from guessing at random, used as a baseline	当てずっぽうの正答率。比べる基準にします
+Nghiên cứu thấy hai điều đi cùng nhau, chưa chắc điều này gây ra điều kia	A study shows two things go together; that does not prove one causes the other	二つの事が一緒に起きるとわかっても、一方が他方の原因とは限りません
+Nghĩ một việc cụ thể rồi gõ vào ô Việc muốn xem	Think of one specific matter and type it under Question	具体的な事を一つ思い浮かべ、「占う事」に入れます
+Ngày mất của người thân, tính theo âm lịch	The day a family member died, counted by the lunar calendar	身内が亡くなった日。旧暦で数えます
+Ngày đầu tháng và ngày 15 âm lịch	The first day and the 15th day of the lunar month	旧暦の月の初日と15日
+Người xưa chọn ngày cho việc lớn bằng cách xem ngày đó có thần tốt hay thần xấu cho việc ấy, và có xung với tuổi người làm không	In the past people chose a day for a big event by checking whether good or bad spirits govern it that day, and whether it clashes with the person's birth year	昔の人は、その日にその用事の良い神や悪い神がいるか、本人の生まれ年と冲しないかを見て大事な日を選びました
+Người xưa coi máy mắt, ù tai, hắt hơi là điềm báo, và đoán theo giờ xảy ra	In the past people took a twitching eye, ringing ears or a sneeze as an omen and read it by the hour	昔の人は目のけいれん、耳鳴り、くしゃみを前触れと見て、起きた刻で占いました
+Người xưa so năm sinh của hai người trước khi cưới hoặc làm ăn chung	In the past people compared two birth years before a marriage or a business partnership	昔の人は結婚や共同の商売の前に二人の生まれ年を比べました
+Người xưa đọc bảng này để nói về tính cách và từng giai đoạn của một người	In the past people read this table to speak of a person's character and the stages of life	昔の人はこの表を読んで、人の性格や人生の各時期を語りました
+Người đã mất được cúng trong lễ	The person who has died and is honored in the ceremony	行事で供養される故人
+Người đứng ra cúng, đọc bài khấn	The person who leads the offering and reads the prayer	供え物をして祭文を読む人
+Nhập ngày giờ sinh, làm đủ 12 câu, rồi bấm chấm	Enter the date and hour of birth, answer all 12 questions, then press the score button	生まれた日と時刻を入れ、12問すべてに答えてから採点を押します
+Nhập ngày sinh dương lịch của người chính, như cô dâu hoặc chủ nhà	Enter the solar birth date of the main person, such as the bride or the house owner	花嫁や家の主など、中心となる人の生年月日を新暦で入れます
+Những nghiên cứu đã thử kiểm thuật số hoặc đo ảnh hưởng của nhà ở tới sức khỏe, kể lại ngắn gọn kèm nguồn	Studies that tested fortune telling or measured how housing affects health, told briefly with sources	占いを検証した研究や、住まいの健康への影響を測った研究を、出典付きで短く紹介します
+Những ngày sách cho là việc có thể xảy ra	The days on which the book says the matter may happen	書物が事の起こりうる日とするもの
+Những ngày âm lịch dân gian tránh làm việc lớn hoặc đi xa	Lunar days on which people avoid big events or long trips	民間で大事な用事や遠出を避ける旧暦の日
+Những ô này nói về giờ hiện tại, không nói về riêng người xem	These boxes describe the present hour, not the person viewing	これらの欄は今の刻のもので、見ている人のことではありません
+Nên thử trước khi xem lá số, để không biết trước câu trả lời	Best tried before viewing the chart, so that you do not know the answers	答えを先に知らないよう、命盤を見る前に試すのがよいです
+Năm tên gọi của các vạch như Thê Tài, Quan Quỷ, mỗi tên chỉ một loại việc hoặc người	Five names for the lines, such as Wife and Wealth or Officer and Ghost, each standing for a kind of matter or person	妻財、官鬼など爻に付ける五つの名。それぞれ事や人の種類を示します
+Nơi tra nghĩa mọi từ lạ và chữ Hán có trên trang, viết bằng lời thường	Look up every strange word and Chinese character on the site, explained in plain words	サイトにある難しい言葉と漢字の意味を、やさしい言葉で調べる所です
+Nắng chiều càng nhiều thì nhà càng nóng	More afternoon sun means a hotter house	午後の日差しが多いほど家は暑くなります
+Nắng và gió thật ở từng hướng nhà, tính từ số liệu thời tiết ba năm 2022–2024, đặt cạnh lời sách Bát Trạch về hướng đó	Real sun and wind for each direction of a house, from weather data of the three years 2022–2024, beside what the Ba Zhai books say of that direction	家の向きごとの実際の日差しと風。2022–2024年の三年間の気象データから計算し、八宅の書物の言葉と並べます
+Phong thủy là cách người xưa xét nơi ở: nhà quay hướng nào, quanh nhà có gì, trong nhà đặt ra sao	Feng shui is how people of the past judged a home: which way it faces, what surrounds it, how the inside is arranged	風水は昔の人が住まいを見る方法です。家の向き、周りにあるもの、中の配置を見ます
+Phân vân một việc thì mở Hỏi một việc	If you are unsure about something, open Ask a question	迷う事があれば「占う」を開きます
+Phân vân một việc: Hỏi một việc	Unsure about something: Ask a question	迷う事があるときは「占う」
+Phép thử xem lá số Tử Vi có tả đúng mình hơn lá số của người khác không, khi không biết lời nào là của mình	A test of whether a Zi Wei chart describes you better than other people's charts, when you do not know which words are yours	どれが自分の文か知らない状態で、紫微の命盤が他人の命盤より自分に当てはまるかを試します
+Phần trước là điều mơ thấy, phần sau là điều sách ghi	The first part is what was dreamed, the second part is what the book says	前半は夢で見たもの、後半は書物の言葉です
+Phần Đo được và phần Sách nói có khi trái nhau	Measured and The books say sometimes disagree	「測った数値」と「書物の言葉」は食い違うことがあります
+Quẻ hỗ nói phần giữa chừng, quẻ biến nói phần kết	The inner hexagram speaks of the middle, the changed hexagram of the end	互卦は途中、変卦は結末を示します
+Quẻ là hình sáu vạch, sách dùng để ví với tình thế của việc	A hexagram is a figure of six lines which the book uses as an image of the situation	卦は六本の線の形で、書物では事の様子のたとえに使います
+Sinh, khắc	Generating, controlling	相生、相剋
+So tuổi hai người: Hợp tuổi	To compare two birth years: Compatibility	二人の年回りを比べるときは「相性」
+Sách chia 12 thần: sáu thần tốt là hoàng đạo, sáu thần còn lại là hắc đạo	The book has 12 spirits: the six good ones are auspicious, the other six inauspicious	書物では12の神を分け、良い六神が黄道、残りの六神が黒道です
+Sách chép vậy, xem cho biết	That is how the book has it; take it as a curiosity	書物のままなので、参考程度に見てください
+Sách nói Dụng sinh Thể thì mừng, Dụng khắc Thể thì không nên	The book says Use generating Body is welcome, and Use controlling Body is unfavorable	書物では、用が体を生じれば喜び、用が体を剋せばよくないとします
+Sách rất cổ, nên nhiều câu nói chuyện quan tước, nhà cửa thời xưa	The book is very old, so many lines speak of officials and houses of the past	とても古い書物なので、昔の官職や家屋の話が多く出ます
+Sách tướng chia khuôn mặt thành nhiều vùng, mỗi vùng ứng với một tuổi hoặc một mặt của đời sống	Face-reading books divide the face into areas, each matched to an age or a side of life	人相の書物は顔を区域に分け、それぞれを年齢や暮らしの一面に当てます
+Sáu ô ở trên mở sáu mục chính	The six boxes above open the six main sections	上の六つの枠から主な六つの項目が開きます
+Sơn	Mountain	山
+Sắp làm việc lớn thì mở Chọn ngày	Before a big event, open Good dates	大事な用事の前には「日選び」を開きます
+Số lớn là ngày dương, số nhỏ là ngày âm	The large number is the solar date, the small one the lunar date	大きい数字が新暦、小さい数字が旧暦です
+Số so khả năng mắc bệnh giữa hai nhóm	A number comparing how likely two groups are to fall ill	二つの集団の病気のかかりやすさを比べる数
+Sức nắng chiếu lên mỗi mét vuông tường ở một lúc	The strength of sunlight on each square meter of wall at one moment	ある時点で壁1平方メートルに当たる日差しの強さ
+Tam Thức là ba phép lớn của người xưa: Kỳ Môn, Thái Ất và Lục Nhâm	The Three Cosmic Boards are three great methods of the past: Qi Men, Tai Yi and Liu Ren	三式は昔の三つの大きな方法、奇門、太乙、六壬です
+Thanh càng dài thì con số càng chưa chắc	The longer the bar, the less certain the number	棒が長いほど、その数は不確かです
+Thiên tướng	Heavenly generals	天将
+Thử chấm đoạn mô tả tính cách để thấy vì sao lời chung chung hay nghe đúng	Try scoring a personality description to see why general words often sound right	性格の説明文に点を付けると、あいまいな言葉がなぜ当たって聞こえるかがわかります
+Tra xem sách Chu Công Giải Mộng ghi gì về điều đã mơ thấy	See what the Duke of Zhou's dream book says about something you dreamed	夢で見たものについて『周公解夢』に何とあるかを調べます
+Trang chỉ vẽ bản đồ các vùng đó	The page only draws the map of those areas	このページはその区域の地図を描くだけです
+Trang chủ cho biết hôm nay theo lịch xưa: ngày âm, giờ tốt, tiết khí, và các bảng của giờ này	The home page shows today in the old calendar: the lunar date, good hours, the solar term and the boards of this hour	トップでは昔の暦での今日を示します。旧暦の日、良い刻、節気、今の刻の盤です
+Trang có bài khấn cho từng lễ, kèm đồ cần sắm và thứ tự làm, theo lối miền Nam	The page has a prayer for each ceremony, with what to prepare and the order to follow, in the southern Vietnamese way	行事ごとの祭文と、用意する物、進め方を南部の習わしで載せています
+Trang có hai môn: Tử Vi và Bát Tự	The page covers two systems: Zi Wei and Ba Zi	紫微と八字の二つがあります
+Trang ghi tên sách của từng điều và không cộng điểm	The page gives the book title for each point and does not add up scores	項目ごとに書名を示し、点数の合計はしません
+Trang ghi điều sách nói, không nói việc thành hay hỏng	The page records what the book says, not whether the matter will succeed	書物の言葉を示すだけで、事の成否は言いません
+Trang giải nghĩa từng chữ theo sách, không đoán tương lai	The page explains each word by the books and does not predict the future	書物に沿って言葉を説明するだけで、未来は占いません
+Trang không nhận ảnh và không đoán người đẹp xấu, giàu nghèo	The page takes no photos and does not judge looks or wealth	写真は受け取らず、美醜や貧富も判断しません
+Trang nào cũng có thẻ Hướng dẫn và giải nghĩa như thẻ này	Every page has a Guide and meanings card like this one	どのページにもこのような「使い方と意味」の札があります
+Trang này nói QMystic tính theo sách nào, đã đọc tới đâu và mở mục nào khi cần gì	This page tells which books QMystic follows, how far they have been read and which section to open for each need	QMysticがどの書物に従うか、どこまで読んだか、用途ごとにどの項目を開くかを説明します
+Trang so căn nhà với lời sách, từng điều một	The page compares the house with the books, point by point	家を書物の言葉と一つずつ比べます
+Trang xét từng ngày theo sách Hiệp Kỷ Biện Phương Thư	The page checks each day by the book Xie Ji Bian Fang Shu	『協紀辨方書』に従って一日ずつ見ます
+Trang để cả hai, không chọn thay	The page keeps both and does not choose for you	両方を残し、代わりに選ぶことはしません
+Trang đổi các ngày âm đó sang ngày dương và tạo một tệp lịch để điện thoại tự nhắc	The page converts those lunar dates to solar dates and makes a calendar file so the phone can remind you	旧暦の日を新暦に直し、携帯が知らせるための暦のファイルを作ります
+Trước đây người ta xem lịch vạn niên trên giấy để biết các điều này	People used to look these up in a printed almanac	以前は紙の万年暦でこれらを調べていました
+Tuổi bắt đầu vận 10 năm đầu tiên của Bát Tự	The age at which the first 10-year period of Ba Zi begins	八字の最初の大運が始まる年齢
+Tám cửa	Eight gates	八門
+Tên các thần tốt, thần xấu mà sách gắn cho từng ngày	Names of the good and bad spirits the books attach to each day	書物が日ごとに付ける良い神と悪い神の名
+Tìm dòng Thế (mình), dòng Ứng (bên kia) và dòng Dụng thần (việc đang hỏi)	Find the Self line (you), the Other line (the other side) and the Useful God line (the matter asked)	世の爻(自分)、応の爻(相手)、用神の爻(占う事)を探します
+Tín chủ	The worshipper	願主
+Tỉ số chênh (OR)	Odds ratio (OR)	オッズ比
+Tọa, hướng	Sitting and facing	坐と向
+Tốt hay xấu còn tùy việc định làm	Whether it is good or bad depends on what you plan to do	良し悪しはする用事によります
+Tổng lượng nắng mỗi mét vuông tường nhận, cộng cả năm	The total sunlight each square meter of wall receives in a year	壁1平方メートルが一年に受ける日差しの合計
+Tới nhà, làm theo dòng hướng dẫn dưới mỗi điều	At the house, follow the instructions under each point	家に着いたら、項目の下の説明どおりに確かめます
+Từ hay gặp	Common terms	よく出る言葉
+Việc sức khỏe, tiền bạc, pháp lý thì hỏi người có chuyên môn	For health, money and legal matters, ask a professional	健康、お金、法律の事は専門家に聞いてください
+Ví dụ nước nuôi cây, nước dập lửa	For example, water feeds trees and water puts out fire	たとえば水は木を養い、水は火を消します
+Vùng sáng lên là chỗ sách gán cho tuổi mụ đang chọn	The lit area is the place the book gives to the selected age	光る区域は、選んだ数え年に書物が当てる場所です
+Văn khấn là lời thưa với ông bà, thần linh khi cúng	A prayer is what is said to ancestors and spirits when making offerings	祭文は供え物をするときに先祖や神に述べる言葉です
+Vạch liền là dương, vạch đứt là âm	A solid line is yang, a broken line is yin	つながった線が陽、切れた線が陰です
+Vạch đổi từ âm sang dương hoặc ngược lại, làm quẻ chủ thành quẻ biến	A line that turns from yin to yang or back, changing the main hexagram into the changed one	陰から陽、または陽から陰に変わり、本卦を変卦にする爻
+Vạch động	Moving line	動爻
+Vị trí Mặt Trời, Mặt Trăng và năm hành tinh trên trời lúc đó	The positions of the Sun, the Moon and five planets in the sky at that time	その時の太陽、月、五つの惑星の位置
+Xem Thể và Dụng sinh nhau hay khắc nhau	See whether Body and Use generate or control each other	体と用が相生か相剋かを見ます
+Xem âm lịch: Lịch	To see lunar dates: Calendar	旧暦を見るときは「暦」
+Xem ô có nhãn Trực phù và ô có nhãn Trực sử trước	Read the squares marked Zhi Fu and Zhi Shi first	直符と直使の印があるマスから見ます
+Ô nói về chính người xem: tính tình, nền tảng cả đời	The square about the person: temperament and the basis of the whole life	本人についてのマス。性格と一生の土台を示します
+Ông bà, tổ tiên đã mất của nhà mình	Deceased grandparents and ancestors of the family	亡くなった祖父母と先祖
+Điền tên người khấn, nơi ở và ngày cúng	Fill in the name of the person praying, the address and the date of the ceremony	祭文を読む人の名前、住所、行事の日を入れます
+Điều nào Không ổn thì hỏi chủ nhà cách sửa trước khi quyết	For any point that is Not good, ask the owner how it can be fixed before deciding	「問題あり」の項目は、決める前に直し方を家主に聞きます
+Điểm chỉ để dễ so các ngày với nhau, không phải phần trăm may rủi	The score only helps compare days; it is not a percentage of luck	点数は日を比べやすくするためのもので、運の確率ではありません
+Đây là gì	What this is	これは何か
+Đã có việc cụ thể thì bấm Chọn ngày cho một việc	If you already have an activity in mind, press Choose a date for an activity	用事が決まっていれば「用事の日を選ぶ」を押します
+Đông tứ, Tây tứ	East four, West four	東四、西四
+Đọc kết quả	Reading the result	結果の読み方
+Đọc lần lượt từ bước 1	Read in order from step 1	手順1から順に読みます
+Đọc từng thẻ	Read each card	札を一枚ずつ読みます
+Đốt giấy tiền, vàng mã sau khi cúng xong	Burning paper money and votive paper after the offering	供え物が済んだあとに紙銭を焼くこと
+Ở các trang khác, chạm chữ có gạch chấm là thấy nghĩa ngay, không cần qua đây	On other pages, tap a word with a dotted underline to see its meaning at once, without coming here	ほかのページでは点線の付いた言葉に触れると、すぐ意味が出ます
+Ở đây có Kỳ Môn, Thái Ất, và thêm Thất Chính	This section has Qi Men and Tai Yi, plus Qi Zheng	ここには奇門、太乙、それに七政があります
+Ứng kỳ	Expected time	応期
+Giỗ thì gõ tên và ngày âm lịch	For a death anniversary, type the name and the lunar date	命日は名前と旧暦の日を入れます

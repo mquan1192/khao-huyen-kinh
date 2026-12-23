@@ -74,7 +74,7 @@ fn noi_so(v: &[Value]) -> String {
 fn hinh_barnum(h: &mut Html, d: &Value) {
     let x = &d["nghien_cuu"]["hinh"]["barnum"];
     h.the("div", &[("class", "wg kh-h kh-barnum")], |h| {
-        h.the_chu("h3", &[], "Đoạn này đúng với bạn tới đâu?");
+        h.the_chu("h3", &[], "Đoạn này đúng với mình tới đâu?");
         h.the("blockquote", &[], |h| {
             for c in mang(x, "doan") {
                 h.the_chu("p", &[], c.as_str().unwrap_or_default());
@@ -86,7 +86,7 @@ fn hinh_barnum(h: &mut Html, d: &Value) {
                 h.the_chu("span", &[], "Sinh viên 4,26");
             });
             h.the("i", &[("class", "ban")], |h| {
-                h.the_chu("span", &[], "Bạn");
+                h.the_chu("span", &[], "Mình");
             });
         });
         h.the("details", &[], |h| {
@@ -127,7 +127,7 @@ fn hinh_suc_khoe(h: &mut Html, d: &Value) {
                         h.the("circle", &[("cx", &x_(giua)), ("cy", "7"), ("r", "5.5")], |_| {});
                     });
                     h.the("p", &[("class", "mu kh-nho")], |h| {
-                        h.the_chu("span", &[], if s(x, "loai") == "or" { "Tỉ số odds, khoảng tin cậy 95%." } else { "Mức tăng nguy cơ." });
+                        h.the_chu("span", &[], if s(x, "loai") == "or" { "Tỉ số chênh (OR), khoảng tin cậy 95%." } else { "Mức tăng nguy cơ." });
                         h.chu(" ");
                         nguon(h, d, s(x, "nguon"));
                     });

@@ -1035,7 +1035,7 @@
     "id": "khoi_bep",
     "ten": "Khói bếp có đường ra ngoài",
     "cach": "Mở máy hút, xem ống có dẫn ra ngoài trời không.",
-    "vi_sao": "Trẻ ở nhà nấu gas có tỉ số odds mắc hen 1,32.",
+    "vi_sao": "Trẻ ở nhà nấu gas mắc hen nhiều hơn trẻ nhà khác, tỉ số chênh (OR) 1,32.",
     "nguon": "lin_gas",
     "sach": [
      "cai_tao",

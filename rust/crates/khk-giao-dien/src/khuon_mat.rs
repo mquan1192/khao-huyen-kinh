@@ -7,6 +7,7 @@
 use serde_json::Value;
 
 use crate::bieu_mau::s;
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, chu_han};
 
@@ -307,6 +308,7 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>) -> String {
                         "Chạm một vùng để xem sách tướng xếp vùng đó vào tuổi nào, cung nào.",
                     );
                 });
+                giai_nghia::the(h, &giai_nghia::KHUON_MAT);
                 h.the("div", &[("class", "km-khung")], |h| {
                     h.the("div", &[("class", "wg km-dieu")], |h| {
                         o_chon(

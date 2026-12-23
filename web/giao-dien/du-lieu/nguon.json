@@ -167,7 +167,7 @@
    "han": "子平真詮",
    "vi": "Tử Bình Chân Thuyên",
    "mon": "bat_tu",
-   "soan": "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản engine dùng",
+   "soan": "Thanh Thẩm Hiếu Chiêm (沈孝瞻); bản bình chú của Từ Lạc Ngô (徐樂吾) là bản dùng để tính",
    "lop": "so",
    "ban": "chua_tim_duoc",
    "url": null,
@@ -1020,7 +1020,7 @@
    "han": "事林廣記",
    "vi": "Sự Lâm Quảng Ký",
    "mon": "phong_thuy",
-   "soan": "Nam Tống Trần Nguyên Lượng (陳元靚); bản khắc đời Nguyên. Loại thư tổng hợp, KHK chỉ dùng mục thước cửa",
+   "soan": "Nam Tống Trần Nguyên Lượng (陳元靚); bản khắc đời Nguyên. Loại thư tổng hợp, QMystic chỉ dùng mục thước cửa",
    "lop": "thu_muc",
    "ban": null,
    "url": "https://zh.wikisource.org/wiki/事林廣記",
@@ -2408,7 +2408,7 @@
     {
      "ten": "Văn khấn cổ truyền Việt Nam",
      "phu": "NXB Văn hóa Thông tin",
-     "ghi": "Sách được báo trích lại nhiều nhất. KHK chưa có bản in, câu theo sách này là theo các trang trích lại.",
+     "ghi": "Sách được báo trích lại nhiều nhất. QMystic chưa có bản in, câu theo sách này là theo các trang trích lại.",
      "url": null
     },
     {
@@ -2499,7 +2499,7 @@
    "key": "doi_chieu",
    "ten": "Công cụ đối chiếu",
    "glyph": "校",
-   "ghi": "Chỉ dùng để so kết quả. KHK không chạy bằng các thư viện này.",
+   "ghi": "Chỉ dùng để so kết quả. QMystic không chạy bằng các thư viện này.",
    "muc": [
     {
      "ten": "lunar-python 1.4.9",
@@ -2531,7 +2531,7 @@
    "key": "tham_khao",
    "ten": "Mã nguồn đã xem",
    "glyph": "參",
-   "ghi": "Chỉ xem để học phần hay. Phép tính của KHK vẫn lấy từ sách cổ.",
+   "ghi": "Chỉ xem để học phần hay. Phép tính của QMystic vẫn lấy từ sách cổ.",
    "muc": [
     {
      "ten": "Nhật Nguyệt",

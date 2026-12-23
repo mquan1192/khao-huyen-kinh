@@ -7,6 +7,7 @@ use serde_json::Value;
 
 use crate::bieu_mau::kq_cho;
 use crate::dung_chung::{mang, s};
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 
@@ -108,6 +109,7 @@ pub fn trang(bc: &BoiCanh<'_>, ket_qua: Option<&str>) -> String {
                         "So tuổi hai người, mỗi kết quả ghi rõ sách nào nói.",
                     );
                 });
+                giai_nghia::the(h, &giai_nghia::HOP_TUOI);
                 h.the("div", &[("class", "hn-wrap")], |h| {
                     let action = bc.lien_ket("phan/hop-tuoi");
                     h.the(

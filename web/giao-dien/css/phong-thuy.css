@@ -30,11 +30,6 @@
 .pt-mode label span{color:var(--tx);font-size:.95rem;font-weight:600}
 @media (min-width:720px){.pt-mode{align-self:flex-start;min-width:460px}}
 
-.pt-dung{padding:4px var(--pad)}
-.pt-dung summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-weight:600;list-style:none}
-.pt-dung summary::-webkit-details-marker{display:none}
-.pt-dung .ic{width:20px;height:20px;color:var(--vi)}
-.pt-dung ol{margin:0 0 14px;padding-left:22px;display:grid;gap:6px;color:var(--mu);font-size:.9rem}
 
 /* hai cột từ 1080 px: Kết luận dính bên trái, năm bước bên phải */
 .pt-cols{display:grid;gap:var(--gap);align-items:start}

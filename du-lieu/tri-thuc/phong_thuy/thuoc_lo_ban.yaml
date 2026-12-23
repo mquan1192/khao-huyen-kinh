@@ -61,7 +61,7 @@ cung:
   - {so: 2, han: 病, vi: Bệnh, tot: false, ten_khac: "冤門 (slqj)", sao: 破軍,
      lbk: "病字臨門招疫疾，外門神鬼入中庭，若在中門逢此字，災須輕可免危聲",
      slqj: "病門開者能招病，婢走奴亡家巳尽，急改向東及向西，庶幾可保妻兒命",
-     nghia: "Sinh bệnh tật. lbk nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."}
+     nghia: "Sinh bệnh tật. Lỗ Ban Kinh nói riêng cửa nhà xí rơi vào chữ này thì không sao (廁上無疑是好親)."}
   - {so: 3, han: 離, vi: Ly, tot: false, ten_khac: "凶門 (slqj)", sao: 武曲,
      lbk: "離字臨門事不祥，仔細排來在甚方，若在外門并中戶，子南父北自分張",
      slqj: "離門開者主分離，男女潛遊不見歸，夫婦終湏相別去，更兼公事悶依依",
@@ -69,11 +69,11 @@ cung:
   - {so: 4, han: 義, vi: Nghĩa, tot: true, ten_khac: "宜門 (slqj)", sao: 巨門,
      lbk: "義字臨門孝順生，一字中字最為真，若在都門招三婦，廊門淫婦戀花聲",
      slqj: "義門開者出孝義，又主門闌多喜氣，湏信狀元從此來，作事和諧五福備",
-     nghia: "Con cháu hiếu thuận, nhiều việc vui. lbk dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."}
+     nghia: "Con cháu hiếu thuận, nhiều việc vui. Lỗ Ban Kinh dặn chữ này hợp cửa bếp, không hợp cổng ngoài và cửa hành lang."}
   - {so: 5, han: 官, vi: Quan, tot: true, ten_khac: "榮門 (slqj)", sao: 文曲,
      lbk: "官字臨門自要詳，莫教安在大門場，須妨公事親州府，富貴中庭房自昌",
      slqj: "官門開者喜加官，仕宦逢之乃喜歡，庶人莫用僧尼忌，犯著時時訟事関",
-     nghia: "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; lbk nói hợp cửa phòng trong."}
+     nghia: "Lợi cho người làm quan. Hai sách dặn nhà thường dân không dùng ở cửa lớn vì dễ dính việc quan, kiện tụng; Lỗ Ban Kinh nói hợp cửa phòng trong."}
   - {so: 6, han: 劫, vi: Kiếp, tot: false, ten_khac: "殃門 (slqj)", sao: 廉貞, han_khac: "刼",
      lbk: "刼字臨門不足誇，家中日日事如麻，更有害門相照看，凶來疊疊禍無差",
      slqj: "刼門開者恐遭刼，歐打死傷去田業，宅舍多灾妻產亡，更兼公事不寧帖",
@@ -155,7 +155,7 @@ doi_chieu:
     chon: "Theo Lỗ Ban Kinh: 1 thước 4 tấc 4 phân thước thợ, mỗi cung 1 tấc 8 phân"
     ly_do: "Lỗ Ban Kinh cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. Sự Lâm Quảng Ký ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của Sự Lâm Quảng Ký cũng khớp phép chia 1 tấc 8 phân thước thợ. Dương Trạch Thập Thư không ghi độ dài."
   - chu_de: Đổi ra cm
-    chon: "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng"
+    chon: "Trang không tự đổi. Nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ đang dùng"
     ly_do: "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Cách hiểu của trang): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
   - chu_de: Hai mặt thước
     chon: "Mặt sau Dương Trạch Thập Thư cùng độ dài, cùng tốt xấu với mặt trước"

@@ -20,6 +20,8 @@ use serde_json::Value;
 
 pub use nhap::{NAM_MAX, NAM_MIN, Nhap, TyMuon};
 
+use crate::dung_chung::bo_ma_may;
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 use huong_dan::{Cau, The};
@@ -158,6 +160,7 @@ pub(crate) fn ghi_chu(h: &mut Html, r: &Value) {
         h.the("ul", &[], |h| {
             for x in w {
                 let chu = x.as_str().map_or_else(|| x.to_string(), str::to_owned);
+                let chu = bo_ma_may(&chu);
                 let (cau, ma) = ghi_chu_dong(&chu);
                 let tt: Vec<ThuocTinh<'_>> = if ma.is_empty() {
                     vec![]
@@ -209,7 +212,7 @@ fn loi_de_hieu(ma: &str, cau: &str) -> String {
 /// Thẻ "Chưa tính được" cho kết quả `ok: false` của một môn (lời báo, các câu hỏi `ask_user`).
 pub(crate) fn loi_tinh(h: &mut Html, r: &Value) {
     let e = &r["error"];
-    let cau = loi_de_hieu(s(e, "code"), s(e, "message"));
+    let cau = loi_de_hieu(s(e, "code"), &bo_ma_may(s(e, "message")));
     let mut cs = cau.chars();
     let cau: String = match cs.next() {
         Some(c) => c.to_uppercase().chain(cs).collect(),
@@ -225,7 +228,7 @@ pub(crate) fn loi_tinh(h: &mut Html, r: &Value) {
             if !hoi.is_empty() {
                 h.the("ul", &[], |h| {
                     for q in hoi {
-                        h.the_chu("li", &[], q.as_str().unwrap_or_default());
+                        h.the_chu("li", &[], &bo_ma_may(q.as_str().unwrap_or_default()));
                     }
                 });
             }
@@ -423,7 +426,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
             });
             h.the("div", &[("class", "ls-nhap")], |h| {
                 bieu_mau(h, bc, nam_nay);
-                the_huong_dan(h, &huong_dan::CACH_DUNG, |_| {});
+                giai_nghia::the(h, &giai_nghia::LA_SO);
                 h.the("p", &[("class", "mu ls-thu")], |h| {
                     h.the_chu("span", &[], "Muốn biết lá số có nhận ra mình không?");
                     h.chu(" ");
@@ -572,14 +575,14 @@ fn xuat_md(h: &mut Html, nhap: &Nhap, url: &str) {
                 h.the_chu(
                     "small",
                     &[("class", "mu")],
-                    "File Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub.",
+                    "Tệp Markdown (.md): mở được bằng Obsidian, Typora, VS Code, GitHub.",
                 );
             });
             h.the("div", &[("class", "xuat-act")], |h| {
                 h.the_chu(
                     "button",
                     &[("type", "button"), ("class", "nut-chinh"), ("data-xuat-tai", "")],
-                    "Tải file .md",
+                    "Tải tệp .md",
                 );
                 h.the_chu(
                     "button",
@@ -592,7 +595,7 @@ fn xuat_md(h: &mut Html, nhap: &Nhap, url: &str) {
                         ("class", "xuat-opt"),
                         (
                             "title",
-                            "Bỏ chọn nếu app đọc không vẽ được Mermaid. Nội dung vẫn đủ ở dạng bảng.",
+                            "Bỏ chọn nếu ứng dụng đọc chỉ hiện mã thay cho hình. Nội dung vẫn đủ ở dạng bảng.",
                         ),
                     ],
                     |h| {

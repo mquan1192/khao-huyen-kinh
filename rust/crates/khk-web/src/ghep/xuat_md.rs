@@ -820,7 +820,9 @@ fn bat_tu_section(bt: &Map<String, Value>, ve: Mermaid) -> Vec<String> {
             "nghịch"
         };
         let start = dau_phay(&bo_ngoac_cuoi(&hoac_rong(dy.get("start_age_vi"))));
-        let them = if dung(Some(&now)) && dung(ln.get("year")) {
+        let them = if now.as_str() == Some("BEFORE_FIRST_DAYUN") {
+            " Chưa vào vận đầu tiên.".to_owned()
+        } else if dung(Some(&now)) && dung(ln.get("year")) {
             format!(
                 " Năm {} đang ở vận **{} {}**.",
                 f(&ln["year"]),

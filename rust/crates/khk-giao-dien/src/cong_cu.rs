@@ -1,6 +1,6 @@
 //! Công cụ khác (`/cong-cu`, bản D2): mọi môn của `GET /api/mon` không có trang riêng. Mỗi công cụ một
 //! thẻ chọn (Lục Hào, Mai Hoa, Tam Thức, Lịch tiết khí, thẻ cổ thư), biểu mẫu dựng từ bảng khai báo
-//! và mô tả của `/api/mon`, thẻ "Cách dùng" riêng; kết quả hiện ở cột bên phải. Các môn đã có trang
+//! và mô tả của `/api/mon`, thẻ hướng dẫn riêng; kết quả hiện ở cột bên phải. Các môn đã có trang
 //! riêng (Tử Vi, Bát Tự, Sổ vận mệnh, Trạch Nhật) có liên kết ở cuối trang.
 //!
 //! Kết quả: Lục Hào và Mai Hoa dùng [`crate::que`]; Tam Thức dùng [`crate::tam_thuc`]; Lịch tiết khí
@@ -11,9 +11,10 @@ use serde_json::Value;
 use crate::bieu_mau::{
     Kieu, MUI_GIO, MacDinh, Truong, bieu_mau, canh_bao, json_tho, mang, s, tom_tat,
 };
+use crate::giai_nghia::{self, GiaiNghia};
 use crate::hoi::{TRUONG_LUC_HAO, TRUONG_MAI_HOA, nut_dong_xu, tim_mon};
 use crate::html::Html;
-use crate::huong_dan::{self, Huong, han, the_huong_dan};
+use crate::huong_dan::han;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 use crate::tu_dien::{doc_han, loi_thuong};
 
@@ -74,34 +75,34 @@ const TRUONG_LICH: [Truong; 6] = [
 struct Cu {
     ma: &'static str,
     tab: &'static str,
-    huong: Huong,
+    huong: &'static GiaiNghia,
 }
 
 const CU: [Cu; 5] = [
     Cu {
         ma: "luc-hao",
         tab: "Lục Hào",
-        huong: huong_dan::LUC_HAO,
+        huong: &giai_nghia::LUC_HAO,
     },
     Cu {
         ma: "mai-hoa",
         tab: "Mai Hoa",
-        huong: huong_dan::MAI_HOA,
+        huong: &giai_nghia::MAI_HOA,
     },
     Cu {
         ma: "tam-thuc",
         tab: "Tam Thức",
-        huong: huong_dan::TAM_THUC,
+        huong: &giai_nghia::TAM_THUC,
     },
     Cu {
         ma: "lich",
         tab: "Lịch tiết khí",
-        huong: huong_dan::LICH,
+        huong: &giai_nghia::LICH_TIET_KHI,
     },
     Cu {
         ma: "the-co-thu",
         tab: "Thẻ cổ thư",
-        huong: huong_dan::THE_CO_THU,
+        huong: &giai_nghia::THE_CO_THU,
     },
 ];
 
@@ -225,7 +226,7 @@ fn bang_cu(h: &mut Html, bc: &BoiCanh<'_>, d: &DauVao<'_>, c: &Cu) {
         |h| {
             h.the_chu("h2", &[("class", "cc-ten")], &ten);
             h.the_chu("p", &[("class", "mu hq-dan")], &mo_ta);
-            the_huong_dan(h, c.huong, false);
+            giai_nghia::the(h, c.huong);
             match c.ma {
                 "luc-hao" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_LUC_HAO, vi_du, nut_dong_xu),
                 "mai-hoa" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_MAI_HOA, vi_du, |_| {}),

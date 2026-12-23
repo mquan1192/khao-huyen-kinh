@@ -8,6 +8,7 @@
 //!   `api::run_mon` rồi dựng kết quả bằng `khk-giao-dien`.
 
 use khk_giao_dien::bieu_mau::{loi_than_thien, viet_hoa};
+use khk_giao_dien::bo_ma_may;
 use khk_giao_dien::cong_cu::{self, DauVao};
 use khk_giao_dien::mong_diem::{self, CauKhac, DiemMong, MucMong};
 use khk_giao_dien::{BoiCanh, Man, hoi, khuon_mat, que, tam_thuc, tieu_luc_nham, tu_dien, ve};
@@ -154,7 +155,7 @@ fn chay(key: &str, payload: &Value, dinh_dang: &str) -> Result<Map<String, Value
         .filter_map(Value::as_str)
     {
         chu.push(' ');
-        chu.push_str(q);
+        chu.push_str(&bo_ma_may(q));
     }
     Err(ApiError::new(422, ma, chu).into())
 }

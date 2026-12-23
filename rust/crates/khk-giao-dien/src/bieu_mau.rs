@@ -258,6 +258,8 @@ pub(crate) fn chu_ghi_chu(x: &Value) -> (String, String) {
     let Some(t) = x.as_str() else {
         return (x.to_string(), String::new());
     };
+    let t = crate::dung_chung::bo_ma_may(t);
+    let t = t.as_str();
     let (mon, con) = match t.strip_prefix('[').and_then(|r| r.split_once("] ")) {
         Some((m, c)) => (Some(m), c),
         None => (None, t),
@@ -338,6 +340,7 @@ pub(crate) fn tom_tat(h: &mut Html, chu: &str) {
 /// Lời báo lỗi của máy đổi sang lời thường (như `friendly` của bản cũ): lời có tên trường máy
 /// (`start_date`, `YYYY`, `JSON`...) thì thay bằng câu chung; tra theo mã lỗi.
 pub fn loi_than_thien(ma: &str, thong_bao: &str) -> String {
+    let thong_bao = &crate::dung_chung::bo_ma_may(thong_bao);
     let ky_thuat = thong_bao
         .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_' || c == '-'))
         .any(|w| {

@@ -81,7 +81,7 @@ async function main() {
           await page.waitForTimeout(ten === "trang-chu" ? 2000 : 300);
           await page.screenshot({ path: path.join(o.ra, `${ten}-${w}-${nen}.png`), fullPage: true });
           // Chạm thử giải nghĩa: thuật ngữ rồi chữ Hán (nếu màn có).
-          for (const sel of [".term", "[data-h]"]) {
+          for (const sel of [".term", "[data-h]:not(svg *)"]) {
             let el = null;
             for (const c of await page.$$(`main ${sel}`)) if (await c.isVisible()) { el = c; break; }
             if (!el) continue;

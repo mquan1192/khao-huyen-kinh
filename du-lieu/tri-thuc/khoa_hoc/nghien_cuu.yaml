@@ -36,7 +36,7 @@ mon:
 hinh:
   # ClearerThinking 2024: 152 nhà chiêm tinh, 12 câu, mỗi câu 1 lá số thật và 4 lá số khác. % số người đúng 0, 1, 2... câu.
   chiem_tinh: {that: [5.3, 20.4, 23.0, 28.3, 17.1, 5.9, 0, 0], doan_mo: [6.9, 20.6, 28.3, 23.6, 13.3, 5.3, 1.6, 0.3]}
-  # Mức tăng ghi nhận được, %: [thấp, cao, giữa]; loai: rr (nguy cơ) hoặc or (tỉ số odds). Không cùng một thước đo.
+  # Mức tăng ghi nhận được, %: [thấp, cao, giữa]; loai: rr (nguy cơ) hoặc or (tỉ số chênh, OR). Không cùng một thước đo.
   suc_khoe:
     - {ten: "Nhà ẩm mốc: vấn đề hô hấp và hen", muc: [30, 50, 40], loai: rr, nguon: fisk}
     - {ten: "Nấu bếp gas: trẻ mắc hen", muc: [18, 48, 32], loai: or, nguon: lin_gas}

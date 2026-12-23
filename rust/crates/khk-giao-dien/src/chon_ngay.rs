@@ -17,6 +17,7 @@ use crate::dung_chung::{
     TIEU_DE_THU, dung, ghi_chu_nguon, khung_gio, lien_ket_van_khan, ma_hoa_query, mang, ngay_thang,
     o_trong_dau, s, so, so_ngay_thang, tach_iso, thu_so,
 };
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 
@@ -129,6 +130,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &BieuMau<'_>, ket_qua: Option
                     "Chọn việc và nhập ngày sinh người liên quan. Mỗi ngày trong năm có một điểm từ 0 đến 10.",
                 );
             });
+            giai_nghia::the(h, &giai_nghia::CHON_NGAY);
             bieu_mau(h, bc, d);
             h.the(
                 "div",

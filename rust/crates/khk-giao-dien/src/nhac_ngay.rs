@@ -4,6 +4,7 @@
 
 use crate::bieu_mau::kq_cho;
 use crate::dung_chung::lien_ket_van_khan;
+use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
 
@@ -279,6 +280,7 @@ pub fn trang(bc: &BoiCanh<'_>, ket_qua: Option<&str>) -> String {
                         "Đưa rằm, mùng 1, lễ, giỗ vào lịch điện thoại, kèm văn khấn.",
                     );
                 });
+                giai_nghia::the(h, &giai_nghia::NHAC_NGAY);
                 h.the("div", &[("class", "hn-wrap")], |h| {
                     h.the("div", &[("class", "hn-cot")], |h| bieu_mau(h, bc));
                     h.the("div", &[("class", "hn-cot")], |h| {

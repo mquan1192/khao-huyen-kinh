@@ -517,7 +517,11 @@ pub fn markdown(r: &Value) -> Result<String, LoiSo> {
                 can_chi(ln.get("ganzhi")),
                 str_py(&ln["stem_ten_god"]["vi"]),
                 ngay_vn(ln.get("starts_at_lichun_local")),
-                can_chi(ln.get("dayun_in_effect_mid_year"))
+                match ln.get("dayun_in_effect_mid_year") {
+                    Some(v) if v.as_str() == Some("BEFORE_FIRST_DAYUN") =>
+                        "chưa vào vận đầu tiên".to_owned(),
+                    v => can_chi(v),
+                }
             ));
         }
         out.push(String::new());

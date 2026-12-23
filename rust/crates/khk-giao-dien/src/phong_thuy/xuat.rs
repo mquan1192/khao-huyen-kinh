@@ -217,7 +217,7 @@ fn can(v: &mut Vec<Khoi>, r: &Value, i: usize, tong: usize) {
             v.push(Khoi::Li(phan.join(" ")));
         }
         if k == "ky" && !ds(r, "cai_tao").is_empty() {
-            v.push(Khoi::H3("Cách sửa có trong sách".to_owned()));
+            v.push(Khoi::H3("Cách sửa trong sách".to_owned()));
             for c in ds(r, "cai_tao") {
                 v.push(Khoi::Li(format!(
                     "{}{}. {}{} (Dương Trạch Thập Thư, quyển {}, {}; vì {}.)",

@@ -18,12 +18,12 @@
 "Tiếp ›"	"Next ›"	"次へ ›"
 "Xong"	"Done"	"完了"
 `Bước ${i + 1} / ${buoc.length}`	`Step ${i + 1} / ${buoc.length}`	`手順 ${i + 1} / ${buoc.length}`
-"Đang soạn file…"	"Preparing the file…"	"ファイルを作成中…"
+"Đang soạn tệp…"	"Preparing the file…"	"ファイルを作成中…"
 "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."	"Could not reach the server. Check your connection and try again."	"サーバーに接続できません。通信環境を確認して、もう一度お試しください。"
-"Chưa soạn được file."	"Could not prepare the file."	"ファイルを作成できませんでした。"
+"Chưa soạn được tệp."	"Could not prepare the file."	"ファイルを作成できませんでした。"
 `Đã tải ${r.filename}`	`Downloaded ${r.filename}`	`${r.filename} をダウンロードしました`
 "Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."	"Copied. Paste it into your notes or a Markdown reader."	"コピーしました。メモやMarkdownリーダーに貼り付けてください。"
-"Máy không cho chép. Dùng nút Tải file."	"This device does not allow copying. Use the Download button."	"この端末ではコピーできません。ダウンロードボタンを使ってください。"
+"Máy không cho chép. Dùng nút Tải tệp."	"This device does not allow copying. Use the Download button."	"この端末ではコピーできません。ダウンロードボタンを使ってください。"
 `Đang điền cho căn ${S.i + 1}`	`Filling in unit ${S.i + 1}`	`${S.i + 1}軒目を入力中`
 `Căn ${j + 1}`	`Unit ${j + 1}`	`${j + 1}軒目`
 "+ Thêm căn"	"+ Add a unit"	"+ 住戸を追加"
