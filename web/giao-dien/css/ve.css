@@ -41,6 +41,8 @@
 .ve-han{font-family:var(--han);font-size:1.1rem}
 .ve-hang.lop-trich .ve-han{color:var(--gold)}
 .ve-ten span{color:var(--mu);font-size:.9rem}
+.ve-cg .ve-ten{align-items:center;gap:10px}
+.ve-cg .ic{width:20px;height:20px;flex:none;color:var(--gold)}
 .ve-soan{color:var(--mu);font-size:.84rem;line-height:1.45;overflow-wrap:anywhere}
 .ve-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:2px;font-size:.82rem}
 .ve-the{display:inline-block;font-size:.78rem;padding:1px 9px;border-radius:999px;white-space:nowrap}
@@ -64,5 +66,5 @@
 @media (min-width:1024px){.ve-ds{grid-template-columns:repeat(3,1fr)}.ve-cach{grid-template-columns:repeat(3,1fr)}.ve-stat b{font-size:2.3rem}}
 @media (prefers-reduced-motion:reduce){.ve-bt em,.chip,.ve-hang>a{transition:none}}
 /* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
-@media (min-width:1600px){.ve-ds{grid-template-columns:repeat(4,1fr)}.ve-cach{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1600px){.ve-ds{grid-template-columns:repeat(4,1fr)}.ve-cach{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:2200px){.ve-ds{grid-template-columns:repeat(5,1fr)}}

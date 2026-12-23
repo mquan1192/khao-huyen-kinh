@@ -109,7 +109,7 @@ Dựng HTML của giao diện mới QMystic (bản D): bộ dựng HTML thoát c
 - `rust/crates/khk-giao-dien/src/trang_chu.rs`: Trang chủ (`/`, bản D2): huy hiệu âm dương và tên 考玄經 của bản cũ (chạm chữ để xem nghĩa); thẻ Hôm nay (ngày dương, âm lịch, can chi, ngày hoàng đạo hay hắc đạo, vòng 12 giờ hoàng đạo); sáu ô có hình động của bản cũ với icon nét (chữ Hán của ô chỉ hiện khi rê chuột, đưa tiêu điểm hoặc giữ tay); mục "Trong ngày": tứ trụ, tiết khí, quẻ giờ, Kỳ Môn giờ, ô Ngày (nên làm, kiêng), sắp tới (rằm, mùng một, tiết) kèm văn khấn.
 - `rust/crates/khk-giao-dien/src/tu_dien.rs`: Từ điển (`/tu-dien`, bản D2): toàn bộ thuật ngữ dựng sẵn ở máy chủ (nhóm, lời thường, lời sách, nguồn) và bảng chữ Hán (âm Hán Việt, nghĩa). Ô tìm (không phân biệt dấu), nút lọc nhóm và bộ đếm do `tu-dien.js` lo; không có JavaScript thì cả danh sách vẫn đọc được.
 - `rust/crates/khk-giao-dien/src/van_khan.rs`: Văn khấn (`/van-khan`): danh sách 20 lễ theo nhóm và trang một lễ (`/van-khan?bai=<mã>&ngay=<yyyy-mm-dd>`): bài khấn đã điền ngày âm và can chi, sắm lễ theo miền, trình tự, ghi chú, chỗ các bản khác nhau, nguồn.
-- `rust/crates/khk-giao-dien/src/ve.rs`: Về `QMystic` (`/ve`, bản D2): giới thiệu, cách dùng, con số của sổ đọc sách, cách làm, toàn bộ thư tịch chia theo môn (lọc bằng nút, `ve.js`) và các nhóm nguồn khác, liên kết GitHub nhỏ ở cuối.
+- `rust/crates/khk-giao-dien/src/ve.rs`: Về `QMystic` (`/ve`, bản D2): giới thiệu, các mục của trang, con số của sổ đọc sách, cách làm, toàn bộ thư tịch chia theo môn (lọc bằng nút, `ve.js`) và các nhóm nguồn khác, liên kết GitHub nhỏ ở cuối.
 
 ## khk-lich
 
