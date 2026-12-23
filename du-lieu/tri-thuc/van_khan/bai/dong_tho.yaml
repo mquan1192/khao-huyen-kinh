@@ -41,7 +41,7 @@ ghi_chu:
   - Lễ cất nóc, đổ mái dùng được bài này, đổi chữ "động thổ" thành "cất nóc" (vj_dt).
 di_ban:
   - muc: Số nén hương
-    ghi: Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). KHK không bắt buộc số nén.
+    ghi: Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). QMystic không bắt buộc số nén.
   - muc: Mượn tuổi
     ghi: Có bản dặn làm giấy bán tượng trưng đất cho người mượn tuổi, lúc nhập trạch mua lại (vj_dt, tvnd_dt). Đây là tục, theo lệ nhà.
 nguon: [vj_dt, tvnd_dt, vkct]

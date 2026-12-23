@@ -243,7 +243,7 @@
   ],
   "menh_vi_du": {
    "to": 386,
-   "ghi": "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của KHK.",
+   "ghi": "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của QMystic.",
    "nam": [
     {
      "nguyen": "thuong",
@@ -1449,7 +1449,7 @@
     "ban": 1,
     "han": "內水傾，務令其不傾，內水直，務令其不直。其法在做兜堂，度其長短，鎖為幾節",
     "dich": "Nước trong sân chảy dốc thì phải làm cho hết dốc, chảy thẳng thì phải làm cho hết thẳng. Cách làm là đắp sân lòng chảo hứng nước (兜堂), đo dài ngắn rồi khóa thành mấy đoạn.",
-    "nay": "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Suy luận từ dữ liệu hiện có.)",
+    "nay": "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Cách hiểu của trang.)",
     "khi": {
      "the_dat": [
       "nuoc_dam"
@@ -1508,7 +1508,7 @@
     "ban": 1,
     "han": "孤陽之地，下有合水，上無分水，倘或中有正穴，不可棄也，於來脈處，培土接之，分界其水，使兩邊而流",
     "dich": "Đất phía dưới có nước hợp lại mà phía trên không có sống đất chia nước, nếu giữa có chỗ kết thật thì đừng bỏ: đắp đất nối ở chỗ mạch tới, để nước chia ra chảy về hai bên.",
-    "nay": "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Suy luận từ dữ liệu hiện có: sách nói về mộ.)"
+    "nay": "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Cách hiểu của trang: sách nói về mộ.)"
    },
    {
     "id": "dao_ao_hoi_khi",
@@ -1591,7 +1591,7 @@
     "di_ban": "Bản Tứ khố chép 福徳.",
     "han": "先修刑禍，後修福德即吉。先修福德，後修刑禍即凶",
     "dich": "Sửa phương hình họa trước, phương phúc đức sau thì tốt. Sửa phương phúc đức trước, phương hình họa sau thì xấu. Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工).",
-    "nay": "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. KHK chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
+    "nay": "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. QMystic chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
    },
    {
     "id": "ho_chan_nuoc_dam",
@@ -1643,7 +1643,7 @@
     "ban": 2,
     "han": "宅水溝東南流，五實",
     "dich": "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm.",
-    "nay": "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; KHK ghi cả hai, không chọn."
+    "nay": "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
    }
   ],
   "truyen_thuyet": {
@@ -1654,8 +1654,8 @@
      "ten": "Trấn yểm long mạch",
      "han": "鎮壓龍脈",
      "ke": "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La.",
-     "sach": "Các sách phong thủy KHK đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, KHK chưa đọc bản gốc.",
-     "luu_y": "KHK không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
+     "sach": "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc.",
+     "luu_y": "QMystic không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
     },
     {
      "id": "xay_thap_tran",
@@ -1707,7 +1707,7 @@
      ],
      "khac_nhom": true
     },
-    "nay": "Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó. (Suy luận từ dữ liệu hiện có.)"
+    "nay": "Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó. (Cách hiểu của trang.)"
    },
    {
     "id": "o_phuong_tot",
@@ -1736,7 +1736,7 @@
       "bep_phuong_tot"
      ]
     },
-    "nay": "Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên 2). (Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng.)"
+    "nay": "Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên 2). (Cách hiểu của trang: sách nói cối xay, chuồng.)"
    },
    {
     "id": "cao_thap",
@@ -1766,7 +1766,7 @@
       "tuong_dam"
      ]
     },
-    "nay": "Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà. (Suy luận từ dữ liệu hiện có: sách nói đá lớn.)"
+    "nay": "Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà. (Cách hiểu của trang: sách nói đá lớn.)"
    },
    {
     "id": "lap_ao_sau",
@@ -1839,7 +1839,7 @@
       "cua"
      ]
     },
-    "nay": "Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ)."
+    "nay": "Chọn ngày ở trang Chọn ngày của QMystic (việc Sửa nhà, Động thổ)."
    },
    {
     "id": "da_thach_cam_duong",
@@ -1855,7 +1855,7 @@
       "dau_duong"
      ]
     },
-    "nay": "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Suy luận từ dữ liệu hiện có.)"
+    "nay": "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Cách hiểu của trang.)"
    },
    {
     "id": "da_can_nguyen",
@@ -1870,7 +1870,7 @@
       "mai_dam"
      ]
     },
-    "nay": "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Suy luận từ dữ liệu hiện có.)"
+    "nay": "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Cách hiểu của trang.)"
    },
    {
     "id": "da_ngoc_thanh",
@@ -2812,7 +2812,7 @@
     "quyen": 3,
     "muc": "章仲山宅断详注, 宁波府基",
     "han": "宁波府基　癸丁兼丑未　八运修造",
-    "dich": "Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). KHK lấy năm xây xong hoặc năm sửa lớn của căn nhà."
+    "dich": "Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). QMystic lấy năm xây xong hoặc năm sửa lớn của căn nhà."
    },
    {
     "id": "thanh_mon",
@@ -2868,7 +2868,7 @@
     "quyen": 5,
     "muc": "零神照神",
     "han": "惟五黄主运，须分甲申甲午二旬。上十年以戌丑为正吉零神，午丁为催吉照神；下十年以辰未为正吉零神，子癸为催吉照神。",
-    "dich": "Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. KHK vẫn tính theo quyển 1, phần này chỉ ghi để biết."
+    "dich": "Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. QMystic vẫn tính theo quyển 1, phần này chỉ ghi để biết."
    },
    {
     "id": "ngu_hoang_tu_tao",
@@ -2884,7 +2884,7 @@
     "quyen": 2,
     "muc": "论选择",
     "han": "太岁子年在坎、丑寅年在艮、卯年在震、辰巳年在巽、午年在离、未申年在坤、酉年在兑、戌亥年在乾，此为地盘一定之太岁也。",
-    "dich": "Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên KHK chỉ nêu phương."
+    "dich": "Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên QMystic chỉ nêu phương."
    },
    {
     "id": "thuy_phap",
@@ -2900,7 +2900,7 @@
     "quyen": 1,
     "muc": "论阴阳零正",
     "han": "子山必午向，得五属阴，逆排到向上是一，有水即吉。……余方得二三，谓之同元一气。",
-    "dich": "Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. KHK hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp."
+    "dich": "Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. QMystic hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp."
    },
    {
     "id": "thuy_phap_tuong_dac",
@@ -3007,11 +3007,11 @@
    },
    {
     "voi": "Lời tóm tắt đầu mỗi sơn của 九運挨星立成圖 (quyển 4, 江志伊 soạn), 24 dòng",
-    "ket": "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, KHK tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như KHK (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), KHK tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; KHK tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."
+    "ket": "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, QMystic tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như QMystic (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), QMystic tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; QMystic tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."
    },
    {
     "voi": "Lời án quyển 4 về số 5 ở cung thành môn (向旁天盘遇五黄…)",
-    "ket": "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); KHK lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."
+    "ket": "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); QMystic lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."
    },
    {
     "voi": "天玉經 (tnk)",
@@ -3298,7 +3298,7 @@
     "tac_gia": "Đời Minh, chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–678 (thiên 1–10)",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷",
-    "ghi": "Tam nguyên 180 năm, mỗi nguyên 60 năm, \"弘治十七年甲子以後上元\" (1504). Mô-đun Bát Trạch của KHK đã dùng."
+    "ghi": "Tam nguyên 180 năm, mỗi nguyên 60 năm, \"弘治十七年甲子以後上元\" (1504). Mô-đun Bát Trạch của QMystic đã dùng."
    },
    {
     "id": "tnnc",
@@ -3354,7 +3354,7 @@
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/葬書",
     "url_khac": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第665卷",
-    "ghi": "Sách âm trạch. KHK chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ."
+    "ghi": "Sách âm trạch. QMystic chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ."
    },
    {
     "id": "htk",
@@ -3373,7 +3373,7 @@
     "tac_gia": "Đề Tam Quốc Quản Lộ (管輅); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 655–664 (100 thiên, có lời chú)",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第655卷",
-    "ghi": "Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu KHK dùng là lời chú. Một bản."
+    "ghi": "Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu QMystic dùng là lời chú. Một bản."
    },
    {
     "id": "bst",
@@ -3391,7 +3391,7 @@
     "tac_gia": "Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 667, có lời chú",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第667卷",
-    "ghi": "Sách âm trạch. KHK lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản."
+    "ghi": "Sách âm trạch. QMystic lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản."
    },
    {
     "id": "tkd",
@@ -3409,7 +3409,7 @@
     "tac_gia": "Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 671–674",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷",
-    "ghi": "Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, KHK chỉ dùng phần lời. Một bản."
+    "ghi": "Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, QMystic chỉ dùng phần lời. Một bản."
    },
    {
     "id": "slqj",
@@ -3418,7 +3418,7 @@
     "tac_gia": "Nam Tống Trần Nguyên Lượng (陳元靚); bản Wikisource là bản khắc đời Nguyên (新編纂圖增類羣書類要事林廣記)",
     "loai": "co_thu",
     "url": "https://zh.wikisource.org/wiki/事林廣記/別集/卷05",
-    "ghi": "Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất KHK tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản."
+    "ghi": "Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất QMystic tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản."
    },
    {
     "id": "lbk",
@@ -3428,7 +3428,7 @@
     "loai": "co_thu",
     "url": "https://archive.org/details/1_20260605_20260605_0652",
     "url_khac": "https://archive.org/details/20260605_20260605_0605",
-    "ghi": "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); KHK chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
+    "ghi": "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); QMystic chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
    },
    {
     "id": "dttyeu",
@@ -3455,7 +3455,7 @@
     "tac_gia": "Thanh Vương Đạo Hanh (王道亨)",
     "loai": "co_thu",
     "url": "https://archive.org/details/20260509_20260509_1002",
-    "ghi": "Ảnh bản in chữ chì, 228 tờ. Đọc các tờ 33–38 và 55–58 (地盤正針, 陰陽龍, 中針人盤, 透地六十龍): thứ tự 24 sơn và cách chia ba sơn một quẻ trùng bảng KHK. Phần còn lại bàn long mạch, huyệt mộ, KHK không dùng."
+    "ghi": "Ảnh bản in chữ chì, 228 tờ. Đọc các tờ 33–38 và 55–58 (地盤正針, 陰陽龍, 中針人盤, 透地六十龍): thứ tự 24 sơn và cách chia ba sơn một quẻ trùng bảng QMystic. Phần còn lại bàn long mạch, huyệt mộ, QMystic không dùng."
    }
   ],
   "sach_thieu": [
@@ -4769,7 +4769,7 @@
    {
     "chu_de": "Tên cung thứ 4",
     "chon": "義 (Nghĩa)",
-    "ly_do": "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
+    "ly_do": "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên QMystic coi 凶 là lỗi khắc."
    },
    {
     "chu_de": "Tên cung thứ 8",
@@ -4784,7 +4784,7 @@
    {
     "chu_de": "Đổi ra cm",
     "chon": "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng",
-    "ly_do": "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Suy luận từ dữ liệu hiện có): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
+    "ly_do": "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Cách hiểu của trang): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
    },
    {
     "chu_de": "Hai mặt thước",
@@ -4894,7 +4894,7 @@
     "han": "貔貅",
     "tuc": "Đặt tượng tỳ hưu ở phòng khách hoặc bàn làm việc, đầu quay ra cửa, tin là giữ tiền của.",
     "sach": "Sách phong thủy đã đọc không nhắc. Trong sách sử, 貔貅 là tên một loài thú dữ (Sử ký, Ngũ Đế bản kỷ: Hoàng Đế dạy 熊羆貔貅貙虎 để đánh trận), không phải vật đặt trong nhà.",
-    "luu_y": "Tục mỗi nơi nói một khác về hướng đặt và số lượng; KHK không chọn hộ.",
+    "luu_y": "Tục mỗi nơi nói một khác về hướng đặt và số lượng; QMystic không chọn hộ.",
     "khi": {}
    },
    {
@@ -4921,7 +4921,7 @@
     "han": "五色",
     "tuc": "Chọn màu sơn, rèm, đồ đạc theo hành của mệnh: dùng màu của hành mình và của hành sinh ra hành mình.",
     "sach": "Năm màu ứng năm phương, năm hành là cách xếp có từ sách cổ (Chu lễ, Khảo công ký: đông xanh, nam đỏ, tây trắng, bắc đen, đất vàng). Dùng cách này để chọn màu nhà thì sách phong thủy đã đọc không nói.",
-    "luu_y": "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. KHK lấy theo cung mệnh cho khớp phần Bát Trạch.",
+    "luu_y": "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. QMystic lấy theo cung mệnh cho khớp phần Bát Trạch.",
     "khi": {}
    }
   ],

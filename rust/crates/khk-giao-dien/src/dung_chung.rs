@@ -200,6 +200,26 @@ pub(crate) fn ma_hoa_query(s: &str) -> String {
     ra
 }
 
+/// Chữ giản thể có trong các câu sách trích ở phần hướng dẫn (chữ chỉ viết vậy ở lối giản thể).
+const CHU_GIAN: &str = "为财门开运岁参详断细宫时说选择无犹观体迁纲脱静缠罗则";
+
+/// Câu Hán chép từ bản chữ giản thể.
+fn chu_gian(han: &str) -> bool {
+    han.chars().any(|c| CHU_GIAN.contains(c))
+}
+
+/// Mã ngôn ngữ của câu Hán, để trình duyệt chọn đúng phông.
+pub(crate) fn ma_han(han: &str) -> &'static str {
+    if chu_gian(han) { "zh-Hans" } else { "zh-Hant" }
+}
+
+/// Dòng ghi rõ câu Hán chép nguyên từ bản chữ giản thể (trang không tự đổi chữ của sách).
+pub(crate) fn ghi_chu_gian(h: &mut Html, han: &str) {
+    if chu_gian(han) {
+        h.the_chu("small", &[], "Chép theo bản chữ giản thể");
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{bo_ma_nguon, khung_gio, o_trong_dau, so_ngay_thang, tach_ghi_chu};
@@ -240,5 +260,12 @@ mod tests {
         assert_eq!(o_trong_dau(2027, 1), 4);
         assert_eq!(khung_gio("23:00-00:59"), "23–1h");
         assert_eq!(khung_gio("01:00-02:59"), "1–3h");
+    }
+
+    #[test]
+    fn cau_gian_the_ghi_ro() {
+        use super::ma_han;
+        assert_eq!(ma_han("月为提纲"), "zh-Hans");
+        assert_eq!(ma_han("月為提綱"), "zh-Hant");
     }
 }

@@ -726,7 +726,7 @@ fn buoc3(h: &mut Html, dm: &DanhMuc<'_>) {
     });
     h.the("details", &[("class", "pt-notes")], |h| {
         h.the_chu("summary", &[], "Cách tính phương, thước cửa");
-        goi_y_quet(h, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của KHK. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư.");
+        goi_y_quet(h, "Phương tính từ giữa nhà nhìn ra. Sách không nói đứng ở đâu để đo; đây là cách hiểu của QMystic. Chung cư lấy cửa căn hộ làm cửa chính (suy luận): sách không nói về chung cư.");
         goi_y_quet(h, "Kích thước cửa: đo ở nút Thước cửa. Sách tính theo thước thợ, không ghi ra cm.");
     });
     let dat = |h: &mut Html| {
@@ -916,7 +916,7 @@ fn boi_mach(h: &mut Html, d: &Value) {
                 h.chu("Trấn yểm, khai mở long mạch ");
                 h.the_chu("span", &[("class", "pt-tag tuc")], s(t, "nhan"));
             });
-            goi_y(h, "Những chuyện dưới đây hay được nhắc, nhưng sách KHK đã đọc không dạy cách làm. Ghi lại để biết, không phải lời sách.");
+            goi_y(h, "Những chuyện dưới đây hay được nhắc, nhưng sách QMystic đã đọc không dạy cách làm. Ghi lại để biết, không phải lời sách.");
             h.the("ul", &[("class", "pt-fix pt-tuc-l")], |h| {
                 for x in ds(t, "muc") {
                     h.the("li", &[], |h| {

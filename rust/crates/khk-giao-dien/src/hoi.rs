@@ -322,7 +322,15 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                         if let Some(html) = ket_qua {
                             h.chen_html_khong_thoat(html);
                         } else {
-                            crate::bieu_mau::kq_cho(h, "i-hoi");
+                            crate::bieu_mau::kq_cho(
+                                h,
+                                "i-hoi",
+                                &[
+                                    "Nghĩ một việc cụ thể, mỗi lần hỏi một việc.",
+                                    "Chọn cách hỏi ở hàng trên, điền ô bên trái rồi bấm Tính.",
+                                    "Chạm chữ có gạch chấm trong kết quả để xem nghĩa.",
+                                ],
+                            );
                         }
                     },
                 );

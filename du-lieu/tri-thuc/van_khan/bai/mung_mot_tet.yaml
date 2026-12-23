@@ -49,6 +49,6 @@ ghi_chu:
   - Bài này dùng được cho sáng mùng 2, mùng 3, đổi ngày cho đúng.
 di_ban:
   - muc: Thứ tự khấn
-    ghi: Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). KHK theo thứ tự đó.
+    ghi: Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). QMystic theo thứ tự đó.
 nguon: [voh_m1, plo_m1, bdt_m1, voh_hv, dmcl_tn]
 tin_cay: tuc_le

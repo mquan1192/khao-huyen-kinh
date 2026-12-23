@@ -48,7 +48,7 @@ fn ranh_gioi(code: &str) -> Option<&'static str> {
 /// Trạng thái nguyệt lệnh của engine: chỉ thuật lại quy tắc của sách, không kết luận.
 fn nguyet_lenh(code: &str) -> Option<&'static str> {
     match code {
-        "REVIEW" => Some("KHK chưa có quy tắc nào khớp, nên không kết luận"),
+        "REVIEW" => Some("QMystic chưa có quy tắc nào khớp, nên không kết luận"),
         "FORMATION_SUPPORTED" => {
             Some("theo quy tắc của sách, có dấu hiệu đỡ cho nguyệt lệnh (thành cách)")
         }
@@ -65,7 +65,9 @@ fn nguyet_lenh(code: &str) -> Option<&'static str> {
 /// Vượng nhược chỉ có khi người dùng khai; chữ Hán là nguyên chữ engine ghi.
 fn vuong_nhuoc(code: &str) -> Option<&'static str> {
     match code {
-        "UNRESOLVED" => Some("chưa khai. KHK không tự định; chỉ ghi khi anh/chị hoặc thầy khai rõ"),
+        "UNRESOLVED" => {
+            Some("chưa khai. QMystic không tự định; chỉ ghi khi anh/chị hoặc thầy khai rõ")
+        }
         "宜洩宜傷" => Some(
             "đã khai là vượng (mạnh). Hướng theo truyền thống: 宜洩宜傷 (tạm dịch: nên tiết bớt, nên chế bớt)",
         ),
@@ -223,7 +225,7 @@ fn luu_y(w: &str) -> String {
     else {
         return khong_doi();
     };
-    let mut body = than.replace("engine", "KHK");
+    let mut body = than.replace("engine", "QMystic");
     for han in THAP_THAN {
         if let Some(vi) = ten_than_vi(han) {
             body = body.replace(han, &format!("{vi} {han}"));
@@ -657,7 +659,8 @@ pub fn markdown(r: &Value) -> Result<String, LoiSo> {
     out.extend([
         "## 7. Lưu ý và ranh giới".to_owned(),
         String::new(),
-        "Các dòng dưới đây ghi KHK lấy phép tính từ đâu và chỗ nào còn chưa đối chiếu.".to_owned(),
+        "Các dòng dưới đây ghi QMystic lấy phép tính từ đâu và chỗ nào còn chưa đối chiếu."
+            .to_owned(),
         String::new(),
     ]);
     out.extend(
@@ -701,7 +704,7 @@ mod tests {
 
     #[test]
     fn luu_y_loi_thuong() {
-        assert_eq!(luu_y("[Tử Vi] MA_X: lời engine"), "Tử Vi: lời KHK");
+        assert_eq!(luu_y("[Tử Vi] MA_X: lời engine"), "Tử Vi: lời QMystic");
         assert_eq!(
             luu_y("[Bát Tự] không lập được: QUERY_YEAR_OUT_OF_RANGE: 七殺"),
             "Bát Tự: Thất Sát 七殺"

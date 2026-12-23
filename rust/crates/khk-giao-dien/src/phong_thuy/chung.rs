@@ -185,13 +185,13 @@ pub(super) fn doan_quet(h: &mut Html, the: &'static str, lop: &str, chu: &str) {
     h.the(the, &tt, |h| quet::quet(h, chu));
 }
 
-/// Ghi chú của công cụ: tách phần "(Suy luận…)" / "(Giả định…)" ở cuối câu cho dễ thấy.
+/// Ghi chú của công cụ: tách phần "(Cách hiểu của trang…)" / "(Giả định…)" ở cuối câu cho dễ thấy.
 pub(super) fn ghi_chu(h: &mut Html, list: &[Value]) {
     if list.is_empty() {
         return;
     }
     h.the("details", &[("class", "pt-notes")], |h| {
-        h.the_chu("summary", &[], "Ghi chú và chỗ còn suy luận");
+        h.the_chu("summary", &[], "Ghi chú và cách hiểu của trang");
         h.the("ul", &[], |h| {
             for x in list {
                 let x = x.as_str().unwrap_or_default();
@@ -209,7 +209,7 @@ pub(super) fn ghi_chu(h: &mut Html, list: &[Value]) {
     });
 }
 
-/// `"… (Suy luận …)"` ở cuối câu → (phần đầu, chữ trong ngoặc).
+/// `"… (Cách hiểu của trang …)"` ở cuối câu → (phần đầu, chữ trong ngoặc).
 fn tach_suy_luan(x: &str) -> Option<(&str, &str)> {
     let t = x.trim_end();
     let trong = t.strip_suffix(')')?;
@@ -218,7 +218,7 @@ fn tach_suy_luan(x: &str) -> Option<(&str, &str)> {
     if ben_trong.contains(')') {
         return None;
     }
-    (ben_trong.starts_with("Suy luận") || ben_trong.starts_with("Giả định"))
+    (ben_trong.starts_with("Cách hiểu của trang") || ben_trong.starts_with("Giả định"))
         .then(|| (&x[..mo], ben_trong))
 }
 
@@ -278,8 +278,8 @@ mod tests {
     #[test]
     fn suy_luan() {
         assert_eq!(
-            tach_suy_luan("Câu (Suy luận từ dữ liệu hiện có.)"),
-            Some(("Câu ", "Suy luận từ dữ liệu hiện có."))
+            tach_suy_luan("Câu (Cách hiểu của trang.)"),
+            Some(("Câu ", "Cách hiểu của trang."))
         );
         assert_eq!(tach_suy_luan("Câu (xkbf quyển 8)"), None);
     }

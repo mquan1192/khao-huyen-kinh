@@ -599,12 +599,12 @@ fn ket_qua(
         |ids: &[usize]| -> Vec<Value> { ids.iter().map(|&i| dong(&kq.ngay[i], people)).collect() };
     let rejected_dates: BTreeSet<String> = kq.loai.iter().map(|&i| iso(kq.ngay[i].ngay)).collect();
     let mut warnings = vec![
-        "CALENDAR_SHIM: lịch dùng để chọn ngày tính theo bảng tiết khí của KHK (số liệu thiên văn JPL)",
+        "CALENDAR_SHIM: lịch dùng để chọn ngày tính theo bảng tiết khí của QMystic (số liệu thiên văn JPL)",
         "HOUR_TABLE_PARTIAL: bảng giờ ở quyển 32 mới kiểm được một phần; với ngày chưa kiểm, giờ xét theo quan hệ giữa chi ngày và chi giờ (quyển 34)",
         "RANKING_FORMAL: thứ tự xếp hạng chỉ là cách sắp theo quy tắc của sách, không phải xác suất",
     ];
     if ["嫁娶", "結婚姻", "納采問名"].contains(&action) {
-        warnings.push("NO_PARTNER_AGE_MATCHING: KHK không xem hợp tuổi vợ chồng; chỉ xét từng người xung hay hợp với ngày");
+        warnings.push("NO_PARTNER_AGE_MATCHING: QMystic không xem hợp tuổi vợ chồng; chỉ xét từng người xung hay hợp với ngày");
     }
     if raw.get("site").is_none_or(Value::is_null)
         && ["修造動土", "興造動土", "安牀", "移徙"].contains(&action)

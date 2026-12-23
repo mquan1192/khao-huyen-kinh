@@ -44,7 +44,7 @@ const CACH_LAM: [(&str, &str, &str, &str); 5] = [
         "tach",
         "異",
         "Ghi chỗ khác nhau",
-        "Sách chép khác nhau thì nêu cả hai và nói KHK theo bên nào.",
+        "Sách chép khác nhau thì nêu cả hai và nói QMystic theo bên nào.",
     ),
     (
         "khien",
@@ -419,7 +419,7 @@ pub fn noi_dung(h: &mut Html) {
                 h.the_chu(
                     "p",
                     &[("class", "mu ve-gt")],
-                    "QMystic là tên mới của Khảo Huyền Kinh (KHK). Không ai chứng minh được thuật số đúng hay sai, vì vậy KHK chọn cách kiểm lại được: mỗi phép tính đều chỉ ra sách nào, quyển nào.",
+                    "QMystic là tên mới của Khảo Huyền Kinh (KHK). Không ai chứng minh được thuật số đúng hay sai, vì vậy QMystic chọn cách kiểm lại được: mỗi phép tính đều chỉ ra sách nào, quyển nào.",
                 );
             });
             h.the("div", &[("class", "ve-so")], |h| {

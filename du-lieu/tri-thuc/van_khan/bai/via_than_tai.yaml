@@ -37,6 +37,6 @@ ghi_chu:
   - Tục mua vàng ngày vía Thần Tài là tục mới, không thuộc nghi lễ (chưa đối chiếu nguồn).
 di_ban:
   - muc: Lễ vật
-    ghi: Bản của voh_tt kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); vietbao_tt chỉ ghi lễ chung. KHK không bắt buộc số lượng.
+    ghi: Bản của VOH kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); Việt Báo chỉ ghi lễ chung. QMystic không bắt buộc số lượng.
 nguon: [vietbao_tt, voh_tt, vkct]
 tin_cay: tuc_le

@@ -119,7 +119,7 @@ pub fn di_ban_khoi_viet(can: usize) -> Option<&'static str> {
 pub fn di_ban_tu_hoa(can: usize) -> Option<&'static str> {
     match can {
         6 => Some(
-            "có ba cách hay gặp: (1) Âm Khoa, Đồng Kỵ (bản chép mạng của Toàn Thư, KHK đang dùng); (2) Đồng Khoa, Tướng Kỵ (bản khắc của Toàn Thư, cả bài ca lẫn lá số mẫu); (3) Đồng Khoa, Âm Kỵ (sách Việt); phái Trung Châu còn dùng Phủ Khoa, Đồng Kỵ",
+            "có ba cách hay gặp: (1) Âm Khoa, Đồng Kỵ (bản chép mạng của Toàn Thư, QMystic đang dùng); (2) Đồng Khoa, Tướng Kỵ (bản khắc của Toàn Thư, cả bài ca lẫn lá số mẫu); (3) Đồng Khoa, Âm Kỵ (sách Việt); phái Trung Châu còn dùng Phủ Khoa, Đồng Kỵ",
         ),
         8 => Some(
             "bản khác chép: Tả Phù Khoa thay cho Thiên Phủ Khoa (iztro, Nhật Nguyệt, đa số phần mềm Việt)",
@@ -175,11 +175,11 @@ const LUU_Y_ENGINE: [(&str, &str); 26] = [
     ),
     (
         "庚 row is witness-conflicted; this profile explicitly selects 日武陰同",
-        "TU_HOA_CANH: tứ hóa của năm Canh mỗi bản chép một khác; KHK chọn 日武陰同 (Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng)",
+        "TU_HOA_CANH: tứ hóa của năm Canh mỗi bản chép một khác; QMystic chọn 日武陰同 (Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng)",
     ),
     (
         "壬 row has a Quanji comparison lead conflict; this profile explicitly selects 梁紫府武",
-        "TU_HOA_NHAM: tứ hóa của năm Nhâm khác với bản Toàn Tập; KHK chọn 梁紫府武 (Thiên Lương, Tử Vi, Thiên Phủ, Vũ Khúc)",
+        "TU_HOA_NHAM: tứ hóa của năm Nhâm khác với bản Toàn Tập; QMystic chọn 梁紫府武 (Thiên Lương, Tử Vi, Thiên Phủ, Vũ Khúc)",
     ),
     (
         "primary verse gives paired locations; star-to-branch order is not promoted here",
@@ -199,11 +199,11 @@ const LUU_Y_ENGINE: [(&str, &str); 26] = [
     ),
     (
         "source transcription specifies direction/adjacent palace; age-span convention is not silently inferred",
-        "DAI_HAN_CHIEU: bản chép chỉ nói đại hạn đi theo chiều nào, sang ô kề nào; KHK không tự suy thêm mỗi hạn gồm những tuổi nào",
+        "DAI_HAN_CHIEU: bản chép chỉ nói đại hạn đi theo chiều nào, sang ô kề nào; QMystic không tự suy thêm mỗi hạn gồm những tuổi nào",
     ),
     (
         "bureau-number start age is a common later operational profile; not asserted here as scan-collated Quanshu wording",
-        "DAI_HAN_KHOI_TUOI: lấy số Cục làm tuổi bắt đầu đại hạn là cách người đời sau thường dùng; KHK không khẳng định đó là nguyên văn Toàn Thư",
+        "DAI_HAN_KHOI_TUOI: lấy số Cục làm tuổi bắt đầu đại hạn là cách người đời sau thường dùng; QMystic không khẳng định đó là nguyên văn Toàn Thư",
     ),
     (
         "age-1 stepping is an explicit computational indexing profile layered on the source start/direction rule",
@@ -219,7 +219,7 @@ const LUU_Y_ENGINE: [(&str, &str); 26] = [
     ),
     (
         "leap-month handling not established for these month-dependent auxiliary operators",
-        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận: chưa có quy tắc cho các sao phụ đặt theo tháng, nên KHK chưa đặt",
+        "THANG_NHUAN_PHU_TINH: sinh tháng nhuận: chưa có quy tắc cho các sao phụ đặt theo tháng, nên QMystic chưa đặt",
     ),
     (
         "leap month: month-dependent auxiliary stars left unresolved; 身命 following-month rule is not generalized",
@@ -231,7 +231,7 @@ const LUU_Y_ENGINE: [(&str, &str); 26] = [
     ),
     (
         "Ziwei day-boundary profile unresolved; do not silently import BaZi convention",
-        "RANH_NGAY_TU_VI: Tử Vi chưa định ngày mới bắt đầu từ lúc nào trong giờ Tý; KHK không tự lấy quy ước của Bát Tự",
+        "RANH_NGAY_TU_VI: Tử Vi chưa định ngày mới bắt đầu từ lúc nào trong giờ Tý; QMystic không tự lấy quy ước của Bát Tự",
     ),
     (
         "birth-time uncertainty requires sensitivity analysis across affected double-hours",

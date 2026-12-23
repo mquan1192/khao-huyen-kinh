@@ -1,6 +1,7 @@
 //! Thẻ hướng dẫn của Hỏi một việc và Công cụ khác: "Cách dùng" trên biểu mẫu, "Cách đọc" và "Đọc theo
 //! thứ tự nào" cạnh kết quả, lời sách đi kèm. Nội dung giữ nguyên từ `huong-dan.js`.
 
+use crate::dung_chung::{ghi_chu_gian, ma_han};
 use crate::html::Html;
 use crate::khung::chu_han;
 
@@ -202,8 +203,9 @@ pub(crate) fn loi_sach(h: &mut Html, rows: &[LoiSach]) {
         h.the_chu("summary", &[], &format!("Lời sách ({})", rows.len()));
         for (han, vi, nguon) in rows {
             h.the("blockquote", &[("class", "hd-trich")], |h| {
-                h.the_chu("span", &[("lang", "zh-Hant")], han);
+                h.the_chu("span", &[("lang", ma_han(han))], han);
                 h.the_chu("small", &[], &format!("{vi} ({nguon})"));
+                ghi_chu_gian(h, han);
             });
         }
     });
@@ -260,8 +262,9 @@ pub(crate) fn buoc_chi(h: &mut Html, id: &str, nhan: &str, tieu_de: &str, buoc: 
                     h.the_chu("p", &[], &b.loi);
                     if let Some((han_vb, vi, nguon)) = b.trich {
                         h.the("blockquote", &[("class", "hd-trich")], |h| {
-                            h.the_chu("span", &[("lang", "zh-Hant")], han_vb);
+                            h.the_chu("span", &[("lang", ma_han(han_vb))], han_vb);
                             h.the_chu("small", &[], &format!("{vi} ({nguon})"));
+                            ghi_chu_gian(h, han_vb);
                         });
                     }
                 });

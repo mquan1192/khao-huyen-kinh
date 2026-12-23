@@ -17,7 +17,7 @@ use crate::dich_chung::{
 use crate::py;
 
 const SCHEMA: &str = "KHK_LUC_HAO_CLI_V1";
-const NAJIA_NOTE: &str = "NAJIA_EDITORIAL_LAYER: ghi chú nguồn, không phải lỗi. Bảng nạp giáp KHK dùng do người chép Wikisource thêm vào đầu sách, đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi), và được 10 sách cổ xác nhận: 御定星厯考原, 欽定協紀辨方書, 易學啟蒙通釋, 易通變, 增刪卜易, 遁甲演義, 靈城精義, 天原發微, 催官篇, 三命通會. Riêng địa chi của hào hai, hào ba chỉ 增刪卜易 nêu trực tiếp";
+const NAJIA_NOTE: &str = "NAJIA_EDITORIAL_LAYER: ghi chú nguồn, không phải lỗi. Bảng nạp giáp QMystic dùng do người chép Wikisource thêm vào đầu sách, đã so với 八卦各宮全圖 và khớp cả 64 quẻ (trừ 5 chỗ chép lỗi), và được 10 sách cổ xác nhận: 御定星厯考原, 欽定協紀辨方書, 易學啟蒙通釋, 易通變, 增刪卜易, 遁甲演義, 靈城精義, 天原發微, 催官篇, 三命通會. Riêng địa chi của hào hai, hào ba chỉ 增刪卜易 nêu trực tiếp";
 
 /// (vạch, hào động) của một giá trị hào; khóa đã `strip().lower()`.
 fn gia_tri_hao(k: &str) -> Option<(u8, bool)> {
@@ -380,7 +380,7 @@ fn build(raw: &Map<String, Value>) -> Result<Value, LoiDich> {
             if present.len() > 1 {
                 warnings.push(
                     "USEFUL_MULTIPLE: dụng thần có ở nhiều hào; 增刪卜易 có phép chọn (hào động, hào trì Thế, \
-                     hào không vong…) nhưng KHK không tự chọn"
+                     hào không vong…) nhưng QMystic không tự chọn"
                         .into(),
                 );
             }
@@ -416,7 +416,7 @@ fn build(raw: &Map<String, Value>) -> Result<Value, LoiDich> {
     warnings.push(NAJIA_NOTE.into());
     if tc.khai_tay {
         warnings.push(
-            "TIME_CONTEXT_USER_DECLARED: nguyệt kiến và nhật thần do người gieo tự khai, KHK không tính từ lịch"
+            "TIME_CONTEXT_USER_DECLARED: nguyệt kiến và nhật thần do người gieo tự khai, QMystic không tính từ lịch"
                 .into(),
         );
     }

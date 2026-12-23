@@ -48,8 +48,8 @@ di_ban:
   - muc: Phương tiện tiễn ông Táo
     ghi: Miền Bắc dùng cá chép sống ("mua con cá chép để làm ngựa cho Táo quân lên chầu trời", vnpt); miền Nam đốt cò ngựa giấy (tcct_tao).
   - muc: Ngày rước ông Táo về
-    ghi: Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). KHK ghi cả hai, theo lệ nhà.
+    ghi: Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). QMystic ghi cả hai, theo lệ nhà.
   - muc: Lời khấn
-    ghi: Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của vne_tao mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng "Cẩn cáo, thượng hưởng".
+    ghi: Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của VnExpress mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng "Cẩn cáo, thượng hưởng".
 nguon: [vnpt, vkct, plo_tao, vnn_tao, vne_tao, tcct_tao]
 tin_cay: tuc_le

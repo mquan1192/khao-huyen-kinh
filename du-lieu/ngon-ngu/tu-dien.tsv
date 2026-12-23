@@ -32,7 +32,7 @@ Bốn sách chép trùng nhau	Four books copy the same	四書の写しが一致�
 Can {x} sách Trung Hoa ở {x}	For the stem {1} Chinese books use {2}	{1}干について中国の書物は{2}とします
 Can chi của ngày gieo quẻ, dùng để xét vạch được giúp hay bị khắc	Stem and branch of the day of casting, used to see whether a line is helped or controlled	占った日の干支。爻が助けられるか剋されるかを見ます
 Can chi của năm đang xem, xét cùng vận {n} năm đang đi	Stem and branch of the year viewed, read with the current {1}-year pillar	見る年の干支。現在の{1}年の運と合わせて見ます
-Can chi tháng đổi từ đúng giờ ấy; KHK xét tháng của ngày lúc {n} giờ, lịch in thường tính cả ngày theo tháng mới	The month's stem and branch change at that very hour; KHK takes the month of a day at {1} o'clock, while printed calendars usually count the whole day in the new month	月の干支はその時刻に替わります。KHKは日の月を{1}時で判定し、市販の暦は多くその日全体を新しい月に数えます
+Can chi tháng đổi từ đúng giờ ấy; QMystic xét tháng của ngày lúc {n} giờ, lịch in thường tính cả ngày theo tháng mới	The month's stem and branch change at that very hour; QMystic takes the month of a day at {1} o'clock, while printed calendars usually count the whole day in the new month	月の干支はその時刻に替わります。QMysticは日の月を{1}時で判定し、市販の暦は多くその日全体を新しい月に数えます
 Can dương đi thuận, can âm đi nghịch	Yang stems go forward, yin stems backward	陽干は順行、陰干は逆行します
 Can ngày khắc can năm sinh, chi ngày xung chi năm sinh	The day stem controls the birth year stem and the day branch clashes with the birth year branch	日干が生年の干を剋し、日支が生年の支と冲します
 Can ngày trùng can năm sinh, chi ngày xung chi năm sinh	The day stem equals the birth year stem and the day branch clashes with the birth year branch	日干が生年の干と同じで、日支が生年の支と冲します
@@ -124,7 +124,7 @@ Các can ẩn trong mỗi địa chi; bản khí là can chính, còn lại là 
 Các sao an theo can hoặc chi của trụ năm, trụ tháng, trụ ngày	Stars placed by the stem or branch of the year, month or day pillar	年柱、月柱、日柱の干または支で配する星
 Các sao, tứ hóa an theo can chi của năm đang xem	Stars and four transformations placed by the stem and branch of the year viewed	見る年の干支で配する星と四化
 Các thần sát mà sách an cho ngày ấy theo tháng, mùa và can chi ngày	Spirits the books assign to that day by month, season and the day's stem and branch	月、季節、日の干支により書物がその日に配する神煞
-Các tục dân gian Việt khi chọn năm làm việc lớn, không có trong sách cổ Trung Hoa mà KHK dùng	Vietnamese folk customs for choosing the year of major undertakings, not found in the old Chinese books KHK uses	大きな事をする年を選ぶベトナムの民間の習わし。KHKが用いる中国の古書にはありません
+Các tục dân gian Việt khi chọn năm làm việc lớn, không có trong sách cổ Trung Hoa mà QMystic dùng	Vietnamese folk customs for choosing the year of major undertakings, not found in the old Chinese books QMystic uses	大きな事をする年を選ぶベトナムの民間の習わし。QMysticが用いる中国の古書にはありません
 Cách hiện các mức của sách thành {n}–{n} cho dễ nhìn; không phải xác suất	A way of showing the books' grades as {1}–{2} for easy viewing; not a probability	書物の段階を見やすく{1}–{2}で示したもので、確率ではありません
 Cách định cục khác: lấy tiết khí đang hành, nguyên theo ngày {x} hoặc {x} gần nhất	Another way to fix the Ju: takes the current solar term, with the cycle set by the nearest {1} or {2} day	局を定める別の法：現在の節気を取り、元は最も近い{1}または{2}の日による
 Cát thần theo can chi ngày	Good spirit by the day's stem and branch	日の干支による吉神
@@ -419,7 +419,7 @@ Hai gò đứng hai bên cửa nước như hai cánh cổng	Two mounds on eithe
 Hai phía đối nhau	Two sides facing each other	二つは向かい合います
 Hai phương nằm hai bên phía trước mặt nhà, nơi sách nói có thể đón thêm khí	The two directions beside the front of the house, where the book says more qi can be received	家の前の両脇の二方位。書物はさらに気を迎えられる所とします
 Hiện là vận {n}, từ {n} đến {n}	Now is period {1}, from {2} to {3}	今は第{1}運、{2}年から{3}年まで
-Hiệp Kỷ chép lại để bác bỏ, nên KHK chỉ báo, không tính điểm	Xie Ji copies it only to reject it, so KHK only mentions it without scoring	『協紀』は退けるために写しているため、KHKは知らせるだけで点数に入れません
+Hiệp Kỷ chép lại để bác bỏ, nên QMystic chỉ báo, không tính điểm	Xie Ji copies it only to reject it, so QMystic only mentions it without scoring	『協紀』は退けるために写しているため、QMysticは知らせるだけで点数に入れません
 Hiệp Kỷ chép phép này từ Tây Vực và không dùng để chọn ngày, nên lịch chỉ ghi để đối chiếu	Xie Ji copies this method from the Western Regions and does not use it to choose days, so the calendar notes it only for comparison	『協紀』はこの法を西域のものとして写し、択日には用いないため、暦は照らし合わせ用に記すだけです
 Hành này chế hành kia: rễ cây xuyên đất, đất ngăn nước, nước dập lửa, lửa nung kim, dao chặt cây	This element checks that one: roots pierce earth, earth dams water, water puts out fire, fire melts metal, the blade cuts the tree	一方が他方を抑える：根は土を貫き、土は水を防ぎ、水は火を消し、火は金を溶かし、刃は木を切る
 Hành này nuôi hành kia: cây cháy thành lửa, lửa thành tro đất, đất chứa kim, kim tụ nước, nước nuôi cây	This element feeds that one: wood burns into fire, fire leaves earth as ash, earth holds metal, metal gathers water, water feeds wood	一方が他方を養う：木は燃えて火となり、火は灰の土となり、土は金を含み、金は水を集め、水は木を養う
@@ -432,20 +432,20 @@ Hướng nhà lệch sang phần bên cạnh của la bàn	The facing leans towa
 Hướng tinh	Facing star	向星
 Hỏa am	Huo An (stove)	火唵（かまど）
 Hợp thập	Sum of ten	合十
-KHK chưa đối chiếu bản in	KHK has not checked the printed edition	KHKは刊本と照合していません
-KHK chỉ ghi sao ở cột nào, không nói tốt xấu	KHK only notes which column the star is in, without good or bad	KHKは星がどの柱にあるかを記すだけで、吉凶は述べません
-KHK chỉ nêu sao rơi vào trụ nào kèm câu sách, không tự phán tốt xấu	KHK only gives the pillar the star falls in with the book's line and does not judge good or bad itself	KHKは星の入る柱と書物の句を示すだけで、自ら吉凶を断じません
-KHK chỉ xét dương trạch; âm trạch chỉ có văn khấn và thẻ tri thức	KHK judges only yang dwellings; for yin dwellings there are only prayers and knowledge cards	KHKは陽宅だけを見ます。陰宅は祭文と知識の札だけです
-KHK không an cho can âm	KHK does not place it for yin stems	KHKは陰干には配しません
-KHK làm thành bảng kiểm theo câu sách, chỉ đếm câu khớp	KHK turned it into a checklist after the book's lines and only counts matching lines	KHKは書物の句に従って確認表にし、合う句だけを数えます
-KHK theo {x} (nhà ở) và {x} (la bàn, tam nguyên)	KHK follows {1} (dwellings) and {2} (compass, three cycles)	KHKは『{1}』（住まい）と『{2}』（羅盤、三元）によります
-KHK theo {x}, một sách, một phái	KHK follows {1}, one book, one school	KHKは『{1}』によります。一書、一派です
-KHK theo cách thông dụng; sách Việt có thể đặt ở ô khác	KHK follows the common way; Vietnamese books may put it in another cell	KHKは通用の方法によります。ベトナムの書物では別の欄に置くことがあります
-KHK tính theo giờ Việt Nam nên đôi khi lệch một ngày so với lịch Trung Quốc	KHK uses Vietnam time, so it can sometimes differ by one day from the Chinese calendar	KHKはベトナム時間で計算するため、中国の暦と一日ずれることがあります
+QMystic chưa đối chiếu bản in	QMystic has not checked the printed edition	QMysticは刊本と照合していません
+QMystic chỉ ghi sao ở cột nào, không nói tốt xấu	QMystic only notes which column the star is in, without good or bad	QMysticは星がどの柱にあるかを記すだけで、吉凶は述べません
+QMystic chỉ nêu sao rơi vào trụ nào kèm câu sách, không tự phán tốt xấu	QMystic only gives the pillar the star falls in with the book's line and does not judge good or bad itself	QMysticは星の入る柱と書物の句を示すだけで、自ら吉凶を断じません
+QMystic chỉ xét dương trạch; âm trạch chỉ có văn khấn và thẻ tri thức	QMystic judges only yang dwellings; for yin dwellings there are only prayers and knowledge cards	QMysticは陽宅だけを見ます。陰宅は祭文と知識の札だけです
+QMystic không an cho can âm	QMystic does not place it for yin stems	QMysticは陰干には配しません
+QMystic làm thành bảng kiểm theo câu sách, chỉ đếm câu khớp	QMystic turned it into a checklist after the book's lines and only counts matching lines	QMysticは書物の句に従って確認表にし、合う句だけを数えます
+QMystic theo {x} (nhà ở) và {x} (la bàn, tam nguyên)	QMystic follows {1} (dwellings) and {2} (compass, three cycles)	QMysticは『{1}』（住まい）と『{2}』（羅盤、三元）によります
+QMystic theo {x}, một sách, một phái	QMystic follows {1}, one book, one school	QMysticは『{1}』によります。一書、一派です
+QMystic theo cách thông dụng; sách Việt có thể đặt ở ô khác	QMystic follows the common way; Vietnamese books may put it in another cell	QMysticは通用の方法によります。ベトナムの書物では別の欄に置くことがあります
+QMystic tính theo giờ Việt Nam nên đôi khi lệch một ngày so với lịch Trung Quốc	QMystic uses Vietnam time, so it can sometimes differ by one day from the Chinese calendar	QMysticはベトナム時間で計算するため、中国の暦と一日ずれることがあります
 Khi xem một ô, sách xét cùng ô đối diện và hai ô tam hợp (cách {n} ô về mỗi phía)	When viewing a cell, the books read it with the opposite cell and the two in three harmony ({1} cells away on each side)	ある欄を見るとき、書物は向かいの欄と三合の二つの欄（両側へ{1}つずつ離れる）を合わせて見ます
 Khoảng trống sát ngay phía trước nhà	The open space close in front of the house	家のすぐ前の空き地
 Khác cung {x}	Different from the {1} palace	{1}宮とは別のものです
-Khác sao 天空 của Toàn Thư, ở KHK ghi là Địa Không	Different from the star 天空 of the Quan Shu, which KHK calls Di Kong	『全書』の天空とは別の星で、KHKはそれを地空と記します
+Khác sao 天空 của Toàn Thư, ở QMystic ghi là Địa Không	Different from the star 天空 of the Quan Shu, which QMystic calls Di Kong	『全書』の天空とは別の星で、QMysticはそれを地空と記します
 Không có mục nào khớp	No matching entry	該当する項目はありません
 Khối {n} ngày bắt đầu trước khi tiết khí tới, nên dùng sớm tiết sắp tới	A {1}-day block that starts before the solar term comes, so the coming term is used early	節気の前に始まる{1}日の区切り。次の節気を早く用います
 Khối {n} ngày bắt đầu đúng ngày tiết khí tới	A {1}-day block that starts exactly on the day of the solar term	節気の日にちょうど始まる{1}日の区切り
@@ -575,8 +575,8 @@ Sách bổ	Chai Bu	拆補
 Sách cho là lo về người trong nhà	The book says it governs the people of the house	書物は家の人を司るとします
 Sách cho là lo về tiền của	The book says it governs wealth	書物は財を司るとします
 Sách coi là cách đặt hướng tốt	The books regard it as a good facing	書物はよい立向とします
-Sách cổ Trung Hoa mà KHK dùng không có các tục này	The old Chinese books KHK uses do not have these customs	KHKが用いる中国の古書にこれらの習わしはありません
-Sách cổ chép lại để bác bỏ, nên KHK chỉ báo, không tính điểm	Old books copy it only to reject it, so KHK only mentions it without scoring	古書は退けるために写しているため、KHKは知らせるだけで点数に入れません
+Sách cổ Trung Hoa mà QMystic dùng không có các tục này	The old Chinese books QMystic uses do not have these customs	QMysticが用いる中国の古書にこれらの習わしはありません
+Sách cổ chép lại để bác bỏ, nên QMystic chỉ báo, không tính điểm	Old books copy it only to reject it, so QMystic only mentions it without scoring	古書は退けるために写しているため、QMysticは知らせるだけで点数に入れません
 Sách dùng để xem việc diễn ra giữa chừng	The books use it to see how the matter goes midway	書物は途中の成り行きを見るのに用います
 Sách dẫn câu 山管人丁: sơn lo về người	The book quotes 山管人丁: the mountain governs people	書物は山管人丁の句を引く：山は人を司る
 Sách dẫn câu 水管財: phía nước, cửa lo về của	The book quotes 水管財: the side of water and door governs wealth	書物は水管財の句を引く：水と門の側は財を司る
@@ -594,7 +594,7 @@ Sách ghi hành hóa ra của từng cặp, nhưng phải đủ điều kiện m
 Sách gọi là phép quan trọng nhất	The book calls it the most important method	書物は最も大切な法と呼びます
 Sách gọi là thần hư hao; đại hạn, tiểu hạn gặp mà không có sao tốt thì kỵ	The book calls it the spirit of waste; bad for a decade or minor limit without good stars	書物は虚耗の神と呼びます。大限や小限が吉星なしに会えば忌みます
 Sách gọi là thần truyền sứ; hạn gặp cùng sao xấu thì kỵ	The book calls it the messenger spirit; bad when a limit meets it with harsh stars	書物は伝使の神と呼びます。限が凶星とともに会えば忌みます
-Sách gốc KHK dùng không có bài an sao này, nên KHK không nói tốt xấu	The source book KHK uses has no verse for this star, so KHK does not say good or bad	KHKの用いる原書にこの星の配し方の歌がないため、KHKは吉凶を述べません
+Sách gốc QMystic dùng không có bài an sao này, nên QMystic không nói tốt xấu	The source book QMystic uses has no verse for this star, so QMystic does not say good or bad	QMysticの用いる原書にこの星の配し方の歌がないため、QMysticは吉凶を述べません
 Sách không dùng để chọn ngày, lịch chỉ ghi để đối chiếu	The books do not use it to choose days; the calendar notes it only for comparison	書物は択日に用いず、暦は照らし合わせ用に記すだけです
 Sách không đổi ra cm	The books do not convert to cm	書物はcmに直していません
 Sách kể cùng Tam Thai, Tả Hữu khi luận quý hiển	The book lists it with San Tai, Zuo Fu and You Bi when speaking of rank	書物は貴顕を論じるとき三台、左輔、右弼とともに挙げます
@@ -614,7 +614,7 @@ Sách nói tốt ngang hợp thập	The book says it is as good as the sum of te
 Sách nói vận nào cũng tốt	The book says it is good in every period	書物はどの運でも吉とします
 Sách nói đặt hướng kỵ nhất là cách này	The book says this is the worst form for setting a facing	書物は立向でこの形を最も忌むとする
 Sách nói đủ cả bốn là đất quý nhất	The book says land with all four is the most precious	書物は四つそろう土地を最も貴いとします
-Sách phong thủy KHK đã đọc không dạy; KHK ghi là truyền thuyết, chưa có sách	The feng shui books KHK has read do not teach it; KHK records it as legend, no book yet	KHKが読んだ風水書は教えていません。KHKは言い伝え、書物は未確認と記します
+Sách phong thủy QMystic đã đọc không dạy; QMystic ghi là truyền thuyết, chưa có sách	The feng shui books QMystic has read do not teach it; QMystic records it as legend, no book yet	QMysticが読んだ風水書は教えていません。QMysticは言い伝え、書物は未確認と記します
 Sách quý thủy khẩu kín, có gò hay cây che; trống trải thì khí tản	The books value a closed water mouth with mounds or trees; if it is open the qi scatters	書物は丘や木で閉じた水口を貴びます。開いていれば気が散ります
 Sách tìm nó ẩn dưới một vạch của quẻ gốc cùng nhóm	The books look for it hidden under a line of the base hexagram of the same group	書物は同じ組の本の卦の爻の下に隠れるものを探します
 Sách xếp cùng {x} là ác diệu, chủ buồn phiền	The book ranks it with {1} as an evil star, for sorrow	書物は{1}とともに悪曜とし、憂いを主るとします
@@ -690,14 +690,14 @@ Tiệt lộ phân phòng	Partitioned rooms	截路分房
 Toàn Thư an sao này theo năm đang xem	The Quan Shu places this star by the year viewed	『全書』はこの星を見る年で配します
 Toàn Thư chỉ an {x}, {x}, {x}, {x} theo năm đang xem	The Quan Shu places {1}, {2}, {3}, {4} only by the year viewed	『全書』は{1}、{2}、{3}、{4}を見る年だけで配します
 Toàn Thư chỉ cho cách an, không luận riêng	The Quan Shu gives only the placement, without a reading of its own	『全書』は配し方だけを示し、別に論じていません
-Toàn Thư gọi là 天空; KHK ghi Địa Không để khỏi lẫn với {x} của sách Việt	The Quan Shu calls it 天空; KHK writes Di Kong to avoid mixing it with the {1} of Vietnamese books	『全書』は天空と呼びます。ベトナムの書物の{1}と混同しないよう、KHKは地空と記します
+Toàn Thư gọi là 天空; QMystic ghi Địa Không để khỏi lẫn với {x} của sách Việt	The Quan Shu calls it 天空; QMystic writes Di Kong to avoid mixing it with the {1} of Vietnamese books	『全書』は天空と呼びます。ベトナムの書物の{1}と混同しないよう、QMysticは地空と記します
 Toàn Thư không có bài riêng, đây là cách thông dụng (sách an lưu Lộc, Dương, Đà cùng kiểu)	The Quan Shu has no verse of its own; this is the common way (the book places annual Lu, Yang and Tuo the same way)	『全書』に専用の歌はなく、これは通用の方法です（書物は流年の禄、羊、陀を同じ形で配します）
 Trang không tự chọn những ngày này	The page does not choose these days by itself	ページはこれらの日を自動では選びません
 Trong {x}, {x} còn là một bát thần, chủ hòa hợp	In {1}, {2} is also one of the eight spirits, for harmony	{1}では{2}は八神の一つでもあり、和合を主ります
 Trên lá số có viền đứt	It has a dashed border on the chart	命盤では破線の枠が付きます
 Trên lá số là bốn nhãn màu	On the chart they are the four colored labels	命盤では色の付いた四つの札です
 Trấn yểm	Suppressing with talismans	鎮圧
-Tuổi Tý, Ngọ nguyên văn gộp Hỏa Linh, không tách, nên KHK để ngỏ	For Zi and Wu years the original text joins Huo and Ling without separating them, so KHK leaves it open	子年と午年について原文は火鈴をまとめて分けていないため、KHKは未定とします
+Tuổi Tý, Ngọ nguyên văn gộp Hỏa Linh, không tách, nên QMystic để ngỏ	For Zi and Wu years the original text joins Huo and Ling without separating them, so QMystic leaves it open	子年と午年について原文は火鈴をまとめて分けていないため、QMysticは未定とします
 Tuổi bắt đầu vận {n} năm đầu tiên	The age at which the first {1}-year period begins	最初の{1}年の運が始まる年
 Tuổi mụ	East Asian age	数え年
 Tuổi tính theo âm lịch: lấy năm đang xem trừ năm sinh, rồi cộng thêm {n}	Age by the lunar calendar: the year viewed minus the birth year, plus {1}	旧暦による年齢：見る年から生まれ年を引き、{1}を足します

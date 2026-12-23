@@ -148,7 +148,15 @@ pub fn trang(bc: &BoiCanh<'_>, ket_qua: Option<&str>) -> String {
                             Some(k) => {
                                 h.chen_html_khong_thoat(k);
                             }
-                            None => kq_cho(h, Man::HopTuoi.bieu_tuong()),
+                            None => kq_cho(
+                                h,
+                                Man::HopTuoi.bieu_tuong(),
+                                &[
+                                    "Nhập ngày sinh dương lịch hoặc âm lịch của hai người.",
+                                    "Kết quả ghi từng cách xem: hợp, trung bình hay kỵ.",
+                                    "Mỗi cách kèm câu sách và tên sách, không cộng thành điểm.",
+                                ],
+                            ),
                         }
                     });
                 });

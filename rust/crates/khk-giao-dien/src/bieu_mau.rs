@@ -376,10 +376,18 @@ pub fn viet_hoa(s: &str) -> String {
 
 /// Ô chờ kết quả khi chưa tính: trên màn rộng cột phải không để trống; dưới 1024 px ẩn (xem `tra-cuu.css`).
 /// `core.js` thay cả nội dung ô kết quả nên ô chờ tự mất khi có kết quả.
-pub(crate) fn kq_cho(h: &mut Html, ma_icon: &str) {
+/// `cach` là vài bước dùng trang, rỗng khi cạnh đó đã có hướng dẫn.
+pub(crate) fn kq_cho(h: &mut Html, ma_icon: &str, cach: &[&str]) {
     h.the("div", &[("class", "wg kq-cho")], |h| {
         crate::khung::bieu_tuong(h, ma_icon);
         h.the_chu("p", &[("class", "mu")], "Kết quả hiện ở đây.");
+        if !cach.is_empty() {
+            h.the("ol", &[("class", "kq-cach")], |h| {
+                for c in cach {
+                    h.the_chu("li", &[], c);
+                }
+            });
+        }
     });
 }
 

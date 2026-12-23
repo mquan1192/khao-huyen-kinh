@@ -44,28 +44,6 @@
 - Dữ liệu trong `du-lieu/`
 - KB dự án và bộ skill cho Claude Code
 
-## Trạng thái KHK: bản Python ở qhome.cloud/khk/ (`docs/TRANG_THAI.md`)
-
-- Đợt 17/12/2026 20:26: `824e833` lên máy chủ (QMystic)
-- Đợt 16/12/2026 18:06: `2a78e25` lên máy chủ (kính lỏng)
-- Đợt 15/12/2026 21:44: `b8a0344` lên máy chủ (audit Q Kit)
-- Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã
-- Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn)
-- Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự)
-- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`)
-- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12)
-- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ)
-- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn)
-- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son)
-- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review)
-- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm)
-- Đợt 02/12/2026: `c6ea1ff` lên máy chủ
-- 1. Bản đang chạy
-- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới
-- 3. Kiểm tra đã chạy
-- 4. Việc còn mở
-- 5. Cách đưa một bản mới lên
-
 ## Gói hỏi Fable: thành môn, linh thần (Huyền Không) (`docs/doi_chieu/FABLE_HOI_THANH_MON_THUY_PHAP.md`)
 
 - Câu 1 (chính). Linh thần của vận 5: 卷一 và 卷五 nói khác nhau
@@ -89,6 +67,28 @@
 - 3. Thủy khẩu (水口)
 - 4. Thủy pháp (水法)
 - 5. Điểm lệch sau khi đọc trọn đoạn gốc
+
+## Trạng thái KHK: bản Python ở qhome.cloud/khk/ (`docs/luu-tru/TRANG_THAI-python.md`)
+
+- Đợt 17/12/2026 20:26: `824e833` lên máy chủ (QMystic)
+- Đợt 16/12/2026 18:06: `2a78e25` lên máy chủ (kính lỏng)
+- Đợt 15/12/2026 21:44: `b8a0344` lên máy chủ (audit Q Kit)
+- Đợt 13/12/2026 23:28: mở công khai, không hỏi mật mã
+- Đợt 12/12/2026 11:29: `88aa6dc` lên máy chủ (Thước Lỗ Ban, Huyền Không thủy pháp và sao tháng, hướng dẫn đọc Kỳ Môn)
+- Đợt 11/12/2026 16:05: `79aad5a` lên máy chủ (Kỳ Môn siêu thần tiếp khí, hướng dẫn đọc theo thứ tự)
+- Đợt 11/12/2026 13:55: `8ccfe93` lên máy chủ (KHK làm thay `almanac-widget`)
+- Đợt 11/12/2026 01:02: `9a23d04` lên máy chủ (sửa lỗi audit 10/12)
+- Đợt 09/12/2026 23:04: `9c054e7` lên máy chủ (R2 câu chữ)
+- Đợt 09/12/2026 tối: `bd0a728` lên máy chủ (K-14: nút 典 lui khi cuộn)
+- Đợt 09/12/2026: `5d65d66` lên máy chủ (R3: phím mũi tên, link bỏ qua, màu son)
+- Đợt 08/12/2026: `372ed6b` lên máy chủ (sửa lỗi sau review)
+- Đợt 03/12/2026: `44a4959` lên máy chủ (mở kho tàng, chuyển trang êm)
+- Đợt 02/12/2026: `c6ea1ff` lên máy chủ
+- 1. Bản đang chạy
+- 2. Đợt 25–26/11/2026: dễ hiểu cho người mới
+- 3. Kiểm tra đã chạy
+- 4. Việc còn mở
+- 5. Cách đưa một bản mới lên
 
 ## QMystic: giao diện mới trên máy chủ Rust (chặng R4) (`docs/rust/GIAO_DIEN.md`)
 

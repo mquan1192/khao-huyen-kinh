@@ -274,7 +274,15 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>, tab: &str, ket_qua: Option<&str
                             Some(k) => {
                                 h.chen_html_khong_thoat(k);
                             }
-                            None => kq_cho(h, Man::MongDiem.bieu_tuong()),
+                            None => kq_cho(
+                                h,
+                                Man::MongDiem.bieu_tuong(),
+                                &[
+                                    "Gõ một hai chữ nói đúng điều đã thấy, ví dụ rắn, răng, nước.",
+                                    "Chưa rõ gõ gì thì chạm một chữ gợi ý.",
+                                    "Kết quả là lời sách xưa ghi, để biết chứ không phải lời đoán.",
+                                ],
+                            ),
                         },
                     );
                 });

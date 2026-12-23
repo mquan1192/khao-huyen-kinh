@@ -387,12 +387,12 @@ pub fn lap(dv: &DauVao) -> Result<Value, LoiBatTu> {
     }
     if nl.signals.contains(&"PROFILE_REQUIRES_DETAILED_RULE_BODY") {
         warnings.push(format!(
-            "MONTH_COMMAND_RULE_BODY_PENDING: KHK chưa có quy tắc chi tiết cho nguyệt lệnh {}; chỉ nêu dữ kiện, không luận thành cách hay phá cách",
+            "MONTH_COMMAND_RULE_BODY_PENDING: QMystic chưa có quy tắc chi tiết cho nguyệt lệnh {}; chỉ nêu dữ kiện, không luận thành cách hay phá cách",
             month_tg.han()
         ));
     } else if nl.signals.is_empty() {
         warnings.push(format!(
-            "MONTH_COMMAND_NO_SIGNAL: với nguyệt lệnh {}, các can hiện trên bốn trụ không khớp quy tắc thành cách hay phá cách nào KHK đang có",
+            "MONTH_COMMAND_NO_SIGNAL: với nguyệt lệnh {}, các can hiện trên bốn trụ không khớp quy tắc thành cách hay phá cách nào QMystic đang có",
             month_tg.han()
         ));
     }
@@ -404,7 +404,7 @@ pub fn lap(dv: &DauVao) -> Result<Value, LoiBatTu> {
     out["ruleset"] = json!({
         "calendar_profile": khk_lich::PROFILE_ID,
         "hidden_stems": {"source_id": "yuanhai_ziping", "section": "又地支藏遁歌",
-            "main_qi_rule": "bản khí = tàng can cùng hành với địa chi (quy ước KHK, cần đối chiếu Tử Bình Chân Thuyên)"},
+            "main_qi_rule": "bản khí = tàng can cùng hành với địa chi (quy ước QMystic, cần đối chiếu Tử Bình Chân Thuyên)"},
         "year_boundary": "立春", "month_boundary": "節", "hour_boundary": "23:00 mở giờ Tý",
         "dayun_start_profile": engine::DAYUN_PROFILE,
         "bo_sung": bo_sung::ruleset(),
@@ -478,7 +478,7 @@ fn luu_nien(
                    "xiji_source": "USER_DECLARED"})
         }
         None => json!({"state": "UNRESOLVED_NATAL_XIJI",
-            "note": "KHK không tự định hỷ kỵ, dụng thần; chỉ tính khi người xem hoặc thầy khai (natal_xiji)"}),
+            "note": "QMystic không tự định hỷ kỵ, dụng thần; chỉ tính khi người xem hoặc thầy khai (natal_xiji)"}),
     };
     Ok(ln)
 }

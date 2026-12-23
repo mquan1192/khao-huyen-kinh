@@ -70,7 +70,7 @@ pub(crate) fn han(h: &mut Html, chu: &str, lop: &str) {
             ("type", "button"),
             ("class", &lop),
             ("data-h", chu),
-            ("lang", "zh-Hant"),
+            ("lang", crate::dung_chung::ma_han(chu)),
         ],
         chu,
     );
@@ -81,6 +81,7 @@ pub(crate) fn cau_sach(h: &mut Html, (chu, nghia, nguon): Cau) {
     h.the("blockquote", &[("class", "cau")], |h| {
         han(h, chu, "cau-han");
         h.the_chu("small", &[], &format!("{nghia} ({nguon})"));
+        crate::dung_chung::ghi_chu_gian(h, chu);
     });
 }
 

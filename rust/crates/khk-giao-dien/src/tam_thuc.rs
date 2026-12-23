@@ -175,7 +175,7 @@ fn cung_trong(h: &mut Html, r: &Value, so: i64) {
                 h.the_chu(
                     "small",
                     &[("class", "mu")],
-                    "Trung cung ký Khôn 2 (theo quy ước KHK)",
+                    "Trung cung ký Khôn 2 (theo quy ước QMystic)",
                 );
             }
         },

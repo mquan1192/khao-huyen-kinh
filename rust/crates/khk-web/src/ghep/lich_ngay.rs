@@ -323,7 +323,7 @@ pub(crate) fn build(d: Ngay, run: Chay, nho: &BoNho, nho_thang: &l::BoNho) -> Re
         "ngay_mai": {"date": nxt["date"], "than": nxt["than"], "quality": quality(&nxt["than"])},
         "note": NOTE,
         "ruleset": {
-            "calendar": "như Lịch vạn niên KHK (lich_thang.py): âm lịch Việt UTC+7, trực và thần theo engine Trạch Nhật",
+            "calendar": "như Lịch vạn niên QMystic (lich_thang.py): âm lịch Việt UTC+7, trực và thần theo engine Trạch Nhật",
             "yiji": "engine Trạch Nhật, 欽定協紀辨方書 卷11 用事: Hợp = chỉ nghi khớp (YI), Kỵ = chỉ kỵ khớp (JI); \
                      vừa nghi vừa kỵ (BOTH) không xếp bên nào",
             "viec": VIEC.iter().map(|(h, vi)| json!({"han": h, "vi": vi})).collect::<Vec<_>>(),

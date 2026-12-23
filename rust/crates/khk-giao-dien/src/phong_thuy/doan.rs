@@ -693,7 +693,7 @@ fn van_la_gi(h: &mut Html, so: i64, sao: &str, tu: i64, den: i64, y: i64, dau: i
             &format!("Vận {so} nghĩa là gì."),
             &format!("Mỗi vận mang tên một trong chín sao. Vận {so} mang tên sao {sao}. Tên chín sao là số và màu: Nhất Bạch là một trắng, Nhị Hắc hai đen, Tam Bích ba xanh biếc, Tứ Lục bốn xanh lục, Ngũ Hoàng năm vàng, Lục Bạch sáu trắng, Thất Xích bảy đỏ, Bát Bạch tám trắng, Cửu Tử chín tím. Phái Huyền Không coi sao của vận đang chạy là sao mạnh nhất trong 20 năm đó và dùng nó để xét hướng nhà."),
         );
-        doan(h, "Phần nào chắc, phần nào chưa.", "Vòng 180 năm và ba chặng 60 năm có ghi trong hai sách KHK đã đọc. Cách chia mỗi vận 20 năm có trong Thẩm Thị Huyền Không Học; chỉ một sách nói thẳng, nên KHK ghi rõ là một nguồn. Phần phi tinh ngay dưới xét căn nhà theo vận, theo sách này. Bước 1 đến bước 3 xét theo Bát Trạch.");
+        doan(h, "Phần nào chắc, phần nào chưa.", "Vòng 180 năm và ba chặng 60 năm có ghi trong hai sách QMystic đã đọc. Cách chia mỗi vận 20 năm có trong Thẩm Thị Huyền Không Học; chỉ một sách nói thẳng, nên QMystic ghi rõ là một nguồn. Phần phi tinh ngay dưới xét căn nhà theo vận, theo sách này. Bước 1 đến bước 3 xét theo Bát Trạch.");
     });
 }
 
@@ -1329,7 +1329,7 @@ fn mot_muc(h: &mut Html, m: &Value, r: &Value, fx: &CachSua<'_>, id: &str) {
                         h.chu(&t.tieu_de);
                     } else {
                         h.chu(&t.dau);
-                        thuat(h, sao_tu_dien(&t.sao), &t.sao);
+                        h.chu(&t.sao);
                     }
                 });
                 if so_sua > 0 {
@@ -1341,6 +1341,13 @@ fn mot_muc(h: &mut Html, m: &Value, r: &Value, fx: &CachSua<'_>, id: &str) {
                     h.the_chu("span", &[("class", "pt-tag")], tag);
                 }
             });
+            // Nút tra nghĩa của sao nằm ngoài <summary>: nút lồng trong nút thì bàn phím và trình đọc màn hình lẫn.
+            if !t.sao.is_empty() {
+                h.the("small", &[], |h| {
+                    h.chu("Nghĩa của sao: ");
+                    thuat(h, sao_tu_dien(&t.sao), &t.sao);
+                });
+            }
             doan_quet(h, "small", "", &t.vi_sao);
             if !t.ngu_hanh.is_empty() {
                 h.the_chu("small", &[], &t.ngu_hanh);
@@ -1395,7 +1402,7 @@ fn tuc_le(h: &mut Html, r: &Value) {
     h.the("div", &[("class", "pt-tuc")], |h| {
         h.the("p", &[("class", "pt-hint")], |h| {
             h.the_chu("span", &[("class", "pt-tag tuc")], s(t, "nhan"));
-            h.chu(" Những cách dưới đây người ta hay làm, nhưng các sách KHK đã đọc không dặn. Ghi lại để biết, không phải lời sách.");
+            h.chu(" Những cách dưới đây người ta hay làm, nhưng các sách QMystic đã đọc không dặn. Ghi lại để biết, không phải lời sách.");
         });
         h.the("ul", &[("class", "pt-fix pt-tuc-l")], |h| {
             for x in ds(t, "muc") {

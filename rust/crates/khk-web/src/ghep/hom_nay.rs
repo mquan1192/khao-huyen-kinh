@@ -261,7 +261,7 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
         },
         "mai_hoa": mai_hoa,
         "boundaries": {"rule_type": "TRADITIONAL_RULE", "predictive_claim": false, "personal_data": false,
-                       "note": "Chỉ an theo sách cho canh giờ hiện tại, không phán cát hung."},
+                       "note": "Trang chỉ lập bảng theo sách cho giờ hiện tại, không nói tốt hay xấu."},
     }))
 }
 

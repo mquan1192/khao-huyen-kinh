@@ -27,6 +27,7 @@ Bản Rust phải cho cùng kết quả với bản Python trên bộ ca mẫu (
 | 32 | Trạch Nhật: 重日 | Riêng ngày 己亥 | Mọi ngày chi 巳 và 亥; thêm ngày bị kỵ ở nhóm việc an táng | Ba sách chép giống nhau, xem `tn_trung_nhat` ở `docs/DOI_CHIEU_SACH.md`. Chủ dự án duyệt ngày 22/12/2026 |
 | 33 | Tử Vi: Khôi Việt của năm 丙, 丁, 辛 | 丙, 丁: 亥, 戌; 辛: Khôi 寅, Việt 午 | 丙, 丁: 亥, 酉; 辛: Khôi 午, Việt 寅 | Theo bản khắc Toàn Thư, xem `tv_khoi_viet`. Chủ dự án duyệt ngày 22/12/2026 |
 | 34 | Tử Vi: lời cảnh báo `KHOI_VIET_VARIANT`, `TU_HOA_VARIANT` | Nêu dị bản theo bản chép mạng | Nêu cả bản khắc; năm 庚 ghi rõ ba cách tứ hóa, bảng tính không đổi | Chủ dự án chốt ngày 22/12/2026 |
+| 35 | Lời giải, ghi chú trên mọi trang và API | Gọi tên web là KHK, có chỗ in mã sách nội bộ (xkbf, yhj) | Gọi là QMystic, in tên sách | Chỉ đổi câu chữ, kết quả tính không đổi: so 16 bộ ca và 6 hồ sơ API sau khi quy hai cách gọi về một, không khác chỗ nào. Chủ dự án duyệt ngày 23/12/2026 |
 
 ## Máy chủ web
 

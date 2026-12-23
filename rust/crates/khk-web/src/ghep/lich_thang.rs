@@ -57,7 +57,7 @@ fn source_tu() -> Value {
         "work": "欽定協紀辨方書", "section": "卷三十六 辨譌 · 伏斷日宻日裁衣日",
         "text": "伏斷日宻日裁衣日皆以值宿起算查二十八宿選擇之法來自西域 … 密日者乃房虚星昴四宿七政屬日 … \
                  且西域二十八宿分屬七政其日各有宜忌與中國風俗逈然不同 … 並不可從",
-        "use": "chỉ ghi sao trực ngày để đối chiếu lịch in; Hiệp Kỷ không dùng để chọn ngày nên KHK không tính vào \
+        "use": "chỉ ghi sao trực ngày để đối chiếu lịch in; Hiệp Kỷ không dùng để chọn ngày nên QMystic không tính vào \
                 Chọn ngày và không chép nghi kỵ của từng sao",
     })
 }

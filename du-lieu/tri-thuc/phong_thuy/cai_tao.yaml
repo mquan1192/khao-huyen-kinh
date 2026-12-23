@@ -25,7 +25,7 @@ muc:
     han: "凡宅中有牆隔斷，牆間開有門，其九星即當從此處起，與別院并無關涉"
     dich: "Trong nhà có tường ngăn và mở cửa trên tường đó thì sao của phần bên trong tính lại từ cửa đó, không dính tới phần bên ngoài. Sách gọi đây là phép quan trọng nhất."
     khi: {sao_xau: [cua], khac_nhom: true}
-    nay: "Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó. (Suy luận từ dữ liệu hiện có.)"
+    nay: "Với căn hộ: cửa phòng ngủ có thể xem như cửa trong của phần đó. (Cách hiểu của trang.)"
   - id: o_phuong_tot
     ten: Chọn phòng ở theo phương tốt của mình
     quyen: 675
@@ -41,7 +41,7 @@ muc:
     han: "火唵即是廚房廚竈，止宜在宅凶方，不宜在吉方"
     dich: "Bếp chỉ nên ở phương xấu của nhà, không nên ở phương tốt. Sách giải: lửa khói có hại, nên dùng nó để đè phương xấu."
     khi: {bep_tot: true, noi_hinh: [bep_phuong_tot]}
-    nay: "Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên 2). (Suy luận từ dữ liệu hiện có: sách nói cối xay, chuồng.)"
+    nay: "Nhà vệ sinh, kho cũng xếp vào phương xấu theo câu 凶星宜碾磨豬圈之類 (thiên 2). (Cách hiểu của trang: sách nói cối xay, chuồng.)"
   - id: cao_thap
     ten: Phần cao đặt ở phương tốt, phần thấp ở phương xấu
     quyen: 676
@@ -57,7 +57,7 @@ muc:
     han: "南來大路正衝門，速避直行過路人，急取大石宜改鎮"
     dich: "Đường lớn từ phía nam đâm thẳng vào cửa thì nhanh chóng tránh lối đi thẳng của người qua đường, lấy ngay đá lớn mà trấn."
     khi: {the_dat: [duong_dam, giao_xung, tuong_dam]}
-    nay: "Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà. (Suy luận từ dữ liệu hiện có: sách nói đá lớn.)"
+    nay: "Nhà ở ngã ba, đường đâm thẳng: đặt bồn cây, bờ đá, hoặc lệch cửa để lối đi không thẳng vào nhà. (Cách hiểu của trang: sách nói đá lớn.)"
   - id: lap_ao_sau
     ten: Lấp ao sau nhà
     quyen: 675
@@ -103,7 +103,7 @@ muc:
     dich: "Mở cửa, sửa cửa nên chọn ngày Thiên Đức, Nguyệt Đức, ngày Mãn, ngày Thành, ngày Khai, và hợp sao Môn Quang. Sách dẫn câu cổ: thà xây mười ngôi mộ cho người, không sửa một cái cửa cho người."
     han_them: "寧與人家造十墳，不與人家修一門"
     khi: {sao_xau: [cua]}
-    nay: "Chọn ngày ở trang Chọn ngày của KHK (việc Sửa nhà, Động thổ)."
+    nay: "Chọn ngày ở trang Chọn ngày của QMystic (việc Sửa nhà, Động thổ)."
   # Thiên 10 論符鎮 (quyển 678): sách nói dùng khi nhà đã xấu mà chưa sửa được (修宅造門，非甚有力之家，難以卒辦…惟符鎮一法).
   # Chỉ lấy các câu đặt đá có chữ; phần bùa (hình không có trên Wikisource) và đồ chôn không đưa vào.
   - id: da_thach_cam_duong
@@ -114,7 +114,7 @@ muc:
     han: "凡道路衝宅，用大石一塊，書泰山石敢當，吉"
     dich: "Đường đâm thẳng vào nhà thì dùng một tảng đá lớn, khắc chữ \"Thái Sơn Thạch Cảm Đương\" (泰山石敢當)."
     khi: {the_dat: [duong_dam, dau_duong]}
-    nay: "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Suy luận từ dữ liệu hiện có.)"
+    nay: "Sách đặt đá ở chỗ đường đâm tới. Ở phố, chung cư thường không đặt được đá lớn: có thể dùng bồn cây, bờ đá thấp; viên đá khắc chữ nhỏ là tục lệ, sách không nói cỡ nhỏ. (Cách hiểu của trang.)"
   - id: da_can_nguyen
     ten: Đặt đá chữ Càn Nguyên khi nóc nhà bên cạnh chĩa vào
     loai: tran
@@ -123,7 +123,7 @@ muc:
     han: "凡鄰屋脊射宅者，用大石一塊，書乾元二字，吉"
     dich: "Nóc, góc mái nhà hàng xóm chĩa vào nhà mình thì dùng một tảng đá lớn viết hai chữ \"Càn Nguyên\" (乾元)."
     khi: {the_dat: [mai_dam]}
-    nay: "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Suy luận từ dữ liệu hiện có.)"
+    nay: "Sách không nói đặt đá ở đâu; hiểu là phía bị chĩa vào. (Cách hiểu của trang.)"
   - id: da_ngoc_thanh
     ten: Đặt đá chữ Ngọc Thanh khi đền chùa đâm vào
     loai: tran

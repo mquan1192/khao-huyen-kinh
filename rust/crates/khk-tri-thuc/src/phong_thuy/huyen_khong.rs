@@ -485,13 +485,13 @@ pub fn sao_thang(nam: i128, thang: &Value) -> Result<Value, Loi> {
 }
 
 const GHI_CHU: [&str; 7] = [
-    "Theo Thẩm Thị Huyền Không Học (沈氏玄空學), một sách, một phái. Các sách trước không nói rõ cách lập bàn, nên KHK không đếm được đa số sách. Phép tính khớp bảng lập sẵn 216 dòng của chính sách.",
-    "Vận lấy theo năm xây xong hoặc năm sửa lớn của căn nhà: sách ghi mỗi căn theo vận lúc xây, sửa (修造). Chung cư lấy năm tòa nhà xây xong. (Suy luận từ dữ liệu hiện có: sách không nói về chung cư, cũng không nói về năm dọn vào.)",
+    "Theo Thẩm Thị Huyền Không Học (沈氏玄空學), một sách, một phái. Các sách trước không nói rõ cách lập bàn, nên QMystic không đếm được đa số sách. Phép tính khớp bảng lập sẵn 216 dòng của chính sách.",
+    "Vận lấy theo năm xây xong hoặc năm sửa lớn của căn nhà: sách ghi mỗi căn theo vận lúc xây, sửa (修造). Chung cư lấy năm tòa nhà xây xong. (Cách hiểu của trang: sách không nói về chung cư, cũng không nói về năm dọn vào.)",
     "Hướng đo như ở bước 2. Lệch khỏi giữa sơn từ 3 độ thì dùng sao thế (phần phụ của 申聽禪 trong sách; Thẩm thị nói lệch ba bốn phân).",
-    "Thành môn tính theo vận lúc xây và sơn cùng nguyên với hướng nhà. Thành môn chính: sách nêu ví dụ cho bốn hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ. (Suy luận từ dữ liệu hiện có.)",
-    "Thành môn, linh thần chỉ có nghĩa khi phương đó thật sự có nước hoặc chỗ trống; KHK không nhìn được quanh nhà, người xem tự đối chiếu.",
+    "Thành môn tính theo vận lúc xây và sơn cùng nguyên với hướng nhà. Thành môn chính: sách nêu ví dụ cho bốn hướng chính; bốn hướng góc QMystic xét theo cùng phép hợp số Hà Đồ. (Cách hiểu của trang.)",
+    "Thành môn, linh thần chỉ có nghĩa khi phương đó thật sự có nước hoặc chỗ trống; QMystic không nhìn được quanh nhà, người xem tự đối chiếu.",
     "Đáo sơn đáo hướng chỉ đúng khi sau lưng thật có chỗ cao, trước mặt thật có nước hoặc chỗ trống. Nước ở phía khác thì xem số bàn hướng của phía đó trong bảng: sách nói sao vượng bàn hướng phải tới chỗ có nước (quyển 3, 水里排龙要当元得令之星，排到三叉水口).",
-    "KHK chỉ kể điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu.",
+    "QMystic chỉ kể điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu.",
 ];
 
 /// Danh sách "cách" sách nói về căn nhà, giữ thứ tự thêm vào.

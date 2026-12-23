@@ -36,9 +36,19 @@
   const phan = $$(".vk-phan", root);
   const hienPhan = (k) => {
     for (const p of phan) p.hidden = p.dataset.p !== k;
-    for (const b of $$("button", chuyen)) b.setAttribute("aria-pressed", String(b.dataset.phan === k));
+    for (const b of $$("button", chuyen)) { const la = b.dataset.phan === k; b.setAttribute("aria-selected", String(la)); b.tabIndex = la ? 0 : -1; }
   };
   chuyen.addEventListener("click", (e) => { const b = e.target.closest("button[data-phan]"); if (b) hienPhan(b.dataset.phan); });
+  // Phím mũi tên, Home, End chuyển phần như mọi hàng thẻ.
+  chuyen.addEventListener("keydown", (e) => {
+    const ds = $$("button", chuyen), i = ds.indexOf(document.activeElement);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ds.length - 1 }[e.key];
+    if (i < 0 || j === undefined) return;
+    e.preventDefault();
+    const b = ds[(j + ds.length) % ds.length];
+    hienPhan(b.dataset.phan);
+    b.focus();
+  });
   hienPhan("bai");
 
   // Chỗ trống {tin_chu}... trong bài khấn: điền từ máy này, gõ tới đâu điền tới đó.
@@ -73,7 +83,7 @@
       return;
     }
     if (e.target.closest("[data-md]")) taiMd();
-    if (e.target.closest("[data-in]")) { for (const p of phan) p.hidden = false; addEventListener("afterprint", () => hienPhan(($("button[aria-pressed=true]", chuyen) || {}).dataset?.phan || "bai"), { once: true }); print(); }
+    if (e.target.closest("[data-in]")) { for (const p of phan) p.hidden = false; addEventListener("afterprint", () => hienPhan(($("button[aria-selected=true]", chuyen) || {}).dataset?.phan || "bai"), { once: true }); print(); }
   });
 
   // Markdown từ chính nội dung đang hiện (đã điền tên).
@@ -95,7 +105,7 @@
     }
     L.push("", "## Trình tự", "", ...$$(".vk-phan[data-p=trinh] li", root).map((li, i) => `${i + 1}. ${text(li)}`), "");
     L.push("## Nguồn", "", ...$$(".vk-nguon li", root).map((li) => { const a = $("a", li); return `- ${text(li).replace(/ ↗$/, "")}${a ? ` (${a.href})` : ""}`; }), "",
-      "Bản phổ thông KHK soạn lại theo khung chung của các bản đã so. Nhà có lệ riêng thì theo lệ nhà.", "");
+      "Bản phổ thông QMystic soạn lại theo khung chung của các bản đã so. Nhà có lệ riêng thì theo lệ nhà.", "");
     return L.join("\n");
   }
   function taiMd() {

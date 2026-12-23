@@ -26,7 +26,7 @@ nguon:
     tac_gia: Đời Minh, chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 675–678 (thiên 1–10)
     loai: co_thu
     url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第675卷
-    ghi: Tam nguyên 180 năm, mỗi nguyên 60 năm, "弘治十七年甲子以後上元" (1504). Mô-đun Bát Trạch của KHK đã dùng.
+    ghi: Tam nguyên 180 năm, mỗi nguyên 60 năm, "弘治十七年甲子以後上元" (1504). Mô-đun Bát Trạch của QMystic đã dùng.
   - id: tnnc
     han: 天元五歌
     vi: Thiên Nguyên Ngũ Ca
@@ -70,7 +70,7 @@ nguon:
     loai: co_thu
     url: https://zh.wikisource.org/wiki/葬書
     url_khac: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第665卷
-    ghi: Sách âm trạch. KHK chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ.
+    ghi: Sách âm trạch. QMystic chỉ lấy câu nguyên lý 目力之巧，工力之具，趨全避闕，增高益下; bản quyển 665 chép khác hai chữ.
   - id: htk
     han: 黃帝宅經
     vi: Hoàng Đế Trạch Kinh
@@ -85,7 +85,7 @@ nguon:
     tac_gia: Đề Tam Quốc Quản Lộ (管輅); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 655–664 (100 thiên, có lời chú)
     loai: co_thu
     url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第655卷
-    ghi: Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu KHK dùng là lời chú. Một bản.
+    ghi: Thiên 31 (lối nước trong, ngoài), 40 (đường cắt long), 51, 65, 70, 94. Phần nhiều câu QMystic dùng là lời chú. Một bản.
   - id: bst
     han: 博山篇
     vi: Bác Sơn Thiên
@@ -99,7 +99,7 @@ nguon:
     tac_gia: Đề Tạ Hòa Khanh (謝和卿); chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 667, có lời chú
     loai: co_thu
     url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第667卷
-    ghi: Sách âm trạch. KHK lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản.
+    ghi: Sách âm trạch. QMystic lấy các câu về đắp đất nối mạch, đào ao hội khí, tường bao khuyết, thủy khẩu trống. Một bản.
   - id: tkd
     han: 葬經翼
     vi: Táng Kinh Dực
@@ -113,7 +113,7 @@ nguon:
     tac_gia: Khuyết danh, tương truyền Tưởng Đại Hồng (蔣大鴻) biên định; chép trong Cổ kim đồ thư tập thành, Nghệ thuật điển quyển 671–674
     loai: co_thu
     url: https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/藝術典/第671卷
-    ghi: Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, KHK chỉ dùng phần lời. Một bản.
+    ghi: Sách về thế nước ở đồng bằng. Quyển 671 có 62 hình kèm lời; hình không có trên Wikisource, QMystic chỉ dùng phần lời. Một bản.
 
   - id: slqj
     han: 事林廣記
@@ -121,7 +121,7 @@ nguon:
     tac_gia: Nam Tống Trần Nguyên Lượng (陳元靚); bản Wikisource là bản khắc đời Nguyên (新編纂圖增類羣書類要事林廣記)
     loai: co_thu
     url: https://zh.wikisource.org/wiki/事林廣記/別集/卷05
-    ghi: Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất KHK tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản.
+    ghi: Biệt tập quyển 5, mục 魯般尺法, 造尺樣範, 用尺定法, 魯般尺詩, 玄女尺法, 飛白尺法. Sách cổ nhất QMystic tìm được nói thứ tự 8 chữ thước cửa và phép áp bạch. Một bản.
   - id: lbk
     han: 魯班經
     vi: Lỗ Ban Kinh
@@ -129,7 +129,7 @@ nguon:
     loai: co_thu
     url: https://archive.org/details/1_20260605_20260605_0652
     url_khac: https://archive.org/details/20260605_20260605_0605
-    ghi: "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); KHK chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
+    ghi: "Ảnh bản khắc Càn Long 1750 (quyển thủ và quyển 1) và bản Đồng Trị 1870 trên Internet Archive. Quyển 1 mục 魯般真尺, 魯般尺八首, 本門詩, 曲尺詩, 曲尺之圖, 論曲尺根由 (trang PDF 27–30 cả hai bản). Chữ nhận dạng của Internet Archive hỏng (khắc dọc); QMystic chép tay từ ảnh ngày 12/12/2026, hai bản cùng chữ."
   - id: dttyeu
     han: 陽宅三要
     vi: Dương Trạch Tam Yếu
@@ -150,7 +150,7 @@ nguon:
     tac_gia: Thanh Vương Đạo Hanh (王道亨)
     loai: co_thu
     url: https://archive.org/details/20260509_20260509_1002
-    ghi: "Ảnh bản in chữ chì, 228 tờ. Đọc các tờ 33–38 và 55–58 (地盤正針, 陰陽龍, 中針人盤, 透地六十龍): thứ tự 24 sơn và cách chia ba sơn một quẻ trùng bảng KHK. Phần còn lại bàn long mạch, huyệt mộ, KHK không dùng."
+    ghi: "Ảnh bản in chữ chì, 228 tờ. Đọc các tờ 33–38 và 55–58 (地盤正針, 陰陽龍, 中針人盤, 透地六十龍): thứ tự 24 sơn và cách chia ba sơn một quẻ trùng bảng QMystic. Phần còn lại bàn long mạch, huyệt mộ, QMystic không dùng."
 
 # Sách cần cho Huyền Không mà chưa có bản chép công khai máy lấy được (P0, 28/11/2026). Chưa đọc, chưa trích.
 # Sách còn bản quyền chỉ ghi tên, không tải.

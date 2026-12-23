@@ -41,11 +41,11 @@
 | Bài toán | Cách làm | Kết quả đo được | Mã nguồn |
 |---|---|---|---|
 | 📜 **Mỗi kết quả có sách** | Câu trích lưu cùng sổ nguồn; công cụ của repo tải lại Wikisource để so từng chữ | 99,83% câu trích khớp bản gốc | [`truc_tuyen.rs`](rust/crates/khk-cong-cu/src/truc_tuyen.rs) |
-| ⚖️ **Sách chép khác nhau** | Bảng đối chiếu: mỗi cách có bao nhiêu sách theo, KHK theo đa số, lệch nhiều thì ghi lý do | 61 điểm, mỗi điểm có câu trích | [`doi_chieu.yaml`](du-lieu/so-nguon/doi_chieu.yaml) |
+| ⚖️ **Sách chép khác nhau** | Bảng đối chiếu: mỗi cách có bao nhiêu sách theo, QMystic theo đa số, lệch nhiều thì ghi lý do | 61 điểm, mỗi điểm có câu trích | [`doi_chieu.yaml`](du-lieu/so-nguon/doi_chieu.yaml) |
 | 🌌 **Tiết khí theo thiên văn** | 24 tiết khí 1900–2101 tính từ lịch thiên văn JPL DE440s, lưu giờ UTC | Âm lịch Việt mọi ngày 1900–2100 (94.607 ca) khớp bộ mẫu | [`khk-lich`](rust/crates/khk-lich), [`PROVENANCE-lich.md`](du-lieu/thien-van/PROVENANCE-lich.md) |
 | 🦀 **Viết lại bằng Rust, kết quả giữ nguyên** | Đóng băng kết quả của bản Python cũ thành bộ ca mẫu, test Rust so từng ca | 16 bộ ca của các môn, 6 hồ sơ API; một lá số Tử Vi từ 92,3 ms xuống 3,1 ms | [`doi_chieu_mau.rs`](rust/crates/khk-cli/tests/doi_chieu_mau.rs) |
 | 📦 **Một tệp chạy, ít RAM** | Trang, dữ liệu, phông nhúng sẵn; build tĩnh musl | 17 MB RAM khi rảnh, đỉnh 70 MB khi 32 người cùng mở Lịch | [`khk-web`](rust/crates/khk-web) |
-| 🪶 **Trang nhẹ có ngưỡng** | Mỗi trang có trần dung lượng HTML, JS, CSS; vượt là test đỏ | Trang chủ gzip: HTML 7,2 KB, JS 12,8 KB, CSS 10,7 KB | [`ngan_sach.rs`](rust/crates/khk-web/tests/ngan_sach.rs) |
+| 🪶 **Trang nhẹ có ngưỡng** | Mỗi trang có trần dung lượng HTML, JS, CSS; vượt là test đỏ | Trang chủ gzip: HTML 7,7 KB, JS 19,3 KB, CSS 12,0 KB (đo 23/12/2026) | [`ngan_sach.rs`](rust/crates/khk-web/tests/ngan_sach.rs) |
 | 🛡️ **Phòng vệ nhiều lớp** | Giới hạn tần suất theo IP và cả máy, bộ đệm kết quả, CSP không mã nội tuyến, log không ghi dữ liệu người dùng | Mặc định mỗi IP 30 phép tính một phút, cả máy 120 | [`phong_ve.rs`](rust/crates/khk-web/src/phong_ve.rs) |
 | 🔏 **Phát hành có chữ ký** | CI build, ký minisign, kiểm SHA-256; cài lỗi thì tự quay về bản trước | `v2.0.0`: chữ ký và SHA-256 kiểm đạt ngày 21/12/2026 | [`release/`](release/install.sh) |
 

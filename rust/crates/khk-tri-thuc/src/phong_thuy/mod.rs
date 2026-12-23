@@ -31,10 +31,10 @@ const YUAN: [(&str, &str); 3] = [
     ("下元", "Hạ nguyên"),
 ];
 const VAN_YEARS: i128 = 20;
-const YUAN_NOTE: &str = "Tam nguyên 180 năm, mỗi nguyên 60 năm; Giáp Tý 1684 là Thượng nguyên (xkbf quyển 8, dttt quyển 675), nên 1864 và 2044 cũng là Thượng nguyên.";
-const VAN_NOTE: &str = "Mỗi nguyên chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh, theo Thẩm Thị Huyền Không Học (tttkh quyển 4: \"又分为三运，每运二十年…如同治三年甲子交上元\"). Một sách nói thẳng; các sách khác KHK đã đọc chỉ nói tam nguyên 60 năm.";
-const YEAR_NOTE: &str = "Năm phong thủy đổi ở Lập Xuân, không ở Tết: xkbf và yhj gọi Lập Xuân là lúc \"新舊歲官交承\". Sinh hay làm việc giữa Tết và Lập Xuân thì tính theo năm cũ. Sách nói gián tiếp, 2 sách đồng ý, 0 sách khác.";
-const NIEN_NOTE: &str = "Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn (xkbf quyển 8, yhj). Giáp Tý Thượng nguyên Nhất Bạch, Trung nguyên Tứ Lục, Hạ nguyên Thất Xích; mỗi năm lùi một sao.";
+const YUAN_NOTE: &str = "Tam nguyên 180 năm, mỗi nguyên 60 năm; Giáp Tý 1684 là Thượng nguyên (Hiệp Kỷ Biện Phương Thư quyển 8, Dương Trạch Thập Thư quyển 675), nên 1864 và 2044 cũng là Thượng nguyên.";
+const VAN_NOTE: &str = "Mỗi nguyên chia 3 vận, mỗi vận 20 năm, cả vòng 9 vận ứng cửu tinh, theo Thẩm Thị Huyền Không Học (quyển 4: \"又分为三运，每运二十年…如同治三年甲子交上元\"). Một sách nói thẳng; các sách khác QMystic đã đọc chỉ nói tam nguyên 60 năm.";
+const YEAR_NOTE: &str = "Năm phong thủy đổi ở Lập Xuân, không ở Tết: Hiệp Kỷ Biện Phương Thư và Ngọc Hạp Ký gọi Lập Xuân là lúc \"新舊歲官交承\". Sinh hay làm việc giữa Tết và Lập Xuân thì tính theo năm cũ. Hai sách cùng hiểu như vậy, nhưng không nói thẳng.";
+const NIEN_NOTE: &str = "Sao năm vào trung cung rồi bay thuận theo Lạc thư: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn (Hiệp Kỷ Biện Phương Thư quyển 8, Ngọc Hạp Ký). Giáp Tý Thượng nguyên Nhất Bạch, Trung nguyên Tứ Lục, Hạ nguyên Thất Xích; mỗi năm lùi một sao.";
 /// Đường bay thuận của cửu tinh: giữa, Càn, Đoài, Cấn, Ly, Khảm, Khôn, Chấn, Tốn.
 const LUO_PATH: [&str; 9] = ["中", "乾", "兌", "艮", "離", "坎", "坤", "震", "巽"];
 const NIEN_EPOCH: i128 = 1684;
@@ -179,9 +179,9 @@ pub fn toa_huong(huong_deg: &Value) -> Result<Value, Loi> {
         "ok": true, "schema": SCHEMA, "goi": format!("Tọa {} hướng {}", s(&t["vi"]), s(&h["vi"])),
         "huong": h, "toa": t,
         "ghi_chu": [
-            "Mỗi quái quản 3 sơn, 24 sơn chia đều mỗi sơn 15 độ, Tý ở giữa chính Bắc (xkbf quyển 33, quyển 12).",
-            "Độ đo bằng la bàn theo Bắc từ, đọc ở vòng Chính châm (正針) như xkbf dặn khi định hướng; KHK không tự đổi sang Bắc thật.",
-            "Khi độ nằm sát ranh hai sơn, đo lại ở vài chỗ trong nhà; KHK chưa tính kiêm hướng, để bước sau."]
+            "Mỗi quái quản 3 sơn, 24 sơn chia đều mỗi sơn 15 độ, Tý ở giữa chính Bắc (Hiệp Kỷ Biện Phương Thư quyển 33, quyển 12).",
+            "Độ đo bằng la bàn theo Bắc từ, đọc ở vòng Chính châm (正針) như Hiệp Kỷ Biện Phương Thư dặn khi định hướng; QMystic không tự đổi sang Bắc thật.",
+            "Khi độ nằm sát ranh hai sơn, đo lại ở vài chỗ trong nhà; trang chưa tính kiêm hướng (hướng nằm giữa hai sơn)."]
     }))
 }
 
@@ -240,7 +240,7 @@ fn linh_chinh(van: i128, nam_thu: i128) -> Value {
         cung_phuong(NUM_LUO[linh])
     );
     if van == 5 {
-        giai.push_str(" Vận 5 không có phương riêng nên gửi ở Khôn mười năm đầu, ở Cấn mười năm sau. Quyển 5 nói chi tiết hơn: linh thần là sơn Tuất, Sửu rồi Thìn, Mùi; KHK tính theo quyển 1.");
+        giai.push_str(" Vận 5 không có phương riêng nên gửi ở Khôn mười năm đầu, ở Cấn mười năm sau. Quyển 5 nói chi tiết hơn: linh thần là sơn Tuất, Sửu rồi Thìn, Mùi; QMystic tính theo quyển 1.");
     }
     json!({"van": json_int(van), "chinh": o_cung(chinh), "linh": o_cung(linh), "gui": van == 5, "giai": giai,
            "ghi": "Theo Thẩm Thị Huyền Không Học quyển 1, một sách. Câu về đất cao và nước là lời án của người soạn lại sách."})
@@ -346,7 +346,7 @@ fn nguon_sach(d: &Value) -> Value {
 }
 
 const KHONG_CHAM: &str =
-    "KHK chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu.";
+    "QMystic chỉ đếm số câu sách khớp, không cộng thành điểm và không kết luận nhà tốt hay xấu.";
 
 /// `the_dat`: bảng kiểm thế đất (dttt, 論宅外形第一). Chỉ đếm, không chấm điểm.
 ///
@@ -366,8 +366,8 @@ pub fn the_dat(chon: Option<&Value>) -> Result<Value, Loi> {
         "muc": arr(&d["muc"]).iter().map(|m| Value::Object(chep(m, &["id", "nhom", "loai", "han", "viec", "dich"]))).collect::<Vec<_>>(),
         "chon": chon_ra(&hit), "dem": dem_loai(&hit),
         "du_tu_linh": !tu_linh.is_empty() && tu_linh.iter().all(|x| chon.contains(x)),
-        "ghi_chu": ["Câu sách theo dttt quyển 675, mục 論宅外形第一; chỉ một sách, chưa đối chiếu sách thứ hai.",
-                    "Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính. (Suy luận từ dữ liệu hiện có: sách không nói đứng ở đâu.)",
+        "ghi_chu": ["Câu sách theo Dương Trạch Thập Thư quyển 675, mục 論宅外形第一; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                    "Trước, sau, trái, phải tính khi đứng trong nhà nhìn ra cửa chính. (Cách hiểu của trang: sách không nói đứng ở đâu.)",
                     KHONG_CHAM]
     }))
 }
@@ -398,7 +398,7 @@ pub fn the_nuoc(chon: Option<&Value>) -> Result<Value, Loi> {
         "ok": true, "schema": SCHEMA, "loai": loai_the_dat(), "nhom": nhom_ra(d), "muc": muc,
         "chon": chon_ra(&hit), "dem": dem_loai(&hit),
         "ghi_chu": ["Câu sách theo Thủy Long Kinh quyển 671 (bài 自然水法 và lời các hình), thêm Quản Thị Địa Lý Chỉ Mông quyển 663 và Táng Kinh Dực quyển 670; mỗi sách mới có một bản chép.",
-                    "Thủy Long Kinh nói cho đất đồng bằng lấy nước làm mạch (平洋只以水為龍), chung cho nhà ở và mộ. KHK chỉ dùng cho nhà ở và đã bỏ phần đoán về con trưởng, con út, đỗ đạt.",
+                    "Thủy Long Kinh nói cho đất đồng bằng lấy nước làm mạch (平洋只以水為龍), chung cho nhà ở và mộ. QMystic chỉ dùng cho nhà ở và đã bỏ phần đoán về con trưởng, con út, đỗ đạt.",
                     KHONG_CHAM]
     }))
 }
@@ -415,7 +415,7 @@ pub fn noi_hinh(chon: Option<&Value>) -> Result<Value, Loi> {
         "ok": true, "schema": SCHEMA, "nguon": nguon_sach(d), "loai": loai_the_dat(), "nhom": nhom_ra(d),
         "muc": arr(&d["muc"]).iter().map(|m| Value::Object(chep(m, &["id", "nhom", "loai", "han", "viec", "dich"]))).collect::<Vec<_>>(),
         "chon": chon_ra(&hit), "dem": dem_loai(&hit),
-        "ghi_chu": ["Câu sách theo dttt quyển 677, thiên 論宅內形第八; chỉ một sách, chưa đối chiếu sách thứ hai.", KHONG_CHAM]
+        "ghi_chu": ["Câu sách theo Dương Trạch Thập Thư quyển 677, thiên 論宅內形第八; chỉ một sách, chưa đối chiếu sách thứ hai.", KHONG_CHAM]
     }))
 }
 
@@ -499,14 +499,14 @@ pub fn boi_mach(chon: Option<&Value>, nuoc: Option<&Value>) -> Result<Value, Loi
     let tt = &d["truyen_thuyet"];
     Ok(json!({
         "ok": true, "schema": SCHEMA,
-        "goc": {"duong": "Sách nói cho nhà ở", "am": "Sách nói cho mộ phần, KHK chỉ lấy phần nguyên lý", "chung": "Sách nói chung cho thế đất"},
+        "goc": {"duong": "Sách nói cho nhà ở", "am": "Sách nói cho mộ phần, QMystic chỉ lấy phần nguyên lý", "chung": "Sách nói chung cho thế đất"},
         "nhom": arr(&d["nhom"]).iter().map(|g| json!({"key": g.get("key"), "ten": g.get("ten"), "ghi": g.get("ghi")})).collect::<Vec<_>>(),
         "muc": muc, "dem_lien_quan": dem,
         "truyen_thuyet": {"nhan": tt["nhan"], "muc": arr(&tt["muc"]).iter().map(|v| Value::Object(chep(v, &["id", "ten", "han", "ke", "sach", "luu_y"]))).collect::<Vec<_>>()},
         "ghi_chu": ["Câu sách lấy từ chín bộ sách cổ, phần lớn mới có một bản chép trên Wikisource; mục nào đã so hai bản thì ghi rõ.",
-                    "Nhiều câu gốc là sách nói về mộ phần. KHK chỉ lấy phần nguyên lý dùng được cho đất ở, không chấm huyệt và không hướng dẫn đặt mộ.",
-                    "Dòng \"Nhà ngày nay\" là cách hiểu của KHK. (Suy luận từ dữ liệu hiện có.)",
-                    "Trấn yểm, khai mở long mạch: sách đã đọc không dạy cách làm, nên KHK chỉ ghi là truyền thuyết."]
+                    "Nhiều câu gốc là sách nói về mộ phần. QMystic chỉ lấy phần nguyên lý dùng được cho đất ở, không chấm huyệt và không hướng dẫn đặt mộ.",
+                    "Dòng \"Nhà ngày nay\" là cách hiểu của trang.",
+                    "Trấn yểm, khai mở long mạch: sách đã đọc không dạy cách làm, nên QMystic chỉ ghi là truyền thuyết."]
     }))
 }
 
@@ -562,9 +562,9 @@ pub fn bo_tri(cung: &Value) -> Result<Value, Loi> {
         "nguon": nguon_sach(d), "muc": muc,
         "nguyen_tac": arr(&d["nguyen_tac"]).iter().map(|x| Value::Object(chep(x, &["id", "han", "dich"]))).collect::<Vec<_>>(),
         "vo_chong": d["vo_chong"],
-        "ghi_chu": ["Lời sách theo dttt quyển 675, thiên 論福元第二; chỉ một sách, chưa đối chiếu sách thứ hai.",
-                    "Sách viết cho nhà có sân, nhiều dãy: \"dãy phía nam\" là dãy nhà nằm ở phía nam của sân. (Suy luận từ dữ liệu hiện có: sách không định nghĩa.)",
-                    "Áp cho nhà ống, chung cư ngày nay là cách hiểu của người đọc; KHK chỉ chép và dịch lời sách, không kết luận nhà tốt hay xấu."]
+        "ghi_chu": ["Lời sách theo Dương Trạch Thập Thư quyển 675, thiên 論福元第二; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                    "Sách viết cho nhà có sân, nhiều dãy: \"dãy phía nam\" là dãy nhà nằm ở phía nam của sân. (Cách hiểu của trang: sách không định nghĩa.)",
+                    "Áp cho nhà ống, chung cư ngày nay là cách hiểu của người đọc; QMystic chỉ chép và dịch lời sách, không kết luận nhà tốt hay xấu."]
     }))
 }
 
@@ -734,8 +734,8 @@ pub fn ngu_hanh(cung: &Value) -> Result<Value, Loi> {
     Ok(json!({
         "ok": true, "schema": SCHEMA, "cung": cung, "vi": cung_vi(cung), "hanh": d["hanh_cung"][cung],
         "nguon": nguon_sach(d), "tong": d["tong"], "phuong": rows,
-        "ghi_chu": ["Lời sách theo bài 五行生剋訣, dttt quyển 676; chỉ một sách, chưa đối chiếu sách thứ hai.",
-                    "Bài này không nói riêng cho Phục Vị; KHK để trống, không tự suy ra."]
+        "ghi_chu": ["Lời sách theo bài 五行生剋訣, Dương Trạch Thập Thư quyển 676; chỉ một sách, chưa đối chiếu sách thứ hai.",
+                    "Bài này không nói riêng cho Phục Vị; QMystic để trống, không tự suy ra."]
     }))
 }
 

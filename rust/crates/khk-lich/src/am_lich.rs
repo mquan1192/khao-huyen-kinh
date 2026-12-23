@@ -204,7 +204,7 @@ fn check_year(year: i64) -> Result<(), AmLichError> {
     }
     Err(AmLichError::NgoaiPhamVi(format!(
         "năm {year} nằm ngoài phạm vi {MIN_YEAR}..{MAX_YEAR} của lịch {PROFILE_ID}; \
-         KHK chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này"
+         QMystic chưa đổi lịch Việt Nam cho các năm ngoài phạm vi này"
     )))
 }
 

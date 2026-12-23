@@ -30,7 +30,7 @@ muc:
     han: 貔貅
     tuc: "Đặt tượng tỳ hưu ở phòng khách hoặc bàn làm việc, đầu quay ra cửa, tin là giữ tiền của."
     sach: "Sách phong thủy đã đọc không nhắc. Trong sách sử, 貔貅 là tên một loài thú dữ (Sử ký, Ngũ Đế bản kỷ: Hoàng Đế dạy 熊羆貔貅貙虎 để đánh trận), không phải vật đặt trong nhà."
-    luu_y: "Tục mỗi nơi nói một khác về hướng đặt và số lượng; KHK không chọn hộ."
+    luu_y: "Tục mỗi nơi nói một khác về hướng đặt và số lượng; QMystic không chọn hộ."
     khi: {}
   - id: ho_lo
     ten: Hồ lô
@@ -51,7 +51,7 @@ muc:
     han: 五色
     tuc: "Chọn màu sơn, rèm, đồ đạc theo hành của mệnh: dùng màu của hành mình và của hành sinh ra hành mình."
     sach: "Năm màu ứng năm phương, năm hành là cách xếp có từ sách cổ (Chu lễ, Khảo công ký: đông xanh, nam đỏ, tây trắng, bắc đen, đất vàng). Dùng cách này để chọn màu nhà thì sách phong thủy đã đọc không nói."
-    luu_y: "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. KHK lấy theo cung mệnh cho khớp phần Bát Trạch."
+    luu_y: "Có nơi lấy hành theo cung mệnh, có nơi theo nạp âm năm sinh; hai cách có thể ra màu khác nhau. QMystic lấy theo cung mệnh cho khớp phần Bát Trạch."
     khi: {}
 mau_hanh:
   木: xanh lá

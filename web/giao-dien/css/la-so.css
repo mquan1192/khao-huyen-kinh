@@ -281,7 +281,7 @@ button.chip{min-height:40px;align-items:center;cursor:pointer}
 @media (min-width:1024px){
   .ls-nhap{grid-template-columns:minmax(0,1fr) 380px}
   .ls-wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
-  .ls-wrap .ct{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}
+  .ls-wrap .ct{position:sticky;top:var(--neo);max-height:calc(100vh - var(--neo) - 16px);overflow-y:auto}
   .ls-pane:has(.ls-che-do [value="2"]:checked) .ls-wrap{grid-template-columns:minmax(0,1fr)}
   .ls-pane:has(.ls-che-do [value="2"]:checked) .ct{position:relative;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 40px;align-items:start}
   .ls-pane:has(.ls-che-do [value="2"]:checked) .pc-list-hint{grid-column:1/-1}

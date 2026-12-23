@@ -227,7 +227,7 @@ muc:
     ban: 1
     han: "內水傾，務令其不傾，內水直，務令其不直。其法在做兜堂，度其長短，鎖為幾節"
     dich: "Nước trong sân chảy dốc thì phải làm cho hết dốc, chảy thẳng thì phải làm cho hết thẳng. Cách làm là đắp sân lòng chảo hứng nước (兜堂), đo dài ngắn rồi khóa thành mấy đoạn."
-    nay: "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Suy luận từ dữ liệu hiện có.)"
+    nay: "Lối nước dài và thẳng: chia bậc, đặt hố ga lắng, cho nước đổi hướng vài lần trước khi ra cống. (Cách hiểu của trang.)"
     khi: {the_dat: [nuoc_dam], the_nuoc: [chay_xiet, thang_tuot]}
   - id: got_mui
     nhom: cach_boi
@@ -263,7 +263,7 @@ muc:
     ban: 1
     han: "孤陽之地，下有合水，上無分水，倘或中有正穴，不可棄也，於來脈處，培土接之，分界其水，使兩邊而流"
     dich: "Đất phía dưới có nước hợp lại mà phía trên không có sống đất chia nước, nếu giữa có chỗ kết thật thì đừng bỏ: đắp đất nối ở chỗ mạch tới, để nước chia ra chảy về hai bên."
-    nay: "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Suy luận từ dữ liệu hiện có: sách nói về mộ.)"
+    nay: "Ý dùng được cho nền nhà: phía sau nền nên cao hơn và có sống đất để nước mưa rẽ sang hai bên, không dội thẳng vào lưng nhà. (Cách hiểu của trang: sách nói về mộ.)"
   - id: dao_ao_hoi_khi
     nhom: cach_boi
     ten: Cuối mạch không có nước tụ thì đào ao
@@ -330,7 +330,7 @@ muc:
     di_ban: "Bản Tứ khố chép 福徳."
     han: "先修刑禍，後修福德即吉。先修福德，後修刑禍即凶"
     dich: "Sửa phương hình họa trước, phương phúc đức sau thì tốt. Sửa phương phúc đức trước, phương hình họa sau thì xấu. Sách dặn thêm phương phúc đức nên bỏ công gấp đôi phương hình họa (刑禍方用一百工，福德方用二百工)."
-    nay: "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. KHK chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
+    nay: "Phương hình họa, phúc đức của Trạch Kinh chia theo 24 lộ, khác cách chia tám phương của Bát Trạch. QMystic chưa dựng bảng 24 lộ này nên chưa chỉ được phương cụ thể."
   - id: ho_chan_nuoc_dam
     nhom: cach_boi
     ten: Nước đâm thẳng thì cho ao hứng hoặc gò chắn
@@ -364,7 +364,7 @@ muc:
     ban: 2
     han: "宅水溝東南流，五實"
     dich: "Rãnh nước của nhà chảy về hướng đông nam là điều thực thứ năm."
-    nay: "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; KHK ghi cả hai, không chọn."
+    nay: "Dương Trạch Thập Thư thì chỉ hướng thoát nước theo cung mệnh từng người (xem phần bố trí). Hai sách nói khác nhau; QMystic ghi cả hai, không chọn."
 truyen_thuyet:
   nhan: Truyền thuyết, chưa có sách
   muc:
@@ -372,8 +372,8 @@ truyen_thuyet:
       ten: Trấn yểm long mạch
       han: 鎮壓龍脈
       ke: "Chuyện kể dân gian nói có người chôn bùa, chôn vật hoặc đào đứt mạch đất để khóa vượng khí một vùng, như chuyện Cao Biền trấn yểm thành Đại La."
-      sach: "Các sách phong thủy KHK đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, KHK chưa đọc bản gốc."
-      luu_y: "KHK không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
+      sach: "Các sách phong thủy QMystic đã đọc không dạy phép này. Chữ trấn (鎮) trong sách chỉ ngọn núi đứng giữ một vùng (作鎮一方) hoặc hòn đá khắc chữ đặt ở nhà khi bị đường, mái nhà đâm vào (Dương Trạch Thập Thư thiên 10, đã có ở Cách sửa có trong sách). Chuyện Cao Biền nằm trong sách truyện cổ, QMystic chưa đọc bản gốc."
+      luu_y: "QMystic không hướng dẫn cách làm. Đào xẻ, chôn vật ở đất công hay đất người khác còn là việc trái luật."
     - id: xay_thap_tran
       ten: Xây tháp để trấn
       han: 作塔
