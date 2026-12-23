@@ -294,6 +294,53 @@ fn o_so(h: &mut Html, ten: &'static str, nhan: &'static str, dai: &'static str) 
     );
 }
 
+/// Các ô ngày giờ sinh (`cal`, `d`, `m`, `y`, `leap`, `t`, `g`, `late`), dùng chung với phần Thử mù.
+pub(crate) fn cac_o_ngay_sinh(h: &mut Html) {
+    chon(
+        h,
+        "cal",
+        "Lịch",
+        &[("solar", "Dương lịch"), ("lunar", "Âm lịch")],
+    );
+    h.the("fieldset", &[("class", "o o-ngay")], |h| {
+        h.the_chu("legend", &[], "Ngày sinh");
+        h.the("div", &[("class", "ngay-o")], |h| {
+            o_so(h, "d", "Ngày", "2");
+            h.the_chu("i", &[("aria-hidden", "true")], "/");
+            o_so(h, "m", "Tháng", "2");
+            h.the_chu("i", &[("aria-hidden", "true")], "/");
+            o_so(h, "y", "Năm", "4");
+        });
+    });
+    h.the("label", &[("class", "o o-nhuan")], |h| {
+        h.the_rong(
+            "input",
+            &[("type", "checkbox"), ("name", "leap"), ("value", "1")],
+        );
+        h.the_chu("span", &[], "Tháng nhuận");
+    });
+    h.the("label", &[("class", "o o-gio")], |h| {
+        h.the_chu("span", &[], "Giờ sinh");
+        h.the_rong(
+            "input",
+            &[("type", "time"), ("name", "t"), ("required", "required")],
+        );
+    });
+    chon(h, "g", "Giới tính", &[("nam", "Nam"), ("nữ", "Nữ")]);
+    h.the("label", &[("class", "o o-ty")], |h| {
+        h.the_chu("span", &[], "Sinh 23:00–23:59 thì");
+        h.the("select", &[("name", "late")], |h| {
+            for (gt, chu) in [
+                ("", "(chọn)"),
+                ("next_day", "tính sang ngày hôm sau"),
+                ("same_day", "giữ ngày cũ"),
+            ] {
+                h.the_chu("option", &[("value", gt)], chu);
+            }
+        });
+    });
+}
+
 /// Biểu mẫu ngày giờ sinh (các ô như bản cũ: `cal`, `d`, `m`, `y`, `leap`, `t`, `g`, `late`, `qy`, `utc`).
 fn bieu_mau(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32) {
     let action = bc.lien_ket("phan/la-so");
@@ -308,49 +355,7 @@ fn bieu_mau(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32) {
             ("aria-label", "Ngày giờ sinh"),
         ],
         |h| {
-            chon(
-                h,
-                "cal",
-                "Lịch",
-                &[("solar", "Dương lịch"), ("lunar", "Âm lịch")],
-            );
-            h.the("fieldset", &[("class", "o o-ngay")], |h| {
-                h.the_chu("legend", &[], "Ngày sinh");
-                h.the("div", &[("class", "ngay-o")], |h| {
-                    o_so(h, "d", "Ngày", "2");
-                    h.the_chu("i", &[("aria-hidden", "true")], "/");
-                    o_so(h, "m", "Tháng", "2");
-                    h.the_chu("i", &[("aria-hidden", "true")], "/");
-                    o_so(h, "y", "Năm", "4");
-                });
-            });
-            h.the("label", &[("class", "o o-nhuan")], |h| {
-                h.the_rong(
-                    "input",
-                    &[("type", "checkbox"), ("name", "leap"), ("value", "1")],
-                );
-                h.the_chu("span", &[], "Tháng nhuận");
-            });
-            h.the("label", &[("class", "o o-gio")], |h| {
-                h.the_chu("span", &[], "Giờ sinh");
-                h.the_rong(
-                    "input",
-                    &[("type", "time"), ("name", "t"), ("required", "required")],
-                );
-            });
-            chon(h, "g", "Giới tính", &[("nam", "Nam"), ("nữ", "Nữ")]);
-            h.the("label", &[("class", "o o-ty")], |h| {
-                h.the_chu("span", &[], "Sinh 23:00–23:59 thì");
-                h.the("select", &[("name", "late")], |h| {
-                    for (gt, chu) in [
-                        ("", "(chọn)"),
-                        ("next_day", "tính sang ngày hôm sau"),
-                        ("same_day", "giữ ngày cũ"),
-                    ] {
-                        h.the_chu("option", &[("value", gt)], chu);
-                    }
-                });
-            });
+            cac_o_ngay_sinh(h);
             h.the("details", &[("class", "o-them")], |h| {
                 h.the_chu("summary", &[], "Tùy chọn");
                 h.the("div", &[("class", "o-them-l")], |h| {
@@ -419,6 +424,12 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
             h.the("div", &[("class", "ls-nhap")], |h| {
                 bieu_mau(h, bc, nam_nay);
                 the_huong_dan(h, &huong_dan::CACH_DUNG, |_| {});
+                h.the("p", &[("class", "mu ls-thu")], |h| {
+                    h.the_chu("span", &[], "Muốn biết lá số có nhận ra mình không?");
+                    h.chu(" ");
+                    let dich = format!("{}#thu-mu", bc.lien_ket("khoa-hoc"));
+                    h.the_chu("a", &[("href", &dich)], "Thử mù trước khi xem");
+                });
             });
             h.the("div", &[("id", "ket-qua"), ("class", "ket-qua")], |h| {
                 if let Some(html) = ket_qua {

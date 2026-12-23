@@ -1,0 +1,269 @@
+# Lời dùng cho bài thử mù lá số (trang Khoa học). Mỗi câu ứng với một cung, mỗi chính tinh một lời ngắn, viết lại bằng tiếng Việt
+# từ 紫微斗數全書 quyển 2, các mục 一命宫 đến 十二父母 (zh.wikisource.org/wiki/紫微斗數全書/卷二).
+# ham: lời khác khi sách tách riêng lúc sao ở chỗ hãm (độ sáng bất đắc địa hoặc hãm). Bỏ cung Tật Ách vì trang không đoán bệnh.
+# Đã lược: các sao đi kèm, sát tinh, phú quý theo can năm, lời về tuổi thọ và lời khinh nữ. Số con, số anh chị em giữ như sách.
+# Ở Điền Trạch và Tài Bạch sách không có dòng riêng cho 七殺; lấy lời sách ghi khi 七殺 đi cùng 廉貞 (自置, 闹中取).
+version: 1
+nguon: {han: 紫微斗數全書, vi: Tử Vi Đẩu Số Toàn Thư, cho: quyển 2, link: "https://zh.wikisource.org/wiki/紫微斗數全書/卷二"}
+cau:
+  - id: dang_nguoi
+    cung: Mệnh
+    ten: Dáng người
+    loi:
+      紫微: "Lưng eo đầy đặn, da trắng hoặc hơi sẫm"
+      天機: "Người cao, đậm người"
+      太陽: "Vóc dáng bệ vệ, mặt vuông tròn đầy đặn"
+      武曲: "Vóc nhỏ, tiếng nói to"
+      天同: "Người đầy đặn, nét mặt sáng sủa"
+      廉貞: "Cao khỏe, mày rậm, mắt sáng, gò má lộ"
+      天府: "Mặt vuông tròn, hồng hào, răng trắng"
+      太陰: "Mặt vuông tròn, nét thanh tú"
+      貪狼: "Cao, đậm người"
+      巨門: "Cao, đầy đặn, nét thanh"
+      天相: "Tướng mạo đôn hậu, đi đứng chững chạc"
+      天梁: "Dáng chắc chắn, nét thanh tú"
+      七殺: "Mắt to, ánh nhìn mạnh"
+      破軍: "Thấp người, lưng dày, mày rộng"
+    ham:
+      貪狼: "Vóc nhỏ, tiếng cao"
+      巨門: "Thấp, gầy"
+  - id: tinh_tinh
+    cung: Mệnh
+    ten: Tính tình
+    loi:
+      紫微: "Trung hậu, chững chạc, khiêm nhường, thẳng tính"
+      天機: "Nóng tính nhưng hiền lòng, nhiều mưu tính, hay đổi ý"
+      太陽: "Lòng tốt, thích giúp người, phóng khoáng"
+      武曲: "Cứng cỏi, quyết đoán, thẳng, không để bụng"
+      天同: "Hiền từ, ngay thẳng, dễ chịu"
+      廉貞: "Cứng tính, thích bay nhảy, dễ nổi nóng, hay tranh cãi"
+      天府: "Ôn hòa, thông minh, học rộng, biết xoay xở"
+      太陰: "Hiền hòa, thông minh, thích văn chương, thích vui chơi"
+      貪狼: "Hay tính toán, làm gì cũng nhanh, không ngồi yên được, ham vui"
+      巨門: "Đa nghi, biết nhiều nhưng không sâu, ít hợp người"
+      天相: "Ngay thẳng, thích ăn ngon, tính chậm rãi"
+      天梁: "Thông minh, thẳng thắn, không tư lợi, hay giúp người"
+      七殺: "Nóng nảy, vui giận thất thường, việc lớn lại do dự"
+      破軍: "Cứng rắn, ít hợp người, thích hơn thua"
+    ham:
+      太陽: "Lúc đầu siêng năng, về sau lười dần"
+  - id: anh_em
+    cung: Huynh Đệ
+    ten: Anh chị em
+    loi:
+      紫微: "Có anh chị lớn để nương tựa"
+      天機: "Hai anh chị em"
+      太陽: "Ba anh chị em"
+      武曲: "Hai anh chị em nhưng không hợp nhau"
+      天同: "Đông anh chị em, bốn hoặc năm người"
+      廉貞: "Hai anh chị em"
+      天府: "Năm anh chị em"
+      太陰: "Năm anh chị em trở lên"
+      貪狼: "Hai anh chị em"
+      巨門: "Hai anh chị em, ở xa nhau thì tốt hơn"
+      天相: "Hai hoặc ba anh chị em, hòa thuận"
+      天梁: "Hai anh chị em hòa thuận"
+      七殺: "Ít anh chị em, mỗi người một nơi"
+      破軍: "Ba anh chị em"
+    ham:
+      天機: "Anh chị em không đồng lòng"
+      太陽: "Anh chị em không thuận, ít giúp được nhau"
+      武曲: "Chỉ có một anh chị em"
+      天同: "Chỉ hai anh chị em"
+      貪狼: "Anh chị em khác cha hoặc khác mẹ"
+      天梁: "Không có anh chị em"
+      破軍: "Gần như một mình, ít anh chị em"
+  - id: vo_chong
+    cung: Phu Thê
+    ten: Chuyện vợ chồng
+    loi:
+      紫微: "Cưới muộn, bên nhau lâu dài; người kia cứng tính"
+      天機: "Vợ trẻ hơn, tính mạnh; chồng nên lớn tuổi hơn"
+      太陽: "Cưới muộn thì tốt; nhờ người kia mà khá lên"
+      武曲: "Nên cưới muộn; hai người bằng tuổi thì hợp"
+      天同: "Cưới muộn, bền lâu; chồng lớn tuổi, vợ trẻ"
+      廉貞: "Trải qua nhiều lần hôn nhân"
+      天府: "Vợ chồng quý nhau, người kia có địa vị"
+      太陰: "Vợ chồng đẹp đôi, cả hai đều tươm tất"
+      貪狼: "Hôn nhân khó trọn, có thể cưới lại"
+      巨門: "Người kia nên lớn tuổi hơn; hay bất hòa"
+      天相: "Người kia đẹp, hiền; quen biết sẵn từ hai nhà"
+      天梁: "Vợ lớn tuổi hơn, có nhan sắc"
+      七殺: "Cưới sớm dễ chia xa; cưới muộn thì tránh được"
+      破軍: "Hai người khắc nhau, dễ sống xa nhau"
+  - id: con_cai
+    cung: Tử Tức
+    ten: Con cái
+    loi:
+      紫微: "Năm con, trai nhiều hơn gái"
+      天機: "Hai con"
+      太陽: "Năm con; con sinh muộn thì khá"
+      武曲: "Một con"
+      天同: "Năm con, có người thành đạt"
+      廉貞: "Một con"
+      天府: "Năm con"
+      太陰: "Sinh con gái trước, con trai sau"
+      貪狼: "Hai con, lúc đầu khó nuôi"
+      巨門: "Hai con; lúc đầu khó, về sau dễ"
+      天相: "Hai con, đều nên người"
+      天梁: "Hai con"
+      七殺: "Nhiều nhất một con"
+      破軍: "Ba con, tính cứng cỏi"
+    ham:
+      太陽: "Ít con"
+      天同: "Ít con"
+  - id: tien_bac
+    cung: Tài Bạch
+    ten: Tiền bạc
+    loi:
+      紫微: "Dư dả, có của để dành"
+      天機: "Kiếm tiền bằng đầu óc, vất vả"
+      太陽: "Dư dả"
+      武曲: "Dư dả, có thể có gia tài lớn"
+      天同: "Tay trắng làm nên, về sau mới khá"
+      廉貞: "Kiếm được tiền ở chỗ ồn ào, đông người"
+      天府: "Giàu có, giữ được tiền"
+      太陰: "Tiền đầy, của nhiều"
+      貪狼: "Tiền đến bất ngờ, nhiều một lúc"
+      巨門: "Tay trắng làm nên, hợp chỗ cạnh tranh"
+      天相: "Đủ đầy, ổn định"
+      天梁: "Rất dư dả, được kính trọng"
+      七殺: "Có tiền nhờ dám làm ở chỗ khó"
+      破軍: "Nhiều tiền của tích trữ"
+    ham:
+      太陽: "Làm nhiều mà không được như ý"
+      廉貞: "Lúc đầu khó, về sau dễ kiếm tiền hơn"
+      太陰: "Lúc có lúc không, tiền khó giữ"
+      貪狼: "Thiếu thốn"
+      天梁: "Quanh năm vất vả kiếm sống"
+      破軍: "Tiền vào rồi lại ra"
+  - id: di_xa
+    cung: Thiên Di
+    ten: Khi đi xa
+    loi:
+      紫微: "Đi xa được người giỏi nâng đỡ"
+      天機: "Đi xa gặp người giúp, ở nhà lại lắm chuyện"
+      太陽: "Đi xa thì khá, không ngồi yên một chỗ được"
+      武曲: "Bận rộn, nơi ồn ào lại tiến được"
+      天同: "Đi xa có người lớn giúp"
+      廉貞: "Đi nhiều, ít ở nhà, quen người có chức"
+      天府: "Đi đâu cũng có người đỡ đầu"
+      太陰: "Đi xa gặp người giúp, làm ra tiền"
+      貪狼: "Đi xa vất vả một mình, có lúc trúng lớn"
+      巨門: "Đi xa không yên lòng, hay va chạm"
+      天相: "Đi xa được người trên dìu dắt"
+      天梁: "Đi xa gần người có địa vị, nhờ vậy nên việc"
+      七殺: "Ở ngoài nhiều hơn ở nhà"
+      破軍: "Đi xa lo nghĩ nhiều, không yên"
+    ham:
+      太陰: "Đi xa hay bị điều tiếng"
+  - id: ban_be
+    cung: Nô Bộc
+    ten: Người làm cùng, cấp dưới
+    loi:
+      紫微: "Người dưới đông và được việc"
+      天機: "Người dưới giúp được việc"
+      太陽: "Người dưới làm cho mình phát lên"
+      武曲: "Gọi một tiếng nhiều người theo"
+      天同: "Người dưới tận tâm"
+      廉貞: "Gọi là có người"
+      天府: "Người dưới một lòng, nói là nghe"
+      太陰: "Người dưới đông, thành hàng lối"
+      貪狼: "Lúc đầu khó tìm người, gặp người làm hao của"
+      巨門: "Khi trẻ khó nhờ ai, hay sinh chuyện"
+      天相: "Về sau mới có người giúp việc tốt"
+      天梁: "Đông người giúp, việc nhờ đó mà lên"
+      七殺: "Người dưới cứng đầu, lấn lướt"
+      破軍: "Người dưới được việc"
+    ham:
+      天機: "Giúp người rồi lại bị oán"
+      太陽: "Khó giữ người, họ hay bỏ đi"
+      廉貞: "Hay bị phản, về già mới có người theo"
+      貪狼: "Không có ai giúp"
+      破軍: "Bị oán, bị người dưới bỏ"
+  - id: cong_viec
+    cung: Quan Lộc
+    ten: Công việc
+    loi:
+      紫微: "Lên tới chức cao"
+      天機: "Có quyền, hợp việc cần tính toán, chữ nghĩa"
+      太陽: "Văn hay võ đều làm được, có tiếng"
+      武曲: "Hợp việc cần sức mạnh, kỷ luật như quân đội"
+      天同: "Việc gì cũng hợp, lúc đầu nhỏ rồi lớn dần"
+      廉貞: "Có quyền trong việc kỷ luật, nhưng không lâu"
+      天府: "Hợp cả văn lẫn võ, đường công danh êm"
+      太陰: "Được trọng, có chức"
+      貪狼: "Nắm quyền lớn trong việc cần sức mạnh"
+      巨門: "Có quyền; làm việc giấy tờ thì không lâu"
+      天相: "Lương cao, việc gì cũng hợp"
+      天梁: "Có tài cả văn lẫn võ, được giao việc lớn"
+      七殺: "Nổi bật ở việc cần sức mạnh, không hợp giấy tờ"
+      破軍: "Lên cao nhờ việc mạo hiểm, chiến trận"
+    ham:
+      太陰: "Tự cao, khó lên"
+      天相: "Lúc được lúc mất"
+  - id: nha_dat
+    cung: Điền Trạch
+    ten: "Nhà cửa, đất đai"
+    loi:
+      紫微: "Nhiều nhà đất, tự mua thêm được"
+      天機: "Bỏ nhà của ông bà, tự mua nhà mới"
+      太陽: "Được nhà của ông bà để lại"
+      武曲: "Hưởng cơ nghiệp lớn của ông bà, cha mẹ"
+      天同: "Lúc đầu ít, về sau tự mua được nhiều"
+      廉貞: "Làm mất nhà đất ông bà để lại"
+      天府: "Nhà đất nhiều, vừa giữ của cũ vừa mua thêm"
+      太陰: "Nhiều ruộng đất"
+      貪狼: "Có nhà ông bà để lại nhưng rồi mất, về sau tự mua"
+      巨門: "Bỗng nhiên mua được nhà đất"
+      天相: "Có phần nhà đất"
+      天梁: "Có nhà đất ông bà để lại, sung túc"
+      七殺: "Nhà đất đều do tự mình tạo ra"
+      破軍: "Giữ được nhà ông bà, khi lên khi xuống"
+    ham:
+      貪狼: "Không giữ được nhà cũ, cả đời ít đất"
+      巨門: "Không có phần nhà đất, còn bị rắc rối vì đất"
+  - id: tinh_than
+    cung: Phúc Đức
+    ten: Đời sống tinh thần
+    loi:
+      紫微: "Sống an nhàn, vui vẻ"
+      天機: "Trước vất vả, sau thảnh thơi"
+      太陽: "Vui trong lúc bận rộn"
+      武曲: "Lo nghĩ, tốn sức"
+      天同: "Vui vẻ, có phúc, sống lâu"
+      廉貞: "Bận nhưng vẫn thấy vui"
+      天府: "Yên tĩnh, biết hưởng"
+      太陰: "Thích thú vui, đời sống dễ chịu"
+      貪狼: "Hay lo, khó yên"
+      巨門: "Vất vả, trong lòng không yên"
+      天相: "Thảnh thơi, sống lâu"
+      天梁: "Nhàn nhã, được hưởng phúc"
+      七殺: "Biết hưởng thụ"
+      破軍: "Nghĩ nhiều, hao sức, khó ngồi yên"
+    ham:
+      七殺: "Lao tâm, tốn sức"
+  - id: cha_me
+    cung: Phụ Mẫu
+    ten: Với cha mẹ
+    loi:
+      紫微: "Yên ổn bên cha mẹ"
+      天機: "Hợp với cha mẹ"
+      太陽: "Hợp với cha mẹ, nhất là với cha"
+      武曲: "Sớm xa cha mẹ, bỏ nghề nhà"
+      天同: "Êm ấm với cha mẹ"
+      廉貞: "Khó ở lâu với cha mẹ"
+      天府: "Còn đủ cha mẹ, sum vầy"
+      太陰: "Hợp với cha mẹ, nhất là với mẹ"
+      貪狼: "Hợp với cha mẹ"
+      巨門: "Có chút xa cách với cha mẹ"
+      天相: "Yên ổn, không xung khắc với cha mẹ"
+      天梁: "Hòa thuận với cha mẹ"
+      七殺: "Sớm rời nhà, ít gần người thân"
+      破軍: "Sớm rời nhà, được người khác nuôi"
+    ham:
+      天機: "Có lúc ở nhờ nhà khác, có cha mẹ nuôi"
+      太陽: "Ít gần cha"
+      貪狼: "Sớm rời nhà, có thể làm con nuôi hoặc ở rể"
+      巨門: "Rời nhà ông bà, làm con nuôi nhà khác"
+      天梁: "Rời nhà, đổi tên, nhận người khác làm cha mẹ"

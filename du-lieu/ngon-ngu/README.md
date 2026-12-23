@@ -21,7 +21,7 @@ Mỗi dòng một câu, các cột cách nhau bằng tab. Dòng bắt đầu b�
 
 ## Chữ nhiều nghĩa
 
-Đặt ngữ cảnh trước câu gốc: `gioi:Nam` là nam giới, còn `Nam` là phương Nam; `tu:Mão` là sao 昴; `mat:…` chỉ dùng cho trang Khuôn mặt. Ngữ cảnh được nhận ra trong `khk-ngon-ngu/src/html.rs`.
+Đặt ngữ cảnh trước câu gốc: `gioi:Nam` là nam giới, còn `Nam` là phương Nam; `tu:Mão` là sao 昴; `mat:…` chỉ dùng cho trang Khuôn mặt; `hp:B` là chữ tắt của Bắc trên hình. Ngữ cảnh được nhận ra trong `khk-ngon-ngu/src/html.rs`.
 
 ## Quy ước dịch
 

@@ -26,6 +26,8 @@ const THUOC_TINH: [&str; 10] = [
 /// Ngữ cảnh đứng trước câu trong bảng, dạng "gioi:Nam".
 const GIOI: &str = "gioi";
 const KHUON_MAT: &str = "mat";
+/// Chữ viết tắt tám phương trên hình (thẻ `class="hp"`): "hp:B" là Bắc.
+const HUONG_TAT: &str = "hp";
 
 fn bo_thoat(s: &str) -> Cow<'_, str> {
     if s.contains('&') {
@@ -143,8 +145,8 @@ fn dich(html: &str, bo: &mut Bo, cach: Cach) -> String {
             let truoc = bo.canh;
             bo.canh = canh_theo_han(chu, &ra, &con[i..]).or(truoc);
             ghi_chu(&mut ra, chu, bo);
-            let het_gioi = truoc == Some(GIOI) && !chu.trim().is_empty();
-            bo.canh = if het_gioi { canh_trang } else { truoc };
+            let mot_lan = matches!(truoc, Some(GIOI | HUONG_TAT)) && !chu.trim().is_empty();
+            bo.canh = if mot_lan { canh_trang } else { truoc };
         }
         con = &con[i..];
         let Some(het) = cuoi_the(con) else { break };
@@ -181,6 +183,8 @@ fn dich(html: &str, bo: &mut Bo, cach: Cach) -> String {
         if the.contains(" data-man=\"khuon-mat\"") {
             canh_trang = Some(KHUON_MAT);
             bo.canh = canh_trang;
+        } else if the.contains(" class=\"hp\"") {
+            bo.canh = Some(HUONG_TAT);
         } else if la_o_gioi(the, ten) {
             bo.canh = Some(GIOI);
         } else if matches!(ten, "input" | "option") {

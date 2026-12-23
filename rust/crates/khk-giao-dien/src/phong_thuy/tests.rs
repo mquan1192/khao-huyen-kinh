@@ -57,6 +57,8 @@ fn o_bieu_mau_la_khong_lot_ra() {
     // Mã lạ của thế đất, trong nhà, sông rạch không được nhận.
     let c = vao.can_dang();
     assert!(c.the_dat.is_empty() && c.noi_hinh.is_empty() && c.the_nuoc.is_empty());
+    let do_duoc = json!({"nang_gio": {"cach_che": {"離": AC}, "noi": [{"ten": AC, "huong": [
+        {"que": "離", "phuong": AC, "nang_chieu": 1, "gio_nong": 2, "nang_theo_gio": [130]}]}]}});
     let kq = KetQua {
         vao: &vao,
         nguoi: vec![None, None],
@@ -67,6 +69,7 @@ fn o_bieu_mau_la_khong_lot_ra() {
         phi: Some(Err(AC.to_owned())),
         xem: Some(Err(AC.to_owned())),
         ngay: NGAY,
+        do_duoc: (&do_duoc, AC.to_owned()),
     };
     assert!(kq.co_loi());
     let html = doan(&kq);
@@ -134,6 +137,8 @@ fn chu_trong_ket_qua_da_thoat() {
         "doi_chieu": {"la": "cua", "phuong": AC, "sao": {"vi": AC, "tot": false}},
         "ghi_chu": [AC],
     });
+    let do_duoc = json!({"nang_gio": {"cach_che": {"離": AC}, "noi": [{"ten": AC, "huong": [
+        {"que": "離", "phuong": AC, "nang_chieu": 1, "gio_nong": 2, "nang_theo_gio": [130]}]}]}});
     let kq = KetQua {
         vao: &vao,
         nguoi: vec![Some(bat_trach)],
@@ -147,6 +152,7 @@ fn chu_trong_ket_qua_da_thoat() {
         phi: Some(Ok(phi)),
         xem: Some(Ok(vec![xem])),
         ngay: NGAY,
+        do_duoc: (&do_duoc, AC.to_owned()),
     };
     assert!(!kq.co_loi());
     let html = doan(&kq);

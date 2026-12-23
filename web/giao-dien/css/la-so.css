@@ -28,6 +28,7 @@
 .o-them summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-size:.86rem;font-weight:500}
 .o-them-l{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:6px}
 .ls-form .nut{display:flex}
+.ls-thu{padding:0 4px;font-size:.9rem}.ls-thu a{color:var(--vi);text-decoration:underline;text-underline-offset:3px}
 .nut-chinh,.nut-phu,.nut-nho{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;text-align:center;transition:transform .3s var(--spring),background-color .25s}
 .nut-chinh{min-height:48px;padding:0 24px;background:var(--tx);color:var(--bg)}
 .ls-form .nut-chinh{flex:1}

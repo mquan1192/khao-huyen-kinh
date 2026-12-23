@@ -31,6 +31,7 @@ const MAN: &[&str] = &[
     "/nhac-ngay",
     "/mong-diem",
     "/khuon-mat",
+    "/khoa-hoc",
     "/cong-cu",
     "/ve",
 ];

@@ -1,4 +1,5 @@
-//! Sáu trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Khuôn mặt, Công cụ khác, Về `QMystic`.
+//! Bảy trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Khuôn mặt, Khoa học (đoạn
+//! của phần Thử mù ở `khoa_hoc.rs`), Công cụ khác, Về `QMystic`.
 //!
 //! - `GET` dựng trang (không có dữ liệu cá nhân): Từ điển và Về `QMystic` tĩnh; Hỏi một việc và Công cụ
 //!   khác dựng biểu mẫu từ bảng môn của `GET /api/mon`.
@@ -430,6 +431,7 @@ impl YeuCau<'_> {
                     },
                 )
             }
+            Man::KhoaHoc => super::khoa_hoc::trang(&bc, ten_phan, ket_qua),
             Man::CongCu => {
                 let khoa = khk_tri_thuc::the_co_thu::cac_khoa();
                 let mon = mon();

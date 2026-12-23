@@ -1,0 +1,1466 @@
+{
+ "nang_gio": {
+  "version": 1,
+  "nguon": {
+   "ten": "NASA POWER",
+   "link": "https://power.larc.nasa.gov/",
+   "ky": "2022–2024"
+  },
+  "noi": [
+   {
+    "id": "hcm",
+    "ten": "TP.HCM",
+    "toa_do": "10,78° Bắc, 106,70° Đông",
+    "mua_nong": "tháng 3 đến tháng 5",
+    "ngay": "ngày 15/4",
+    "mat_troi": [
+     [
+      79,
+      -4
+     ],
+     [
+      82,
+      11
+     ],
+     [
+      84,
+      25
+     ],
+     [
+      86,
+      40
+     ],
+     [
+      89,
+      55
+     ],
+     [
+      91,
+      69
+     ],
+     [
+      100,
+      84
+     ],
+     [
+      264,
+      81
+     ],
+     [
+      270,
+      66
+     ],
+     [
+      272,
+      51
+     ],
+     [
+      274,
+      37
+     ],
+     [
+      276,
+      22
+     ],
+     [
+      279,
+      7
+     ],
+     [
+      281,
+      -7
+     ]
+    ],
+    "huong": [
+     {
+      "que": "坎",
+      "phuong": "Bắc",
+      "nang_chieu": 27,
+      "gio_nong": 2,
+      "nang_theo_gio": [
+       0,
+       16,
+       29,
+       29,
+       22,
+       18,
+       15,
+       15,
+       15,
+       13,
+       21,
+       19,
+       8,
+       0
+      ],
+      "gio_theo_thang": [
+       27,
+       8,
+       3,
+       2,
+       1,
+       1,
+       1,
+       0,
+       1,
+       9,
+       21,
+       38
+      ]
+     },
+     {
+      "que": "艮",
+      "phuong": "Đông Bắc",
+      "nang_chieu": 1,
+      "gio_nong": 4,
+      "nang_theo_gio": [
+       0,
+       86,
+       204,
+       219,
+       165,
+       91,
+       22,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       24,
+       15,
+       9,
+       3,
+       2,
+       0,
+       1,
+       0,
+       0,
+       4,
+       15,
+       26
+      ]
+     },
+     {
+      "que": "震",
+      "phuong": "Đông",
+      "nang_chieu": 0,
+      "gio_nong": 13,
+      "nang_theo_gio": [
+       0,
+       108,
+       271,
+       304,
+       245,
+       150,
+       44,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       17,
+       35,
+       21,
+       9,
+       10,
+       0,
+       2,
+       0,
+       1,
+       8,
+       22,
+       16
+      ]
+     },
+     {
+      "que": "巽",
+      "phuong": "Đông Nam",
+      "nang_chieu": 17,
+      "gio_nong": 47,
+      "nang_theo_gio": [
+       0,
+       66,
+       180,
+       210,
+       181,
+       122,
+       53,
+       11,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       19,
+       38,
+       56,
+       59,
+       26,
+       3,
+       5,
+       2,
+       5,
+       20,
+       24,
+       8
+      ]
+     },
+     {
+      "que": "離",
+      "phuong": "Nam",
+      "nang_chieu": 116,
+      "gio_nong": 14,
+      "nang_theo_gio": [
+       0,
+       2,
+       12,
+       23,
+       34,
+       40,
+       40,
+       39,
+       37,
+       27,
+       18,
+       10,
+       2,
+       0
+      ],
+      "gio_theo_thang": [
+       4,
+       2,
+       8,
+       20,
+       16,
+       7,
+       8,
+       7,
+       11,
+       11,
+       5,
+       3
+      ]
+     },
+     {
+      "que": "坤",
+      "phuong": "Tây Nam",
+      "nang_chieu": 251,
+      "gio_nong": 11,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       9,
+       58,
+       121,
+       143,
+       175,
+       143,
+       49,
+       0
+      ],
+      "gio_theo_thang": [
+       1,
+       0,
+       1,
+       4,
+       29,
+       46,
+       49,
+       49,
+       43,
+       12,
+       1,
+       1
+      ]
+     },
+     {
+      "que": "兌",
+      "phuong": "Tây",
+      "nang_chieu": 264,
+      "gio_nong": 6,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       56,
+       149,
+       189,
+       250,
+       211,
+       74,
+       0
+      ],
+      "gio_theo_thang": [
+       1,
+       0,
+       1,
+       2,
+       16,
+       36,
+       31,
+       40,
+       34,
+       16,
+       2,
+       1
+      ]
+     },
+     {
+      "que": "乾",
+      "phuong": "Tây Bắc",
+      "nang_chieu": 141,
+      "gio_nong": 1,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       34,
+       90,
+       124,
+       179,
+       156,
+       57,
+       0
+      ],
+      "gio_theo_thang": [
+       6,
+       2,
+       1,
+       2,
+       1,
+       6,
+       3,
+       1,
+       4,
+       20,
+       10,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hn",
+    "ten": "Hà Nội",
+    "toa_do": "21,03° Bắc, 105,85° Đông",
+    "mua_nong": "tháng 5 đến tháng 8",
+    "ngay": "ngày 1/7",
+    "mat_troi": [
+     [
+      66,
+      2
+     ],
+     [
+      70,
+      15
+     ],
+     [
+      74,
+      28
+     ],
+     [
+      77,
+      41
+     ],
+     [
+      79,
+      55
+     ],
+     [
+      80,
+      69
+     ],
+     [
+      72,
+      83
+     ],
+     [
+      288,
+      83
+     ],
+     [
+      280,
+      69
+     ],
+     [
+      281,
+      55
+     ],
+     [
+      283,
+      42
+     ],
+     [
+      286,
+      28
+     ],
+     [
+      289,
+      15
+     ],
+     [
+      294,
+      2
+     ]
+    ],
+    "huong": [
+     {
+      "que": "坎",
+      "phuong": "Bắc",
+      "nang_chieu": 10,
+      "gio_nong": 7,
+      "nang_theo_gio": [
+       1,
+       17,
+       21,
+       17,
+       10,
+       5,
+       3,
+       3,
+       7,
+       13,
+       21,
+       21,
+       17,
+       1
+      ],
+      "gio_theo_thang": [
+       12,
+       5,
+       3,
+       6,
+       9,
+       4,
+       4,
+       9,
+       22,
+       30,
+       20,
+       17
+      ]
+     },
+     {
+      "que": "艮",
+      "phuong": "Đông Bắc",
+      "nang_chieu": 0,
+      "gio_nong": 6,
+      "nang_theo_gio": [
+       2,
+       54,
+       89,
+       99,
+       85,
+       53,
+       14,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       29,
+       26,
+       12,
+       11,
+       11,
+       3,
+       5,
+       7,
+       18,
+       31,
+       29,
+       41
+      ]
+     },
+     {
+      "que": "震",
+      "phuong": "Đông",
+      "nang_chieu": 0,
+      "gio_nong": 9,
+      "nang_theo_gio": [
+       2,
+       60,
+       106,
+       124,
+       114,
+       77,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       14,
+       16,
+       11,
+       11,
+       13,
+       8,
+       8,
+       8,
+       13,
+       13,
+       11,
+       12
+      ]
+     },
+     {
+      "que": "巽",
+      "phuong": "Đông Nam",
+      "nang_chieu": 20,
+      "gio_nong": 36,
+      "nang_theo_gio": [
+       1,
+       31,
+       60,
+       77,
+       76,
+       56,
+       23,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       32,
+       38,
+       52,
+       49,
+       42,
+       32,
+       37,
+       32,
+       21,
+       16,
+       23,
+       22
+      ]
+     },
+     {
+      "que": "離",
+      "phuong": "Nam",
+      "nang_chieu": 107,
+      "gio_nong": 23,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       1,
+       3,
+       7,
+       10,
+       13,
+       10,
+       5,
+       1,
+       0,
+       0,
+       0
+      ],
+      "gio_theo_thang": [
+       9,
+       12,
+       16,
+       14,
+       14,
+       29,
+       26,
+       24,
+       11,
+       3,
+       9,
+       4
+      ]
+     },
+     {
+      "que": "坤",
+      "phuong": "Tây Nam",
+      "nang_chieu": 213,
+      "gio_nong": 8,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       30,
+       77,
+       95,
+       95,
+       62,
+       30,
+       1
+      ],
+      "gio_theo_thang": [
+       2,
+       2,
+       3,
+       4,
+       5,
+       13,
+       8,
+       9,
+       3,
+       1,
+       2,
+       1
+      ]
+     },
+     {
+      "que": "兌",
+      "phuong": "Tây",
+      "nang_chieu": 204,
+      "gio_nong": 5,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       33,
+       106,
+       142,
+       154,
+       109,
+       59,
+       2
+      ],
+      "gio_theo_thang": [
+       2,
+       1,
+       3,
+       3,
+       3,
+       6,
+       6,
+       5,
+       3,
+       1,
+       2,
+       1
+      ]
+     },
+     {
+      "que": "乾",
+      "phuong": "Tây Bắc",
+      "nang_chieu": 95,
+      "gio_nong": 5,
+      "nang_theo_gio": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       18,
+       72,
+       106,
+       123,
+       93,
+       54,
+       2
+      ],
+      "gio_theo_thang": [
+       1,
+       1,
+       1,
+       3,
+       3,
+       4,
+       7,
+       5,
+       9,
+       5,
+       5,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "cach_che": {
+   "坎": "Ít nắng nhất trong tám hướng. Sáng dịu nhưng dễ ẩm, xem kỹ góc tường và chỗ phơi đồ.",
+   "艮": "Nắng sáng chiếu xiên. Rèm hoặc lam đứng ở cửa sổ là đủ.",
+   "震": "Nắng sáng thấp, chiếu thẳng vào phòng. Dùng lam đứng hoặc cây trước cửa, buổi chiều mát.",
+   "巽": "Nắng sáng, chiều mát, lại đón gió mùa nóng. Giữ cửa sổ mở được để lấy gió.",
+   "離": "Nắng cao, mái đua hoặc ban công che được phần lớn.",
+   "坤": "Nắng chiều kéo dài. Cần che bên ngoài kính: lam, giàn cây, mái hiên; tránh đặt phòng ngủ ở mặt này.",
+   "兌": "Nắng chiều thấp, gắt, mái đua không che được. Dùng lam đứng, rèm ngoài, tường hai lớp hoặc trồng cây.",
+   "乾": "Nắng cuối chiều chiếu xiên, gắt nhất mùa hè. Dùng lam đứng hoặc rèm ngoài cho cửa sổ."
+  }
+ },
+ "nghien_cuu": {
+  "version": 1,
+  "nguon": [
+   {
+    "id": "han_lin",
+    "ten": "Han & Lin, 2023",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10558748/",
+    "doc": "phan_chinh"
+   },
+   {
+    "id": "fisk",
+    "ten": "Fisk, 2007",
+    "link": "https://doi.org/10.1111/j.1600-0668.2007.00475.x",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "lin_gas",
+    "ten": "Lin, 2013",
+    "link": "https://doi.org/10.1093/ije/dyt150",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "burns",
+    "ten": "Burns, 2023",
+    "link": "https://www.nature.com/articles/s44220-023-00135-8",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "on",
+    "ten": "Environmental Research, 2026",
+    "link": "https://doi.org/10.1016/j.envres.2026.125005",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "dang",
+    "ten": "Dang, Huddersfield",
+    "link": "https://eprints.hud.ac.uk/id/eprint/35245/",
+    "doc": "phan_chinh"
+   },
+   {
+    "id": "bat_trach",
+    "ten": "Heritage Science, 2025",
+    "link": "https://www.nature.com/articles/s40494-025-02289-3",
+    "doc": "phan_chinh"
+   },
+   {
+    "id": "farce",
+    "ten": "FARCE, 2017",
+    "link": "https://doi.org/10.1111/anae.14105",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "plos",
+    "ten": "PLOS ONE, 2024",
+    "link": "https://doi.org/10.1371/journal.pone.0303032",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "cay",
+    "ten": "Cummings & Waring, 2020",
+    "link": "https://doi.org/10.1038/s41370-019-0175-9",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "clearer",
+    "ten": "ClearerThinking, 2024",
+    "link": "https://www.clearerthinking.org/post/can-astrologers-use-astrological-charts-to-understand-people-s-character-and-lives-our-new-study-pu",
+    "doc": "phan_chinh"
+   },
+   {
+    "id": "wyman",
+    "ten": "Wyman & Vyse, 2008",
+    "link": "https://doi.org/10.3200/genp.135.3.287-300",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "forer",
+    "ten": "Forer, 1949",
+    "link": "https://en.wikipedia.org/wiki/Barnum_effect",
+    "doc": "thu_cap"
+   },
+   {
+    "id": "genus",
+    "ten": "Genus, 2020",
+    "link": "https://link.springer.com/article/10.1186/s41118-020-00103-5",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "smith",
+    "ten": "Smith, 2006",
+    "link": "https://doi.org/10.1037/0278-6133.25.1.124",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "cureus",
+    "ten": "Cureus, 2024",
+    "link": "https://doi.org/10.7759/cureus.56165",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "do_phung",
+    "ten": "Do & Phung, 2010",
+    "link": "https://ideas.repec.org/a/aea/aejapp/v2y2010i4p236-53.html",
+    "doc": "tom_tat"
+   },
+   {
+    "id": "mocan",
+    "ten": "Mocan & Yu, 2017",
+    "link": "https://www.nber.org/papers/w23709",
+    "doc": "tom_tat"
+   }
+  ],
+  "mon": [
+   {
+    "id": "phong_thuy",
+    "tt": "mot_phan",
+    "trang": "phong-thuy",
+    "ten": "Phong thủy: nắng, gió, nước, khói",
+    "loi": "Tổng quan 36 nghiên cứu ghi nhận nơi hợp phong thủy thường có gió và nắng tốt hơn. Ảnh hưởng lên người ở thì chưa kết luận được.",
+    "nguon": [
+     "han_lin"
+    ]
+   },
+   {
+    "id": "bat_trach",
+    "tt": "mot_phan",
+    "trang": "phong-thuy",
+    "ten": "Bát Trạch: hướng tốt theo tuổi",
+    "loi": "Mô phỏng 24 hướng nhà ở Tuyền Châu cho thấy hướng tốt mát hơn khoảng 0,3 °C. Ở TP.HCM điều này chỉ đúng với nhóm Đông tứ. Chưa ai kiểm chuyện hướng tốt đổi theo năm sinh.",
+    "nguon": [
+     "bat_trach",
+     "dang"
+    ]
+   },
+   {
+    "id": "bat_quai",
+    "tt": "khong_ung_ho",
+    "trang": "phong-thuy",
+    "ten": "Bày đồ theo bát quái để đổi vận",
+    "loi": "108 phiếu của điều dưỡng ở Anh: phòng nghỉ bày theo phong thủy không làm tâm trạng khác đi. Một thử nghiệm 558 người thấy phòng hợp phong thủy bớt lo âu nhờ trông dễ chịu hơn.",
+    "nguon": [
+     "farce",
+     "plos"
+    ]
+   },
+   {
+    "id": "huyen_khong",
+    "tt": "chua_kiem",
+    "trang": "phong-thuy",
+    "ten": "Huyền Không, vận 9, sao năm",
+    "loi": "Chưa tìm thấy phép thử nào.",
+    "nguon": []
+   },
+   {
+    "id": "tu_vi",
+    "tt": "chua_kiem",
+    "trang": "la-so",
+    "ten": "Tử Vi, Bát Tự",
+    "loi": "Chưa tìm thấy nghiên cứu bình duyệt nào công bố kết quả kiểm độ đúng. Có thể tự thử ở thẻ Thử mù.",
+    "nguon": []
+   },
+   {
+    "id": "chiem_tinh",
+    "tt": "khong_ung_ho",
+    "trang": "la-so",
+    "ten": "Chiêm tinh phương Tây",
+    "loi": "152 nhà chiêm tinh ghép người với lá số, kết quả ngang đoán mò. Ở phép thử khác, 52 sinh viên không nhận ra bản lá số của mình. Hơn 65.000 cuộc hôn nhân ở Thụy Điển: cung hợp nhau không ly hôn ít hơn.",
+    "nguon": [
+     "clearer",
+     "wyman",
+     "genus"
+    ]
+   },
+   {
+    "id": "con_giap",
+    "tt": "khong_ung_ho",
+    "trang": "hop-tuoi",
+    "ten": "Con giáp, ngũ hành năm sinh",
+    "loi": "Không liên quan tới kết quả điều trị của 2.545 bệnh nhân COVID-19. Kết quả năm 1993 về ngũ hành và bệnh tử vong cũng không lặp lại được với dữ liệu khác.",
+    "nguon": [
+     "cureus",
+     "smith"
+    ]
+   },
+   {
+    "id": "nam_tot",
+    "tt": "mot_phan",
+    "trang": "hop-tuoi",
+    "ten": "Sinh con năm tốt",
+    "loi": "Niềm tin có tác động thật: trẻ Việt Nam sinh năm được coi là tốt học nhiều hơn khoảng hai tháng, vì thường được cha mẹ chủ động sinh. Trẻ tuổi Thìn ở Trung Quốc điểm cao hơn nhờ cha mẹ kỳ vọng nhiều hơn.",
+    "nguon": [
+     "do_phung",
+     "mocan"
+    ]
+   },
+   {
+    "id": "kim_lau",
+    "tt": "chua_kiem",
+    "trang": "chon-ngay",
+    "ten": "Kim Lâu, Hoang Ốc, Tam Tai, ngày tốt",
+    "loi": "Chưa tìm thấy phép thử nào.",
+    "nguon": []
+   },
+   {
+    "id": "lich",
+    "tt": "co_co_so",
+    "trang": "lich",
+    "ten": "Lịch âm và 24 tiết khí",
+    "loi": "Đây là thiên văn: ngày sóc và tiết khí của trang tính từ lịch thiên văn JPL DE440s. Suy ra vận người từ đó thì chưa được chứng minh.",
+    "nguon": []
+   }
+  ],
+  "hinh": {
+   "chiem_tinh": {
+    "that": [
+     5.3,
+     20.4,
+     23.0,
+     28.3,
+     17.1,
+     5.9,
+     0,
+     0
+    ],
+    "doan_mo": [
+     6.9,
+     20.6,
+     28.3,
+     23.6,
+     13.3,
+     5.3,
+     1.6,
+     0.3
+    ]
+   },
+   "suc_khoe": [
+    {
+     "ten": "Nhà ẩm mốc: vấn đề hô hấp và hen",
+     "muc": [
+      30,
+      50,
+      40
+     ],
+     "loai": "rr",
+     "nguon": "fisk"
+    },
+    {
+     "ten": "Nấu bếp gas: trẻ mắc hen",
+     "muc": [
+      18,
+      48,
+      32
+     ],
+     "loai": "or",
+     "nguon": "lin_gas"
+    },
+    {
+     "ten": "Ồn đường phố thêm 10 dB: trầm cảm",
+     "muc": [
+      5.9,
+      5.9,
+      5.9
+     ],
+     "loai": "rr",
+     "nguon": "on"
+    }
+   ],
+   "cay": {
+    "moi_m2": [
+     10,
+     1000
+    ],
+    "phong_m2": 20,
+    "nguon": "cay"
+   },
+   "barnum": {
+    "diem": 4.26,
+    "nguoi": 39,
+    "doan": [
+     "Bạn muốn được người khác quý mến, nhưng thường khắt khe với chính mình.",
+     "Bạn còn nhiều khả năng chưa dùng tới.",
+     "Bên ngoài bạn bình tĩnh, bên trong có lúc lo lắng, không chắc mình đã quyết đúng.",
+     "Có lúc bạn cởi mở, thích nói chuyện; có lúc bạn chỉ muốn ở một mình."
+    ]
+   }
+  }
+ },
+ "phieu_nha": {
+  "version": 1,
+  "muc": [
+   {
+    "id": "am_moc",
+    "ten": "Vết ẩm, mùi mốc",
+    "cach": "Nhìn trần, góc tường, sau tủ, chân tường nhà tắm.",
+    "vi_sao": "Nhà ẩm mốc đi cùng mức tăng 30–50% các vấn đề hô hấp và hen.",
+    "nguon": "fisk",
+    "sach": [
+     "noi_hinh",
+     "gieng_troi_nuoc"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "khoi_bep",
+    "ten": "Khói bếp có đường ra ngoài",
+    "cach": "Mở máy hút, xem ống có dẫn ra ngoài trời không.",
+    "vi_sao": "Trẻ ở nhà nấu gas có tỉ số odds mắc hen 1,32.",
+    "nguon": "lin_gas",
+    "sach": [
+     "cai_tao",
+     "bep_phuong_xau"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "gio_xuyen",
+    "ten": "Gió đi xuyên qua nhà",
+    "cach": "Mở cửa hai phía đối nhau, giơ tờ giấy mỏng xem có bay không.",
+    "vi_sao": "22 nhà phố ở TP.HCM được đo: gió trong nhà chỉ 0,1–0,2 m/s, thấp hơn mức dễ chịu.",
+    "nguon": "dang",
+    "sach": [
+     "noi_hinh",
+     "xuyen_tam"
+    ],
+    "hop": "trai"
+   },
+   {
+    "id": "phong_bi",
+    "ten": "Phòng ngủ đóng cửa không bí",
+    "cach": "Đóng cửa ngồi mười phút, xem có lỗ thông gió hay cửa sổ mở được không.",
+    "vi_sao": "Phòng kín thì hơi ẩm và mùi không thoát được.",
+    "sach": [
+     "noi_hinh",
+     "kin_gio"
+    ],
+    "hop": "trai"
+   },
+   {
+    "id": "anh_sang",
+    "ten": "Ban ngày đủ sáng",
+    "cach": "Tắt hết đèn, thử đọc một trang sách ở giữa phòng.",
+    "vi_sao": "Khảo sát 86.772 người: ai nhận nhiều ánh sáng ban ngày hơn thì ít rối loạn tâm lý hơn.",
+    "nguon": "burns",
+    "sach": [
+     "the_dat",
+     "nhuan"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "nang_chieu",
+    "ten": "Phòng ngủ tránh nắng chiều",
+    "cach": "Đi xem sau 14 giờ, sờ thử tường phía ngoài.",
+    "vi_sao": "Nhà phố hướng Tây ở TP.HCM trung bình 33,2 °C, hướng Đông và Nam khoảng 32 °C.",
+    "nguon": "dang"
+   },
+   {
+    "id": "on_dem",
+    "ten": "Đêm yên tĩnh",
+    "cach": "Đứng trong phòng ngủ lúc 22 giờ, đóng cửa sổ và nghe.",
+    "vi_sao": "Tiếng ồn giao thông tăng 10 dB đi cùng nguy cơ trầm cảm tăng 5,9%.",
+    "nguon": "on",
+    "sach": [
+     "the_dat",
+     "dau_duong"
+    ],
+    "hop": "mot_phan"
+   },
+   {
+    "id": "ngap",
+    "ten": "Không ngập khi mưa lớn",
+    "cach": "Hỏi hai nhà bên cạnh, tìm vệt nước trên chân tường và cổng.",
+    "vi_sao": "Nước ngập để lại hơi ẩm, mốc trong tường.",
+    "sach": [
+     "the_dat",
+     "dong_chay"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "lo_xuong",
+    "ten": "Không sát lò, xưởng, quán ồn",
+    "cach": "Đi một vòng quanh nhà vào giờ làm việc và buổi tối.",
+    "vi_sao": "Khói, bụi và tiếng ồn từ nhà bên khó tự sửa được.",
+    "sach": [
+     "the_dat",
+     "chua_mieu"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "loi_thoat",
+    "ten": "Có lối thoát thứ hai khi cháy",
+    "cach": "Tìm ban công, sân thượng hoặc thang bộ; lồng sắt phải có cửa mở được từ bên trong.",
+    "vi_sao": "Khói chặn cửa chính thì phải còn đường khác để ra."
+   },
+   {
+    "id": "lan_can",
+    "ten": "Lan can an toàn cho trẻ",
+    "cach": "Đo khe giữa các thanh, xem có chỗ đặt chân để trèo không.",
+    "vi_sao": "Trẻ nhỏ chui lọt khe rộng và trèo được thanh ngang.",
+    "sach": [
+     "cai_tao",
+     "rao_chan"
+    ],
+    "hop": "cung"
+   },
+   {
+    "id": "dien",
+    "ten": "Điện an toàn",
+    "cach": "Bấm nút thử trên cầu dao chống giật, xem ổ cắm có vết cháy xém không.",
+    "vi_sao": "Ổ cắm cháy xém là dấu hiệu dây quá tải hoặc lỏng."
+   }
+  ]
+ },
+ "thu_mu": {
+  "version": 1,
+  "nguon": {
+   "han": "紫微斗數全書",
+   "vi": "Tử Vi Đẩu Số Toàn Thư",
+   "cho": "quyển 2",
+   "link": "https://zh.wikisource.org/wiki/紫微斗數全書/卷二"
+  },
+  "cau": [
+   {
+    "id": "dang_nguoi",
+    "cung": "Mệnh",
+    "ten": "Dáng người",
+    "loi": {
+     "紫微": "Lưng eo đầy đặn, da trắng hoặc hơi sẫm",
+     "天機": "Người cao, đậm người",
+     "太陽": "Vóc dáng bệ vệ, mặt vuông tròn đầy đặn",
+     "武曲": "Vóc nhỏ, tiếng nói to",
+     "天同": "Người đầy đặn, nét mặt sáng sủa",
+     "廉貞": "Cao khỏe, mày rậm, mắt sáng, gò má lộ",
+     "天府": "Mặt vuông tròn, hồng hào, răng trắng",
+     "太陰": "Mặt vuông tròn, nét thanh tú",
+     "貪狼": "Cao, đậm người",
+     "巨門": "Cao, đầy đặn, nét thanh",
+     "天相": "Tướng mạo đôn hậu, đi đứng chững chạc",
+     "天梁": "Dáng chắc chắn, nét thanh tú",
+     "七殺": "Mắt to, ánh nhìn mạnh",
+     "破軍": "Thấp người, lưng dày, mày rộng"
+    },
+    "ham": {
+     "貪狼": "Vóc nhỏ, tiếng cao",
+     "巨門": "Thấp, gầy"
+    }
+   },
+   {
+    "id": "tinh_tinh",
+    "cung": "Mệnh",
+    "ten": "Tính tình",
+    "loi": {
+     "紫微": "Trung hậu, chững chạc, khiêm nhường, thẳng tính",
+     "天機": "Nóng tính nhưng hiền lòng, nhiều mưu tính, hay đổi ý",
+     "太陽": "Lòng tốt, thích giúp người, phóng khoáng",
+     "武曲": "Cứng cỏi, quyết đoán, thẳng, không để bụng",
+     "天同": "Hiền từ, ngay thẳng, dễ chịu",
+     "廉貞": "Cứng tính, thích bay nhảy, dễ nổi nóng, hay tranh cãi",
+     "天府": "Ôn hòa, thông minh, học rộng, biết xoay xở",
+     "太陰": "Hiền hòa, thông minh, thích văn chương, thích vui chơi",
+     "貪狼": "Hay tính toán, làm gì cũng nhanh, không ngồi yên được, ham vui",
+     "巨門": "Đa nghi, biết nhiều nhưng không sâu, ít hợp người",
+     "天相": "Ngay thẳng, thích ăn ngon, tính chậm rãi",
+     "天梁": "Thông minh, thẳng thắn, không tư lợi, hay giúp người",
+     "七殺": "Nóng nảy, vui giận thất thường, việc lớn lại do dự",
+     "破軍": "Cứng rắn, ít hợp người, thích hơn thua"
+    },
+    "ham": {
+     "太陽": "Lúc đầu siêng năng, về sau lười dần"
+    }
+   },
+   {
+    "id": "anh_em",
+    "cung": "Huynh Đệ",
+    "ten": "Anh chị em",
+    "loi": {
+     "紫微": "Có anh chị lớn để nương tựa",
+     "天機": "Hai anh chị em",
+     "太陽": "Ba anh chị em",
+     "武曲": "Hai anh chị em nhưng không hợp nhau",
+     "天同": "Đông anh chị em, bốn hoặc năm người",
+     "廉貞": "Hai anh chị em",
+     "天府": "Năm anh chị em",
+     "太陰": "Năm anh chị em trở lên",
+     "貪狼": "Hai anh chị em",
+     "巨門": "Hai anh chị em, ở xa nhau thì tốt hơn",
+     "天相": "Hai hoặc ba anh chị em, hòa thuận",
+     "天梁": "Hai anh chị em hòa thuận",
+     "七殺": "Ít anh chị em, mỗi người một nơi",
+     "破軍": "Ba anh chị em"
+    },
+    "ham": {
+     "天機": "Anh chị em không đồng lòng",
+     "太陽": "Anh chị em không thuận, ít giúp được nhau",
+     "武曲": "Chỉ có một anh chị em",
+     "天同": "Chỉ hai anh chị em",
+     "貪狼": "Anh chị em khác cha hoặc khác mẹ",
+     "天梁": "Không có anh chị em",
+     "破軍": "Gần như một mình, ít anh chị em"
+    }
+   },
+   {
+    "id": "vo_chong",
+    "cung": "Phu Thê",
+    "ten": "Chuyện vợ chồng",
+    "loi": {
+     "紫微": "Cưới muộn, bên nhau lâu dài; người kia cứng tính",
+     "天機": "Vợ trẻ hơn, tính mạnh; chồng nên lớn tuổi hơn",
+     "太陽": "Cưới muộn thì tốt; nhờ người kia mà khá lên",
+     "武曲": "Nên cưới muộn; hai người bằng tuổi thì hợp",
+     "天同": "Cưới muộn, bền lâu; chồng lớn tuổi, vợ trẻ",
+     "廉貞": "Trải qua nhiều lần hôn nhân",
+     "天府": "Vợ chồng quý nhau, người kia có địa vị",
+     "太陰": "Vợ chồng đẹp đôi, cả hai đều tươm tất",
+     "貪狼": "Hôn nhân khó trọn, có thể cưới lại",
+     "巨門": "Người kia nên lớn tuổi hơn; hay bất hòa",
+     "天相": "Người kia đẹp, hiền; quen biết sẵn từ hai nhà",
+     "天梁": "Vợ lớn tuổi hơn, có nhan sắc",
+     "七殺": "Cưới sớm dễ chia xa; cưới muộn thì tránh được",
+     "破軍": "Hai người khắc nhau, dễ sống xa nhau"
+    }
+   },
+   {
+    "id": "con_cai",
+    "cung": "Tử Tức",
+    "ten": "Con cái",
+    "loi": {
+     "紫微": "Năm con, trai nhiều hơn gái",
+     "天機": "Hai con",
+     "太陽": "Năm con; con sinh muộn thì khá",
+     "武曲": "Một con",
+     "天同": "Năm con, có người thành đạt",
+     "廉貞": "Một con",
+     "天府": "Năm con",
+     "太陰": "Sinh con gái trước, con trai sau",
+     "貪狼": "Hai con, lúc đầu khó nuôi",
+     "巨門": "Hai con; lúc đầu khó, về sau dễ",
+     "天相": "Hai con, đều nên người",
+     "天梁": "Hai con",
+     "七殺": "Nhiều nhất một con",
+     "破軍": "Ba con, tính cứng cỏi"
+    },
+    "ham": {
+     "太陽": "Ít con",
+     "天同": "Ít con"
+    }
+   },
+   {
+    "id": "tien_bac",
+    "cung": "Tài Bạch",
+    "ten": "Tiền bạc",
+    "loi": {
+     "紫微": "Dư dả, có của để dành",
+     "天機": "Kiếm tiền bằng đầu óc, vất vả",
+     "太陽": "Dư dả",
+     "武曲": "Dư dả, có thể có gia tài lớn",
+     "天同": "Tay trắng làm nên, về sau mới khá",
+     "廉貞": "Kiếm được tiền ở chỗ ồn ào, đông người",
+     "天府": "Giàu có, giữ được tiền",
+     "太陰": "Tiền đầy, của nhiều",
+     "貪狼": "Tiền đến bất ngờ, nhiều một lúc",
+     "巨門": "Tay trắng làm nên, hợp chỗ cạnh tranh",
+     "天相": "Đủ đầy, ổn định",
+     "天梁": "Rất dư dả, được kính trọng",
+     "七殺": "Có tiền nhờ dám làm ở chỗ khó",
+     "破軍": "Nhiều tiền của tích trữ"
+    },
+    "ham": {
+     "太陽": "Làm nhiều mà không được như ý",
+     "廉貞": "Lúc đầu khó, về sau dễ kiếm tiền hơn",
+     "太陰": "Lúc có lúc không, tiền khó giữ",
+     "貪狼": "Thiếu thốn",
+     "天梁": "Quanh năm vất vả kiếm sống",
+     "破軍": "Tiền vào rồi lại ra"
+    }
+   },
+   {
+    "id": "di_xa",
+    "cung": "Thiên Di",
+    "ten": "Khi đi xa",
+    "loi": {
+     "紫微": "Đi xa được người giỏi nâng đỡ",
+     "天機": "Đi xa gặp người giúp, ở nhà lại lắm chuyện",
+     "太陽": "Đi xa thì khá, không ngồi yên một chỗ được",
+     "武曲": "Bận rộn, nơi ồn ào lại tiến được",
+     "天同": "Đi xa có người lớn giúp",
+     "廉貞": "Đi nhiều, ít ở nhà, quen người có chức",
+     "天府": "Đi đâu cũng có người đỡ đầu",
+     "太陰": "Đi xa gặp người giúp, làm ra tiền",
+     "貪狼": "Đi xa vất vả một mình, có lúc trúng lớn",
+     "巨門": "Đi xa không yên lòng, hay va chạm",
+     "天相": "Đi xa được người trên dìu dắt",
+     "天梁": "Đi xa gần người có địa vị, nhờ vậy nên việc",
+     "七殺": "Ở ngoài nhiều hơn ở nhà",
+     "破軍": "Đi xa lo nghĩ nhiều, không yên"
+    },
+    "ham": {
+     "太陰": "Đi xa hay bị điều tiếng"
+    }
+   },
+   {
+    "id": "ban_be",
+    "cung": "Nô Bộc",
+    "ten": "Người làm cùng, cấp dưới",
+    "loi": {
+     "紫微": "Người dưới đông và được việc",
+     "天機": "Người dưới giúp được việc",
+     "太陽": "Người dưới làm cho mình phát lên",
+     "武曲": "Gọi một tiếng nhiều người theo",
+     "天同": "Người dưới tận tâm",
+     "廉貞": "Gọi là có người",
+     "天府": "Người dưới một lòng, nói là nghe",
+     "太陰": "Người dưới đông, thành hàng lối",
+     "貪狼": "Lúc đầu khó tìm người, gặp người làm hao của",
+     "巨門": "Khi trẻ khó nhờ ai, hay sinh chuyện",
+     "天相": "Về sau mới có người giúp việc tốt",
+     "天梁": "Đông người giúp, việc nhờ đó mà lên",
+     "七殺": "Người dưới cứng đầu, lấn lướt",
+     "破軍": "Người dưới được việc"
+    },
+    "ham": {
+     "天機": "Giúp người rồi lại bị oán",
+     "太陽": "Khó giữ người, họ hay bỏ đi",
+     "廉貞": "Hay bị phản, về già mới có người theo",
+     "貪狼": "Không có ai giúp",
+     "破軍": "Bị oán, bị người dưới bỏ"
+    }
+   },
+   {
+    "id": "cong_viec",
+    "cung": "Quan Lộc",
+    "ten": "Công việc",
+    "loi": {
+     "紫微": "Lên tới chức cao",
+     "天機": "Có quyền, hợp việc cần tính toán, chữ nghĩa",
+     "太陽": "Văn hay võ đều làm được, có tiếng",
+     "武曲": "Hợp việc cần sức mạnh, kỷ luật như quân đội",
+     "天同": "Việc gì cũng hợp, lúc đầu nhỏ rồi lớn dần",
+     "廉貞": "Có quyền trong việc kỷ luật, nhưng không lâu",
+     "天府": "Hợp cả văn lẫn võ, đường công danh êm",
+     "太陰": "Được trọng, có chức",
+     "貪狼": "Nắm quyền lớn trong việc cần sức mạnh",
+     "巨門": "Có quyền; làm việc giấy tờ thì không lâu",
+     "天相": "Lương cao, việc gì cũng hợp",
+     "天梁": "Có tài cả văn lẫn võ, được giao việc lớn",
+     "七殺": "Nổi bật ở việc cần sức mạnh, không hợp giấy tờ",
+     "破軍": "Lên cao nhờ việc mạo hiểm, chiến trận"
+    },
+    "ham": {
+     "太陰": "Tự cao, khó lên",
+     "天相": "Lúc được lúc mất"
+    }
+   },
+   {
+    "id": "nha_dat",
+    "cung": "Điền Trạch",
+    "ten": "Nhà cửa, đất đai",
+    "loi": {
+     "紫微": "Nhiều nhà đất, tự mua thêm được",
+     "天機": "Bỏ nhà của ông bà, tự mua nhà mới",
+     "太陽": "Được nhà của ông bà để lại",
+     "武曲": "Hưởng cơ nghiệp lớn của ông bà, cha mẹ",
+     "天同": "Lúc đầu ít, về sau tự mua được nhiều",
+     "廉貞": "Làm mất nhà đất ông bà để lại",
+     "天府": "Nhà đất nhiều, vừa giữ của cũ vừa mua thêm",
+     "太陰": "Nhiều ruộng đất",
+     "貪狼": "Có nhà ông bà để lại nhưng rồi mất, về sau tự mua",
+     "巨門": "Bỗng nhiên mua được nhà đất",
+     "天相": "Có phần nhà đất",
+     "天梁": "Có nhà đất ông bà để lại, sung túc",
+     "七殺": "Nhà đất đều do tự mình tạo ra",
+     "破軍": "Giữ được nhà ông bà, khi lên khi xuống"
+    },
+    "ham": {
+     "貪狼": "Không giữ được nhà cũ, cả đời ít đất",
+     "巨門": "Không có phần nhà đất, còn bị rắc rối vì đất"
+    }
+   },
+   {
+    "id": "tinh_than",
+    "cung": "Phúc Đức",
+    "ten": "Đời sống tinh thần",
+    "loi": {
+     "紫微": "Sống an nhàn, vui vẻ",
+     "天機": "Trước vất vả, sau thảnh thơi",
+     "太陽": "Vui trong lúc bận rộn",
+     "武曲": "Lo nghĩ, tốn sức",
+     "天同": "Vui vẻ, có phúc, sống lâu",
+     "廉貞": "Bận nhưng vẫn thấy vui",
+     "天府": "Yên tĩnh, biết hưởng",
+     "太陰": "Thích thú vui, đời sống dễ chịu",
+     "貪狼": "Hay lo, khó yên",
+     "巨門": "Vất vả, trong lòng không yên",
+     "天相": "Thảnh thơi, sống lâu",
+     "天梁": "Nhàn nhã, được hưởng phúc",
+     "七殺": "Biết hưởng thụ",
+     "破軍": "Nghĩ nhiều, hao sức, khó ngồi yên"
+    },
+    "ham": {
+     "七殺": "Lao tâm, tốn sức"
+    }
+   },
+   {
+    "id": "cha_me",
+    "cung": "Phụ Mẫu",
+    "ten": "Với cha mẹ",
+    "loi": {
+     "紫微": "Yên ổn bên cha mẹ",
+     "天機": "Hợp với cha mẹ",
+     "太陽": "Hợp với cha mẹ, nhất là với cha",
+     "武曲": "Sớm xa cha mẹ, bỏ nghề nhà",
+     "天同": "Êm ấm với cha mẹ",
+     "廉貞": "Khó ở lâu với cha mẹ",
+     "天府": "Còn đủ cha mẹ, sum vầy",
+     "太陰": "Hợp với cha mẹ, nhất là với mẹ",
+     "貪狼": "Hợp với cha mẹ",
+     "巨門": "Có chút xa cách với cha mẹ",
+     "天相": "Yên ổn, không xung khắc với cha mẹ",
+     "天梁": "Hòa thuận với cha mẹ",
+     "七殺": "Sớm rời nhà, ít gần người thân",
+     "破軍": "Sớm rời nhà, được người khác nuôi"
+    },
+    "ham": {
+     "天機": "Có lúc ở nhờ nhà khác, có cha mẹ nuôi",
+     "太陽": "Ít gần cha",
+     "貪狼": "Sớm rời nhà, có thể làm con nuôi hoặc ở rể",
+     "巨門": "Rời nhà ông bà, làm con nuôi nhà khác",
+     "天梁": "Rời nhà, đổi tên, nhận người khác làm cha mẹ"
+    }
+   }
+  ]
+ }
+}

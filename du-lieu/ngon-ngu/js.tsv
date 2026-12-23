@@ -42,3 +42,21 @@
 `${nm} / ${tong} thuật ngữ, `	`${nm} / ${tong} terms, `	`用語 ${nm} / ${tong}、`
 ${nh} / ${tongHan} chữ Hán`	${nh} / ${tongHan} characters`	漢字 ${nh} / ${tongHan}`
 `${tong} thuật ngữ, ${tongHan} chữ Hán`	`${tong} terms, ${tongHan} characters`	`用語 ${tong}、漢字 ${tongHan}`
+`${n + 5}–${n + 6} giờ`	`${n + 5}:00–${n + 6}:00`	`${n + 5}～${n + 6}時`
+"Mặt trời ở dưới chân trời"	"The sun is below the horizon"	"太陽は地平線の下です"
+"Mặt nhà không có nắng"	"No sun on the front"	"正面に日は当たりません"
+`Mặt nhà nhận ${w} W/m²`	`${w} W/m² on the front`	`正面に${w} W/m²`
+`${ten[i]} câu đúng`	`${ten[i]} right`	`${ten[i]}問正解`
+`Nhà chiêm tinh ${so(d.tri.split("|")[i])}`	`Astrologers ${so(d.tri.split("|")[i])}`	`占星術師 ${so(d.tri.split("|")[i])}`
+`Đoán mò ${so(d.tri2.split("|")[i])}`	`Guessing ${so(d.tri2.split("|")[i])}`	`当てずっぽう ${so(d.tri2.split("|")[i])}`
+`${+ten[i]}–${+ten[i] + 1} giờ`	`${+ten[i]}:00–${+ten[i] + 1}:00`	`${+ten[i]}～${+ten[i] + 1}時`
+`Tháng ${ten[i]}`	`Month ${ten[i]}`	`${ten[i]}月`
+`Căn ${i + 1}`	`Unit ${i + 1}`	`${i + 1}軒目`
+`${dem[0]} ổn, ${dem[1]} cần hỏi, ${dem[2]} không ổn`	`${dem[0]} fine, ${dem[1]} to ask, ${dem[2]} not good`	`良い${dem[0]}、要確認${dem[1]}、問題${dem[2]}`
+"Không ổn"	"Not good"	"問題あり"
+"Cần hỏi"	"Ask"	"要確認"
+"Ổn"	"Fine"	"良い"
+"Đã xóa."	"Cleared."	"消去しました。"
+"Đã chép kết quả."	"Result copied."	"結果をコピーしました。"
+"Máy không cho chép."	"This device does not allow copying."	"この端末ではコピーできません。"
+`${lan.length} lần, trúng ${d}/${n} câu. Đoán mò trung bình trúng ${String(+(n / 5).toFixed(1)).replace(".", ",")} câu.`	`${lan.length} attempts, ${d} of ${n} right. Guessing would get ${+(n / 5).toFixed(1)} on average.`	`${lan.length}回、${n}問中${d}問正解。当てずっぽうなら平均${+(n / 5).toFixed(1)}問です。`

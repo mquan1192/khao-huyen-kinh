@@ -34,7 +34,7 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 Điều hướng:
 
 - Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng chín trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px: thanh trên: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm". Từ 1536 px thêm Hỏi một việc, Hợp tuổi, Nhắc ngày; từ 1800 px thêm Mộng và điềm, Khuôn mặt. "Thêm" chứa các trang chưa hiện trên thanh, ở màn rộng nhất còn Công cụ khác và Về QMystic. Không có thanh dưới.
+- Từ 1024 px: thanh trên: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm". Từ 1536 px thêm Hỏi một việc, Hợp tuổi, Nhắc ngày; từ 1800 px thêm Mộng và điềm, Khuôn mặt. "Thêm" chứa các trang chưa hiện trên thanh, ở màn rộng nhất còn Khoa học, Công cụ khác và Về QMystic. Không có thanh dưới.
 - Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
 - Nút tròn ở góc phải mở bảng Giao diện (Sáng, Tối, Tự động) và Cỡ chữ (Nhỏ, Vừa, Lớn).
 - Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
@@ -261,3 +261,12 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Chữ người dùng gõ mang `translate="no"` hoặc đi qua chỗ trống `{t}`, nên không bị dịch.
 - Vẫn tiếng Việt: bài văn khấn, thẻ cổ thư và lời sách trích, nội dung giải mộng, thư mục sách, `/api/*`, bản Markdown của lá số và bài khấn, tệp lịch `.ics` tải về (bản Markdown của trang Phong thủy theo ngôn ngữ đang chọn). Tìm giải mộng phải gõ tiếng Việt.
 - Bản dịch chưa có người hiệu đính.
+
+## 19. Khoa học (23/12/2026)
+
+- Trang `/khoa-hoc` (`khk-giao-dien/src/khoa_hoc.rs` và thư mục cùng tên, `web/giao-dien/khoa-hoc.js`, `css/khoa-hoc.css`), dữ liệu `du-lieu/tri-thuc/khoa_hoc/`. Lời sách, số đo và nghiên cứu để riêng, không cộng thành một điểm. Không có trong `/api/*`.
+- **Nắng gió**: hai hoa tám hướng, cột theo giờ và theo tháng cho TP.HCM, Hà Nội, số NASA POWER 2022–2024. SVG vẽ ở máy chủ, đổi thành phố và hướng bằng `:has()`. Hình mặt trời đi quanh nhà cần JavaScript, chỉ chạy một lượt khi bấm. Giờ nắng gắt là giờ mặt nhà nhận từ 120 W/m² (mức do KHK đặt).
+- **Xem nhà**: 12 mục, tối đa ba căn, lưu ở `localStorage` (`qm-phieu-nha`), không gửi đi.
+- **Nghiên cứu**: thẻ theo môn, bốn biểu đồ. Nguồn ghi mức đã đọc trong `nghien_cuu.yaml`.
+- **Thử mù**: `POST /phan/thu-mu` ra đề, `POST /phan/thu-mu-cham` chấm. Máy chủ không giữ trạng thái: đề dựng lại từ ngày giờ sinh và số `hat`, đáp án không nằm trong HTML của đề. Bốn lời mồi lấy từ lá số của ngày sinh ngẫu nhiên. Cung hai chính tinh lấy sao đứng trước theo thứ tự sách, cung trống mượn cung đối diện; đây là quy ước của KHK. Điểm các lần làm lưu ở `localStorage` (`qm-thu-mu`).
+- Cuối bước 2 của trang Phong thủy có tấm "Đo được" (`data-o="do"`) cùng số liệu, chấm tím là hướng tốt theo cung chủ nhà. Chung cư tính theo cửa căn hộ thì không hiện tấm này, vì cửa thường mở vào hành lang.

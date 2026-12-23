@@ -21,7 +21,7 @@ const GIO_CO_DINH: &str = "2026-12-22 12:30";
 
 /// Trang có phần chữ được dịch hết. `/ve` có thư mục sách, để tiếng Việt.
 #[cfg(feature = "test-hooks")]
-const TRANG: [&str; 12] = [
+const TRANG: [&str; 13] = [
     "/la-so",
     "/chon-ngay",
     "/lich",
@@ -32,6 +32,7 @@ const TRANG: [&str; 12] = [
     "/hop-tuoi",
     "/nhac-ngay",
     "/khuon-mat",
+    "/khoa-hoc",
     "/mong-diem",
     "/cong-cu",
 ];
@@ -226,7 +227,7 @@ async fn moi_cau_co_ban_dich() {
 #[cfg(feature = "test-hooks")]
 /// Chữ La-tinh được đứng trong bản Nhật: tên riêng, đơn vị, mã báo lỗi viết hoa có gạch dưới.
 const LA_TINH: &str = "KHK QMystic GitHub Google Android iPhone Safari Markdown Mermaid Obsidian Typora VS Code \
-    md cm UTC Tokyo Wikisource iztro calendar google com Tiếng Việt English Khảo Huyền Kinh Nhật Nguyệt \
+    md cm kWh dB UTC Tokyo Wikisource iztro calendar google com Tiếng Việt English Khảo Huyền Kinh Nhật Nguyệt \
     Rust API JPL DE Apache Q Kit";
 
 /// Từ La-tinh ngoài [`LA_TINH`] còn trong phần chữ của trang tiếng Nhật.

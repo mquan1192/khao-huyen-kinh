@@ -25,6 +25,7 @@
 | ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi; Kỳ Môn, Thái Ất, Thất Chính cho người đã quen. |
 | 💞 **Hợp tuổi, mộng, điềm** | So tuổi hai người theo từng cách xem, có ghi sách; tra giải mộng theo Chu Công Giải Mộng và điềm lạ theo giờ. |
 | 👤 **Khuôn mặt** | Chạm một vùng trên mặt để xem sách tướng xếp vùng đó vào tuổi nào, cung nào; chỉ tra vị trí, không đoán hay dở. |
+| 🔬 **Khoa học** | Đặt số đo và nghiên cứu cạnh lời sách: nắng gió thật theo hướng nhà, phiếu xem nhà, nghiên cứu nói gì về từng môn, bài thử mù lá số. Không cộng thành một điểm. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, tự điền ngày âm và can chi, tải ra .md hoặc in. |
 | 📖 **Tra nghĩa tại chỗ** | Chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt. Ngày sinh chỉ nhớ trên máy người dùng. |
 
@@ -65,7 +66,7 @@ flowchart LR
 | Mục | Hiện tại (ngày 22/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới | Hợp tuổi, Nhắc ngày, Đại Lục Nhâm, giải mộng và điềm lạ, cửa phòng bếp, Lục Hào xét sâu, bản đồ khuôn mặt, giao diện tiếng Anh và tiếng Nhật |
+| Đã merge, chờ đợt deploy tới | Trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 

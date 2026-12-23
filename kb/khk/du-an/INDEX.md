@@ -27,6 +27,7 @@
 | Đại Lục Nhâm | `modules/luc-nham.md` | `du-lieu/tri-thuc/luc_nham/` |
 | Tạp chiêm | `modules/tap-chiem.md` | `du-lieu/tri-thuc/tap_chiem/` |
 | Tướng pháp: bản đồ khuôn mặt | `modules/tuong-phap.md` | `du-lieu/tri-thuc/tuong_phap/` |
+| Khoa học: nắng gió, phiếu xem nhà, nghiên cứu, thử mù | `modules/khoa-hoc.md` | `du-lieu/tri-thuc/khoa_hoc/` |
 | Mã Rust | `modules/ma-rust.md` | `rust/` |
 | Web và API nhúng | `modules/web-api.md` | `web/`, `rust/crates/khk-web/` |
 | Tài liệu dự án và cách kiểm | `modules/tai-lieu.md` | `README.md`, `docs/`, `CLAUDE.md` |

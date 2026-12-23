@@ -89,6 +89,10 @@ fn loi(man: Man) -> (&'static str, &'static str) {
             "Bản đồ khuôn mặt theo sách tướng · QMystic",
             "Chạm một vùng trên khuôn mặt để xem sách tướng xếp vùng đó vào tuổi nào, cung nào trong mười hai cung.",
         ),
+        Man::KhoaHoc => (
+            "Phong thủy, tử vi và khoa học · QMystic",
+            "Nắng gió thật theo hướng nhà ở TP.HCM và Hà Nội, phiếu tự kiểm khi xem nhà, nghiên cứu nói gì và bài thử mù lá số.",
+        ),
         Man::CongCu => (
             "Lục Hào, Kỳ Môn, Lục Nhâm, Thái Ất · QMystic",
             "Công cụ chuyên sâu: Lục Hào, Mai Hoa, Tam Thức (Kỳ Môn, Lục Nhâm, Thái Ất), lịch tiết khí và thẻ cổ thư.",

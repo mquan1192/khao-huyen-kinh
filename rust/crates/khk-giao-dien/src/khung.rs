@@ -127,6 +127,8 @@ pub enum Man {
     MongDiem,
     /// `/khuon-mat`: vùng trên mặt theo tuổi và mười hai cung.
     KhuonMat,
+    /// `/khoa-hoc`: nắng gió theo hướng, phiếu xem nhà, nghiên cứu nói gì, thử mù lá số.
+    KhoaHoc,
     /// `/cong-cu`: Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư, các môn khác.
     CongCu,
     /// `/ve`: Về `QMystic`.
@@ -135,7 +137,7 @@ pub enum Man {
 
 impl Man {
     /// Mọi trang, theo thứ tự mục từ trái sang phải.
-    pub const TAT_CA: [Self; 14] = [
+    pub const TAT_CA: [Self; 15] = [
         Self::TrangChu,
         Self::LaSo,
         Self::ChonNgay,
@@ -148,6 +150,7 @@ impl Man {
         Self::NhacNgay,
         Self::MongDiem,
         Self::KhuonMat,
+        Self::KhoaHoc,
         Self::CongCu,
         Self::Ve,
     ];
@@ -172,9 +175,9 @@ impl Man {
         Self::KhuonMat,
     ];
 
-    /// Mười trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
+    /// Mười một trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
     /// thanh trên.
-    pub const THEM: [Self; 10] = [
+    pub const THEM: [Self; 11] = [
         Self::VanKhan,
         Self::PhongThuy,
         Self::TuDien,
@@ -183,11 +186,12 @@ impl Man {
         Self::NhacNgay,
         Self::MongDiem,
         Self::KhuonMat,
+        Self::KhoaHoc,
         Self::CongCu,
         Self::Ve,
     ];
 
-    /// Vị trí trong thứ tự mục (0–13).
+    /// Vị trí trong thứ tự mục (0–14).
     pub fn thu_tu(self) -> usize {
         Self::TAT_CA
             .iter()
@@ -210,6 +214,7 @@ impl Man {
             Self::NhacNgay => "nhac-ngay",
             Self::MongDiem => "mong-diem",
             Self::KhuonMat => "khuon-mat",
+            Self::KhoaHoc => "khoa-hoc",
             Self::CongCu => "cong-cu",
             Self::Ve => "ve",
         }
@@ -244,6 +249,7 @@ impl Man {
             Self::NhacNgay => "Nhắc ngày",
             Self::MongDiem => "Mộng và điềm",
             Self::KhuonMat => "Khuôn mặt",
+            Self::KhoaHoc => "Khoa học",
             Self::CongCu => "Công cụ khác",
             Self::Ve => "Về QMystic",
         }
@@ -264,6 +270,7 @@ impl Man {
             Self::NhacNgay => "i-nhac",
             Self::MongDiem => "i-mong",
             Self::KhuonMat => "i-mat",
+            Self::KhoaHoc => "i-khoahoc",
             Self::CongCu => "i-congcu",
             Self::Ve => "i-ve",
         }
@@ -279,7 +286,7 @@ impl Man {
         match self {
             Self::Hoi | Self::HopTuoi | Self::NhacNgay => BacTren::Rong,
             Self::MongDiem | Self::KhuonMat => BacTren::RatRong,
-            Self::CongCu | Self::Ve => BacTren::KhongCo,
+            Self::KhoaHoc | Self::CongCu | Self::Ve => BacTren::KhongCo,
             _ => BacTren::LuonCo,
         }
     }
@@ -298,6 +305,7 @@ impl Man {
             Self::Hoi | Self::MongDiem | Self::CongCu => "css/tra-cuu.css",
             Self::HopTuoi | Self::NhacNgay => "css/hop-nhac.css",
             Self::KhuonMat => "css/khuon-mat.css",
+            Self::KhoaHoc => "css/khoa-hoc.css",
             Self::Ve => "css/ve.css",
             Self::ChonNgay | Self::Lich => "css/lich.css",
             Self::VanKhan => "css/van-khan.css",
@@ -314,6 +322,7 @@ impl Man {
             Self::Hoi | Self::MongDiem | Self::CongCu => Some("tra-cuu.js"),
             Self::HopTuoi | Self::NhacNgay => Some("hop-nhac.js"),
             Self::KhuonMat => Some("khuon-mat.js"),
+            Self::KhoaHoc => Some("khoa-hoc.js"),
             Self::Ve => Some("ve.js"),
             Self::ChonNgay => Some("chon-ngay.js"),
             Self::Lich => Some("lich.js"),
@@ -791,7 +800,7 @@ mod tests {
             for m in Man::TAT_CA {
                 let dich = format!("/{}", m.duong_dan());
                 let so = href.iter().filter(|h| **h == dich).count();
-                // Trang chủ: thanh trên, thanh dưới (và logo); hai trang cuối chỉ có ở bảng Thêm.
+                // Trang chủ: thanh trên, thanh dưới (và logo); ba trang cuối chỉ có ở bảng Thêm.
                 let can = match m {
                     Man::TrangChu => 3,
                     Man::LaSo
@@ -805,7 +814,7 @@ mod tests {
                     | Man::NhacNgay
                     | Man::MongDiem
                     | Man::KhuonMat => 2,
-                    Man::CongCu | Man::Ve => 1,
+                    Man::KhoaHoc | Man::CongCu | Man::Ve => 1,
                 };
                 assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
             }
@@ -841,7 +850,7 @@ mod tests {
                 | Man::NhacNgay
                 | Man::MongDiem
                 | Man::KhuonMat => 2,
-                Man::CongCu | Man::Ve => 1,
+                Man::KhoaHoc | Man::CongCu | Man::Ve => 1,
             };
             assert_eq!(hien_tai, can, "{man:?}: aria-current");
             // Một giọt kính trên mỗi thanh; mục chỉ hiện ở màn rộng có thêm giọt trên nút Thêm, CSS cho hiện
@@ -935,6 +944,6 @@ mod tests {
         assert_eq!(Man::tu_duong_dan("/nha-cua"), None);
         assert_eq!(Man::tu_duong_dan("la-so"), None);
         assert!(Man::THEM.iter().all(|m| m.trong_them_duoi()));
-        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 7);
+        assert_eq!(Man::THEM.iter().filter(|m| m.trong_them_tren()).count(), 8);
     }
 }

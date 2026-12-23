@@ -1,0 +1,54 @@
+# Nghiên cứu khoa học nói gì về từng môn. Chỉ ghi kết quả đã đọc; `doc` là mức đã đọc của mỗi nguồn:
+# phan_chinh (đọc phần chính của bài), tom_tat (đọc bản tóm tắt), thu_cap (đọc qua trang khác thuật lại).
+# tt: co_co_so, mot_phan (có cơ sở một phần), khong_ung_ho, chua_kiem (chưa tìm thấy phép thử).
+version: 1
+nguon:
+  - {id: han_lin, ten: "Han & Lin, 2023", link: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10558748/", doc: phan_chinh}
+  - {id: fisk, ten: "Fisk, 2007", link: "https://doi.org/10.1111/j.1600-0668.2007.00475.x", doc: tom_tat}
+  - {id: lin_gas, ten: "Lin, 2013", link: "https://doi.org/10.1093/ije/dyt150", doc: tom_tat}
+  - {id: burns, ten: "Burns, 2023", link: "https://www.nature.com/articles/s44220-023-00135-8", doc: tom_tat}
+  - {id: on, ten: "Environmental Research, 2026", link: "https://doi.org/10.1016/j.envres.2026.125005", doc: tom_tat}
+  - {id: dang, ten: "Dang, Huddersfield", link: "https://eprints.hud.ac.uk/id/eprint/35245/", doc: phan_chinh}
+  - {id: bat_trach, ten: "Heritage Science, 2025", link: "https://www.nature.com/articles/s40494-025-02289-3", doc: phan_chinh}
+  - {id: farce, ten: "FARCE, 2017", link: "https://doi.org/10.1111/anae.14105", doc: tom_tat}
+  - {id: plos, ten: "PLOS ONE, 2024", link: "https://doi.org/10.1371/journal.pone.0303032", doc: tom_tat}
+  - {id: cay, ten: "Cummings & Waring, 2020", link: "https://doi.org/10.1038/s41370-019-0175-9", doc: tom_tat}
+  - {id: clearer, ten: "ClearerThinking, 2024", link: "https://www.clearerthinking.org/post/can-astrologers-use-astrological-charts-to-understand-people-s-character-and-lives-our-new-study-pu", doc: phan_chinh}
+  - {id: wyman, ten: "Wyman & Vyse, 2008", link: "https://doi.org/10.3200/genp.135.3.287-300", doc: tom_tat}
+  - {id: forer, ten: "Forer, 1949", link: "https://en.wikipedia.org/wiki/Barnum_effect", doc: thu_cap}
+  - {id: genus, ten: "Genus, 2020", link: "https://link.springer.com/article/10.1186/s41118-020-00103-5", doc: tom_tat}
+  - {id: smith, ten: "Smith, 2006", link: "https://doi.org/10.1037/0278-6133.25.1.124", doc: tom_tat}
+  - {id: cureus, ten: "Cureus, 2024", link: "https://doi.org/10.7759/cureus.56165", doc: tom_tat}
+  - {id: do_phung, ten: "Do & Phung, 2010", link: "https://ideas.repec.org/a/aea/aejapp/v2y2010i4p236-53.html", doc: tom_tat}
+  - {id: mocan, ten: "Mocan & Yu, 2017", link: "https://www.nber.org/papers/w23709", doc: tom_tat}
+mon:
+  - {id: phong_thuy, tt: mot_phan, trang: phong-thuy, ten: "Phong thủy: nắng, gió, nước, khói", loi: "Tổng quan 36 nghiên cứu ghi nhận nơi hợp phong thủy thường có gió và nắng tốt hơn. Ảnh hưởng lên người ở thì chưa kết luận được.", nguon: [han_lin]}
+  - {id: bat_trach, tt: mot_phan, trang: phong-thuy, ten: "Bát Trạch: hướng tốt theo tuổi", loi: "Mô phỏng 24 hướng nhà ở Tuyền Châu cho thấy hướng tốt mát hơn khoảng 0,3 °C. Ở TP.HCM điều này chỉ đúng với nhóm Đông tứ. Chưa ai kiểm chuyện hướng tốt đổi theo năm sinh.", nguon: [bat_trach, dang]}
+  - {id: bat_quai, tt: khong_ung_ho, trang: phong-thuy, ten: "Bày đồ theo bát quái để đổi vận", loi: "108 phiếu của điều dưỡng ở Anh: phòng nghỉ bày theo phong thủy không làm tâm trạng khác đi. Một thử nghiệm 558 người thấy phòng hợp phong thủy bớt lo âu nhờ trông dễ chịu hơn.", nguon: [farce, plos]}
+  - {id: huyen_khong, tt: chua_kiem, trang: phong-thuy, ten: "Huyền Không, vận 9, sao năm", loi: "Chưa tìm thấy phép thử nào.", nguon: []}
+  - {id: tu_vi, tt: chua_kiem, trang: la-so, ten: "Tử Vi, Bát Tự", loi: "Chưa tìm thấy nghiên cứu bình duyệt nào công bố kết quả kiểm độ đúng. Có thể tự thử ở thẻ Thử mù.", nguon: []}
+  - {id: chiem_tinh, tt: khong_ung_ho, trang: la-so, ten: "Chiêm tinh phương Tây", loi: "152 nhà chiêm tinh ghép người với lá số, kết quả ngang đoán mò. Ở phép thử khác, 52 sinh viên không nhận ra bản lá số của mình. Hơn 65.000 cuộc hôn nhân ở Thụy Điển: cung hợp nhau không ly hôn ít hơn.", nguon: [clearer, wyman, genus]}
+  - {id: con_giap, tt: khong_ung_ho, trang: hop-tuoi, ten: "Con giáp, ngũ hành năm sinh", loi: "Không liên quan tới kết quả điều trị của 2.545 bệnh nhân COVID-19. Kết quả năm 1993 về ngũ hành và bệnh tử vong cũng không lặp lại được với dữ liệu khác.", nguon: [cureus, smith]}
+  - {id: nam_tot, tt: mot_phan, trang: hop-tuoi, ten: "Sinh con năm tốt", loi: "Niềm tin có tác động thật: trẻ Việt Nam sinh năm được coi là tốt học nhiều hơn khoảng hai tháng, vì thường được cha mẹ chủ động sinh. Trẻ tuổi Thìn ở Trung Quốc điểm cao hơn nhờ cha mẹ kỳ vọng nhiều hơn.", nguon: [do_phung, mocan]}
+  - {id: kim_lau, tt: chua_kiem, trang: chon-ngay, ten: "Kim Lâu, Hoang Ốc, Tam Tai, ngày tốt", loi: "Chưa tìm thấy phép thử nào.", nguon: []}
+  - {id: lich, tt: co_co_so, trang: lich, ten: "Lịch âm và 24 tiết khí", loi: "Đây là thiên văn: ngày sóc và tiết khí của trang tính từ lịch thiên văn JPL DE440s. Suy ra vận người từ đó thì chưa được chứng minh.", nguon: []}
+# Số cho các biểu đồ ví dụ.
+hinh:
+  # ClearerThinking 2024: 152 nhà chiêm tinh, 12 câu, mỗi câu 1 lá số thật và 4 lá số khác. % số người đúng 0, 1, 2... câu.
+  chiem_tinh: {that: [5.3, 20.4, 23.0, 28.3, 17.1, 5.9, 0, 0], doan_mo: [6.9, 20.6, 28.3, 23.6, 13.3, 5.3, 1.6, 0.3]}
+  # Mức tăng ghi nhận được, %: [thấp, cao, giữa]; loai: rr (nguy cơ) hoặc or (tỉ số odds). Không cùng một thước đo.
+  suc_khoe:
+    - {ten: "Nhà ẩm mốc: vấn đề hô hấp và hen", muc: [30, 50, 40], loai: rr, nguon: fisk}
+    - {ten: "Nấu bếp gas: trẻ mắc hen", muc: [18, 48, 32], loai: or, nguon: lin_gas}
+    - {ten: "Ồn đường phố thêm 10 dB: trầm cảm", muc: [5.9, 5.9, 5.9], loai: rr, nguon: on}
+  # Cummings và Waring 2020: cần 10–1.000 cây trên mỗi m² sàn mới lọc được bằng thông gió thường.
+  cay: {moi_m2: [10, 1000], phong_m2: 20, nguon: cay}
+  # Forer 1949: 39 sinh viên nhận cùng một bản mô tả, chấm độ đúng trung bình 4,26 trên 5. Đoạn dưới do KHK viết, không phải bản của Forer.
+  barnum:
+    diem: 4.26
+    nguoi: 39
+    doan:
+      - "Bạn muốn được người khác quý mến, nhưng thường khắt khe với chính mình."
+      - "Bạn còn nhiều khả năng chưa dùng tới."
+      - "Bên ngoài bạn bình tĩnh, bên trong có lúc lo lắng, không chắc mình đã quyết đúng."
+      - "Có lúc bạn cởi mở, thích nói chuyện; có lúc bạn chỉ muốn ở một mình."
