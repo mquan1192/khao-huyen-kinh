@@ -65,10 +65,9 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 23/12/2026) |
+| Mục | Hiện tại (ngày 24/12/2026) |
 |---|---|
-| Giai đoạn | Đang chạy bản Rust `v2.2.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới (`v2.3.0`) | Thẻ "Hướng dẫn và giải nghĩa" ở mọi trang, trang Về QMystic có danh sách các mục, rà câu chữ tiếng Việt; trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
+| Giai đoạn | Đang chạy bản Rust `v2.3.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
