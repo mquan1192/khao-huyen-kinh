@@ -62,7 +62,7 @@ pub(super) fn trang(bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&str>) -> Re
 }
 
 /// `POST /phan/phong-thuy`: 422 khi một phép tính báo lỗi (các phần khác vẫn hiện).
-pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> Doan {
+pub(super) fn tinh(f: &BieuMau, bc: &BoiCanh<'_>, hom_nay: Ngay) -> Doan {
     let vao = Vao::doc(f, hom_nay.nam);
     let mut loi_nguoi = Vec::new();
     let nguoi: Vec<Option<Value>> = (0..vao.nguoi.len())
@@ -106,6 +106,7 @@ pub(super) fn tinh(f: &BieuMau, _bc: &BoiCanh<'_>, hom_nay: Ngay) -> Doan {
             thang: hom_nay.thang,
             nam: hom_nay.nam,
         },
+        do_duoc: (khk_tri_thuc::khoa_hoc(), bc.lien_ket("khoa-hoc")),
     };
     let html = pt::doan(&kq);
     if kq.co_loi() {

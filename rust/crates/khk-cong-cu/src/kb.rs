@@ -632,6 +632,13 @@ pub(crate) fn cac_tep() -> Result<Vec<Tep>, Loi> {
             &["tuong_phap"],
             &n,
         )?,
+        trang_kho(
+            "khoa-hoc",
+            "Khoa học: nắng gió, phiếu xem nhà, nghiên cứu, thử mù",
+            "khoa_hoc",
+            &[],
+            &n,
+        )?,
         trang_ma()?,
         trang_web()?,
         trang_tai_lieu()?,

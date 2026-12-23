@@ -5,7 +5,7 @@ use std::collections::{BTreeSet, HashSet};
 use crate::yaml::Value;
 
 use crate::duong;
-use crate::gia::{Gia, Loi, cac_tep_yaml, doc};
+use crate::gia::{Gia, Loi, cac_tep_yaml, doc, doc_chu};
 use crate::so_nguon::theo_ma;
 
 const CAN: &str = "甲乙丙丁戊己庚辛壬癸";
@@ -35,6 +35,7 @@ pub(crate) fn kiem() -> Result<Vec<String>, Loi> {
     loi.extend(kiem_van_khan()?);
     loi.extend(kiem_luc_nham()?);
     loi.extend(kiem_khuon_mat(&tep("tuong_phap/khuon_mat")?));
+    loi.extend(kiem_khoa_hoc()?);
     Ok(loi)
 }
 
@@ -880,10 +881,106 @@ fn kiem_khuon_mat(d: &Value) -> Vec<String> {
     loi
 }
 
+/// Dữ liệu trang Khoa học: đủ hướng, giờ, tháng, sao; mã nguồn và mã câu sách phải có thật.
+fn kiem_khoa_hoc() -> Result<Vec<String>, Loi> {
+    let [nang, nghien, phieu, thu] =
+        ["nang_gio", "nghien_cuu", "phieu_nha", "thu_mu"].map(|t| tep(&format!("khoa_hoc/{t}")));
+    let (nang, nghien, phieu) = (nang?, nghien?, phieu?);
+    let mut loi = kiem_nang_gio(&nang);
+    let nguon = cac_ma(nghien.o("nguon"), "id");
+    let mut dung: Vec<&str> = nghien
+        .o("mon")
+        .ds()
+        .iter()
+        .flat_map(|m| m.o("nguon").ds().iter().map(Value::chu))
+        .collect();
+    dung.extend(
+        nghien
+            .o("hinh")
+            .o("suc_khoe")
+            .ds()
+            .iter()
+            .map(|x| x.o("nguon").chu()),
+    );
+    if phieu.o("muc").ds().len() != 12 {
+        loi.push("khoa_hoc: phiếu xem nhà phải có 12 mục".to_owned());
+    }
+    for m in phieu.o("muc").ds() {
+        let id = m.o("id").chu();
+        dung.extend(m.get("nguon").map(Value::chu));
+        let Some(sach) = m.get("sach") else { continue };
+        let co = match sach.cac_chu()[..] {
+            [t, ma] => doc_chu(&format!("{}/phong_thuy/{t}.yaml", duong::TRI_THUC))?
+                .contains(&format!("id: {ma}")),
+            _ => false,
+        };
+        if !co {
+            loi.push(format!("khoa_hoc: mục {id} trỏ tới câu sách không có"));
+        }
+        if !["cung", "mot_phan", "trai"].contains(&m.o("hop").chu()) {
+            loi.push(format!("khoa_hoc: mục {id} sai hop"));
+        }
+    }
+    for ma in dung {
+        if !nguon.contains(ma) {
+            loi.push(format!("khoa_hoc: không có nguồn {ma}"));
+        }
+    }
+    loi.extend(kiem_thu_mu(&thu?));
+    Ok(loi)
+}
+
+fn kiem_nang_gio(d: &Value) -> Vec<String> {
+    let mut loi = Vec::new();
+    for noi in d.o("noi").ds() {
+        let ten = noi.o("ten").chu();
+        let que: HashSet<&str> = cac_ma(noi.o("huong"), "que");
+        if que.len() != 8
+            || !que
+                .iter()
+                .all(|q| QUAI.contains(q) && d.o("cach_che").o(q).co())
+        {
+            loi.push(format!("khoa_hoc: {ten} thiếu hướng hoặc cách che"));
+        }
+        if noi.o("mat_troi").ds().len() != 14 {
+            loi.push(format!("khoa_hoc: {ten} thiếu giờ mặt trời"));
+        }
+        for h in noi.o("huong").ds() {
+            if h.o("nang_theo_gio").ds().len() != 14 || h.o("gio_theo_thang").ds().len() != 12 {
+                loi.push(format!(
+                    "khoa_hoc: {ten} {} thiếu giờ hoặc tháng",
+                    h.o("phuong").chu()
+                ));
+            }
+        }
+    }
+    loi
+}
+
+/// Mỗi câu thử mù có lời của đủ mười bốn chính tinh và ít nhất năm lời khác nhau.
+fn kiem_thu_mu(d: &Value) -> Vec<String> {
+    let sao: Vec<&str> = SAO_TU_VI.split_whitespace().take(14).collect();
+    let mut loi = Vec::new();
+    if d.o("cau").ds().len() != 12 {
+        loi.push("khoa_hoc: thử mù phải có 12 câu".to_owned());
+    }
+    for c in d.o("cau").ds() {
+        let id = c.o("id").chu();
+        let l = c.o("loi");
+        if let Some(s) = sao.iter().find(|s| !l.o(s).co()) {
+            loi.push(format!("khoa_hoc: câu {id} thiếu lời của {s}"));
+        }
+        let khac: HashSet<&str> = sao.iter().map(|s| l.o(s).chu()).collect();
+        if khac.len() < 5 {
+            loi.push(format!("khoa_hoc: câu {id} có ít hơn 5 lời khác nhau"));
+        }
+    }
+    loi
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::gia::doc_chu;
 
     /// Chữ của một tệp tri thức, để sửa sai rồi đọc lại.
     fn chu_tep(ten: &str) -> String {
@@ -906,6 +1003,19 @@ mod tests {
                 assert!(ra.join("\n").contains(loi), "{cu}: {ra:?}");
             }
         }
+    }
+
+    #[test]
+    fn thu_mu_du_sao() {
+        let chu = chu_tep("khoa_hoc/thu_mu");
+        let d = |c: &str| crate::yaml::from_str(c).unwrap();
+        assert_eq!(kiem_thu_mu(&d(&chu)), Vec::<String>::new());
+        let sai = kiem_thu_mu(&d(&chu.replacen("      破軍:", "      khac:", 1)));
+        assert!(sai.join("\n").contains("thiếu lời của 破軍"), "{sai:?}");
+        let sai = kiem_nang_gio(&d(
+            &chu_tep("khoa_hoc/nang_gio").replacen("que: 坎", "que: 離", 1)
+        ));
+        assert!(sai.join("\n").contains("thiếu hướng"), "{sai:?}");
     }
 
     #[test]

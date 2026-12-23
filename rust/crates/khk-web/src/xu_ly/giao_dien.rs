@@ -76,6 +76,7 @@ pub(crate) struct Phan {
 }
 
 mod hop_nhac;
+mod khoa_hoc;
 mod la_so;
 mod phong_thuy;
 
@@ -128,6 +129,7 @@ fn tim_phan(ten: &str) -> Option<&'static Phan> {
         .chain(PHAN_THU)
         .chain(tra_cuu::PHAN_TRA_CUU)
         .chain(hop_nhac::PHAN)
+        .chain(khoa_hoc::PHAN)
         .find(|p| p.ten == ten)
 }
 

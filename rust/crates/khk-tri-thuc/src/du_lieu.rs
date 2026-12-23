@@ -9,6 +9,7 @@ const VAN_KHAN: &str = include_str!("../du_lieu/van_khan.json");
 const LUC_NHAM: &str = include_str!("../du_lieu/luc_nham.json");
 const TAP_CHIEM: &str = include_str!("../du_lieu/tap_chiem.json");
 const KHUON_MAT: &str = include_str!("../du_lieu/khuon_mat.json");
+const KHOA_HOC: &str = include_str!("../du_lieu/khoa_hoc.json");
 const LUC_HAO: &str = include_str!("../du_lieu/luc_hao.json");
 const THE_CO_THU: &str = include_str!("../du_lieu/the_co_thu.json");
 
@@ -46,6 +47,32 @@ pub(crate) fn tap_chiem() -> &'static Value {
 pub fn khuon_mat() -> &'static Value {
     static O: OnceLock<Value> = OnceLock::new();
     doc(&O, KHUON_MAT)
+}
+
+/// `nang_gio`, `nghien_cuu`, `phieu_nha`, `thu_mu` của `du-lieu/tri-thuc/khoa_hoc/`.
+pub fn khoa_hoc() -> &'static Value {
+    static O: OnceLock<Value> = OnceLock::new();
+    doc(&O, KHOA_HOC)
+}
+
+/// Lời dịch câu sách của các mục trong phiếu xem nhà: (mã mục, lời dịch).
+pub fn sach_phieu_nha() -> Vec<(&'static str, &'static str)> {
+    fn tim(v: &'static Value, ma: &str) -> Option<&'static str> {
+        match v {
+            Value::Object(o) if o.get("id").is_some_and(|x| x == ma) => o.get("dich")?.as_str(),
+            Value::Object(o) => o.values().find_map(|x| tim(x, ma)),
+            Value::Array(a) => a.iter().find_map(|x| tim(x, ma)),
+            _ => None,
+        }
+    }
+    let muc = khoa_hoc()["phieu_nha"]["muc"].as_array();
+    muc.into_iter()
+        .flatten()
+        .filter_map(|m| {
+            let (tep, ma) = (m["sach"][0].as_str()?, m["sach"][1].as_str()?);
+            Some((m["id"].as_str()?, tim(&phong_thuy()[tep], ma)?))
+        })
+        .collect()
 }
 
 /// `quy_tac` (15 luật) và `que_mau` (14 quẻ có kết quả) của `du-lieu/tri-thuc/luc_hao/`.

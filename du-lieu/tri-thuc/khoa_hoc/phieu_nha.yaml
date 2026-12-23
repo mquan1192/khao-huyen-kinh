@@ -1,0 +1,16 @@
+# Phiếu tự kiểm khi đi xem nhà. `vi_sao` là lý do, có `nguon` (mã trong nghien_cuu.yaml) thì là kết quả nghiên cứu, không có thì là lẽ thường.
+# sach: [tệp, id] trong du-lieu/tri-thuc/phong_thuy/. hop: sách và số đo cùng hướng (cung), trùng một phần (mot_phan), trái nhau (trai).
+version: 1
+muc:
+  - {id: am_moc, ten: "Vết ẩm, mùi mốc", cach: "Nhìn trần, góc tường, sau tủ, chân tường nhà tắm.", vi_sao: "Nhà ẩm mốc đi cùng mức tăng 30–50% các vấn đề hô hấp và hen.", nguon: fisk, sach: [noi_hinh, gieng_troi_nuoc], hop: cung}
+  - {id: khoi_bep, ten: "Khói bếp có đường ra ngoài", cach: "Mở máy hút, xem ống có dẫn ra ngoài trời không.", vi_sao: "Trẻ ở nhà nấu gas có tỉ số odds mắc hen 1,32.", nguon: lin_gas, sach: [cai_tao, bep_phuong_xau], hop: cung}
+  - {id: gio_xuyen, ten: "Gió đi xuyên qua nhà", cach: "Mở cửa hai phía đối nhau, giơ tờ giấy mỏng xem có bay không.", vi_sao: "22 nhà phố ở TP.HCM được đo: gió trong nhà chỉ 0,1–0,2 m/s, thấp hơn mức dễ chịu.", nguon: dang, sach: [noi_hinh, xuyen_tam], hop: trai}
+  - {id: phong_bi, ten: "Phòng ngủ đóng cửa không bí", cach: "Đóng cửa ngồi mười phút, xem có lỗ thông gió hay cửa sổ mở được không.", vi_sao: "Phòng kín thì hơi ẩm và mùi không thoát được.", sach: [noi_hinh, kin_gio], hop: trai}
+  - {id: anh_sang, ten: "Ban ngày đủ sáng", cach: "Tắt hết đèn, thử đọc một trang sách ở giữa phòng.", vi_sao: "Khảo sát 86.772 người: ai nhận nhiều ánh sáng ban ngày hơn thì ít rối loạn tâm lý hơn.", nguon: burns, sach: [the_dat, nhuan], hop: cung}
+  - {id: nang_chieu, ten: "Phòng ngủ tránh nắng chiều", cach: "Đi xem sau 14 giờ, sờ thử tường phía ngoài.", vi_sao: "Nhà phố hướng Tây ở TP.HCM trung bình 33,2 °C, hướng Đông và Nam khoảng 32 °C.", nguon: dang}
+  - {id: on_dem, ten: "Đêm yên tĩnh", cach: "Đứng trong phòng ngủ lúc 22 giờ, đóng cửa sổ và nghe.", vi_sao: "Tiếng ồn giao thông tăng 10 dB đi cùng nguy cơ trầm cảm tăng 5,9%.", nguon: on, sach: [the_dat, dau_duong], hop: mot_phan}
+  - {id: ngap, ten: "Không ngập khi mưa lớn", cach: "Hỏi hai nhà bên cạnh, tìm vệt nước trên chân tường và cổng.", vi_sao: "Nước ngập để lại hơi ẩm, mốc trong tường.", sach: [the_dat, dong_chay], hop: cung}
+  - {id: lo_xuong, ten: "Không sát lò, xưởng, quán ồn", cach: "Đi một vòng quanh nhà vào giờ làm việc và buổi tối.", vi_sao: "Khói, bụi và tiếng ồn từ nhà bên khó tự sửa được.", sach: [the_dat, chua_mieu], hop: cung}
+  - {id: loi_thoat, ten: "Có lối thoát thứ hai khi cháy", cach: "Tìm ban công, sân thượng hoặc thang bộ; lồng sắt phải có cửa mở được từ bên trong.", vi_sao: "Khói chặn cửa chính thì phải còn đường khác để ra."}
+  - {id: lan_can, ten: "Lan can an toàn cho trẻ", cach: "Đo khe giữa các thanh, xem có chỗ đặt chân để trèo không.", vi_sao: "Trẻ nhỏ chui lọt khe rộng và trèo được thanh ngang.", sach: [cai_tao, rao_chan], hop: cung}
+  - {id: dien, ten: "Điện an toàn", cach: "Bấm nút thử trên cầu dao chống giật, xem ổ cắm có vết cháy xém không.", vi_sao: "Ổ cắm cháy xém là dấu hiệu dây quá tải hoặc lỏng."}

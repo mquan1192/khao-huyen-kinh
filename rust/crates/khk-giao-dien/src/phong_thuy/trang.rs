@@ -617,6 +617,7 @@ fn buoc2(h: &mut Html, dm: &DanhMuc<'_>) {
             h.the("div", &[("id", "pt-o-s2"), ("class", "pt-slot")], |_| {});
         });
     });
+    h.the("div", &[("id", "pt-o-do"), ("class", "pt-slot")], |_| {});
 }
 
 /// Nhà đất hay chung cư; chung cư tính theo cửa căn hộ hay ban công.

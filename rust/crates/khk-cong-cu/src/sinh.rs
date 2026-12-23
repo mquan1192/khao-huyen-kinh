@@ -84,6 +84,7 @@ fn tri_thuc() -> Result<Vec<(&'static str, Value)>, Loi> {
             "khuon_mat",
             doc(&format!("{goc}/tuong_phap/khuon_mat.yaml"))?,
         ),
+        ("khoa_hoc", vat_tu(ca_thu_muc(&format!("{goc}/khoa_hoc"))?)),
         ("luc_hao", quy_tac_que_mau),
         ("luc_hao_kiem", luc_hao_kiem),
         ("the_co_thu", the),

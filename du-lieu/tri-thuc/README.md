@@ -20,3 +20,5 @@ Bảng 60 ngày × 12 tháng của 諏吉寶鏡圖 ở [`trach_nhat/`](trach_nha
 Bản đồ khuôn mặt theo tuổi và mười hai cung ở [`tuong_phap/`](tuong_phap/README.md).
 
 Giải mộng, điềm lạ theo giờ và Tiểu Lục Nhâm ở [`tap_chiem/`](tap_chiem/README.md).
+
+Số đo nắng gió, nghiên cứu, phiếu xem nhà và lời thử mù của trang Khoa học ở [`khoa_hoc/`](khoa_hoc/README.md).

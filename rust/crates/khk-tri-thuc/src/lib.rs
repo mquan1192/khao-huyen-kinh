@@ -18,7 +18,7 @@ pub mod tap_chiem;
 pub mod the_co_thu;
 pub mod van_khan;
 
-pub use du_lieu::{khuon_mat, luc_hao, luc_nham};
+pub use du_lieu::{khoa_hoc, khuon_mat, luc_hao, luc_nham, sach_phieu_nha};
 
 use std::fmt;
 

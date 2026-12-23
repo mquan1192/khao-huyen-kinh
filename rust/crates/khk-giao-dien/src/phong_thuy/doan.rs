@@ -1,6 +1,6 @@
 //! Đoạn kết quả của `POST /phan/phong-thuy`: từng phần mang `data-o="<chỗ>"` (`t1`–`t5` dòng tóm tắt
 //! của năm bước, `sao` tên sao tám phương cho vòng la bàn và ô chọn phương, `kl` thẻ Kết luận, `s1`,
-//! `s2`, `van`, `nien`, `hk`, `s5`). JavaScript chuyển mỗi phần vào chỗ `#pt-o-<chỗ>` của trang; không có
+//! `s2`, `do`, `van`, `nien`, `hk`, `s5`). JavaScript chuyển mỗi phần vào chỗ `#pt-o-<chỗ>` của trang; không có
 //! JavaScript thì các phần hiện liền nhau, mỗi phần có tiêu đề riêng.
 //!
 //! Lời văn, thứ tự và cách chọn cách sửa theo `phong-thuy.js` của bản cũ.
@@ -50,6 +50,8 @@ pub struct KetQua<'a> {
     pub xem: Option<Result<Vec<Value>, String>>,
     /// Ngày lập.
     pub ngay: NgayLap,
+    /// Số đo nắng gió (`khk_tri_thuc::khoa_hoc()`) và liên kết tới trang Khoa học.
+    pub do_duoc: (&'a Value, String),
 }
 
 impl KetQua<'_> {
@@ -105,6 +107,9 @@ pub fn doan(kq: &KetQua<'_>) -> String {
     phan(&mut h, "kl", "Kết luận", |h| ket_luan(h, kq));
     phan(&mut h, "s1", "Người ở", |h| buoc1(h, kq));
     phan(&mut h, "s2", "Hướng nhà", |h| buoc2(h, kq));
+    h.the("div", &[("class", "pt-phan"), ("data-o", "do")], |h| {
+        do_duoc(h, kq);
+    });
     phan(&mut h, "van", "Vận 20 năm", |h| van(h, kq));
     phan(&mut h, "nien", "Sao năm", |h| nien(h, kq));
     phan(&mut h, "hk", "Huyền Không của nhà", |h| {
@@ -607,6 +612,23 @@ fn buoc2(h: &mut Html, kq: &KetQua<'_>) {
         );
     }
     ghi_chu(h, ds(r, "ghi_chu"));
+}
+
+/// Tấm "Đo được" cuối bước 2, trải hết chiều ngang; phần rỗng vẫn gửi để xóa tấm của lần tính trước.
+fn do_duoc(h: &mut Html, kq: &KetQua<'_>) {
+    let Ok(r) = &kq.toa else { return };
+    let c = kq.vao.can_dang();
+    // Cửa căn hộ thường mở vào hành lang nên hướng cửa không cho biết nắng gió.
+    if !c.chung_cu || c.lay_ban_cong() {
+        let tot: Vec<&str> = kq
+            .vong()
+            .iter()
+            .filter(|(_, sao)| b(sao, "tot"))
+            .map(|(q, _)| *q)
+            .collect();
+        let (d, lien_ket) = &kq.do_duoc;
+        crate::khoa_hoc::tam_phong_thuy(h, d, s(&r["huong"], "que"), &tot, lien_ket);
+    }
 }
 
 // ---------- Bước 4: vận, sao năm, phi tinh ----------
