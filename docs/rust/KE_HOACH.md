@@ -35,7 +35,7 @@ Nhận xét: phần lớn thời gian là khởi động tiến trình Python co
 Khối lượng mã cần chuyển:
 
 - Mã chạy Python khoảng 10.800 dòng (`skills/*/scripts`, `web/*.py`, `knowledge/tools`), cộng khoảng 2.100 dòng của 51 module engine trong `artifact/ENGINE` mà các CLI nạp.
-- 1.808 test pytest đang đạt (theo `docs/TRANG_THAI.md`, đợt 17/12/2026).
+- 1.808 test pytest đang đạt (theo `docs/luu-tru/TRANG_THAI-python.md`, đợt 17/12/2026).
 - Giao diện: `web/static` 2,5 MB (gồm phông), JS và CSS 8.547 dòng, 9 mục.
 - Lịch dùng bảng tiết khí JPL DE440s đã tính sẵn; lúc chạy không cần `swisseph` hay `skyfield`.
 

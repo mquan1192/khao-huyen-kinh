@@ -39,7 +39,7 @@ the_nha:
   - {id: cot_giuong, to: 314, ten: 懸針煞, han: "牀橫有柱", viec: "Có cột đứng ngang giường"}
 menh_vi_du:
   to: 386
-  ghi: "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của KHK."
+  ghi: "Bảng mệnh theo năm sinh ở quyển hạ, lá 56 và 57 (tờ 386, 387). Chép mấy năm đầu mỗi nguyên để so với cách tính của QMystic."
   nam:
     - {nguyen: thuong, can_chi: 甲子, nam: 坎, nu: 艮}
     - {nguyen: thuong, can_chi: 乙丑, nam: 離, nu: 乾}

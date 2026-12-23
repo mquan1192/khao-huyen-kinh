@@ -62,9 +62,9 @@ Bề rộng nội dung theo biến `--le` (lề hai bên, `css/nen.css`): màn 1
 
 ### 3.3. Bật giao diện mới
 
-Từ 22/12/2026 (chặng R6) giao diện cũ và biến `KHK_GIAO_DIEN` đã bị gỡ: biến này đặt giá trị gì cũng bị bỏ qua, `/index.html` và `/hom-nay.html` chuyển 308 về Trang chủ, `web/static` chỉ còn icon trang và `/assets/*` cho dashboard. Dữ liệu trong `web/giao-dien/du-lieu/` do `khk-cong-cu -- sinh` ghi từ `du-lieu/`. Đoạn dưới là cách chạy trong lúc chuyển đổi.
+Từ 22/12/2026 (chặng R6) giao diện cũ và biến `KHK_GIAO_DIEN` đã bị gỡ: biến này đặt giá trị gì cũng bị bỏ qua, `/index.html` và `/hom-nay.html` chuyển 308 về Trang chủ, `web/static` chỉ còn icon trang và `/assets/*` cho dashboard. Dữ liệu trong `web/giao-dien/du-lieu/` do `khk-cong-cu -- sinh` ghi từ `du-lieu/`.
 
-Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc định là `moi`; `KHK_GIAO_DIEN=cu` phục vụ giao diện `web/static` như cũ. `rust/tools/golden_web.py` tự đặt `cu` cho máy chủ Rust để vẫn so khớp với `web/server.py`. Ở chế độ `moi`, `/index.html` chuyển 308 về Trang chủ mới; các tệp khác của `web/static` vẫn phục vụ như ở `cu`, vì dashboard qhome.cloud dùng `/assets/*` (font, logo, có CORS) và thẻ nhúng `/hom-nay.html`. `/api/*` giữ nguyên. `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang mới: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
+`/assets/*` giữ cho dashboard qhome.cloud (phông, logo, có CORS). `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
 
 ### 3.4. Bảo mật
 
@@ -79,6 +79,7 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 - Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
 - Trời sao (`sky.js`): canvas cố định dưới cực quang, có Bắc Đẩu và Nam Đẩu, đứng yên. Bấm chuột hoặc chạm không sinh vòng sáng, không làm sao và chòm sao sáng lên (anh Quân bỏ hiệu ứng này ngày 22/12/2026).
 - Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026; ngày 23/12/2026 đổi thành chỉ ở Trang chủ, sát hai mép, mờ hơn): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột nằm trong lề trang, đậm 32%; dưới 1024 px chỉ ló một cột ở mép phải, đậm 20%. Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
+- Thanh menu trên (từ 1024 px) dính ở đầu trang khi cuộn; nền che chỉ hiện dần khi bắt đầu cuộn. Phần nào dính theo trang (tấm kết quả, ô tìm Từ điển) đặt `top` theo biến `--neo` ở `nen.css` để không chui dưới thanh; đổi chiều cao thanh thì đổi `--neo`.
 - Không có vùng sáng theo con trỏ (anh Quân bỏ ngày 22/12/2026).
 - Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng giữ kính trong. `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
@@ -100,15 +101,15 @@ Biến `KHK_GIAO_DIEN=moi|cu`. Từ R4f (sau rà soát độc lập) mặc đị
 | LCP, 4G mô phỏng, 390 px | < 1 giây |
 | Tương phản chữ (WCAG 2.2 AA) | ≥ 4,5:1 chữ thường, ≥ 3:1 chữ lớn |
 
-- `rust/crates/khk-web/tests/ngan_sach.rs` (trước 22/12/2026 là `rust/tools/ngan_sach.py`): đo kích thước gzip theo từng trang, đếm lớp kính, vượt ngưỡng thì test đỏ.
+- `rust/crates/khk-web/tests/ngan_sach.rs`: đo kích thước gzip theo từng trang, đếm lớp kính, vượt ngưỡng thì test đỏ.
 - `rust/tools/chup_giao_dien.js` (Playwright có sẵn trong container): chụp mọi trang ở 390, 768, 1080 và 1440 px, sáng và tối, ghi lỗi console. Ảnh không commit; ảnh đưa vào báo cáo PR.
 
 ## 6. Kiểm
 
 - `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` (test dựng HTML: thoát chữ, đủ các mục, liên kết theo `KHK_BASE_PATH`, CSP không có nội tuyến).
-- `golden.py` 16 khóa và `golden_web.py` 7 hồ sơ vẫn đạt ở `KHK_GIAO_DIEN=cu`.
+- `cargo test --workspace --locked` và `cargo test -p khk-web --locked --features test-hooks`: gồm bộ mẫu đóng băng của các môn (`khk-cli/tests/doi_chieu_mau.rs`), của API (`khk-web/tests/doi_chieu_mau.rs`) và ngân sách từng trang (`ngan_sach.rs`). Cố ý đổi câu trả lời thì ghi mẫu mới bằng `KHK_GHI_MAU=1` và nêu lý do trong PR.
 - Kiểm nội dung: với cùng đầu vào, các trường chính trên trang mới (sao từng cung, tứ trụ, điểm ngày, sơn hướng, phi tinh...) khớp JSON của `/api/<mon>`. Mỗi màn có test so vài ca.
-- `ngan_sach.py` đạt; ảnh chụp 390, 768, 1080 và 1440, sáng và tối, không lỗi console.
+- `node rust/tools/chup_giao_dien.js`: ảnh 390, 768, 1080 và 1440 px, sáng và tối, không lỗi console; đổi bố cục màn rộng thì xem thêm 1920 và 2560 px.
 - Bốn bước kiểm của README.
 
 ## 7. Chia việc
@@ -132,7 +133,7 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Giọt kính nằm sẵn trong mục đang mở (máy chủ dựng), không đo bằng JavaScript. Khi chuyển trang, View Transitions trượt giọt từ mục cũ sang mục mới. Hướng trượt do `boot.js` đặt: lúc rời trang (`pageswap`) ghi thứ tự mục vào `sessionStorage`, lúc mở trang (`pagereveal`) so với `data-tt` của trang mới.
 - Liên kết "Văn khấn" ở mục Sắp tới có dạng `/van-khan?bai=<mã lễ>&ngay=<yyyy-mm-dd>`; R4c đọc hai tham số này.
 - `/phan/*` mới có phần nền và một đoạn thử trong test; chưa có đoạn thật vì Trang chủ không có biểu mẫu. Khi bật mã truy cập và trình duyệt không chạy JavaScript, mã gửi trong ô `ma` của biểu mẫu nhập mã trên trang báo 401 (cách làm ở mục 13).
-- `ngan_sach.py` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
+- `ngan_sach.rs` đếm lớp kính hiện cùng lúc: thanh điều hướng tính 1 (thanh dưới và thanh trên không cùng hiện), các tấm `lg` trong `<main>`, cộng 1 nếu có bảng nổi bằng kính. Đếm `infinite` bỏ qua luật của huy hiệu (ngoại lệ ở mục 4).
 
 ## 9. Ghi chú khi làm R4c (Chọn ngày, Lịch, Văn khấn)
 

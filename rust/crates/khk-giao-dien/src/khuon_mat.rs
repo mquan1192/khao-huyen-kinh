@@ -257,7 +257,7 @@ fn dong_cung(h: &mut Html, c: &Value, vung: &[Value]) {
 fn thanh_tuoi(h: &mut Html) {
     h.the("div", &[("class", "km-tuoi can-js")], |h| {
         h.the("label", &[("for", "km-tuoi")], |h| {
-            h.chu("Tuổi ta ");
+            h.chu("Tuổi mụ ");
             h.the_chu("output", &[("for", "km-tuoi")], "30");
         });
         let nut = |h: &mut Html, buoc: &str, nhan: &str, chu: &str| {
@@ -352,7 +352,7 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>) -> String {
                             "p",
                             &[("class", "mu km-nguon")],
                             "Theo Thủy Kính Tập, soát tuổi với Thần Tướng Toàn Biên. Trang chỉ ghi vị trí, không đoán hay dở. \
-                             Tuổi là tuổi ta; qua trăm tuổi sách tính lại từ đầu. Sách ghi nam tính từ tai trái, nữ từ tai phải; \
+                             Tuổi là tuổi mụ; qua trăm tuổi sách tính lại từ đầu. Sách ghi nam tính từ tai trái, nữ từ tai phải; \
                              trang đổi bên mọi vùng có đôi cho nữ, còn viền mặt giữ nguyên vì sách không nói. \
                              Trái và phải là của người trong hình.",
                         );

@@ -51,6 +51,6 @@ ghi_chu:
   - Có nhà làm lễ tạ đất đầu năm thay cho cuối năm (chưa đối chiếu nguồn).
 di_ban:
   - muc: Lễ vật
-    ghi: Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của voh_td chỉ có lễ chung. KHK để ngựa giấy ở phần miền Bắc.
+    ghi: Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của VOH chỉ có lễ chung. QMystic để ngựa giấy ở phần miền Bắc.
 nguon: [qtm_td, voh_td]
 tin_cay: tuc_le

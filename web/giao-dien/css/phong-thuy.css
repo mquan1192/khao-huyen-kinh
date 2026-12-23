@@ -40,7 +40,7 @@
 .pt-cols{display:grid;gap:var(--gap);align-items:start}
 @media (min-width:1080px){
   .pt-cols{grid-template-columns:minmax(300px,360px) minmax(0,1fr)}
-  .pt-kl{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:hidden auto}
+  .pt-kl{position:sticky;top:var(--neo);max-height:calc(100dvh - var(--neo) - 16px);overflow:hidden auto}
 }
 
 /* Kết luận: tấm kính chính của màn */
@@ -286,7 +286,7 @@
 .pt-strip b{font-size:1.15rem;color:var(--gold)}
 .pt-strip span{font-size:.74rem}
 .pt-strip small{font-size:.68rem;color:var(--mu)}
-.pt-strip li.on{background:color-mix(in srgb,var(--gold) 82%,transparent);box-shadow:0 6px 20px -8px color-mix(in srgb,var(--gold) 60%,transparent)}
+.pt-strip li.on{background:var(--gold);box-shadow:0 6px 20px -8px color-mix(in srgb,var(--gold) 60%,transparent)}
 .pt-strip li.on b,.pt-strip li.on span,.pt-strip li.on small{color:var(--bg)}
 .pt-vlg{padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--gold) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 26%,transparent)}
 .pt-vlg p{line-height:1.6;font-size:.92rem}

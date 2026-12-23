@@ -40,6 +40,6 @@ ghi_chu:
   - Trong câu "Nhân ngày", đọc "đầy tháng" hoặc "thôi nôi" cho đúng.
 di_ban:
   - muc: Lễ vật
-    ghi: mytour_mu ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; dmcl_tnoi không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). KHK để cháo là tùy nhà.
+    ghi: Mytour ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; Điện máy Chợ Lớn không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). QMystic để cháo là tùy nhà.
 nguon: [hbs_mu, mytour_mu, dmcl_tnoi]
 tin_cay: tuc_le

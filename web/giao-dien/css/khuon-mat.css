@@ -32,7 +32,7 @@
 .km-hinh .km-may{fill:var(--gold);fill-opacity:.3}
 .km-hinh a{cursor:pointer;outline:none}
 .km-hinh a circle{fill:var(--the);stroke:color-mix(in srgb,var(--gold) 55%,transparent);stroke-width:1;transition:fill .2s,stroke .2s}
-.km-hinh a text{fill:var(--tx);font:600 10.5px var(--sans);text-anchor:middle;font-variant-numeric:tabular-nums;pointer-events:none}
+.km-hinh a text{fill:var(--tx);font:600 12px var(--sans);text-anchor:middle;font-variant-numeric:tabular-nums;pointer-events:none}
 .km-hinh a[aria-current] circle{fill:var(--gold);stroke:var(--gold);r:14px;filter:drop-shadow(0 0 7px var(--g-glow))}
 .km-hinh a[aria-current] text{fill:var(--bg);font-size:13px}
 .km-hinh a:focus-visible :is(circle,ellipse){stroke:var(--focus);stroke-width:2.5}

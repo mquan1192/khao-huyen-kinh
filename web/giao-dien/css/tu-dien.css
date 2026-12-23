@@ -2,7 +2,7 @@
    làm mờ nền), bảng chữ Hán ở cột phải từ 1024 px. Không có hiệu ứng lặp. */
 [hidden]{display:none!important}
 .td{gap:14px}
-.td-tim{position:sticky;top:10px;z-index:3;display:flex;align-items:center;gap:10px;border-radius:999px;padding:5px 18px}
+.td-tim{position:sticky;top:calc(var(--neo) - 6px);z-index:3;display:flex;align-items:center;gap:10px;border-radius:999px;padding:5px 18px}
 .td-tim .ic{flex:none;width:20px;height:20px;color:var(--mu)}
 .td-tim input{flex:1;min-width:0;min-height:46px;border:0;background:none;color:var(--tx);font:inherit;font-size:1.05rem;outline:none}
 .td-tim input::placeholder{color:var(--mu);opacity:1}
@@ -38,7 +38,7 @@
 @media (min-width:720px){.td-list{grid-template-columns:1fr 1fr}.td-dem,.td-rong{grid-column:1/-1}}
 @media (min-width:1024px){
   .td-wrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start}
-  .td-han{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin}
+  .td-han{position:sticky;top:calc(var(--neo) + 68px);max-height:calc(100vh - var(--neo) - 94px);overflow:auto;scrollbar-width:thin}
 }
 @media (min-width:1280px){.td-wrap{grid-template-columns:minmax(0,1fr) 420px}}
 @media (prefers-reduced-motion:reduce){.chip{transition:none}}

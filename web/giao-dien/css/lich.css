@@ -173,7 +173,7 @@ a.ngay:active{transform:scale(.92)}
 .cn-goi-y{font-size:.86rem;padding:0 6px}
 .cn-bo-cuc[data-chon] .cn-goi-y{display:none}
 .cn-ct[hidden]:target{display:block}
-.cn-ct:target,.lv-ct:target{scroll-margin-top:16px}
+@media (max-width:1023px){.cn-ct:target,.lv-ct:target{scroll-margin-top:16px}}
 .cn-ct-dau,.lv-ct-dau{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .cn-ct h3,.lv-ct-ten{font-size:1.2rem;font-weight:600;color:var(--tx);margin:0;line-height:1.25}
 .cn-ct-dau p,.lv-ct-dau p{font-size:.86rem;margin-top:2px}
@@ -206,6 +206,9 @@ a.ngay:active{transform:scale(.92)}
 .ngay .am.key{color:var(--vi);font-weight:600}
 :root[data-mode=dark] .ngay .am.key{color:var(--gold)}
 .ngay.chu-nhat .d{color:var(--rose)}
+/* ô đang chọn nền tím: mọi chữ trong ô một màu, thắng màu riêng của mùng 1, rằm và can chi */
+.lv-luoi .ngay.is-sel :is(.am,.cz){color:#fff}
+:root[data-mode=dark] .lv-luoi .ngay.is-sel :is(.am,.cz){color:#0d0b1f}
 .ngay.is-sel.chu-nhat .d{color:#fff}
 :root[data-mode=dark] .ngay.is-sel.chu-nhat .d{color:#0d0b1f}
 .mk{display:flex;gap:3px;justify-content:center;align-items:center;min-height:6px}
@@ -223,13 +226,13 @@ a.ngay:active{transform:scale(.92)}
 .lv-mini .cn-mt{justify-content:space-between;padding:0 4px}
 .lv-mini .cn-mt-nut{padding:0;color:var(--tx);text-decoration:none}
 .lv-tiet{font-size:.7rem;margin:0 4px 8px;min-height:1.1em}
-.lv-mini .ngay{min-height:0;aspect-ratio:1;border-radius:10px;padding:0}
+.lv-mini .lv-luoi .ngay{min-height:0;aspect-ratio:1;border-radius:10px;padding:0}
 .lv-mini .ngay .d{font-size:.8rem}
 .lv-mini .ngay .am{display:none}
 .lv-mini .mk{position:absolute;bottom:2px;left:0;right:0}
 .lv-mini .lv-luoi{gap:3px}
 .lv-mini .ngay .m-hd,.lv-mini .ngay .m-tk,.lv-mini .ngay .m-fk{width:4px;height:4px}
-@container (min-width:300px){.lv-mini .ngay .am{display:block;font-size:.5rem}.lv-mini .ngay{aspect-ratio:auto;min-height:40px}}
+@container (min-width:300px){.lv-mini .ngay .am{display:block;font-size:.6rem}.lv-mini .lv-luoi .ngay{aspect-ratio:auto;min-height:46px}}
 
 @media (max-width:479px){
   .cn-dl{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -259,9 +262,9 @@ a.ngay:active{transform:scale(.92)}
   .cn-dau:has(.cn-tuc:only-child),.cn-dau:not(:has(.cn-tuc)){grid-template-columns:minmax(0,1fr)}
   .cn-nam{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cn-bo-cuc[data-view=thang]{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  .cn-bo-cuc[data-view=thang] .cn-cts{position:sticky;top:16px}
+  .cn-bo-cuc[data-view=thang] .cn-cts{position:sticky;top:var(--neo)}
   .lv-bo-cuc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-  .lv-cts{position:sticky;top:16px}
+  .lv-cts{position:sticky;top:var(--neo)}
   .lv-nam-luoi{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (min-width:1280px){
@@ -291,9 +294,12 @@ a.ngay:active{transform:scale(.92)}
   .lv-nav:has(select)>.lv-lien{grid-area:1/2;flex-basis:auto;align-self:center}
   .lv-nav:has(select)>.lv-chon{grid-area:2/1/3/4}
 }
-/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
-@media (min-width:1600px){.lv-luoi .ngay{min-height:84px}.lv-mini .ngay{min-height:0}}
+/* màn 1080p và 2K: khung rộng hơn (--le ở nen.css), chữ nhỏ trong ô ngày từ 11 px */
+@media (min-width:1600px){
+  .ngay .am,.ngay .sc,.cn-bo-cuc[data-view=thang] .ngay .am,.lv-luoi .ngay .cz{font-size:.72rem}
+  .thu,.lv-tiet{font-size:.74rem}
+  .lv-luoi .ngay{min-height:84px}}
 @media (min-width:2200px){
-  .lv-luoi .ngay{min-height:104px}.lv-mini .ngay{min-height:0}
+  .lv-luoi .ngay{min-height:104px}
   .cn-nam,.lv-nam-luoi{grid-template-columns:repeat(6,minmax(0,1fr))}
 }

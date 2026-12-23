@@ -288,7 +288,7 @@ pub fn trang(bc: &BoiCanh<'_>, ket_qua: Option<&str>) -> String {
                                 Some(k) => {
                                     h.chen_html_khong_thoat(k);
                                 }
-                                None => kq_cho(h, Man::NhacNgay.bieu_tuong()),
+                                None => kq_cho(h, Man::NhacNgay.bieu_tuong(), &[]),
                             }
                         });
                         cach_them(h);

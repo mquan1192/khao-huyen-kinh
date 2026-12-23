@@ -152,7 +152,7 @@ quy_tac:
     quyen: 3
     muc: 章仲山宅断详注, 宁波府基
     han: 宁波府基　癸丁兼丑未　八运修造
-    dich: Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). KHK lấy năm xây xong hoặc năm sửa lớn của căn nhà.
+    dich: Sách ghi mỗi căn theo vận lúc xây hoặc sửa (修造). QMystic lấy năm xây xong hoặc năm sửa lớn của căn nhà.
   - id: thanh_mon
     ten: Thành môn
     quyen: 1
@@ -194,7 +194,7 @@ quy_tac:
     quyen: 5
     muc: 零神照神
     han: 惟五黄主运，须分甲申甲午二旬。上十年以戌丑为正吉零神，午丁为催吉照神；下十年以辰未为正吉零神，子癸为催吉照神。
-    dich: Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. KHK vẫn tính theo quyển 1, phần này chỉ ghi để biết.
+    dich: Quyển 5 nói chi tiết hơn quyển 1. Mười năm đầu (tuần Giáp Thân, 1944–1953 ở vòng gần nhất) linh thần là sơn Tuất, Sửu, chiếu thần là Ngọ, Đinh; mười năm sau (tuần Giáp Ngọ, 1954–1963) linh thần là Thìn, Mùi, chiếu thần là Tý, Quý. Sửu thuộc Cấn, Mùi thuộc Khôn nên khớp quyển 1; Tuất, Thìn và hai chiếu thần là phần thêm, sách không nói vì sao. QMystic vẫn tính theo quyển 1, phần này chỉ ghi để biết.
   - id: ngu_hoang_tu_tao
     ten: Năm Ngũ Hoàng tới phía sau nhà thì kỵ xây sửa
     quyen: 2
@@ -206,7 +206,7 @@ quy_tac:
     quyen: 2
     muc: 论选择
     han: 太岁子年在坎、丑寅年在艮、卯年在震、辰巳年在巽、午年在离、未申年在坤、酉年在兑、戌亥年在乾，此为地盘一定之太岁也。
-    dich: Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên KHK chỉ nêu phương.
+    dich: Thái Tuế mỗi năm đóng ở phương của chi năm đó. Sách dặn không phạm. Sách còn nói nặng nhất là khi sao bay cũng tới đúng phương ấy (年盘太岁并临，修造犯之大凶); ví dụ trong sách chưa đủ rõ để lập phép tính, nên QMystic chỉ nêu phương.
   - id: thuy_phap
     ten: Nước ở đâu, đất cao ở đâu
     quyen: 1
@@ -218,7 +218,7 @@ quy_tac:
     quyen: 1
     muc: 论阴阳零正
     han: 子山必午向，得五属阴，逆排到向上是一，有水即吉。……余方得二三，谓之同元一气。
-    dich: Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. KHK hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp.
+    dich: Ví dụ của sách ở vận 1, nhà tọa Tý hướng Ngọ, trước mặt có sao 1 gặp nước là tốt; các phương khác có sao 2, 3 (cùng Thượng nguyên) gọi là cùng một khí. QMystic hiểu là sao hướng của các vận sau trong cùng nguyên, gặp nước cũng hợp.
   - id: thuy_phap_tuong_dac
     ten: Bàn sao hợp với linh thần, chính thần
     quyen: 1
@@ -288,6 +288,6 @@ doi_chieu:
   - {voi: "Thời hạn (地运) 24 sơn (quyển 4)", ket: "24/24 khớp cách tính theo lúc hướng tinh nhập tù."}
   - {voi: "Phục ngâm (quyển 2)", ket: "Phép ngũ vào giữa đi thuận cho đúng danh sách của sách ở các vận 1–4, 6–9."}
   - {voi: "5 án đầu của 章仲山 (quyển 3)", ket: "5/5 khớp, gồm lời chính 章仲山 ghi 雙二到山 cho mộ 乙山辛向 vận 2."}
-  - {voi: "Lời tóm tắt đầu mỗi sơn của 九運挨星立成圖 (quyển 4, 江志伊 soạn), 24 dòng", ket: "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, KHK tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như KHK (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), KHK tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; KHK tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."}
-  - {voi: "Lời án quyển 4 về số 5 ở cung thành môn (向旁天盘遇五黄…)", ket: "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); KHK lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."}
+  - {voi: "Lời tóm tắt đầu mỗi sơn của 九運挨星立成圖 (quyển 4, 江志伊 soạn), 24 dòng", ket: "Toàn cục hợp thập 24/24, toàn cục hợp tam ban 24/24, thất tinh đả kiếp (thật, giả, vận nào) 24/24. Thành môn dùng được vận nào: 21/24 dòng khớp. 壬 sơn: sách ghi vận 6 không dùng, QMystic tính dùng được phía Thìn; phần phụ quyển 4 (申笙詩 phê) sửa đúng như QMystic (丙向六运亦在辰). 甲 sơn: dòng sách tự mâu thuẫn (vận 9 có ở cả hai vế, thiếu vận 7), QMystic tính vận 7 dùng được cả Mùi, Tuất, vận 9 chỉ Mùi; đọc 五、九 thành 五、七 thì khớp, coi là chép nhầm. 午 sơn: vế đầu của dòng kể các vận dùng được cả hai cung, dòng song song 丁山癸向 ghi 六、九运寅亥吉, nên dòng 午 rơi mất chữ 乾; QMystic tính vận 6, 9 dùng cả Càn, Cấn. Bản A, B chép giống nhau; chưa có bản in để chốt lỗi có từ đâu. Thẩm định lại 12/12/2026 (Fable)."}
+  - {voi: "Lời án quyển 4 về số 5 ở cung thành môn (向旁天盘遇五黄…)", ket: "Sách lấy sơn cùng nguyên của sao vận (五黄即变相之坎一); QMystic lấy sơn của chính cung thành môn. Kiểm 24 hướng × 9 vận: 48 ô có số 5 ở thành môn, 48/48 cùng kết quả âm dương, vì số 5 luôn ở cung đối với sao vận và hai cung đối nhau cùng kiểu âm dương."}
   - {voi: "天玉經 (tnk)", ket: "「幹維乾艮巽坤壬，陽順星辰輪。支神坎震離兌癸，陰卦逆行取」 khớp âm dương của 10/24 sơn và phép dương thuận âm nghịch."}

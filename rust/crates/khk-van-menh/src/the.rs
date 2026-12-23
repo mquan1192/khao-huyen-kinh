@@ -73,7 +73,7 @@ pub(crate) fn chon_the(tu_vi: &Value, bat_tu: Option<&Value>) -> Vec<Value> {
             "bat_tu",
             format!("{dm}日{mb}月"),
             "Can ngày sinh trong tháng này, theo sách Cùng Thông Bảo Giám (sách nói chung cho mọi người \
-             cùng can ngày và tháng sinh; KHK không tự chọn dụng thần)"
+             cùng can ngày và tháng sinh; QMystic không tự chọn dụng thần)"
                 .to_owned(),
         ));
         muon.push((

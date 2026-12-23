@@ -265,7 +265,8 @@ pub fn trang_bai(bc: &BoiCanh<'_>, b: &Value, phat: bool) -> String {
                                     ("type", "button"),
                                     ("role", "tab"),
                                     ("data-phan", k),
-                                    ("aria-pressed", if i == 0 { "true" } else { "false" }),
+                                    ("aria-selected", if i == 0 { "true" } else { "false" }),
+                                    ("tabindex", if i == 0 { "0" } else { "-1" }),
                                 ],
                                 t,
                             );

@@ -7,7 +7,7 @@ use crate::Loi;
 use crate::py::{float, py_mod, round_n};
 
 const TLB_NOTE: &str = "Phép chia theo Lỗ Ban Kinh quyển 1: thước dài 1 thước 4 tấc 4 phân thước thợ, 8 cung, mỗi cung 1 tấc 8 phân; bảy ví dụ của sách khớp cả bảy. Tên cung theo đa số sách (Sự Lâm Quảng Ký, Dương Trạch Thập Thư, Lỗ Ban Kinh).";
-const TLB_CM_NOTE: &str = "Đổi cm ra tấc theo độ dài thước thợ người dùng nhập. Sách không ghi thước thợ dài bao nhiêu cm. (Suy luận từ dữ liệu hiện có.)";
+const TLB_CM_NOTE: &str = "Đổi cm ra tấc theo độ dài thước thợ người dùng nhập. Sách không ghi thước thợ dài bao nhiêu cm. (Cách hiểu của trang.)";
 /// 1 tấc 8 phân, đơn vị 1/100 tấc.
 const STEP: i64 = 180;
 
@@ -40,7 +40,7 @@ pub fn thuoc_lo_ban_bang() -> Value {
         "doi_chieu": d["doi_chieu"],
         "thuoc_nay": {"nhan": d["nhan_tuc_le"], "muc": d["thuoc_nay"]},
         "sach": [ten_nguon("slqj"), ten_nguon("lbk"), ten_nguon("dttt")],
-        "ghi_chu": [TLB_NOTE, "Ba sách không ghi một thước thợ dài bao nhiêu cm; muốn nhập cm thì cần độ dài thước thợ đang dùng. (Suy luận từ dữ liệu hiện có.)"]
+        "ghi_chu": [TLB_NOTE, "Ba sách không ghi một thước thợ dài bao nhiêu cm; muốn nhập cm thì cần độ dài thước thợ đang dùng. (Cách hiểu của trang.)"]
     })
 }
 

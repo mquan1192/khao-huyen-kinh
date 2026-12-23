@@ -87,13 +87,13 @@ fn ngu_hanh_ca(sao_hanh: &str, cung_hanh: &str) -> &'static Value {
 }
 
 const GHI_CHU_DAU: [&str; 2] = [
-    "Xét theo Bát Trạch của Dương Trạch Thập Thư (dttt). Phái Huyền Không xét khác: xem phi tinh ở bước 4 (Thẩm Thị Huyền Không Học).",
+    "Xét theo Bát Trạch của Dương Trạch Thập Thư. Phái Huyền Không xét khác: xem phi tinh ở bước 4 (Thẩm Thị Huyền Không Học).",
     "Cửa mặc định ở mặt tiền, tức cùng phương với hướng nhà; cửa ở chỗ khác thì chọn lại phương của cửa.",
 ];
-const GHI_CHU_BAN_CONG: &str = "Đang tính theo ban công: coi ban công là chỗ đón nắng gió thay cho cửa. Sách không nói về chung cư; đây là cách hiểu cho nhà ngày nay. (Suy luận từ dữ liệu hiện có.)";
+const GHI_CHU_BAN_CONG: &str = "Đang tính theo ban công: coi ban công là chỗ đón nắng gió thay cho cửa. Sách không nói về chung cư; đây là cách hiểu cho nhà ngày nay. (Cách hiểu của trang.)";
 const GHI_CHU_CUOI: [&str; 2] = [
-    "Phương của cửa, bếp, phòng tính từ giữa nhà nhìn ra. (Suy luận từ dữ liệu hiện có: sách nói \"宅東北\" mà không nói đứng ở đâu.)",
-    "KHK chỉ liệt kê điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu. Không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu.",
+    "Phương của cửa, bếp, phòng tính từ giữa nhà nhìn ra. (Cách hiểu của trang: sách nói \"宅東北\" mà không nói đứng ở đâu.)",
+    "QMystic chỉ liệt kê điều sách nói, không cộng điểm và không kết luận nhà tốt hay xấu. Không thay cho việc xem nhà thực tế, giấy tờ pháp lý và kết cấu.",
 ];
 
 /// `xem_nha`: danh sách điều sách nói về một căn (hop, ky, ghi) và cách sửa có sách.

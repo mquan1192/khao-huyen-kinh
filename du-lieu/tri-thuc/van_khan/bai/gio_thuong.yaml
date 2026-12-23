@@ -51,6 +51,6 @@ di_ban:
   - muc: Ngày làm giỗ
     ghi: Phan Kế Bính chép "chiều hôm trước là cúng tiên thường, hôm sau mới là ngày chính kỵ" (vnpt). Nhà nào làm cỗ mời khách ngày nào là theo lệ nhà.
   - muc: Lời khấn
-    ghi: Bản vts_gio và mytour_ram cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh KHK viết gọn theo phần chung của hai bản.
+    ghi: Bản Viettel Store và Mytour cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh QMystic viết gọn theo phần chung của hai bản.
 nguon: [vnpt, vkct, vts_gio, mytour_ram]
 tin_cay: tuc_le

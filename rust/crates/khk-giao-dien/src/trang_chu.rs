@@ -774,8 +774,17 @@ fn danh_sach(h: &mut Html, ten: &str, nhan: &str, v: &Value) {
     h.the("p", &[("class", "viec")], |h| {
         h.the("b", &[("class", "lb")], |h| thuat_ngu(h, ten, nhan));
         h.chu(" ");
+        // Tên việc đứng giữa câu nên viết thường.
+        let ds: Vec<String> = ds.iter().map(|x| chu_dau_thuong(x)).collect();
         h.chu(&ds.join(", "));
     });
+}
+
+/// Chữ đầu viết thường: "Cầu phúc" thành "cầu phúc".
+fn chu_dau_thuong(x: &str) -> String {
+    let mut c = x.chars();
+    c.next()
+        .map_or_else(String::new, |d| d.to_lowercase().chain(c).collect())
 }
 
 fn o_ngay(h: &mut Html, l: &Value) {

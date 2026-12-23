@@ -103,7 +103,7 @@ const THIEN_PHUC: [i64; 10] = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5];
 
 const NOTE_THAI_TUE: &str = "Toàn Thư chỉ an Tang Môn, Bạch Hổ, Điếu Khách, Quan Phù theo Thái Tuế lưu niên; sách Việt an cả vòng theo chi năm sinh";
 const NOTE_THIEN_DUC: &str = "Toàn Thư an theo Thái Tuế lưu niên; sách Việt an theo chi năm sinh";
-const NOTE_THIEN_KHONG: &str = "sao của sách Việt, an trước Thái Tuế một cung; khác sao 天空 của Toàn Thư (ở KHK ghi là Địa Không)";
+const NOTE_THIEN_KHONG: &str = "sao của sách Việt, an trước Thái Tuế một cung; khác sao 天空 của Toàn Thư (ở QMystic ghi là Địa Không)";
 const NOTE_THIEN_QUY: &str = "sách Việt đếm nghịch từ Văn Khúc; sách Trung Hoa đếm thuận";
 const NOTE_LUU_HA: &str =
     "can Đinh và Canh: sách Trung Hoa (丁猴, 庚龍) an Đinh ở Thân, Canh ở Thìn, ngược với Tân Biên";
@@ -243,7 +243,7 @@ fn than_chu(chi: usize) -> Value {
             "han": "火星 / 鈴星", "vi": "Hỏa Tinh hoặc Linh Tinh", "tier": "TOAN_THU", "verse": "than_chu",
             "resolved": false,
             "note": "nguyên văn gộp 「子午人火玲星」, không tách sao nào cho tuổi Tý, sao nào cho tuổi Ngọ; \
-                     sách và phần mềm chia khác nhau, KHK để ngỏ",
+                     sách và phần mềm chia khác nhau, QMystic để ngỏ",
         });
     }
     let han = THAN_CHU[chi];
@@ -518,4 +518,4 @@ pub(crate) fn luu_nien(chi_xem: usize) -> [(&'static str, usize); 6] {
 
 /// Ghi chú Nguyệt Đức lưu niên.
 pub(crate) const NGUYET_DUC_NOTE: &str = "bản chép ghi 「月德星从子上起子」 (trùng với chính Thái Tuế, ngờ là chép sai); \
-                                          KHK dùng lối thông dụng khởi Tý tại Tỵ";
+                                          QMystic dùng lối thông dụng khởi Tý tại Tỵ";

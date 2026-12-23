@@ -18,7 +18,7 @@
     "tac_gia": "Nhiều tác giả",
     "nhxb": "NXB Văn hóa Thông tin",
     "loai": "sach_in",
-    "ghi": "Sách được báo trích lại nhiều nhất. KHK chưa có bản in trong tay; câu nào ghi theo sách này là theo các trang trích lại."
+    "ghi": "Sách được báo trích lại nhiều nhất. QMystic chưa có bản in trong tay; câu nào ghi theo sách này là theo các trang trích lại."
    },
    {
     "id": "plo_tao",
@@ -644,13 +644,13 @@
     }
    ],
    "ghi_chu": [
-    "KHK không chấm huyệt, không chọn thế đất mộ; phần này nhà nhờ người có nghề.",
+    "QMystic không chấm huyệt, không chọn thế đất mộ; phần này nhà nhờ người có nghề.",
     "Phan Kế Bính ghi các cớ cải táng (ván xấu, đất mối, nước, mộ phạm đường) và tục khi đào gặp điềm lạ thì không bốc (vnpt_tang)."
    ],
    "di_ban": [
     {
      "muc": "Giờ làm",
-     "ghi": "plo_boc tả bốc mộ ban đêm; vnpt_tang chỉ dặn che kín không để nắng rọi. Theo lệ nhà."
+     "ghi": "Báo Pháp Luật TP.HCM tả bốc mộ ban đêm; Phan Kế Bính chỉ dặn che kín không để nắng rọi. Theo lệ nhà."
     }
    ],
    "nguon": [
@@ -702,7 +702,7 @@
    "di_ban": [
     {
      "muc": "Lễ vật",
-     "ghi": "mytour_mu ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; dmcl_tnoi không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). KHK để cháo là tùy nhà."
+     "ghi": "Mytour ghi 12 chén chè, 12 chén cháo, 12 đĩa xôi; Điện máy Chợ Lớn không có cháo. Chè miền Nam thường là chè đậu (dmcl_tnoi). QMystic để cháo là tùy nhà."
     }
    ],
    "nguon": [
@@ -748,7 +748,7 @@
    "di_ban": [
     {
      "muc": "Người khấn",
-     "ghi": "voh_hoi ghi bố hoặc ông cô dâu khấn ở nhà gái ngày ăn hỏi; scov_cuoi ghi cha mẹ dẫn đôi trẻ yết tổ ở nhà trai. Hai bên đều khấn, mỗi nhà một lượt."
+     "ghi": "VOH ghi bố hoặc ông cô dâu khấn ở nhà gái ngày ăn hỏi; Cổng thông tin Ủy ban Nhà nước về người Việt Nam ở nước ngoài ghi cha mẹ dẫn đôi trẻ yết tổ ở nhà trai. Hai bên đều khấn, mỗi nhà một lượt."
     }
    ],
    "nguon": [
@@ -794,7 +794,7 @@
    "di_ban": [
     {
      "muc": "Lễ vật",
-     "ghi": "bqt_dn kể thêm thịt vịt, chè kê; vtc_dn chỉ ghi lễ chung. Tùy nhà."
+     "ghi": "Báo Thế giới và Việt Nam kể thêm thịt vịt, chè kê; VTC News chỉ ghi lễ chung. Tùy nhà."
     }
    ],
    "nguon": [
@@ -848,7 +848,7 @@
    "di_ban": [
     {
      "muc": "Số nén hương",
-     "ghi": "Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). KHK không bắt buộc số nén."
+     "ghi": "Có bản dặn chủ nhà nam thắp 7 nén, nữ 9 nén (vj_dt); bản khác ghi 3 hoặc 5 nén (tvnd_dt). QMystic không bắt buộc số nén."
     },
     {
      "muc": "Mượn tuổi",
@@ -907,17 +907,17 @@
     }
    ],
    "ghi_chu": [
-    "Tên Hành khiển, Hành binh, Phán quan theo chi của năm, xem hanh_khien.yaml. Không chắc tên thì khấn chung \"ngài đương niên Hành khiển\".",
+    "Tên Hành khiển, Hành binh, Phán quan theo chi của năm. Không chắc tên thì khấn chung \"ngài đương niên Hành khiển\".",
     "Phan Kế Bính chép \"nửa đêm hôm ba mươi rạng ngày mồng một … bày hương án ra giữa sân để cúng giao thừa … tiễn đưa ông cũ mà đón ông mới\" (vnpt)."
    ],
    "di_ban": [
     {
      "muc": "Lời khấn ngoài trời",
-     "ghi": "Bản hatinh_gt và vietbao_gt (cùng ghi theo Văn khấn cổ truyền Việt Nam) khấn \"cựu niên Hành khiển, đương niên Hành khiển\" không kèm tên. Bản vne_gt khấn cả tên từng vị. KHK điền tên, ai muốn khấn chung thì bỏ tên."
+     "ghi": "Bản Cổng thông tin tỉnh Hà Tĩnh và Việt Báo (cùng ghi theo Văn khấn cổ truyền Việt Nam) khấn \"cựu niên Hành khiển, đương niên Hành khiển\" không kèm tên. Bản VnExpress khấn cả tên từng vị. QMystic điền tên, ai muốn khấn chung thì bỏ tên."
     },
     {
      "muc": "Câu Phật giáo mở đầu",
-     "ghi": "Bản hatinh_gt mở đầu bằng Phật Di Lặc và Quán Thế Âm; bản vne_gt không có câu Phật. KHK để câu Phật là tùy chọn."
+     "ghi": "Bản Cổng thông tin tỉnh Hà Tĩnh mở đầu bằng Phật Di Lặc và Quán Thế Âm; bản VnExpress không có câu Phật. QMystic để câu Phật là tùy chọn."
     }
    ],
    "nguon": [
@@ -977,7 +977,7 @@
     },
     {
      "muc": "Lời khấn",
-     "ghi": "Bản vts_gio và mytour_ram cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh KHK viết gọn theo phần chung của hai bản."
+     "ghi": "Bản Viettel Store và Mytour cùng khung, thần linh trước, gia tiên sau. Lời mời hương linh QMystic viết gọn theo phần chung của hai bản."
     }
    ],
    "nguon": [
@@ -1078,7 +1078,7 @@
    "di_ban": [
     {
      "muc": "Kết bài",
-     "ghi": "bqt_kt có bản kết bằng \"Cẩn cáo!\"; vtc_kt kết bằng lời cầu phù trì. KHK kết theo lối chung."
+     "ghi": "Báo Thế giới và Việt Nam có bản kết bằng \"Cẩn cáo!\"; VTC News kết bằng lời cầu phù trì. QMystic kết theo lối chung."
     }
    ],
    "nguon": [
@@ -1138,7 +1138,7 @@
    "di_ban": [
     {
      "muc": "Đối tượng khấn",
-     "ghi": "Bản bqt_ram và voh_ram tách riêng bài Thần Tài và bài Thổ công, các thần; bản mytour_ram gộp thần linh và gia tiên một bài. KHK gộp thần linh và Thần Tài một bài, gia tiên một bài, như cách thắp hương hai bàn thờ."
+     "ghi": "Bản Báo Quốc tế và VOH tách riêng bài Thần Tài và bài Thổ công, các thần; bản Mytour gộp thần linh và gia tiên một bài. QMystic gộp thần linh và Thần Tài một bài, gia tiên một bài, như cách thắp hương hai bàn thờ."
     },
     {
      "muc": "Ông Địa Thần Tài",
@@ -1204,7 +1204,7 @@
    "di_ban": [
     {
      "muc": "Thứ tự khấn",
-     "ghi": "Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). KHK theo thứ tự đó."
+     "ghi": "Phần đông các bản khấn thần linh trước, gia tiên sau (voh_m1, plo_m1). QMystic theo thứ tự đó."
     }
    ],
    "nguon": [
@@ -1266,7 +1266,7 @@
    "di_ban": [
     {
      "muc": "Giờ làm lễ",
-     "ghi": "bds_nt khuyên xong trước 15 giờ, không làm ban đêm; tvnd_nt chỉ dặn chọn giờ tốt."
+     "ghi": "Batdongsan.com.vn khuyên xong trước 15 giờ, không làm ban đêm; Thư viện nhà đất chỉ dặn chọn giờ tốt."
     }
    ],
    "nguon": [
@@ -1332,11 +1332,11 @@
     },
     {
      "muc": "Ngày rước ông Táo về",
-     "ghi": "Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). KHK ghi cả hai, theo lệ nhà."
+     "ghi": "Nhiều nhà rước lại trong lễ giao thừa; có nơi ở Nam Bộ cúng đón ông Táo ngày mùng 7 tháng Giêng (tcct_tao). QMystic ghi cả hai, theo lệ nhà."
     },
     {
      "muc": "Lời khấn",
-     "ghi": "Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của vne_tao mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng \"Cẩn cáo, thượng hưởng\"."
+     "ghi": "Bài trên theo khung của Văn khấn cổ truyền Việt Nam (qua plo_tao, vnn_tao). Bản của VnExpress mời thêm Thần hoàng bản thổ, Long mạch Tài thần và kết bằng \"Cẩn cáo, thượng hưởng\"."
     }
    ],
    "nguon": [
@@ -1389,13 +1389,13 @@
     }
    ],
    "ghi_chu": [
-    "Bài cúng chúng sinh trong sách cổ truyền là bài văn vần dài; KHK soạn bản văn xuôi ngắn cùng ý (vnn_r7).",
+    "Bài cúng chúng sinh trong sách cổ truyền là bài văn vần dài; QMystic soạn bản văn xuôi ngắn cùng ý (vnn_r7).",
     "Nhà thờ Phật có bài lạy Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn giả (vnn_r7, ld_r7)."
    ],
    "di_ban": [
     {
      "muc": "Ngày cúng",
-     "ghi": "ld_r7 ghi từ mùng 2 đến trước trưa rằm; vnn_r7 lấy ngày rằm. Cúng chúng sinh phần đông làm buổi chiều (chưa đối chiếu nguồn)."
+     "ghi": "Báo Lâm Đồng ghi từ mùng 2 đến trước trưa rằm; VietNamNet lấy ngày rằm. Cúng chúng sinh phần đông làm buổi chiều (chưa đối chiếu nguồn)."
     }
    ],
    "nguon": [
@@ -1438,12 +1438,12 @@
     }
    ],
    "ghi_chu": [
-    "Lễ dâng sao giải hạn đầu năm làm ở chùa theo lệ chùa; KHK không có bài này (vne_rg)."
+    "Lễ dâng sao giải hạn đầu năm làm ở chùa theo lệ chùa; QMystic không có bài này (vne_rg)."
    ],
    "di_ban": [
     {
      "muc": "Lời khấn",
-     "ghi": "vtc_rg và vov_rg cùng một khung bài \"gặp tiết Nguyên tiêu\"; vne_rg có bản ngắn chỉ khấn Thổ địa và gia tiên. KHK theo khung dài."
+     "ghi": "VTC News và VOV cùng một khung bài \"gặp tiết Nguyên tiêu\"; VnExpress có bản ngắn chỉ khấn Thổ địa và gia tiên. QMystic theo khung dài."
     }
    ],
    "nguon": [
@@ -1505,7 +1505,7 @@
    "di_ban": [
     {
      "muc": "Lễ vật",
-     "ghi": "Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của voh_td chỉ có lễ chung. KHK để ngựa giấy ở phần miền Bắc."
+     "ghi": "Bản miền Bắc (qtm_td) có ngựa giấy, mũ áo cho Thổ địa; bản của VOH chỉ có lễ chung. QMystic để ngựa giấy ở phần miền Bắc."
     }
    ],
    "nguon": [
@@ -1559,11 +1559,11 @@
    "di_ban": [
     {
      "muc": "Ngày đưa ông bà, hóa vàng",
-     "ghi": "Phan Kế Bính chép mùng 4 hóa vàng, có nhà để tới mùng 7 (vnpt). Nhiều nhà miền Nam đưa ông bà chiều mùng 3 (chưa đối chiếu nguồn). KHK để chủ nhà theo lệ nhà."
+     "ghi": "Phan Kế Bính chép mùng 4 hóa vàng, có nhà để tới mùng 7 (vnpt). Nhiều nhà miền Nam đưa ông bà chiều mùng 3 (chưa đối chiếu nguồn). QMystic để chủ nhà theo lệ nhà."
     },
     {
      "muc": "Lời khấn",
-     "ghi": "Hai bản của dmcl_tn cùng khung, khác ở lời thưa trình (\"Đông tàn sắp hết, năm kiệt tháng cùng…\"). KHK giữ phần chung, viết lời thưa trình gọn. Mới đối chiếu hai bản lời văn; sẽ so thêm ở đợt sau."
+     "ghi": "Hai bản của Điện máy Chợ Lớn cùng khung, khác ở lời thưa trình (\"Đông tàn sắp hết, năm kiệt tháng cùng…\"). QMystic giữ phần chung, viết lời thưa trình gọn. Mới đối chiếu hai bản lời văn; sẽ so thêm ở đợt sau."
     }
    ],
    "nguon": [
@@ -1674,7 +1674,7 @@
    "di_ban": [
     {
      "muc": "Lễ vật",
-     "ghi": "Bản của voh_tt kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); vietbao_tt chỉ ghi lễ chung. KHK không bắt buộc số lượng."
+     "ghi": "Bản của VOH kể số lượng cụ thể (năm cây nhang, năm ly rượu, hai đèn cầy); Việt Báo chỉ ghi lễ chung. QMystic không bắt buộc số lượng."
     }
    ],
    "nguon": [

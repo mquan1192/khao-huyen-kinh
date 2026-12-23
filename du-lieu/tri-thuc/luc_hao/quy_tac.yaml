@@ -12,7 +12,7 @@ luat:
     may: [tien_than]
     cach_tinh: "Hào động hóa ra địa chi đứng kế sau, cùng hành: Hợi→Tý, Sửu→Thìn, Dần→Mão, Thìn→Mùi, Tỵ→Ngọ, Mùi→Tuất, Thân→Dậu."
     y: "Sức của hào ấy đang lên. Hào mình cần mà hóa tiến thì tốt, hào mình ngại mà hóa tiến thì xấu thêm."
-    luu_y: "卜筮正宗 còn kể Tuất→Sửu là tiến; 增刪卜易 không kể. KHK chỉ ghi bảy cặp hai sách cùng có."
+    luu_y: "卜筮正宗 còn kể Tuất→Sửu là tiến; 增刪卜易 không kể. QMystic chỉ ghi bảy cặp hai sách cùng có."
     nguon:
       - {trang: 增刪卜易, han_van: "亥化子﹐寅化卯﹐巳化午﹐申化酉﹐丑化辰﹐辰化未﹐未化戌。"}
       - {trang: "archive.org/2_20260507_202605, tờ 14", han_van: "凡卦中亥變子丑變辰寅變卯辰變未巳變午未變戌申變酉戌變丑乃進神也進神者吉凶倍增其勢也"}
@@ -32,7 +32,7 @@ luat:
     may: [quai_phan_ngam, hao_phan_ngam_trong, hao_phan_ngam_ngoai, hao_phan_ngam_ca_hai]
     cach_tinh: "Quẻ phản ngâm: cả quẻ trong và quẻ ngoài đều hóa sang quẻ đối cung (Càn với Tốn, Khảm với Ly, Cấn với Khôn, Chấn với Đoài). Hào phản ngâm: quẻ trong hoặc quẻ ngoài đổi giữa Khôn và Tốn, các hào hóa ra chi xung với chính nó."
     y: "Việc lật đi lật lại: thành rồi hỏng, đi rồi quay về. Quẻ trong phản ngâm thì trong nhà không yên, quẻ ngoài phản ngâm thì bên ngoài không yên. Dụng thần vượng thì lật lại nhưng vẫn xong việc."
-    luu_y: "增刪卜易 lấy ví dụ quẻ phản ngâm là Càn hóa Khôn, khác bảng đối cung của 卜筮正宗 và 易林補遺; KHK theo bảng đối cung."
+    luu_y: "增刪卜易 lấy ví dụ quẻ phản ngâm là Càn hóa Khôn, khác bảng đối cung của 卜筮正宗 và 易林補遺; QMystic theo bảng đối cung."
     nguon:
       - {trang: 增刪卜易/25, han_van: "內卦反伏，內則不安。外卦反伏，外則不寧。內外反伏者，內外不寧之象也。"}
       - {trang: 增刪卜易/25, han_van: "反伏卦用神旺相不變沖克者𨿽則反復，事之必成"}
@@ -45,7 +45,7 @@ luat:
     may: [phuc_ngam_trong, phuc_ngam_ngoai, phuc_ngam_ca_hai]
     cach_tinh: "Quẻ trong hoặc quẻ ngoài đổi giữa Càn và Chấn: hào có động nhưng địa chi hóa ra vẫn y như cũ."
     y: "Muốn động mà không động được, trong lòng bực bội. Phục ngâm ở trong thì mình không toại ý, ở ngoài thì phía bên kia không yên. Sách chờ ngày tháng xung mở."
-    luu_y: "易林補遺 còn gọi tám quẻ thuần là phục ngâm; KHK không theo nghĩa này."
+    luu_y: "易林補遺 còn gọi tám quẻ thuần là phục ngâm; QMystic không theo nghĩa này."
     nguon:
       - {trang: 增刪卜易/25, han_van: "內伏吟我心不遂，外伏吟他忌不安。"}
       - {trang: 增刪卜易/25, han_van: "伏吟之卦，用神旺相，沖開之年月，其志則伸，用神休囚，沖開之年月，憂鬱不吉。"}
@@ -94,7 +94,7 @@ luat:
     ten: Phục thần dùng được hay không
     han: 伏神
     may: []
-    cach_tinh: "Chỗ ẩn thì máy tính được (KHK đã có). Dùng được hay không phải xét thêm hào che bên trên."
+    cach_tinh: "Chỗ ẩn thì máy tính được (QMystic đã có). Dùng được hay không phải xét thêm hào che bên trên."
     y: "Dễ lộ ra khi hào che gặp không vong, bị phá, hưu tù hoặc nhập mộ. Không lộ ra được khi phục thần hưu tù, bị ngày tháng xung khắc, bị hào che vượng khắc, mộ tuyệt, hoặc yếu lại gặp không vong, nguyệt phá. Quẻ biến đã có dụng thần thì khỏi tìm phục thần."
     luu_y: ""
     nguon:
@@ -161,7 +161,7 @@ luat:
     may: []
     cach_tinh: ""
     y: "Mỗi quẻ hỏi một việc, nói rõ việc và người. Hỏi dồn nhiều việc, hôm nay hỏi mai hỏi lại, hoặc gieo liền bốn năm quẻ thì không nghiệm."
-    luu_y: "增刪卜易 ngược lại, cho gieo thêm quẻ thứ hai khi quẻ đầu chưa rõ. KHK giữ một quẻ một việc."
+    luu_y: "增刪卜易 ngược lại, cho gieo thêm quẻ thứ hai khi quẻ đầu chưa rõ. QMystic giữ một quẻ một việc."
     nguon:
       - {trang: "archive.org/2_20260507_202605, tờ 15", han_van: "或又或一事而今日占之明日又占之或一人連占四五卦是再三瀆瀆則不告不驗也"}
       - {trang: 增刪卜易/26又3, han_van: "倘遇卦之不明，再占是一法。卦有恍惚者，再占一卦，不可妄斷。"}

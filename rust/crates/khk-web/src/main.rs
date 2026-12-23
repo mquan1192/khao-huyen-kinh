@@ -67,7 +67,7 @@ fn main() -> ExitCode {
             ""
         };
         bao(&format!(
-            "KHK web/API đang chạy: http://{host}:{port}  (Ctrl+C để dừng){can_ma}"
+            "QMystic web/API đang chạy: http://{host}:{port}  (Ctrl+C để dừng){can_ma}"
         ));
         #[cfg(feature = "test-hooks")]
         if cfg.dong_ho_thu.is_some() {

@@ -299,7 +299,15 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &DauVao<'_>, tab: &str, ket_q
                                 if c.ma == tab && let Some(html) = ket_qua {
                                     h.chen_html_khong_thoat(html);
                                 } else {
-                                    crate::bieu_mau::kq_cho(h, "i-congcu");
+                                    crate::bieu_mau::kq_cho(
+                                        h,
+                                        "i-congcu",
+                                        &[
+                                            "Chọn công cụ ở hàng trên.",
+                                            "Điền ô bên trái rồi bấm Tính.",
+                                            "Chạm chữ có gạch chấm trong kết quả để xem nghĩa.",
+                                        ],
+                                    );
                                 }
                             },
                         );

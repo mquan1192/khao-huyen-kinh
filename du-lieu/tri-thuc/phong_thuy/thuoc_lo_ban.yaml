@@ -147,7 +147,7 @@ vi_du:
 doi_chieu:
   - chu_de: Tên cung thứ 4
     chon: 義 (Nghĩa)
-    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên KHK coi 凶 là lỗi khắc."
+    ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và thơ, ví dụ của Lỗ Ban Kinh (一白般尺在義上, bài 義字) đều là 義. Riêng câu đầu mục 魯般真尺 của Lỗ Ban Kinh khắc 凶 ở chỗ này (財病離凶官刼害本), cả bản 1750 lẫn 1870. Ba nguồn với một chỗ, lại trái với chính bài thơ cùng sách, nên QMystic coi 凶 là lỗi khắc."
   - chu_de: Tên cung thứ 8
     chon: 吉 (Cát), ghi tên khác 本 (Bản)
     ly_do: "Sự Lâm Quảng Ký, Dương Trạch Thập Thư và bài thơ 吉字 của Lỗ Ban Kinh là 吉. Câu đầu mục của Lỗ Ban Kinh và bài 本門詩 dùng 本; Sự Lâm Quảng Ký nói thước 1 thước 1 tấc 'chỉ đổi chữ Cát thành chữ Bản'. Hai tên cùng chỉ một cung tốt. Thước bán ở Việt Nam hay ghi Bản."
@@ -156,7 +156,7 @@ doi_chieu:
     ly_do: "Lỗ Ban Kinh cho số đo cụ thể và bảy ví dụ của sách khớp cả bảy với phép chia này. Sự Lâm Quảng Ký ghi 1 thước 2 tấc thước quan (và một loại 1 thước 1 tấc), đơn vị khác nên không so thẳng được; chín trên mười một ví dụ 用尺定法 của Sự Lâm Quảng Ký cũng khớp phép chia 1 tấc 8 phân thước thợ. Dương Trạch Thập Thư không ghi độ dài."
   - chu_de: Đổi ra cm
     chon: "Không tự đổi; người dùng nhập số đo theo thước thợ, hoặc nhập cm kèm độ dài thước thợ mình dùng"
-    ly_do: "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Suy luận từ dữ liệu hiện có): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
+    ly_do: "Ba sách không ghi thước thợ dài bao nhiêu cm, và thước thợ mỗi thời mỗi nơi một khác. Sách thời Thanh trên Wikisource có ghi so sánh: 樂律表微 quyển 1 '今木匠曲尺一尺，得營造尺九寸…此名魯班尺'; báo Thân Báo 1924 ghi 營造尺 với 魯班尺 là 9 với 8. Đổi ra cm còn cần độ dài thước Doanh tạo (營造尺), số này lấy từ tài liệu đo lường ngày nay, không ở trong sách. (Cách hiểu của trang): nếu thước thợ khoảng 28,5 cm thì thước Lỗ Ban khoảng 41 cm, mỗi cung khoảng 5,1 cm; nếu 32 cm thì khoảng 46 cm."
   - chu_de: Hai mặt thước
     chon: "Mặt sau Dương Trạch Thập Thư cùng độ dài, cùng tốt xấu với mặt trước"
     ly_do: "Chỉ Dương Trạch Thập Thư nói mặt sau; Sự Lâm Quảng Ký và Lỗ Ban Kinh chỉ có một mặt 8 chữ."

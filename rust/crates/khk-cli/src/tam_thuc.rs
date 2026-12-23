@@ -476,7 +476,7 @@ fn qimen(raw: &Map<String, Value>) -> Result<Value, Loi> {
     }
     if threshold_matters {
         warnings.push(
-            "ZHIRUN_THRESHOLD: ngày này nằm trong đoạn mà cách đếm ngày đặt nhuận làm đổi kết quả. KHK đặt nhuận khi Mang Chủng hoặc Đại Tuyết \
+            "ZHIRUN_THRESHOLD: ngày này nằm trong đoạn mà cách đếm ngày đặt nhuận làm đổi kết quả. QMystic đặt nhuận khi Mang Chủng hoặc Đại Tuyết \
              tới sau ngày mở khối từ 8 ngày, theo ví dụ năm 丙戌 trong 遁甲演義; đếm 9 hoặc 10 ngày thì ra tiết khác"
                 .into(),
         );
@@ -701,13 +701,13 @@ fn qizheng(raw: &Map<String, Value>) -> Result<Value, Loi> {
             "CUNG_SACH: cung theo sách (cung_sach) tính theo độ của hai mươi tám tú như 張果星宗, 星學大成, 星命總括 chép (số gốc là bảng \
              Thụ Thời lịch trong 元史 卷五十四), ranh gắn với sao nên nay lệch khoảng 14° so với cách chia đều mười hai thứ từ Đông chí (ci); \
              sao sát ranh dưới 0,8° (near_boundary) thì các sách chép tròn độ có thể xếp sang cung bên cạnh",
-            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do KHK chọn (ghi ở mục frame), không phải 'Thất Chính truyền thống' nói chung; \
-             phần luận của Thất Chính thì KHK vẫn chưa mở",
+            "QIZHENG_PROFILE_SPECIFIC: đây là một hệ tọa độ cụ thể do QMystic chọn (ghi ở mục frame), không phải 'Thất Chính truyền thống' nói chung; \
+             phần luận của Thất Chính thì QMystic vẫn chưa mở",
             format!("LUOJI_PROFILE: {}{}. 羅睺/計都 (La Hầu, Kế Đô) có hai cách gọi ngược nhau; \
-                     KHK mặc định theo cách gọi Tống–Minh vì sách luận Thất Chính dùng cách này; cách gọi đời Thanh (QING_SHIXIAN) đổi chỗ hai tên",
+                     QMystic mặc định theo cách gọi Tống–Minh vì sách luận Thất Chính dùng cách này; cách gọi đời Thanh (QING_SHIXIAN) đổi chỗ hai tên",
                     prof.as_str(), if mac_dinh { " (mặc định)" } else { "" }),
             "ZIQI_BLOCKED: 紫氣 (Tử Khí) chưa tính, vì chưa có điểm gốc kiểm chứng được",
-            "MANSION_ORDER: theo sao mốc (距星) thời Minh–Thanh, kinh độ sao mốc của tú Sâm (參宿三) nhỏ hơn của tú Chủy (觜宿二), nên ở ngày này Sâm đứng trước Chủy; KHK xếp theo kinh độ",
+            "MANSION_ORDER: theo sao mốc (距星) thời Minh–Thanh, kinh độ sao mốc của tú Sâm (參宿三) nhỏ hơn của tú Chủy (觜宿二), nên ở ngày này Sâm đứng trước Chủy; QMystic xếp theo kinh độ",
             "CI_BOUNDARY: thứ Tinh Kỷ (星紀) bắt đầu ở Đông chí (cách chia 12 cung theo tiết khí, tức kiểu nhiệt đới). Hệ đời Hán đặt Đông chí ở giữa Tinh Kỷ",
             "APOGEE_MODEL: 月孛 (Nguyệt Bột) tính theo điểm Mặt Trăng xa Trái Đất nhất, lấy trung bình theo công thức Meeus; có thể lệch tới khoảng 0,13° so với mô hình khác",
         ],

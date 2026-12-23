@@ -34,6 +34,6 @@ ghi_chu:
   - Giờ Ngọ là giờ phần đông các bản nhắc, không bắt buộc (vtc_dn).
 di_ban:
   - muc: Lễ vật
-    ghi: bqt_dn kể thêm thịt vịt, chè kê; vtc_dn chỉ ghi lễ chung. Tùy nhà.
+    ghi: Báo Thế giới và Việt Nam kể thêm thịt vịt, chè kê; VTC News chỉ ghi lễ chung. Tùy nhà.
 nguon: [vtc_dn, bqt_dn, vkct]
 tin_cay: tuc_le

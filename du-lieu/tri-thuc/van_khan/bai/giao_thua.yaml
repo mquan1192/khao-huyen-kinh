@@ -55,12 +55,12 @@ bai_khan:
       Chúng con lễ bạc tâm thành, cúi xin chứng giám, phù hộ độ trì.
       [phat]Nam mô A Di Đà Phật! (ba lần)
 ghi_chu:
-  - Tên Hành khiển, Hành binh, Phán quan theo chi của năm, xem hanh_khien.yaml. Không chắc tên thì khấn chung "ngài đương niên Hành khiển".
+  - Tên Hành khiển, Hành binh, Phán quan theo chi của năm. Không chắc tên thì khấn chung "ngài đương niên Hành khiển".
   - Phan Kế Bính chép "nửa đêm hôm ba mươi rạng ngày mồng một … bày hương án ra giữa sân để cúng giao thừa … tiễn đưa ông cũ mà đón ông mới" (vnpt).
 di_ban:
   - muc: Lời khấn ngoài trời
-    ghi: Bản hatinh_gt và vietbao_gt (cùng ghi theo Văn khấn cổ truyền Việt Nam) khấn "cựu niên Hành khiển, đương niên Hành khiển" không kèm tên. Bản vne_gt khấn cả tên từng vị. KHK điền tên, ai muốn khấn chung thì bỏ tên.
+    ghi: Bản Cổng thông tin tỉnh Hà Tĩnh và Việt Báo (cùng ghi theo Văn khấn cổ truyền Việt Nam) khấn "cựu niên Hành khiển, đương niên Hành khiển" không kèm tên. Bản VnExpress khấn cả tên từng vị. QMystic điền tên, ai muốn khấn chung thì bỏ tên.
   - muc: Câu Phật giáo mở đầu
-    ghi: Bản hatinh_gt mở đầu bằng Phật Di Lặc và Quán Thế Âm; bản vne_gt không có câu Phật. KHK để câu Phật là tùy chọn.
+    ghi: Bản Cổng thông tin tỉnh Hà Tĩnh mở đầu bằng Phật Di Lặc và Quán Thế Âm; bản VnExpress không có câu Phật. QMystic để câu Phật là tùy chọn.
 nguon: [vnpt, vkct, hatinh_gt, vne_gt, vietbao_gt]
 tin_cay: tuc_le

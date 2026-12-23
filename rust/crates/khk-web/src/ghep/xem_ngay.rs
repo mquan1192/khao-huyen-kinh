@@ -966,13 +966,13 @@ pub(crate) fn build(payload: &Value, run: Chay) -> Result<Value, Loi> {
     if !tuc.is_empty() {
         warnings.push(Value::from(
             "TUC_VIET_SEPARATE: Kim Lâu, Hoang Ốc, Tam Tai là tục dân gian Việt, sách Hiệp Kỷ Biện Phương Thư không có. \
-             KHK tính theo tuổi mụ và năm âm lịch, báo riêng, không cộng vào điểm",
+             QMystic tính theo tuổi mụ và năm âm lịch, báo riêng, không cộng vào điểm",
         ));
     }
     if !thang_cuoi.is_empty() {
         warnings.push(Value::from(
             "THANG_CUOI_TUC: tháng đại lợi cưới tính theo tuổi cô dâu. Hiệp Kỷ quyển 36 chép phép này để bác bỏ \
-             (\"惑世誣民之尤甚者\", lừa đời dối dân hơn cả), nên KHK chỉ báo như một tục lệ, không cộng vào điểm",
+             (\"惑世誣民之尤甚者\", lừa đời dối dân hơn cả), nên QMystic chỉ báo như một tục lệ, không cộng vào điểm",
         ));
     }
     if people
@@ -986,7 +986,7 @@ pub(crate) fn build(payload: &Value, run: Chay) -> Result<Value, Loi> {
     }
     if people.iter().any(|p| !p.main()) {
         warnings.push(Value::from(
-            "ROLE_SECONDARY: với người ở vai phụ, KHK chỉ báo ngày xung tuổi (nên tránh mặt); \
+            "ROLE_SECONDARY: với người ở vai phụ, QMystic chỉ báo ngày xung tuổi (nên tránh mặt); \
              điểm của ngày không đổi",
         ));
     }

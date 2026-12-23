@@ -204,12 +204,12 @@ fn noi_dung_thang(h: &mut Html, bc: &BoiCanh<'_>, d: &LichThang<'_>) {
                         "div",
                         &[
                             ("class", "lv-luoi"),
-                            ("role", "grid"),
+                            ("role", "group"),
                             ("aria-label", &format!("Tháng {thang}/{nam}")),
                         ],
                         |h| {
                             for t in TIEU_DE_THU {
-                                h.the_chu("span", &[("class", "thu"), ("role", "columnheader")], t);
+                                h.the_chu("span", &[("class", "thu"), ("aria-hidden", "true")], t);
                             }
                             for _ in 0..o_trong_dau(nam, thang) {
                                 h.the(
@@ -671,7 +671,7 @@ fn mini_thang(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, nam: i64, thang: i64, h
             ("aria-label", &format!("Tháng {thang}/{nam}")),
         ],
         |h| {
-            h.the("h3", &[("class", "cn-mt")], |h| {
+            h.the("h2", &[("class", "cn-mt")], |h| {
                 let href = href_thang(bc, nam, thang, None);
                 h.the_chu(
                     "a",
@@ -702,7 +702,7 @@ fn mini_thang(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, nam: i64, thang: i64, h
             h.the_chu("p", &[("class", "lv-tiet mu")], &tiet.join(" · "));
             h.the("div", &[("class", "lv-luoi")], |h| {
                 for t in TIEU_DE_THU {
-                    h.the_chu("span", &[("class", "thu")], t);
+                    h.the_chu("span", &[("class", "thu"), ("aria-hidden", "true")], t);
                 }
                 for _ in 0..o_trong_dau(nam, thang) {
                     h.the(

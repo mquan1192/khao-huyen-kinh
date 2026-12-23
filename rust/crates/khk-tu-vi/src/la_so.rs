@@ -473,12 +473,12 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
                              "luu_da_la": CHI[dich(lu, -1)]},
                 "luu_nien_sao": luu_sao,
                 "dau_quan": {"branch": CHI[dq], "palace_vi": ten_theo_chi[dq]},
-                "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (KHK chưa có nguồn đủ chứng)",
+                "luu_nguyet_nhat_thoi": "UNRESOLVED_PROFILE (QMystic chưa có nguồn đủ chứng)",
                 "luu_nien_sihua": {
                     "stem": CAN[q_can], "stem_vi": CAN_VI[q_can], "items": items,
                     "basis": {
                         "rule_type": "COMMON_PRACTICE_BY_ANALOGY",
-                        "table": "bảng tứ hóa sinh niên của KHK (紫微斗數全書 quyển 2), áp cho can năm xem",
+                        "table": "bảng tứ hóa sinh niên của QMystic (紫微斗數全書 quyển 2), áp cho can năm xem",
                         "source": "紫微斗數全書 卷二 安流禄流羊流陀诀: 假如己丑流年流禄在午、流羊在未、流陀在巳 (an sao lưu theo can năm xem)",
                         "note": "Toàn Thư không có bài an lưu niên tứ hóa riêng; đây là cách thông dụng của các phái về sau",
                     },
@@ -495,13 +495,13 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
     }
     if let Some(kv) = di_ban_khoi_viet(can_nam) {
         w(&format!(
-            "KHOI_VIET_VARIANT: năm can {}: {kv}. KHK dùng cặp ô theo bản khắc Toàn Thư",
+            "KHOI_VIET_VARIANT: năm can {}: {kv}. QMystic dùng cặp ô theo bản khắc Toàn Thư",
             CAN_VI[can_nam]
         ));
     }
     if let Some(v) = di_ban_tu_hoa(can_nam) {
         w(&format!(
-            "TU_HOA_VARIANT: năm can {} thì các sách chép tứ hóa khác nhau. KHK dùng Toàn Thư; {v}. \
+            "TU_HOA_VARIANT: năm can {} thì các sách chép tứ hóa khác nhau. QMystic dùng Toàn Thư; {v}. \
              Khi so với sách hoặc phần mềm khác, cần nói rõ đang theo bản nào",
             CAN_VI[can_nam]
         ));
@@ -514,8 +514,8 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
     }
     if chua_kiem {
         w(
-            "UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người xem tự nhập, nằm ngoài khoảng lịch KHK kiểm được; \
-           KHK không tự đối chiếu được ngày này",
+            "UNVERIFIED_LUNAR_INPUT: ngày âm lịch do người xem tự nhập, nằm ngoài khoảng lịch QMystic kiểm được; \
+           QMystic không tự đối chiếu được ngày này",
         );
     }
     w("TRUE_SOLAR_TIME_NOT_APPLIED: dùng giờ đồng hồ nơi sinh, chưa chỉnh theo giờ Mặt Trời thực");
