@@ -179,7 +179,11 @@ fn lap_vo_han(css: &str) -> usize {
 fn noi_tuyen(the: &[The<'_>]) -> Vec<String> {
     let mut ra = Vec::new();
     for t in the {
-        if t.ten == "style" || (t.ten == "script" && t.o("src").is_none()) {
+        if t.ten == "style"
+            || (t.ten == "script"
+                && t.o("src").is_none()
+                && t.o("type") != Some("application/ld+json"))
+        {
             ra.push(format!("<{}> nội tuyến", t.ten));
         }
         for (k, _) in &t.thuoc_tinh {

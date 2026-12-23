@@ -3,6 +3,7 @@
 //! Các trang ở mô-đun con [`giao_dien`].
 
 mod giao_dien;
+mod tim_kiem;
 
 use std::io::Write as _;
 use std::sync::Arc;
@@ -679,44 +680,10 @@ impl<'a> YeuCau<'a> {
                 self.loi(e)
             }
         });
-        if status == 200 {
-            self.them_canonical(&duong_dan, &mut r);
+        if matches!(status, 200 | 304) {
+            self.cho_tim_kiem(&duong_dan, &mut r);
         }
         (status, r)
-    }
-
-    /// Trang HTML trả 200 kèm `Link: <địa chỉ công khai>; rel="canonical"` khi đã biết địa chỉ trang
-    /// (`KHK_SITE_URL` hoặc `QHOME_URL_KHK`), để công cụ tìm kiếm chọn địa chỉ mới thay cho bản cũ
-    /// `qhome.cloud/khk/`. Query giữ nguyên trừ `token=`.
-    fn them_canonical(&self, duong_dan: &str, r: &mut Response) {
-        let Some(goc) = &self.cfg().dia_chi_trang else {
-            return;
-        };
-        let la_html = r
-            .headers()
-            .get("content-type")
-            .and_then(|v| v.to_str().ok())
-            .is_some_and(|v| v.starts_with("text/html"));
-        if !la_html {
-            return;
-        }
-        let duong_dan = if duong_dan == "/index.html" {
-            "/"
-        } else {
-            duong_dan
-        };
-        let mut url = format!("{goc}{}", duong_dan.trim_start_matches('/'));
-        let q: Vec<&str> = self
-            .query
-            .split('&')
-            .filter(|p| !p.is_empty() && *p != "token" && !p.starts_with("token="))
-            .collect();
-        if !q.is_empty() {
-            url = format!("{url}?{}", q.join("&"));
-        }
-        if let Ok(v) = HeaderValue::from_str(&format!("<{url}>; rel=\"canonical\"")) {
-            r.headers_mut().insert(HeaderName::from_static("link"), v);
-        }
     }
 
     /// `GET /api/hom-nay`: canh giờ hiện tại (giờ Việt Nam), không cần mã.
@@ -725,7 +692,6 @@ impl<'a> YeuCau<'a> {
         let t = khk_lich::thoi_gian::Moc::tu_micro(us - us.rem_euclid(60_000_000));
         let may = Arc::clone(&self.may_arc);
         let v = chan(move || may.hom_nay.lay(t, Chay)).await?;
-        hom_nay::can_du_mon(&v)?;
         Ok((200, self.gui_json(200, &v)))
     }
 

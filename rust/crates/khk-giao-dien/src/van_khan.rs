@@ -10,6 +10,7 @@ use serde_json::Value;
 use crate::dung_chung::{bo_ma_nguon, dung, mang, s, so};
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
+use crate::tim_kiem::Dau;
 
 /// Tên tháng âm lịch trong bài khấn.
 const THANG_AM: [&str; 12] = [
@@ -221,7 +222,18 @@ fn nhan_truong(k: &str) -> (&'static str, &'static str) {
     reason = "dựng một trang liền một khối; cờ câu Nam mô"
 )]
 pub fn trang_bai(bc: &BoiCanh<'_>, b: &Value, phat: bool) -> String {
-    khung::trang(bc, Man::VanKhan, |h| {
+    let ten = s(b, "ten");
+    let dau = Dau {
+        tieu_de: format!("Văn khấn: {ten} · QMystic").into(),
+        mo_ta: format!(
+            "{ten}: bài văn khấn, sắm lễ, trình tự cúng. {}",
+            mon(&b["khi_cung"])
+        )
+        .into(),
+        duong_dan: format!("van-khan?bai={}", s(b, "id")).into(),
+        trang_con: Some(ten),
+    };
+    khung::trang_rieng(bc, Man::VanKhan, &dau, |h| {
         let id = s(b, "id");
         let ngay = s(&b["ngay"], "duong");
         h.the(

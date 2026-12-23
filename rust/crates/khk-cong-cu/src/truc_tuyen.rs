@@ -5,7 +5,7 @@ use std::process::Command;
 use std::thread::sleep;
 use std::time::Duration;
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::doi_chieu::ANH;
 use crate::duong;
@@ -253,7 +253,7 @@ mod tests {
     #[test]
     fn cau_ke_thua_trang() {
         let v =
-            serde_yaml_ng::from_str("{trang: A, x: [{han_van: 一}, {trang: B, phu: 二}]}").unwrap();
+            crate::yaml::from_str("{trang: A, x: [{han_van: 一}, {trang: B, phu: 二}]}").unwrap();
         let mut ra = Vec::new();
         cau_trong("t", &v, "", &mut ra);
         let gon: Vec<(&str, &str)> = ra.iter().map(|c| (&*c.trang, &*c.han)).collect();

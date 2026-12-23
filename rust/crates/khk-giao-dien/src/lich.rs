@@ -17,6 +17,7 @@ use crate::dung_chung::{
 };
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
+use crate::tim_kiem::Dau;
 
 /// Khoảng năm của lịch (như `limits` của API).
 pub const NAM_MIN: i64 = 1901;
@@ -593,7 +594,18 @@ fn chi_tiet(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, x: &Value, hien: bool) {
 
 /// Trang lịch cả năm.
 pub fn trang_nam(bc: &BoiCanh<'_>, d: &LichNam<'_>) -> String {
-    khung::trang(bc, Man::Lich, |h| noi_dung_nam(h, bc, d))
+    let nam = d.nam;
+    let ten = format!("Lịch năm {nam}");
+    let dau = Dau {
+        tieu_de: format!("Lịch âm dương năm {nam} · QMystic").into(),
+        mo_ta: format!(
+            "Lịch âm dương cả năm {nam}: ngày âm, tiết khí, ngày hoàng đạo và ngày kỵ dân gian của mười hai tháng."
+        )
+        .into(),
+        duong_dan: format!("lich?nam={nam}").into(),
+        trang_con: Some(&ten),
+    };
+    khung::trang_rieng(bc, Man::Lich, &dau, |h| noi_dung_nam(h, bc, d))
 }
 
 fn noi_dung_nam(h: &mut Html, bc: &BoiCanh<'_>, d: &LichNam<'_>) {

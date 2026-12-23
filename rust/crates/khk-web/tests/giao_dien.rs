@@ -421,7 +421,7 @@ async fn trang_chu_khop_api() {
     }
 }
 
-/// Tháng nhuận không lập được quẻ Mai Hoa: trang chủ vẫn mở, chỉ bỏ ô Quẻ giờ; API giữ lỗi cũ.
+/// Tháng nhuận không lập được quẻ Mai Hoa: trang chủ vẫn mở, chỉ bỏ ô Quẻ giờ; API trả `mai_hoa: null` kèm lý do.
 #[cfg(feature = "test-hooks")]
 #[tokio::test(flavor = "multi_thread")]
 async fn trang_chu_thang_nhuan() {
@@ -432,9 +432,12 @@ async fn trang_chu_thang_nhuan() {
     assert!(html.contains("Kỳ Môn"));
     assert!(!html.contains("Quẻ giờ"));
     let (ma, _, than) = get(port, "/api/hom-nay", &[]).await;
-    assert_eq!(ma, 500);
-    let than = String::from_utf8(than).expect("UTF-8");
-    assert!(than.contains("HOM_NAY_FAILED") && than.contains("Mai Hoa: ngày rơi vào tháng nhuận"));
+    assert_eq!(ma, 200);
+    let than: serde_json::Value = serde_json::from_slice(&than).expect("JSON");
+    assert_eq!(than["ok"], true);
+    assert!(than["mai_hoa"].is_null() && than["qimen"]["palaces"].is_array());
+    let note = than["mai_hoa_note"].as_str().expect("lý do");
+    assert!(note.contains("ngày rơi vào tháng nhuận"), "{note}");
 }
 
 const HTML: (&str, &str) = ("Accept", "text/html,application/xhtml+xml,*/*;q=0.8");
@@ -672,7 +675,7 @@ async fn healthz_o_goc_khong_tinh_gioi_han() {
 }
 
 /// Có `QHOME_URL_KHK` thì trang HTML trả 200 kèm `Link: rel="canonical"` trỏ địa chỉ công khai;
-/// API, tài sản, lỗi và `/healthz` không kèm; query giữ nguyên trừ `token`.
+/// API, tài sản, lỗi và `/healthz` không kèm; query chỉ giữ phần đổi nội dung chính.
 #[tokio::test(flavor = "multi_thread")]
 async fn canonical_theo_dia_chi_trang() {
     let port = mo(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud")]);
@@ -687,6 +690,11 @@ async fn canonical_theo_dia_chi_trang() {
         dau.contains("link: <https://qmystic.qhome.cloud/van-khan?bai=ong_tao>; rel=\"canonical\""),
         "{dau}"
     );
+    let (_, dau, _) = get(port, "/van-khan?bai=ong_tao&ngay=2027-01-30", &[]).await;
+    assert!(
+        dau.contains("van-khan?bai=ong_tao>; rel=\"canonical\""),
+        "{dau}"
+    );
     for khong in [
         "/healthz",
         "/api/health",
@@ -699,4 +707,99 @@ async fn canonical_theo_dia_chi_trang() {
     let port = mo(&[]);
     let (_, dau, _) = get(port, "/", &[]).await;
     assert!(!dau.contains("rel=\"canonical\""), "{dau}");
+}
+
+/// Biết địa chỉ công khai và không đặt mã: trang bỏ `noindex`, có robots.txt, sitemap.xml, Open Graph. API,
+/// lỗi, lịch từng tháng vẫn `noindex`. Bản không có địa chỉ, hoặc có mã truy cập, thì mọi thứ `noindex`.
+#[tokio::test(flavor = "multi_thread")]
+async fn mo_cho_cong_cu_tim_kiem() {
+    const NOINDEX: &str = "x-robots-tag: noindex, nofollow";
+    let port = mo(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud")]);
+    let (ma, dau, than) = get(port, "/robots.txt", &[]).await;
+    assert_eq!(ma, 200);
+    assert!(dau.contains("content-type: text/plain"), "{dau}");
+    let robots = String::from_utf8(than).expect("UTF-8");
+    assert!(robots.contains("Disallow: /api/\n"));
+    assert!(robots.contains("\nSitemap: https://qmystic.qhome.cloud/sitemap.xml\n"));
+
+    let (ma, _, than) = get(port, "/sitemap.xml", &[]).await;
+    assert_eq!(ma, 200);
+    let sitemap = String::from_utf8(than).expect("UTF-8");
+    let url: Vec<&str> = sitemap
+        .split("<loc>https://qmystic.qhome.cloud")
+        .skip(1)
+        .map(|x| x.split("</loc>").next().expect("đóng loc"))
+        .collect();
+    assert!(url.len() > 30, "{url:?}");
+    // Mọi địa chỉ trong sitemap: 200, không `noindex`, địa chỉ chuẩn là chính nó, tiêu đề và mô tả riêng.
+    let mut tieu_de = std::collections::BTreeSet::new();
+    for u in url {
+        let (ma, dau, than) = get(port, u, &[]).await;
+        assert_eq!(ma, 200, "{u}");
+        assert!(!dau.contains(NOINDEX), "{u}: {dau}");
+        let chuan = format!("https://qmystic.qhome.cloud{u}");
+        assert!(
+            dau.contains(&format!("link: <{chuan}>; rel=\"canonical\"")),
+            "{u}: {dau}"
+        );
+        let html = String::from_utf8(than).expect("UTF-8");
+        assert!(
+            html.contains(&format!("property=\"og:url\" content=\"{chuan}\"")),
+            "{u}"
+        );
+        let mo_ta = html
+            .split("<meta name=\"description\" content=\"")
+            .nth(1)
+            .and_then(|x| x.split('"').next())
+            .expect("mô tả");
+        assert!(mo_ta.chars().count() >= 60, "{u}: mô tả ngắn: {mo_ta}");
+        assert!(
+            html.contains("<script type=\"application/ld+json\">{"),
+            "{u}"
+        );
+        let t = html
+            .split("<title>")
+            .nth(1)
+            .and_then(|x| x.split("</title>").next());
+        assert!(
+            tieu_de.insert(t.expect("tiêu đề").to_owned()),
+            "{u}: trùng tiêu đề"
+        );
+    }
+    let html = trang(port, "/", &[]).await;
+    let anh = html
+        .split("property=\"og:image\" content=\"https://qmystic.qhome.cloud")
+        .nth(1)
+        .and_then(|x| x.split('"').next())
+        .expect("og:image");
+    let (ma, dau, _) = get(port, anh, &[]).await;
+    assert_eq!(ma, 200);
+    assert!(
+        dau.contains("content-type: image/jpeg") && !dau.contains(NOINDEX),
+        "{dau}"
+    );
+    for khong in [
+        "/api/health",
+        "/api/hom-nay",
+        "/khong-co",
+        "/healthz",
+        "/lich?thang=2027-02",
+    ] {
+        let (_, dau, _) = get(port, khong, &[]).await;
+        assert!(dau.contains(NOINDEX), "{khong}: {dau}");
+    }
+
+    for env in [
+        &[][..],
+        &[
+            ("QHOME_URL_KHK", "https://qmystic.qhome.cloud"),
+            ("KHK_TOKEN", "246810"),
+        ][..],
+    ] {
+        let port = mo(env);
+        let (_, dau, than) = get(port, "/", &[]).await;
+        assert!(dau.contains(NOINDEX), "{dau}");
+        assert!(!String::from_utf8_lossy(&than).contains("og:"));
+        assert_eq!(get(port, "/robots.txt", &[]).await.0, 404);
+    }
 }

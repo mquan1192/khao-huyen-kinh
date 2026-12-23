@@ -3,7 +3,7 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use serde_yaml_ng::Value;
+use crate::yaml::{Mapping, Value};
 
 /// Lỗi của công cụ: một câu nói rõ tệp nào, sai gì.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -29,7 +29,7 @@ pub(crate) fn doc_chu(duong: &str) -> Result<String, Loi> {
 
 /// Đọc một tệp YAML (hoặc JSON) theo đường dẫn tính từ gốc repo.
 pub(crate) fn doc(duong: &str) -> Result<Value, Loi> {
-    serde_yaml_ng::from_str(&doc_chu(duong)?).map_err(|e| Loi(format!("{duong}: {e}")))
+    crate::yaml::from_str(&doc_chu(duong)?).map_err(|e| Loi(format!("{duong}: {e}")))
 }
 
 /// Tên các tệp `.yaml` trong một thư mục, bỏ đuôi, theo thứ tự tên.
@@ -91,17 +91,16 @@ impl Gia for Value {
         match self {
             Value::Null => false,
             Value::Bool(b) => *b,
-            Value::Number(n) => n.as_f64() != Some(0.0),
+            Value::Number(n) => n.as_f64() != 0.0,
             Value::String(s) => !s.is_empty(),
             Value::Sequence(v) => !v.is_empty(),
             Value::Mapping(m) => !m.is_empty(),
-            Value::Tagged(_) => true,
         }
     }
     fn cap(&self) -> Vec<(String, &Value)> {
         self.as_mapping()
             .into_iter()
-            .flatten()
+            .flat_map(Mapping::iter)
             .map(|(k, v)| (chu_cua(k), v))
             .collect()
     }
@@ -151,7 +150,7 @@ fn ghi(ra: &mut String, v: &Value, cap: Option<usize>) -> Result<(), Loi> {
     match v {
         Value::Null => ra.push_str("null"),
         Value::Bool(b) => ra.push_str(if *b { "true" } else { "false" }),
-        Value::Number(n) if n.as_f64().is_some_and(f64::is_finite) => {
+        Value::Number(n) if n.as_f64().is_finite() => {
             let _ = write!(ra, "{n}");
         }
         Value::String(s) => ra.push_str(&chuoi_json(s)),
@@ -183,7 +182,7 @@ fn ghi(ra: &mut String, v: &Value, cap: Option<usize>) -> Result<(), Loi> {
             xuong(ra, 1);
             ra.push('}');
         }
-        Value::Number(_) | Value::Tagged(_) => {
+        Value::Number(_) => {
             return Err(Loi(format!("giá trị không ghi được ra JSON: {v:?}")));
         }
     }
@@ -206,7 +205,7 @@ mod tests {
 
     #[test]
     fn ghi_json() {
-        let v = serde_yaml_ng::from_str("{b: [1, 2.5, {}], a: \"x\\n\\\"字\", 3: null}").unwrap();
+        let v = crate::yaml::from_str("{b: [1, 2.5, {}], a: \"x\\n\\\"字\", 3: null}").unwrap();
         assert_eq!(
             json_gon(&v).unwrap(),
             "{\"b\":[1,2.5,{}],\"a\":\"x\\n\\\"字\",\"3\":null}\n"

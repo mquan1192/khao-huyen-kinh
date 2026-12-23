@@ -29,6 +29,7 @@ pub mod nhac_ngay;
 pub mod phan;
 pub mod phong_thuy;
 pub mod tieu_luc_nham;
+mod tim_kiem;
 pub mod trang_chu;
 pub mod tu_dien;
 pub mod ve;

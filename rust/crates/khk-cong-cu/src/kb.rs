@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, cac_tep_yaml, chu_cua, doc, doc_chu, goc};
@@ -151,7 +151,7 @@ fn chu_thich_dau(rs: &str) -> String {
 fn dau_tep(md: &str) -> Value {
     md.strip_prefix("---\n")
         .and_then(|s| s.split_once("\n---"))
-        .and_then(|(y, _)| serde_yaml_ng::from_str(y).ok())
+        .and_then(|(y, _)| crate::yaml::from_str(y).ok())
         .unwrap_or(Value::Null)
 }
 

@@ -47,6 +47,7 @@ Công cụ của repo KHK: sinh dữ liệu nhúng từ YAML, kiểm sổ nguồ
 - `rust/crates/khk-cong-cu/src/tri_thuc.rs`: Kiểm kho tri thức: thẻ cổ thư, phong thủy, văn khấn, Lục Nhâm.
 - `rust/crates/khk-cong-cu/src/truc_tuyen.rs`: Tải lại trang Wikisource, kiểm từng câu trích trong kho dữ liệu còn đúng nguyên văn.
 - `rust/crates/khk-cong-cu/src/tu_dien.rs`: Từ điển và bảng chữ Hán: kiểm hai tệp YAML ở `du-lieu/tu-dien`, dựng JSON cho giao diện.
+- `rust/crates/khk-cong-cu/src/yaml.rs`: Đọc YAML thành [`Value`] giữ thứ tự khóa. `serde-saphyr` chỉ đọc vào kiểu có sẵn, không có kiểu giá trị chung; `serde_json::Value` thì sắp lại khóa, nên crate này có kiểu riêng.
 
 ## khk-dich
 
@@ -98,6 +99,7 @@ Dựng HTML của giao diện mới QMystic (bản D): bộ dựng HTML thoát c
 - `rust/crates/khk-giao-dien/src/que.rs`: Kết quả Mai Hoa và Lục Hào của "Hỏi một việc": hình quẻ chủ và quẻ biến (vạch động màu đỏ), Thể và Dụng, quẻ hỗ; với Lục Hào là bảng sáu hào (lục thần, lục thân, nạp giáp, thế ứng, ghi chú theo tháng ngày gieo), quái thân, dụng thần và phục thần. Bản chữ đầy đủ do máy dựng nằm dưới, gập sẵn.
 - `rust/crates/khk-giao-dien/src/tam_thuc.rs`: Kết quả Tam Thức của "Công cụ khác": bàn Kỳ Môn chín cung (Nam ở trên, Bắc ở dưới; thiên bàn, địa bàn, sao, cửa, thần, cách; nhãn Trực phù, Trực sử), thẻ "Cách đọc bàn Kỳ Môn" và "Đọc theo thứ tự nào" của bản cũ kèm lời sách và nút chỉ từng ô; Thái Ất và Thất Chính hiện câu tóm tắt và dữ liệu JSON như bản cũ.
 - `rust/crates/khk-giao-dien/src/tieu_luc_nham.rs`: Kết quả Tiểu Lục Nhâm (thẻ "Bấm nhanh" của Hỏi một việc): sáu cung, dấu tháng, ngày, giờ đang đếm tới, câu sách của cung cuối.
+- `rust/crates/khk-giao-dien/src/tim_kiem.rs`: Phần đầu trang cho công cụ tìm kiếm và khi chia sẻ liên kết: tiêu đề, lời mô tả, Open Graph, dữ liệu có cấu trúc (JSON-LD). Open Graph và JSON-LD cần địa chỉ công khai nên chỉ có khi máy chủ khai báo ([`BoiCanh::voi_dia_chi`]). Địa chỉ chuẩn (canonical) gửi bằng header `Link`, do `khk-web` ghi.
 - `rust/crates/khk-giao-dien/src/trang_chu.rs`: Trang chủ (`/`, bản D2): huy hiệu âm dương và tên 考玄經 của bản cũ (chạm chữ để xem nghĩa); thẻ Hôm nay (ngày dương, âm lịch, can chi, ngày hoàng đạo hay hắc đạo, vòng 12 giờ hoàng đạo); sáu ô có hình động của bản cũ với icon nét (chữ Hán của ô chỉ hiện khi rê chuột, đưa tiêu điểm hoặc giữ tay); mục "Trong ngày": tứ trụ, tiết khí, quẻ giờ, Kỳ Môn giờ, ô Ngày (nên làm, kiêng), sắp tới (rằm, mùng một, tiết) kèm văn khấn.
 - `rust/crates/khk-giao-dien/src/tu_dien.rs`: Từ điển (`/tu-dien`, bản D2): toàn bộ thuật ngữ dựng sẵn ở máy chủ (nhóm, lời thường, lời sách, nguồn) và bảng chữ Hán (âm Hán Việt, nghĩa). Ô tìm (không phân biệt dấu), nút lọc nhóm và bộ đếm do `tu-dien.js` lo; không có JavaScript thì cả danh sách vẫn đọc được.
 - `rust/crates/khk-giao-dien/src/van_khan.rs`: Văn khấn (`/van-khan`): danh sách 20 lễ theo nhóm và trang một lễ (`/van-khan?bai=<mã>&ngay=<yyyy-mm-dd>`): bài khấn đã điền ngày âm và can chi, sắm lễ theo miền, trình tự, ghi chú, chỗ các bản khác nhau, nguồn.
@@ -215,4 +217,5 @@ Máy chủ `khk-web`: cùng API và trang tĩnh với server.py, tính ngay tron
 - `rust/crates/khk-web/src/xu_ly/giao_dien/phong_thuy.rs`: Màn Phong thủy của giao diện mới: danh mục tĩnh cho `GET /phong-thuy`, phép tính của `POST /phan/phong-thuy` , `POST /phan/phong-thuy-thuoc` và `POST /phan/phong-thuy-bep`. Gọi đúng các hàm mà `POST /api/phong-thuy` và `POST /api/bat-trach` gọi (cùng thân yêu cầu như bản cũ gửi), rồi đưa kết quả cho `khk_giao_dien::phong_thuy` dựng HTML.
 - `rust/crates/khk-web/src/xu_ly/giao_dien/tra_cuu.rs`: Sáu trang tra cứu của giao diện mới: Từ điển, Hỏi một việc, Mộng và điềm, Khuôn mặt, Công cụ khác, Về `QMystic`.
 - `rust/crates/khk-web/src/xu_ly/giao_dien.rs`: Các trang: dựng ở máy chủ bằng `khk-giao-dien`, tài sản băm tên ở `/a/*`, đoạn HTML ở `POST /phan/<ten>`.
+- `rust/crates/khk-web/src/xu_ly/tim_kiem.rs`: Công cụ tìm kiếm: trang nào được đưa vào kết quả tìm kiếm, địa chỉ chuẩn, `/robots.txt`, `/sitemap.xml`.
 - `rust/crates/khk-web/src/xu_ly.rs`: Xử lý một yêu cầu HTTP như `Handler` của `server.py`: định tuyến theo đường dẫn thô (không giải mã `%`), mã truy cập, giới hạn tần suất, CORS, header bảo mật, tệp tĩnh và API tính. Các trang ở mô-đun con [`giao_dien`].

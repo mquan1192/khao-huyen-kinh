@@ -2,7 +2,7 @@
 
 use std::fmt::Write as _;
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, cac_tep_yaml, chuoi_json, doc, goc, json_thut, vat};

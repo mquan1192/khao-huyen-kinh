@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeSet, HashSet};
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, cac_tep_yaml, doc};
@@ -738,7 +738,7 @@ fn kiem_bai(so: &Value, ten: &str, b: &Value) -> Vec<String> {
         can(!b.o(k).is_null(), &format!("thiếu {k}"));
     }
     can(
-        b.o("thu_tu").is_null() || b.o("thu_tu").is_i64(),
+        b.o("thu_tu").is_null() || b.o("thu_tu").as_i64().is_some(),
         "thu_tu phải là số nguyên",
     );
     can(
@@ -883,17 +883,23 @@ fn kiem_khuon_mat(d: &Value) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::gia::doc_chu;
+
+    /// Chữ của một tệp tri thức, để sửa sai rồi đọc lại.
+    fn chu_tep(ten: &str) -> String {
+        doc_chu(&format!("{}/{ten}.yaml", duong::TRI_THUC)).unwrap()
+    }
 
     #[test]
     fn khuon_mat_du_tuoi() {
-        let chu = serde_yaml_ng::to_string(&tep("tuong_phap/khuon_mat").unwrap()).unwrap();
+        let chu = chu_tep("tuong_phap/khuon_mat");
         for (cu, moi, loi) in [
             ("tu: 99", "tu: 99", ""),
             ("tu: 28", "tu: 29", "đúng một vùng"),
             ("cung: menh", "cung: khong", "cung không có"),
-            ("ben: giua", "ben: x", "sai bên"),
+            ("ben: giua,", "ben: x,", "sai bên"),
         ] {
-            let ra = kiem_khuon_mat(&serde_yaml_ng::from_str(&chu.replacen(cu, moi, 1)).unwrap());
+            let ra = kiem_khuon_mat(&crate::yaml::from_str(&chu.replacen(cu, moi, 1)).unwrap());
             if loi.is_empty() {
                 assert!(ra.is_empty(), "{ra:?}");
             } else {
@@ -914,9 +920,9 @@ mod tests {
             let mut p = PhongThuy::doc().unwrap();
             for (t, v) in &mut p.tep {
                 if t == ten {
-                    let chu = serde_yaml_ng::to_string(v).unwrap();
+                    let chu = chu_tep(&format!("phong_thuy/{ten}"));
                     assert!(chu.contains(cu), "{ten} không có {cu}");
-                    *v = serde_yaml_ng::from_str(&chu.replacen(cu, moi, 1)).unwrap();
+                    *v = crate::yaml::from_str(&chu.replacen(cu, moi, 1)).unwrap();
                 }
             }
             p.kiem().join("\n")
@@ -937,7 +943,7 @@ mod tests {
                 "thiếu quy tắc van_20",
             ),
             ("thuoc_lo_ban", "tac: 28", "tac: 26", "không ra cung"),
-            ("the_dat", "loai: cat", "loai: x", "sai nhóm, loại"),
+            ("the_dat", "loai: cat,", "loai: x,", "sai nhóm, loại"),
         ] {
             assert!(
                 sua(ten, cu, moi).contains(loi),
@@ -949,7 +955,7 @@ mod tests {
 
     #[test]
     fn bat_the_sai() {
-        let d = serde_yaml_ng::from_str(
+        let d = crate::yaml::from_str(
             "cards: [{id: a, mon: tu_vi, keys: [甲], source_id: x, quote: 甲乙}, {id: a, mon: khac}]",
         )
         .unwrap();
@@ -970,7 +976,7 @@ mod tests {
     #[test]
     fn bat_bai_khan_sai() {
         let nguon = tep("van_khan/nguon").unwrap();
-        let b = serde_yaml_ng::from_str(
+        let b = crate::yaml::from_str(
             "{id: khac, ngay: {kieu: hang_thang}, nguon: [vnpt], khi_cung: 'x (vne_khong_co)', bai_khan: [{id: b, loi: '{nam_cu} {la}'}]}",
         )
         .unwrap();
