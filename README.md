@@ -24,6 +24,7 @@
 | 🧭 **Phong thủy** | Năm bước từ người ở tới kết luận: la bàn 24 sơn, Bát Trạch, phi tinh Huyền Không, thế đất, Thước Lỗ Ban, cách sửa. So được 2 đến 3 căn khi đang chọn nhà. |
 | ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi; Kỳ Môn, Thái Ất, Thất Chính cho người đã quen. |
 | 💞 **Hợp tuổi, mộng, điềm** | So tuổi hai người theo từng cách xem, có ghi sách; tra giải mộng theo Chu Công Giải Mộng và điềm lạ theo giờ. |
+| 🔔 **Nhắc ngày** | Đổi rằm, lễ, giỗ âm lịch sang ngày dương và tải một tệp lịch để điện thoại tự nhắc. |
 | 👤 **Khuôn mặt** | Chạm một vùng trên mặt để xem sách tướng xếp vùng đó vào tuổi nào, cung nào; chỉ tra vị trí, không đoán hay dở. |
 | 🔬 **Khoa học** | Đặt số đo và nghiên cứu cạnh lời sách: nắng gió thật theo hướng nhà, phiếu xem nhà, nghiên cứu nói gì về từng môn, bài thử mù lá số. Không cộng thành một điểm. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, tự điền ngày âm và can chi, tải ra .md hoặc in. |
@@ -64,10 +65,10 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 22/12/2026) |
+| Mục | Hiện tại (ngày 23/12/2026) |
 |---|---|
-| Giai đoạn | Đang chạy bản Rust ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới (`v2.3.0`) | Thẻ "Hướng dẫn và giải nghĩa" ở mọi trang, rà câu chữ tiếng Việt; trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
+| Giai đoạn | Đang chạy bản Rust `v2.2.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
+| Đã merge, chờ đợt deploy tới (`v2.3.0`) | Thẻ "Hướng dẫn và giải nghĩa" ở mọi trang, trang Về QMystic có danh sách các mục, rà câu chữ tiếng Việt; trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 

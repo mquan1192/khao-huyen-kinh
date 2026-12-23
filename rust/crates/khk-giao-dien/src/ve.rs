@@ -1,4 +1,4 @@
-//! Về `QMystic` (`/ve`, bản D2): giới thiệu, cách dùng, con số của sổ đọc sách, cách làm, toàn bộ thư tịch
+//! Về `QMystic` (`/ve`, bản D2): giới thiệu, các mục của trang, con số của sổ đọc sách, cách làm, toàn bộ thư tịch
 //! chia theo môn (lọc bằng nút, `ve.js`) và các nhóm nguồn khác, liên kết GitHub nhỏ ở cuối.
 //!
 //! Dữ liệu: `web/giao-dien/du-lieu/nguon.json` (sinh từ sổ nguồn `du-lieu/so-nguon/`
@@ -21,8 +21,61 @@ fn nguon() -> &'static Value {
     V.get_or_init(|| serde_json::from_str(NGUON).unwrap_or(Value::Null))
 }
 
+/// Các mục của trang và lời giới thiệu một câu. Thêm trang mới thì thêm dòng ở đây (test `du_moi_trang`).
+const CO_GI: [(Man, &str); 13] = [
+    (
+        Man::LaSo,
+        "Tử Vi, Bát Tự và Sổ vận mệnh từ một lần nhập ngày giờ sinh.",
+    ),
+    (
+        Man::ChonNgay,
+        "Tìm ngày hợp cho 93 việc như cưới hỏi, làm nhà, khai trương.",
+    ),
+    (
+        Man::Lich,
+        "Âm lịch, can chi, tiết khí, giờ hoàng đạo của từng ngày.",
+    ),
+    (
+        Man::PhongThuy,
+        "Hướng nhà, thế đất, bếp, cửa và cách sửa, đi theo năm bước.",
+    ),
+    (
+        Man::VanKhan,
+        "Bài khấn và đồ cúng cho 20 lễ, theo lối miền Nam.",
+    ),
+    (
+        Man::Hoi,
+        "Lập quẻ Mai Hoa, Lục Hào hoặc bàn Lục Nhâm cho một việc đang phân vân.",
+    ),
+    (
+        Man::HopTuoi,
+        "So tuổi hai người trước khi cưới hoặc làm ăn chung.",
+    ),
+    (
+        Man::NhacNgay,
+        "Đưa rằm, lễ, giỗ vào lịch điện thoại để máy tự nhắc.",
+    ),
+    (Man::MongDiem, "Tra giấc mơ và điềm lạ theo sách."),
+    (
+        Man::KhuonMat,
+        "Bản đồ các vùng trên mặt theo tuổi và mười hai cung.",
+    ),
+    (
+        Man::KhoaHoc,
+        "Nắng gió đo được, phiếu xem nhà, nghiên cứu và bài thử mù lá số.",
+    ),
+    (
+        Man::CongCu,
+        "Kỳ Môn, Thái Ất, Thất Chính, lịch tiết khí, thẻ cổ thư.",
+    ),
+    (
+        Man::TuDien,
+        "Nghĩa của thuật ngữ và chữ Hán, viết bằng lời thường.",
+    ),
+];
+
 /// Cách làm: (hình, chữ Hán hiện khi rê chuột, tiêu đề, lời).
-const CACH_LAM: [(&str, &str, &str, &str); 5] = [
+const CACH_LAM: [(&str, &str, &str, &str); 6] = [
     (
         "sach",
         "源",
@@ -52,6 +105,12 @@ const CACH_LAM: [(&str, &str, &str, &str); 5] = [
         "慎",
         "Không phán",
         "Chỉ lập bảng và giải nghĩa từng chữ. Không đoán tương lai.",
+    ),
+    (
+        "do",
+        "測",
+        "Đặt cạnh số đo",
+        "Điều nào đo được hoặc đã có nghiên cứu thì ghi riêng ở trang Khoa học, không trộn vào lời sách.",
     ),
 ];
 
@@ -125,6 +184,7 @@ fn bieu_tuong_cach(h: &mut Html, ma: &str) {
             "M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
         }
         "kiem" => "M3.5 12.5l4 4 7-8M10 16.5l1 1 9.5-11",
+        "do" => "M4 19.5h16M7 16v-4M12 16V7M17 16V4.5",
         "tach" => "M6 3.5v6a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M6 9.5V3.5M16 17.5l2 3 2-3",
         _ => {
             "M12 3.5l7.5 3v5.5c0 4.5-3.2 7.7-7.5 9-4.3-1.3-7.5-4.5-7.5-9V6.5zM9 12l2.2 2.2L15.5 10"
@@ -254,6 +314,35 @@ fn nguon_span(h: &mut Html, chu: &str, co_lien_ket: bool) {
             h.the_chu("span", &[("aria-hidden", "true")], " ↗");
         }
     });
+}
+
+/// Danh sách các mục, mỗi mục một liên kết.
+fn co_gi(h: &mut Html, bc: &BoiCanh<'_>) {
+    h.the(
+        "section",
+        &[("class", "ve-muc"), ("aria-labelledby", "ve-cg")],
+        |h| {
+            h.the_chu(
+                "h2",
+                &[("id", "ve-cg"), ("class", "ve-h2")],
+                "Trong trang có gì",
+            );
+            h.the("ul", &[("class", "ve-ds ve-cg")], |h| {
+                for (man, loi) in CO_GI {
+                    h.the("li", &[("class", "ve-hang")], |h| {
+                        let href = bc.lien_ket(man.duong_dan());
+                        h.the("a", &[("href", &href)], |h| {
+                            h.the("span", &[("class", "ve-ten")], |h| {
+                                khung::bieu_tuong(h, man.bieu_tuong());
+                                h.the_chu("b", &[], man.ten());
+                            });
+                            h.the_chu("small", &[("class", "ve-soan")], loi);
+                        });
+                    });
+                }
+            });
+        },
+    );
 }
 
 fn thu_tich(h: &mut Html, d: &Value) {
@@ -398,7 +487,7 @@ fn nhom_khac(h: &mut Html, g: &Value) {
 }
 
 /// Nội dung `<main>` của Về `QMystic`.
-pub fn noi_dung(h: &mut Html) {
+pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>) {
     let d = nguon();
     let r = &d["doc"];
     let so_sach = mang(d, "sach").len();
@@ -434,6 +523,7 @@ pub fn noi_dung(h: &mut Html) {
                 thong_so(h, &so_vn(n(r, "phieu")), "câu trích nguyên văn", &chua_tinh);
                 thong_so(h, &n(r, "diem").to_string(), "điểm đối chiếu nhiều sách", "");
             });
+            co_gi(h, bc);
             h.the("section", &[("class", "wg ve-cach"), ("aria-label", "Cách làm")], |h| {
                 for (hinh, han, tieu, loi) in CACH_LAM {
                     h.the("div", &[("class", "ve-cach-o")], |h| {
@@ -492,14 +582,14 @@ pub fn noi_dung(h: &mut Html) {
 
 /// Dựng cả trang Về `QMystic`.
 pub fn trang(bc: &BoiCanh<'_>) -> String {
-    khung::trang(bc, Man::Ve, noi_dung)
+    khung::trang(bc, Man::Ve, |h| noi_dung(h, bc))
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{nguon, so_vn, thap_phan, trang};
+    use super::{CO_GI, nguon, so_vn, thap_phan, trang};
     use crate::bieu_mau::mang;
-    use crate::khung::BoiCanh;
+    use crate::khung::{BoiCanh, Man};
 
     #[test]
     fn so_kieu_viet() {
@@ -508,6 +598,17 @@ mod tests {
         assert_eq!(thap_phan(6.227_876, 1), "6,2");
         assert_eq!(thap_phan(99.83, 2), "99,83");
         assert_eq!(thap_phan(100.0, 2), "100");
+    }
+
+    /// Trang nào cũng được giới thiệu, trừ Trang chủ và chính trang này.
+    #[test]
+    fn du_moi_trang() {
+        for m in Man::TAT_CA {
+            let co = CO_GI.iter().any(|(x, _)| *x == m);
+            assert_eq!(co, !matches!(m, Man::TrangChu | Man::Ve), "{m:?}");
+        }
+        let html = trang(&BoiCanh::new("/khk", &[("x", "y")]));
+        assert!(html.contains("href=\"/khk/khoa-hoc\""));
     }
 
     #[test]

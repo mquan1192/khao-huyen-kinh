@@ -278,3 +278,4 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Lời viết cho người chưa biết huyền học, câu ngắn, không hứa đoán đúng. Tính năng mới phải có thẻ; test `moi_trang_co_the_huong_dan` đếm thẻ ở từng trang.
 - Thẻ thay các mục "Cách dùng" cũ ở Lá số, Phong thủy, Về và các công cụ. Các thẻ "Cách đọc", "Đọc theo thứ tự nào" cạnh kết quả giữ nguyên.
 - Câu của phần tính có tên khóa và mã máy (`next_day`, `VN_AMLICH_UTC7_V1`…). Trang bỏ các mã đó bằng `dung_chung::bo_ma_may`; CLI và `/api/*` giữ nguyên.
+- Trang Về có phần "Trong trang có gì": 13 mục kèm một câu giới thiệu, bảng `CO_GI` trong `ve.rs`. Thêm trang mới thì thêm một dòng (test `du_moi_trang`).

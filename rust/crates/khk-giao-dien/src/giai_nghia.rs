@@ -670,11 +670,10 @@ pub(crate) const THU_MU: GiaiNghia = GiaiNghia {
 
 pub(crate) const VE: GiaiNghia = GiaiNghia {
     ma: "ve",
-    la_gi: "Trang này nói QMystic tính theo sách nào, đã đọc tới đâu và mở mục nào khi cần gì.",
+    la_gi: "Trang này nói QMystic tính theo sách nào, đã đọc tới đâu và có những mục nào.",
     dung: &[
-        "Muốn hiểu về mình: Lá số. Cần ngày cưới, làm nhà, khai trương: Chọn ngày. Xem âm lịch: Lịch.",
-        "Phân vân một việc: Hỏi một việc. So tuổi hai người: Hợp tuổi. Cúng giỗ: Văn khấn và Nhắc ngày.",
-        "Mua hoặc sửa nhà: Phong thủy. Muốn biết phần nào đo được: Khoa học.",
+        "Bấm một mục ở phần Trong trang có gì để mở mục đó.",
+        "Trong Thư tịch, bấm tên môn để lọc sách. Bấm tên sách để mở bản gốc.",
         "Chữ nhỏ quá thì mở nút tròn ở góc trên, chọn cỡ chữ Lớn.",
     ],
     doc: &[
