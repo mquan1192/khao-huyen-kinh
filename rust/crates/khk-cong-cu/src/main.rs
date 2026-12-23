@@ -12,6 +12,7 @@ mod so_nguon;
 mod tri_thuc;
 mod truc_tuyen;
 mod tu_dien;
+mod yaml;
 
 use std::io::Write as _;
 use std::process::ExitCode;

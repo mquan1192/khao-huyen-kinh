@@ -4,6 +4,7 @@
 //! cài đặt và popover giải nghĩa. Giọt kính nằm trong mục đang mở; chuyển trang trượt nó sang mục mới.
 
 use crate::html::{Html, ThuocTinh};
+use crate::tim_kiem::{self, Dau};
 
 /// Bảng tên tài sản: tên logic (đường dẫn trong `web/giao-dien`, ví dụ `css/nen.css`) → tên băm
 /// mà máy chủ phục vụ dưới `/a/` (ví dụ `nen.3f9c0a1b2d.css`).
@@ -600,17 +601,27 @@ fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
 
 /// Dựng cả trang của màn `man`: khung chung bọc `noi_dung` (nội dung của `<main>`).
 pub fn trang(bc: &BoiCanh<'_>, man: Man, noi_dung: impl FnOnce(&mut Html)) -> String {
-    let tieu_de = match man {
-        Man::TrangChu => "QMystic · Khảo Huyền Kinh".to_owned(),
-        m => format!("{} · QMystic", m.ten()),
-    };
-    dung_trang(bc, Some(man), &tieu_de, noi_dung)
+    trang_rieng(bc, man, &Dau::cua(man), noi_dung)
+}
+
+/// Như [`trang`], với tiêu đề, lời mô tả và địa chỉ riêng (một bài văn khấn, lịch một năm).
+pub(crate) fn trang_rieng(
+    bc: &BoiCanh<'_>,
+    man: Man,
+    dau: &Dau<'_>,
+    noi_dung: impl FnOnce(&mut Html),
+) -> String {
+    dung_trang(bc, Some(man), |h| tim_kiem::ghi(h, bc, man, dau), noi_dung)
 }
 
 /// Trang báo lỗi trong khung chung (không mục nào đang mở): trang không có (404), gửi quá nhiều yêu cầu
 /// (429)... `tieu_de` là dòng tiêu đề, `thong_bao` là lời giải thích; kèm liên kết về Trang chủ.
 pub fn trang_loi(bc: &BoiCanh<'_>, tieu_de: &str, thong_bao: &str) -> String {
-    dung_trang(bc, None, &format!("{tieu_de} · QMystic"), |h| {
+    let tieu_de_the = format!("{tieu_de} · QMystic");
+    let dau = |h: &mut Html| {
+        h.the_chu("title", &[], &tieu_de_the);
+    };
+    dung_trang(bc, None, dau, |h| {
         h.the(
             "section",
             &[
@@ -633,7 +644,7 @@ pub fn trang_loi(bc: &BoiCanh<'_>, tieu_de: &str, thong_bao: &str) -> String {
 fn dung_trang(
     bc: &BoiCanh<'_>,
     man: Option<Man>,
-    tieu_de: &str,
+    dau: impl FnOnce(&mut Html),
     noi_dung: impl FnOnce(&mut Html),
 ) -> String {
     let mut h = Html::new();
@@ -655,7 +666,7 @@ fn dung_trang(
                 &[("name", "viewport"), ("content", "width=device-width, initial-scale=1, viewport-fit=cover")],
             );
             h.the_rong("meta", &[("name", "color-scheme"), ("content", "light dark")]);
-            h.the_chu("title", &[], tieu_de);
+            dau(h);
             let logo = bc.tai_san("logo.svg");
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
             for css in ["css/nen.css", man.map_or("css/man.css", Man::css)] {

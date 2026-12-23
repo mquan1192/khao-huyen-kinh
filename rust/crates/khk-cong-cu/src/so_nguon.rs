@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, chu_cua, chu_hoac_rong, doc, doc_chu, json_thut, vat};
@@ -322,8 +322,8 @@ fn gan_da_doc(sach: &mut [Value], so_doc: &Value) -> Result<Vec<String>, Loi> {
         };
         let ghi = vat([
             ("cach", cach.into()),
-            ("chu", 0.into()),
-            ("phieu", 0.into()),
+            ("chu", 0_i64.into()),
+            ("phieu", 0_i64.into()),
             ("phan", b.o("phan").clone()),
         ]);
         dat(s, "doc", ghi);
@@ -435,7 +435,7 @@ mod tests {
 
     #[test]
     fn bat_so_nguon_sai() {
-        let sai = serde_yaml_ng::from_str(
+        let sai = crate::yaml::from_str(
             "works: [{id: a, han: 甲, vi: A, mon: nen_tang, attribution: {confidence: x}, roadmap: GD1, \
              match: [], editions: [], status: PUBLIC_TRANSCRIPTION_LOCATED}, {id: a}]",
         )
@@ -452,13 +452,10 @@ mod tests {
             assert!(loi.contains(can), "{can}: {loi}");
         }
         let sai =
-            serde_yaml_ng::from_str("works: [{han: 甲, vi: A, mon: x, soan: b, ws: \"File:a\"}]")
+            crate::yaml::from_str("works: [{han: 甲, vi: A, mon: x, soan: b, ws: \"File:a\"}]")
                 .unwrap();
-        let loi = kiem_thu_muc(
-            &sai,
-            &serde_yaml_ng::from_str("works: [{han: 甲}]").unwrap(),
-        )
-        .join("\n");
+        let loi =
+            kiem_thu_muc(&sai, &crate::yaml::from_str("works: [{han: 甲}]").unwrap()).join("\n");
         for can in ["mon lạ", "đã có trong works.yaml", "không gian chính"] {
             assert!(loi.contains(can), "{can}: {loi}");
         }

@@ -33,7 +33,7 @@ khk-cli = { path = "crates/khk-cli" }
 khk-giao-dien = { path = "crates/khk-giao-dien" }
 khk-ngon-ngu = { path = "crates/khk-ngon-ngu" }
 # Đọc YAML trong khk-cong-cu (chỉ công cụ của repo, không vào khk và khk-web); qhome-network đang dùng.
-serde_yaml_ng = "0.10.0"
+serde-saphyr = { version = "3.1.0", default-features = false, features = ["deserialize"] }
 # Máy chủ web (khk-web): cùng bản và bộ tính năng với qdash (Cargo.toml của qdash, commit 1b1e819).
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "original-uri", "query", "tokio"] }
 tokio = { version = "1.54.2", default-features = false, features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }

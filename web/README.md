@@ -47,7 +47,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không gh
 | `KHK_MAX_CONNECTIONS` | `64` | Số kết nối mở cùng lúc tối đa; quá thì đóng ngay kết nối mới. |
 | `KHK_IO_TIMEOUT_S` | `15` | Thời gian chờ đọc/ghi socket (giây), chống giữ kết nối kiểu slowloris. |
 | `KHK_HOM_NAY_FILE` | (trống) | File JSON tính sẵn của `/api/hom-nay`. Đúng canh giờ thì đọc file, sai hoặc hỏng thì tự tính. |
-| `KHK_SITE_URL` | (trống) | Địa chỉ công khai của trang, dùng cho header `Link: …; rel="canonical"`. Không đặt thì lấy `QHOME_URL_KHK`. |
+| `KHK_SITE_URL` | (trống) | Địa chỉ công khai của trang, dùng cho header `Link: …; rel="canonical"`, `robots.txt`, `sitemap.xml` và thẻ chia sẻ liên kết. Có địa chỉ và không đặt `KHK_TOKEN` thì công cụ tìm kiếm được đưa trang vào kết quả. Không đặt thì lấy `QHOME_URL_KHK`. |
 | `KHK_STATIC_DIR` | (trống) | Chỉ khi phát triển: đọc `web/static` từ thư mục này thay cho bản nhúng. |
 
 ## API
@@ -66,7 +66,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không gh
 | POST | `/api/lich-thang` | Lịch vạn niên một tháng: `{year, month}` (1901–2100). Mỗi ngày có âm lịch, can chi ngày/tháng/năm, nạp âm, tiết khí, trực, thần hoàng đạo hay hắc đạo của ngày, tuổi xung, ngày kỵ dân gian, thần sát trong ngày; kèm bảng giờ hoàng đạo theo chi ngày. Không có dữ liệu cá nhân, không chọn ngày cho việc nào. |
 | POST | `/api/bat-trach` | Bát Trạch: `{year, gender, year_ganzhi_lichun?}` (năm sinh âm lịch 1864–2100). Trả cung mệnh (phúc nguyên), Đông tứ hay Tây tứ mệnh, sao du niên của tám phương theo 陽宅十書. Không chấm nhà. |
 | POST | `/api/xuat-md` | Xuất Markdown: `{kind: "la-so" \| "mai-hoa", input: {…}, mermaid?: true}`; `input` giống dữ liệu gửi cho môn tương ứng. Trả `{filename, text}`. Không tính lại gì, máy chủ không lưu. |
-| GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ (năm đổi ở Lập Xuân), ngày âm lịch kèm tên năm âm lịch (`lunar`, năm đổi ở Tết), tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
+| GET | `/api/hom-nay` | Thiên tượng canh giờ hiện tại: tứ trụ (năm đổi ở Lập Xuân), ngày âm lịch kèm tên năm âm lịch (`lunar`, năm đổi ở Tết), tiết khí, Kỳ Môn, quẻ Mai Hoa theo giờ. Tháng nhuận không lập được quẻ (sách không nói số tháng): `mai_hoa` là `null`, lý do ở `mai_hoa_note`, các phần khác vẫn đủ. **Công khai, không cần mã** (không chứa dữ liệu riêng). |
 | GET | `/api/lich-ngay` | Lịch của hôm nay (giờ Việt Nam) cho thẻ Lịch của dashboard: âm lịch, can chi, nạp âm, trực, thần hoàng đạo hay hắc đạo, việc nên làm và kiêng, hướng Hỷ thần, Tài thần, Phúc thần, ngày mai hoàng đạo hay hắc đạo. **Công khai, không cần mã.** `Cache-Control: public` tối đa 5 phút (không quá nửa đêm), có `ETag`. |
 
 `POST /api/phong-thuy` và `POST /api/van-khan` nhận cùng JSON với `khk phong-thuy`, `khk van-khan` (`du-lieu/tri-thuc/phong_thuy/README.md`, `van_khan/README.md`).

@@ -132,9 +132,6 @@ fn py_round(x: f64, n: usize) -> f64 {
     khk_bat_tu::py_round(x, n)
 }
 
-/// Khóa giữ lời báo trong `mai_hoa` khi không lập được quẻ của canh giờ.
-const KHOA_LOI: &str = "loi";
-
 /// Phần quẻ Mai Hoa của canh giờ, rút từ kết quả của môn.
 fn tom_mai_hoa(mh: &Map<String, Value>) -> Value {
     let rel: Map<String, Value> = match mh.get("relations") {
@@ -167,18 +164,6 @@ fn tom_mai_hoa(mh: &Map<String, Value>) -> Value {
     })
 }
 
-/// Lời báo khi không lập được quẻ Mai Hoa: `/api/hom-nay` trả lỗi như trước (tháng nhuận).
-///
-/// # Errors
-///
-/// `HOM_NAY_FAILED` (500).
-pub(crate) fn can_du_mon(v: &Value) -> Result<(), ApiError> {
-    match v["mai_hoa"][KHOA_LOI].as_str() {
-        Some(loi) => Err(ApiError::new(500, "HOM_NAY_FAILED", loi)),
-        None => Ok(()),
-    }
-}
-
 /// `build(t)` của `hom_nay.py`; `t` là giờ Việt Nam, đã bỏ giây.
 ///
 /// # Errors
@@ -209,9 +194,9 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
         )?,
         "Kỳ Môn",
     )?;
-    // Tháng nhuận Mai Hoa không lập được quẻ (sách không nói số tháng): giữ các phần khác để trang
-    // chủ vẫn mở, ghi lời báo cho `/api/hom-nay`.
-    let mai_hoa = match ok_hay_loi(
+    // Tháng nhuận (sách không nói số tháng) và giờ cuối năm 2100 không lập được quẻ: bỏ riêng phần quẻ, giữ các
+    // phần khác, ghi lý do ở `mai_hoa_note` (chủ dự án chốt ngày 23/12/2026).
+    let (mai_hoa, mai_hoa_note) = match ok_hay_loi(
         run.json(
             "mai-hoa",
             &json!({"question": "Quẻ của canh giờ", "method": "time", "cast_time": stamp,
@@ -219,8 +204,8 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
         )?,
         "Mai Hoa",
     ) {
-        Ok(mh) => tom_mai_hoa(&mh),
-        Err(e) => json!({ KHOA_LOI: e.message }),
+        Ok(mh) => (tom_mai_hoa(&mh), None),
+        Err(e) => (Value::Null, Some(e.message)),
     };
     let (day, idx) = slot_of(t);
     let (start, end) = slot_window(t);
@@ -241,7 +226,7 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
             .collect(),
         _ => return Err(Loi::NoiBo("KeyError")),
     };
-    Ok(json!({
+    let mut kq = json!({
         "ok": true, "schema": SCHEMA,
         "slot": {"date": day, "index": idx, "branch": CHI[i], "branch_vi": CHI_VI[i],
                  "start": start.ngay_gio_phut(), "end": end.ngay_gio_phut()},
@@ -262,7 +247,11 @@ pub(crate) fn build(t: Moc, run: Chay) -> Result<Value, Loi> {
         "mai_hoa": mai_hoa,
         "boundaries": {"rule_type": "TRADITIONAL_RULE", "predictive_claim": false, "personal_data": false,
                        "note": "Trang chỉ lập bảng theo sách cho giờ hiện tại, không nói tốt hay xấu."},
-    }))
+    });
+    if let Some(note) = mai_hoa_note {
+        kq["mai_hoa_note"] = Value::from(note);
+    }
+    Ok(kq)
 }
 
 /// `(ngày, chỉ số)` của canh giờ trong tệp khớp `khoa` (phép so `==` của Python).

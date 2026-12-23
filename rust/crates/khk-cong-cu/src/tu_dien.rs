@@ -2,7 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, doc, json_gon, vat};
@@ -178,7 +178,7 @@ mod tests {
 
     #[test]
     fn bat_dong_sai() {
-        let d = serde_yaml_ng::from_str(
+        let d = crate::yaml::from_str(
             "muc: [{nhom: A, ten: x, loi_thuong: chắc chắn sẽ giàu, nghia: ngắn, nguon: s}, {nhom: B, ten: X}]",
         )
         .unwrap();
@@ -191,7 +191,7 @@ mod tests {
         ] {
             assert!(loi.contains(can), "{can}: {loi}");
         }
-        let d = serde_yaml_ng::from_str(
+        let d = crate::yaml::from_str(
             "{nhom: [{ten: n, chu: [[甲, giáp, a]]}], cum: [[甲乙, Giáp Ất, b]]}",
         )
         .unwrap();

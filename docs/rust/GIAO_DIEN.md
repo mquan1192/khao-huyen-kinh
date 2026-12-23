@@ -66,7 +66,18 @@ Từ 22/12/2026 (chặng R6) giao diện cũ và biến `KHK_GIAO_DIEN` đã b�
 
 `/assets/*` giữ cho dashboard qhome.cloud (phông, logo, có CORS). `KHK_BASE_PATH` (ví dụ `/khk/`) áp dụng cho mọi liên kết trong trang: liên kết trong HTML viết tương đối với tiền tố, không viết cứng `/`.
 
-### 3.4. Bảo mật
+### 3.4. Công cụ tìm kiếm
+
+Chủ dự án mở trang cho Google ngày 23/12/2026. Mã ở `khk-web/src/xu_ly/tim_kiem.rs` (trang nào được tìm thấy, `robots.txt`, `sitemap.xml`, địa chỉ chuẩn) và `khk-giao-dien/src/tim_kiem.rs` (tiêu đề, lời mô tả, Open Graph, JSON-LD).
+
+- Chỉ mở khi máy chủ biết địa chỉ công khai (`QHOME_URL_KHK` hoặc `KHK_SITE_URL`) và không đặt `KHK_TOKEN`. Bản chạy thử, bản có mã vẫn gửi `X-Robots-Tag: noindex, nofollow`.
+- Được tìm thấy: mọi trang trong `Man::TAT_CA`, từng bài văn khấn (`/van-khan?bai=…`), lịch cả năm của năm nay và năm sau. Lịch từng tháng, các năm khác, API, đoạn kết quả và trang lỗi vẫn `noindex`.
+- Mỗi trang một tiêu đề tối đa 60 chữ và một lời mô tả 60 đến 160 chữ; thêm màn mới thì thêm lời ở hàm `loi`, tiêu đề thêm bản dịch ở `du-lieu/ngon-ngu/giao-dien.tsv`.
+- Ảnh khi chia sẻ liên kết: `web/giao-dien/anh/chia-se.jpg`, 1200 × 630 px.
+- JSON-LD là khối dữ liệu `application/ld+json`, trình duyệt không chạy nên CSP giữ nguyên.
+- Tiếng Anh, tiếng Nhật chọn bằng cookie, không có địa chỉ riêng, nên công cụ tìm kiếm chỉ thấy bản tiếng Việt.
+
+### 3.5. Bảo mật
 
 - CSP như hiện tại: `script-src 'self'`, `style-src 'self'`, không mã nội tuyến, không `style=""` trong HTML (đặt biến CSS qua JS hoặc lớp). `form-action 'self'`.
 - Mọi chữ do người dùng nhập được thoát khi in ra. Có test cho thoát HTML.

@@ -154,7 +154,12 @@ fn ngay_iso(s: &str) -> Option<Ngay> {
 }
 
 /// Dữ liệu và HTML của màn Hôm nay cho canh giờ chứa `t` (giờ Việt Nam, đã bỏ giây).
-fn dung_trang_chu(may: &super::May, t: Moc, goc: &str) -> Result<String, Loi> {
+fn dung_trang_chu(
+    may: &super::May,
+    t: Moc,
+    goc: &str,
+    dia_chi: Option<&str>,
+) -> Result<String, Loi> {
     let the = may.hom_nay.lay(t, Chay)?;
     let ngay = the["slot"]["date"]
         .as_str()
@@ -169,7 +174,7 @@ fn dung_trang_chu(may: &super::May, t: Moc, goc: &str) -> Result<String, Loi> {
         .ok_or(Loi::NoiBo("KeyError"))?;
     let gio = xem_ngay::gio_trong_ngay(&chi);
     let sap_toi = khk_tri_thuc::van_khan::sap_toi(ngay, SAP_TOI_NGAY).unwrap_or_default();
-    let bc = BoiCanh::new(goc, &BangTaiSan);
+    let bc = BoiCanh::new(goc, &BangTaiSan).voi_dia_chi(dia_chi);
     Ok(trang_chu::trang(
         &bc,
         &TrangChu {
@@ -215,8 +220,13 @@ fn thanh_cau(s: &str) -> String {
 }
 
 impl YeuCau<'_> {
-    fn boi_canh(&self) -> BoiCanh<'static> {
-        BoiCanh::new(&self.cfg().base_path, &BangTaiSan)
+    fn boi_canh(&self) -> BoiCanh<'_> {
+        BoiCanh::new(&self.cfg().base_path, &BangTaiSan).voi_dia_chi(self.dia_chi_mo())
+    }
+
+    /// Địa chỉ công khai để dựng trang trên luồng khác.
+    fn dia_chi_rieng(&self) -> Option<String> {
+        self.dia_chi_mo().map(str::to_owned)
     }
 
     /// Trình duyệt xin HTML (điều hướng thường, không phải `fetch` lấy JSON).
@@ -337,6 +347,9 @@ impl YeuCau<'_> {
         if let Some(ten) = duong_dan.strip_prefix("/a/") {
             return self.tai_san(ten).ok_or_else(khong_co);
         }
+        if let Some(r) = self.tep_tim_kiem(duong_dan) {
+            return r.map(|r| (200, r));
+        }
         let Some(man) = Man::tu_duong_dan(duong_dan) else {
             // `/la-so/` → `/la-so` (308 giữ phương thức); `/` cuối của Trang chủ đã là đường dẫn chuẩn.
             if let Some(m) = duong_dan
@@ -390,7 +403,8 @@ impl YeuCau<'_> {
         let t = Moc::tu_micro(us - us.rem_euclid(60_000_000));
         let may = Arc::clone(&self.may_arc);
         let goc = self.cfg().base_path.clone();
-        chan(move || dung_trang_chu(&may, t, &goc)).await
+        let dia_chi = self.dia_chi_rieng();
+        chan(move || dung_trang_chu(&may, t, &goc, dia_chi.as_deref())).await
     }
 
     fn tai_san(&self, ten_bam: &str) -> Option<(u16, Response)> {

@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 
-use serde_yaml_ng::Value;
+use crate::yaml::Value;
 
 use crate::duong;
 use crate::gia::{Gia, Loi, chu_cua, doc};
@@ -425,7 +425,7 @@ const CACH_CHEP: &str = "Mọi câu trích chép đúng từng chữ từ bản 
 
 #[cfg(test)]
 mod tests {
-    use serde_yaml_ng::Value;
+    use crate::yaml::Value;
 
     use super::kiem;
     use crate::duong;
@@ -449,7 +449,7 @@ mod tests {
     #[test]
     fn khong_da_so_thi_phai_ghi_suy_luan() {
         let loi = loi_khi(|d| {
-            let ds = d["items"].as_sequence_mut().unwrap();
+            let ds = d.o_sua("items").ds_sua();
             let m = ds
                 .iter_mut()
                 .find(|m| m.o("id").chu() == "bt_truong_sinh_tho")
@@ -466,11 +466,9 @@ mod tests {
     fn sach_chua_dinh_vi_khong_co_phieu() {
         let loi = loi_khi(|d| {
             let v =
-                serde_yaml_ng::from_str("{source_id: ziping_zhenquan, page: x, quote: y}").unwrap();
-            d["items"][0]["readings"][0]["votes"]
-                .as_sequence_mut()
-                .unwrap()
-                .push(v);
+                crate::yaml::from_str("{source_id: ziping_zhenquan, page: x, quote: y}").unwrap();
+            let doc_dau = &mut d.o_sua("items").ds_sua()[0].o_sua("readings").ds_sua()[0];
+            doc_dau.o_sua("votes").ds_sua().push(v);
         });
         assert!(
             loi.contains("ziping_zhenquan chưa có bản công khai"),
