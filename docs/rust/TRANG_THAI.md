@@ -1,6 +1,6 @@
 # Tiến độ chuyển KHK sang Rust
 
-Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.2.0`, từ ngày 23/12/2026 (dòng R7e).
+Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.3.0`, từ ngày 24/12/2026 (dòng R7g).
 
 | Chặng | Phần | Trạng thái | Bộ ca mẫu | PR |
 |---|---|---|---|---|
@@ -37,7 +37,8 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R7c | `v2.1.2`: `v2.1.1` cộng số phiên bản ở chân trang mọi trang (#193), không đổi phép tính. Chủ dự án chốt ngày 22/12/2026; thay `v2.1.1` (đã phát hành, chưa deploy) trong hàng chờ | Xong | Số ở chân trang lấy từ tệp `VERSION` lúc build. Đã chạy trên LXC `web` ngày 23/12/2026, trước 15:57 | #194 |
 | R7d | `v2.2.0`: `v2.1.2` cộng Q Kit 4.0 và giao diện màn hình lớn (#195, #196), sửa theo audit 23/12 (#197), mở cho công cụ tìm kiếm và API hôm nay chạy được trong tháng nhuận (#198), giữ theme khi bị ép tối (#199). Chủ dự án chốt ngày 23/12/2026 | Xong | Bộ test đạt ở 49 thời điểm giả lập; gói phát hành: SHA-256 và chữ ký đạt, 36 địa chỉ trong `sitemap.xml` trả 200 | #200 |
 | R7e | Deploy gộp `v2.2.0` lên LXC `web`, nâng từ `v2.1.2` (cũng là bản quay lại) | Xong | Theo báo cáo của phiên cài ngày 23/12/2026: 17 đường dẫn trả 200, các trang hết `noindex`, đỉnh RAM 56 MB trên giới hạn 128 MB, không khởi động lại, log không có lỗi. Chưa thử: chạm điểm ở `/khuon-mat` bằng điện thoại, đổi ngôn ngữ bằng nút trên trang thật | |
-| R7f | `v2.3.0`: `v2.2.0` cộng trang Khoa học (#202), thẻ "Hướng dẫn và giải nghĩa" ở mọi trang và mọi công cụ, câu chữ tiếng Việt rà lại, bỏ mã máy lẫn trong câu, trang Về có danh sách các mục, README cập nhật. Chủ dự án chốt đưa vào hàng chờ deploy ngày 23/12/2026 | Xong | GIAO_DIEN.md § 19, § 20 | #203 |
+| R7f | `v2.3.0`: `v2.2.0` cộng trang Khoa học (#202), thẻ "Hướng dẫn và giải nghĩa" ở mọi trang và mọi công cụ, câu chữ tiếng Việt rà lại, bỏ mã máy lẫn trong câu, trang Về có danh sách các mục, README cập nhật. Chủ dự án chốt đưa vào hàng chờ deploy ngày 23/12/2026 | Xong | GIAO_DIEN.md § 19, § 20. Gói phát hành: SHA-256 và chữ ký đạt, 37 địa chỉ trong `sitemap.xml` trả 200 | #203, #204 |
+| R7g | Deploy `v2.3.0` (commit `a948805abead`) lên LXC `web`, nâng từ `v2.2.0` (cũng là bản quay lại; `v2.1.2` còn trên máy) | Xong | Theo báo cáo của phiên cài ngày 24/12/2026: 18 đường dẫn trả 200, đỉnh RAM 53 MB trên giới hạn 128 MB, không khởi động lại, log trống. `/khoa-hoc` đủ bốn tab, đổi ba ngôn ngữ đúng, chạm điểm ở `/khuon-mat` đúng trên trình duyệt giả lập cỡ điện thoại. Chưa thử: `/khuon-mat` trên điện thoại thật | |
 
 ## Số đo
 
