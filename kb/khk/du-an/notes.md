@@ -104,3 +104,4 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 - 2026-12-23 · Chủ dự án chốt: tháng nhuận (gần nhất từ 23/06/2028) `/api/hom-nay` bỏ riêng phần quẻ giờ, các phần khác vẫn trả đủ, vì 梅花易數 không nói số tháng nhuận.
 - 2026-12-23 · Chủ dự án duyệt thay `serde_yaml_ng` (kéo theo `unsafe-libyaml` đã ngừng bảo trì) bằng `serde-saphyr` trong `khk-cong-cu`. Thư viện này không vào `khk` và `khk-web`.
 - 2026-12-23 · Chủ dự án mở QMystic cho Google và dặn làm SEO, thay cách chặn công cụ tìm kiếm trước đây. Cách làm: `docs/rust/GIAO_DIEN.md` mục 3.4. Còn mở: khai báo trang ở Google Search Console sau khi deploy; tiếng Anh, tiếng Nhật chưa có địa chỉ riêng nên chưa được tìm thấy.
+- 2026-12-23 · Chủ dự án yêu cầu: tiện ích chế độ tối phải theo theme của trang, bị ép tối thì trang chuyển bằng màu tối của mình. Cách làm và tiện ích đã thử: `docs/rust/GIAO_DIEN.md` mục 3.5. Còn mở: chưa thử Samsung Internet và điện thoại thật.
