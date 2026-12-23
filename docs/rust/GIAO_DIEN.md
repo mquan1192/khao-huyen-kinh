@@ -77,7 +77,23 @@ Chủ dự án mở trang cho Google ngày 23/12/2026. Mã ở `khk-web/src/xu_l
 - JSON-LD là khối dữ liệu `application/ld+json`, trình duyệt không chạy nên CSP giữ nguyên.
 - Tiếng Anh, tiếng Nhật chọn bằng cookie, không có địa chỉ riêng, nên công cụ tìm kiếm chỉ thấy bản tiếng Việt.
 
-### 3.5. Bảo mật
+### 3.5. Khi trình duyệt hoặc tiện ích ép tối
+
+Chủ dự án yêu cầu ngày 23/12/2026: tiện ích chế độ tối phải theo theme của trang; nếu bị ép tối thì trang chuyển bằng bộ màu tối của mình. Mã ở `boot.js` (`qmMau`, `qmDatMau`), thẻ meta ở `khung.rs`, `color-scheme: only …` ở `css/nen.css`.
+
+- Dark Reader: thẻ `<meta name="darkreader-lock">` làm tiện ích tự tắt trên trang.
+- Chế độ ép tối của Chrome, Edge: `color-scheme` là `only light` hoặc `only dark` theo theme đang dùng. Người xem chọn Sáng hoặc Tối thì giữ đúng lựa chọn; chọn Tự động mà trình duyệt đang ép tối thì trang dùng màu tối.
+- Night Eye, Midnight Lizard, Dark Mode không có khóa cho trang web. Khi thấy dấu của ba tiện ích này trên `<html>`, trang chuyển sang màu tối kể cả khi đang chọn Sáng, vì tiện ích vẫn tô màu tối lên trên.
+- Tiện ích khác chưa biết dấu thì trang không nhận ra. Có thêm dấu mới thì thêm vào `tienIchEp` và `attributeFilter`.
+
+| Đã thử ngày 23/12/2026, Chromium trên Linux | Kết quả |
+|---|---|
+| Dark Reader 4.9.135 | Giữ đúng màu của trang ở Sáng, Tối, Tự động |
+| Chế độ ép tối của Chromium (`WebContentsForceDark`) | Giữ đúng Sáng, Tối; Tự động chuyển sang màu tối của trang |
+| Night Eye 6.1.1, Midnight Lizard 11.0.0, Dark Mode 0.5.9 | Không chặn được; trang chuyển sang màu tối của mình, tiện ích vẫn chỉnh thêm một ít màu |
+| Samsung Internet, Chrome trên Android, Firefox, Safari | Chưa thử |
+
+### 3.6. Bảo mật
 
 - CSP như hiện tại: `script-src 'self'`, `style-src 'self'`, không mã nội tuyến, không `style=""` trong HTML (đặt biến CSS qua JS hoặc lớp). `form-action 'self'`.
 - Mọi chữ do người dùng nhập được thoát khi in ra. Có test cho thoát HTML.

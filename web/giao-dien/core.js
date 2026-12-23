@@ -23,11 +23,11 @@
   };
 
   // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút. Tự động theo giờ mặt trời ở TP.HCM (boot.js) ----
-  const modeOf = (choice) => (choice === "auto" ? window.qmTroi().theme : choice);
+  const modeOf = window.qmMau;
   function setTheme(choice, ev) {
     const apply = () => {
       root.dataset.theme = choice;
-      root.dataset.mode = modeOf(choice);
+      window.qmDatMau(modeOf(choice));
       $$("[data-set-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === choice)));
       emit("theme", root.dataset.mode);
     };
@@ -47,6 +47,7 @@
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) theoTroi(); });
   addEventListener("pageshow", theoTroi);
+  document.addEventListener("qm-ep-mau", () => emit("theme", root.dataset.mode)); // tiện ích ép tối bật hoặc tắt
   $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); }));
   setTheme(root.dataset.theme || "auto");
 

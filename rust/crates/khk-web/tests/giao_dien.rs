@@ -803,3 +803,33 @@ async fn mo_cho_cong_cu_tim_kiem() {
         assert_eq!(get(port, "/robots.txt", &[]).await.0, 404);
     }
 }
+
+/// Trang giữ theme của mình khi có tiện ích hoặc trình duyệt ép tối: khóa Dark Reader ở mọi trang, kể cả
+/// trang lỗi; `color-scheme: only` ở CSS cho cả hai theme; `boot.js` đặt lại thẻ meta theo theme.
+#[tokio::test(flavor = "multi_thread")]
+async fn khoa_theme_truoc_tien_ich_ep_toi() {
+    let port = mo(&[]);
+    for u in [
+        "/",
+        "/la-so",
+        "/van-khan?bai=ong_tao",
+        "/khong-co-trang-nay",
+    ] {
+        let (_, _, than) = get(port, u, &[("accept", "text/html")]).await;
+        let html = String::from_utf8(than).expect("UTF-8");
+        let (khoa, luoc_do, css) = (
+            html.find("<meta name=\"darkreader-lock\">"),
+            html.find("<meta name=\"color-scheme\""),
+            html.find("rel=\"stylesheet\""),
+        );
+        assert!(khoa.is_some() && khoa < css, "{u}: thiếu khóa Dark Reader");
+        assert!(
+            luoc_do.is_some() && luoc_do < css,
+            "{u}: thiếu color-scheme"
+        );
+    }
+    let css = include_str!("../../../../web/giao-dien/css/nen.css");
+    assert!(css.contains("color-scheme:only light"));
+    assert!(css.contains("color-scheme:only dark"));
+    assert!(include_str!("../../../../web/giao-dien/boot.js").contains("\"only \" + mau"));
+}

@@ -665,7 +665,9 @@ fn dung_trang(
                 "meta",
                 &[("name", "viewport"), ("content", "width=device-width, initial-scale=1, viewport-fit=cover")],
             );
+            // Giữ màu của trang: boot.js đổi thành "only light" hoặc "only dark" (docs/rust/GIAO_DIEN.md § 3.5).
             h.the_rong("meta", &[("name", "color-scheme"), ("content", "light dark")]);
+            h.the_rong("meta", &[("name", "darkreader-lock")]);
             dau(h);
             let logo = bc.tai_san("logo.svg");
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
