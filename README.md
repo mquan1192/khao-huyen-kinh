@@ -27,6 +27,7 @@
 | 👤 **Khuôn mặt** | Chạm một vùng trên mặt để xem sách tướng xếp vùng đó vào tuổi nào, cung nào; chỉ tra vị trí, không đoán hay dở. |
 | 🔬 **Khoa học** | Đặt số đo và nghiên cứu cạnh lời sách: nắng gió thật theo hướng nhà, phiếu xem nhà, nghiên cứu nói gì về từng môn, bài thử mù lá số. Không cộng thành một điểm. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, tự điền ngày âm và can chi, tải ra .md hoặc in. |
+| ❓ **Hướng dẫn ở mọi trang** | Trang nào, công cụ nào cũng có thẻ "Hướng dẫn và giải nghĩa": đây là gì, cách dùng, đọc kết quả, từ hay gặp. |
 | 📖 **Tra nghĩa tại chỗ** | Chạm chữ có gạch chấm là ra nghĩa, chạm chữ Hán là ra âm Hán Việt. Ngày sinh chỉ nhớ trên máy người dùng. |
 
 ## 📚 Con số
@@ -66,7 +67,7 @@ flowchart LR
 | Mục | Hiện tại (ngày 22/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới | Trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
+| Đã merge, chờ đợt deploy tới (`v2.3.0`) | Thẻ "Hướng dẫn và giải nghĩa" ở mọi trang, rà câu chữ tiếng Việt; trang Khoa học (nắng gió theo hướng nhà, phiếu xem nhà, nghiên cứu, thử mù lá số) |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
