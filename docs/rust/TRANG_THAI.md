@@ -39,6 +39,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R7e | Deploy gộp `v2.2.0` lên LXC `web`, nâng từ `v2.1.2` (cũng là bản quay lại) | Xong | Theo báo cáo của phiên cài ngày 23/12/2026: 17 đường dẫn trả 200, các trang hết `noindex`, đỉnh RAM 56 MB trên giới hạn 128 MB, không khởi động lại, log không có lỗi. Chưa thử: chạm điểm ở `/khuon-mat` bằng điện thoại, đổi ngôn ngữ bằng nút trên trang thật | |
 | R7f | `v2.3.0`: `v2.2.0` cộng trang Khoa học (#202), thẻ "Hướng dẫn và giải nghĩa" ở mọi trang và mọi công cụ, câu chữ tiếng Việt rà lại, bỏ mã máy lẫn trong câu, trang Về có danh sách các mục, README cập nhật. Chủ dự án chốt đưa vào hàng chờ deploy ngày 23/12/2026 | Xong | GIAO_DIEN.md § 19, § 20. Gói phát hành: SHA-256 và chữ ký đạt, 37 địa chỉ trong `sitemap.xml` trả 200 | #203, #204 |
 | R7g | Deploy `v2.3.0` (commit `a948805abead`) lên LXC `web`, nâng từ `v2.2.0` (cũng là bản quay lại; `v2.1.2` còn trên máy) | Xong | Theo báo cáo của phiên cài ngày 24/12/2026: 18 đường dẫn trả 200, đỉnh RAM 53 MB trên giới hạn 128 MB, không khởi động lại, log trống. `/khoa-hoc` đủ bốn tab, đổi ba ngôn ngữ đúng, chạm điểm ở `/khuon-mat` đúng trên trình duyệt giả lập cỡ điện thoại. Chưa thử: `/khuon-mat` trên điện thoại thật | |
+| R7h | `v2.4.0`: `v2.3.0` cộng menu xếp lại, nút cài đặt có cụm gạt Sáng, Tối, Tự động theo giờ mặt trời, trang Khuôn mặt nhập năm sinh, kinh luân lùi ra mép, cột hướng dẫn trên màn hình rộng, giãn dòng đoạn văn (#206). Chủ dự án chốt đưa vào hàng chờ deploy ngày 24/12/2026 | Xong | GIAO_DIEN.md § 2 | #206 |
 
 ## Số đo
 
