@@ -35,6 +35,7 @@
     return { theme: "dark", until: next || new Date(now.getTime() + 60000) };
   }
 
+  sunPhase.ngay = sunDay; // giờ mọc, lặn hiện trong bảng cài đặt
   window.qmTroi = sunPhase; // core.js dùng để đổi đúng lúc mặt trời mọc, lặn
 
   var r = document.documentElement, q = new URLSearchParams(location.search), t, f;
@@ -76,6 +77,24 @@
     document.dispatchEvent(new Event("qm-ep-mau"));
   }).observe(r, { attributes: true, attributeFilter: ["nighteye", "ml-is-active", "native-dark-active"] });
   r.dataset.fs = f;
+
+  // Màn 1080p, 2K: thẻ "Hướng dẫn và giải nghĩa" mở sẵn thành cột bên phải (nen.css), trừ khi người xem đã gập lại.
+  // Mở ngay lúc trình duyệt đọc tới thẻ, trước lần vẽ đầu, để trang không giật. Lịch cần chỗ cho lưới ngày nên chờ tới 2K.
+  window.qmGnRong = function () {
+    var man = document.body ? document.body.dataset.man : "";
+    if (/^(trang-chu|tu-dien|ve|loi)$/.test(man)) return false;
+    return matchMedia(man === "lich" ? "(min-width:2200px)" : "(min-width:1600px)").matches;
+  };
+  var gn = "";
+  try { gn = localStorage.getItem("qm-gn"); } catch (e) {}
+  if (gn !== "dong" && matchMedia("(min-width:1600px)").matches) {
+    var moGn = function () {
+      if (document.body && window.qmGnRong()) document.querySelectorAll("details.gn:not([open])").forEach(function (d) { d.open = true; });
+    };
+    var xem = new MutationObserver(moGn);
+    xem.observe(r, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", function () { moGn(); xem.disconnect(); });
+  }
 
   addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[rel=prev], a[rel=next]");

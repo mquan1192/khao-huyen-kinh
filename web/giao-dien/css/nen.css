@@ -6,7 +6,7 @@
 :root{
   --sans:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --han:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif;
-  --gap:18px;--pad:18px;--le:16px;--r:24px;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);
+  --gap:18px;--pad:16px;--le:12px;--lh:1.7;--r:24px;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;color-scheme:only light;
   --nav:rgb(255 255 255/.9);--nav-line:rgb(20 20 60/.2);--nav-on:#5537d0;--nav-tx:#fff;
   /* sáng dịu (D2): nền xám tím, kính đục vừa, cực quang nhạt */
@@ -32,6 +32,9 @@
   --lg-shadow:0 1px 2px rgb(0 0 0/.4),0 28px 56px -20px rgb(0 0 0/.85);--focus:#b9a8ff;
 }
 :root[data-fs=s]{font-size:15px}:root[data-fs=m]{font-size:17px}:root[data-fs=l]{font-size:19.5px}
+
+/* --lh: giãn dòng của đoạn văn dài; tiếng Việt có dấu chồng nên rộng hơn. Bảng, nút, nhãn giữ 1.5 của body */
+:root:is([lang=en],[lang=ja]){--lh:1.65}
 
 /* --neo: chỗ dính của các bảng khi cuộn (từ 1024 px nằm dưới thanh trên) */
 :root{--neo:16px}
@@ -81,7 +84,7 @@ main .lg,.pop-set,.pop-them{--lg-tint:var(--the)}
 .top,main,.chan,.dock{position:relative;z-index:2}
 /* bảng nổi nằm ở lớp trên cùng, cố định theo khung nhìn (cuộn trang vẫn thấy) */
 #cai-dat,#them,#giai{position:fixed}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 4px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--le) 4px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1.05rem;letter-spacing:.01em}
 .nut-tron{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);box-shadow:var(--rim);cursor:pointer;transition:transform .3s var(--spring)}
 .nut-tron:active{transform:scale(.9)}.nut-tron:disabled{opacity:.3}
@@ -103,6 +106,20 @@ main{padding:10px var(--le) 28px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;border-radius:999px;background:var(--tint2);box-shadow:var(--rim)}
 .seg button{min-height:40px;padding:0 12px;border:0;border-radius:999px;background:none;cursor:pointer;color:var(--mu);font-size:.84rem;font-weight:500;transition:background-color .25s,color .25s}
 .seg button[aria-pressed=true]{background:var(--tx);color:var(--bg);font-weight:600}
+/* công tắc gạt trong bảng cài đặt: núm trượt tới nút đang chọn */
+.pop-set .seg{position:relative;isolation:isolate}
+.pop-set .seg::before{content:"";position:absolute;z-index:-1;inset:3px auto 3px 3px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--tx);opacity:0;transition:transform .35s var(--ease)}
+.pop-set .seg:has([aria-pressed=true])::before{opacity:1}
+.pop-set .seg:has(:nth-child(2)[aria-pressed=true])::before{transform:translateX(calc(100% + 2px))}
+.pop-set .seg:has(:nth-child(3)[aria-pressed=true])::before{transform:translateX(calc(200% + 4px))}
+.pop-set .seg button{padding:0 4px;white-space:nowrap}
+.pop-set .seg button[aria-pressed=true]{background:none}
+.pop-set .seg-mau,.pop-set .seg-mau::before{border-radius:20px}
+.seg-mau button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;font-size:.8rem}
+.seg-mau .ic{width:22px;height:22px}
+.set-troi{display:flex;align-items:center;gap:12px;margin:8px 4px 0;font-size:.8rem;color:var(--mu)}
+.set-gio{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.set-gio .ic{width:16px;height:16px}
 .seg .fs-s{font-size:.74rem}.seg .fs-l{font-size:.98rem}
 .pop-set{width:min(320px,calc(100vw - 32px));border-radius:26px;padding:4px 14px 16px;margin:0;inset:auto 16px auto auto;top:62px}
 .sub{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--tint2);box-shadow:var(--rim);align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -138,7 +155,7 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 
 /* màn chờ, kết quả của biểu mẫu, lỗi */
 .tieu h1{font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
-.tieu p{font-size:.9rem;margin-top:2px}
+.tieu p{font-size:.9rem;margin-top:2px;line-height:var(--lh);max-width:90ch}
 .ket-qua:empty{display:none}
 .loi{border-radius:20px;padding:14px 16px;background:color-mix(in srgb,var(--rose) 12%,var(--tint));box-shadow:var(--rim)}
 .loi p{font-weight:500}
@@ -148,7 +165,7 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 .giai .p-x{display:block;margin-top:6px;font-size:.82rem;color:var(--mu)}
 
 @media (min-width:720px){
-  :root{--le:28px}
+  :root{--le:28px;--pad:18px}
   main{padding-top:16px}
   .dock{width:min(440px,calc(100vw - 48px))}
 }
@@ -172,7 +189,7 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
   .nt{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:.9rem;font-weight:500;color:var(--tx);cursor:pointer;white-space:nowrap;transition:color .25s}
   .nt:hover{background:color-mix(in srgb,var(--tx) 10%,transparent)}
   .nt[aria-current],.nt.is-on{color:var(--nav-tx);font-weight:600}
-  .nt.nt-r1,.nt.nt-r2{display:none}
+  .nt.nt-r1{display:none}
   .top .nut-tron{background:var(--nav);box-shadow:inset 0 0 0 1px var(--nav-line)}
   .nt .ic{width:16px;height:16px}
   /* bảng nổi canh theo mép phải của khung, dưới nút đã mở nó */
@@ -181,18 +198,14 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
   .giai{width:340px}
 }
 @media (min-width:1024px) and (max-width:1199px){.nt{padding:0 10px;font-size:.84rem}.brand span{display:none}}
-/* màn rộng: thanh trên hiện thêm mục (r1, r2), mục nào đã hiện thì rời bảng Thêm; 2K tăng cỡ chữ gốc */
-@media (min-width:1536px){
+/* màn rộng: thanh trên hiện thêm mục (r1), mục nào đã hiện thì rời bảng Thêm; 2K tăng cỡ chữ gốc */
+@media (min-width:1280px) and (max-width:1439px){.nt{padding:0 9px;font-size:.84rem}}
+@media (min-width:1440px) and (max-width:1599px){:root[data-fs=l] .nt{padding:0 10px;font-size:.84rem}}
+@media (min-width:1280px){
   .nt.nt-r1{display:inline-flex}
   .them-l .o-r1{display:none}
   .nt-them.is-r1{color:var(--tx);font-weight:500}.nt-them.is-r1 .giot-tren{display:none}
 }
-@media (min-width:1800px){
-  .nt.nt-r2{display:inline-flex}
-  .them-l .o-r2{display:none}
-  .nt-them.is-r2{color:var(--tx);font-weight:500}.nt-them.is-r2 .giot-tren{display:none}
-}
-@media (min-width:1536px) and (max-width:2199px){:root[data-fs=l] .nt{padding:0 9px;font-size:.84rem}}
 @media (min-width:2200px){
   :root{--gap:28px;--pad:26px;--neo:94px}
   :root[data-fs=s]{font-size:16.5px}:root[data-fs=m]{font-size:18.5px}:root[data-fs=l]{font-size:21px}
@@ -206,7 +219,7 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 .gn[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .gn summary:focus-visible{outline:2.5px solid var(--focus);outline-offset:-2px;border-radius:14px}
 .gn-q{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:.8rem;color:var(--vi);box-shadow:inset 0 0 0 1.5px currentColor}
-.gn-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 36px;padding:6px var(--pad) 20px;font-size:.92rem;line-height:1.6}
+.gn-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 36px;padding:6px var(--pad) 20px;font-size:.92rem;line-height:var(--lh)}
 .gn-luoi h2{margin:0 0 6px;font-size:.86rem;font-weight:600;color:var(--mu);letter-spacing:0}
 .gn-luoi :is(p,ol,ul,dl,dd){margin:0}
 .gn-luoi :is(ol,ul){padding-left:1.25em;display:grid;gap:6px}
@@ -217,6 +230,18 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 .gn-hoi>summary::before{content:"+";color:var(--vi)}
 .gn-hoi[open]>summary::before{content:"–"}
 .gn-hoi>p{padding-bottom:8px}
+/* 1080p, 2K: thẻ hướng dẫn đang mở thành cột riêng bên phải, nội dung giữ bề rộng dễ đọc thay vì giãn thẻ.
+   Hàng cuối 1fr nhận phần cao thừa của cột hướng dẫn, nên các thẻ bên trái không bị giãn. */
+@media (min-width:1600px){
+  :root{--gn-w:360px}
+  body:not([data-man=trang-chu],[data-man=tu-dien],[data-man=ve]) :is(.scr,.pt-form,.kh-phan):has(>.gn[open]){display:grid;grid-template-columns:minmax(0,1fr) var(--gn-w);grid-template-rows:repeat(14,auto) 1fr;gap:0 var(--gap)}
+  body:not([data-man=trang-chu],[data-man=tu-dien],[data-man=ve]) :is(.scr,.pt-form,.kh-phan):has(>.gn[open])>*{grid-column:1;min-width:0;margin-bottom:var(--gap)}
+  body:not([data-man=trang-chu],[data-man=tu-dien],[data-man=ve]) :is(.scr,.pt-form,.kh-phan)>.gn[open]{grid-column:2;grid-row:1/-1;align-self:start;margin:0;position:sticky;top:var(--neo);max-height:calc(100vh - var(--neo) - 20px);overflow-y:auto;scrollbar-width:thin}
+  :is(.tieu,.pt-mode)~.gn[open]{grid-row-start:2!important}
+  :has(>.gn[open])>.sub{justify-self:start}
+}
+@media (min-width:1800px){:root{--gn-w:400px}}
+@media (min-width:2200px){:root{--gn-w:500px}}
 /* chuyển trang có hướng (boot.js đặt data-vt, data-dir lúc rời trang và lúc mở trang mới): sang mục bên phải
    thì giọt kính và nội dung cùng trượt sang phải, sang trái thì ngược lại; cùng thời lượng, cùng đường cong.
    Đổi giao diện: vòng tròn lan từ chỗ chạm. Giảm chuyển động: đổi ngay. */
@@ -248,10 +273,10 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 :root:not([data-mode=dark]) .cuc-quang i{opacity:.42}
 @media (forced-colors:active){#troi,.cuc-quang{display:none}.seg button[aria-pressed=true],.chip[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media (prefers-contrast:more){:root{--mu:var(--tx)}.term{text-decoration-style:solid}}
-/* Kinh luân nét vàng mờ (kinh-luan.js), chỉ ở Trang chủ: sát hai mép màn, nằm trọn trong lề --le, sau nội dung, không nhận chạm.
-   Lề hẹp hơn trụ thì trụ khuất một phần ngoài mép. */
-:root{--kl-w:clamp(116px,calc(var(--le) - 14px),182px);--kl-mo:.32;--kl-x:min(0px,calc(var(--le) - 14px - var(--kl-w)))}
+/* Kinh luân nét vàng mờ (kinh-luan.js), chỉ ở Trang chủ: sau nội dung, không nhận chạm. Mỗi trụ khuất một phần ba
+   ngoài mép màn, chỉ thấy hai phần ba (anh Quân, 24/12/2026). */
+:root{--kl-w:clamp(116px,calc(var(--le) - 14px),182px);--kl-mo:.2;--kl-x:calc(var(--kl-w)/-3)}
 .kinh-luan{position:fixed;top:0;height:100%;width:var(--kl-w);z-index:0;pointer-events:none;color:var(--gold);opacity:var(--kl-mo);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
 .kl-t{left:var(--kl-x)}.kl-p{right:var(--kl-x)}
-@media (max-width:1023px){:root{--kl-w:116px;--kl-x:-76px;--kl-mo:.2}.kl-t{display:none}}
+@media (max-width:1023px){:root{--kl-w:116px;--kl-x:-76px;--kl-mo:.14}.kl-t{display:none}}
 @media (forced-colors:active),(prefers-contrast:more),print{.kinh-luan{display:none}}

@@ -172,6 +172,13 @@ const O_TRANG_CHU: [O; 6] = [
         am: "Mệnh",
     },
     O {
+        man: Man::Lich,
+        mo_ta: "Âm lịch, can chi, giờ hoàng đạo từng ngày",
+        hinh: include_str!("hinh/lich.svg"),
+        han: "曆",
+        am: "Lịch",
+    },
+    O {
         man: Man::ChonNgay,
         mo_ta: "Ngày hợp cho cưới hỏi, làm nhà, khai trương…",
         hinh: include_str!("hinh/chon-ngay.svg"),
@@ -179,11 +186,11 @@ const O_TRANG_CHU: [O; 6] = [
         am: "Trạch",
     },
     O {
-        man: Man::Lich,
-        mo_ta: "Âm lịch, can chi, giờ hoàng đạo từng ngày",
-        hinh: include_str!("hinh/lich.svg"),
-        han: "曆",
-        am: "Lịch",
+        man: Man::PhongThuy,
+        mo_ta: "Tọa hướng, vận năm, hướng theo tuổi, thế đất",
+        hinh: include_str!("hinh/phong-thuy.svg"),
+        han: "羅",
+        am: "La",
     },
     O {
         man: Man::Hoi,
@@ -198,13 +205,6 @@ const O_TRANG_CHU: [O; 6] = [
         hinh: include_str!("hinh/van-khan.svg"),
         han: "祝",
         am: "Chúc",
-    },
-    O {
-        man: Man::PhongThuy,
-        mo_ta: "Tọa hướng, vận năm, hướng theo tuổi, thế đất",
-        hinh: include_str!("hinh/phong-thuy.svg"),
-        han: "羅",
-        am: "La",
     },
 ];
 

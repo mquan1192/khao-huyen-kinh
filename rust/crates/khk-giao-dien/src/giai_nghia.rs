@@ -561,10 +561,11 @@ pub(crate) const DIEM_LA: GiaiNghia = GiaiNghia {
 
 pub(crate) const KHUON_MAT: GiaiNghia = GiaiNghia {
     ma: "khuon-mat",
-    la_gi: "Sách tướng chia khuôn mặt thành nhiều vùng, mỗi vùng ứng với một tuổi hoặc một mặt của đời sống. Trang chỉ vẽ bản đồ các vùng đó.",
+    la_gi: "Sách tướng chia khuôn mặt thành nhiều vùng, mỗi vùng ứng với một tuổi hoặc một mặt của đời sống. Trang này là bản đồ để tra: đọc sách tướng gặp tên một vùng thì biết nó ở đâu, hoặc xem năm nay sách nhìn vào chỗ nào trên mặt.",
     dung: &[
-        "Chọn xem theo Tuổi hoặc 12 cung, và chọn Nam hoặc Nữ.",
+        "Nhập năm sinh âm lịch để thấy vùng của năm nay. Sinh trước Tết thì lùi một năm.",
         "Kéo thanh tuổi, hoặc chạm một điểm trên mặt.",
+        "Chọn xem theo Tuổi hoặc 12 cung, và chọn Nam hoặc Nữ.",
     ],
     doc: &[
         "Vùng sáng lên là chỗ sách gán cho tuổi mụ đang chọn.",

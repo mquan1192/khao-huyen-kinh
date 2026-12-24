@@ -46,7 +46,7 @@
 .ht-ng dl{margin:12px 0 0;display:grid;gap:2px}
 .ht-ng dt{font-size:.8rem;color:var(--mu)}
 .ht-ng dd{margin:0 0 8px;font-size:.95rem}
-.ht-tom{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--edge);line-height:1.6}
+.ht-tom{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--edge);line-height:var(--lh)}
 .ht-dong{display:grid;gap:8px;line-height:1.6}
 .ht-dong header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ht-dong h3{margin:0;font-size:.95rem;font-weight:500;color:var(--mu)}
@@ -61,9 +61,9 @@
 [data-muc=ky] .ht-nhan::before{border-radius:0;transform:rotate(45deg)}
 .ht-sach summary{color:var(--mu);font-size:.9rem}
 .ht-sach blockquote{margin:0 0 16px;display:grid;gap:4px;justify-items:start}
-.ht-sach .ht-cau{font-size:1.05rem;line-height:1.7;text-align:left;white-space:normal}
+.ht-sach .ht-cau{font-size:1.05rem;line-height:var(--lh);text-align:left;white-space:normal}
 .ht-sach cite{font-style:normal;font-size:.82rem;color:var(--mu)}
-.ht-ghi{margin:0;padding:0 6px 0 22px;display:grid;gap:6px;font-size:.86rem;line-height:1.55}
+.ht-ghi{margin:0;padding:0 6px 0 22px;display:grid;gap:6px;font-size:.86rem;line-height:var(--lh)}
 .hn-tiep{display:flex;flex-wrap:wrap;gap:10px}
 
 /* ---- nhắc ngày ---- */
@@ -93,7 +93,7 @@
 .nn-con summary{color:var(--mu)}
 .nn-cach dl{margin:0;display:grid;gap:2px}
 .nn-cach dt{font-weight:600;font-size:.92rem}
-.nn-cach dd{margin:0 0 12px;font-size:.9rem;line-height:1.55;color:var(--mu)}
+.nn-cach dd{margin:0 0 12px;font-size:.9rem;line-height:var(--lh);color:var(--mu)}
 
 @media (min-width:1024px){
   .hn-wrap{grid-template-columns:minmax(360px,5fr) minmax(0,7fr);align-items:start}

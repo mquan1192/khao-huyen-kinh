@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 .ve{gap:var(--gap)}
 .ve .tieu{max-width:44rem}
-.ve-gt{margin-top:6px;font-size:.95rem;line-height:1.6}
+.ve-gt{margin-top:6px;font-size:.95rem;line-height:var(--lh)}
 .ve-so{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .ve-stat{display:grid;gap:3px;text-align:center;padding:18px 12px}
 .ve-stat b{font-size:1.9rem;font-weight:300;letter-spacing:-.02em;line-height:1.1;color:var(--gold)}

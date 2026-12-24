@@ -60,3 +60,6 @@ ${nh} / ${tongHan} chữ Hán`	${nh} / ${tongHan} characters`	漢字 ${nh} / ${t
 "Đã chép kết quả."	"Result copied."	"結果をコピーしました。"
 "Máy không cho chép."	"This device does not allow copying."	"この端末ではコピーできません。"
 `${lan.length} lần, trúng ${d}/${n} câu. Đoán mò trung bình trúng ${String(+(n / 5).toFixed(1)).replace(".", ",")} câu.`	`${lan.length} attempts, ${d} of ${n} right. Guessing would get ${+(n / 5).toFixed(1)} on average.`	`${lan.length}回、${n}問中${d}問正解。当てずっぽうなら平均${+(n / 5).toFixed(1)}問です。`
+"Vùng của năm nay"	"This year's area"	"今年の部位"
+"Ví dụ"	"Example"	"例"
+`Nhập năm từ ${sinh.dataset.tu} đến ${sinh.dataset.nay}.`	`Enter a year from ${sinh.dataset.tu} to ${sinh.dataset.nay}.`	`${sinh.dataset.tu}年から${sinh.dataset.nay}年までを入力してください。`

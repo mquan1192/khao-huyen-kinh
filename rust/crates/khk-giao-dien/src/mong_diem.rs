@@ -113,110 +113,114 @@ fn nut_gui(h: &mut Html, ten: &str, gia_tri: &str, than: impl FnOnce(&mut Html))
 
 fn bang_mong(h: &mut Html, bc: &BoiCanh<'_>, muc: &[MucMong<'_>]) {
     h.the(
-        "section",
-        &[
-            ("class", "wg hq-bang"),
-            ("data-bang", "giai-mong"),
-            ("aria-label", "Giải mộng"),
-        ],
+        "div",
+        &[("class", "hq-cot"), ("data-bang", "giai-mong")],
         |h| {
             giai_nghia::the(h, &giai_nghia::GIAI_MONG);
-            mo_bieu_mau(h, bc, "giai-mong", |h| {
-                h.the("label", &[("class", "bm-o")], |h| {
-                    h.the_chu("span", &[("class", "bm-nhan")], "Mơ thấy gì");
-                    h.the_rong(
-                        "input",
-                        &[
-                            ("type", "search"),
-                            ("name", "tu"),
-                            ("maxlength", "60"),
-                            ("placeholder", "rắn, răng, nước"),
-                            ("required", "required"),
-                            ("enterkeyhint", "search"),
-                        ],
-                    );
-                });
-                h.the("div", &[("class", "bm-nut")], |h| {
-                    h.the_chu("button", &[("type", "submit"), ("class", "nut")], "Tìm");
-                });
-            });
-            // Nút chọn nhanh ở biểu mẫu riêng để ô tìm trống không chặn việc gửi.
-            mo_bieu_mau(h, bc, "giai-mong", |h| {
-                h.the(
-                    "div",
-                    &[
-                        ("class", "md-hang"),
-                        ("role", "group"),
-                        ("aria-label", "Thứ hay gặp"),
-                    ],
-                    |h| {
-                        for t in HAY_GAP {
-                            nut_gui(h, "tu", t, |h| {
-                                h.chu(t);
-                            });
-                        }
-                    },
-                );
-                h.the("details", &[("class", "bm-nc")], |h| {
-                    h.the_chu("summary", &[], "Xem theo mục của sách");
-                    h.the("div", &[("class", "md-muc")], |h| {
-                        for m in muc {
-                            nut_gui(h, "muc", &m.stt.to_string(), |h| {
-                                h.the_chu("span", &[], m.ten);
-                                h.the_chu("small", &[("class", "mu")], &m.so.to_string());
-                            });
-                        }
+            h.the(
+                "section",
+                &[("class", "wg hq-bang"), ("aria-label", "Giải mộng")],
+                |h| {
+                    mo_bieu_mau(h, bc, "giai-mong", |h| {
+                        h.the("label", &[("class", "bm-o")], |h| {
+                            h.the_chu("span", &[("class", "bm-nhan")], "Mơ thấy gì");
+                            h.the_rong(
+                                "input",
+                                &[
+                                    ("type", "search"),
+                                    ("name", "tu"),
+                                    ("maxlength", "60"),
+                                    ("placeholder", "rắn, răng, nước"),
+                                    ("required", "required"),
+                                    ("enterkeyhint", "search"),
+                                ],
+                            );
+                        });
+                        h.the("div", &[("class", "bm-nut")], |h| {
+                            h.the_chu("button", &[("type", "submit"), ("class", "nut")], "Tìm");
+                        });
                     });
-                });
-            });
+                    // Nút chọn nhanh ở biểu mẫu riêng để ô tìm trống không chặn việc gửi.
+                    mo_bieu_mau(h, bc, "giai-mong", |h| {
+                        h.the(
+                            "div",
+                            &[
+                                ("class", "md-hang"),
+                                ("role", "group"),
+                                ("aria-label", "Thứ hay gặp"),
+                            ],
+                            |h| {
+                                for t in HAY_GAP {
+                                    nut_gui(h, "tu", t, |h| {
+                                        h.chu(t);
+                                    });
+                                }
+                            },
+                        );
+                        h.the("details", &[("class", "bm-nc")], |h| {
+                            h.the_chu("summary", &[], "Xem theo mục của sách");
+                            h.the("div", &[("class", "md-muc")], |h| {
+                                for m in muc {
+                                    nut_gui(h, "muc", &m.stt.to_string(), |h| {
+                                        h.the_chu("span", &[], m.ten);
+                                        h.the_chu("small", &[("class", "mu")], &m.so.to_string());
+                                    });
+                                }
+                            });
+                        });
+                    });
+                },
+            );
         },
     );
 }
 
 fn bang_diem(h: &mut Html, bc: &BoiCanh<'_>, loai: &[Value]) {
     h.the(
-        "section",
-        &[
-            ("class", "wg hq-bang"),
-            ("data-bang", "diem-la"),
-            ("aria-label", "Điềm lạ"),
-        ],
+        "div",
+        &[("class", "hq-cot"), ("data-bang", "diem-la")],
         |h| {
             giai_nghia::the(h, &giai_nghia::DIEM_LA);
-            mo_bieu_mau(h, bc, "diem-la", |h| {
-                h.the("label", &[("class", "bm-o")], |h| {
-                    h.the_chu("span", &[("class", "bm-nhan")], "Xảy ra lúc nào");
-                    h.the(
-                        "select",
-                        &[("name", "gio"), ("data-mac-dinh", "canh")],
-                        |h| {
-                            for (i, (_, vi, khung)) in GIO.iter().enumerate() {
-                                h.the_chu(
-                                    "option",
-                                    &[("value", &i.to_string())],
-                                    &format!("Giờ {vi} ({khung})"),
-                                );
-                            }
-                        },
-                    );
-                });
-                h.the_chu("p", &[("class", "bm-nhan")], "Bấm vào điều vừa gặp");
-                h.the(
-                    "div",
-                    &[
-                        ("class", "md-hang"),
-                        ("role", "group"),
-                        ("aria-label", "Điều vừa gặp"),
-                    ],
-                    |h| {
-                        for l in loai {
-                            nut_gui(h, "loai", s(l, "id"), |h| {
-                                h.chu(s(l, "vi"));
-                            });
-                        }
-                    },
-                );
-            });
+            h.the(
+                "section",
+                &[("class", "wg hq-bang"), ("aria-label", "Điềm lạ")],
+                |h| {
+                    mo_bieu_mau(h, bc, "diem-la", |h| {
+                        h.the("label", &[("class", "bm-o")], |h| {
+                            h.the_chu("span", &[("class", "bm-nhan")], "Xảy ra lúc nào");
+                            h.the(
+                                "select",
+                                &[("name", "gio"), ("data-mac-dinh", "canh")],
+                                |h| {
+                                    for (i, (_, vi, khung)) in GIO.iter().enumerate() {
+                                        h.the_chu(
+                                            "option",
+                                            &[("value", &i.to_string())],
+                                            &format!("Giờ {vi} ({khung})"),
+                                        );
+                                    }
+                                },
+                            );
+                        });
+                        h.the_chu("p", &[("class", "bm-nhan")], "Bấm vào điều vừa gặp");
+                        h.the(
+                            "div",
+                            &[
+                                ("class", "md-hang"),
+                                ("role", "group"),
+                                ("aria-label", "Điều vừa gặp"),
+                            ],
+                            |h| {
+                                for l in loai {
+                                    nut_gui(h, "loai", s(l, "id"), |h| {
+                                        h.chu(s(l, "vi"));
+                                    });
+                                }
+                            },
+                        );
+                    });
+                },
+            );
         },
     );
 }

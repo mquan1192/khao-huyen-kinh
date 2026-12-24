@@ -216,26 +216,24 @@ fn bang_cu(h: &mut Html, bc: &BoiCanh<'_>, d: &DauVao<'_>, c: &Cu) {
     };
     let dich = format!("#kq-{}", c.ma);
     let vi_du = mon.and_then(|m| m.get("vi_du"));
-    h.the(
-        "section",
-        &[
-            ("class", "wg hq-bang"),
-            ("data-bang", c.ma),
-            ("aria-label", c.tab),
-        ],
-        |h| {
-            h.the_chu("h2", &[("class", "cc-ten")], &ten);
-            h.the_chu("p", &[("class", "mu hq-dan")], &mo_ta);
-            giai_nghia::the(h, c.huong);
-            match c.ma {
-                "luc-hao" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_LUC_HAO, vi_du, nut_dong_xu),
-                "mai-hoa" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_MAI_HOA, vi_du, |_| {}),
-                "tam-thuc" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_TAM_THUC, vi_du, |_| {}),
-                "lich" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_LICH, vi_du, |_| {}),
-                _ => bang_the_co_thu(h, bc, d.khoa_the),
-            }
-        },
-    );
+    h.the("div", &[("class", "hq-cot"), ("data-bang", c.ma)], |h| {
+        giai_nghia::the(h, c.huong);
+        h.the(
+            "section",
+            &[("class", "wg hq-bang"), ("aria-label", c.tab)],
+            |h| {
+                h.the_chu("h2", &[("class", "cc-ten")], &ten);
+                h.the_chu("p", &[("class", "mu hq-dan")], &mo_ta);
+                match c.ma {
+                    "luc-hao" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_LUC_HAO, vi_du, nut_dong_xu),
+                    "mai-hoa" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_MAI_HOA, vi_du, |_| {}),
+                    "tam-thuc" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_TAM_THUC, vi_du, |_| {}),
+                    "lich" => bieu_mau(h, bc, c.ma, &dich, &TRUONG_LICH, vi_du, |_| {}),
+                    _ => bang_the_co_thu(h, bc, d.khoa_the),
+                }
+            },
+        );
+    });
 }
 
 /// Các môn đã có trang riêng.

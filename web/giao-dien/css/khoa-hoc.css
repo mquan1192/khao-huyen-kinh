@@ -9,16 +9,16 @@
 .kh[data-js] :is(.sub,button).can-js{display:flex}
 .kh p,.kh figure,.kh h3,.kh ul,.kh ol,.kh blockquote{margin:0}
 .kh h3{font-size:1.1rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
-.kh h2{margin:0;font-size:1.25rem;color:var(--tx);letter-spacing:-.01em}
-.kh ul{list-style:none}.kh ul:not(.wg){padding:0}
+.kh h2:not(.gn h2){margin:0;font-size:1.25rem;color:var(--tx);letter-spacing:-.01em}
+.kh ul:not(.gn ul){list-style:none}.kh ul:not(.wg,.gn ul){padding:0}
 .kh a{color:var(--vi);text-underline-offset:3px}
 .kh a:hover{text-decoration:underline}
 .kh-nho{font-size:.84rem;line-height:1.5}
 .kh-ng{font-size:.84rem;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--vi) 45%,transparent)}
 .kh-phan{display:grid;gap:var(--gap);min-width:0}
-.kh summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.9rem;font-weight:500;color:var(--mu)}
-.kh summary::before{content:"";width:7px;height:7px;margin:0 10px 0 2px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .2s}
-.kh details[open]>summary::before{transform:rotate(45deg)}
+.kh summary:not(.gn summary){cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.9rem;font-weight:500;color:var(--mu)}
+.kh summary:not(.gn summary)::before{content:"";width:7px;height:7px;margin:0 10px 0 2px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .2s}
+.kh details:not(.gn,.gn details)[open]>summary::before{transform:rotate(45deg)}
 .kh :is(input,summary,a,button,select):focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .kh .nut{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font-weight:600;cursor:pointer;justify-content:center;align-items:center}
 .kh .nut.phu{background:var(--tint2);color:var(--tx);box-shadow:var(--rim);font-weight:500}
@@ -100,7 +100,7 @@
 .kh-cot .dinh{fill:var(--tx);font-weight:600;font-size:12px}
 .kh-cot .truc{fill:none;stroke:color-mix(in srgb,var(--mu) 50%,transparent);stroke-width:1}
 .kh-ba{display:grid;gap:12px}
-.kh-ba p{display:grid;align-content:start;gap:2px;padding:12px 14px;border-radius:16px;background:var(--tint2);line-height:1.55}
+.kh-ba p{display:grid;align-content:start;gap:2px;padding:12px 14px;border-radius:16px;background:var(--tint2);line-height:var(--lh)}
 .kh-ba b{font-size:.82rem;font-weight:600;color:var(--mu)}
 .kh-tip{position:absolute;z-index:5;left:0;top:0;padding:6px 11px;border-radius:12px;background:var(--tx);color:var(--bg);font-size:.84rem;line-height:1.4;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 .kh-tip b{display:block;font-weight:600}
@@ -158,13 +158,13 @@
 .kh-ds>li{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--edge)}
 .kh-ds>li:first-child{padding-top:0}.kh-ds>li:last-child{padding-bottom:0;border:0}
 .kh-m-d{display:grid;gap:3px}
-.kh-m-d p{color:var(--mu);line-height:1.5}
+.kh-m-d p{color:var(--mu);line-height:var(--lh)}
 .kh-ds .kh-chon{justify-self:start}
 .kh:not([data-js]) .kh-ds .kh-chon{display:none}
 .kh-ds label:has([value="0"]:checked){background:var(--teal)}
 .kh-ds label:has([value="1"]:checked){background:var(--gold)}
 .kh-ds label:has([value="2"]:checked){background:var(--rose)}
-.kh-ds details{font-size:.92rem;line-height:1.55}
+.kh-ds details{font-size:.92rem;line-height:var(--lh)}
 .kh-ds details p{margin-bottom:8px}
 .kh-ds summary{min-height:36px;font-size:.86rem}
 .kh-hop{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--tint2);box-shadow:var(--rim);font-size:.82rem}
@@ -179,7 +179,7 @@
 [data-kq=co_co_so]{--tt:var(--teal)}[data-kq=mot_phan]{--tt:var(--gold)}[data-kq=khong_ung_ho]{--tt:var(--rose)}
 [data-kq] i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--tt);font:600 .82rem var(--sans)}
 .kh-hinh,.kh-mons{display:grid;gap:var(--gap)}
-.kh-h{display:grid;gap:12px;align-content:start;line-height:1.55}
+.kh-h{display:grid;gap:12px;align-content:start;line-height:var(--lh)}
 .kh-h>*{min-width:0}
 .kh blockquote{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:var(--tint2);font-size:1.02rem}
 .kh-ben{position:relative;height:52px;margin:0 6px;visibility:hidden}
@@ -202,7 +202,7 @@
 .kh-khoang circle{fill:var(--rose);stroke:var(--bg);stroke-width:2}
 .kh-cay{display:block;width:100%;height:auto}
 .kh-cay path{fill:none;stroke:var(--teal);stroke-width:1.3;stroke-linecap:round}
-.kh-mon{display:grid;gap:8px;align-content:start;line-height:1.55}
+.kh-mon{display:grid;gap:8px;align-content:start;line-height:var(--lh)}
 .kh-mon h3 a{color:var(--tx)}
 .kh-tt{display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:500}
 .kh-ngs{display:flex;flex-wrap:wrap;gap:4px 14px}

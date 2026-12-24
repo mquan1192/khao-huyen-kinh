@@ -54,6 +54,8 @@ pub struct DauVao<'a> {
     pub vung: &'a [Value],
     /// Mười hai cung (khóa `cung`).
     pub cung: &'a [Value],
+    /// Năm âm lịch hiện tại, để đổi năm sinh ra tuổi mụ.
+    pub nam: i32,
 }
 
 fn so(v: &Value, khoa: &str) -> i64 {
@@ -255,11 +257,33 @@ fn dong_cung(h: &mut Html, c: &Value, vung: &[Value]) {
     });
 }
 
+/// Ô năm sinh: `khuon-mat.js` đổi ra tuổi mụ của năm nay rồi chọn vùng. Không gửi đi.
+fn o_nam_sinh(h: &mut Html, nam: i32) {
+    let (tu, den) = ((nam - 98).to_string(), nam.to_string());
+    h.the("div", &[("class", "km-sinh can-js")], |h| {
+        h.the_chu("label", &[("for", "km-sinh")], "Năm sinh âm lịch");
+        h.the_rong(
+            "input",
+            &[
+                ("type", "text"),
+                ("inputmode", "numeric"),
+                ("id", "km-sinh"),
+                ("maxlength", "4"),
+                ("placeholder", "1990"),
+                ("data-tu", &tu),
+                ("data-nay", &den),
+                ("autocomplete", "off"),
+                ("aria-describedby", "km-the"),
+            ],
+        );
+    });
+}
+
 fn thanh_tuoi(h: &mut Html) {
     h.the("div", &[("class", "km-tuoi can-js")], |h| {
         h.the("label", &[("for", "km-tuoi")], |h| {
             h.chu("Tuổi mụ ");
-            h.the_chu("output", &[("for", "km-tuoi")], "30");
+            h.the_chu("output", &[("for", "km-tuoi")], "28");
         });
         let nut = |h: &mut Html, buoc: &str, nhan: &str, chu: &str| {
             h.the_chu(
@@ -281,7 +305,7 @@ fn thanh_tuoi(h: &mut Html) {
                 ("id", "km-tuoi"),
                 ("min", "1"),
                 ("max", "99"),
-                ("value", "30"),
+                ("value", "28"),
                 ("autocomplete", "off"),
             ],
         );
@@ -305,7 +329,8 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>) -> String {
                     h.the_chu(
                         "p",
                         &[("class", "mu")],
-                        "Chạm một vùng để xem sách tướng xếp vùng đó vào tuổi nào, cung nào.",
+                        "Sách tướng xưa xem mỗi tuổi ở một vùng trên mặt, như 28 tuổi xem chỗ giữa hai lông mày. \
+                         Nhập năm sinh để biết năm nay là vùng nào. Trang chỉ cho biết vị trí, không đoán hay dở.",
                     );
                 });
                 giai_nghia::the(h, &giai_nghia::KHUON_MAT);
@@ -318,6 +343,7 @@ pub fn trang(bc: &BoiCanh<'_>, vao: &DauVao<'_>) -> String {
                             &[("tuoi", "Tuổi"), ("cung", "12 cung")],
                         );
                         o_chon(h, "gioi", "Xem cho", &[("nam", "Nam"), ("nu", "Nữ")]);
+                        o_nam_sinh(h, vao.nam);
                         thanh_tuoi(h);
                     });
                     h.the("div", &[("class", "wg km-mat")], |h| hinh(h, vao));
@@ -387,12 +413,14 @@ mod tests {
             &DauVao {
                 vung: &vung,
                 cung: &cung,
+                nam: 2026,
             },
         );
         for co in [
             "href=\"#km-28\" aria-label=\"28 tuổi: Ấn Đường\"",
             "id=\"km-28\"",
             "5 đến 7 tuổi",
+            "data-nay=\"2026\"",
             "<a href=\"#cung-menh\">Cung Mệnh</a>",
             "id=\"cung-tuong_mao\"",
             "<span class=\"km-nam\">, bên trái</span><span class=\"km-nu\">, bên phải</span>",

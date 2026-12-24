@@ -40,8 +40,15 @@
   }
   // Đổi đúng lúc mặt trời mọc hoặc lặn, và khi quay lại trang (trang nền bị trình duyệt hoãn bộ hẹn giờ).
   let hen = 0;
+  function ghiGio() {
+    const g = window.qmTroi.ngay(new Date()), khi = { moc: g.rise, lan: g.set };
+    const dang = new Intl.DateTimeFormat("vi", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Ho_Chi_Minh" });
+    $$("[data-troi]").forEach((t) => { t.textContent = dang.format(khi[t.dataset.troi]); });
+    $$(".set-troi").forEach((p) => { p.hidden = false; });
+  }
   function theoTroi() {
     clearTimeout(hen);
+    ghiGio();
     if (root.dataset.theme === "auto" && root.dataset.mode !== modeOf("auto")) setTheme("auto");
     hen = setTimeout(theoTroi, Math.min(Math.max(window.qmTroi().until - Date.now() + 1000, 5000), 6 * 3600 * 1000));
   }
@@ -162,6 +169,15 @@
   }
   QM.selGio = selGio;
   document.addEventListener("click", (e) => { const g = e.target.closest(".gio[data-b]"); if (g) selGio(g.dataset.b); });
+
+  // ---- Cột hướng dẫn ở màn rộng (boot.js mở sẵn): gập hay mở thì mọi thẻ trong trang theo và nhớ cho lần sau ----
+  document.addEventListener("click", (e) => {
+    const d = e.target.closest(".gn>summary") && e.target.closest(".gn");
+    if (!d || !window.qmGnRong()) return;
+    const mo = !d.open; // trình duyệt đổi trạng thái sau sự kiện này
+    store.set("qm-gn", mo ? "mo" : "dong");
+    $$(".gn").forEach((x) => { if (x !== d) x.open = mo; });
+  });
 
   // ---- Nhóm nút chọn một ----
   $$("[data-tabs]").forEach((g) => g.addEventListener("click", (e) => {

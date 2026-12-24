@@ -406,6 +406,15 @@ fn tab_cu(ten_phan: &str) -> &str {
 }
 
 impl YeuCau<'_> {
+    /// Năm âm lịch hôm nay; ngoài phạm vi lịch thì lấy năm dương.
+    fn nam_am(&self) -> i32 {
+        let n = self.hom_nay();
+        am_lich::solar_to_lunar(i64::from(n.ngay), i64::from(n.thang), i64::from(n.nam))
+            .ok()
+            .and_then(|a| i32::try_from(a.year).ok())
+            .unwrap_or(n.nam)
+    }
+
     /// Trang của Từ điển, Hỏi một việc, Công cụ khác, Về `QMystic` (`None` cho trang khác). `ten_phan` và
     /// `ket_qua` chỉ có khi biểu mẫu gửi thẳng không có JavaScript.
     pub(super) fn trang_tra_cuu(
@@ -429,6 +438,7 @@ impl YeuCau<'_> {
                     &khuon_mat::DauVao {
                         vung: ds("vung"),
                         cung: ds("cung"),
+                        nam: self.nam_am(),
                     },
                 )
             }
