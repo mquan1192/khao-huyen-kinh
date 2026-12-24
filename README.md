@@ -67,8 +67,7 @@ flowchart LR
 
 | Mục | Hiện tại (ngày 24/12/2026) |
 |---|---|
-| Giai đoạn | Đang chạy bản Rust `v2.3.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới (`v2.4.0`) | Menu xếp lại; nút cài đặt có Sáng, Tối, Tự động theo giờ mặt trời; trang Khuôn mặt nhập năm sinh; cột hướng dẫn trên màn hình rộng; chữ giãn dòng hơn |
+| Giai đoạn | Đang chạy bản Rust `v2.4.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
