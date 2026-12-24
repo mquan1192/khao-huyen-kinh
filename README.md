@@ -25,7 +25,7 @@
 | ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi; Kỳ Môn, Thái Ất, Thất Chính cho người đã quen. |
 | 💞 **Hợp tuổi, mộng, điềm** | So tuổi hai người theo từng cách xem, có ghi sách; tra giải mộng theo Chu Công Giải Mộng và điềm lạ theo giờ. |
 | 🔔 **Nhắc ngày** | Đổi rằm, lễ, giỗ âm lịch sang ngày dương và tải một tệp lịch để điện thoại tự nhắc. |
-| 👤 **Khuôn mặt** | Chạm một vùng trên mặt để xem sách tướng xếp vùng đó vào tuổi nào, cung nào; chỉ tra vị trí, không đoán hay dở. |
+| 👤 **Khuôn mặt** | Nhập năm sinh để biết năm nay sách tướng xem vùng nào trên mặt, hoặc chạm một vùng để xem ứng với tuổi nào, cung nào; chỉ tra vị trí, không đoán hay dở. |
 | 🔬 **Khoa học** | Đặt số đo và nghiên cứu cạnh lời sách: nắng gió thật theo hướng nhà, phiếu xem nhà, nghiên cứu nói gì về từng môn, bài thử mù lá số. Không cộng thành một điểm. |
 | 🙏 **Văn khấn** | 20 lễ theo lối miền Nam, tự điền ngày âm và can chi, tải ra .md hoặc in. |
 | ❓ **Hướng dẫn ở mọi trang** | Trang nào, công cụ nào cũng có thẻ "Hướng dẫn và giải nghĩa": đây là gì, cách dùng, đọc kết quả, từ hay gặp. |

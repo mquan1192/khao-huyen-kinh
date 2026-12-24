@@ -28,49 +28,49 @@ const CO_GI: [(Man, &str); 13] = [
         "Tử Vi, Bát Tự và Sổ vận mệnh từ một lần nhập ngày giờ sinh.",
     ),
     (
-        Man::ChonNgay,
-        "Tìm ngày hợp cho 93 việc như cưới hỏi, làm nhà, khai trương.",
-    ),
-    (
         Man::Lich,
         "Âm lịch, can chi, tiết khí, giờ hoàng đạo của từng ngày.",
+    ),
+    (
+        Man::ChonNgay,
+        "Tìm ngày hợp cho 93 việc như cưới hỏi, làm nhà, khai trương.",
     ),
     (
         Man::PhongThuy,
         "Hướng nhà, thế đất, bếp, cửa và cách sửa, đi theo năm bước.",
     ),
     (
-        Man::VanKhan,
-        "Bài khấn và đồ cúng cho 20 lễ, theo lối miền Nam.",
-    ),
-    (
         Man::Hoi,
         "Lập quẻ Mai Hoa, Lục Hào hoặc bàn Lục Nhâm cho một việc đang phân vân.",
+    ),
+    (
+        Man::VanKhan,
+        "Bài khấn và đồ cúng cho 20 lễ, theo lối miền Nam.",
     ),
     (
         Man::HopTuoi,
         "So tuổi hai người trước khi cưới hoặc làm ăn chung.",
     ),
     (
-        Man::NhacNgay,
-        "Đưa rằm, lễ, giỗ vào lịch điện thoại để máy tự nhắc.",
-    ),
-    (Man::MongDiem, "Tra giấc mơ và điềm lạ theo sách."),
-    (
-        Man::KhuonMat,
-        "Bản đồ các vùng trên mặt theo tuổi và mười hai cung.",
-    ),
-    (
         Man::KhoaHoc,
         "Nắng gió đo được, phiếu xem nhà, nghiên cứu và bài thử mù lá số.",
     ),
     (
-        Man::CongCu,
-        "Kỳ Môn, Thái Ất, Thất Chính, lịch tiết khí, thẻ cổ thư.",
-    ),
-    (
         Man::TuDien,
         "Nghĩa của thuật ngữ và chữ Hán, viết bằng lời thường.",
+    ),
+    (
+        Man::KhuonMat,
+        "Năm nay sách tướng xem vùng nào trên mặt, tra theo tuổi.",
+    ),
+    (Man::MongDiem, "Tra giấc mơ và điềm lạ theo sách."),
+    (
+        Man::NhacNgay,
+        "Đưa rằm, lễ, giỗ vào lịch điện thoại để máy tự nhắc.",
+    ),
+    (
+        Man::CongCu,
+        "Kỳ Môn, Thái Ất, Thất Chính, lịch tiết khí, thẻ cổ thư.",
     ),
 ];
 

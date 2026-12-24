@@ -6,7 +6,7 @@
 .pt .tieu{max-width:44rem}
 .pt .tieu h1{font-size:1.9rem}
 .pt-form{display:flex;flex-direction:column;gap:var(--gap)}
-.pt-hint{color:var(--mu);font-size:.86rem;line-height:1.55}
+.pt-hint{color:var(--mu);font-size:.86rem;line-height:var(--lh)}
 .pt-lbl{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .pt-mo{color:var(--mu)}
 .pt h3,.pt h4{margin:0;font-weight:600;line-height:1.3}
@@ -284,7 +284,7 @@
 .pt-strip li.on{background:var(--gold);box-shadow:0 6px 20px -8px color-mix(in srgb,var(--gold) 60%,transparent)}
 .pt-strip li.on b,.pt-strip li.on span,.pt-strip li.on small{color:var(--bg)}
 .pt-vlg{padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--gold) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 26%,transparent)}
-.pt-vlg p{line-height:1.6;font-size:.92rem}
+.pt-vlg p{line-height:var(--lh);font-size:.92rem}
 .pt-vlg p b{color:var(--gold)}
 .pt-lc{display:grid;gap:10px}
 .pt-lc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -305,7 +305,7 @@
 .pt-thang label{min-width:44px;justify-content:center;padding:0 10px}
 .pt-pt-c{position:relative;padding:8px 4px 10px}
 .pt-pt-sh{display:flex;justify-content:space-between;width:100%;padding:0 6px}
-.pt-pt-n{font-size:1rem;font-weight:600;min-width:1.7em;line-height:1.6;border-radius:999px}
+.pt-pt-n{font-size:1rem;font-weight:600;min-width:1.7em;line-height:var(--lh);border-radius:999px}
 .pt-pt-n .term{color:inherit;text-decoration-thickness:1px}
 .pt-pt-n.s{color:var(--vi)}.pt-pt-n.h{color:var(--teal)}
 .pt-pt-n.vuong{color:var(--bg);background:var(--gold)}
@@ -382,8 +382,8 @@
 .pt-bep .pt-bep-h+.pt-fix{margin-top:0}
 .cb-kq .han,.pt-bep .pt-fix .han,[data-o=bep] .pt-fix .han{justify-self:start;text-align:left}
 /* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
-@media (min-width:1600px){.pt-cols{grid-template-columns:440px minmax(0,1fr)}}
-@media (min-width:2200px){.pt-cols{grid-template-columns:560px minmax(0,1fr)}}
+@media (min-width:1600px){.pt-cols{grid-template-columns:440px minmax(0,1fr)}.gn[open]~.pt-cols{grid-template-columns:340px minmax(0,1fr)}}
+@media (min-width:2200px){.pt-cols{grid-template-columns:560px minmax(0,1fr)}.gn[open]~.pt-cols{grid-template-columns:460px minmax(0,1fr)}}
 
 /* ---- tấm "Đo được" ở bước Hướng nhà: hoa nắng, hoa gió như trang Khoa học ---- */
 :root{--c-nang:#b86a00;--c-gio:#0a7ba6}
@@ -403,7 +403,7 @@
 .kh-chu-giai{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--mu)}
 .kh-chu-giai span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:var(--mau,var(--mu))}
 .kh-chu-giai .tot::before{border-radius:50%;background:var(--vi)}
-.kh-tam{display:grid;gap:12px;margin-top:14px;padding:16px;border-radius:18px;background:var(--tint2);box-shadow:var(--rim);line-height:1.55}
+.kh-tam{display:grid;gap:12px;margin-top:14px;padding:16px;border-radius:18px;background:var(--tint2);box-shadow:var(--rim);line-height:var(--lh)}
 .kh-tam h4{margin:0;font-size:1rem;font-weight:600}
 .kh-tam figure{margin:0;display:grid;gap:8px}
 .kh-tam figcaption{font-size:.88rem;font-weight:500;color:var(--mu)}

@@ -1,5 +1,5 @@
 //! Khung trang dùng chung cho mọi trang (bản D2): `<head>` (chỉ liên kết tệp, hợp CSP), thanh trên (logo,
-//! `QMystic`, thanh điều hướng kính lỏng hiện từ 1024 px, nút tròn mở bảng giao diện và cỡ chữ), trời
+//! `QMystic`, thanh điều hướng kính lỏng hiện từ 1024 px, nút bánh răng mở bảng cài đặt), trời
 //! sao, cực quang, `<main>`, thanh dưới kính lỏng (dưới 1024 px, bốn mục và "Thêm"), bảng "Thêm", bảng
 //! cài đặt và popover giải nghĩa. Giọt kính nằm trong mục đang mở; chuyển trang trượt nó sang mục mới.
 
@@ -92,10 +92,8 @@ impl<'a> BoiCanh<'a> {
 pub enum BacTren {
     /// Từ 1024 px, mọi lúc có thanh trên.
     LuonCo,
-    /// Từ 1536 px.
+    /// Từ 1280 px.
     Rong,
-    /// Từ 1800 px (1080p, 2K).
-    RatRong,
     /// Luôn nằm trong bảng "Thêm".
     KhongCo,
 }
@@ -140,53 +138,50 @@ impl Man {
     pub const TAT_CA: [Self; 15] = [
         Self::TrangChu,
         Self::LaSo,
-        Self::ChonNgay,
         Self::Lich,
-        Self::VanKhan,
+        Self::ChonNgay,
         Self::PhongThuy,
-        Self::TuDien,
         Self::Hoi,
+        Self::VanKhan,
         Self::HopTuoi,
-        Self::NhacNgay,
-        Self::MongDiem,
-        Self::KhuonMat,
         Self::KhoaHoc,
+        Self::TuDien,
+        Self::KhuonMat,
+        Self::MongDiem,
+        Self::NhacNgay,
         Self::CongCu,
         Self::Ve,
     ];
 
     /// Bốn mục đầu của thanh dưới (dưới 1024 px); mục thứ năm là "Thêm".
-    pub const DOCK: [Self; 4] = [Self::TrangChu, Self::LaSo, Self::ChonNgay, Self::Lich];
+    pub const DOCK: [Self; 4] = [Self::TrangChu, Self::LaSo, Self::Lich, Self::ChonNgay];
 
-    /// Mười hai mục của thanh trên; mục cuối là "Thêm". Bảy mục đầu hiện từ 1024 px, các mục sau chỉ
-    /// hiện khi màn đủ rộng ([`Man::bac_tren`]).
-    pub const TREN: [Self; 12] = [
+    /// Chín mục của thanh trên (anh Quân duyệt thứ tự ngày 24/12/2026); mục cuối là "Thêm". Bảy mục đầu
+    /// hiện từ 1024 px, hai mục sau từ 1280 px ([`Man::bac_tren`]).
+    pub const TREN: [Self; 9] = [
         Self::TrangChu,
         Self::LaSo,
-        Self::ChonNgay,
         Self::Lich,
-        Self::VanKhan,
+        Self::ChonNgay,
         Self::PhongThuy,
-        Self::TuDien,
         Self::Hoi,
+        Self::VanKhan,
         Self::HopTuoi,
-        Self::NhacNgay,
-        Self::MongDiem,
-        Self::KhuonMat,
+        Self::KhoaHoc,
     ];
 
     /// Mười một trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
     /// thanh trên.
     pub const THEM: [Self; 11] = [
-        Self::VanKhan,
         Self::PhongThuy,
-        Self::TuDien,
         Self::Hoi,
+        Self::VanKhan,
         Self::HopTuoi,
-        Self::NhacNgay,
-        Self::MongDiem,
-        Self::KhuonMat,
         Self::KhoaHoc,
+        Self::TuDien,
+        Self::KhuonMat,
+        Self::MongDiem,
+        Self::NhacNgay,
         Self::CongCu,
         Self::Ve,
     ];
@@ -284,9 +279,13 @@ impl Man {
     /// Mục hiện trên thanh trên từ độ rộng nào.
     pub fn bac_tren(self) -> BacTren {
         match self {
-            Self::Hoi | Self::HopTuoi | Self::NhacNgay => BacTren::Rong,
-            Self::MongDiem | Self::KhuonMat => BacTren::RatRong,
-            Self::KhoaHoc | Self::CongCu | Self::Ve => BacTren::KhongCo,
+            Self::HopTuoi | Self::KhoaHoc => BacTren::Rong,
+            Self::TuDien
+            | Self::KhuonMat
+            | Self::MongDiem
+            | Self::NhacNgay
+            | Self::CongCu
+            | Self::Ve => BacTren::KhongCo,
             _ => BacTren::LuonCo,
         }
     }
@@ -362,12 +361,13 @@ pub fn bieu_tuong(h: &mut Html, ma: &str) {
     );
 }
 
-/// Nhóm nút chọn một (giao diện hoặc cỡ chữ).
+/// Công tắc gạt: mỗi lựa chọn một nút, núm trượt sang nút đang chọn (`css/nen.css`).
 fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &str, &str)]) {
-    let lop = if thuoc_tinh == "data-set-fs" {
-        "seg seg-fs"
-    } else {
-        "seg"
+    let mau = thuoc_tinh == "data-set-theme";
+    let lop = match thuoc_tinh {
+        "data-set-fs" => "seg seg-fs",
+        "data-set-theme" => "seg seg-mau",
+        _ => "seg",
     };
     let mut tt_nhom: Vec<ThuocTinh<'_>> =
         vec![("class", lop), ("role", "group"), ("aria-label", nhan)];
@@ -376,7 +376,7 @@ fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &s
         tt_nhom.push(("translate", "no"));
     }
     h.the("div", &tt_nhom, |h| {
-        for (gia_tri, chu, lop_nut) in nut {
+        for (gia_tri, chu, them) in nut {
             let mut tt: Vec<ThuocTinh<'_>> = vec![
                 ("type", "button"),
                 (thuoc_tinh, gia_tri),
@@ -385,19 +385,42 @@ fn nhom_nut(h: &mut Html, nhan: &str, thuoc_tinh: &'static str, nut: &[(&str, &s
             if ngon_ngu {
                 tt.push(("lang", gia_tri));
             }
-            if !lop_nut.is_empty() {
-                tt.push(("class", lop_nut));
+            if mau {
+                h.the("button", &tt, |h| {
+                    bieu_tuong(h, them);
+                    h.the_chu("span", &[], chu);
+                });
+                continue;
+            }
+            if !them.is_empty() {
+                tt.push(("class", them));
             }
             h.the_chu("button", &tt, chu);
         }
     });
 }
 
+/// Giá trị, chữ, biểu tượng.
 const GIAO_DIEN: [(&str, &str, &str); 3] = [
-    ("light", "Sáng", ""),
-    ("dark", "Tối", ""),
-    ("auto", "Tự động", ""),
+    ("light", "Sáng", "i-sang"),
+    ("dark", "Tối", "i-toi"),
+    ("auto", "Tự động", "i-tudong"),
 ];
+
+/// Giờ mặt trời mọc, lặn hôm nay ở TP.HCM, mốc đổi màu của lựa chọn Tự động; `core.js` điền giờ.
+fn gio_troi(h: &mut Html) {
+    h.the("p", &[("class", "set-troi"), ("hidden", "")], |h| {
+        h.the_chu("span", &[], "Tự động theo mặt trời");
+        for (ma, chu, hinh) in [("moc", "Sáng từ", "i-sang"), ("lan", "Tối từ", "i-toi")] {
+            h.the("span", &[("class", "set-gio")], |h| {
+                bieu_tuong(h, hinh);
+                h.the_chu("span", &[("class", "vh")], chu);
+                h.the_chu("time", &[("data-troi", ma)], "");
+            });
+        }
+    });
+}
+
 const CO_CHU: [(&str, &str, &str); 3] = [
     ("s", "Nhỏ", "fs-s"),
     ("m", "Vừa", "fs-m"),
@@ -432,7 +455,6 @@ impl Thanh {
         match (self, m.bac_tren()) {
             (Self::Duoi, _) => "nv",
             (Self::Tren, BacTren::Rong) => "nt nt-r1",
-            (Self::Tren, BacTren::RatRong) => "nt nt-r2",
             (Self::Tren, BacTren::LuonCo | BacTren::KhongCo) => "nt",
         }
     }
@@ -477,12 +499,11 @@ impl Thanh {
 
     /// Nút "Thêm" (mở bảng `#them`); sáng lên và mang giọt kính khi trang đang mở nằm trong bảng.
     fn nut_them(self, h: &mut Html, dang_mo: Option<Man>) {
-        // `is-r1`, `is-r2`: từ độ rộng đó mục đang mở đã nằm trên thanh, CSS tắt giọt kính của nút này.
+        // `is-r1`: từ 1280 px mục đang mở đã nằm trên thanh, CSS tắt giọt kính của nút này.
         let (sang, lop) = match self {
             Self::Tren => match dang_mo.map_or(BacTren::LuonCo, Man::bac_tren) {
                 BacTren::LuonCo => (false, "nt nt-them"),
                 BacTren::Rong => (true, "nt nt-them is-on is-r1"),
-                BacTren::RatRong => (true, "nt nt-them is-on is-r2"),
                 BacTren::KhongCo => (true, "nt nt-them is-on"),
             },
             Self::Duoi if dang_mo.is_some_and(Man::trong_them_duoi) => (true, "nv nv-them is-on"),
@@ -549,7 +570,8 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                 ("type", "button"),
                 ("class", "nut-tron nut-set"),
                 ("popovertarget", "cai-dat"),
-                ("aria-label", "Giao diện, cỡ chữ, ngôn ngữ"),
+                ("aria-label", "Cài đặt: giao diện, cỡ chữ, ngôn ngữ"),
+                ("title", "Cài đặt"),
             ],
             |h| bieu_tuong(h, "i-caidat"),
         );
@@ -570,8 +592,8 @@ fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     );
 }
 
-/// Bảng "Thêm": mười trang còn lại, lưới 3 cột (icon và tên). Trang nào đã hiện trên thanh trên thì ẩn
-/// khỏi bảng (lớp `o-duoi`, `o-r1`, `o-r2` theo [`BacTren`]).
+/// Bảng "Thêm": mười một trang còn lại, lưới 3 cột (icon và tên). Trang nào đã hiện trên thanh trên thì ẩn
+/// khỏi bảng (lớp `o-duoi`, `o-r1` theo [`BacTren`]).
 fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the(
         "div",
@@ -588,7 +610,6 @@ fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                     let tt: &[ThuocTinh<'_>] = match m.bac_tren() {
                         BacTren::LuonCo => &[("class", "o-duoi")],
                         BacTren::Rong => &[("class", "o-r1")],
-                        BacTren::RatRong => &[("class", "o-r2")],
                         BacTren::KhongCo => &[],
                     };
                     h.the("li", tt, |h| {
@@ -728,6 +749,7 @@ fn dung_trang(
                 h.the("span", &[("class", "lg__lens"), ("aria-hidden", "true")], |_| {});
                 h.the_chu("p", &[("class", "lb")], "Giao diện");
                 nhom_nut(h, "Giao diện", "data-set-theme", &GIAO_DIEN);
+                gio_troi(h);
                 h.the_chu("p", &[("class", "lb")], "Cỡ chữ");
                 nhom_nut(h, "Cỡ chữ", "data-set-fs", &CO_CHU);
                 h.the_chu("p", &[("class", "lb")], "Ngôn ngữ");
@@ -800,7 +822,7 @@ mod tests {
             for m in Man::TAT_CA {
                 let dich = format!("/{}", m.duong_dan());
                 let so = href.iter().filter(|h| **h == dich).count();
-                // Trang chủ: thanh trên, thanh dưới (và logo); ba trang cuối chỉ có ở bảng Thêm.
+                // Trang chủ: thanh trên, thanh dưới (và logo); sáu trang cuối chỉ có ở bảng Thêm.
                 let can = match m {
                     Man::TrangChu => 3,
                     Man::LaSo
@@ -808,13 +830,15 @@ mod tests {
                     | Man::Lich
                     | Man::VanKhan
                     | Man::PhongThuy
-                    | Man::TuDien
                     | Man::Hoi
                     | Man::HopTuoi
-                    | Man::NhacNgay
+                    | Man::KhoaHoc => 2,
+                    Man::TuDien
+                    | Man::KhuonMat
                     | Man::MongDiem
-                    | Man::KhuonMat => 2,
-                    Man::KhoaHoc | Man::CongCu | Man::Ve => 1,
+                    | Man::NhacNgay
+                    | Man::CongCu
+                    | Man::Ve => 1,
                 };
                 assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
             }
@@ -844,20 +868,22 @@ mod tests {
                 | Man::Lich
                 | Man::VanKhan
                 | Man::PhongThuy
-                | Man::TuDien
                 | Man::Hoi
                 | Man::HopTuoi
-                | Man::NhacNgay
+                | Man::KhoaHoc => 2,
+                Man::TuDien
+                | Man::KhuonMat
                 | Man::MongDiem
-                | Man::KhuonMat => 2,
-                Man::KhoaHoc | Man::CongCu | Man::Ve => 1,
+                | Man::NhacNgay
+                | Man::CongCu
+                | Man::Ve => 1,
             };
             assert_eq!(hien_tai, can, "{man:?}: aria-current");
             // Một giọt kính trên mỗi thanh; mục chỉ hiện ở màn rộng có thêm giọt trên nút Thêm, CSS cho hiện
             // đúng một trong hai.
             assert_eq!(html.matches("class=\"giot\"").count(), 1, "{man:?}");
             let giot_tren = match man.bac_tren() {
-                BacTren::Rong | BacTren::RatRong => 2,
+                BacTren::Rong => 2,
                 BacTren::LuonCo | BacTren::KhongCo => 1,
             };
             assert_eq!(
@@ -868,8 +894,8 @@ mod tests {
             assert!(html.contains(&format!("data-tt=\"{}\"", man.thu_tu())));
         }
         assert!(dung("", Man::Hoi).contains("class=\"nv nv-them is-on\""));
-        assert!(dung("", Man::Hoi).contains("class=\"nt nt-them is-on is-r1\""));
-        assert!(dung("", Man::KhuonMat).contains("class=\"nt nt-them is-on is-r2\""));
+        assert!(dung("", Man::KhoaHoc).contains("class=\"nt nt-them is-on is-r1\""));
+        assert!(dung("", Man::KhuonMat).contains("class=\"nt nt-them is-on\""));
         assert!(dung("", Man::Ve).contains("class=\"nt nt-them is-on\""));
         assert!(dung("", Man::VanKhan).contains("class=\"nv nv-them is-on\""));
         assert!(!dung("", Man::VanKhan).contains("nt-them is-on"));

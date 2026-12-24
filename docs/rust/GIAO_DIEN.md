@@ -17,15 +17,17 @@ Bản mẫu chốt là D2 trong `/mnt/project-files/khk-rust/mockup/d2/` (ảnh 
 |---|---|---|
 | Trang chủ | `/` | Huy hiệu âm dương (hiệu ứng mở, quầng sáng, lấp lánh như bản cũ), tên 考玄經 chạm để xem nghĩa; thẻ Hôm nay (ngày dương, âm lịch, can chi, vòng 12 giờ); sáu ô Xem lá số, Chọn ngày, Lịch, Hỏi một việc, Văn khấn, Phong thủy có hình động như bản cũ; mục "Trong ngày": tứ trụ, tiết khí, quẻ giờ, Kỳ Môn giờ, sắp tới |
 | Lá số | `/la-so` | Tử Vi, Bát Tự, Sổ vận mệnh, hướng dẫn đọc theo thứ tự, xuất Markdown |
-| Chọn ngày | `/chon-ngay` | Chọn ngày theo việc và vai người, điểm, chú giải, tuổi xung |
 | Lịch | `/lich` | Lịch tháng và lịch năm: âm lịch, can chi, giờ hoàng đạo, nhị thập bát tú |
-| Văn khấn | `/van-khan` | 20 lễ, sắm lễ |
+| Chọn ngày | `/chon-ngay` | Chọn ngày theo việc và vai người, điểm, chú giải, tuổi xung |
 | Phong thủy | `/phong-thuy` | Toàn bộ phong thủy hiện có: tọa hướng, Bát Trạch, cửa phòng bếp, Huyền Không, vận, thủy pháp, Thước Lỗ Ban, trấn mạch, cải tạo, chung cư |
-| Từ điển | `/tu-dien` | Từ điển thuật ngữ, chữ Hán |
 | Hỏi một việc | `/hoi` | Gieo quẻ Mai Hoa, Lục Hào, lập bàn Đại Lục Nhâm hoặc bấm nhanh Tiểu Lục Nhâm cho một câu hỏi |
+| Văn khấn | `/van-khan` | 20 lễ, sắm lễ |
 | Hợp tuổi | `/hop-tuoi` | So tuổi hai người khi cưới hỏi hoặc làm ăn, mỗi cách xem kèm câu sách |
-| Nhắc ngày | `/nhac-ngay` | Rằm, mùng một, lễ, giỗ, ngày tốt đã chọn; tải tệp lịch `.ics` kèm văn khấn |
+| Khoa học | `/khoa-hoc` | Nắng gió đo được theo hướng nhà, phiếu xem nhà, nghiên cứu, bài thử mù lá số |
+| Từ điển | `/tu-dien` | Từ điển thuật ngữ, chữ Hán |
+| Khuôn mặt | `/khuon-mat` | Năm nay sách tướng xem vùng nào trên mặt, tra theo năm sinh, tuổi hoặc mười hai cung |
 | Mộng và điềm | `/mong-diem` | Tra điềm mộng theo từ hoặc theo mục sách; điềm lạ theo giờ (máy mắt, ù tai, hắt hơi...) |
+| Nhắc ngày | `/nhac-ngay` | Rằm, mùng một, lễ, giỗ, ngày tốt đã chọn; tải tệp lịch `.ics` kèm văn khấn |
 | Công cụ khác | `/cong-cu` | Lục Hào, Mai Hoa, Tam Thức, thẻ cổ thư và các môn trong `/api/mon` |
 | Về QMystic | `/ve` | Giới thiệu, nguồn sách, cách dùng |
 
@@ -33,15 +35,20 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 
 Điều hướng:
 
-- Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Chọn ngày, Lịch, Thêm. "Thêm" mở bảng chín trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px: thanh trên: Trang chủ, Lá số, Chọn ngày, Lịch, Văn khấn, Phong thủy, Từ điển, "Thêm". Từ 1536 px thêm Hỏi một việc, Hợp tuổi, Nhắc ngày; từ 1800 px thêm Mộng và điềm, Khuôn mặt. "Thêm" chứa các trang chưa hiện trên thanh, ở màn rộng nhất còn Khoa học, Công cụ khác và Về QMystic. Không có thanh dưới.
+- Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Lịch, Chọn ngày, Thêm. "Thêm" mở bảng mười một trang còn lại (lưới 3 cột, icon và tên).
+- Từ 1024 px: thanh trên: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Hỏi một việc, Văn khấn, "Thêm". Từ 1280 px thêm Hợp tuổi, Khoa học. "Thêm" chứa Từ điển, Khuôn mặt, Mộng và điềm, Nhắc ngày, Công cụ khác, Về QMystic và các trang chưa hiện trên thanh (anh Quân duyệt thứ tự ngày 24/12/2026). Không có thanh dưới.
 - Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
-- Nút tròn ở góc phải mở bảng Giao diện (Sáng, Tối, Tự động) và Cỡ chữ (Nhỏ, Vừa, Lớn).
+- Nút bánh răng ở góc phải mở bảng cài đặt: Giao diện (Sáng, Tối, Tự động, có biểu tượng), Cỡ chữ (Nhỏ, Vừa, Lớn), Ngôn ngữ. Mỗi nhóm là một công tắc gạt, mỗi lựa chọn một nút, núm trượt sang nút đang chọn. Dưới nhóm Giao diện ghi giờ mặt trời mọc và lặn hôm nay ở TP.HCM, là lúc lựa chọn Tự động đổi màu.
+- Kinh luân ở Trang chủ: mỗi cột khuất một phần ba ngoài mép màn, độ mờ `--kl-mo` .2 (điện thoại .14, chỉ một cột).
 - Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
 
 Khung màn hình phải kiểm: 390 (điện thoại), 768 (tablet dọc), 1080, 1440, 1920 (1080p) và 2560 (2K), sáng và tối.
 
 Bề rộng nội dung theo biến `--le` (lề hai bên, `css/nen.css`): màn 1280 px là 1168, 1440 là 1278, 1920 là 1608, 2560 là 2168 px (rộng nhất). Từ 1600 và 2200 px các lưới thêm cột; từ 2200 px cỡ chữ gốc tăng từ 17 lên 18,5 px (cỡ Vừa).
+
+Từ 1600 px, thẻ "Hướng dẫn và giải nghĩa" mở sẵn thành cột riêng bên phải (rộng 360 đến 500 px, biến `--gn-w`), nên biểu mẫu và thẻ không bị giãn hết bề ngang. Người xem gập lại thì trang về như cũ và nhớ cho lần sau (`qm-gn` trong `localStorage`). Lịch chỉ có cột này từ 2200 px; Trang chủ, Từ điển và Về QMystic không dùng. Ở Hỏi một việc, Mộng và điềm, Công cụ khác, khi đã có kết quả thì màn dưới 2200 px chuyển thẻ hướng dẫn xuống dưới biểu mẫu để nhường chỗ.
+
+Lề trên điện thoại là 12 px. Giãn dòng: đoạn văn dài theo biến `--lh` (tiếng Việt 1.7, Anh và Nhật 1.65); bảng, nút, nhãn giữ 1.5.
 
 ## 3. Kiến trúc
 
@@ -248,6 +255,7 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 ## 17. Khuôn mặt (22/12/2026)
 
 - Trang `/khuon-mat` (`khk-giao-dien/src/khuon_mat.rs`, `web/giao-dien/khuon-mat.js`, `css/khuon-mat.css`), dữ liệu `du-lieu/tri-thuc/tuong_phap/khuon_mat.yaml`: 80 vùng phủ tuổi 1 đến 99 và mười hai cung, theo Thủy Kính Tập, soát tuổi với Thần Tướng Toàn Biên. Không có trong `/api/*`.
+- Mở trang thì hiện sẵn ví dụ 28 tuổi (Ấn Đường). Ô "Năm sinh âm lịch" đổi năm sinh ra tuổi mụ của năm nay rồi chọn vùng; máy chủ chỉ gửi năm âm lịch hiện tại.
 - Trang chỉ tra vị trí, không chép lời đoán của sách. Chỗ hai sách ghi khác nhau nằm ở khóa `doi_chieu` của tệp dữ liệu.
 - Hình là SVG viết sẵn. Mỗi điểm là liên kết tới dòng của nó trong danh sách, nên tắt JavaScript vẫn tra được. Đổi lớp và đổi bên nam nữ bằng `:has()` theo ô chọn. Khi có JavaScript, chạm hình lấy điểm gần nhất trong 34 px, thẻ kết quả chép dòng của danh sách.
 - Xem cho nữ thì mọi vùng có đôi đổi bên, giữa mặt và viền mặt giữ nguyên. Sách chỉ ghi nữ tính từ tai phải; phần còn lại là cách hiểu của KHK, trang có ghi.

@@ -199,11 +199,10 @@ fn quai_mau(h: &mut Html, bc: &BoiCanh<'_>) {
 
 /// Thẻ Lục Nhâm.
 fn bang_luc_nham(h: &mut Html, bc: &BoiCanh<'_>) {
-    h.the(
+    h.the("div", &[("class", "hq-cot"), ("data-bang", "luc-nham")], |h| { giai_nghia::the(h, &giai_nghia::LUC_NHAM); h.the(
                         "section",
-                        &[("class", "wg hq-bang"), ("data-bang", "luc-nham"), ("aria-label", "Lục Nhâm")],
+                        &[("class", "wg hq-bang"), ("aria-label", "Lục Nhâm")],
                         |h| {
-                            giai_nghia::the(h, &giai_nghia::LUC_NHAM);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],
@@ -211,20 +210,18 @@ fn bang_luc_nham(h: &mut Html, bc: &BoiCanh<'_>) {
                             );
                             bieu_mau(h, bc, "luc-nham", "#ket-qua", &TRUONG_LUC_NHAM, None, |_| {});
                         },
-                    );
+                    ); });
 }
 
 /// Thẻ Bấm nhanh (Tiểu Lục Nhâm).
 fn bang_bam_nhanh(h: &mut Html, bc: &BoiCanh<'_>) {
-    h.the(
+    h.the("div", &[("class", "hq-cot"), ("data-bang", "bam-nhanh")], |h| { giai_nghia::the(h, &giai_nghia::BAM_NHANH); h.the(
         "section",
         &[
             ("class", "wg hq-bang"),
-            ("data-bang", "bam-nhanh"),
             ("aria-label", "Bấm nhanh"),
         ],
         |h| {
-            giai_nghia::the(h, &giai_nghia::BAM_NHANH);
             h.the_chu(
                 "p",
                 &[("class", "mu hq-dan")],
@@ -232,7 +229,7 @@ fn bang_bam_nhanh(h: &mut Html, bc: &BoiCanh<'_>) {
             );
             bieu_mau(h, bc, "bam-nhanh", "#ket-qua", &TRUONG_BAM_NHANH, None, |_| {});
         },
-    );
+    ); });
 }
 
 /// Nội dung `<main>`. `tab` là `mai-hoa`, `luc-hao`, `luc-nham` hoặc `bam-nhanh` (thẻ đang mở); `ket_qua` là đoạn HTML của một
@@ -270,11 +267,10 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
             );
             h.the("div", &[("class", "hq-wrap")], |h| {
                 h.the("div", &[("class", "hq-trai")], |h| {
-                    h.the(
+                    h.the("div", &[("class", "hq-cot"), ("data-bang", "mai-hoa")], |h| { giai_nghia::the(h, &giai_nghia::MAI_HOA); h.the(
                         "section",
-                        &[("class", "wg hq-bang"), ("data-bang", "mai-hoa"), ("aria-label", "Mai Hoa")],
+                        &[("class", "wg hq-bang"), ("aria-label", "Mai Hoa")],
                         |h| {
-                            giai_nghia::the(h, &giai_nghia::MAI_HOA);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],
@@ -290,12 +286,11 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                                 |_| {},
                             );
                         },
-                    );
-                    h.the(
+                    ); });
+                    h.the("div", &[("class", "hq-cot"), ("data-bang", "luc-hao")], |h| { giai_nghia::the(h, &giai_nghia::LUC_HAO); h.the(
                         "section",
-                        &[("class", "wg hq-bang"), ("data-bang", "luc-hao"), ("aria-label", "Lục Hào")],
+                        &[("class", "wg hq-bang"), ("aria-label", "Lục Hào")],
                         |h| {
-                            giai_nghia::the(h, &giai_nghia::LUC_HAO);
                             h.the_chu(
                                 "p",
                                 &[("class", "mu hq-dan")],
@@ -312,7 +307,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, mon: &[Value], tab: &str, ket_qu
                             );
                             quai_mau(h, bc);
                         },
-                    );
+                    ); });
                     bang_luc_nham(h, bc);
                     bang_bam_nhanh(h, bc);
                 });
