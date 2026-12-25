@@ -13,9 +13,8 @@
   const CAN = "Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý".split(" ");
   const CHI = "Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi".split(" ");
   const THU = "T2 T3 T4 T5 T6 T7 CN".split(" ");
-  const THANG_AM = "Tháng Giêng|Tháng 2|Tháng 3|Tháng 4|Tháng 5|Tháng 6|Tháng 7|Tháng 8|Tháng 9|Tháng 10|Tháng 11|Tháng Chạp".split("|");
   const dang = (o) => new Intl.DateTimeFormat(lang, { ...o, timeZone: "UTC" });
-  const fThang = dang({ month: "long" }), fNgay = dang({ dateStyle: "full" });
+  const fThang = dang({ month: lang === "en" ? "short" : "long" }), fNgay = dang({ dateStyle: "full" });
   const utc = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
   const hoa = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const soNgay = (y, m) => utc(y, m + 1, 0).getUTCDate();
@@ -141,7 +140,7 @@
       const sm = el("select"), sy = el("select"), luoi = el("table", "dp-luoi");
       sm.setAttribute("aria-label", "Tháng");
       sy.setAttribute("aria-label", "Năm");
-      sm.append(...THANG_AM.map((t, i) => new Option(am ? t : hoa(fThang.format(utc(2024, i + 1, 1))), i + 1)));
+      for (let i = 1; i <= 12; i++) sm.append(new Option(am ? `Tháng ${i}` : hoa(fThang.format(utc(2024, i, 1))), i));
       if (c.coNam) for (let i = hi.y; i >= lo.y; i--) sy.append(new Option(`${i} ${CAN[(i + 6) % 10]} ${CHI[(i + 8) % 12]}`, i));
       const lui = nut(hinh("i-trai"), "Tháng trước", () => sang(-1)), toi = nut(hinh("i-phai"), "Tháng sau", () => sang(1));
       const ve = (giu) => {

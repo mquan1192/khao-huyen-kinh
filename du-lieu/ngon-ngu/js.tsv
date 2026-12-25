@@ -66,7 +66,7 @@ ${nh} / ${tongHan} chữ Hán`	${nh} / ${tongHan} characters`	漢字 ${nh} / ${t
 "Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý"	"Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui"	"甲 乙 丙 丁 戊 己 庚 辛 壬 癸"
 "Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi"	"Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai"	"子 丑 寅 卯 辰 巳 午 未 申 酉 戌 亥"
 "T2 T3 T4 T5 T6 T7 CN"	"Mo Tu We Th Fr Sa Su"	"月 火 水 木 金 土 日"
-"Tháng Giêng|Tháng 2|Tháng 3|Tháng 4|Tháng 5|Tháng 6|Tháng 7|Tháng 8|Tháng 9|Tháng 10|Tháng 11|Tháng Chạp"	"Month 1|Month 2|Month 3|Month 4|Month 5|Month 6|Month 7|Month 8|Month 9|Month 10|Month 11|Month 12"	"1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月"
+`Tháng ${i}`	`Month ${i}`	`${i}月`
 "Chỉ nhớ khoảng giờ thì chọn canh giờ, ô giờ sẽ ghi giờ giữa canh."	"If you only know roughly when, pick a two-hour period. The field takes its middle."	"おおよその時間だけ分かるときは刻を選んでください。その中ほどの時刻が入ります。"
 "Gõ giờ và phút, ví dụ 14:30."	"Enter hour and minute, such as 14:30."	"時と分を入力してください（例：14:30）。"
 "Gõ năm đủ 4 số, ví dụ 1990."	"Enter all 4 digits of the year, such as 1990."	"年は4桁で入力してください（例：1990）。"
