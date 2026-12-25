@@ -512,9 +512,43 @@ async fn bat_tu_gio_ty_muon_khop_api() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn sinh_truoc_1968_va_tre_nho() {
+    // Người sinh 1964, 1965 xem được cả ba thẻ bằng ngày dương, ngày âm và giờ Tý muộn; trẻ chưa vào đại
+    // hạn đầu mở được Sổ.
+    let port = mo();
+    for bm in [
+        "cal=solar&d=15&m=6&y=1964&t=08%3A00&g=nam&qy=2026",
+        "cal=lunar&d=6&m=5&y=1964&t=08%3A00&g=nam&qy=2026",
+        "cal=solar&d=14&m=6&y=1965&t=23%3A30&g=n%E1%BB%AF&late=next_day&qy=2026",
+        "cal=lunar&d=15&m=5&y=1965&t=23%3A30&g=n%E1%BB%AF&late=next_day&qy=2026",
+        "cal=solar&d=15&m=6&y=2025&t=08%3A00&g=nam&qy=2026",
+    ] {
+        for ten in ["la-so", "so", "thu-mu"] {
+            let (ma, html) = phan(port, ten, bm).await;
+            assert_eq!(ma, 200, "{ten} {bm}: {html}");
+            assert!(!html.contains("Chưa tính được"), "{ten} {bm}");
+        }
+    }
+    let (_, duong) = phan(
+        port,
+        "la-so",
+        "cal=solar&d=15&m=6&y=1964&t=08%3A00&g=nam&qy=2026",
+    )
+    .await;
+    let (_, am) = phan(
+        port,
+        "la-so",
+        "cal=lunar&d=6&m=5&y=1964&t=08%3A00&g=nam&qy=2026",
+    )
+    .await;
+    assert_eq!(tru(&duong), tru(&am));
+    assert_eq!(tru(&duong)[0], "Giáp Thìn");
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn loi_phep_tinh_tra_422() {
     let port = mo();
-    let vao = nhap_tu_vi("solar", "1950-01-01 08:00", "nam");
+    let vao = nhap_tu_vi("solar", "1899-01-01 08:00", "nam");
     let (ma, _, than) = gui(
         port,
         "POST /api/tu-vi",
@@ -529,7 +563,7 @@ async fn loi_phep_tinh_tra_422() {
         json!("CALENDAR_HISTORICAL_BLOCKED")
     );
     for bm in [
-        "cal=solar&d=1&m=1&y=1950&t=08%3A00&g=nam&qy=2026",
+        "cal=solar&d=1&m=1&y=1901&t=08%3A00&g=nam&qy=2026",
         "cal=lunar&d=1&m=1&y=1901&t=23%3A10&g=nam&late=next_day&qy=2026",
     ] {
         // Hai lần: lần sau cũng 422 (đoạn lỗi không vào bộ đệm).

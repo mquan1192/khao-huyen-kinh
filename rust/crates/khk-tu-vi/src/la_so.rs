@@ -34,6 +34,8 @@ struct LichDaGiai {
     /// Ngày dương dùng để tính (năm, tháng, ngày); `None` khi chở ngày âm chưa kiểm.
     duong: Option<(i64, i64, i64)>,
     am: LunarDate,
+    /// Profile âm lịch đã dùng để đổi ngày.
+    profile: &'static str,
     sang_ngay: bool,
 }
 
@@ -47,7 +49,7 @@ fn loi_lich(e: AmLichError) -> Loi {
 }
 
 fn giai_lich(n: &DauVao) -> Result<LichDaGiai, Loi> {
-    let ngoai = !(am_lich::MIN_YEAR..=am_lich::MAX_YEAR).contains(&n.nam);
+    let ngoai = !(am_lich::PRE1968_MIN_YEAR..=am_lich::MAX_YEAR).contains(&n.nam);
     let sang = n.gio_ty_muon == Some(GioTyMuon::SangHomSau);
     if n.lich == LoaiLich::Am && ngoai {
         if sang {
@@ -75,12 +77,13 @@ fn giai_lich(n: &DauVao) -> Result<LichDaGiai, Loi> {
                 day: n.ngay,
                 is_leap: n.thang_nhuan,
             },
+            profile: am_lich::PROFILE_ID,
             sang_ngay: false,
         });
     }
     let (mut sd, mut sm, mut sy) = match n.lich {
         LoaiLich::Duong => (n.ngay, n.thang, n.nam),
-        LoaiLich::Am => am_lich::lunar_to_solar(LunarDate {
+        LoaiLich::Am => am_lich::lunar_to_solar_1900(LunarDate {
             year: n.nam,
             month: n.thang,
             day: n.ngay,
@@ -91,10 +94,11 @@ fn giai_lich(n: &DauVao) -> Result<LichDaGiai, Loi> {
     if sang {
         (sd, sm, sy) = am_lich::add_days(sd, sm, sy, 1);
     }
-    let am = am_lich::solar_to_lunar(sd, sm, sy).map_err(loi_lich)?;
+    let (am, profile) = am_lich::solar_to_lunar_1900(sd, sm, sy).map_err(loi_lich)?;
     Ok(LichDaGiai {
         duong: Some((sy, sm, sd)),
         am,
+        profile,
         sang_ngay: sang,
     })
 }
@@ -150,6 +154,7 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
     let lich = giai_lich(n)?;
     let am = lich.am;
     let chua_kiem = lich.duong.is_none();
+    let truoc_1968 = lich.profile == am_lich::PRE1968_PROFILE_ID;
     if chua_kiem && !ngay_dan_su_hop_le(n.nam, n.thang, n.ngay) {
         return Err(LoiTuVi::Sap("civil_datetime must be ISO-8601".to_owned()));
     }
@@ -507,9 +512,15 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
         ));
     }
     #[expect(clippy::float_cmp, reason = "so đúng như `!= 7` của Python")]
-    if n.utc_offset != 7.0 {
+    if n.utc_offset != 7.0 && !(truoc_1968 && n.utc_offset == 8.0) {
         w(
             "NON_VN_TIMEZONE: ngày âm lịch tính theo lịch Việt Nam (UTC+7); sinh ở nơi khác múi giờ thì có thể lệch ngày",
+        );
+    }
+    if truoc_1968 {
+        w(
+            "LUNAR_PRE1968_UTC8: người sinh trước năm 1968: ngày âm lịch tính theo múi giờ UTC+8, như lịch in ở Việt Nam thời đó; \
+           chưa so từng ngày với lịch in",
         );
     }
     if chua_kiem {
@@ -551,12 +562,12 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
             "late_zi_applied": lich.sang_ngay,
         },
         "ruleset": {
-            "calendar": am_lich::PROFILE_ID,
+            "calendar": lich.profile,
             "hour_boundary": "DOUBLE_HOUR_ZI_23_00",
             "day_boundary": day_boundary,
             "leap_month": "QUANSHU_FOLLOWING_MONTH (Mệnh/Thân); sao phụ theo tháng để UNRESOLVED nếu tháng nhuận",
             "engine_profiles": {
-                "birth_input": am_lich::PROFILE_ID,
+                "birth_input": lich.profile,
                 "命身": "QUANSHU_WIKISOURCE_TRANSCRIPTION", "十二宮": "QUANSHU_WIKISOURCE_TRANSCRIPTION",
                 "五行局": "QUANSHU_WIKISOURCE_TRANSCRIPTION",
                 "十四主星": "QUANSHU_TRANSCRIPTION_RECONSTRUCTED_CROSSCHECK_V1",
@@ -608,6 +619,35 @@ mod tests {
         assert_eq!(v["chart"]["than"]["palace_vi"], "Phúc Đức");
         assert_eq!(v["chart"]["cuc"]["bureau"], 5);
         assert_eq!(v["horoscope"]["nominal_age_tuoi_mu"], 37);
+    }
+
+    #[test]
+    fn sinh_truoc_1968() {
+        // 15/06/1964 là mùng 6 tháng 5 năm Giáp Thìn; nhập ngày dương hay ngày âm ra cùng lá số.
+        let mut n = mau();
+        (n.nam, n.thang, n.ngay) = (1964, 6, 15);
+        let duong = lap_la_so(&n).expect("lập được");
+        let am = &duong["calendar"]["lunar"];
+        assert_eq!(
+            (&am["year"], &am["month"], &am["day"]),
+            (&1964.into(), &5.into(), &6.into())
+        );
+        assert_eq!(
+            duong["ruleset"]["calendar"],
+            khk_lich::am_lich::PRE1968_PROFILE_ID
+        );
+        assert!(duong["warnings"].to_string().contains("LUNAR_PRE1968_UTC8"));
+        (n.lich, n.thang, n.ngay) = (LoaiLich::Am, 5, 6);
+        let v = lap_la_so(&n).expect("lập được");
+        assert_eq!(v["calendar"]["solar_date_used"], "1964-06-15");
+        assert_eq!(v["chart"], duong["chart"]);
+        assert_eq!(v["horoscope"], duong["horoscope"]);
+        // Sinh 23 giờ tính sang hôm sau, qua chỗ nối hai profile.
+        (n.lich, n.nam, n.thang, n.ngay) = (LoaiLich::Duong, 1967, 12, 31);
+        (n.gio, n.gio_ty_muon) = (23, Some(crate::GioTyMuon::SangHomSau));
+        let v = lap_la_so(&n).expect("lập được");
+        assert_eq!(v["calendar"]["solar_date_used"], "1968-01-01");
+        assert_eq!(v["calendar"]["lunar"]["day"], 2);
     }
 
     #[test]

@@ -257,8 +257,7 @@ fn thieu(k: &str) -> LoiSo {
 /// Sổ Markdown của một kết quả (`render_md`), kể cả kết quả lỗi.
 ///
 /// # Errors
-/// [`LoiSo::Sap`] ở những chỗ bản Python sập khi in sổ (ví dụ `utc_offset: null`, năm xem trước
-/// đại hạn đầu).
+/// [`LoiSo::Sap`] ở những chỗ bản Python sập khi in sổ (ví dụ `utc_offset: null`).
 #[expect(
     clippy::too_many_lines,
     reason = "giữ một mạch như render_md() của bản Python để dễ đối chiếu từng dòng"
@@ -438,14 +437,22 @@ pub fn markdown(r: &Value) -> Result<String, LoiSo> {
         let o = |k: &str| -> Result<String, LoiSo> {
             h[k].get("palace_vi").map(str_py).ok_or_else(|| thieu(k))
         };
+        // Trẻ chưa tới tuổi khởi hạn (2 đến 6 tuổi mụ, tùy cục): Tử Vi không cho đại hạn, tiểu hạn.
+        let han = if h["tieu_han"].is_null() {
+            "chưa tới tuổi khởi hạn nên chưa có vận 10 năm (đại hạn) và vận năm (tiểu hạn)"
+                .to_owned()
+        } else {
+            format!(
+                "vận 10 năm (đại hạn) ở ô {}, vận năm (tiểu hạn) ở ô {}",
+                o("dai_han")?,
+                o("tieu_han")?
+            )
+        };
         out.push(format!(
-            "Năm xem {} {} ({} tuổi mụ): vận 10 năm (đại hạn) ở ô {}, vận năm (tiểu hạn) ở ô {}, \
-             Thái Tuế ở ô {}, Đẩu Quân ở ô {}.",
+            "Năm xem {} {} ({} tuổi mụ): {han}, Thái Tuế ở ô {}, Đẩu Quân ở ô {}.",
             str_py(&h["query_lunar_year"]),
             str_py(&h["year_can_chi_vi"]),
             str_py(&h["nominal_age_tuoi_mu"]),
-            o("dai_han")?,
-            o("tieu_han")?,
             str_py(&h["luu_nien"]["thai_tue_palace_vi"]),
             o("dau_quan")?
         ));
@@ -641,6 +648,9 @@ pub fn markdown(r: &Value) -> Result<String, LoiSo> {
                     o(bat.and_then(|b| b.get("dayun"))),
                     can_chi(bat.and_then(|b| b.get("liunian")).filter(|v| dung(Some(v)))),
                     tvj.map_or_else(String::new, |t| {
+                        if t["tieu_han"].is_null() {
+                            return "chưa tới tuổi khởi hạn".to_owned();
+                        }
                         let g = |k: &str| t.get(k).map_or_else(String::new, str_py);
                         format!("{}; tiểu hạn {}", g("dai_han"), g("tieu_han"))
                     }),

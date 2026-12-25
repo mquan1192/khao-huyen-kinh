@@ -559,6 +559,7 @@ Ngày âm lịch: {n} tháng {n} nhuận năm {x} ({n}), giờ {x}	Lunar date: d
 Nhật chủ (chữ đại diện cho người xem): {x}, {x}	Day Master (the character standing for the person): {1}, {2}	日主（本人を表す字）：{1}、{2}
 Nhật chủ của lá số (can ngày {x})	Day Master of the chart (day stem {1})	命式の日主（日干 {1}）
 Năm xem {n} {x} ({n} tuổi mụ): vận {n} năm (đại hạn) ở ô {x}, vận năm (tiểu hạn) ở ô {x}, {x} ở ô {x}, {x} ở ô {x}	Viewing {1} {2} (age {3}, East Asian count): {4}-year period (decade) in the {5} palace, year luck (minor limit) in the {6} palace, {7} in the {8} palace, {9} in the {10} palace	見る年 {1}年 {2}（数え{3}歳）：{4}年運（大限）は{5}宮、年運（小限）は{6}宮、{7}は{8}宮、{9}は{10}宮
+Năm xem {n} {x} ({n} tuổi mụ): chưa tới tuổi khởi hạn nên chưa có vận {n} năm (đại hạn) và vận năm (tiểu hạn), {x} ở ô {x}, {x} ở ô {x}	Viewing {1} {2} (age {3}, East Asian count): still below the starting age, so no {4}-year period (decade) or year luck (minor limit) yet, {5} in the {6} palace, {7} in the {8} palace	見る年 {1}年 {2}（数え{3}歳）：起限の年齢前のため{4}年運（大限）と年運（小限）はまだありません。{5}は{6}宮、{7}は{8}宮
 Năm xem {n} {x} 丙午 ({x}), tính từ {x}, {n} ngày {n}	Viewing {1} {2} 丙午 ({3}), from {4}, {5} on {6}	見る年 {1}年 {2}（{3}）、{4}（{6} {5}）から
 Năm xem {n} {x} ({x}), tính từ {x}, {n} ngày {n}	Viewing {1} {2} ({3}), from {4}, {5} on {6}	見る年 {1}年 {2}（{3}）、{4}（{6} {5}）から
 Quan hệ với Nhật chủ	Relation to the Day Master	日主との関係
@@ -3137,6 +3138,7 @@ Sinh cách giờ giao tiết chưa tới {n} giờ; giờ sinh lệch một chú
 Sinh sau {n} giờ tính sang hôm sau cần cộng ngày, mà năm này nằm ngoài phạm vi lịch đã kiểm chứng	Birth after {1}:00 counted as the next day needs the date moved, but this year lies outside the verified calendar range	{1}時以降の生まれを翌日とするには日の繰り越しが必要ですが、この年は検証済みの暦の範囲外です
 ĐH TH TT	DX XX TS	大 小 歳
 Người sinh trước năm {n}: năm âm lịch tính theo múi giờ UTC+{n}, như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in	People born before {1}: the lunar year uses time zone UTC+{2}, like calendars printed in Vietnam then; not compared day by day with print	{1}年より前の生まれ：旧暦の年は当時ベトナムで印刷された暦と同じUTC+{2}で計算。印刷された暦とは一日ごとには照合していません
+Người sinh trước năm {n}: ngày âm lịch tính theo múi giờ UTC+{n}, như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in	People born before {1}: the lunar date uses time zone UTC+{2}, like calendars printed in Vietnam then; not compared day by day with print	{1}年より前の生まれ：旧暦の日付は当時ベトナムで印刷された暦と同じUTC+{2}で計算。印刷された暦とは一日ごとには照合していません
 Không có ngày nào đạt mức Hợp trong khoảng này	No day reaches the Suitable level in this period	この期間に「適」に達する日はありません
 các vai: nguoi_mat, chu_tang, khac	roles: nguoi_mat (deceased), chu_tang (chief mourner), khac (other)	役割：nguoi_mat（故人）、chu_tang（喪主）、khac（その他）
 các vai: chu_nha, muon_tuoi, vo_chong, khac	roles: chu_nha (house owner), muon_tuoi (stand-in), vo_chong (spouse), khac (other)	役割：chu_nha（施主）、muon_tuoi（代役）、vo_chong（配偶者）、khac（その他）

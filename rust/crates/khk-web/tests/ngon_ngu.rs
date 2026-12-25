@@ -206,6 +206,8 @@ async fn moi_cau_co_ban_dich() {
     }
     for (phan, than) in [
         ("la-so", "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=nam&qy=2026"),
+        // Sinh trước 1968 (lưu ý âm lịch UTC+8).
+        ("la-so", "cal=solar&d=21&m=4&y=1964&t=14%3A00&g=nam&qy=2026"),
         ("diem-la", ""),
     ] {
         let dong = format!("POST /phan/{phan}");

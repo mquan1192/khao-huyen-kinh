@@ -210,6 +210,41 @@ mod tests {
     }
 
     #[test]
+    fn so_tre_nho() {
+        // Trẻ chưa tới tuổi khởi đại hạn: sổ vẫn in được, ghi rõ chưa vào vận.
+        let md = run_md_tho(Ok(
+            r#"{"calendar_type": "solar", "birth_time": "2025-06-15 08:00", "gender": "nữ",
+                "utc_offset": 7, "query_year": 2026,
+                "journal": [{"date": "2026-03-01", "text": "Đi nhà trẻ"}]}"#,
+        ));
+        assert_eq!(md["exit"], 0, "{md}");
+        let chu = md["text"].as_str().unwrap_or_default();
+        assert!(
+            chu.contains("chưa tới tuổi khởi hạn nên chưa có vận 10 năm (đại hạn) và vận năm (tiểu hạn), Thái Tuế"),
+            "{chu}"
+        );
+        assert!(chu.contains("| chưa tới tuổi khởi hạn |"), "{chu}");
+    }
+
+    #[test]
+    fn so_sinh_truoc_1968() {
+        // Cùng một người: nhập ngày âm hay ngày dương ra cùng Bát Tự.
+        let so = |lich: &str, ngay: &str| {
+            let r = lap(Ok(&format!(
+                r#"{{"calendar_type": "{lich}", "birth_time": "{ngay} 08:00", "gender": "nam",
+                    "utc_offset": 8, "query_year": 2026,
+                    "journal": [{{"date": "1967-03-01", "text": "a"}}]}}"#
+            )));
+            assert_eq!(r["ok"], true, "{r}");
+            r
+        };
+        let (duong, am) = (so("solar", "1965-06-14"), so("lunar", "1965-05-15"));
+        assert_eq!(duong["bat_tu"]["pillars"], am["bat_tu"]["pillars"]);
+        assert_eq!(duong["bat_tu"]["pillars"]["year"]["ganzhi"], "乙巳");
+        assert_eq!(duong["journal"][0]["tu_vi"]["tuoi_mu"], 3);
+    }
+
+    #[test]
     fn loi_co_ma_va_markdown() {
         let r = lap(Ok(r#"{"birth_time": "1990-05-15 14:30"}"#));
         assert_eq!(r["error"]["code"], "MISSING_GENDER");
