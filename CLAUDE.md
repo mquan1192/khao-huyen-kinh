@@ -1,5 +1,5 @@
 <!-- BEGIN qkit:writing-style -->
-## Văn phong và dịch (gói q-write 4.0.0)
+## Văn phong và dịch (gói q-write 4.1.0)
 
 - Viết, sửa hoặc dịch báo cáo, report, tài liệu, mail, biên bản, chat, ticket, bài viết, hướng dẫn, release note, prompt: dùng skill loại tài liệu của dự án trước (nếu có), sau đó skill `writing-style-check`, rồi chạy cổng tự soát của skill đó **trước khi trả lời hoặc ghi file**. Văn bản trong HTML, Excel, Word, PowerPoint do mình tạo cũng áp dụng.
 - Báo cáo / tài liệu tiếng Việt theo `writing-style-check` `references/style-guide-vi.md` § 1.1: giọng trung tính, dựa số liệu; tiêu đề → mục đích / phạm vi → phương pháp → kết quả (câu dẫn, "Nhận xét:" / "Kết luận:") → điều kiện → kết luận, "Định hướng:"; số dạng 1.234,5; ngày dd/mm/yyyy.
@@ -11,7 +11,7 @@
 <!-- END qkit:writing-style -->
 
 <!-- BEGIN khk-kb -->
-## KB dự án (gói q-kb 4.0.0)
+## KB dự án (gói q-kb 4.1.0)
 
 - Hỏi về dự án (môn nào tính gì, sách nào, quyết định nào, file nào): tra KB trước bằng `/kb-search <câu hỏi>` hoặc `q kb search "<từ khóa>" --top 5`. Mục lục: `kb/khk/du-an/INDEX.md`.
 - Mọi PR có sửa `skills/`, `du-lieu/`, `web/`, `rust/`, `docs/`, `README.md` hoặc `CLAUDE.md`: chạy trong `rust/` lệnh `cargo run -q -p khk-cong-cu -- sinh` rồi commit cả tệp sinh và thư mục `kb/`. `cargo test` đỏ nếu tệp sinh hoặc KB lệch với repo.

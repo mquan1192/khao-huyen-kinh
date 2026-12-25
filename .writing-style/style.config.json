@@ -1,5 +1,5 @@
 {
-  "_note": "q-write 4.0.0 (Q Kit). Skill đọc các khóa language, glossary, project_rules; bản 4.0 không còn hook nhắc bằng Python.",
+  "_note": "q-write 4.1.0 (Q Kit). Skill đọc các khóa language, glossary, project_rules; từ bản 4.0 không còn hook nhắc bằng Python.",
   "schema": 2,
   "language": "vi",
   "approver": "user",
