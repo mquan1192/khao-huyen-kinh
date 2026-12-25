@@ -4,6 +4,7 @@
 //!
 //! - [`trang`]: trang `GET /la-so` (biểu mẫu, thẻ Cách dùng, chỗ chèn kết quả).
 //! - [`ket_qua`]: đoạn `POST /phan/la-so` (ba thẻ Tử Vi, Bát Tự, Sổ, thanh xuất Markdown).
+//! - [`ket_qua_khong_gio`]: như trên khi không rõ giờ sinh (Bát Tự ba trụ).
 //! - [`so`]: đoạn `POST /phan/so` (Sổ vận mệnh, tải khi mở thẻ Sổ).
 //!
 //! Dữ liệu là JSON của `/api/tu-vi`, `/api/bat-tu`, `/api/van-menh?format=md` cho cùng đầu vào
@@ -12,18 +13,21 @@
 mod bat_tu;
 mod giai;
 mod huong_dan;
+mod khong_gio;
 mod nhap;
 mod so_md;
 mod tu_vi;
 
 use serde_json::Value;
 
-pub use nhap::{NAM_MAX, NAM_MIN, Nhap, TyMuon};
+pub use khong_gio::ket_qua as ket_qua_khong_gio;
+pub use nhap::{NAM_MAX, NAM_MIN, Nhap, NhapNgay, TyMuon};
 
 use crate::dung_chung::bo_ma_may;
 use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
+use crate::o_ngay::{ONgay, o_ngay};
 use huong_dan::{Cau, The};
 
 pub(crate) fn s<'v>(v: &'v Value, k: &str) -> &'v str {
@@ -280,25 +284,18 @@ fn chon(h: &mut Html, ten: &'static str, nhan: &str, cac: &[(&str, &str)]) {
     });
 }
 
-fn o_so(h: &mut Html, ten: &'static str, nhan: &'static str, dai: &'static str) {
-    h.the_rong(
-        "input",
-        &[
-            ("name", ten),
-            ("type", "text"),
-            ("inputmode", "numeric"),
-            ("autocomplete", "off"),
-            ("maxlength", dai),
-            ("pattern", "[0-9]*"),
-            ("placeholder", nhan),
-            ("aria-label", nhan),
-            ("required", "required"),
-        ],
-    );
+/// Giờ sinh có được để trống không.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum GioSinh {
+    /// Phải có giờ.
+    BatBuoc,
+    /// Thêm ô chọn "Không rõ giờ sinh" (`kg`). Ô giờ không gắn `required` (không có JavaScript vẫn gửi
+    /// được); máy chủ báo lỗi nếu cả hai đều trống.
+    ChoThieu,
 }
 
 /// Các ô ngày giờ sinh (`cal`, `d`, `m`, `y`, `leap`, `t`, `g`, `late`), dùng chung với phần Thử mù.
-pub(crate) fn cac_o_ngay_sinh(h: &mut Html) {
+pub(crate) fn cac_o_ngay_sinh(h: &mut Html, gio: GioSinh) {
     chon(
         h,
         "cal",
@@ -307,13 +304,15 @@ pub(crate) fn cac_o_ngay_sinh(h: &mut Html) {
     );
     h.the("fieldset", &[("class", "o o-ngay")], |h| {
         h.the_chu("legend", &[], "Ngày sinh");
-        h.the("div", &[("class", "ngay-o")], |h| {
-            o_so(h, "d", "Ngày", "2");
-            h.the_chu("i", &[("aria-hidden", "true")], "/");
-            o_so(h, "m", "Tháng", "2");
-            h.the_chu("i", &[("aria-hidden", "true")], "/");
-            o_so(h, "y", "Năm", "4");
-        });
+        o_ngay(
+            h,
+            &ONgay {
+                ten: ("d", "m", Some("y")),
+                nhan: "Ngày sinh",
+                lich: ("cal", "lunar"),
+                bat_buoc: true,
+            },
+        );
     });
     h.the("label", &[("class", "o o-nhuan")], |h| {
         h.the_rong(
@@ -324,11 +323,30 @@ pub(crate) fn cac_o_ngay_sinh(h: &mut Html) {
     });
     h.the("label", &[("class", "o o-gio")], |h| {
         h.the_chu("span", &[], "Giờ sinh");
-        h.the_rong(
-            "input",
-            &[("type", "time"), ("name", "t"), ("required", "required")],
-        );
+        let mut tt: Vec<ThuocTinh<'_>> = vec![("type", "time"), ("name", "t")];
+        if gio == GioSinh::ChoThieu {
+            tt.extend([("data-can", "1"), ("data-loi", nhap::THIEU_GIO)]);
+        } else {
+            tt.push(("required", "required"));
+        }
+        h.the_rong("input", &tt);
     });
+    if gio == GioSinh::ChoThieu {
+        h.the("label", &[("class", "o o-kg")], |h| {
+            h.the_rong(
+                "input",
+                &[("type", "checkbox"), ("name", "kg"), ("value", "1")],
+            );
+            h.the("span", &[], |h| {
+                h.the_chu("b", &[], "Không rõ giờ sinh");
+                h.the_chu(
+                    "small",
+                    &[("class", "mu")],
+                    "Vẫn xem được Bát Tự, trừ trụ giờ",
+                );
+            });
+        });
+    }
     chon(h, "g", "Giới tính", &[("nam", "Nam"), ("nữ", "Nữ")]);
     h.the("label", &[("class", "o o-ty")], |h| {
         h.the_chu("span", &[], "Sinh 23:00–23:59 thì");
@@ -358,7 +376,7 @@ fn bieu_mau(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32) {
             ("aria-label", "Ngày giờ sinh"),
         ],
         |h| {
-            cac_o_ngay_sinh(h);
+            cac_o_ngay_sinh(h, GioSinh::ChoThieu);
             h.the("details", &[("class", "o-them")], |h| {
                 h.the_chu("summary", &[], "Tùy chọn");
                 h.the("div", &[("class", "o-them-l")], |h| {
@@ -421,7 +439,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
                 h.the_chu(
                     "p",
                     &[("class", "mu")],
-                    "Nhập ngày giờ sinh một lần, xem Tử Vi, Bát Tự và Sổ vận mệnh.",
+                    "Nhập ngày giờ sinh một lần, xem Tử Vi, Bát Tự và Sổ vận mệnh. Không rõ giờ sinh vẫn xem được Bát Tự.",
                 );
             });
             h.the("div", &[("class", "ls-nhap")], |h| {
@@ -445,6 +463,51 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
 
 const THE: [(&str, &str); 3] = [("tv", "Tử Vi"), ("bt", "Bát Tự"), ("so", "Sổ")];
 
+/// Đầu kết quả: dòng người xem, nút Sửa, hàng thẻ (`mo` là thẻ mở sẵn).
+fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str) {
+    h.the("div", &[("class", "ls-dau")], |h| {
+        h.the("div", &[("class", "tieu")], |h| {
+            h.the_chu(
+                "h2",
+                &[("class", "ls-ai"), ("id", "h-kq"), ("tabindex", "-1")],
+                ai,
+            );
+            h.the_chu("p", &[("class", "mu")], dong_am);
+        });
+        h.the_chu(
+            "button",
+            &[("type", "button"), ("class", "nut-phu"), ("data-sua", "")],
+            "Sửa",
+        );
+    });
+    h.the(
+        "div",
+        &[
+            ("class", "sub ls-tab"),
+            ("role", "tablist"),
+            ("aria-label", "Môn"),
+        ],
+        |h| {
+            for (k, ten) in THE {
+                let id = format!("tab-{k}");
+                let pane = format!("ls-{k}");
+                h.the_chu(
+                    "button",
+                    &[
+                        ("type", "button"),
+                        ("role", "tab"),
+                        ("id", &id),
+                        ("aria-controls", &pane),
+                        ("aria-selected", if k == mo { "true" } else { "false" }),
+                        ("data-k", k),
+                    ],
+                    ten,
+                );
+            }
+        },
+    );
+}
+
 /// Đoạn kết quả của `POST /phan/la-so`: dòng người xem, ba thẻ (Tử Vi, Bát Tự, Sổ), thanh xuất
 /// Markdown. `tv` là kết quả `/api/tu-vi` (đã `ok`), `bt` là kết quả `/api/bat-tu` (có thể `ok: false`).
 pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value) -> String {
@@ -465,47 +528,7 @@ pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value) -> String 
         s(cal, "hour_branch_vi")
     );
     h.the("div", &[("class", "ls-kq")], |h| {
-        h.the("div", &[("class", "ls-dau")], |h| {
-            h.the("div", &[("class", "tieu")], |h| {
-                h.the_chu(
-                    "h2",
-                    &[("class", "ls-ai"), ("id", "h-kq"), ("tabindex", "-1")],
-                    &format!("{gioi} · {ngay} · {gio}"),
-                );
-                h.the_chu("p", &[("class", "mu")], &dong_am);
-            });
-            h.the_chu(
-                "button",
-                &[("type", "button"), ("class", "nut-phu"), ("data-sua", "")],
-                "Sửa",
-            );
-        });
-        h.the(
-            "div",
-            &[
-                ("class", "sub ls-tab"),
-                ("role", "tablist"),
-                ("aria-label", "Môn"),
-            ],
-            |h| {
-                for (i, (k, ten)) in THE.iter().enumerate() {
-                    let id = format!("tab-{k}");
-                    let pane = format!("ls-{k}");
-                    h.the_chu(
-                        "button",
-                        &[
-                            ("type", "button"),
-                            ("role", "tab"),
-                            ("id", &id),
-                            ("aria-controls", &pane),
-                            ("aria-selected", if i == 0 { "true" } else { "false" }),
-                            ("data-k", k),
-                        ],
-                        ten,
-                    );
-                }
-            },
-        );
+        dau_kq(h, &format!("{gioi} · {ngay} · {gio}"), &dong_am, "tv");
         pane(&mut *h, "tv", |h| tu_vi::pane(h, tv));
         pane(&mut *h, "bt", |h| {
             if co(bt, "ok") {

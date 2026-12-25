@@ -6,7 +6,7 @@
   const root = document.querySelector(".hn");
   const form = root && root.querySelector(".hn-form");
   if (!form) return;
-  const { $, $$, store, reduce } = window.QM;
+  const QM = window.QM, { $, $$, store, reduce } = QM;
   root.dataset.js = "1";
   const doc = (k) => { try { return JSON.parse(store.get(k) || "null"); } catch (e) { return null; } };
   const hop = root.classList.contains("ht");
@@ -53,6 +53,7 @@
     if (ds(ma).children.length >= TOI_DA) return null;
     const d = $(`#mau-${ma}`).content.firstElementChild.cloneNode(true);
     O[ma].forEach((ten, i) => { $(`[name=${ten}]`, d).value = gt[i] || ""; });
+    QM.oNgay(d);
     ds(ma).append(d);
     dongBo(ma);
     return d;

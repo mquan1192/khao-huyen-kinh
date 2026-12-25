@@ -36,7 +36,7 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 Điều hướng:
 
 - Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Lịch, Chọn ngày, Thêm. "Thêm" mở bảng mười một trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px: thanh trên: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Hỏi một việc, Văn khấn, "Thêm". Từ 1280 px thêm Hợp tuổi, Khoa học. "Thêm" chứa Từ điển, Khuôn mặt, Mộng và điềm, Nhắc ngày, Công cụ khác, Về QMystic và các trang chưa hiện trên thanh (anh Quân duyệt thứ tự ngày 24/12/2026). Không có thanh dưới.
+- Từ 1024 px: thanh trên: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Hỏi một việc, Văn khấn, "Thêm". Từ 1280 px thêm Hợp tuổi, Khoa học. Từ 1440 px hiện đủ mọi trang, không còn nút "Thêm" (anh Quân yêu cầu ngày 25/12/2026); dưới mức đó chữ không đủ chỗ nên "Thêm" chứa các trang chưa hiện. Thứ tự theo bản anh Quân duyệt ngày 24/12/2026. Không có thanh dưới.
 - Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
 - Nút bánh răng ở góc phải mở bảng cài đặt: Giao diện (Sáng, Tối, Tự động, có biểu tượng), Cỡ chữ (Nhỏ, Vừa, Lớn), Ngôn ngữ. Mỗi nhóm là một công tắc gạt, mỗi lựa chọn một nút, núm trượt sang nút đang chọn. Dưới nhóm Giao diện ghi giờ mặt trời mọc và lặn hôm nay ở TP.HCM, là lúc lựa chọn Tự động đổi màu.
 - Kinh luân ở Trang chủ: mỗi cột khuất một phần ba ngoài mép màn, độ mờ `--kl-mo` .2 (điện thoại .14, chỉ một cột).
@@ -186,7 +186,7 @@ Các điểm R4a làm khác hoặc chi tiết hơn đặc tả, kèm lý do:
 - Hỏi một việc có hai bảng Mai Hoa và Lục Hào; Công cụ khác có Lục Hào, Mai Hoa, Tam Thức, Lịch tiết khí và Thẻ cổ thư. Biểu mẫu Lục Hào và Mai Hoa có ở cả hai trang, cùng gửi tới một mảnh `/phan`.
 - Thêm so với bản cũ: công cụ Thẻ cổ thư và nút gieo ba đồng xu cho Lục Hào.
 - Tử Vi, Bát Tự, Sổ vận mệnh và Trạch Nhật chỉ hiện ở Công cụ khác dưới dạng thẻ dẫn sang Lá số và Chọn ngày.
-- Ô ngày giờ dùng `datetime-local` của trình duyệt, thay `dateBox` của bản cũ; cách hiện ngày theo ngôn ngữ của trình duyệt.
+- Ô ngày giờ: mục 21 (trước 25/12/2026 dùng ô `date`, `time`, `datetime-local` của trình duyệt).
 - Trên màn từ 1024 px, cột kết quả có ô chờ "Kết quả hiện ở đây sau khi bấm Tính" để cột phải không trống; dưới 1024 px ô chờ ẩn.
 - Về QMystic có liên kết `https://` ra trang nguồn của sách, nên kiểm đường dẫn gốc chấp nhận liên kết ngoài.
 - Chưa thử trên trình duyệt: luồng tìm kiếm của Từ điển, gửi biểu mẫu, chuyến xem Kỳ Môn, tải Markdown. Mảnh `/phan` đã có test so với `/api`.
@@ -289,3 +289,11 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Thẻ thay các mục "Cách dùng" cũ ở Lá số, Phong thủy, Về và các công cụ. Các thẻ "Cách đọc", "Đọc theo thứ tự nào" cạnh kết quả giữ nguyên.
 - Câu của phần tính có tên khóa và mã máy (`next_day`, `VN_AMLICH_UTC7_V1`…). Trang bỏ các mã đó bằng `dung_chung::bo_ma_may`; CLI và `/api/*` giữ nguyên.
 - Trang Về có phần "Trong trang có gì": 13 mục kèm một câu giới thiệu, bảng `CO_GI` trong `ve.rs`. Thêm trang mới thì thêm một dòng (test `du_moi_trang`).
+
+## 21. Ô ngày giờ và "Không rõ giờ sinh" (25/12/2026)
+
+- Mọi ô ngày, giờ dùng chung `web/giao-dien/ngay.js` và phần `.dp` trong `css/nen.css`: các ô Ngày / Tháng / Năm và Giờ : Phút gõ liền tay hoặc dán cả ngày, nút mở bảng lịch, nút mở bảng canh giờ, lời báo tiếng Việt cạnh ô. Thứ tự luôn là ngày, tháng, năm, không theo ngôn ngữ của trình duyệt.
+- Hai cách dùng: máy chủ dựng khung bằng `o_ngay.rs` (Lá số, Thử mù, Hợp tuổi, ngày giỗ), hoặc để ô `date`, `time`, `datetime-local` như thường và `ngay.js` thay lúc tải trang. Ô gốc thành ô ẩn, giữ tên và dạng giá trị nên máy chủ không đổi. Dòng thêm bằng JavaScript thì gọi `QM.oNgay(dòng)`.
+- Trang chọn Âm lịch thì bảng lịch hiện 30 ngày, không có thứ. Bảng canh giờ ghi giờ giữa canh; giờ Tý tách hai nửa vì từ 23 giờ có thể tính sang hôm sau.
+- Trình duyệt không có Popover API hoặc tắt JavaScript thì ô gốc vẫn gõ và gửi được.
+- **Không rõ giờ sinh** (ô `kg` ở Lá số): xem được Bát Tự với ba trụ năm, tháng, ngày. Máy chủ tính ở 13 giờ trải đủ 12 canh (`khong_gio` trong `khk-web`), `la_so/khong_gio.rs` chỉ giữ điều đúng với mọi giờ; tuổi khởi vận ghi thành khoảng. Ngày giao tiết thì trụ tháng ghi hai khả năng và không có đại vận. Tử Vi, Sổ vận mệnh và Thử mù vẫn phải có giờ, trang không đoán giờ thay người xem.

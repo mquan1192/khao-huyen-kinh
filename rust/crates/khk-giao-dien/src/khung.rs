@@ -94,8 +94,8 @@ pub enum BacTren {
     LuonCo,
     /// Từ 1280 px.
     Rong,
-    /// Luôn nằm trong bảng "Thêm".
-    KhongCo,
+    /// Từ 1440 px: thanh trên hiện đủ mười lăm trang, không còn nút "Thêm".
+    RatRong,
 }
 
 /// Các trang của giao diện mới, theo thứ tự mục từ trái sang phải (hướng chuyển cảnh theo thứ tự này).
@@ -156,22 +156,8 @@ impl Man {
     /// Bốn mục đầu của thanh dưới (dưới 1024 px); mục thứ năm là "Thêm".
     pub const DOCK: [Self; 4] = [Self::TrangChu, Self::LaSo, Self::Lich, Self::ChonNgay];
 
-    /// Chín mục của thanh trên (anh Quân duyệt thứ tự ngày 24/12/2026); mục cuối là "Thêm". Bảy mục đầu
-    /// hiện từ 1024 px, hai mục sau từ 1280 px ([`Man::bac_tren`]).
-    pub const TREN: [Self; 9] = [
-        Self::TrangChu,
-        Self::LaSo,
-        Self::Lich,
-        Self::ChonNgay,
-        Self::PhongThuy,
-        Self::Hoi,
-        Self::VanKhan,
-        Self::HopTuoi,
-        Self::KhoaHoc,
-    ];
-
     /// Mười một trang trong bảng "Thêm" của thanh dưới; từ 1024 px bảng chỉ hiện các trang không có trên
-    /// thanh trên.
+    /// thanh trên; từ 1440 px thanh trên có đủ mọi trang.
     pub const THEM: [Self; 11] = [
         Self::PhongThuy,
         Self::Hoi,
@@ -285,7 +271,7 @@ impl Man {
             | Self::MongDiem
             | Self::NhacNgay
             | Self::CongCu
-            | Self::Ve => BacTren::KhongCo,
+            | Self::Ve => BacTren::RatRong,
             _ => BacTren::LuonCo,
         }
     }
@@ -312,6 +298,21 @@ impl Man {
         }
     }
 
+    /// Trang có ô nhập ngày hoặc giờ (tải thêm [`JS_NGAY`]).
+    fn co_o_ngay(self) -> bool {
+        matches!(
+            self,
+            Self::LaSo
+                | Self::ChonNgay
+                | Self::VanKhan
+                | Self::Hoi
+                | Self::HopTuoi
+                | Self::NhacNgay
+                | Self::KhoaHoc
+                | Self::CongCu
+        )
+    }
+
     /// Tệp JavaScript riêng của trang (ngoài [`JS`]), nếu có.
     pub fn js(self) -> Option<&'static str> {
         match self {
@@ -336,6 +337,8 @@ const SPRITE: &str = include_str!("sprite.svg");
 
 /// Tệp JavaScript của mọi trang, theo thứ tự chạy (`defer`). `boot.js` chạy riêng trong `<head>`.
 pub const JS: [&str; 4] = ["lg.js", "core.js", "fx.js", "sky.js"];
+/// Ô ngày, giờ dùng chung; chạy trước tệp riêng của trang.
+const JS_NGAY: &str = "ngay.js";
 /// Kinh luân ở hai mép: chỉ Trang chủ có (anh Quân chọn ngày 23/12/2026).
 const JS_KINH_LUAN: &str = "kinh-luan.js";
 /// Dữ liệu giải nghĩa tải khi người dùng chạm thuật ngữ hoặc chữ Hán đầu tiên.
@@ -455,7 +458,8 @@ impl Thanh {
         match (self, m.bac_tren()) {
             (Self::Duoi, _) => "nv",
             (Self::Tren, BacTren::Rong) => "nt nt-r1",
-            (Self::Tren, BacTren::LuonCo | BacTren::KhongCo) => "nt",
+            (Self::Tren, BacTren::RatRong) => "nt nt-r2",
+            (Self::Tren, BacTren::LuonCo) => "nt",
         }
     }
 
@@ -499,12 +503,13 @@ impl Thanh {
 
     /// Nút "Thêm" (mở bảng `#them`); sáng lên và mang giọt kính khi trang đang mở nằm trong bảng.
     fn nut_them(self, h: &mut Html, dang_mo: Option<Man>) {
-        // `is-r1`: từ 1280 px mục đang mở đã nằm trên thanh, CSS tắt giọt kính của nút này.
+        // `is-r1`: từ 1280 px mục đang mở đã nằm trên thanh, CSS tắt giọt kính của nút này. Từ 1440 px
+        // thanh có đủ mọi trang, CSS ẩn cả nút.
         let (sang, lop) = match self {
             Self::Tren => match dang_mo.map_or(BacTren::LuonCo, Man::bac_tren) {
                 BacTren::LuonCo => (false, "nt nt-them"),
                 BacTren::Rong => (true, "nt nt-them is-on is-r1"),
-                BacTren::KhongCo => (true, "nt nt-them is-on"),
+                BacTren::RatRong => (true, "nt nt-them is-on"),
             },
             Self::Duoi if dang_mo.is_some_and(Man::trong_them_duoi) => (true, "nv nv-them is-on"),
             Self::Duoi => (false, "nv nv-them"),
@@ -558,7 +563,7 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
             &[("class", "lg nav-tren"), ("aria-label", "Mục chính")],
             |h| {
                 than_kinh(h);
-                for m in Man::TREN {
+                for m in Man::TAT_CA {
                     Thanh::Tren.muc(h, bc, m, man);
                 }
                 Thanh::Tren.nut_them(h, man);
@@ -610,7 +615,7 @@ fn bang_them(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                     let tt: &[ThuocTinh<'_>] = match m.bac_tren() {
                         BacTren::LuonCo => &[("class", "o-duoi")],
                         BacTren::Rong => &[("class", "o-r1")],
-                        BacTren::KhongCo => &[],
+                        BacTren::RatRong => &[],
                     };
                     h.the("li", tt, |h| {
                         let href = bc.lien_ket(m.duong_dan());
@@ -710,7 +715,8 @@ fn dung_trang(
             h.chu(&boot);
             h.chen_html_khong_thoat("\"></script>");
             let kinh_luan = (man == Some(Man::TrangChu)).then_some(JS_KINH_LUAN);
-            for js in JS.into_iter().chain(kinh_luan).chain(man.and_then(Man::js)) {
+            let ngay = man.is_some_and(Man::co_o_ngay).then_some(JS_NGAY);
+            for js in JS.into_iter().chain(kinh_luan).chain(ngay).chain(man.and_then(Man::js)) {
                 h.chen_html_khong_thoat("<script src=\"");
                 h.chu(&bc.tai_san(js));
                 h.chen_html_khong_thoat("\" defer></script>");
@@ -822,24 +828,8 @@ mod tests {
             for m in Man::TAT_CA {
                 let dich = format!("/{}", m.duong_dan());
                 let so = href.iter().filter(|h| **h == dich).count();
-                // Trang chủ: thanh trên, thanh dưới (và logo); sáu trang cuối chỉ có ở bảng Thêm.
-                let can = match m {
-                    Man::TrangChu => 3,
-                    Man::LaSo
-                    | Man::ChonNgay
-                    | Man::Lich
-                    | Man::VanKhan
-                    | Man::PhongThuy
-                    | Man::Hoi
-                    | Man::HopTuoi
-                    | Man::KhoaHoc => 2,
-                    Man::TuDien
-                    | Man::KhuonMat
-                    | Man::MongDiem
-                    | Man::NhacNgay
-                    | Man::CongCu
-                    | Man::Ve => 1,
-                };
+                // Thanh trên có mọi trang; thanh dưới hoặc bảng Thêm thêm một lần nữa; Trang chủ còn ở logo.
+                let can = if m == Man::TrangChu { 3 } else { 2 };
                 assert_eq!(so, can, "{man:?}: liên kết tới {dich}");
             }
             assert_eq!(
@@ -861,30 +851,13 @@ mod tests {
             }
             // Mục đang mở: aria-current ở mọi chỗ có liên kết tới trang (thanh trên, thanh dưới, bảng Thêm).
             let hien_tai = html.matches("aria-current=\"page\"").count();
-            let can = match man {
-                Man::TrangChu
-                | Man::LaSo
-                | Man::ChonNgay
-                | Man::Lich
-                | Man::VanKhan
-                | Man::PhongThuy
-                | Man::Hoi
-                | Man::HopTuoi
-                | Man::KhoaHoc => 2,
-                Man::TuDien
-                | Man::KhuonMat
-                | Man::MongDiem
-                | Man::NhacNgay
-                | Man::CongCu
-                | Man::Ve => 1,
-            };
-            assert_eq!(hien_tai, can, "{man:?}: aria-current");
+            assert_eq!(hien_tai, 2, "{man:?}: aria-current");
             // Một giọt kính trên mỗi thanh; mục chỉ hiện ở màn rộng có thêm giọt trên nút Thêm, CSS cho hiện
             // đúng một trong hai.
             assert_eq!(html.matches("class=\"giot\"").count(), 1, "{man:?}");
             let giot_tren = match man.bac_tren() {
-                BacTren::Rong => 2,
-                BacTren::LuonCo | BacTren::KhongCo => 1,
+                BacTren::Rong | BacTren::RatRong => 2,
+                BacTren::LuonCo => 1,
             };
             assert_eq!(
                 html.matches("class=\"giot-tren\"").count(),

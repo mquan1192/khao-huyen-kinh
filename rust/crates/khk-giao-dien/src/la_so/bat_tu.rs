@@ -217,6 +217,26 @@ fn cot(h: &mut Html, k: &str, nhan: &str, p: &Value) {
     });
 }
 
+/// Cột của trụ chưa biết: `hai` là hai khả năng của ngày giao tiết, trống khi thiếu giờ sinh.
+fn cot_thieu(h: &mut Html, k: &str, nhan: &str, hai: &[Value]) {
+    let lop = format!("pillar {k} thieu");
+    h.the("div", &[("class", &lop)], |h| {
+        h.the("span", &[("class", "lbl")], |h| giai::chu(h, nhan, nhan));
+        h.the_chu("span", &[("class", "big"), ("aria-hidden", "true")], "?");
+        if let [truoc, sau] = hai {
+            h.the_chu(
+                "span",
+                &[("class", "vi")],
+                truoc.as_str().unwrap_or_default(),
+            );
+            h.the_chu("small", &[("class", "mu")], "hoặc");
+            h.the_chu("span", &[("class", "vi")], sau.as_str().unwrap_or_default());
+        } else {
+            h.the_chu("small", &[("class", "mu")], "Cần giờ sinh");
+        }
+    });
+}
+
 /// `"4 tuổi 9.9 tháng (tuổi thực)"` → `"4 tuổi 9,9 tháng"`.
 fn tuoi_khoi_van(s: &str) -> String {
     let s = super::giai::bo_ngoac(s);
@@ -269,7 +289,7 @@ fn buoc_doc(r: &Value) -> Vec<Buoc> {
         },
         Buoc {
             dich: ".pillar.year .god|.pillar.month .god|.pillar.hour .god".into(),
-            loi: "Đọc tên nhỏ trên ba cột còn lại. Tên ấy cho biết chữ đó là gì với mình. Chạm tên để xem nghĩa.".into(),
+            loi: "Đọc tên nhỏ trên các cột còn lại. Tên ấy cho biết chữ đó là gì với mình. Chạm tên để xem nghĩa.".into(),
             cau: None,
         },
     ];
@@ -315,7 +335,11 @@ fn hop_xung(h: &mut Html, r: &Value) {
             h.the_chu(
                 "p",
                 &[("class", "mu none bt-hop")],
-                "Bốn trụ không có hợp, xung, hình, hại.",
+                if co(r, "ba_tru") {
+                    "Các trụ đã biết không có hợp, xung, hình, hại."
+                } else {
+                    "Bốn trụ không có hợp, xung, hình, hại."
+                },
             );
         } else {
             h.the("div", &[("class", "chips bt-hop")], |h| {
@@ -350,7 +374,11 @@ fn hop_xung(h: &mut Html, r: &Value) {
             h.the_chu(
                 "p",
                 &[("class", "mu none")],
-                "Không có thần sát nào rơi vào bốn trụ.",
+                if co(r, "ba_tru") {
+                    "Không có thần sát nào rơi vào các trụ đã biết."
+                } else {
+                    "Không có thần sát nào rơi vào bốn trụ."
+                },
             );
         } else {
             h.the("div", &[("class", "chips")], |h| {
@@ -423,6 +451,14 @@ fn dai_van(h: &mut Html, r: &Value) {
     h.the("h3", &[("class", "divider")], |h| {
         giai::chu(h, "Đại vận", "Đại vận");
     });
+    if !dy.is_object() {
+        h.the_chu(
+            "p",
+            &[("class", "mu none")],
+            "Ngày này có giờ giao tiết, đại vận đi từ trụ tháng nên phải có giờ sinh mới tính được.",
+        );
+        return;
+    }
     let dang = s(ln, "dayun_in_effect_mid_year");
     h.the(
         "div",
@@ -441,7 +477,13 @@ fn dai_van(h: &mut Html, r: &Value) {
                 h.the("div", &[("class", lop)], |h| {
                     han(h, s(x, "ganzhi"), "gz");
                     h.the_chu("div", &[], s(x, "vi"));
-                    let tuoi = x["start_age_years"].as_f64().map_or(0.0, f64::floor);
+                    let tuoi = match s(x, "tuoi_vi") {
+                        "" => x["start_age_years"]
+                            .as_f64()
+                            .map_or(0.0, f64::floor)
+                            .to_string(),
+                        khoang => khoang.to_owned(),
+                    };
                     h.the("small", &[], |h| {
                         h.chu(&format!("{tuoi} tuổi · "));
                         let tg = s(&x["stem_ten_god"], "vi");
@@ -479,7 +521,9 @@ fn luu_nien(h: &mut Html, r: &Value) {
                 h.chu(&format!("{na}: "));
                 let tg = s(&ln["stem_ten_god"], "vi");
                 giai::chu(h, tg, tg);
-                if dang.is_ascii() {
+                if dang.is_empty() {
+                    // Không rõ giờ sinh: đại vận đang đi còn tùy giờ.
+                } else if dang.is_ascii() {
                     // Engine trả một mã khi tuổi còn nhỏ hơn tuổi khởi vận.
                     h.chu(" · chưa vào đại vận đầu tiên");
                 } else {
@@ -552,21 +596,37 @@ pub(crate) fn pane(h: &mut Html, r: &Value) {
         } else {
             "nghịch"
         };
-        h.the_chu(
-            "p",
-            &[("class", "wg bt-sum")],
-            &format!(
-                "Nhật chủ {} {} ({} {}) · nguyệt lệnh {thang} · khởi vận {}, {huong}",
-                can_chi_vi(s(dm, "stem")),
-                s(dm, "stem"),
-                s(dm, "polarity"),
-                s(dm, "element"),
-                tuoi_khoi_van(s(dy, "start_age_vi"))
-            ),
+        let mut tom = format!(
+            "Nhật chủ {} {} ({} {})",
+            can_chi_vi(s(dm, "stem")),
+            s(dm, "stem"),
+            s(dm, "polarity"),
+            s(dm, "element"),
         );
+        if p["month"]["ganzhi"].is_string() {
+            let _ = write!(tom, " · nguyệt lệnh {thang}");
+        }
+        if dy.is_object() {
+            let _ = write!(
+                tom,
+                " · khởi vận {}, {huong}",
+                tuoi_khoi_van(s(dy, "start_age_vi"))
+            );
+        }
+        h.the_chu("p", &[("class", "wg bt-sum")], &tom);
+        if co(r, "ba_tru") {
+            h.the_chu(
+                "p",
+                &[("class", "mu bt-thieu")],
+                "Không rõ giờ sinh nên trang chỉ ghi những điều đúng với mọi giờ trong ngày. Nếu sinh từ 23 giờ trở đi, có cách tính lấy trụ ngày của hôm sau.",
+            );
+        }
         h.the("div", &[("class", "wg pillars")], |h| {
             for (k, nhan) in TRU {
-                cot(h, k, nhan, &p[k]);
+                match p[k]["hai"].as_array() {
+                    Some(hai) => cot_thieu(h, k, nhan, hai),
+                    None => cot(h, k, nhan, &p[k]),
+                }
             }
         });
         hop_xung(h, r);

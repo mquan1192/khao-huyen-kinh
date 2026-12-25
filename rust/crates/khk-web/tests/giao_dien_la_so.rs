@@ -462,6 +462,60 @@ fn tru(html: &str) -> Vec<String> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn khong_ro_gio_sinh() {
+    let port = mo();
+    let (ma, html) = phan(
+        port,
+        "la-so",
+        "cal=solar&d=21&m=4&y=1990&g=nam&kg=1&qy=2026",
+    )
+    .await;
+    assert_eq!(ma, 200, "{html}");
+    co(&html, "không rõ giờ", "đầu kết quả");
+    co(&html, "<div class=\"pillar hour thieu\">", "trụ giờ");
+    co(&html, "Tử Vi cần giờ sinh", "Tử Vi");
+    // Ba trụ đã biết đúng như khi có giờ.
+    let (_, du) = phan(
+        port,
+        "la-so",
+        "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=nam&qy=2026",
+    )
+    .await;
+    for ten in &tru(&du)[..3] {
+        co(&html, &format!("<span class=\"vi\">{ten}</span>"), "trụ");
+    }
+    // Cùng ngày nhập theo âm lịch (26/3 Canh Ngọ) cho cùng ngày dương.
+    let (ma, am) = phan(
+        port,
+        "la-so",
+        "cal=lunar&d=26&m=3&y=1990&g=nam&kg=1&qy=2026",
+    )
+    .await;
+    assert_eq!(ma, 200, "{am}");
+    co(
+        &am,
+        &format!("<span class=\"vi\">{}</span>", tru(&du)[2]),
+        "trụ ngày",
+    );
+    // Ngày Lập Hạ: trụ tháng tùy giờ nên ghi hai khả năng, không chọn thay người xem.
+    let (ma, giao) = phan(port, "la-so", "cal=solar&d=6&m=5&y=1990&g=nam&kg=1&qy=2026").await;
+    assert_eq!(ma, 200, "{giao}");
+    co(
+        &giao,
+        "<div class=\"pillar month thieu\">",
+        "ngày giao tiết",
+    );
+    co(&giao, "phải có giờ sinh mới tính được", "đại vận");
+    // Ngày không có thật vẫn bị từ chối.
+    for bm in [
+        "cal=solar&d=31&m=2&y=1990&g=nam&kg=1",
+        "cal=lunar&d=30&m=2&y=1991&leap=1&g=nam&kg=1",
+    ] {
+        assert_eq!(phan(port, "la-so", bm).await.0, 422, "{bm}");
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn bat_tu_gio_ty_muon_khop_api() {
     let port = mo();
     // (biểu mẫu, dữ liệu Tử Vi để tìm ngày dương thật, giới tính)

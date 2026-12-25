@@ -49,6 +49,7 @@
     $("[name=pname]", row).value = p.name || "";
     $("[name=pbirth]", row).value = p.birth_date || "";
     sel.addEventListener("change", () => doiVai(row));
+    window.QM.oNgay(row);
     list.append(row);
     doiVai(row);
   }

@@ -10,7 +10,7 @@ use crate::chu::Bo;
 use crate::{Ngu, bang, dau_bang};
 
 /// Thuộc tính người xem đọc được.
-const THUOC_TINH: [&str; 10] = [
+const THUOC_TINH: [&str; 11] = [
     "aria-label",
     "title",
     "placeholder",
@@ -21,6 +21,7 @@ const THUOC_TINH: [&str; 10] = [
     "data-chu",
     "data-nhan",
     "data-ten",
+    "data-loi",
 ];
 
 /// Ngữ cảnh đứng trước câu trong bảng, dạng "gioi:Nam".

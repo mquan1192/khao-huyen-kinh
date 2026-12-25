@@ -19,7 +19,7 @@
 
 | | |
 |---|---|
-| 🌌 **Xem lá số** | Nhập ngày giờ sinh một lần, xem lá số Tử Vi 12 cung, tứ trụ Bát Tự và Sổ vận mệnh. Chạm một cung là sáng ô chiếu, có hướng dẫn đọc từng bước. |
+| 🌌 **Xem lá số** | Nhập ngày giờ sinh một lần, xem lá số Tử Vi 12 cung, tứ trụ Bát Tự và Sổ vận mệnh. Không rõ giờ sinh vẫn xem được Bát Tự ba trụ. Chạm một cung là sáng ô chiếu, có hướng dẫn đọc từng bước. |
 | 📅 **Lịch và chọn ngày** | Lịch vạn niên dạng tháng: âm lịch, can chi, tiết khí, giờ hoàng đạo, tuổi xung, thần sát. Chọn ngày cho 93 việc theo Khâm Định Hiệp Kỷ Biện Phương Thư. |
 | 🧭 **Phong thủy** | Năm bước từ người ở tới kết luận: la bàn 24 sơn, Bát Trạch, phi tinh Huyền Không, thế đất, Thước Lỗ Ban, cách sửa. So được 2 đến 3 căn khi đang chọn nhà. |
 | ☯️ **Hỏi một việc** | Lập quẻ Mai Hoa, Lục Hào hoặc bàn Đại Lục Nhâm cho việc đang hỏi; Kỳ Môn, Thái Ất, Thất Chính cho người đã quen. |

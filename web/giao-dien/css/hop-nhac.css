@@ -32,8 +32,6 @@
 .hn-chon label:has(:focus-visible){outline:2.5px solid var(--focus);outline-offset:2px}
 .hn .hn-nguoi>legend~*{margin-top:12px}
 .hn .hn-nguoi>legend+*{margin-top:0}
-.hn-ngay{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
-.hn-ngay input{text-align:center}
 .hn-nhuan{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .hn-nguoi:not(:has([value=am]:checked)) .hn-nhuan{display:none}
 .hn input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--vi)}
@@ -73,9 +71,8 @@
 .nn-o b{font-weight:500}
 .nn-ds{display:grid;gap:10px;margin-bottom:10px}
 .nn-dong{display:grid;gap:8px;align-items:center}
-.nn-gio{grid-template-columns:minmax(0,1fr) 66px 72px 44px}
-.nn-ngay{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
-.nn-dong input[inputmode]{text-align:center;padding:0 4px}
+.nn-gio{grid-template-columns:minmax(0,1fr) 176px 44px}
+.nn-ngay{grid-template-columns:minmax(0,1fr) 232px 44px}
 .nn-xoa{display:none}
 .hn[data-js] .nn-xoa{display:inline-grid}
 .nn-xoa .ic{width:18px;height:18px}
@@ -99,4 +96,6 @@
   .hn-wrap{grid-template-columns:minmax(360px,5fr) minmax(0,7fr);align-items:start}
   .hn-kq:has(>.kq-cho){display:grid}
 }
-@media (max-width:420px){.nn-ngay{grid-template-columns:minmax(0,1fr) 148px 44px}.nn-lcs{grid-template-columns:1.35fr 1fr}.hn select{padding:0 6px 0 10px;font-size:1rem}.nn-gio{grid-template-columns:minmax(0,1fr) 56px 62px 44px}}
+@media (max-width:420px){.nn-lcs{grid-template-columns:1.35fr 1fr}.hn select{padding:0 6px 0 10px;font-size:1rem}}
+/* điện thoại: ô ngày xuống hàng dưới tên, để đủ chỗ chạm */
+@media (max-width:600px){.nn-dong{grid-template-columns:minmax(0,1fr) 44px}.nn-dong>:is(.dp,.dp-doi){grid-area:2/1}.nn-dong+.nn-dong{margin-top:6px}}

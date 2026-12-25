@@ -115,8 +115,8 @@ pub(crate) const LA_SO: GiaiNghia = GiaiNghia {
     la_gi: "Lá số là bảng lập từ ngày giờ sinh. Người xưa đọc bảng này để nói về tính cách và từng giai đoạn của một người. Trang có hai môn: Tử Vi và Bát Tự.",
     dung: &[
         "Chọn Dương lịch hoặc Âm lịch, theo ngày sinh mình biết.",
-        "Gõ ngày, tháng, năm và giờ sinh. Chọn Nam hoặc Nữ.",
-        "Bấm Xem lá số. Lá số hiện ngay bên dưới, kèm cách đọc.",
+        "Gõ ngày, tháng, năm và giờ sinh, hoặc bấm biểu tượng lịch để chọn. Không nhớ giờ thì chọn Không rõ giờ sinh.",
+        "Chọn Nam hoặc Nữ rồi bấm Xem lá số. Lá số hiện ngay bên dưới, kèm cách đọc.",
     ],
     doc: &[
         "Mới xem lần đầu thì đọc Tử Vi trước, bắt đầu từ ô Mệnh.",
@@ -152,7 +152,7 @@ pub(crate) const LA_SO: GiaiNghia = GiaiNghia {
         ),
         (
             "Không nhớ giờ sinh thì sao?",
-            "Lá số cần giờ sinh: mỗi giờ (2 tiếng) cho ra một lá số khác. Nên hỏi người nhà cho đúng giờ.",
+            "Chọn Không rõ giờ sinh để xem Bát Tự với ba trụ năm, tháng, ngày. Tử Vi và Sổ vận mệnh phải có giờ sinh, vì mỗi giờ (2 tiếng) cho ra một lá số khác. Chỉ nhớ khoảng giờ thì bấm biểu tượng đồng hồ rồi chọn canh giờ.",
         ),
         (
             "Sinh từ 23 giờ tới trước 0 giờ?",
