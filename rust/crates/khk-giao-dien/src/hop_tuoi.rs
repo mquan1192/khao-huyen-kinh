@@ -10,6 +10,7 @@ use crate::dung_chung::{mang, s};
 use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
+use crate::o_ngay::{ONgay, o_ngay};
 
 /// Nhóm nút chọn một (radio), không cần JavaScript.
 fn chon(h: &mut Html, nhan: &str, ten: &str, muc: &[(&str, &str)], dang: &str) {
@@ -54,28 +55,16 @@ fn o_nguoi(h: &mut Html, i: &str, nhan: &str, gioi: &str) {
                 &[("duong", "Dương lịch"), ("am", "Âm lịch")],
                 "duong",
             );
-            h.the("div", &[("class", "hn-ngay")], |h| {
-                for (ma, goi, nhan, dai) in [
-                    ("d", "Ngày", "Ngày sinh", "2"),
-                    ("m", "Tháng", "Tháng sinh", "2"),
-                    ("y", "Năm", "Năm sinh, 4 số", "4"),
-                ] {
-                    let ten = format!("{ma}{i}");
-                    h.the_rong(
-                        "input",
-                        &[
-                            ("type", "text"),
-                            ("inputmode", "numeric"),
-                            ("pattern", "[0-9]*"),
-                            ("name", &ten),
-                            ("maxlength", dai),
-                            ("placeholder", goi),
-                            ("aria-label", nhan),
-                            ("required", "required"),
-                        ],
-                    );
-                }
-            });
+            let [ngay, thang, nam] = ["d", "m", "y"].map(|k| format!("{k}{i}"));
+            o_ngay(
+                h,
+                &ONgay {
+                    ten: (&ngay, &thang, Some(&nam)),
+                    nhan: "Ngày sinh",
+                    lich: (&lich, "am"),
+                    bat_buoc: true,
+                },
+            );
             h.the("label", &[("class", "hn-nhuan")], |h| {
                 let ten = format!("nhuan{i}");
                 h.the_rong(

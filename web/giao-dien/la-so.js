@@ -1,6 +1,6 @@
 /* QMystic, màn Lá số: phần tương tác thêm cho trang đã dựng ở máy chủ (đi cùng css/la-so.css).
    1. Biểu mẫu: nhớ lần nhập gần nhất trên máy này (khóa "khk.laso" như bản cũ), hiện ô "sinh 23 giờ" khi cần,
-      gõ đủ ngày thì nhảy sang tháng, năm.
+      khóa ô giờ khi chọn "Không rõ giờ sinh". Ô ngày và ô giờ ở ngay.js.
    2. Kết quả: ba thẻ Tử Vi, Bát Tự, Sổ (trượt theo hướng bấm); Sổ chỉ soạn khi mở thẻ lần đầu.
    3. Lá số: chạm một ô thì ô ấy, ô đối diện và hai ô tam hợp sáng lên, sky.js nối chúng như chòm sao (qm:cung);
       chế độ Gọn, Đủ sao, Đọc từng ô nhớ ở khóa "khk-laso-full".
@@ -25,25 +25,22 @@
     if (cu.g) chon("g", cu.g);
     for (const k of ["d", "m", "y", "t"]) if (cu[k] != null && cu[k] !== "" && !o(k).value) o(k).value = String(cu[k]);
     o("leap").checked = !!cu.leap;
+    o("kg").checked = !!cu.kg;
     const ty = $(".o-ty", form), late = o("late");
+    const oGio = $$(".o-gio input", form);
     const dongBo = () => {
-      const on = /^23:/.test(o("t").value);
+      // Không rõ giờ: khóa ô giờ để trình duyệt không đòi và không gửi.
+      const kg = o("kg").checked, on = !kg && /^23:/.test(o("t").value);
+      for (const i of oGio) i.disabled = kg;
       ty.classList.toggle("is-on", on);
       late.required = on;
     };
-    form.addEventListener("input", (e) => {
-      dongBo();
-      const t = e.target;
-      if (e.inputType && e.inputType.startsWith("insert") && t.value.length >= t.maxLength && t.maxLength > 0) {
-        if (t.name === "d") o("m").focus();
-        else if (t.name === "m") o("y").focus();
-      }
-    });
+    form.addEventListener("input", dongBo);
     dongBo();
     form.addEventListener("submit", () => {
       const cal = form.querySelector('[name="cal"]:checked'), g = form.querySelector('[name="g"]:checked');
       store.set(KHOA, JSON.stringify({ cal: cal ? cal.value : "solar", d: Number(o("d").value), m: Number(o("m").value),
-        y: Number(o("y").value), leap: o("leap").checked, t: o("t").value, g: g ? g.value : "nam" }));
+        y: Number(o("y").value), leap: o("leap").checked, t: o("t").value, kg: o("kg").checked, g: g ? g.value : "nam" }));
     });
   }
 
@@ -225,16 +222,18 @@
       moThe(t.dataset.k, true);
     });
     for (const p of panes) p.addEventListener("animationend", (e) => { if (e.target === p) p.classList.remove("vao-phai", "vao-trai"); });
-    moThe("tv", false);
+    moThe((tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0]).dataset.k, false);
 
-    const sua = $("[data-sua]", kq);
-    if (sua) sua.addEventListener("click", () => {
+    for (const sua of $$("[data-sua]", kq)) sua.addEventListener("click", () => {
       trang.classList.remove("co-kq");
-      const d = form && form.elements.d;
-      if (d) { d.focus({ preventScroll: true }); form.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" }); }
+      if (!form) return;
+      const gio = sua.dataset.sua === "gio", kg = form.elements.kg;
+      if (gio) { kg.checked = false; kg.dispatchEvent(new Event("input", { bubbles: true })); }
+      form.elements[gio ? "t" : "d"].focus({ preventScroll: true });
+      form.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
     });
 
-    if (tv) {
+    if (tv && $(".ls-che-do", tv)) {
       const r = $(`.ls-che-do input[value="${store.get(KHOA_CHE_DO) || "0"}"]`, tv);
       if (r) r.checked = true;
       $(".ls-che-do", tv).addEventListener("change", (e) => {

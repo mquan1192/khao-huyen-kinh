@@ -112,6 +112,7 @@
 - 18. Tiếng Anh và tiếng Nhật (22/12/2026)
 - 19. Khoa học (23/12/2026)
 - 20. Hướng dẫn và giải nghĩa (23/12/2026)
+- 21. Ô ngày giờ và "Không rõ giờ sinh" (25/12/2026)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

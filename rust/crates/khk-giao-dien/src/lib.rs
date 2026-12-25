@@ -28,6 +28,7 @@ pub mod man_cho;
 pub mod mong_diem;
 pub mod ngay;
 pub mod nhac_ngay;
+mod o_ngay;
 pub mod phan;
 pub mod phong_thuy;
 pub mod tieu_luc_nham;

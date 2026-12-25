@@ -7,6 +7,7 @@ use crate::dung_chung::lien_ket_van_khan;
 use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
 use crate::khung::{self, BoiCanh, Man, bieu_tuong};
+use crate::o_ngay::{ONgay, o_ngay};
 
 /// Một ngày trong bản xem trước.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,23 +56,25 @@ fn nut_xoa(h: &mut Html) {
 
 fn dong_gio(h: &mut Html) {
     h.the("div", &[("class", "nn-dong nn-gio")], |h| {
-        for (ten, goi, nhan, so) in [
-            ("gten", "Giỗ ai, ví dụ ông nội", "Giỗ ai", false),
-            ("gd", "Ngày", "Ngày âm lịch", true),
-            ("gm", "Tháng", "Tháng âm lịch", true),
-        ] {
-            let mut tt: Vec<ThuocTinh<'_>> = vec![
+        h.the_rong(
+            "input",
+            &[
                 ("type", "text"),
-                ("name", ten),
-                ("placeholder", goi),
-                ("aria-label", nhan),
-                ("maxlength", if so { "2" } else { "60" }),
-            ];
-            if so {
-                tt.extend([("inputmode", "numeric"), ("pattern", "[0-9]*")]);
-            }
-            h.the_rong("input", &tt);
-        }
+                ("name", "gten"),
+                ("placeholder", "Giỗ ai, ví dụ ông nội"),
+                ("aria-label", "Giỗ ai"),
+                ("maxlength", "60"),
+            ],
+        );
+        o_ngay(
+            h,
+            &ONgay {
+                ten: ("gd", "gm", None),
+                nhan: "Ngày giỗ âm lịch",
+                lich: ("", "1"),
+                bat_buoc: false,
+            },
+        );
         nut_xoa(h);
     });
 }
@@ -93,6 +96,7 @@ fn dong_ngay(h: &mut Html) {
             &[
                 ("type", "date"),
                 ("name", "nngay"),
+                ("min", "1900-01-01"),
                 ("max", "2100-12-31"),
                 ("aria-label", "Ngày dương lịch"),
             ],

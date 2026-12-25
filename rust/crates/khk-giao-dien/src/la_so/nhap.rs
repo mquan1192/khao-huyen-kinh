@@ -19,6 +19,9 @@ pub enum TyMuon {
     NgayCu,
 }
 
+/// Lời báo khi để trống giờ sinh ở trang cho chọn "Không rõ giờ sinh".
+pub(super) const THIEU_GIO: &str = "Gõ giờ sinh, hoặc chọn “Không rõ giờ sinh”.";
+
 impl TyMuon {
     fn ma(self) -> &'static str {
         match self {
@@ -257,9 +260,66 @@ impl Nhap {
     }
 }
 
+/// Dữ liệu đã kiểm khi người nhập chọn "Không rõ giờ sinh" (ô `kg`). Kiểu riêng để không thể đưa nhầm
+/// vào Tử Vi, Sổ vận mệnh hay Thử mù, là những chỗ phải có giờ.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NhapNgay(Nhap);
+
+impl NhapNgay {
+    /// Người nhập đã chọn "Không rõ giờ sinh".
+    pub fn da_chon(bm: &[(String, String)]) -> bool {
+        !lay(bm, "kg").is_empty()
+    }
+
+    /// Đọc biểu mẫu như [`Nhap::doc`], bỏ qua các ô giờ (`t`, `late`).
+    ///
+    /// # Errors
+    ///
+    /// Lời báo tiếng Việt cho người nhập khi một ô chưa đúng.
+    pub fn doc(bm: &[(String, String)], nam_nay: i32) -> Result<Self, String> {
+        let mut f: Vec<(String, String)> = bm
+            .iter()
+            .filter(|(k, _)| k != "t" && k != "late")
+            .cloned()
+            .collect();
+        // Giờ này chỉ để qua bước kiểm; `bat_tu` luôn nhận giờ từ nơi gọi.
+        f.push(("t".to_owned(), "00:00".to_owned()));
+        Nhap::doc(&f, nam_nay).map(Self)
+    }
+
+    /// (năm, tháng, ngày) như người nhập.
+    pub fn ngay(&self) -> (i32, u32, u32) {
+        (self.0.nam, self.0.thang, self.0.ngay)
+    }
+
+    /// Ngày nhập theo âm lịch.
+    pub fn am_lich(&self) -> bool {
+        self.0.am_lich
+    }
+
+    /// Tháng nhuận (chỉ khi âm lịch).
+    pub fn nhuan(&self) -> bool {
+        self.0.nhuan
+    }
+
+    /// Dữ liệu cho `POST /api/bat-tu` với một giờ thử trong ngày; từ 23 giờ thì giữ ngày cũ.
+    pub fn bat_tu(&self, ngay_duong: &str, gio: &str) -> Value {
+        let mut n = self.0.clone();
+        gio.clone_into(&mut n.gio);
+        n.ty_muon = gio.starts_with("23").then_some(TyMuon::NgayCu);
+        n.bat_tu(ngay_duong)
+    }
+
+    /// Ngày sinh và giới tính để in.
+    pub fn tom_tat(&self) -> [String; 2] {
+        let [ngay, _, gioi] = self.0.tom_tat();
+        [ngay, gioi]
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{Nhap, TyMuon};
+    use super::{Nhap, NhapNgay, TyMuon};
 
     fn bm(cap: &[(&str, &str)]) -> Vec<(String, String)> {
         cap.iter()
@@ -357,5 +417,19 @@ mod tests {
         assert!(co(&[("utc", "15")]).is_err());
         assert!(co(&[("utc", "7.3")]).is_err());
         assert!(co(&[("utc", "-0")]).is_ok());
+    }
+
+    #[test]
+    fn khong_ro_gio() {
+        let f = bm(&[("d", "21"), ("m", "4"), ("y", "1990"), ("kg", "1")]);
+        assert!(NhapNgay::da_chon(&f));
+        assert!(Nhap::doc(&f, 2026).is_err());
+        let n = NhapNgay::doc(&f, 2026).expect("đúng");
+        assert_eq!(n.tom_tat(), ["21/04/1990".to_owned(), "Nam".to_owned()]);
+        let v = n.bat_tu("1990-04-21", "23:59");
+        assert_eq!(v["birth_time"], "1990-04-21 23:59");
+        assert_eq!(v["late_zi_rule"], "same_day");
+        assert!(n.bat_tu("1990-04-21", "02:00")["late_zi_rule"].is_null());
+        assert!(NhapNgay::doc(&bm(&[("d", "31"), ("m", "2"), ("y", "1990")]), 2026).is_err());
     }
 }

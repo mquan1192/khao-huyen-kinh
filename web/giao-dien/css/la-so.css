@@ -9,12 +9,9 @@
 .ls-nhap{display:grid;gap:var(--gap);align-items:start}
 .ls-form{display:grid;gap:14px}
 .ls-form .o{display:grid;gap:6px;margin:0;padding:0;border:0;min-width:0}
-.ls-form legend,.ls-form .o>span{padding:0;font-size:.8rem;font-weight:500;color:var(--mu)}
+.ls-form legend,.ls-form .o>span:not(.dp,.dp-doi){padding:0;font-size:.8rem;font-weight:500;color:var(--mu)}
 .ls-form input[type=text],.ls-form input[type=time],.ls-form input[type=number],.ls-form select{width:100%;min-height:46px;padding:0 12px;border-radius:14px;border:1px solid var(--edge);background:var(--o-nen);color:var(--tx);font:inherit;font-size:1rem}
 .ls-form input:focus-visible,.ls-form select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.ngay-o{display:grid;grid-template-columns:1fr auto 1fr auto 1.5fr;align-items:center;gap:6px}
-.ngay-o i{font-style:normal;color:var(--mu)}
-.ngay-o input{text-align:center}
 .chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;border-radius:999px;background:var(--tint2);box-shadow:var(--rim)}
 .chon label,.ls-che-do label{position:relative;display:grid;place-items:center;min-height:40px;padding:0 12px;border-radius:999px;cursor:pointer;color:var(--mu);font-size:.86rem;font-weight:500;text-align:center;transition:background-color .25s,color .25s}
 .chon input,.ls-che-do input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -22,7 +19,10 @@
 .chon label:has(:focus-visible),.ls-che-do label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .ls-form .o-nhuan{display:none;grid-template-columns:auto 1fr;align-items:center;gap:10px;min-height:44px;font-size:.9rem;cursor:pointer}
 .ls-form:has([name=cal][value=lunar]:checked) .o-nhuan{display:grid}
-.o-nhuan input{width:20px;height:20px;margin:0;accent-color:var(--vi)}
+.ls-form .o-kg{grid-template-columns:auto 1fr;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.ls-form .o-kg>span{display:grid;color:var(--tx);font-size:.92rem}.o-kg b{font-weight:500}.o-kg small{font-size:.8rem}
+.ls-form:has([name=kg]:checked) :is(.o-gio,.o-ty){display:none}
+:is(.o-nhuan,.o-kg) input{width:20px;height:20px;margin:0;accent-color:var(--vi)}
 .ls-form.js .o-ty:not(.is-on){display:none}
 .o-them{border-top:1px solid var(--edge);padding-top:6px}
 .o-them summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-size:.86rem;font-weight:500}
@@ -76,6 +76,10 @@ details:is(.ghi-chu,.tour-src,.pc-minor)>summary::after{margin-left:2px}
 .ls-pane{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
 .ls-kq.js .ls-pane:not(.is-on){display:none}
 .ls-kq:not(.js) .ls-pane+.ls-pane{border-top:1px solid var(--edge);padding-top:var(--gap)}
+.ls-can-gio{display:grid;justify-items:start;gap:10px;max-width:64ch;line-height:var(--lh)}
+.ls-kq:not(.js) .ls-can-gio button{display:none}
+.bt-thieu{max-width:90ch;font-size:.9rem;line-height:var(--lh)}
+.pillar.thieu .big{color:var(--mu);opacity:.6}
 .ls-so-form{display:flex}
 .ls-kq.js .ls-so-form{display:none}
 .ls-che-do{align-self:flex-start;max-width:100%}

@@ -415,7 +415,7 @@ chưa vào đại vận đầu tiên	· before the first luck pillar	· 最初�
 Đọc lần lượt từ ô {x}	Read in turn from the {1} palace	{1}宮から順に読む
 Đọc theo thứ tự nào	What order to read in	どの順に読むか
 Đọc theo thứ tự sách dặn	Read in the order the books advise	書物の説く順に読む
-Đọc tên nhỏ trên ba cột còn lại	Read the small names on the other three pillars	残り三柱の小さな名を読みます
+Đọc tên nhỏ trên các cột còn lại	Read the small names on the other pillars	残りの柱の小さな名を読みます
 Đọc tên nhỏ trên từng cột (như {x}) để biết chữ ấy là gì với mình	Read the small name on each pillar (such as {1}) to know what that character is to you	各柱の小さな名（{1}など）を読むと、その字が自分にとって何かが分かります
 Đọc từng ô	Read each palace	宮ごとに読む
 Đọc xong là kết luận ngay	Concluding as soon as you finish reading	読み終えてすぐ結論を出す
@@ -3889,3 +3889,25 @@ Hòa thuận với cha mẹ	On good terms with parents	父母と仲がよい
 Rời nhà, đổi tên, nhận người khác làm cha mẹ	Leaves home, changes name, takes other parents	家を離れ、名を変え、別の親を持つ
 Sớm rời nhà, ít gần người thân	Leaves home early, not close to relatives	早く家を出て、身内と縁が薄い
 Sớm rời nhà, được người khác nuôi	Leaves home early, raised by others	早く家を出て、他人に育てられる
+không rõ giờ	time unknown	時刻不明
+Cần giờ sinh	Needs birth time	出生時刻が必要
+hoặc	or	または
+Các trụ đã biết không có hợp, xung, hình, hại	The known pillars have no combination, clash, punishment or harm	分かっている柱に合、冲、刑、害はありません
+Không có thần sát nào rơi vào các trụ đã biết	No symbolic stars fall on the known pillars	分かっている柱に入る神殺はありません
+Ngày này có giờ giao tiết, đại vận đi từ trụ tháng nên phải có giờ sinh mới tính được	The solar term changes on this day. The 10-year periods start from the month pillar, so the birth time is needed	この日は節の変わり目があります。大運は月柱から起こすため、出生時刻が必要です
+Không rõ giờ sinh nên trang chỉ ghi những điều đúng với mọi giờ trong ngày	The birth time is unknown, so the page only shows what holds for every hour of the day	出生時刻が不明なので、その日のどの時刻でも変わらないことだけを示します
+Nếu sinh từ {n} giờ trở đi, có cách tính lấy trụ ngày của hôm sau	For births from {1}:00 onwards, some methods use the next day's day pillar	{1}時以降の生まれでは、翌日の日柱を使う数え方もあります
+khởi vận trong khoảng {n} tuổi {n} tháng đến {n} tuổi {n} tháng, thuận	luck starts between age {1} and {2} months and age {3} and {4} months, forward	起運は{1}歳{2}か月から{3}歳{4}か月の間、順行
+khởi vận trong khoảng {n} tuổi {n} tháng đến {n} tuổi, thuận	luck starts between age {1} and {2} months and age {3}, forward	起運は{1}歳{2}か月から{3}歳の間、順行
+khởi vận trong khoảng {n} tuổi đến {n} tuổi {n} tháng, thuận	luck starts between age {1} and age {2} and {3} months, forward	起運は{1}歳から{2}歳{3}か月の間、順行
+khởi vận trong khoảng {n} tuổi đến {n} tuổi, thuận	luck starts between age {1} and age {2}, forward	起運は{1}歳から{2}歳の間、順行
+khởi vận trong khoảng {n} tuổi {n} tháng đến {n} tuổi {n} tháng, nghịch	luck starts between age {1} and {2} months and age {3} and {4} months, reverse	起運は{1}歳{2}か月から{3}歳{4}か月の間、逆行
+khởi vận trong khoảng {n} tuổi {n} tháng đến {n} tuổi, nghịch	luck starts between age {1} and {2} months and age {3}, reverse	起運は{1}歳{2}か月から{3}歳の間、逆行
+khởi vận trong khoảng {n} tuổi đến {n} tuổi {n} tháng, nghịch	luck starts between age {1} and age {2} and {3} months, reverse	起運は{1}歳から{2}歳{3}か月の間、逆行
+khởi vận trong khoảng {n} tuổi đến {n} tuổi, nghịch	luck starts between age {1} and age {2}, reverse	起運は{1}歳から{2}歳の間、逆行
+Tử Vi cần giờ sinh	Zi Wei needs the birth time	紫微には出生時刻が必要です
+Giờ sinh quyết định cung Mệnh nằm ở ô nào và phần lớn các sao, nên thiếu giờ thì không lập được lá số	The birth time decides where the Life palace sits and where most stars go, so the chart cannot be drawn without it	出生時刻で命宮の位置と多くの星の位置が決まるため、時刻がないと命盤を作れません
+Sổ vận mệnh cần giờ sinh	The Life record needs the birth time	運命の記録には出生時刻が必要です
+Sổ soạn từ lá số Tử Vi, mà Tử Vi thì phải có giờ sinh	The record is written from the Zi Wei chart, which needs the birth time	記録は紫微の命盤から作るため、出生時刻が必要です
+Chỉ nhớ khoảng giờ cũng được: bấm biểu tượng đồng hồ ở ô giờ rồi chọn canh giờ	A rough time is enough: press the clock icon in the time field and pick a two-hour period	おおよその時間でもかまいません。時刻欄の時計の印を押して刻を選んでください
+Nhập giờ sinh	Enter the birth time	出生時刻を入力

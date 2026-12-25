@@ -3,8 +3,10 @@
 //! dương), rồi Bát Tự với ngày giờ sinh thật theo dương lịch; cùng `run_mon` với `/api/tu-vi`,
 //! `/api/bat-tu`, `/api/van-menh?format=md`.
 
-use khk_giao_dien::la_so::{self as trang, Nhap};
+use khk_bat_tu::can_chi::{CAN_VI, CHI_VI};
+use khk_giao_dien::la_so::{self as trang, Nhap, NhapNgay};
 use khk_giao_dien::{BoiCanh, Man};
+use khk_lich::am_lich::{LunarDate, lunar_to_solar_1900, solar_to_lunar_1900};
 use khk_lich::thoi_gian::Ngay;
 use serde_json::Value;
 
@@ -48,7 +50,54 @@ fn ngay_sinh_duong(tv: &Value) -> Option<String> {
     ))
 }
 
+/// Một giờ trong mỗi canh, tăng dần; hai đầu chạm hai đầu ngày để bắt được ngày có giờ giao tiết.
+const CAC_CANH: [&str; 13] = [
+    "00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00",
+    "20:00", "22:00", "23:59",
+];
+
+/// Người nhập không rõ giờ sinh: Bát Tự ở từng canh trong ngày, trang chỉ in điều không đổi theo giờ.
+fn khong_gio(f: &BieuMau, bc: &BoiCanh<'_>, hom_nay: Ngay) -> Result<Doan, Loi> {
+    let sai = |m: String| ApiError::new(422, "INPUT_INVALID", m);
+    let nhap = NhapNgay::doc(f, hom_nay.nam).map_err(sai)?;
+    let (nam, thang, ngay) = nhap.ngay();
+    let (y, m, d) = (i64::from(nam), i64::from(thang), i64::from(ngay));
+    let (am, (d, m, y)) = if nhap.am_lich() {
+        let am = LunarDate {
+            year: y,
+            month: m,
+            day: d,
+            is_leap: nhap.nhuan(),
+        };
+        (am, lunar_to_solar_1900(am).map_err(|e| sai(e.to_string()))?)
+    } else {
+        let (am, _) = solar_to_lunar_1900(d, m, y).map_err(|e| sai(e.to_string()))?;
+        (am, (d, m, y))
+    };
+    let ngay_duong = format!("{y:04}-{m:02}-{d:02}");
+    let mau = CAC_CANH
+        .iter()
+        .map(|gio| {
+            api::run_mon("bat-tu", &nhap.bat_tu(&ngay_duong, gio), "json", None).map(Value::Object)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let dong_am = format!(
+        "{}/{}{} {} {}",
+        am.day,
+        am.month,
+        if am.is_leap { " nhuận" } else { "" },
+        CAN_VI[usize::try_from((am.year - 4).rem_euclid(10)).unwrap_or(0)],
+        CHI_VI[usize::try_from((am.year - 4).rem_euclid(12)).unwrap_or(0)],
+    );
+    Ok(Doan::ok(trang::ket_qua_khong_gio(
+        bc, &nhap, &dong_am, &mau,
+    )))
+}
+
 fn la_so(f: &BieuMau, bc: &BoiCanh<'_>, hom_nay: Ngay) -> Result<Doan, Loi> {
+    if NhapNgay::da_chon(f) {
+        return khong_gio(f, bc, hom_nay);
+    }
     let nhap = doc(f, hom_nay)?;
     let tv = Value::Object(api::run_mon("tu-vi", &nhap.tu_vi(), "json", None)?);
     if !api::dung_py(tv.get("ok")) {

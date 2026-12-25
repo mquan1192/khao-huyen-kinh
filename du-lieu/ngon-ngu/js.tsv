@@ -63,3 +63,34 @@ ${nh} / ${tongHan} chữ Hán`	${nh} / ${tongHan} characters`	漢字 ${nh} / ${t
 "Vùng của năm nay"	"This year's area"	"今年の部位"
 "Ví dụ"	"Example"	"例"
 `Nhập năm từ ${sinh.dataset.tu} đến ${sinh.dataset.nay}.`	`Enter a year from ${sinh.dataset.tu} to ${sinh.dataset.nay}.`	`${sinh.dataset.tu}年から${sinh.dataset.nay}年までを入力してください。`
+"Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý"	"Jia Yi Bing Ding Wu Ji Geng Xin Ren Gui"	"甲 乙 丙 丁 戊 己 庚 辛 壬 癸"
+"Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi"	"Zi Chou Yin Mao Chen Si Wu Wei Shen You Xu Hai"	"子 丑 寅 卯 辰 巳 午 未 申 酉 戌 亥"
+"T2 T3 T4 T5 T6 T7 CN"	"Mo Tu We Th Fr Sa Su"	"月 火 水 木 金 土 日"
+`Tháng ${i}`	`Month ${i}`	`${i}月`
+"Chỉ nhớ khoảng giờ thì chọn canh giờ, ô giờ sẽ ghi giờ giữa canh."	"If you only know roughly when, pick a two-hour period. The field takes its middle."	"おおよその時間だけ分かるときは刻を選んでください。その中ほどの時刻が入ります。"
+"Gõ giờ và phút, ví dụ 14:30."	"Enter hour and minute, such as 14:30."	"時と分を入力してください（例：14:30）。"
+"Gõ năm đủ 4 số, ví dụ 1990."	"Enter all 4 digits of the year, such as 1990."	"年は4桁で入力してください（例：1990）。"
+"Gõ đủ ngày, tháng, năm."	"Enter the day, month and year."	"日、月、年をすべて入力してください。"
+"Gõ đủ ngày và tháng."	"Enter the day and month."	"日と月を入力してください。"
+`Chọn ngày từ ${viet(c.min)} đến ${viet(c.max)}.`	`Pick a date from ${viet(c.min)} to ${viet(c.max)}.`	`${c.min}から${c.max}までの日付を選んでください。`
+`Tháng này có ngày 1 đến ${max}.`	`This month has days 1 to ${max}.`	`この月は1日から${max}日までです。`
+`Năm từ ${c.khoang[0].y} đến ${c.khoang[1].y}.`	`Year must be ${c.khoang[0].y} to ${c.khoang[1].y}.`	`年は${c.khoang[0].y}から${c.khoang[1].y}までです。`
+"Tháng từ 1 đến 12."	"Month must be 1 to 12."	"月は1から12までです。"
+"Phút từ 0 đến 59."	"Minutes must be 0 to 59."	"分は0から59までです。"
+"Giờ từ 0 đến 23."	"Hour must be 0 to 23."	"時は0から23までです。"
+"Chọn theo canh giờ"	"Pick a two-hour period"	"刻から選ぶ"
+"Chọn canh giờ"	"Two-hour periods"	"刻を選ぶ"
+`Ngày ${d} âm lịch`	`Lunar day ${d}`	`旧暦${d}日`
+`${a}–${z} giờ`	`${a}:00–${z}:00`	`${a}～${z}時`
+"Tháng trước"	"Previous month"	"前の月"
+"Tháng sau"	"Next month"	"次の月"
+"Chọn ngày"	"Pick a date"	"日付を選ぶ"
+"Mở lịch"	"Open calendar"	"カレンダーを開く"
+"Xóa ngày"	"Clear date"	"日付を消す"
+"Bây giờ"	"Now"	"今"
+"Hôm nay"	"Today"	"今日"
+"Ngày"	"Day"	"日"
+"Tháng"	"Month"	"月"
+"Năm"	"Year"	"年"
+"Giờ"	"Hour"	"時"
+"Phút"	"Min"	"分"

@@ -98,9 +98,11 @@ async function main() {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.waitForTimeout(200);
             await page.screenshot({ path: path.join(o.ra, `${ten}-${w}-${nen}-dau.png`) });
-            // bảng "Thêm": nút của thanh đang hiện (thanh dưới dưới 1024 px, thanh trên từ 1024 px)
+            // bảng "Thêm": nút của thanh đang hiện (thanh dưới dưới 1024 px, thanh trên từ 1024 px); từ 1440 px thanh trên hiện đủ mục nên không có nút
             const them = await page.$(w < 1024 ? ".dock [popovertarget=them]" : ".nav-tren [popovertarget=them]");
-            if (!them || !(await them.isVisible())) ghi("them", "không thấy nút Thêm");
+            const thay = !!them && (await them.isVisible());
+            if (w >= 1440) { if (thay) ghi("them", "còn nút Thêm dù thanh trên đủ chỗ"); }
+            else if (!thay) ghi("them", "không thấy nút Thêm");
             else {
               await them.click();
               await page.waitForTimeout(450);

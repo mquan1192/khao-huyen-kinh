@@ -1246,3 +1246,14 @@ Sinh trước Tết thì lùi một năm	If born before Tet, use the previous ye
 Sách tướng xưa xem mỗi tuổi ở một vùng trên mặt, như {n} tuổi xem chỗ giữa hai lông mày	The old physiognomy books read each age at one area of the face; age {1} is read between the eyebrows	昔の相書は年齢ごとに顔の一か所を見ます。{1}歳なら眉間です
 Nhập năm sinh để biết năm nay là vùng nào	Enter a birth year to see this year's area	生まれ年を入れると今年の部位が分かります
 Trang chỉ cho biết vị trí, không đoán hay dở	The page only shows the position and makes no judgement	位置だけを示し、吉凶は判断しません
+Không rõ giờ sinh	Birth time unknown	出生時刻が不明
+Vẫn xem được Bát Tự, trừ trụ giờ	Ba Zi still works, without the hour pillar	八字は時柱を除いて見られます
+Không rõ giờ sinh vẫn xem được Bát Tự	Ba Zi still works if the birth time is unknown	出生時刻が不明でも八字は見られます
+Gõ giờ sinh, hoặc chọn “Không rõ giờ sinh”	Enter the birth time, or tick “Birth time unknown”	出生時刻を入力するか、「出生時刻が不明」を選んでください
+Ngày giỗ âm lịch	Memorial day (lunar)	命日（旧暦）
+Gõ ngày, tháng, năm và giờ sinh, hoặc bấm biểu tượng lịch để chọn	Enter the day, month, year and time of birth, or press the calendar icon to pick	生年月日と時刻を入力するか、カレンダーの印を押して選びます
+Không nhớ giờ thì chọn Không rõ giờ sinh	If you do not know the time, tick Birth time unknown	時刻が分からないときは「出生時刻が不明」を選びます
+Chọn Không rõ giờ sinh để xem Bát Tự với ba trụ năm, tháng, ngày	Tick Birth time unknown to see Ba Zi with the year, month and day pillars	「出生時刻が不明」を選ぶと、年、月、日の三柱で八字を見られます
+Tử Vi và Sổ vận mệnh phải có giờ sinh, vì mỗi giờ ({n} tiếng) cho ra một lá số khác	Zi Wei and the Life record need the time of birth, because each {1}-hour period gives a different chart	紫微と運命の記録には出生時刻が要ります。{1}時間ごとに別の命盤になるためです
+Chỉ nhớ khoảng giờ thì bấm biểu tượng đồng hồ rồi chọn canh giờ	If you only know roughly when, press the clock icon and pick a two-hour period	おおよその時間だけ分かるときは、時計の印を押して刻を選びます
+Chọn Nam hoặc Nữ rồi bấm Xem lá số	Choose Male or Female, then press Birth chart	男性か女性を選び、「命盤を見る」を押します

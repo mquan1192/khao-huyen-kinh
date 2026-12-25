@@ -78,7 +78,7 @@ pub(super) fn dung(h: &mut Html, bc: &BoiCanh<'_>, kq: Option<&str>) {
                     ("aria-label", "Ngày giờ sinh"),
                 ],
                 |h| {
-                    la_so::cac_o_ngay_sinh(h);
+                    la_so::cac_o_ngay_sinh(h, la_so::GioSinh::BatBuoc);
                     h.the_rong("input", &[("type", "hidden"), ("name", "hat"), ("value", "1")]);
                     h.the_chu("button", &[("type", "submit"), ("class", "nut")], "Ra đề");
                 },
