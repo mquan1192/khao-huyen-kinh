@@ -2,7 +2,8 @@
 //!
 //! Thuật toán trăng mới và tiết khí xấp xỉ theo Hồ Ngọc Đức (dựa trên Meeus), profile
 //! `VN_AMLICH_UTC7_V1`. Ngoài 1968-2100 thì từ chối thay vì đoán; 1900-1967 có profile riêng
-//! tính ở kinh tuyến UTC+8 (`VN_AMLICH_UTC8_1900_1967_V1`).
+//! tính ở kinh tuyến UTC+8 (`VN_AMLICH_UTC8_1900_1967_V1`). Ngày sinh dùng cặp hàm `*_1900`, tự chọn
+//! profile theo năm.
 //!
 //! Phép tính số thực giữ đúng thứ tự như bản Python để ra cùng kết quả.
 
@@ -239,6 +240,10 @@ fn solar_to_lunar_tz(dd: i64, mm: i64, yy: i64, tz: f64) -> LunarDate {
     if month_start > day_number {
         month_start = new_moon_day(k, tz);
     }
+    if month_start > day_number {
+        // k ước lượng theo tháng trung bình có thể dư một (ngày 19/04/1939), khi đó ngày âm ra 0.
+        month_start = new_moon_day(k - 1, tz);
+    }
     let mut a11 = lunar_month_11(yy, tz);
     let mut b11 = a11;
     let mut lunar_year;
@@ -276,29 +281,83 @@ fn solar_to_lunar_tz(dd: i64, mm: i64, yy: i64, tz: f64) -> LunarDate {
     }
 }
 
+/// Dương lịch sang âm lịch cho người sinh 1900-2100: 1900-1967 tính ở UTC+8, từ 1968 ở UTC+7. Trả
+/// kèm mã profile đã dùng.
+///
+/// # Errors
+/// [`AmLichError::NgoaiPhamVi`] ngoài 1900-2100.
+pub fn solar_to_lunar_1900(
+    dd: i64,
+    mm: i64,
+    yy: i64,
+) -> Result<(LunarDate, &'static str), AmLichError> {
+    if (PRE1968_MIN_YEAR..MIN_YEAR).contains(&yy) {
+        return solar_to_lunar_pre1968(dd, mm, yy).map(|l| (l, PRE1968_PROFILE_ID));
+    }
+    solar_to_lunar(dd, mm, yy).map(|l| (l, PROFILE_ID))
+}
+
 /// Âm lịch sang dương lịch `(ngày, tháng, năm)`.
 ///
 /// # Errors
 /// [`AmLichError::NgoaiPhamVi`] ngoài 1968-2100; [`AmLichError::KhongTonTai`] khi tháng nhuận
 /// hoặc ngày 30 không có.
-#[expect(clippy::cast_precision_loss, reason = "số ngày Julius nhỏ hơn 2^53")]
 pub fn lunar_to_solar(am: LunarDate) -> Result<(i64, i64, i64), AmLichError> {
+    check_year(am.year)?;
+    let (dd, mm, yy) = lunar_to_solar_tz(am, TZ)?;
+    khop(am, solar_to_lunar(dd, mm, yy)?)?;
+    Ok((dd, mm, yy))
+}
+
+/// Âm lịch sang dương lịch cho người sinh 1900-2100, ngược của [`solar_to_lunar_1900`]: ngày dương
+/// trước 1968 tính ở UTC+8, từ 01/01/1968 ở UTC+7 (cuối năm Đinh Mùi nằm trong tháng 1/1968).
+///
+/// # Errors
+/// [`AmLichError::NgoaiPhamVi`] ngoài 1900-2100; [`AmLichError::KhongTonTai`] khi tháng nhuận
+/// hoặc ngày 30 không có.
+pub fn lunar_to_solar_1900(am: LunarDate) -> Result<(i64, i64, i64), AmLichError> {
+    if !(PRE1968_MIN_YEAR..MIN_YEAR).contains(&am.year) {
+        return lunar_to_solar(am);
+    }
+    let mut d = lunar_to_solar_tz(am, 8.0)?;
+    if d.2 >= MIN_YEAR {
+        d = lunar_to_solar_tz(am, TZ)?;
+    }
+    khop(am, solar_to_lunar_1900(d.0, d.1, d.2)?.0)?;
+    Ok(d)
+}
+
+/// Đổi ngược lại phải ra đúng ngày âm ban đầu; không thì ngày đó không có (ngày 30 của tháng thiếu).
+fn khop(am: LunarDate, lai: LunarDate) -> Result<(), AmLichError> {
+    if am == lai {
+        return Ok(());
+    }
+    Err(AmLichError::KhongTonTai(format!(
+        "ngày âm lịch {}/{}/{}{} không tồn tại",
+        am.day,
+        am.month,
+        am.year,
+        if am.is_leap { " nhuận" } else { "" }
+    )))
+}
+
+#[expect(clippy::cast_precision_loss, reason = "số ngày Julius nhỏ hơn 2^53")]
+fn lunar_to_solar_tz(am: LunarDate, tz: f64) -> Result<(i64, i64, i64), AmLichError> {
     let LunarDate {
         year,
         month,
         day,
         is_leap,
     } = am;
-    check_year(year)?;
     if !(1..=12).contains(&month) || !(1..=30).contains(&day) {
         return Err(AmLichError::KhongTonTai(
             "tháng âm lịch phải từ 1 đến 12, ngày từ 1 đến 30".into(),
         ));
     }
     let (a11, b11) = if month < 11 {
-        (lunar_month_11(year - 1, TZ), lunar_month_11(year, TZ))
+        (lunar_month_11(year - 1, tz), lunar_month_11(year, tz))
     } else {
-        (lunar_month_11(year, TZ), lunar_month_11(year + 1, TZ))
+        (lunar_month_11(year, tz), lunar_month_11(year + 1, tz))
     };
     let k = floor_i64(0.5 + (a11 as f64 - 2_415_021.076_998_695) / 29.530_588_853);
     let mut off = month - 11;
@@ -306,7 +365,7 @@ pub fn lunar_to_solar(am: LunarDate) -> Result<(i64, i64, i64), AmLichError> {
         off += 12;
     }
     if b11 - a11 > 365 {
-        let leap_off = leap_month_offset(a11, TZ);
+        let leap_off = leap_month_offset(a11, tz);
         let mut leap_month = leap_off - 2;
         if leap_month < 0 {
             leap_month += 12;
@@ -324,16 +383,8 @@ pub fn lunar_to_solar(am: LunarDate) -> Result<(i64, i64, i64), AmLichError> {
             "năm âm lịch {year} không có tháng nhuận"
         )));
     }
-    let month_start = new_moon_day(k + off, TZ);
-    let result = jd_to_date(month_start + day - 1);
-    let back = solar_to_lunar(result.0, result.1, result.2)?;
-    if (back.year, back.month, back.day, back.is_leap) != (year, month, day, is_leap) {
-        return Err(AmLichError::KhongTonTai(format!(
-            "ngày âm lịch {day}/{month}/{year}{} không tồn tại",
-            if is_leap { " nhuận" } else { "" }
-        )));
-    }
-    Ok(result)
+    let month_start = new_moon_day(k + off, tz);
+    Ok(jd_to_date(month_start + day - 1))
 }
 
 /// Cộng `n` ngày vào ngày dương.
@@ -343,7 +394,57 @@ pub fn add_days(dd: i64, mm: i64, yy: i64, n: i64) -> (i64, i64, i64) {
 
 #[cfg(test)]
 mod tests {
-    use super::{AmLichError, LunarDate, lunar_to_solar, solar_to_lunar};
+    use super::{
+        AmLichError, LunarDate, PRE1968_PROFILE_ID, PROFILE_ID, add_days, lunar_to_solar,
+        lunar_to_solar_1900, solar_to_lunar, solar_to_lunar_1900,
+    };
+
+    #[test]
+    fn hai_chieu_1900_2100() {
+        // Mọi ngày dương có năm âm từ 1900 đổi sang âm rồi đổi lại phải ra chính nó, kể cả tháng nhuận
+        // và chỗ nối 31/12/1967, 01/01/1968.
+        let (mut d, mut nhuan) = ((31, 1, 1900), 0);
+        while d.2 <= 2100 {
+            let (am, ma) = solar_to_lunar_1900(d.0, d.1, d.2).expect("trong phạm vi");
+            assert!((1..=30).contains(&am.day), "{d:?} {am:?}");
+            assert_eq!(ma == PRE1968_PROFILE_ID, d.2 < 1968, "{d:?}");
+            assert_eq!(lunar_to_solar_1900(am), Ok(d), "{am:?}");
+            nhuan += u32::from(am.is_leap);
+            d = add_days(d.0, d.1, d.2, 1);
+        }
+        assert!(nhuan > 700, "{nhuan}");
+    }
+
+    #[test]
+    fn tet_truoc_1968() {
+        // Tết Giáp Thìn 13/02/1964, Tết Ất Tỵ 02/02/1965.
+        for (d, nam) in [((13, 2, 1964), 1964), ((2, 2, 1965), 1965)] {
+            let (l, ma) = solar_to_lunar_1900(d.0, d.1, d.2).expect("trong phạm vi");
+            assert_eq!((l.year, l.month, l.day, l.is_leap), (nam, 1, 1, false));
+            assert_eq!(ma, PRE1968_PROFILE_ID);
+        }
+        assert_eq!(
+            solar_to_lunar_1900(17, 2, 2026).expect("trong phạm vi").1,
+            PROFILE_ID
+        );
+        assert!(matches!(
+            solar_to_lunar_1900(31, 12, 1899),
+            Err(AmLichError::NgoaiPhamVi(_))
+        ));
+        // Năm 1964 không nhuận tháng 3; tháng âm không có ngày 31.
+        for (month, day, is_leap) in [(3, 1, true), (1, 31, false)] {
+            let am = LunarDate {
+                year: 1964,
+                month,
+                day,
+                is_leap,
+            };
+            assert!(matches!(
+                lunar_to_solar_1900(am),
+                Err(AmLichError::KhongTonTai(_))
+            ));
+        }
+    }
 
     #[test]
     fn tet_2026() {

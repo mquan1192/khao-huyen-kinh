@@ -14,7 +14,7 @@ mod the_sach;
 
 use std::collections::HashMap;
 
-use khk_lich::am_lich::{AmLichError, LunarDate, lunar_to_solar};
+use khk_lich::am_lich::{AmLichError, LunarDate, PRE1968_PROFILE_ID, lunar_to_solar_1900};
 use serde_json::{Map, Value, json};
 
 pub use markdown::markdown;
@@ -172,7 +172,7 @@ fn gio_sinh_duong(p: &Map<String, Value>) -> Result<String, LoiSo> {
         day: dd,
         is_leap: py::dung(p.get("is_leap_month")),
     };
-    match lunar_to_solar(am) {
+    match lunar_to_solar_1900(am) {
         Ok((sd, sm, sy)) => Ok(format!("{sy:04}-{sm:02}-{sd:02} {hm}")),
         Err(AmLichError::NgoaiPhamVi(m)) => Err(LoiSo::co_ma(
             "BAT_TU_SOLAR_UNAVAILABLE",
@@ -317,9 +317,14 @@ pub fn lap_so(p: &Value, nguon: &impl NguonLaSo) -> Result<Value, LoiSo> {
         )));
     }
     if p.get("calendar_type").and_then(Value::as_str) == Some("lunar") {
-        warnings.push(Value::from(
-            "[Sổ] ngày sinh âm lịch được đổi sang dương lịch theo lịch Việt (UTC+7) để lập Bát Tự",
-        ));
+        let mui = if tuvi["ruleset"]["calendar"] == PRE1968_PROFILE_ID {
+            8
+        } else {
+            7
+        };
+        warnings.push(Value::String(format!(
+            "[Sổ] ngày sinh âm lịch được đổi sang dương lịch theo lịch Việt (UTC+{mui}) để lập Bát Tự"
+        )));
     }
 
     let label = if py::dung(p.get("label")) {

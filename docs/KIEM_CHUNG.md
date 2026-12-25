@@ -29,7 +29,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 **Chỗ còn mỏng** (không phải lỗi tính, là phạm vi chưa phủ)
 - Tử Vi mới có 14 chính tinh và khoảng 18 phụ tinh. Sách Việt thường dùng trên 100 sao.
 - Bát Tự chưa có nạp âm, vòng trường sinh, hợp xung hình hại, thần sát, tuần không. (Đã bổ sung ngày 2026-11-25, xem mục Bát Tự.)
-- Lá số Tử Vi chưa nhận người sinh trước 1968.
+- Lá số Tử Vi chưa nhận người sinh trước 1968. (Đã nhận từ 1900, ngày 25/12/2026.)
 - Chưa hiệu chỉnh giờ mặt trời thực.
 - Thẻ cổ thư mới 45 thẻ.
 
@@ -57,7 +57,9 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 **Trước 1968** (thêm ngày 2026-11-24)
 - Miền Bắc dùng lịch theo múi UTC+8 tới hết 1967. `solar_to_lunar_pre1968` tính 1900–1967 theo UTC+8, profile `VN_AMLICH_UTC8_1900_1967_V1`.
 - Đã kiểm 20 ngày Tết trong khoảng này theo trí nhớ về lịch đã in, chưa đối chiếu với bảng JPL.
-- Hiện chỉ trang Chọn ngày dùng (để lấy năm âm của tuổi). Output có cảnh báo `LUNAR_PRE1968_UTC8`.
+- Dùng ở Chọn ngày, Hợp tuổi, Lịch; từ 25/12/2026 thêm Lá số (Tử Vi, Bát Tự, Sổ vận mệnh) và bài thử mù. Output có cảnh báo `LUNAR_PRE1968_UTC8`.
+- Đối chiếu lunar-python 1.4.9 (25/12/2026) trên 24.836 ngày từ 01/01/1900 đến 31/12/1967: lệch 90 ngày, đều trước năm 1921; từ 1921 đến 1967 khớp hết.
+- Sửa ngày 25/12/2026: bốn ngày 19/04/1939, 22/03/1947, 07/05/2054, 09/04/2062 từng ra ngày âm 0. Test `hai_chieu_1900_2100` đổi xuôi rồi đổi ngược mọi ngày từ 31/01/1900 đến 31/12/2100.
 
 **Nhận định của em**
 - Thuật toán Hồ Ngọc Đức đủ dùng cho người sinh từ 1968 tới nay. Hai tháng lệch đều sau năm 2070.

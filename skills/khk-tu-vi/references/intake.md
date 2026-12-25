@@ -15,7 +15,7 @@ Mục tiêu là có đủ dữ liệu để lập lá số với ít câu hỏi 
 | Đưa ngày âm lịch | "Tháng đó có phải tháng nhuận không?" → `is_leap_month` |
 | Chỉ nhớ giờ đại khái ("sáng sớm", "khoảng 3 giờ") | "Khoảng giờ đó rộng tới đâu?" → chạy CLI cho từng giờ chi ứng viên rồi so sánh |
 | Sinh ở nước ngoài | "Sinh ở thành phố hay nước nào?" → `utc_offset`, và báo trước rằng ngày âm vẫn tính theo lịch Việt Nam |
-| Sinh trước 1968 | Lịch dương sang âm trước 1968 bị KHK chặn. Hỏi ngày âm lịch đã có sẵn (sổ hộ tịch, gia phả, lá số cũ) và ghi rõ là chưa đối chiếu được |
+| Sinh trước 1968 | Không cần hỏi thêm: 1900–1967 đổi lịch theo UTC+8. Nói kèm lưu ý `LUNAR_PRE1968_UTC8`; nếu gia đình có ngày âm ghi sẵn (gia phả, lá số cũ) thì so lại |
 | Hỏi về một năm | "Anh/chị muốn xem năm nào (năm âm lịch)?" → `query_year` |
 
 ## Không làm
