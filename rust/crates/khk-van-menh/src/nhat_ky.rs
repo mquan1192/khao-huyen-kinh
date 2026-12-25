@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::collections::hash_map::Entry;
 
-use khk_lich::am_lich::{AmLichError, solar_to_lunar};
+use khk_lich::am_lich::{AmLichError, solar_to_lunar_1900};
 use khk_lich::thoi_gian::{Ngay, micro_cua_gio};
 use serde_json::{Map, Value, json};
 
@@ -163,8 +163,8 @@ pub(crate) fn dat_canh(
         };
         row.insert("bat_tu".into(), json!({"liunian": liunian, "dayun": dayun}));
     }
-    let ly = match solar_to_lunar(i64::from(d.ngay), i64::from(d.thang), i64::from(d.nam)) {
-        Ok(am) => Some(am.year),
+    let ly = match solar_to_lunar_1900(i64::from(d.ngay), i64::from(d.thang), i64::from(d.nam)) {
+        Ok((am, _)) => Some(am.year),
         Err(AmLichError::NgoaiPhamVi(_)) => None,
         Err(AmLichError::KhongTonTai(m)) => return Err(LoiSo::GiaTri(m)),
     };
@@ -175,7 +175,7 @@ pub(crate) fn dat_canh(
         let r = &bo_nho[&('t', ly)];
         if la_ok(r) && py::dung(r.get("horoscope")) {
             let h = &r["horoscope"];
-            let dh = h.get("dai_han").filter(|v| py::dung(Some(v)));
+            let dh = h.get("dai_han").filter(|v| v.get("palace_vi").is_some());
             let dai_han = dh.map_or(Value::Null, |dh| {
                 Value::String(format!(
                     "{} ({}–{} tuổi)",
@@ -184,18 +184,14 @@ pub(crate) fn dat_canh(
                     py::str_opt(dh.get("age_end"))
                 ))
             });
-            let Some(tieu_han) = h["tieu_han"].as_object() else {
-                return Err(LoiSo::Sap(
-                    "'NoneType' object is not subscriptable (tieu_han)".into(),
-                ));
-            };
             row.insert(
                 "tu_vi".into(),
                 json!({
                     "lunar_year": format!("{ly} {}", py::str_py(&h["year_can_chi_vi"])),
                     "tuoi_mu": h["nominal_age_tuoi_mu"],
                     "dai_han": dai_han,
-                    "tieu_han": tieu_han.get("palace_vi"),
+                    // `null` khi sự kiện xảy ra lúc chưa tới tuổi khởi hạn.
+                    "tieu_han": h["tieu_han"]["palace_vi"],
                     "thai_tue": h["luu_nien"]["thai_tue_palace_vi"],
                 }),
             );

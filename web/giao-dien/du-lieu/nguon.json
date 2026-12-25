@@ -2477,8 +2477,8 @@
     },
     {
      "ten": "Thuật toán âm lịch Hồ Ngọc Đức",
-     "phu": "Âm lịch Việt Nam, múi giờ UTC+7",
-     "ghi": "Đổi ngày dương sang ngày âm cho người sinh từ 1968 tới nay.",
+     "phu": "Âm lịch Việt Nam, UTC+7 từ 1968, UTC+8 từ 1900 đến 1967",
+     "ghi": "Đổi ngày dương sang ngày âm cho người sinh từ 1900 tới nay.",
      "url": null
     },
     {
