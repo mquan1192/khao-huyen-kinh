@@ -829,7 +829,8 @@ async fn mo_cho_cong_cu_tim_kiem() {
 }
 
 /// Trang giữ theme của mình khi có tiện ích hoặc trình duyệt ép tối: khóa Dark Reader ở mọi trang, kể cả
-/// trang lỗi; `color-scheme: only` ở CSS cho cả hai theme; `boot.js` đặt lại thẻ meta theo theme.
+/// trang lỗi; `color-scheme: only` ở CSS cho cả hai theme; `boot.js` đặt lại thẻ meta theo theme và không dò
+/// ép tối (Tự động chỉ theo giờ mặt trời). Kiểm trên Chromium thật: `rust/tools/kiem_theme.js`.
 #[tokio::test(flavor = "multi_thread")]
 async fn khoa_theme_truoc_tien_ich_ep_toi() {
     let port = mo(&[]);
@@ -855,5 +856,15 @@ async fn khoa_theme_truoc_tien_ich_ep_toi() {
     let css = include_str!("../../../../web/giao-dien/css/nen.css");
     assert!(css.contains("color-scheme:only light"));
     assert!(css.contains("color-scheme:only dark"));
-    assert!(include_str!("../../../../web/giao-dien/boot.js").contains("\"only \" + mau"));
+    let boot = include_str!("../../../../web/giao-dien/boot.js");
+    assert!(boot.contains("\"only \" + mau"));
+    for dau in [
+        "canvas",
+        "darkreader",
+        "nighteye",
+        "ml-is-active",
+        "native-dark-active",
+    ] {
+        assert!(!boot.contains(dau), "boot.js dò ép tối: {dau}");
+    }
 }

@@ -1,7 +1,7 @@
 /* Chạy trong <head>, trước khi vẽ trang.
    1. Đặt giao diện và cỡ chữ (không nháy màu). ?theme=dark|light|auto, ?fs=s|m|l để chụp ảnh.
       "Tự động" theo mặt trời ở TP.HCM: sáng từ lúc mọc tới lúc lặn, tối từ lúc lặn tới sáng hôm sau; không
-      theo cài đặt sáng tối của máy. Trình duyệt hay tiện ích ép tối thì trang dùng bộ màu tối của mình. Cùng công thức và tọa độ với web/static/theme-boot.js và qhome.cloud.
+      theo cài đặt sáng tối của máy. Trình duyệt hay tiện ích ép tối cũng không đổi được. Cùng công thức và tọa độ với web/static/theme-boot.js và qhome.cloud.
    2. Chuyển trang có hướng (View Transitions giữa hai trang): lúc rời trang (pageswap) ghi thứ tự mục của
       trang cũ; lúc mở trang mới (pagereveal) so với thứ tự của trang này (data-tt trên <html>) rồi đặt
       data-dir="phai" hoặc "trai". CSS trong nen.css trượt nội dung và giọt kính theo hướng đó. Trong cùng một
@@ -44,38 +44,15 @@
   if (f !== "s" && f !== "l") f = "m";
   r.dataset.theme = t;
 
-  // Ép tối từ bên ngoài (docs/rust/GIAO_DIEN.md § 3.5).
-  // Chrome, Edge: nền "canvas" của lược đồ sáng khác trắng nghĩa là chế độ ép tối đang bật (cách Chrome hướng dẫn).
-  var maEp = (function () {
-    var e = document.createElement("div");
-    e.style.cssText = "display:none;background-color:canvas;color-scheme:light";
-    r.appendChild(e);
-    var c = getComputedStyle(e).backgroundColor;
-    e.remove();
-    return /^rgb\(/.test(c) && c !== "rgb(255, 255, 255)" && !matchMedia("(forced-colors: active)").matches;
-  })();
-  // Night Eye, Midnight Lizard, Dark Mode không có khóa cho trang web; ba tiện ích này ghi dấu trên <html> khi đang tô màu.
-  function tienIchEp() {
-    return /^(active|passive)$/.test(r.getAttribute("nighteye")) || r.hasAttribute("ml-is-active") || r.hasAttribute("native-dark-active");
-  }
-  // Màu thật sự dùng cho một lựa chọn. core.js dùng chung hai hàm này.
-  window.qmMau = function (chon) {
-    if (tienIchEp()) return "dark";
-    if (chon !== "auto") return chon;
-    return maEp ? "dark" : sunPhase().theme;
-  };
+  // Màu thật sự dùng cho một lựa chọn; core.js dùng chung. Chỉ theo lựa chọn và giờ mặt trời: không dò trình duyệt
+  // hay tiện ích có ép tối không (docs/rust/GIAO_DIEN.md § 3.5).
+  window.qmMau = function (chon) { return chon === "auto" ? sunPhase().theme : chon; };
   window.qmDatMau = function (mau) {
     r.dataset.mode = mau;
     var m = document.querySelector("meta[name=color-scheme]");
     if (m) m.content = "only " + mau;
   };
   window.qmDatMau(window.qmMau(t));
-  new MutationObserver(function () {
-    var mau = window.qmMau(r.dataset.theme);
-    if (mau === r.dataset.mode) return;
-    window.qmDatMau(mau);
-    document.dispatchEvent(new Event("qm-ep-mau"));
-  }).observe(r, { attributes: true, attributeFilter: ["nighteye", "ml-is-active", "native-dark-active"] });
   r.dataset.fs = f;
 
   // Màn 1080p, 2K: thẻ "Hướng dẫn và giải nghĩa" mở sẵn thành cột bên phải (nen.css), trừ khi người xem đã gập lại.
