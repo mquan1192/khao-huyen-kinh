@@ -54,7 +54,6 @@
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) theoTroi(); });
   addEventListener("pageshow", theoTroi);
-  document.addEventListener("qm-ep-mau", () => emit("theme", root.dataset.mode)); // tiện ích ép tối bật hoặc tắt
   $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); }));
   setTheme(root.dataset.theme || "auto");
 

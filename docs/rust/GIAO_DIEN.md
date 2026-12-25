@@ -86,18 +86,20 @@ Chủ dự án mở trang cho Google ngày 23/12/2026. Mã ở `khk-web/src/xu_l
 
 ### 3.5. Khi trình duyệt hoặc tiện ích ép tối
 
-Chủ dự án yêu cầu ngày 23/12/2026: tiện ích chế độ tối phải theo theme của trang; nếu bị ép tối thì trang chuyển bằng bộ màu tối của mình. Mã ở `boot.js` (`qmMau`, `qmDatMau`), thẻ meta ở `khung.rs`, `color-scheme: only …` ở `css/nen.css`.
+Chủ dự án chốt ngày 25/12/2026: Tự động chỉ theo giờ mặt trời của trang, chọn Sáng hoặc Tối thì giữ đúng lựa chọn; trình duyệt hay tiện ích ép tối không đổi được theme. Quyết định này thay cách làm ngày 23/12/2026 (bị ép tối thì trang chuyển sang màu tối của mình). Trang không dò ép tối và không đọc dấu của tiện ích nào. Mã ở `boot.js` (`qmMau`, `qmDatMau`), thẻ meta ở `khung.rs`, `color-scheme: only …` ở `css/nen.css`.
 
 - Dark Reader: thẻ `<meta name="darkreader-lock">` làm tiện ích tự tắt trên trang.
-- Chế độ ép tối của Chrome, Edge: `color-scheme` là `only light` hoặc `only dark` theo theme đang dùng. Người xem chọn Sáng hoặc Tối thì giữ đúng lựa chọn; chọn Tự động mà trình duyệt đang ép tối thì trang dùng màu tối.
-- Night Eye, Midnight Lizard, Dark Mode không có khóa cho trang web. Khi thấy dấu của ba tiện ích này trên `<html>`, trang chuyển sang màu tối kể cả khi đang chọn Sáng, vì tiện ích vẫn tô màu tối lên trên.
-- Tiện ích khác chưa biết dấu thì trang không nhận ra. Có thêm dấu mới thì thêm vào `tienIchEp` và `attributeFilter`.
+- Chế độ ép tối của Chrome, Edge: `color-scheme` là `only light` hoặc `only dark` theo theme đang dùng, nên trình duyệt không tô lại màu của trang.
+- Night Eye, Midnight Lizard, Dark Mode không có khóa cho trang web. Trang vẫn giữ theme của mình, nhưng tiện ích có thể tô màu tối đè lên; muốn hết thì tắt tiện ích cho trang này.
 
-| Đã thử ngày 23/12/2026, Chromium trên Linux | Kết quả |
+Kiểm bằng `node rust/tools/kiem_theme.js --khk-web rust/target/debug/khk-web` (cần Playwright, CI không chạy).
+
+| Đã thử, Chromium trên Linux | Kết quả |
 |---|---|
-| Dark Reader 4.9.135 | Giữ đúng màu của trang ở Sáng, Tối, Tự động |
-| Chế độ ép tối của Chromium (`WebContentsForceDark`) | Giữ đúng Sáng, Tối; Tự động chuyển sang màu tối của trang |
-| Night Eye 6.1.1, Midnight Lizard 11.0.0, Dark Mode 0.5.9 | Không chặn được; trang chuyển sang màu tối của mình, tiện ích vẫn chỉnh thêm một ít màu |
+| Dark Reader 4.9.135 (23/12/2026) | Giữ đúng màu của trang ở Sáng, Tối, Tự động |
+| Nền tạm và dấu trong `sessionStorage` của Dark Reader (25/12/2026) | Giữ đúng Sáng, Tối, Tự động |
+| Chế độ ép tối của Chromium, `forceDarkModeEnabled` (25/12/2026) | Giữ đúng Sáng, Tối, Tự động; ảnh chụp 5 trang giống trình duyệt thường |
+| Dấu của Night Eye, Midnight Lizard, Dark Mode trên `<html>` (25/12/2026, chưa thử lại với tiện ích thật) | Giữ đúng Sáng, Tối, Tự động |
 | Samsung Internet, Chrome trên Android, Firefox, Safari | Chưa thử |
 
 ### 3.6. Bảo mật
