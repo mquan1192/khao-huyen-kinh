@@ -85,3 +85,10 @@
 /* màn 1080p và 2K: khung rộng hơn (--le ở nen.css) */
 @media (min-width:1600px){.km-hinh{max-width:min(660px,calc((100vh - 220px)*.78))}}
 @media (min-width:2200px){.km-hinh{max-width:min(860px,calc((100vh - 240px)*.78))}}
+/* Màn thấp, ví dụ 1920×1080 zoom 150% (khung nhìn khoảng 1280×600): bớt khoảng trống; hình giữ cỡ để đọc được số.
+   Quy ước: docs/rust/GIAO_DIEN.md mục 22. Không thu nhỏ chữ. */
+@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+  .km-mat{padding:8px 16px}
+  .km-dieu{gap:8px 10px}
+  .km-the{min-height:0}
+}

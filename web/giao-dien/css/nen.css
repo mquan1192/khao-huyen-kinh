@@ -327,3 +327,19 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
 .kl-t{left:var(--kl-x)}.kl-p{right:var(--kl-x)}
 @media (max-width:1023px){:root{--kl-w:116px;--kl-x:-76px;--kl-mo:.14}.kl-t{display:none}}
 @media (forced-colors:active),(prefers-contrast:more),print{.kinh-luan{display:none}}
+/* Màn thấp, ví dụ 1920×1080 zoom 150% (khung nhìn khoảng 1280×600): bớt khoảng trống, đưa thẻ hướng dẫn hoặc cụm nút lên cùng hàng tiêu đề.
+   Quy ước: docs/rust/GIAO_DIEN.md mục 22. Không thu nhỏ chữ. */
+@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+  :root{--gap:14px;--pad:16px;--neo:68px}
+  .top{padding-top:8px;padding-bottom:2px}
+  main{padding-top:8px}
+  .lb{margin-top:10px}
+  .tieu{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+  .scr:has(>.tieu+:is(.gn:not([open]),.sub)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .scr:has(>.tieu+:is(.gn:not([open]),.sub))>:not(.tieu,.tieu+*){grid-column:1/-1;min-width:0}
+  .scr>.tieu+:is(.gn:not([open]),.sub){grid-column:2}
+  .scr>.sub{justify-self:start}
+  .scr>.tieu+.gn:not([open])>summary{min-height:44px}
+  .pop-them,.pop-set{top:62px;max-height:calc(100dvh - 70px);overflow-y:auto}
+  .giai{max-height:calc(100dvh - 24px);overflow-y:auto}
+}

@@ -297,3 +297,13 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Trang chọn Âm lịch thì bảng lịch hiện 30 ngày, không có thứ. Bảng canh giờ ghi giờ giữa canh; giờ Tý tách hai nửa vì từ 23 giờ có thể tính sang hôm sau.
 - Trình duyệt không có Popover API hoặc tắt JavaScript thì ô gốc vẫn gõ và gửi được.
 - **Không rõ giờ sinh** (ô `kg` ở Lá số): xem được Bát Tự với ba trụ năm, tháng, ngày. Máy chủ tính ở 13 giờ trải đủ 12 canh (`khong_gio` trong `khk-web`), `la_so/khong_gio.rs` chỉ giữ điều đúng với mọi giờ; tuổi khởi vận ghi thành khoảng. Ngày giao tiết thì trụ tháng ghi hai khả năng và không có đại vận. Tử Vi, Sổ vận mệnh và Thử mù vẫn phải có giờ, trang không đoán giờ thay người xem.
+
+## 22. Màn thấp: 1920×1080 zoom 150% (26/12/2026)
+
+- Màn 1920×1080 zoom 150% có khung nhìn chỉ còn khoảng 1280×600. Mọi chỉnh cho màn này nằm trong đúng một điều kiện, đặt cuối `css/nen.css` và cuối tệp CSS của từng trang:
+  `@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine)`.
+- Trong khối: bớt khoảng trống, thẻ hướng dẫn đang gập (hoặc cụm nút) lên cùng hàng tiêu đề, biểu mẫu dàn hết bề ngang khi chưa có kết quả. Không thu nhỏ chữ, không dùng `zoom` hay `scale`.
+- Ở 1280×560, cỡ chữ Vừa: Trang chủ thấy đủ sáu ô; Lá số, Chọn ngày, Hỏi một việc, Hợp tuổi, Nhắc ngày, Mộng và điềm thấy nút gửi; Lịch thấy đủ tháng năm tuần (tháng sáu tuần cần cuộn). Văn khấn, Từ điển, Khoa học, Khuôn mặt, Về QMystic và phần kết quả cuộn như thường.
+- Bản đồ khuôn mặt giữ cỡ hình: thu cho vừa màn thì số trong hình nhỏ đi.
+- Cần chữ to hơn thì chọn Cỡ chữ "Lớn" trong bảng Cài đặt (nhớ theo từng máy, khóa `qm-fs`); không có nút "Chữ to" riêng.
+- Sửa khối này thì kiểm 1280×560, 1280×600, 1280×650, sáng và tối, rồi so ảnh trước sau ở 390×844, 768×1024, 1440×900, 1920×960: ngoài khối không được đổi.
