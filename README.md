@@ -65,10 +65,10 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 25/12/2026) |
+| Mục | Hiện tại (ngày 26/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust `v2.4.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Đã merge, chờ đợt deploy tới (`v2.4.1`) | Lá số xem được cho người sinh trước năm 1968; Sổ vận mệnh in được cho trẻ nhỏ; để Tự động thì giao diện chỉ theo giờ mặt trời, kể cả khi Chrome ép nền tối |
+| Đã merge, chờ đợt deploy tới (`v2.5.0`) | Lá số xem được cho người sinh trước năm 1968; Sổ vận mệnh in được cho trẻ nhỏ; để Tự động thì giao diện chỉ theo giờ mặt trời, kể cả khi Chrome ép nền tối; ô ngày giờ gõ hoặc chọn trên lịch dương, âm; xem Bát Tự khi không rõ giờ sinh; menu hiện đủ các trang trên màn rộng; bố cục vừa màn 1920×1080 zoom 150% |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
