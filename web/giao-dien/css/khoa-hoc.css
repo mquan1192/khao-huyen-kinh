@@ -295,3 +295,8 @@
   .kh :is(.sub,.kh-nut,.tieu){display:none!important}
   .kh-ds details::details-content{content-visibility:visible;display:block}
 }
+/* Màn thấp, ví dụ 1920×1080 zoom 150% (khung nhìn khoảng 1280×600): thẻ mặt trời cao vừa hình, thanh giờ nằm sát hình.
+   Quy ước: docs/rust/GIAO_DIEN.md mục 22. Không thu nhỏ chữ. */
+@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+  .kh-nha{align-self:start}
+}

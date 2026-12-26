@@ -99,3 +99,20 @@
 @media (max-width:420px){.nn-lcs{grid-template-columns:1.35fr 1fr}.hn select{padding:0 6px 0 10px;font-size:1rem}}
 /* điện thoại: ô ngày xuống hàng dưới tên, để đủ chỗ chạm */
 @media (max-width:600px){.nn-dong{grid-template-columns:minmax(0,1fr) 44px}.nn-dong>:is(.dp,.dp-doi){grid-area:2/1}.nn-dong+.nn-dong{margin-top:6px}}
+/* Màn thấp, ví dụ 1920×1080 zoom 150% (khung nhìn khoảng 1280×600): chưa có kết quả thì biểu mẫu dàn hết bề ngang; có kết quả thì về hai cột như thường.
+   Quy ước: docs/rust/GIAO_DIEN.md mục 22. Không thu nhỏ chữ. */
+@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+  .hn-form{gap:12px}
+  .hn legend{padding-bottom:6px}
+  .hn-wrap:has(.kq-cho){grid-template-columns:minmax(0,1fr)}
+  .hn-wrap:has(.kq-cho) .hn-form{grid-template-columns:1fr 1fr;gap:12px 36px}
+  .hn-wrap:has(.kq-cho) .hn-form>:not(.hn-nguoi){grid-column:1/-1}
+  .hn .hn-nguoi>legend~*{margin-top:8px}
+  .hn .hn-nguoi>legend+*{margin-top:0}
+  .hn-wrap:has(.kq-cho) .nn-form{grid-template-columns:minmax(0,2.7fr) minmax(24rem,4.2fr) minmax(0,3.9fr);gap:8px 24px}
+  .hn-wrap:has(.kq-cho) .nn-lcs{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hn-wrap:has(.kq-cho) .nn-form>:is(.nn-nhom,.nn-o,.nn-lcs,.nn-nut,small){grid-column:3;align-self:start}
+  .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(1){grid-area:1/1/span 6}
+  .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(2){grid-area:1/2}
+  .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(3){grid-area:2/2/span 5}
+}

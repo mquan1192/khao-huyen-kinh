@@ -268,3 +268,17 @@ button.hk-ch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .wg-grid{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1.8fr)}
   .wg-sap,.wg-ngay{grid-column:auto}
 }
+/* Màn thấp, ví dụ 1920×1080 zoom 150% (khung nhìn khoảng 1280×600): ngày, vòng giờ và sáu ô vào vừa một màn.
+   Quy ước: docs/rust/GIAO_DIEN.md mục 22. Không thu nhỏ chữ. */
+@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+  .tc-hero{gap:var(--gap)}
+  .home-hero{padding:0}
+  .emblem{--em:104px}
+  .hk-name{margin-top:10px}
+  .home-hero .hk-mean{margin-top:6px}
+  .hn-card{padding:10px 16px}
+  .dial{--ds:232px}
+  .dial-lb{margin-top:2px}
+  .tiles{gap:10px}
+  .tile{min-height:86px;padding-top:8px;padding-bottom:8px}
+}
