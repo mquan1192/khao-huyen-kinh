@@ -36,7 +36,7 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 Điều hướng:
 
 - Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Lịch, Chọn ngày, Thêm. "Thêm" mở bảng mười một trang còn lại (lưới 3 cột, icon và tên).
-- Từ 1024 px: thanh trên: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Hỏi một việc, Văn khấn, "Thêm". Từ 1280 px thêm Hợp tuổi, Khoa học. Từ 1440 px hiện đủ mọi trang, không còn nút "Thêm" (anh Quân yêu cầu ngày 25/12/2026); dưới mức đó chữ không đủ chỗ nên "Thêm" chứa các trang chưa hiện. Thứ tự theo bản anh Quân duyệt ngày 24/12/2026. Không có thanh dưới.
+- Từ 1024 px: thanh trên giống nhau ở mọi bề rộng: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Văn khấn, "Thêm". "Thêm" mở bảng chín trang còn lại chia bốn nhóm: Xem cho người (Hợp tuổi, Khuôn mặt), Hỏi và điềm (Hỏi một việc, Mộng và điềm), Tiện ích (Nhắc ngày, Công cụ khác), Tìm hiểu (Từ điển, Khoa học, Về QMystic). Anh Quân chọn ngày 27/12/2026, thay bản hiện đủ 15 mục từ 1440 px (25/12/2026) vì quá nhiều. Không có thanh dưới.
 - Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
 - Nút bánh răng ở góc phải mở bảng cài đặt: Giao diện (Sáng, Tối, Tự động, có biểu tượng), Cỡ chữ (Nhỏ, Vừa, Lớn), Ngôn ngữ. Mỗi nhóm là một công tắc gạt, mỗi lựa chọn một nút, núm trượt sang nút đang chọn. Dưới nhóm Giao diện ghi giờ mặt trời mọc và lặn hôm nay ở TP.HCM, là lúc lựa chọn Tự động đổi màu.
 - Kinh luân ở Trang chủ: mỗi cột khuất một phần ba ngoài mép màn, độ mờ `--kl-mo` .2 (điện thoại .14, chỉ một cột).
