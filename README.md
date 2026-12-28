@@ -4,7 +4,7 @@
 
 **QMystic** (tên cũ Khảo Huyền Kinh, KHK) là web tra cứu Tử Vi, Bát Tự, lịch âm, chọn ngày, phong thủy và văn khấn cho người Việt. Mỗi phép tính lấy từ nguyên văn cổ thư và ghi rõ sách nào, quyển nào. Viết bằng Rust, một tệp chạy, chạy trên máy chủ nhà.
 
-[![Mở web](https://img.shields.io/badge/M%E1%BB%9F_web-qmystic.qhome.cloud-b8892b?style=for-the-badge)](https://qmystic.qhome.cloud/)
+[![Mở web](https://img.shields.io/badge/M%E1%BB%9F_web-mystic.qhome.cloud-b8892b?style=for-the-badge)](https://mystic.qhome.cloud/)
 [![Phát hành](https://img.shields.io/github/v/release/mquan1192/khao-huyen-kinh?style=for-the-badge&label=b%E1%BA%A3n&color=4c2a85)](https://github.com/mquan1192/khao-huyen-kinh/releases)
 [![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y_ph%C3%A9p-Apache_2.0-555?style=for-the-badge)](LICENSE)
 
@@ -65,9 +65,9 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 26/12/2026) |
+| Mục | Hiện tại (ngày 28/12/2026) |
 |---|---|
-| Giai đoạn | Đang chạy bản Rust `v2.5.0` ở [qmystic.qhome.cloud](https://qmystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
+| Giai đoạn | Đang chạy bản Rust `v2.5.0` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
