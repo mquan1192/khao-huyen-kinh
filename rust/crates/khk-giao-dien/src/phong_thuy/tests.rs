@@ -16,7 +16,8 @@ fn bm(cap: &[(&str, &str)]) -> Vec<(String, String)> {
 }
 
 fn sach(html: &str) {
-    assert!(!html.contains("<img"), "thẻ lọt ra HTML: {html}");
+    // Tìm đúng thẻ của `AC`: đầu trang có `<img class="logo">` hợp lệ.
+    assert!(!html.contains("<img src=x"), "thẻ lọt ra HTML: {html}");
     assert!(!html.contains("onerror=alert(1)>"), "{html}");
 }
 

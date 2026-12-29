@@ -314,6 +314,9 @@ impl Man {
 /// Sprite SVG (logo và biểu tượng nét), lấy từ bản mẫu D2.
 const SPRITE: &str = include_str!("sprite.svg");
 
+/// Icon của trang ở cỡ nhỏ (tab trình duyệt, đầu trang): âm dương không có tám quẻ, vẽ cho cỡ dưới 64 px.
+const LOGO: &str = "anh/favicon.svg";
+
 /// Tệp JavaScript của mọi trang, theo thứ tự chạy (`defer`). `boot.js` chạy riêng trong `<head>`.
 pub const JS: [&str; 4] = ["lg.js", "core.js", "fx.js", "sky.js"];
 /// Ô ngày, giờ dùng chung; chạy trước tệp riêng của trang.
@@ -516,17 +519,16 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
     h.the("header", &[("class", "top")], |h| {
         let ve_dau = bc.lien_ket("");
         h.the("a", &[("class", "brand"), ("href", &ve_dau)], |h| {
-            h.the(
-                "svg",
+            let logo = bc.tai_san(LOGO);
+            h.the_rong(
+                "img",
                 &[
                     ("class", "logo"),
-                    ("viewBox", "0 0 128 128"),
-                    ("aria-hidden", "true"),
-                    ("focusable", "false"),
+                    ("src", &logo),
+                    ("alt", ""),
+                    ("width", "34"),
+                    ("height", "34"),
                 ],
-                |h| {
-                    h.the("use", &[("href", "#logo")], |_| {});
-                },
             );
             h.the_chu("span", &[], "QMystic");
         });
@@ -680,8 +682,10 @@ fn dung_trang(
             h.the_rong("meta", &[("name", "color-scheme"), ("content", "light dark")]);
             h.the_rong("meta", &[("name", "darkreader-lock")]);
             dau(h);
-            let logo = bc.tai_san("logo.svg");
+            let logo = bc.tai_san(LOGO);
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
+            let icon_ios = bc.lien_ket("apple-touch-icon.png");
+            h.the_rong("link", &[("rel", "apple-touch-icon"), ("href", &icon_ios)]);
             for css in ["css/nen.css", man.map_or("css/man.css", Man::css)] {
                 let href = bc.tai_san(css);
                 h.the_rong("link", &[("rel", "stylesheet"), ("href", &href)]);
@@ -778,7 +782,7 @@ mod tests {
     const BANG: [(&str, &str); 3] = [
         ("css/nen.css", "nen.0123456789.css"),
         ("core.js", "core.0123456789.js"),
-        ("logo.svg", "logo.0123456789.svg"),
+        ("anh/favicon.svg", "favicon.0123456789.svg"),
     ];
 
     fn dung(goc: &str, man: Man) -> String {
