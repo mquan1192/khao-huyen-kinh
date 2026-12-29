@@ -45,6 +45,7 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R7k | `v2.5.0`: `v2.4.1` cộng ô ngày giờ dùng chung ở mọi trang, xem Bát Tự khi không rõ giờ sinh, menu hiện đủ từ 1440 px (#213), bố cục cho màn 1920×1080 zoom 150% (#214), nâng Q Kit 4.1.0 (#212, không đổi trang). Chủ dự án chốt deploy chung ngày 26/12/2026 | Xong | GIAO_DIEN.md § 2, § 21, § 22. Chưa thử: điện thoại thật, Windows thật, Safari, Firefox | #212, #213, #214 |
 | R7l | Deploy `v2.5.0` (commit `f7dbc6c4c9d3`) lên LXC `web`, nâng từ `v2.4.0` (cũng là bản quay lại) | Xong | Cài xong 10:57 ngày 26/12/2026, theo báo cáo của phiên cài: SHA-256 và chữ ký đạt, các mục kiểm sau cài (K1 đến K11) đạt, không phải quay lại bản cũ. Báo cáo chuyển tới không kèm số liệu RAM. Chưa thử: điện thoại thật, Windows thật, Safari, Firefox | |
 | R7m | `v2.6.0`: `v2.5.0` cộng thanh trên còn sáu mục chính, bảng Thêm chia bốn nhóm (#217), logo và icon trang theo màu chàm, có `favicon.ico` và icon cho iPhone (#219), tài liệu và test theo tên miền `mystic.qhome.cloud`. Chủ dự án chốt đưa vào hàng chờ deploy ngày 29/12/2026 | Xong | GIAO_DIEN.md § 2, § 3.2. Chưa thử: điện thoại thật, Safari, Firefox | #217, #219 |
+| R7n | Deploy `v2.6.0` (commit `5c3eba59ceb9`) lên LXC `web`, nâng từ `v2.5.0` | Xong | Chủ dự án báo ngày 29/12/2026: đã gắn tag và cài trong lượt chiều cùng ngày. GitHub release đủ sáu tệp. Số liệu kiểm sau cài nằm ở báo cáo của lượt đó, chưa chuyển tới đây. Chưa thử: điện thoại thật, Safari, Firefox | |
 
 ## Số đo
 

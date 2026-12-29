@@ -49,9 +49,21 @@ Khi chưa có mục 1 và 2, tag vẫn build và qua `dry-run`; `publish` dừng
 ## 4. Cắt một bản phát hành
 
 1. Trong một PR, đặt `skills/khao-huyen-kinh/VERSION` thành `X.Y.Z` (tag chỉ nhận ba số; bản Rust đầu tiên là `2.0.0`, trước đó là `1.0.0-candidate`). Merge vào `main` khi `rust.yml` và `release.yml` đạt.
-2. Tạo tag trên commit đó của `main` và đẩy lên: `git tag vX.Y.Z <commit>`, `git push origin vX.Y.Z`.
-3. Duyệt job `publish` trong tab Actions (nếu Environment có người duyệt).
-4. Kiểm kết quả: GitHub release `vX.Y.Z` có đủ tệp; trang tóm tắt của `dry-run` liệt kê bucket giả sau khi chạy.
+2. Chủ dự án chốt phát hành thì nộp ngay hồ sơ cài vào repo `qhome-network`: `cho-deploy/khk-vX.Y.Z.md`, theo mẫu `_mau.md` ở đó. Không nộp yêu cầu chỉ gắn tag.
+3. Phiên cài trên máy nhà (QHome-ALLinONE) làm một lượt theo hồ sơ: tạo tag ở đúng commit, chờ `release.yml` đạt, kiểm SHA-256 và minisign, rồi cài. Job `publish` chờ duyệt nếu Environment có người duyệt. Phiên làm việc trên repo này không tự gắn tag.
+4. Có báo cáo cài: ghi một dòng vào `TRANG_THAI.md`, sửa bảng Trạng thái của `README.md`.
+
+Chủ dự án chốt quy trình này ngày 29/12/2026, áp dụng cho các bản sau `v2.6.0`. Trước đó tag và gói phải có rồi mới nộp hồ sơ.
+
+Hồ sơ cài phải có:
+
+| Phần | Nội dung |
+|---|---|
+| Commit | 12 ký tự đầu của commit trên `main`, kèm câu "tag chưa có, QHome-ALLinONE tạo ở đúng commit này" |
+| Thay đổi | So với bản đang chạy |
+| Các bước | Gắn tag, chờ `release.yml`, kiểm gói, cài bằng `install.sh` (§ 5) |
+| Kiểm sau khi cài | Đánh số từ K1 |
+| Quay lại bản cũ | Lệnh đổi `current` về bản đang chạy trước đó (§ 6) |
 
 Bản có số thấp hơn bản kênh đang giữ (bản vá cho nhánh cũ) vẫn được đẩy lên `khk/vX.Y.Z/` nhưng không đổi kênh.
 
