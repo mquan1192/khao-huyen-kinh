@@ -78,6 +78,7 @@ Từ 22/12/2026 (chặng R6) giao diện cũ và biến `KHK_GIAO_DIEN` đã b�
 
 Chủ dự án mở trang cho Google ngày 23/12/2026. Mã ở `khk-web/src/xu_ly/tim_kiem.rs` (trang nào được tìm thấy, `robots.txt`, `sitemap.xml`, địa chỉ chuẩn) và `khk-giao-dien/src/tim_kiem.rs` (tiêu đề, lời mô tả, Open Graph, JSON-LD).
 
+- Địa chỉ công khai từ 27/12/2026 là `https://mystic.qhome.cloud/`. Mã không ghi cứng tên miền: canonical, `sitemap.xml`, dòng `Sitemap:`, Open Graph và JSON-LD đều dựng từ `QHOME_URL_KHK`, nên đổi tên miền chỉ cần đổi biến này rồi khởi động lại.
 - Chỉ mở khi máy chủ biết địa chỉ công khai (`QHOME_URL_KHK` hoặc `KHK_SITE_URL`) và không đặt `KHK_TOKEN`. Bản chạy thử, bản có mã vẫn gửi `X-Robots-Tag: noindex, nofollow`.
 - Được tìm thấy: mọi trang trong `Man::TAT_CA`, từng bài văn khấn (`/van-khan?bai=…`), lịch cả năm của năm nay và năm sau. Lịch từng tháng, các năm khác, API, đoạn kết quả và trang lỗi vẫn `noindex`.
 - Mỗi trang một tiêu đề tối đa 60 chữ và một lời mô tả 60 đến 160 chữ; thêm màn mới thì thêm lời ở hàm `loi`, tiêu đề thêm bản dịch ở `du-lieu/ngon-ngu/giao-dien.tsv`.
