@@ -221,8 +221,14 @@ async fn du_trang_moi() {
     assert!(tc.contains("class=\"tile\""));
     assert_eq!(tc.matches("class=\"tile\"").count(), 6);
     assert!(tc.contains("Trong ngày"));
-    // Tệp của web/static: favicon, /assets/* (dashboard qhome.cloud dùng).
-    for tep in ["/favicon-32.png", "/assets/brand/pwa-192.png"] {
+    // Tệp của web/static: icon trang, /assets/* (dashboard qhome.cloud dùng).
+    assert!(tc.contains(r#"rel="apple-touch-icon" href="/apple-touch-icon.png""#));
+    for tep in [
+        "/favicon.ico",
+        "/favicon-32.png",
+        "/apple-touch-icon.png",
+        "/assets/brand/pwa-192.png",
+    ] {
         assert_eq!(get(port, tep, &[]).await.0, 200, "{tep}");
     }
     // Trang của giao diện cũ chuyển về Trang chủ.

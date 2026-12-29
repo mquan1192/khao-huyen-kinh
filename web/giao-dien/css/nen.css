@@ -61,8 +61,6 @@ p{margin:0}button{font:inherit;color:inherit}a{color:inherit;text-decoration:non
 .o3{width:55vmax;height:55vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,var(--o3),transparent 65%)}
 
 .logo{width:34px;height:34px}
-.lg-oct{fill:none;stroke:var(--tx);stroke-width:4}.lg-tri{fill:var(--tx)}.lg-ring{fill:none;stroke:var(--tx);stroke-width:2.5}
-.lg-yang{fill:var(--tx)}.lg-yin{fill:var(--bg)}
 
 /* ---- kính lỏng (theo liquid-glass.css của skill, đổi biến) ---- */
 .lg{position:relative;isolation:isolate;border:1px solid var(--lg-line);background:var(--lg-solid);color:var(--lg-text);box-shadow:var(--lg-shadow)}
