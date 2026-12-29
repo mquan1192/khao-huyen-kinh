@@ -494,14 +494,13 @@ mod tests {
 
     #[test]
     fn dia_chi_trang_tu_env() {
-        let c =
-            CauHinh::tu_env(&env(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud/")])).unwrap();
+        let c = CauHinh::tu_env(&env(&[("QHOME_URL_KHK", "https://mystic.qhome.cloud/")])).unwrap();
         assert_eq!(
             c.dia_chi_trang.as_deref(),
-            Some("https://qmystic.qhome.cloud/")
+            Some("https://mystic.qhome.cloud/")
         );
         let c = CauHinh::tu_env(&env(&[
-            ("QHOME_URL_KHK", "https://qmystic.qhome.cloud/"),
+            ("QHOME_URL_KHK", "https://mystic.qhome.cloud/"),
             ("KHK_SITE_URL", " https://a.vn "),
         ]))
         .unwrap();

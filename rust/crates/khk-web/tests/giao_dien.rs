@@ -708,16 +708,16 @@ async fn healthz_o_goc_khong_tinh_gioi_han() {
 /// API, tài sản, lỗi và `/healthz` không kèm; query chỉ giữ phần đổi nội dung chính.
 #[tokio::test(flavor = "multi_thread")]
 async fn canonical_theo_dia_chi_trang() {
-    let port = mo(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud")]);
+    let port = mo(&[("QHOME_URL_KHK", "https://mystic.qhome.cloud")]);
     let (ma, dau, _) = get(port, "/", &[]).await;
     assert_eq!(ma, 200);
     assert!(
-        dau.contains("link: <https://qmystic.qhome.cloud/>; rel=\"canonical\""),
+        dau.contains("link: <https://mystic.qhome.cloud/>; rel=\"canonical\""),
         "{dau}"
     );
     let (_, dau, _) = get(port, "/van-khan?bai=ong_tao&token=x", &[]).await;
     assert!(
-        dau.contains("link: <https://qmystic.qhome.cloud/van-khan?bai=ong_tao>; rel=\"canonical\""),
+        dau.contains("link: <https://mystic.qhome.cloud/van-khan?bai=ong_tao>; rel=\"canonical\""),
         "{dau}"
     );
     let (_, dau, _) = get(port, "/van-khan?bai=ong_tao&ngay=2027-01-30", &[]).await;
@@ -744,19 +744,19 @@ async fn canonical_theo_dia_chi_trang() {
 #[tokio::test(flavor = "multi_thread")]
 async fn mo_cho_cong_cu_tim_kiem() {
     const NOINDEX: &str = "x-robots-tag: noindex, nofollow";
-    let port = mo(&[("QHOME_URL_KHK", "https://qmystic.qhome.cloud")]);
+    let port = mo(&[("QHOME_URL_KHK", "https://mystic.qhome.cloud")]);
     let (ma, dau, than) = get(port, "/robots.txt", &[]).await;
     assert_eq!(ma, 200);
     assert!(dau.contains("content-type: text/plain"), "{dau}");
     let robots = String::from_utf8(than).expect("UTF-8");
     assert!(robots.contains("Disallow: /api/\n"));
-    assert!(robots.contains("\nSitemap: https://qmystic.qhome.cloud/sitemap.xml\n"));
+    assert!(robots.contains("\nSitemap: https://mystic.qhome.cloud/sitemap.xml\n"));
 
     let (ma, _, than) = get(port, "/sitemap.xml", &[]).await;
     assert_eq!(ma, 200);
     let sitemap = String::from_utf8(than).expect("UTF-8");
     let url: Vec<&str> = sitemap
-        .split("<loc>https://qmystic.qhome.cloud")
+        .split("<loc>https://mystic.qhome.cloud")
         .skip(1)
         .map(|x| x.split("</loc>").next().expect("đóng loc"))
         .collect();
@@ -767,7 +767,7 @@ async fn mo_cho_cong_cu_tim_kiem() {
         let (ma, dau, than) = get(port, u, &[]).await;
         assert_eq!(ma, 200, "{u}");
         assert!(!dau.contains(NOINDEX), "{u}: {dau}");
-        let chuan = format!("https://qmystic.qhome.cloud{u}");
+        let chuan = format!("https://mystic.qhome.cloud{u}");
         assert!(
             dau.contains(&format!("link: <{chuan}>; rel=\"canonical\"")),
             "{u}: {dau}"
@@ -798,7 +798,7 @@ async fn mo_cho_cong_cu_tim_kiem() {
     }
     let html = trang(port, "/", &[]).await;
     let anh = html
-        .split("property=\"og:image\" content=\"https://qmystic.qhome.cloud")
+        .split("property=\"og:image\" content=\"https://mystic.qhome.cloud")
         .nth(1)
         .and_then(|x| x.split('"').next())
         .expect("og:image");
@@ -822,7 +822,7 @@ async fn mo_cho_cong_cu_tim_kiem() {
     for env in [
         &[][..],
         &[
-            ("QHOME_URL_KHK", "https://qmystic.qhome.cloud"),
+            ("QHOME_URL_KHK", "https://mystic.qhome.cloud"),
             ("KHK_TOKEN", "246810"),
         ][..],
     ] {

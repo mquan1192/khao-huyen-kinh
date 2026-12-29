@@ -139,7 +139,7 @@
 - 4. Cắt một bản phát hành
 - 5. Cài trên máy chủ
 - 6. Quay về bản trước
-- 7. Trên LXC `web` (qmystic.qhome.cloud)
+- 7. Trên LXC `web` (mystic.qhome.cloud)
 - 8. Kiểm thử đã chạy (19/12/2026)
 - 9. Bản Python cất trên R2
 

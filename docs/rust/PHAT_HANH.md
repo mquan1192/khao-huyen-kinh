@@ -105,9 +105,9 @@ curl -fsS http://127.0.0.1:8787/api/health
 
 Bản `vX.Y.Z` lỗi cao hơn bản đang chạy nên `prune-releases.sh` không xóa nó; xóa tay khi không cần xem nữa.
 
-## 7. Trên LXC `web` (qmystic.qhome.cloud)
+## 7. Trên LXC `web` (mystic.qhome.cloud)
 
-Từ 21/12/2026 KHK chạy thử ở gốc `/` của `https://qmystic.qhome.cloud/` (trước định là `khk.qhome.cloud`) trên LXC `web`, sau Caddy, theo hợp đồng `contracts/site.md` của repo qhome-network. Khai báo của trang nằm ở `sites/khk.yaml` trong repo đó. Phần này ghi cách `khk-web` đáp ứng từng điều của hợp đồng.
+KHK chạy ở gốc `/` của `https://mystic.qhome.cloud/` trên LXC `web` (từ 21/12/2026; tới 27/12/2026 ở tên `qmystic.qhome.cloud`, nay chuyển hướng sang tên mới), sau Caddy, theo hợp đồng `contracts/site.md` của repo qhome-network. Khai báo của trang nằm ở `sites/khk.yaml` trong repo đó. Phần này ghi cách `khk-web` đáp ứng từng điều của hợp đồng.
 
 | Điều | Cách đáp ứng |
 |---|---|
