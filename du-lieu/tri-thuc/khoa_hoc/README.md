@@ -16,6 +16,6 @@ Mười hai mục tự kiểm. Mục có câu sách tương ứng thì trỏ t�
 
 ## Thử mù lá số (`thu_mu.yaml`)
 
-Mười hai câu, mỗi câu một lời ngắn cho từng chính tinh, viết lại từ 紫微斗數全書 quyển 2. Phần đã lược ghi ở đầu tệp. Bản viết lại do Claude làm, chưa có người hiệu đính.
+Mười hai câu, mỗi câu một lời ngắn cho từng chính tinh, viết lại từ 紫微斗數全書 quyển 2. Phần đã lược ghi ở đầu tệp. Bản viết lại do Claude làm, đã soát lại với câu Hán ngày 31/12/2026, chưa có người đọc duyệt.
 
 Sửa YAML xong, chạy trong `rust/`: `cargo run -q -p khk-cong-cu -- sinh`.
