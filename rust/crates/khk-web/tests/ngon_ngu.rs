@@ -39,6 +39,15 @@ const TRANG: [&str; 13] = [
 
 fn mo() -> u16 {
     let env = HashMap::from([
+        // Đăng nhập bật (nơi đăng nhập không có thật) để soát cả phần tài khoản trên thanh trên.
+        ("QID_CLIENT_ID".to_owned(), "khk".to_owned()),
+        ("QID_CLIENT_SECRET".to_owned(), "thu".to_owned()),
+        ("QID_ISSUER".to_owned(), "http://localhost:1/".to_owned()),
+        (
+            "QID_REDIRECT_URL".to_owned(),
+            "http://localhost/auth/callback".to_owned(),
+        ),
+        ("KHK_LOGIN_BUTTON".to_owned(), "1".to_owned()),
         ("KHK_HOST".to_owned(), "127.0.0.1".to_owned()),
         ("KHK_PORT".to_owned(), "0".to_owned()),
         ("KHK_DEBUG_CLOCK".to_owned(), "1".to_owned()),

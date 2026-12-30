@@ -22,7 +22,7 @@ use axum::body::{Body, Bytes};
 use axum::response::Response;
 use khk_giao_dien::phan as doan;
 use khk_giao_dien::trang_chu::{self, TrangChu};
-use khk_giao_dien::{BoiCanh, Man, khung, man_cho};
+use khk_giao_dien::{BoiCanh, DangNhap, Man, khung, man_cho};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_ngon_ngu::Ngu;
 use serde_json::Value;
@@ -161,6 +161,7 @@ fn dung_trang_chu(
     t: Moc,
     goc: &str,
     dia_chi: Option<&str>,
+    dang_nhap: DangNhap,
 ) -> Result<String, Loi> {
     let the = may.hom_nay.lay(t, Chay)?;
     let ngay = the["slot"]["date"]
@@ -176,7 +177,9 @@ fn dung_trang_chu(
         .ok_or(Loi::NoiBo("KeyError"))?;
     let gio = xem_ngay::gio_trong_ngay(&chi);
     let sap_toi = khk_tri_thuc::van_khan::sap_toi(ngay, SAP_TOI_NGAY).unwrap_or_default();
-    let bc = BoiCanh::new(goc, &BangTaiSan).voi_dia_chi(dia_chi);
+    let bc = BoiCanh::new(goc, &BangTaiSan)
+        .voi_dia_chi(dia_chi)
+        .voi_dang_nhap(dang_nhap);
     Ok(trang_chu::trang(
         &bc,
         &TrangChu {
@@ -223,7 +226,17 @@ fn thanh_cau(s: &str) -> String {
 
 impl YeuCau<'_> {
     fn boi_canh(&self) -> BoiCanh<'_> {
-        BoiCanh::new(&self.cfg().base_path, &BangTaiSan).voi_dia_chi(self.dia_chi_mo())
+        BoiCanh::new(&self.cfg().base_path, &BangTaiSan)
+            .voi_dia_chi(self.dia_chi_mo())
+            .voi_dang_nhap(self.kieu_dang_nhap())
+    }
+
+    fn kieu_dang_nhap(&self) -> DangNhap {
+        match &self.cfg().dang_nhap {
+            None => DangNhap::Tat,
+            Some(d) if d.nut_khach => DangNhap::MoiNguoi,
+            Some(_) => DangNhap::NguoiDaCo,
+        }
     }
 
     /// Địa chỉ công khai để dựng trang trên luồng khác.
@@ -406,7 +419,8 @@ impl YeuCau<'_> {
         let may = Arc::clone(&self.may_arc);
         let goc = self.cfg().base_path.clone();
         let dia_chi = self.dia_chi_rieng();
-        chan(move || dung_trang_chu(&may, t, &goc, dia_chi.as_deref())).await
+        let dang_nhap = self.kieu_dang_nhap();
+        chan(move || dung_trang_chu(&may, t, &goc, dia_chi.as_deref(), dang_nhap)).await
     }
 
     fn tai_san(&self, ten_bam: &str) -> Option<(u16, Response)> {

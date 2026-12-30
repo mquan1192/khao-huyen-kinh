@@ -14,6 +14,7 @@ use axum::extract::{ConnectInfo, Request, State};
 use axum::http::header::{HeaderMap, HeaderName, HeaderValue};
 use axum::http::request::Parts;
 use axum::http::{Method, StatusCode};
+use axum::middleware::Next;
 use axum::response::Response;
 use serde_json::{Value, json};
 use tokio::sync::Semaphore;
@@ -332,7 +333,13 @@ impl<'a> YeuCau<'a> {
         ));
         h.push((
             HeaderName::from_static("referrer-policy"),
-            HeaderValue::from_static("no-referrer"),
+            // `no-referrer` làm biểu mẫu Đăng xuất gửi `Origin: null` và bị từ chối; `same-origin` cũng
+            // không gửi địa chỉ trang ra ngoài.
+            HeaderValue::from_static(if self.cfg().dang_nhap.is_some() {
+                "same-origin"
+            } else {
+                "no-referrer"
+            }),
         ));
         h.push((
             HeaderName::from_static("content-security-policy"),
@@ -1036,6 +1043,45 @@ pub(crate) async fn xu_ly(
         "{} {} {status} {:.0}ms",
         yc.method,
         yc.duong_dan,
+        bat_dau.elapsed().as_secs_f64() * 1000.0
+    ));
+    r
+}
+
+/// Lớp bọc các đường dẫn đăng nhập của `qid-client`: giới hạn tần suất, header bảo mật và log như mọi
+/// đường dẫn khác. Header mà `qid-client` đã đặt (CSP của trang báo) thì giữ.
+pub(crate) async fn xu_ly_dang_nhap(
+    State(may): State<Arc<May>>,
+    ConnectInfo(kn): ConnectInfo<KetNoi>,
+    req: Request,
+    next: Next,
+) -> Response {
+    let bat_dau = Instant::now();
+    let (parts, than) = req.into_parts();
+    let yc = YeuCau::new(&may, &parts, &kn);
+    let r = match yc.gioi_han(GioiHanLoai::YeuCau) {
+        Ok(()) => {
+            let mut r = next.run(Request::from_parts(parts.clone(), than)).await;
+            let mut chung = Vec::new();
+            yc.dong_neu_chua_doc(&mut chung);
+            yc.header_chung(Cors::Khong, &mut chung);
+            chung.push((
+                HeaderName::from_static("server"),
+                HeaderValue::from_static("KHK"),
+            ));
+            for (k, v) in chung {
+                r.headers_mut().entry(k).or_insert(v);
+            }
+            r
+        }
+        Err(e) if yc.xin_html() => yc.trang_loi(e.into()).1,
+        Err(e) => yc.loi(e.into()).1,
+    };
+    log(&format!(
+        "{} {} {} {:.0}ms",
+        yc.method,
+        yc.duong_dan,
+        r.status().as_u16(),
         bat_dau.elapsed().as_secs_f64() * 1000.0
     ));
     r

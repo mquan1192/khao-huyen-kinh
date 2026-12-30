@@ -81,11 +81,17 @@ main .lg,.pop-set,.pop-them{--lg-tint:var(--the)}
 /* khung */
 .top,main,.chan,.dock{position:relative;z-index:2}
 /* bảng nổi nằm ở lớp trên cùng, cố định theo khung nhìn (cuộn trang vẫn thấy) */
-#cai-dat,#them,#giai{position:fixed}
+#cai-dat,#them,#giai,#tai-khoan{position:fixed}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--le) 4px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:1.05rem;letter-spacing:.01em}
 .nut-tron{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);box-shadow:var(--rim);cursor:pointer;transition:transform .3s var(--spring)}
 .nut-tron:active{transform:scale(.9)}.nut-tron:disabled{opacity:.3}
+/* nút hình người: /auth/qid.js đặt data-qid khi biết người xem đã đăng nhập chưa */
+.nut-nguoi{margin-left:auto}
+.qid-in,:root[data-qid=in] .qid-out{display:none}
+:root[data-qid=in] .qid-in{display:inline-grid}
+.tk-ai{display:grid;gap:2px;margin:0 4px 12px;overflow-wrap:anywhere}
+.tk-nut{width:100%;min-height:44px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
 main{padding:10px var(--le) 28px}
 /* chân trang: số phiên bản; chừa chỗ cho thanh dưới */
 .chan{padding:0 16px 112px;text-align:center;font-size:.76rem;color:var(--mu)}
@@ -189,6 +195,7 @@ button.term::after,button.han::after{content:"";position:absolute;top:50%;left:5
   .nt{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 clamp(10px,1.2vw,20px);border:0;border-radius:999px;background:none;font:inherit;font-size:.95rem;font-weight:500;color:var(--tx);cursor:pointer;white-space:nowrap;transition:color .25s}
   .nt:hover{background:color-mix(in srgb,var(--tx) 10%,transparent)}
   .nt[aria-current],.nt.is-on{color:var(--nav-tx);font-weight:600}
+  .nut-nguoi{margin-left:0}
   .top .nut-tron{background:var(--nav);box-shadow:inset 0 0 0 1px var(--nav-line)}
   .nt .ic{width:16px;height:16px}
   /* bảng nổi canh theo mép phải của khung, dưới nút đã mở nó */

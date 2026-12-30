@@ -77,6 +77,22 @@
     });
   });
 
+  // ---- Tài khoản: /auth/qid.js cho biết ai đang đăng nhập (window.qid); máy chủ tắt đăng nhập thì không có ----
+  if (window.qid) {
+    window.qid.then((m) => {
+      if (!m.signed_in || !$("#tk-mail")) return;
+      $("#tk-ten").textContent = m.name || "";
+      $("#tk-mail").textContent = m.email || "";
+    });
+  }
+  // Đăng nhập xong về đúng địa chỉ đang xem, kể cả phần sau dấu hỏi (bài văn khấn, tháng của Lịch).
+  $$("a.qid-out").forEach((a) => a.addEventListener("click", () => {
+    const u = new URL(a.href);
+    if (u.searchParams.get("next") !== location.pathname) return;
+    u.searchParams.set("next", location.pathname + location.search);
+    a.href = u.href;
+  }));
+
   // ---- Giải nghĩa khi chạm: dữ liệu JSON tải ở lần chạm đầu ----
   const cache = {};
   function load(attr) {
