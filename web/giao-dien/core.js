@@ -276,6 +276,13 @@
   document.addEventListener("change", doLai);
   addEventListener("load", doLai);
   document.addEventListener("qm:phan", doLai);
+  // Chép chữ còn phải chờ máy chủ soạn: đưa lời hứa cho bộ nhớ tạm ngay trong cú chạm. Safari không cho chép
+  // nếu gọi sau khi đã chờ fetch.
+  QM.chep = async (hua) => {
+    const c = navigator.clipboard;
+    if (c && c.write && window.ClipboardItem) return c.write([new ClipboardItem({ "text/plain": hua.then((t) => new Blob([t], { type: "text/plain" })) })]);
+    return c.writeText(await hua);
+  };
   // Dấu tích ngắn trên nút Chép khi chép xong.
   QM.tich = (b) => { b.classList.add("da-chep"); setTimeout(() => b.classList.remove("da-chep"), 1600); };
 

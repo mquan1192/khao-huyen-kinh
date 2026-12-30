@@ -104,19 +104,22 @@
     if (!box) return;
     const tai = e.target.closest("[data-xuat-tai]"), chep = e.target.closest("[data-xuat-chep]");
     if (!tai && !chep) return;
-    const kq = await laySoan(box);
-    if (!kq) return;
-    const { r, say } = kq;
-    if (tai) {
+    const soan = laySoan(box);
+    if (chep) {
+      const say = (t) => { $(".xuat-tb", box).textContent = t; };
+      try { await window.QM.chep(soan.then((k) => k.r.text)); window.QM.tich(chep); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
+      catch (x) { if (await soan) say("Máy không cho chép. Dùng nút Tải tệp."); }
+      return;
+    }
+    const kq = await soan;
+    if (kq) {
+      const { r, say } = kq;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([r.text], { type: "text/markdown;charset=utf-8" }));
       a.download = r.filename;
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       say(`Đã tải ${r.filename}`);
-    } else {
-      try { await navigator.clipboard.writeText(r.text); window.QM.tich(chep); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
-      catch (x) { say("Máy không cho chép. Dùng nút Tải tệp."); }
     }
   });
 

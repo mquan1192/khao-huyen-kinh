@@ -73,9 +73,10 @@
 .emblem .em-ring{width:100%;height:100%;filter:drop-shadow(0 0 10px var(--g-glow))}
 .emblem .em-core{position:absolute;width:49.22%;height:49.22%}
 .emblem::before{content:"";position:absolute;inset:-34%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--g-glow),color-mix(in srgb,var(--o1) 40%,transparent) 46%,transparent 72%)}
+/* không đặt filter cùng clip-path ở đây: clip-path cắt mất quầng sáng, còn Safari vẽ quầng thành ô vuông */
 .em-sparks{position:absolute;inset:-46%;pointer-events:none}
-.em-sparks i{position:absolute;width:15px;aspect-ratio:1;opacity:0;background:var(--tia);filter:drop-shadow(0 0 5px var(--gold));clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
-:root:not([data-mode=dark]) .em-sparks i{background:var(--gold);filter:drop-shadow(0 0 4px var(--tia-q))}
+.em-sparks i{position:absolute;width:15px;aspect-ratio:1;opacity:0;background:var(--tia);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+:root:not([data-mode=dark]) .em-sparks i{background:var(--gold)}
 .em-sparks i:nth-child(1){left:7%;top:21%}.em-sparks i:nth-child(2){left:87%;top:15%;width:20px}
 .em-sparks i:nth-child(3){left:95%;top:58%;width:10px}.em-sparks i:nth-child(4){left:86%;top:80%;width:16px}
 .em-sparks i:nth-child(5){left:8%;top:79%;width:20px}.em-sparks i:nth-child(6){left:-1%;top:60%;width:10px}
