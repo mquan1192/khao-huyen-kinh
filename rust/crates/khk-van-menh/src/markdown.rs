@@ -441,6 +441,11 @@ pub fn markdown(r: &Value) -> Result<String, LoiSo> {
         let han = if h["tieu_han"].is_null() {
             "chưa tới tuổi khởi hạn nên chưa có vận 10 năm (đại hạn) và vận năm (tiểu hạn)"
                 .to_owned()
+        } else if h["dai_han"]["status"] == "AFTER_LAST_DAI_HAN" {
+            format!(
+                "đã đi hết 12 vận 10 năm (đại hạn), vận năm (tiểu hạn) ở ô {}",
+                o("tieu_han")?
+            )
         } else {
             format!(
                 "vận 10 năm (đại hạn) ở ô {}, vận năm (tiểu hạn) ở ô {}",

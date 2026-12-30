@@ -227,6 +227,42 @@ mod tests {
     }
 
     #[test]
+    fn so_nguoi_cao_tuoi() {
+        // Sinh 1901 xem năm 2026: đã hết 12 đại hạn, sổ vẫn in được. Sự kiện năm 2020 đứng cạnh đại vận
+        // thứ 11 dù hồ sơ không ghi năm xem.
+        let ho_so = |them: &str| {
+            format!(
+                r#"{{"calendar_type": "solar", "birth_time": "1901-06-15 08:00", "gender": "nữ",
+                    "utc_offset": 8{them}, "journal": [{{"date": "2020-03-01", "text": "Mừng thọ"}}]}}"#
+            )
+        };
+        let md = run_md_tho(Ok(&ho_so(r#", "query_year": 2026"#)));
+        assert_eq!(md["exit"], 0, "{md}");
+        let chu = md["text"].as_str().unwrap_or_default();
+        assert!(
+            chu.contains("đã đi hết 12 vận 10 năm (đại hạn), vận năm (tiểu hạn) ở ô "),
+            "{chu}"
+        );
+        let r = lap(Ok(&ho_so("")));
+        let tuoi = r["timeline"]["bat_tu_dai_van"][0]["start_age_years"]
+            .as_f64()
+            .expect("có tuổi khởi vận");
+        assert!(tuoi < 8.0, "{tuoi}");
+        assert_eq!(
+            r["timeline"]["bat_tu_dai_van"].as_array().map(Vec::len),
+            Some(8)
+        );
+        assert!(r["journal"][0]["bat_tu"]["dayun"].is_string());
+        let tam = r["timeline"]["bat_tu_dai_van"][7]["vi"]
+            .as_str()
+            .expect("vận tám");
+        let ghi = r["journal"][0]["bat_tu"]["dayun"]
+            .as_str()
+            .unwrap_or_default();
+        assert!(!ghi.starts_with(tam), "{ghi}");
+    }
+
+    #[test]
     fn so_sinh_truoc_1968() {
         // Cùng một người: nhập ngày âm hay ngày dương ra cùng Bát Tự.
         let so = |lich: &str, ngay: &str| {

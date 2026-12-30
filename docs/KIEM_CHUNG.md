@@ -40,6 +40,7 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Tứ trụ so với lunar-python:
   - 20.000/20.000 khớp (đợt kiểm khi làm PR #2).
   - Kiểm lại ngày 2026-11-23 với mẫu ngẫu nhiên mới 1976–2099 (bỏ giờ 23): 9.557/9.557 khớp.
+- Giờ tiết khí so với Swiss Ephemeris (30/12/2026), chênh nhiều nhất theo từng giai đoạn: 45 giây (1900–1928), 20 giây (1929–1967), 5 giây (1968–2026), 29 giây (sau 2026). Nhận định của em: phần chênh trước 1972 do bảng tính theo UTC cố định còn Swiss Ephemeris theo UT1. Chỉ ảnh hưởng người sinh trong vòng một phút quanh giờ giao tiết nên giữ nguyên bảng.
 
 **KHK chọn**
 - Trước năm 1976 phải khai múi giờ.
@@ -59,6 +60,12 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Đã kiểm 20 ngày Tết trong khoảng này theo trí nhớ về lịch đã in, chưa đối chiếu với bảng JPL.
 - Dùng ở Chọn ngày, Hợp tuổi, Lịch; từ 25/12/2026 thêm Lá số (Tử Vi, Bát Tự, Sổ vận mệnh) và bài thử mù. Output có cảnh báo `LUNAR_PRE1968_UTC8`.
 - Đối chiếu lunar-python 1.4.9 (25/12/2026) trên 24.836 ngày từ 01/01/1900 đến 31/12/1967: lệch 90 ngày, đều trước năm 1921; từ 1921 đến 1967 khớp hết.
+- **Sửa ngày 30/12/2026**: 90 ngày nói trên nằm ở ba tháng 17/11–16/12/1914, 03/02–03/03/1916 (có mùng 1 Tết Bính Thìn) và 10/11–09/12/1920. Bảng đổi lịch của Đài thiên văn Hồng Kông, lunar-python và giờ Sóc tính theo giờ Bắc Kinh lúc đó (UTC+7:45:40) đều ra cùng một ngày, khác KHK, nên KHK đã sửa theo. Sau khi sửa, 1901–1967 khớp từng ngày với bảng Hồng Kông. Test `khop_dai_thien_van_hong_kong_1901_1966` giữ ngày đầu tháng của 66 năm.
+- Năm 1900 không có trong bảng Hồng Kông, chỉ khớp lunar-python.
+- Ngày 23/04/1906: KHK và bảng Hồng Kông ghi 30/3, còn tính theo giờ Sóc của JPL ra 1/4. KHK giữ theo bảng Hồng Kông.
+
+**Miền Nam 1968–1975** (thêm ngày 30/12/2026)
+- Miền Nam trước 30/04/1975 theo UTC+8. Trong khoảng đó có 110 ngày khác một ngày với lịch UTC+7 mà KHK dùng, gồm Tết 1968 và Tết 1969. Lá số Tử Vi giữ cách tính UTC+7 và in lưu ý `LICH_MIEN_NAM_1968_1975` kèm ngày âm theo lịch miền Nam.
 - Sửa ngày 25/12/2026: bốn ngày 19/04/1939, 22/03/1947, 07/05/2054, 09/04/2062 từng ra ngày âm 0. Test `hai_chieu_1900_2100` đổi xuôi rồi đổi ngược mọi ngày từ 31/01/1900 đến 31/12/2100.
 
 **Nhận định của em**
@@ -69,7 +76,11 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 
 **Đã kiểm**: tứ trụ như phần Lịch. Thập thần và đại vận chạy bằng operator engine đã kiểm checksum, có test.
 
-**Chưa kiểm độc lập**: tuổi khởi vận mới chỉ có test của KHK, chưa so với phần mềm ngoài.
+**Đối chiếu lunar-python 1.4.9 và sxtwl** (ngày 30/12/2026)
+- 22.990 lá số ngẫu nhiên: bốn trụ, tuổi khởi vận (chênh dưới 2 ngày) và 8 đại vận đầu đều khớp lunar-python.
+- sxtwl: trụ ngày khớp hết; trụ năm, trụ tháng khác 2 ca trước 1968, chưa tra nguyên nhân.
+- Giờ Tý muộn: 2.500/2.500 khớp ở mỗi cách tính ngày. Sinh sát giờ giao tiết (trong 3 phút): 4.601/4.601 khớp, không tính các ca lunar-python lệch do sai số giờ tiết của thư viện đó.
+- **Lỗi đã sửa**: KHK chỉ sinh 8 đại vận, nên người trên khoảng 80 tuổi bị báo đang ở vận thứ 8 dù vận đó đã hết (sinh 1930, xem 2026 ra vận 2007–2017). Nay sinh thêm vận tới năm xem. 2.500/2.500 ca từ 75 đến 125 tuổi khớp lunar-python.
 
 **Bổ sung ngày 2026-11-25** (`scripts/bo_sung.py`, nguồn 三命通會 quyển 1 đến 3, bản chép zh.wikisource chữ giản thể)
 - 32 câu trích trong mã đều khớp nguyên văn bản chép.
@@ -141,6 +152,12 @@ Cách làm: viết lại công thức bằng tay trong một script riêng (khô
 - Không so được: iztro không có Lưu Hà, Quốc Ấn, Đường Phù, Thiên La, Địa Võng, Thiên Y, Thiên Giải, Địa Giải, Đẩu Quân, Lưu Niên Văn Tinh; KHK không an Thiên Vu, Thiên Nguyệt, Âm Sát, Phi Liêm theo chi năm, Giải Thần theo tháng, vòng Tướng Tinh.
 - Tháng nhuận (76 ca, 19 tháng nhuận trùng ở hai lịch): nửa sau tháng khớp như ca thường; nửa đầu lệch Mệnh, Thân vì KHK tính tháng nhuận là tháng sau (Toàn Thư), iztro tính nửa đầu vào tháng trước. Đây là quy ước đã chọn, không phải lỗi.
 - Nhận định của em: lớp `SACH_VIET` giờ có hai nguồn số hóa độc lập cùng khớp (Nhật Nguyệt và iztro) cho 17 trên 26 tạp diệu; vẫn chưa thay được việc đối chiếu bản in Tân Biên.
+
+**Đối chiếu iztro 2.7.1** (ngày 30/12/2026; 4.500 lá số ngẫu nhiên, sinh 1900 đến 2060, trong đó 3.000 lá nhập ngày dương 1901–1967)
+- So được 4.389 lá; còn lại là 93 ca tháng nhuận bỏ qua, 8 ca thuộc ba tháng âm lịch và 10 ca vượt 12 đại hạn, hai lỗi này đã sửa.
+- Khớp hết: Mệnh, Thân, 14 chính tinh, Khôi Việt, đại hạn, đại hạn đang đi, Thái Tuế, tuổi mụ. Tiểu hạn khớp tới 120 tuổi, iztro không tính ngoài mức đó.
+- Lệch ở dị bản đã chốt: Hóa Khoa can Nhâm, Thiên Trù can Quý, Thiên Quý, vòng Tràng Sinh năm âm.
+- **Lỗi đã sửa**: người sinh khoảng 1900–1905 xem năm 2026 không lập được lá vì đã đi hết 12 đại hạn. Nay lá vẫn ra, `dai_han` ghi `AFTER_LAST_DAI_HAN`, tiểu hạn và lưu niên tính như thường.
 
 **Khôi Việt, Hỏa Linh** (thêm ngày 2026-11-24)
 - Bản chép Toàn Thư chỉ cho cặp cung (Khôi Việt) và cặp cung khởi (Hỏa Linh), chưa định sao nào ở cung nào.

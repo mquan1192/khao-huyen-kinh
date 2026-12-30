@@ -15,7 +15,7 @@ Kiểm trên máy thật:
 
 - Điện thoại thật, Safari, Firefox, Samsung Internet với bản đang chạy; nhập tệp lịch `.ics` trên điện thoại (22/12, 23/12, 29/12).
 - IP khách sau Cloudflare và Caddy: `docs/rust/PHAT_HANH.md` mục 7 còn ghi là suy luận (15/12, 20/12).
-- Âm lịch trước 1968 chưa so với lịch in (25/12).
+- Âm lịch 1901–1967 đã khớp bảng của Đài thiên văn Hồng Kông (30/12); chưa so với một cuốn lịch Việt Nam in thời đó.
 
 Nội dung theo sách:
 
@@ -43,6 +43,7 @@ Cũ hơn 24/12/2026:
 
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
+- 2026-12-30 · Chủ dự án cho soát lịch và lá số với nguồn độc lập. Đã sửa ba lỗi: ba tháng âm lịch trước 1921, người quá 12 đại hạn, đại vận sau vận thứ 8. Cách hiểu của phiên làm: người sinh ở miền Nam 1968–1975 vẫn tính theo UTC+7, chỉ thêm lưu ý. Số liệu: `docs/KIEM_CHUNG.md`.
 - 2026-12-31 · Soát lời Việt giải mộng, điềm lạ, Lục Hào, trang Khoa học với câu Hán. Chỗ 周公解夢 chép sai chữ thì dịch theo 夢解全書 (`chep_sai`, 39 câu); chỗ hai sách nói ngược nhau thì giữ cả hai (`noi_nguoc`, 17 câu). Điềm 大吉, 大凶 dịch là "rất tốt", "rất xấu"; 小吉 không nâng lên.
 - 2026-12-30 · Chủ dự án cho gộp hết vào hàng chờ deploy: bản `v2.7.0` gồm PR #222 đến #226. Cách hiểu của phiên làm: đăng nhập lên ở trạng thái tắt, vì phía QHome chưa khai báo xong.
 - 2026-12-30 · Chủ dự án cho sửa toàn bộ 26 điểm của đợt audit bằng Q Kit 4.2 (báo cáo ngoài repo). Quy ước giao diện mới: `docs/rust/GIAO_DIEN.md` mục 24. Trang KB này tách quyết định cũ ra `topics/`, trang mã Rust tách theo crate.

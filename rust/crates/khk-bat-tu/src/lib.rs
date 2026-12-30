@@ -303,7 +303,12 @@ pub fn lap(dv: &DauVao) -> Result<Value, LoiBatTu> {
         engine::Chieu::Nghich
     };
     let age0 = engine::start_age(jie.days_to_relevant_jie);
-    let seq = engine::progress(gz4[1], chieu, 8);
+    // Tám vận đầu; năm xem muộn hơn thì thêm cho tới vận chứa năm ấy (người trên khoảng 80 tuổi). Tới
+    // hết tháng 2 năm sau vì năm Bát Tự kéo tới Lập Xuân.
+    let den = dv
+        .query_year
+        .map_or(i64::MIN, |qy| so_ngay(qy + 1, 3, 1) * US_PER_DAY);
+    let seq = engine::progress(gz4[1], chieu, 60);
     // Bản Python đọc lại giờ UTC từ chuỗi `chart["utc"]` (bỏ phần dưới giây).
     let birth_utc = Moc::tu_micro(lap_moc(&chart.utc)?);
     let offset = chart.input.utc_offset;
@@ -318,6 +323,9 @@ pub fn lap(dv: &DauVao) -> Result<Value, LoiBatTu> {
     for (i, gz) in seq.iter().enumerate() {
         let a = age0 + f64::from(u32::try_from(10 * i).unwrap_or(0));
         let bat_dau = at_age(a)?;
+        if i >= 8 && bat_dau.micro() > den {
+            break;
+        }
         let v = json!({
             "index": i + 1, "ganzhi": gz.han(), "vi": gz.vi(),
             "stem_ten_god": ten_god(nhat_chu, gz.can).json(), "nap_am": bo_sung::nap_am(*gz),

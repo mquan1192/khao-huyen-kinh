@@ -981,7 +981,7 @@ pub(crate) fn build(payload: &Value, run: Chay) -> Result<Value, Loi> {
     {
         warnings.push(Value::from(
             "LUNAR_PRE1968_UTC8: người sinh trước năm 1968: năm âm lịch tính theo múi giờ UTC+8, \
-             như lịch in ở Việt Nam thời đó; chưa so từng ngày với lịch in",
+             như lịch in ở Việt Nam thời đó; từ 1901 khớp từng ngày với bảng của Đài thiên văn Hồng Kông",
         ));
     }
     if people.iter().any(|p| !p.main()) {

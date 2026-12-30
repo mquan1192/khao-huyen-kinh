@@ -617,8 +617,8 @@ async fn loi_phep_tinh_tra_422() {
         json!("CALENDAR_HISTORICAL_BLOCKED")
     );
     for bm in [
-        "cal=solar&d=1&m=1&y=1901&t=08%3A00&g=nam&qy=2026",
-        "cal=lunar&d=1&m=1&y=1901&t=23%3A10&g=nam&late=next_day&qy=2026",
+        "cal=solar&d=1&m=1&y=1901&t=08%3A00&g=nam&qy=1890",
+        "cal=lunar&d=1&m=1&y=1901&t=23%3A10&g=nam&late=next_day&qy=1890",
     ] {
         // Hai lần: lần sau cũng 422 (đoạn lỗi không vào bộ đệm).
         for _ in 0..2 {

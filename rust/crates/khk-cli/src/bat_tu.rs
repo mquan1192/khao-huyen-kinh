@@ -295,6 +295,25 @@ mod tests {
     }
 
     #[test]
+    fn dai_van_qua_tam_muoi_tuoi() {
+        // Sinh 1930: vận thứ tám (Kỷ Sửu) hết năm 2017, năm 2026 đang ở vận thứ chín.
+        let r = chay(
+            &json!({"birth_time": "1930-05-15 14:30", "sex": "nam", "utc_offset": 8,
+                             "query_year": 2026}),
+        );
+        assert_eq!(r["liunian"]["dayun_in_effect_mid_year"], "庚寅");
+        assert_eq!(r["dayun"]["pillars"].as_array().map(Vec::len), Some(9));
+        // Không có năm xem, hoặc năm xem trong tám vận đầu: vẫn in tám vận.
+        for nam in [json!(null), json!(2016)] {
+            let r = chay(
+                &json!({"birth_time": "1930-05-15 14:30", "sex": "nam", "utc_offset": 8,
+                                 "query_year": nam}),
+            );
+            assert_eq!(r["dayun"]["pillars"].as_array().map(Vec::len), Some(8));
+        }
+    }
+
+    #[test]
     fn nu_dai_van_nghich() {
         let r = chay(&json!({"birth_time": "1990-05-15 14:30", "gender": " Nữ "}));
         assert_eq!(r["dayun"]["direction"], "REVERSE");

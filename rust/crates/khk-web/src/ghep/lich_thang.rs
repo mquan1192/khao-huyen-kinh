@@ -389,7 +389,7 @@ fn lap(year: i64, month: i64, run: Chay) -> Result<Value, Loi> {
     if pre1968 {
         warnings.push(Value::from(
             "LUNAR_PRE1968_UTC8: âm lịch trước năm 1968 tính theo múi giờ UTC+8, như lịch in ở Việt Nam thời đó; \
-             chưa so từng ngày với lịch in",
+             từ 1901 khớp từng ngày với bảng của Đài thiên văn Hồng Kông",
         ));
     }
     let mut months: Vec<Value> = Vec::new();

@@ -364,6 +364,8 @@ fn thien_ban(h: &mut Html, ctx: &Ctx<'_>, r: &Value) {
             let dh = s(&hz["dai_han"], "palace_vi");
             if !dh.is_empty() {
                 let _ = write!(dong, " · đại hạn {dh}");
+            } else if s(&hz["dai_han"], "status") == "AFTER_LAST_DAI_HAN" {
+                dong.push_str(" · đã đi hết 12 đại hạn");
             }
             if hz["tieu_han"].is_object() {
                 let _ = write!(dong, " · tiểu hạn {}", s(&hz["tieu_han"], "palace_vi"));
@@ -813,25 +815,35 @@ fn buoc_sach_dan(ctx: &Ctx<'_>, r: &Value) -> Vec<Buoc> {
             chon_cung(chi)
         }
     };
-    ds_buoc.push(buoc(
-        &[o(ctx.dai_han)],
-        format!(
-            "Xem vận 10 năm đang đi: ô {}, có nhãn ĐH. Đọc ô này như đã đọc ô Mệnh.",
-            ten_chi(ctx.dai_han)
-        ),
-        Some((
-            "如宫分星缠全吉庙旺得地，无擎羊陀罗火铃空劫者，主十年安静",
-            "Ô của vận toàn sao tốt, sáng, không có sáu sao dữ thì mười năm yên ổn",
-            Q3,
-        )),
-    ));
+    // Trẻ chưa tới tuổi khởi hạn và người đã hết 12 đại hạn không có ô ĐH.
+    if !ctx.dai_han.is_empty() {
+        ds_buoc.push(buoc(
+            &[o(ctx.dai_han)],
+            format!(
+                "Xem vận 10 năm đang đi: ô {}, có nhãn ĐH. Đọc ô này như đã đọc ô Mệnh.",
+                ten_chi(ctx.dai_han)
+            ),
+            Some((
+                "如宫分星缠全吉庙旺得地，无擎羊陀罗火铃空劫者，主十年安静",
+                "Ô của vận toàn sao tốt, sáng, không có sáu sao dữ thì mười năm yên ổn",
+                Q3,
+            )),
+        ));
+    }
     ds_buoc.push(buoc(
         &[o(ctx.tieu_han), o(ctx.thai_tue)],
-        format!(
-            "Sau cùng xem năm đang xem: ô có nhãn TH ({}) và ô có nhãn TT ({}). Nhãn viền đứt là tứ hóa của riêng năm ấy.",
-            ten_chi(ctx.tieu_han),
-            ten_chi(ctx.thai_tue)
-        ),
+        if ctx.tieu_han.is_empty() {
+            format!(
+                "Sau cùng xem năm đang xem: ô có nhãn TT ({}). Nhãn viền đứt là tứ hóa của riêng năm ấy.",
+                ten_chi(ctx.thai_tue)
+            )
+        } else {
+            format!(
+                "Sau cùng xem năm đang xem: ô có nhãn TH ({}) và ô có nhãn TT ({}). Nhãn viền đứt là tứ hóa của riêng năm ấy.",
+                ten_chi(ctx.tieu_han),
+                ten_chi(ctx.thai_tue)
+            )
+        },
         Some((
             "加凑大小岁月日时五者参详吉凶推断",
             "Gộp vận 10 năm, vận năm, Thái Tuế, tháng, ngày, giờ mà xét rồi mới luận",
