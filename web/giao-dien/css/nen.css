@@ -69,6 +69,13 @@ p{margin:0}button{font:inherit;color:inherit}a{color:inherit;text-decoration:non
 
 .logo{width:34px;height:34px}
 
+/* Ô chọn: tắt kiểu của máy, vì Safari phủ thêm một lớp xám lên nền; tự vẽ mũi tên. Trang chỉ đặt màu nền, viền.
+   !important để `background`, `padding` viết gộp ở CSS từng trang không xóa mũi tên. */
+select:not(.dp-dau select){-webkit-appearance:none;appearance:none;padding-right:22px!important;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(-45deg,transparent 50%,var(--mu) 50%)!important;background-position:right 11px center,right 6px center!important;background-size:5px 5px!important;background-repeat:no-repeat!important;text-overflow:ellipsis}
+/* iPhone tự phóng to trang khi chạm vào ô chữ dưới 16px; cỡ chữ Nhỏ (15px) và ô ở bài
+   văn khấn mắc phải. Chỉ Safari trên iOS có -webkit-touch-callout. */
+@supports (-webkit-touch-callout:none){:root[data-fs=s] :is(input,select,textarea),.vk-truong input{font-size:max(16px,var(--chu-3))!important}}
+
 /* ---- kính lỏng (theo liquid-glass.css của skill, đổi biến) ---- */
 .lg{position:relative;isolation:isolate;border:1px solid var(--lg-line);background:var(--lg-solid);color:var(--lg-text);box-shadow:var(--lg-shadow)}
 .lg__lens{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}

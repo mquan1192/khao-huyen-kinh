@@ -116,6 +116,7 @@
 - 22. Màn thấp: 1920×1080 zoom 150% (26/12/2026)
 - 23. Đăng nhập (30/12/2026)
 - 24. Quy ước sau đợt audit Q Kit 4.2 (30/12/2026)
+- 25. Safari và Firefox (30/12/2026)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

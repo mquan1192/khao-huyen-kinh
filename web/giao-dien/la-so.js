@@ -227,10 +227,9 @@
       noi(`Đã tải ${r.filename}`);
     });
     $("[data-xuat-chep]", khung).addEventListener("click", async () => {
-      const r = await lay();
-      if (!r) return;
-      try { await navigator.clipboard.writeText(r.text); window.QM.tich($("[data-xuat-chep]", khung)); noi("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
-      catch (e) { noi("Máy không cho chép. Dùng nút Tải tệp."); }
+      const soan = lay();
+      try { await window.QM.chep(soan.then((r) => r.text)); window.QM.tich($("[data-xuat-chep]", khung)); noi("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
+      catch (e) { if (await soan) noi("Máy không cho chép. Dùng nút Tải tệp."); }
     });
   }
 

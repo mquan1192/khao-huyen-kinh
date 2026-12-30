@@ -357,4 +357,22 @@ Lá số Tử Vi:
 - Chế độ Gọn trên điện thoại ẩn sao phụ không có tứ hóa, để chữ còn lại to hơn. Đủ sao và Đọc từng ô vẫn hiện hết.
 - Lần xem đầu, hai thẻ hướng dẫn mở sẵn nhưng nằm dưới lá số.
 
-Chưa thử: điện thoại thật, Safari, Firefox.
+Chưa thử: điện thoại thật. Safari và Firefox: mục 25.
+
+## 25. Safari và Firefox (30/12/2026)
+
+Thử bản `v2.7.0` bằng Firefox 162 và WebKitGTK 2.52 (cùng bộ máy với Safari), trên máy ảo Linux, điều khiển qua WebDriver.
+
+- Mở 18 địa chỉ ở cỡ điện thoại (giao diện tối) và 1920×1080 (giao diện sáng): không lỗi JavaScript, không tràn ngang, bố cục khớp Chromium, chỉ khác chỗ ngắt dòng.
+- Thao tác ở cỡ điện thoại và 1280×800: gõ ngày giờ, bảng lịch, canh giờ, gửi biểu mẫu các môn, đổi sáng tối, cỡ chữ, ngôn ngữ, giải nghĩa, chép và tải tệp. Tất cả đạt sau khi sửa.
+
+| Lỗi | Nguyên nhân | Quy ước từ nay |
+|---|---|---|
+| Tia sáng quanh logo lộ ô vuông trên Safari | `filter` và `clip-path` trên cùng một phần tử có chuyển động | Không đặt hai thuộc tính này trên cùng một phần tử |
+| Ô chọn bị phủ lớp xám trên Safari | Safari vẽ kiểu ô chọn của máy đè lên nền | `nen.css` tắt kiểu của máy và vẽ mũi tên cho mọi `select`; trang chỉ đặt màu nền, viền |
+| Nút Chép nội dung có thể bị Safari từ chối | Gọi bộ nhớ tạm sau khi chờ máy chủ, lúc đó Safari không còn tính là cú chạm | Chữ phải chờ máy chủ thì chép bằng `QM.chep(promise)` |
+| iPhone tự phóng to trang khi chạm ô nhập | Ô chữ dưới 16 px: cỡ chữ Nhỏ và ô ở bài văn khấn | Ô nhập trên iOS không dưới 16 px |
+
+Hai lỗi cuối sửa theo cách iOS hoạt động, máy ảo không tái hiện được. Còn phải thử trên iPhone thật: hai lỗi này, la bàn ở Phong thủy, in ra PDF.
+
+Khi chụp ảnh tự động: ảnh qua WebDriver của Firefox không có lớp làm mờ nền (`backdrop-filter`), nên bảng nổi trông như bị chữ phía sau xuyên qua; chụp cả màn hình thì đúng.
