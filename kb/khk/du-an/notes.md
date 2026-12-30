@@ -43,6 +43,7 @@ Cũ hơn 24/12/2026:
 
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
+- 2026-12-30 · Chủ dự án cho gộp hết vào hàng chờ deploy: bản `v2.7.0` gồm PR #222 đến #226. Cách hiểu của phiên làm: đăng nhập lên ở trạng thái tắt, vì phía QHome chưa khai báo xong.
 - 2026-12-30 · Chủ dự án cho sửa toàn bộ 26 điểm của đợt audit bằng Q Kit 4.2 (báo cáo ngoài repo). Quy ước giao diện mới: `docs/rust/GIAO_DIEN.md` mục 24. Trang KB này tách quyết định cũ ra `topics/`, trang mã Rust tách theo crate.
 - 2026-12-30 · Chủ dự án chọn "Tự do xem, đăng nhập để lưu": mọi mục xem được không cần đăng nhập; đăng nhập (qua QId, `id.qhome.cloud`) để lưu lá số, lịch sử xem, nhắc ngày và đồng bộ giữa các máy. Cùng ngày duyệt thêm thư viện `qid-client` và chọn không lưu lá số của người dưới 16 tuổi lên tài khoản (vẫn xem bình thường). Tính năng để tắt sẵn; cách làm: `docs/rust/GIAO_DIEN.md` mục 23. Còn mở: cài đặt chờ phần nền của `qhome-network` và chủ dự án chốt.
 - 2026-12-29 · Chủ dự án chốt mỗi trang QHome một màu logo và cho thay logo trên các trang; QMystic màu chàm (`#381F78`, `#150B40`), hình bát quái giữ nguyên. Cỡ nhỏ dưới 64 px dùng bản không có tám quẻ. Bản gốc: `qhome-network`, `logo/khk/`; cách dùng: `docs/rust/GIAO_DIEN.md` mục 3.2.

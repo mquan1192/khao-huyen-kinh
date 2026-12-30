@@ -129,7 +129,7 @@ KHK chạy ở gốc `/` của `https://mystic.qhome.cloud/` trên LXC `web` (t�
 | `GET /healthz` trả 200 khi sẵn sàng | Có, thân `ok`; dữ liệu nạp xong trước khi mở cổng. Không tính vào giới hạn yêu cầu, không ghi log khi đạt |
 | Gốc `/`, không tiền tố | Để trống `KHK_BASE_PATH`. Mọi liên kết, tài sản `/a/…`, biểu mẫu `/phan/…` dựng từ tiền tố này; có `QHOME_URL_KHK` (hoặc `KHK_SITE_URL`) và không đặt mã thì có `/robots.txt`, `/sitemap.xml` và bỏ `noindex` ở các trang (`docs/rust/GIAO_DIEN.md` § 3.4). Canonical: từ v2.0.1, trang HTML kèm header `Link: <…>; rel="canonical"` |
 | `/opt/khk/releases/<tag>` + `current`, quay về một lệnh | `release/install.sh` (§ 5, § 6), gọi kèm `--health http://127.0.0.1:8090/api/health` |
-| Chỉ ghi `/var/lib/khk`, log ra journald | `ProtectSystem=strict` và `StateDirectory=khk`; `khk-web` hiện không ghi tệp nào, log ra stderr |
+| Chỉ ghi `/var/lib/khk`, log ra journald | `ProtectSystem=strict` và `StateDirectory=khk`; `khk-web` chỉ ghi vào đó khi bật đăng nhập, log ra stderr |
 | Đọc địa chỉ trang khác từ `/etc/qhome/sites.env` | Chưa đặt `KHK_CORS_ORIGINS` thì lấy `QHOME_URL_DASHBOARD` làm nguồn CORS cho `/api/lich-ngay` và `/assets/*` |
 | Header bảo mật do trang tự phát | CSP (có `frame-ancestors`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` (bật đăng nhập thì là `same-origin`, xem `docs/rust/GIAO_DIEN.md` mục 23) |
 | IP khách | `KHK_TRUST_PROXY=1`, `KHK_CLIENT_IP_HEADER=CF-Connecting-IP` (xem lưu ý dưới) |
