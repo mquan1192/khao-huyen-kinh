@@ -370,6 +370,7 @@ Thử bản `v2.7.0` bằng Firefox 162 và WebKitGTK 2.52 (cùng bộ máy vớ
 |---|---|---|
 | Tia sáng quanh logo lộ ô vuông trên Safari | `filter` và `clip-path` trên cùng một phần tử có chuyển động | Không đặt hai thuộc tính này trên cùng một phần tử |
 | Ô chọn bị phủ lớp xám trên Safari | Safari vẽ kiểu ô chọn của máy đè lên nền | `nen.css` tắt kiểu của máy và vẽ mũi tên cho mọi `select`; trang chỉ đặt màu nền, viền |
+| Bấm vào ô ngày đã có số rồi gõ ngày khác thì năm bị sai trên Safari | Safari bỏ bôi đen lúc nhả chuột, số gõ vào bị nhảy ô | `ngay.js` chặn hành vi mặc định của `mouseup` ở cú bấm đầu vào ô |
 | Nút Chép nội dung có thể bị Safari từ chối | Gọi bộ nhớ tạm sau khi chờ máy chủ, lúc đó Safari không còn tính là cú chạm | Chữ phải chờ máy chủ thì chép bằng `QM.chep(promise)` |
 | iPhone tự phóng to trang khi chạm ô nhập | Ô chữ dưới 16 px: cỡ chữ Nhỏ và ô ở bài văn khấn | Ô nhập trên iOS không dưới 16 px |
 

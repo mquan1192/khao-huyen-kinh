@@ -68,6 +68,10 @@
     o.forEach((i, k) => {
       const toi = (j) => { if (o[j]) { o[j].focus(); o[j].select(); } };
       i.addEventListener("focus", () => i.select());
+      // Safari bỏ bôi đen lúc nhả chuột, gõ đè lên số cũ sẽ lệch ô: cú bấm vừa đưa con trỏ vào ô thì giữ bôi đen.
+      let moiVao = false;
+      i.addEventListener("mousedown", () => { moiVao = document.activeElement !== i; });
+      i.addEventListener("mouseup", (e) => { if (moiVao) { e.preventDefault(); i.select(); } moiVao = false; });
       i.addEventListener("input", (e) => {
         if (!e.isTrusted) return;
         const nhay = /\D$/.test(i.value) && /\d/.test(i.value);
