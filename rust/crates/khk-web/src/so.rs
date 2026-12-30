@@ -75,8 +75,8 @@ pub(crate) struct So {
     /// Mã cho lá số kế tiếp; không dùng lại mã đã xóa.
     ke: u64,
     la_so: Vec<LaSo>,
-    /// Có ghi lịch sử xem không.
-    #[serde(default = "co")]
+    /// Có ghi lịch sử xem không; tắt sẵn, người dùng tự bật.
+    #[serde(default)]
     ghi_lich_su: bool,
     /// Mới nhất đứng đầu.
     #[serde(default)]
@@ -86,10 +86,6 @@ pub(crate) struct So {
     nhac: Option<Nhac>,
 }
 
-fn co() -> bool {
-    true
-}
-
 impl Default for So {
     fn default() -> Self {
         Self {
@@ -97,7 +93,7 @@ impl Default for So {
             ban: 0,
             ke: 1,
             la_so: Vec::new(),
-            ghi_lich_su: true,
+            ghi_lich_su: false,
             lich_su: Vec::new(),
             nhac: None,
         }
@@ -303,13 +299,7 @@ impl So {
             Viec::XoaLichSu {} => self.lich_su.clear(),
             Viec::Nhac { ban, o } => self.ghi_nhac(ban, o, us)?,
             Viec::BoNhac {} => self.nhac = None,
-            // Người đã tắt lịch sử thì xóa hết xong vẫn tắt.
-            Viec::XoaHet {} => {
-                *self = Self {
-                    ghi_lich_su: self.ghi_lich_su,
-                    ..Self::default()
-                }
-            }
+            Viec::XoaHet {} => *self = Self::default(),
         }
         Ok(())
     }
@@ -413,8 +403,8 @@ impl KhoSo {
     pub(crate) fn lam(&self, sub: &str, viec: Viec, us: i64) -> Result<So, Loi> {
         let _giu = self.giu();
         let p = self.tep(sub);
-        if matches!(viec, Viec::XoaHet {}) && Self::doc_tep(&p).map_or(true, |so| so.ghi_lich_su) {
-            // Sổ hỏng vẫn xóa được.
+        if matches!(viec, Viec::XoaHet {}) {
+            // Không đọc trước: sổ hỏng vẫn xóa được.
             return match fs::remove_file(&p) {
                 Ok(()) => dong_bo(p.parent())
                     .map(|()| So::default())
@@ -610,7 +600,7 @@ mod tests {
         let k = tm.kho();
         fs::write(k.tep("a"), br#"{"v":1,"ban":3,"ke":2,"la_so":[]}"#).unwrap();
         let so = k.doc("a").unwrap();
-        assert!(so.ghi_lich_su && so.lich_su.is_empty() && so.nhac.is_none());
+        assert!(!so.ghi_lich_su && so.lich_su.is_empty() && so.nhac.is_none());
     }
 
     #[test]
@@ -628,6 +618,9 @@ mod tests {
                 .collect()
         };
         k.lam("a", luu("Mẹ", "1960"), LUC).unwrap();
+        // Chưa bật thì không ghi.
+        assert_eq!(xem("la-so", None, 0).unwrap().lich_su, []);
+        k.lam("a", Viec::GhiLichSu { bat: true }, LUC).unwrap();
         xem("la-so", None, 0).unwrap();
         xem("la-so", Some(1), 1).unwrap();
         xem("lich", None, 2).unwrap();
@@ -647,12 +640,12 @@ mod tests {
         }
         assert_eq!(k.doc("a").unwrap().lich_su.len(), LICH_SU_TOI_DA);
         assert_eq!(k.lam("a", Viec::XoaLichSu {}, LUC).unwrap().lich_su, []);
-        // Đã tắt thì không ghi, và xóa hết xong vẫn tắt.
+        // Xóa hết thì trở về tắt; tắt tay cũng thôi ghi.
+        k.lam("a", Viec::XoaHet {}, LUC).unwrap();
+        assert_eq!(xem("lich", None, 6).unwrap().lich_su, []);
+        k.lam("a", Viec::GhiLichSu { bat: true }, LUC).unwrap();
         k.lam("a", Viec::GhiLichSu { bat: false }, LUC).unwrap();
         assert_eq!(xem("lich", None, 6).unwrap().lich_su, []);
-        k.lam("a", luu("Ba", "1958"), LUC).unwrap();
-        let so = k.lam("a", Viec::XoaHet {}, LUC).unwrap();
-        assert!(so.la_so.is_empty() && !k.doc("a").unwrap().ghi_lich_su);
     }
 
     #[test]

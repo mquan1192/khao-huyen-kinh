@@ -219,7 +219,7 @@ pub fn trang(bc: &BoiCanh<'_>) -> String {
                         for dong in [
                             "Mỗi lá số gồm tên gợi nhớ, giới tính, ngày giờ sinh và múi giờ. Sổ giữ nhiều nhất 30 lá số.",
                             "Lá số của người dưới 16 tuổi chỉ xem, không lưu vào sổ.",
-                            "Lịch sử giữ 50 lần xem gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.",
+                            "Lịch sử xem tắt sẵn, chỉ ghi khi bật “Ghi lại mục đã xem”. Sổ giữ 50 lần gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.",
                             "Danh sách Nhắc ngày chỉ có trong sổ khi bật đồng bộ ở trang Nhắc ngày. Danh sách gồm tên người được giỗ, ngày giỗ, tên việc và ngày đã chọn.",
                             "Người vận hành QMystic đọc được dữ liệu này. Trang không gửi dữ liệu này cho bên khác.",
                             "Máy chủ chép dự phòng mỗi ngày và giữ bảy bản gần nhất, nên dữ liệu đã xóa còn trong bản dự phòng thêm khoảng bảy ngày.",
