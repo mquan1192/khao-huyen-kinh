@@ -21,6 +21,14 @@
 .so-ten input::placeholder{color:var(--mu);opacity:.85}
 .so-chac{display:grid;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--edge)}
 .so-chac p{margin:0}
+.so-ghi{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.so-ghi input{width:20px;height:20px;margin:0;accent-color:var(--vi)}
+#so-xem{list-style:none;margin:0;padding:0}
+#so-xem li{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--edge)}
+#so-xem a{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;min-width:0;overflow-wrap:anywhere;color:var(--tx);white-space:pre-wrap}
+#so-xem time{flex:none;color:var(--mu);font-size:.86rem;font-variant-numeric:tabular-nums}
+#so-xem:not(:empty)+.so-nut{margin-top:14px}
+#so-xem-trong{margin:0}
 .so-rieng ul{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:80ch;color:var(--mu);font-size:.92rem;line-height:var(--lh)}
 .nut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font:inherit;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--spring)}
 .nut:active{transform:scale(.97)}

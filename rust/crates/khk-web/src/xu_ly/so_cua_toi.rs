@@ -86,9 +86,9 @@ impl YeuCau<'_> {
         let raw = self.doc_than(than).await?;
         let viec: Viec = serde_json::from_slice(&raw)
             .map_err(|_| ApiError::new(400, "JSON_INVALID", "yêu cầu không đúng dạng"))?;
-        let hom_nay = self.hom_nay();
+        let us = self.bay_gio();
         let kho = Arc::clone(&d.so);
-        let so = chan(move || kho.lam(&sub, viec, hom_nay)).await?;
+        let so = chan(move || kho.lam(&sub, viec, us)).await?;
         Ok(self.gui_so(&so))
     }
 }

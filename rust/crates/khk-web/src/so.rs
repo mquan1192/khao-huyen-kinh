@@ -10,6 +10,7 @@ use std::io::{self, Read as _, Write as _};
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
+use khk_giao_dien::Man;
 use khk_giao_dien::la_so::{Nhap, NhapNgay};
 use khk_lich::am_lich::{LunarDate, lunar_to_solar_1900};
 use khk_lich::thoi_gian::Ngay;
@@ -18,9 +19,16 @@ use serde_json::{Map, Value};
 use sha2::{Digest as _, Sha256};
 
 use crate::api::{ApiError, Loi};
+use crate::xu_ly::ngay_luc;
 
 /// Số lá số một người được giữ.
 pub(crate) const LA_SO_TOI_DA: usize = 30;
+/// Số lần xem gần nhất được giữ.
+const LICH_SU_TOI_DA: usize = 50;
+/// Số dòng giỗ, và số dòng ngày tốt, của danh sách Nhắc ngày (bằng số dòng biểu mẫu cho thêm).
+const NHAC_DONG_TOI_DA: usize = 20;
+/// Độ dài tên người được giỗ, tên việc (ký tự), như biểu mẫu Nhắc ngày.
+const NHAC_TEN_TOI_DA: usize = 60;
 /// Độ dài tên gợi nhớ (ký tự).
 const TEN_TOI_DA: usize = 40;
 /// Người dưới tuổi này chỉ xem, không lưu (chủ dự án chốt ngày 30/12/2026).
@@ -39,6 +47,23 @@ pub(crate) struct LaSo {
     nhap: Map<String, Value>,
 }
 
+/// Một lần xem: chỉ có mục nào, lá số nào trong sổ, lúc nào. Không có nội dung đã nhập hay đã hỏi.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct LanXem {
+    muc: String,
+    la_so: Option<u64>,
+    /// Mili giây từ 01/01/1970 UTC.
+    luc: i64,
+}
+
+/// Danh sách Nhắc ngày đang đồng bộ: các ô của biểu mẫu, theo thứ tự (tên ô, giá trị).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Nhac {
+    /// Số bản, tăng sau mỗi lần ghi và không dùng lại; máy gửi số bản cũ thì bị từ chối.
+    ban: i64,
+    o: Vec<(String, String)>,
+}
+
 /// Sổ của một người.
 #[expect(clippy::struct_field_names, reason = "tên khóa trong tệp và trong API")]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -50,6 +75,19 @@ pub(crate) struct So {
     /// Mã cho lá số kế tiếp; không dùng lại mã đã xóa.
     ke: u64,
     la_so: Vec<LaSo>,
+    /// Có ghi lịch sử xem không.
+    #[serde(default = "co")]
+    ghi_lich_su: bool,
+    /// Mới nhất đứng đầu.
+    #[serde(default)]
+    lich_su: Vec<LanXem>,
+    /// Trống khi người dùng chưa bật đồng bộ Nhắc ngày.
+    #[serde(default)]
+    nhac: Option<Nhac>,
+}
+
+fn co() -> bool {
+    true
 }
 
 impl Default for So {
@@ -59,6 +97,9 @@ impl Default for So {
             ban: 0,
             ke: 1,
             la_so: Vec::new(),
+            ghi_lich_su: true,
+            lich_su: Vec::new(),
+            nhac: None,
         }
     }
 }
@@ -76,6 +117,16 @@ pub(crate) enum Viec {
     DoiTen { id: u64, ten: String },
     /// Bỏ một lá số.
     Xoa { id: u64 },
+    /// Vừa mở một mục.
+    Xem { muc: String, la_so: Option<u64> },
+    /// Bật hoặc tắt ghi lịch sử xem.
+    GhiLichSu { bat: bool },
+    /// Xóa lịch sử xem.
+    XoaLichSu {},
+    /// Ghi danh sách Nhắc ngày; `ban` là số bản máy đang có, 0 khi mới bật đồng bộ.
+    Nhac { ban: i64, o: Vec<(String, String)> },
+    /// Ngừng đồng bộ Nhắc ngày và bỏ danh sách khỏi sổ.
+    BoNhac {},
     /// Xóa cả sổ.
     XoaHet {},
 }
@@ -144,12 +195,72 @@ fn doc_nhap(nhap: &Map<String, Value>, hom_nay: Ngay) -> Result<Map<String, Valu
     Ok(chuan)
 }
 
+/// Kiểm các ô của biểu mẫu Nhắc ngày. Dòng đang gõ dở vẫn nhận, vì biểu mẫu tự lưu khi đang sửa.
+fn doc_nhac(o: &[(String, String)]) -> Result<(), Loi> {
+    let so = |v: &str| v.len() <= 2 && v.bytes().all(|b| b.is_ascii_digit());
+    let ngay = |v: &str| v.is_empty() || khk_tri_thuc::van_khan::fromisoformat(v).is_some();
+    let ten = |v: &str| v.chars().count() <= NHAC_TEN_TOI_DA && !v.chars().any(char::is_control);
+    for (k, v) in o {
+        let (dung, toi_da) = match k.as_str() {
+            "mung1" | "ram" | "le" | "som" | "bai" => (v == "1", 1),
+            "nhac" => (matches!(v.as_str(), "toi" | "sang" | "ca-hai"), 1),
+            "nam" => (!v.is_empty() && so(v), 1),
+            "gten" | "nten" => (ten(v), NHAC_DONG_TOI_DA),
+            "gd" | "gm" => (so(v), NHAC_DONG_TOI_DA),
+            "nngay" => (ngay(v), NHAC_DONG_TOI_DA),
+            _ => (false, 0),
+        };
+        if !dung || o.iter().filter(|(k2, _)| k2 == k).count() > toi_da {
+            return Err(sai("danh sách Nhắc ngày không đúng dạng"));
+        }
+    }
+    Ok(())
+}
+
 impl So {
-    fn lam(&mut self, viec: Viec, hom_nay: Ngay) -> Result<(), Loi> {
+    /// Ghi một lần xem. Mở lại đúng mục vừa xem thì chỉ đổi giờ; mở mục Lá số rồi chọn một lá số thì là
+    /// một lần xem.
+    fn xem(&mut self, muc: String, la_so: Option<u64>, us: i64) -> Result<(), Loi> {
+        if !Man::TAT_CA.iter().any(|m| m.ma() == muc) {
+            return Err(sai("không có mục này"));
+        }
+        if !self.ghi_lich_su {
+            return Ok(());
+        }
+        let la_so = la_so.filter(|id| self.la_so.iter().any(|l| l.id == *id));
+        if self
+            .lich_su
+            .first()
+            .is_some_and(|x| x.muc == muc && (x.la_so.is_none() || x.la_so == la_so))
+        {
+            self.lich_su.remove(0);
+        }
+        let luc = us.div_euclid(1000);
+        self.lich_su.insert(0, LanXem { muc, la_so, luc });
+        self.lich_su.truncate(LICH_SU_TOI_DA);
+        Ok(())
+    }
+
+    fn ghi_nhac(&mut self, ban: i64, o: Vec<(String, String)>, us: i64) -> Result<(), Loi> {
+        doc_nhac(&o)?;
+        let cu = self.nhac.as_ref().map_or(0, |n| n.ban);
+        if ban != cu {
+            return Err(ApiError::new(409, "STALE", "danh sách đã đổi trên máy khác").into());
+        }
+        if self.nhac.as_ref().is_none_or(|n| n.o != o) {
+            // Số bản lấy theo giờ nên không trùng bản cũ, kể cả sau khi xóa hết rồi bật lại.
+            let ban = us.max(cu + 1);
+            self.nhac = Some(Nhac { ban, o });
+        }
+        Ok(())
+    }
+
+    /// `us`: micro giây từ 01/01/1970 UTC.
+    fn lam(&mut self, viec: Viec, us: i64) -> Result<(), Loi> {
         match viec {
             Viec::Luu { ten, nhap } => {
                 let ten = doc_ten(&ten)?;
-                let nhap = doc_nhap(&nhap, hom_nay)?;
+                let nhap = doc_nhap(&nhap, ngay_luc(us))?;
                 if self.la_so.iter().any(|l| l.ten == ten && l.nhap == nhap) {
                     return Ok(());
                 }
@@ -183,8 +294,22 @@ impl So {
                     .position(|l| l.id == id)
                     .ok_or_else(khong_thay)?;
                 self.la_so.remove(i);
+                for x in &mut self.lich_su {
+                    x.la_so = x.la_so.filter(|l| *l != id);
+                }
             }
-            Viec::XoaHet {} => *self = Self::default(),
+            Viec::Xem { muc, la_so } => self.xem(muc, la_so, us)?,
+            Viec::GhiLichSu { bat } => self.ghi_lich_su = bat,
+            Viec::XoaLichSu {} => self.lich_su.clear(),
+            Viec::Nhac { ban, o } => self.ghi_nhac(ban, o, us)?,
+            Viec::BoNhac {} => self.nhac = None,
+            // Người đã tắt lịch sử thì xóa hết xong vẫn tắt.
+            Viec::XoaHet {} => {
+                *self = Self {
+                    ghi_lich_su: self.ghi_lich_su,
+                    ..Self::default()
+                }
+            }
         }
         Ok(())
     }
@@ -285,11 +410,11 @@ impl KhoSo {
     }
 
     /// Làm một thay đổi rồi trả sổ sau khi đã ghi xong.
-    pub(crate) fn lam(&self, sub: &str, viec: Viec, hom_nay: Ngay) -> Result<So, Loi> {
+    pub(crate) fn lam(&self, sub: &str, viec: Viec, us: i64) -> Result<So, Loi> {
         let _giu = self.giu();
         let p = self.tep(sub);
-        if matches!(viec, Viec::XoaHet {}) {
-            // Không đọc trước: sổ hỏng vẫn xóa được.
+        if matches!(viec, Viec::XoaHet {}) && Self::doc_tep(&p).map_or(true, |so| so.ghi_lich_su) {
+            // Sổ hỏng vẫn xóa được.
             return match fs::remove_file(&p) {
                 Ok(()) => dong_bo(p.parent())
                     .map(|()| So::default())
@@ -300,7 +425,7 @@ impl KhoSo {
         }
         let mut so = Self::doc_tep(&p)?;
         let cu = so.clone();
-        so.lam(viec, hom_nay)?;
+        so.lam(viec, us)?;
         if so != cu {
             so.ban += 1;
             let than = serde_json::to_vec(&so).map_err(|_| Loi::NoiBo("ValueError"))?;
@@ -356,6 +481,9 @@ mod tests {
         ngay: 30,
     };
 
+    /// 12:00 ngày `HOM_NAY`, giờ Việt Nam.
+    const LUC: i64 = 1_798_606_800_000_000;
+
     struct ThuMuc(PathBuf);
 
     impl ThuMuc {
@@ -393,20 +521,20 @@ mod tests {
     fn luu_doi_ten_xoa_rieng_tung_nguoi() {
         let tm = ThuMuc::moi("rieng");
         let k = tm.kho();
-        let a = k.lam("a", luu(" Mẹ ", "1960"), HOM_NAY).unwrap();
+        let a = k.lam("a", luu(" Mẹ ", "1960"), LUC).unwrap();
         assert_eq!((a.ban, a.la_so[0].ten.as_str()), (1, "Mẹ"));
         // Bấm Lưu hai lần: vẫn một lá số.
-        assert_eq!(k.lam("a", luu("Mẹ", "1960"), HOM_NAY).unwrap(), a);
+        assert_eq!(k.lam("a", luu("Mẹ", "1960"), LUC).unwrap(), a);
         assert_eq!(k.doc("b").unwrap(), So::default());
-        assert_eq!(ma_loi(k.lam("b", Viec::Xoa { id: 1 }, HOM_NAY)), 404);
+        assert_eq!(ma_loi(k.lam("b", Viec::Xoa { id: 1 }, LUC)), 404);
         let ten = "Mẹ yêu".to_owned();
-        k.lam("a", Viec::DoiTen { id: 1, ten }, HOM_NAY).unwrap();
+        k.lam("a", Viec::DoiTen { id: 1, ten }, LUC).unwrap();
         // Mở lại từ đĩa.
         assert_eq!(tm.kho().doc("a").unwrap().la_so[0].ten, "Mẹ yêu");
-        k.lam("a", Viec::Xoa { id: 1 }, HOM_NAY).unwrap();
-        let sau = k.lam("a", luu("Ba", "1958"), HOM_NAY).unwrap();
+        k.lam("a", Viec::Xoa { id: 1 }, LUC).unwrap();
+        let sau = k.lam("a", luu("Ba", "1958"), LUC).unwrap();
         assert_eq!(sau.la_so[0].id, 2, "không dùng lại mã đã xóa");
-        k.lam("a", Viec::XoaHet {}, HOM_NAY).unwrap();
+        k.lam("a", Viec::XoaHet {}, LUC).unwrap();
         assert!(!k.tep("a").exists());
     }
 
@@ -414,7 +542,7 @@ mod tests {
     fn tep_chi_chu_dich_vu_doc_va_khong_lo_ma_tai_khoan() {
         let tm = ThuMuc::moi("quyen");
         let k = tm.kho();
-        k.lam("tai-khoan-a", luu("Mẹ", "1960"), HOM_NAY).unwrap();
+        k.lam("tai-khoan-a", luu("Mẹ", "1960"), LUC).unwrap();
         let p = k.tep("tai-khoan-a");
         assert!(!p.to_string_lossy().contains("tai-khoan-a"));
         assert!(!fs::read_to_string(&p).unwrap().contains("tai-khoan-a"));
@@ -436,15 +564,15 @@ mod tests {
         assert!(!du_tuoi(ngay(2030, 1, 1), HOM_NAY));
         let tm = ThuMuc::moi("tuoi");
         let k = tm.kho();
-        assert_eq!(ma_loi(k.lam("a", luu("Bé", "2015"), HOM_NAY)), 422);
+        assert_eq!(ma_loi(k.lam("a", luu("Bé", "2015"), LUC)), 422);
         // Âm lịch: 26/11 Canh Dần là 31/12/2010, còn một ngày mới đủ 16 tuổi.
         let am = |d: &str| -> Viec {
             serde_json::from_value(json!({"viec": "luu", "ten": "Bé", "nhap":
                 {"cal": "lunar", "d": d, "m": "11", "y": "2010", "kg": "1", "g": "nữ"}}))
             .unwrap()
         };
-        assert_eq!(ma_loi(k.lam("a", am("26"), HOM_NAY)), 422);
-        assert_eq!(k.lam("a", am("25"), HOM_NAY).unwrap().la_so.len(), 1);
+        assert_eq!(ma_loi(k.lam("a", am("26"), LUC)), 422);
+        assert_eq!(k.lam("a", am("25"), LUC).unwrap().la_so.len(), 1);
     }
 
     #[test]
@@ -452,17 +580,13 @@ mod tests {
         let tm = ThuMuc::moi("gioi-han");
         let k = tm.kho();
         for ten in ["", "  ", "a\nb", &"x".repeat(41)] {
-            assert_eq!(
-                ma_loi(k.lam("a", luu(ten, "1960"), HOM_NAY)),
-                422,
-                "{ten:?}"
-            );
+            assert_eq!(ma_loi(k.lam("a", luu(ten, "1960"), LUC)), 422, "{ten:?}");
         }
-        assert_eq!(ma_loi(k.lam("a", luu("Mẹ", "60"), HOM_NAY)), 422);
+        assert_eq!(ma_loi(k.lam("a", luu("Mẹ", "60"), LUC)), 422);
         for i in 0..LA_SO_TOI_DA {
-            k.lam("a", luu(&format!("n{i}"), "1960"), HOM_NAY).unwrap();
+            k.lam("a", luu(&format!("n{i}"), "1960"), LUC).unwrap();
         }
-        assert_eq!(ma_loi(k.lam("a", luu("thêm", "1960"), HOM_NAY)), 409);
+        assert_eq!(ma_loi(k.lam("a", luu("thêm", "1960"), LUC)), 409);
     }
 
     #[test]
@@ -471,21 +595,116 @@ mod tests {
         let k = tm.kho();
         fs::write(k.tep("a"), b"{hong").unwrap();
         assert!(matches!(k.doc("a"), Err(Loi::NoiBo("SoHong"))));
-        assert!(k.lam("a", luu("Mẹ", "1960"), HOM_NAY).is_err());
+        assert!(k.lam("a", luu("Mẹ", "1960"), LUC).is_err());
         assert_eq!(fs::read(k.tep("a")).unwrap(), b"{hong");
-        assert!(k.lam("a", Viec::XoaHet {}, HOM_NAY).is_ok());
+        assert!(k.lam("a", Viec::XoaHet {}, LUC).is_ok());
+    }
+
+    fn viec(v: Value) -> Viec {
+        serde_json::from_value(v).unwrap()
+    }
+
+    #[test]
+    fn so_ghi_truoc_khi_co_lich_su_van_doc_duoc() {
+        let tm = ThuMuc::moi("cu");
+        let k = tm.kho();
+        fs::write(k.tep("a"), br#"{"v":1,"ban":3,"ke":2,"la_so":[]}"#).unwrap();
+        let so = k.doc("a").unwrap();
+        assert!(so.ghi_lich_su && so.lich_su.is_empty() && so.nhac.is_none());
+    }
+
+    #[test]
+    fn lich_su_gom_lan_xem_lien_nhau_va_tat_duoc() {
+        let tm = ThuMuc::moi("lich-su");
+        let k = tm.kho();
+        let xem = |muc: &str, la_so: Option<u64>, phut: i64| {
+            let v = viec(json!({"viec": "xem", "muc": muc, "la_so": la_so}));
+            k.lam("a", v, LUC + phut * 60_000_000)
+        };
+        let muc = |so: &So| -> Vec<(String, Option<u64>)> {
+            so.lich_su
+                .iter()
+                .map(|x| (x.muc.clone(), x.la_so))
+                .collect()
+        };
+        k.lam("a", luu("Mẹ", "1960"), LUC).unwrap();
+        xem("la-so", None, 0).unwrap();
+        xem("la-so", Some(1), 1).unwrap();
+        xem("lich", None, 2).unwrap();
+        let so = xem("lich", None, 3).unwrap();
+        let mong = [("lich".to_owned(), None), ("la-so".to_owned(), Some(1))];
+        assert_eq!(muc(&so), mong);
+        assert_eq!(so.lich_su[0].luc, LUC / 1000 + 180_000);
+        // Mã lá số lạ thì bỏ; mục lạ thì từ chối.
+        assert_eq!(xem("la-so", Some(9), 4).unwrap().lich_su[0].la_so, None);
+        assert_eq!(ma_loi(xem("<b>", None, 4)), 422);
+        // Xóa lá số thì lịch sử không trỏ tới nó nữa.
+        let so = k.lam("a", Viec::Xoa { id: 1 }, LUC).unwrap();
+        assert!(so.lich_su.iter().all(|x| x.la_so.is_none()));
+        for i in 0..LICH_SU_TOI_DA {
+            let m = if i % 2 == 0 { "lich" } else { "hoi" };
+            xem(m, None, 5).unwrap();
+        }
+        assert_eq!(k.doc("a").unwrap().lich_su.len(), LICH_SU_TOI_DA);
+        assert_eq!(k.lam("a", Viec::XoaLichSu {}, LUC).unwrap().lich_su, []);
+        // Đã tắt thì không ghi, và xóa hết xong vẫn tắt.
+        k.lam("a", Viec::GhiLichSu { bat: false }, LUC).unwrap();
+        assert_eq!(xem("lich", None, 6).unwrap().lich_su, []);
+        k.lam("a", luu("Ba", "1958"), LUC).unwrap();
+        let so = k.lam("a", Viec::XoaHet {}, LUC).unwrap();
+        assert!(so.la_so.is_empty() && !k.doc("a").unwrap().ghi_lich_su);
+    }
+
+    #[test]
+    fn nhac_ngay_khong_de_may_cu_ghi_de() {
+        let tm = ThuMuc::moi("nhac");
+        let k = tm.kho();
+        let nhac = |ban: i64, ten: &str| {
+            let o = json!([
+                ["ram", "1"],
+                ["gten", ten],
+                ["gd", "8"],
+                ["gm", ""],
+                ["nhac", "toi"]
+            ]);
+            k.lam("a", viec(json!({"viec": "nhac", "ban": ban, "o": o})), LUC)
+        };
+        let ban = |so: &So| so.nhac.as_ref().unwrap().ban;
+        let dau = ban(&nhac(0, "ông nội").unwrap());
+        // Gửi lại đúng nội dung cũ: số bản giữ nguyên.
+        assert_eq!(ban(&nhac(dau, "ông nội").unwrap()), dau);
+        let sau = ban(&nhac(dau, "bà nội").unwrap());
+        assert!(sau > dau);
+        assert_eq!(ma_loi(nhac(dau, "ông ngoại")), 409);
+        assert_eq!(ma_loi(nhac(0, "ông ngoại")), 409);
+        assert_eq!(k.doc("a").unwrap().nhac.unwrap().o[1].1, "bà nội");
+        assert!(k.lam("a", Viec::BoNhac {}, LUC).unwrap().nhac.is_none());
+        assert_eq!(ma_loi(nhac(sau, "bà nội")), 409);
+
+        let qua_dong = vec![json!(["gten", "x"]); NHAC_DONG_TOI_DA + 1];
+        for o in [
+            json!([["ma", "123456"]]),
+            json!([["gd", "123"]]),
+            json!([["nngay", "2027-02-30"]]),
+            json!([["ram", "1"], ["ram", "1"]]),
+            json!([["gten", "x".repeat(61)]]),
+            json!(qua_dong),
+        ] {
+            let v = viec(json!({"viec": "nhac", "ban": 0, "o": o}));
+            assert_eq!(ma_loi(k.lam("a", v, LUC)), 422, "{o}");
+        }
     }
 
     #[test]
     fn sao_luu_giu_bay_ban() {
         let tm = ThuMuc::moi("sao-luu");
         let k = tm.kho();
-        k.lam("a", luu("Mẹ", "1960"), HOM_NAY).unwrap();
+        k.lam("a", luu("Mẹ", "1960"), LUC).unwrap();
         for i in 0..10 {
             k.sao_luu(HOM_NAY.cong(i)).unwrap();
         }
         // Chạy lại trong ngày thì không chép lần nữa.
-        k.lam("a", Viec::XoaHet {}, HOM_NAY).unwrap();
+        k.lam("a", Viec::XoaHet {}, LUC).unwrap();
         k.sao_luu(HOM_NAY.cong(9)).unwrap();
         let kho = tm.0.join("sao-luu");
         let mut ban: Vec<_> = fs::read_dir(&kho)

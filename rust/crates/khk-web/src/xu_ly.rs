@@ -175,7 +175,7 @@ fn gio_he_thong() -> i64 {
 }
 
 /// Ngày theo giờ Việt Nam của một thời điểm (micro giây UTC).
-fn ngay_luc(us: i64) -> khk_lich::thoi_gian::Ngay {
+pub(crate) fn ngay_luc(us: i64) -> khk_lich::thoi_gian::Ngay {
     khk_lich::thoi_gian::Moc::tu_micro(us + 7 * US_PER_HOUR).ngay()
 }
 
