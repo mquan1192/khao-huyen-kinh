@@ -6,6 +6,25 @@
 use crate::html::{Html, ThuocTinh};
 use crate::tim_kiem::{self, Dau};
 
+/// Một trang ngoài các mục của [`Man`] (không có trong menu và `sitemap.xml`).
+#[derive(Debug)]
+pub(crate) struct TrangPhu {
+    /// Đường dẫn, không có `/` đầu.
+    pub(crate) duong_dan: &'static str,
+    /// `data-man` của `<body>`.
+    pub(crate) ma: &'static str,
+    pub(crate) css: &'static str,
+    pub(crate) js: Option<&'static str>,
+}
+
+/// Trang báo lỗi: đăng nhập xong về Trang chủ.
+const TRANG_LOI: TrangPhu = TrangPhu {
+    duong_dan: "",
+    ma: "loi",
+    css: "css/man.css",
+    js: None,
+};
+
 /// Bảng tên tài sản: tên logic (đường dẫn trong `web/giao-dien`, ví dụ `css/nen.css`) → tên băm
 /// mà máy chủ phục vụ dưới `/a/` (ví dụ `nen.3f9c0a1b2d.css`).
 pub trait TaiSan {
@@ -542,7 +561,7 @@ impl Thanh {
     }
 }
 
-fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
+fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>, duong_dan: &str) {
     h.the("header", &[("class", "top")], |h| {
         let ve_dau = bc.lien_ket("");
         h.the("a", &[("class", "brand"), ("href", &ve_dau)], |h| {
@@ -570,7 +589,7 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                 Thanh::Tren.nut_them(h, man);
             },
         );
-        nut_nguoi(h, bc, man);
+        nut_nguoi(h, bc, duong_dan);
         h.the(
             "button",
             &[
@@ -587,15 +606,12 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
 
 /// Nút hình người: khách tới trang đăng nhập rồi quay lại đúng trang này; người đã đăng nhập mở bảng
 /// `#tai-khoan`.
-fn nut_nguoi(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
+fn nut_nguoi(h: &mut Html, bc: &BoiCanh<'_>, duong_dan: &str) {
     if bc.dang_nhap() == DangNhap::Tat {
         return;
     }
     if bc.dang_nhap() == DangNhap::MoiNguoi {
-        let href = format!(
-            "/auth/login?next={}",
-            bc.lien_ket(man.map_or("", Man::duong_dan))
-        );
+        let href = format!("/auth/login?next={}", bc.lien_ket(duong_dan));
         h.the(
             "a",
             &[
@@ -640,6 +656,12 @@ fn bang_tai_khoan(h: &mut Html, bc: &BoiCanh<'_>) {
                 h.the_chu("b", &[("id", "tk-ten")], "");
                 h.the_chu("small", &[("id", "tk-mail"), ("class", "mu")], "");
             });
+            let so = bc.lien_ket(crate::so_cua_toi::DUONG_DAN);
+            h.the_chu(
+                "a",
+                &[("class", "tk-nut tk-so"), ("href", &so)],
+                "Sổ của tôi",
+            );
             h.the(
                 "form",
                 &[("method", "post"), ("action", "/auth/logout")],
@@ -722,17 +744,27 @@ pub(crate) fn trang_rieng(
     dau: &Dau<'_>,
     noi_dung: impl FnOnce(&mut Html),
 ) -> String {
-    dung_trang(bc, Some(man), |h| tim_kiem::ghi(h, bc, man, dau), noi_dung)
+    dung_trang(bc, Ok(man), |h| tim_kiem::ghi(h, bc, man, dau), noi_dung)
+}
+
+/// Trang ngoài các mục của menu, trong khung chung.
+pub(crate) fn trang_phu(
+    bc: &BoiCanh<'_>,
+    tieu_de: &str,
+    phu: &TrangPhu,
+    noi_dung: impl FnOnce(&mut Html),
+) -> String {
+    let tieu_de = format!("{tieu_de} · QMystic");
+    let dau = |h: &mut Html| {
+        h.the_chu("title", &[], &tieu_de);
+    };
+    dung_trang(bc, Err(phu), dau, noi_dung)
 }
 
 /// Trang báo lỗi trong khung chung (không mục nào đang mở): trang không có (404), gửi quá nhiều yêu cầu
 /// (429)... `tieu_de` là dòng tiêu đề, `thong_bao` là lời giải thích; kèm liên kết về Trang chủ.
 pub fn trang_loi(bc: &BoiCanh<'_>, tieu_de: &str, thong_bao: &str) -> String {
-    let tieu_de_the = format!("{tieu_de} · QMystic");
-    let dau = |h: &mut Html| {
-        h.the_chu("title", &[], &tieu_de_the);
-    };
-    dung_trang(bc, None, dau, |h| {
+    trang_phu(bc, tieu_de, &TRANG_LOI, |h| {
         h.the(
             "section",
             &[
@@ -751,13 +783,14 @@ pub fn trang_loi(bc: &BoiCanh<'_>, tieu_de: &str, thong_bao: &str) -> String {
     })
 }
 
-/// Khung chung; `man` là mục đang mở (`None`: trang lỗi, dùng `css/man.css`, không JS riêng).
+/// Khung chung; `trang` là mục đang mở, hoặc một trang ngoài menu.
 fn dung_trang(
     bc: &BoiCanh<'_>,
-    man: Option<Man>,
+    trang: Result<Man, &TrangPhu>,
     dau: impl FnOnce(&mut Html),
     noi_dung: impl FnOnce(&mut Html),
 ) -> String {
+    let man = trang.ok();
     let mut h = Html::new();
     h.chen_html_khong_thoat("<!doctype html>");
     let goc = format!("{}/", bc.goc());
@@ -784,7 +817,7 @@ fn dung_trang(
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
             let icon_ios = bc.lien_ket("apple-touch-icon.png");
             h.the_rong("link", &[("rel", "apple-touch-icon"), ("href", &icon_ios)]);
-            for css in ["css/nen.css", man.map_or("css/man.css", Man::css)] {
+            for css in ["css/nen.css", trang.map_or_else(|p| p.css, Man::css)] {
                 let href = bc.tai_san(css);
                 h.the_rong("link", &[("rel", "stylesheet"), ("href", &href)]);
             }
@@ -797,13 +830,13 @@ fn dung_trang(
             }
             let kinh_luan = (man == Some(Man::TrangChu)).then_some(JS_KINH_LUAN);
             let ngay = man.is_some_and(Man::co_o_ngay).then_some(JS_NGAY);
-            for js in JS.into_iter().chain(kinh_luan).chain(ngay).chain(man.and_then(Man::js)) {
+            for js in JS.into_iter().chain(kinh_luan).chain(ngay).chain(trang.map_or_else(|p| p.js, Man::js)) {
                 h.chen_html_khong_thoat("<script src=\"");
                 h.chu(&bc.tai_san(js));
                 h.chen_html_khong_thoat("\" defer></script>");
             }
         });
-        h.the("body", &[("data-man", man.map_or("loi", Man::ma))], |h| {
+        h.the("body", &[("data-man", trang.map_or_else(|p| p.ma, Man::ma))], |h| {
             h.chen_html_khong_thoat(SPRITE);
             h.chen_html_khong_thoat(
                 "<canvas id=\"troi\" aria-hidden=\"true\"></canvas>\
@@ -815,7 +848,7 @@ fn dung_trang(
                 );
             }
             h.the_chu("a", &[("class", "skip"), ("href", "#noi-dung")], "Vào nội dung");
-            thanh_tren(h, bc, man);
+            thanh_tren(h, bc, man, trang.map_or_else(|p| p.duong_dan, Man::duong_dan));
             h.the("main", &[("id", "noi-dung")], noi_dung);
             h.the_chu("footer", &[("class", "chan")], &format!("QMystic v{}", PHIEN_BAN.trim()));
             // Lời báo ngắn sau khi gửi biểu mẫu ("Đã có kết quả" hoặc lời báo lỗi), do `core.js` ghi;

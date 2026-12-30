@@ -21,7 +21,7 @@ const GIO_CO_DINH: &str = "2026-12-22 12:30";
 
 /// Trang có phần chữ được dịch hết. `/ve` có thư mục sách, để tiếng Việt.
 #[cfg(feature = "test-hooks")]
-const TRANG: [&str; 13] = [
+const TRANG: [&str; 14] = [
     "/la-so",
     "/chon-ngay",
     "/lich",
@@ -35,6 +35,7 @@ const TRANG: [&str; 13] = [
     "/khoa-hoc",
     "/mong-diem",
     "/cong-cu",
+    "/so-cua-toi",
 ];
 
 fn mo() -> u16 {
@@ -48,6 +49,10 @@ fn mo() -> u16 {
             "http://localhost/auth/callback".to_owned(),
         ),
         ("KHK_LOGIN_BUTTON".to_owned(), "1".to_owned()),
+        (
+            "KHK_STATE_DIR".to_owned(),
+            concat!(env!("CARGO_TARGET_TMPDIR"), "/ngon-ngu").to_owned(),
+        ),
         ("KHK_HOST".to_owned(), "127.0.0.1".to_owned()),
         ("KHK_PORT".to_owned(), "0".to_owned()),
         ("KHK_DEBUG_CLOCK".to_owned(), "1".to_owned()),
@@ -221,6 +226,8 @@ async fn moi_cau_co_ban_dich() {
         ("la-so", "cal=solar&d=21&m=4&y=1990&g=nam&kg=1"),
         ("la-so", "cal=solar&d=21&m=4&y=1990&g=n%E1%BB%AF&kg=1"),
         ("la-so", "cal=solar&d=6&m=5&y=1990&g=nam&kg=1"),
+        // Dưới 16 tuổi: lời báo không lưu.
+        ("la-so", "cal=solar&d=6&m=5&y=2020&g=nam&kg=1"),
         ("diem-la", ""),
     ] {
         let dong = format!("POST /phan/{phan}");

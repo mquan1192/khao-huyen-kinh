@@ -13,6 +13,7 @@ pub mod cau_hinh;
 mod ghep;
 pub mod ket_noi;
 mod phong_ve;
+mod so;
 mod tai_san;
 mod tinh;
 mod xu_ly;
@@ -93,15 +94,36 @@ pub fn mo_cong(dia_chi: SocketAddr) -> std::io::Result<tokio::net::TcpListener> 
 /// Lỗi vào / ra của máy chủ.
 pub async fn chay(cong: tokio::net::TcpListener, may: Arc<May>) -> std::io::Result<()> {
     let cfg = may.cau_hinh();
+    let sao_luu = cfg
+        .dang_nhap
+        .as_ref()
+        .map(|d| tokio::spawn(sao_luu_hang_ngay(Arc::clone(&d.so))));
     let nhan = NhanKetNoi::new(
         cong,
         cfg.ket_noi_toi_da,
         Duration::try_from_secs_f64(cfg.cho_doc_ghi).unwrap_or(Duration::MAX),
     );
     let app = ung_dung(may).into_make_service_with_connect_info::<KetNoi>();
-    axum::serve(nhan, app)
+    let kq = axum::serve(nhan, app)
         .with_graceful_shutdown(tin_hieu_dung())
-        .await
+        .await;
+    if let Some(s) = sao_luu {
+        s.abort();
+    }
+    kq
+}
+
+/// Mỗi giờ xem đã có bản sao của ngày hôm nay chưa; chưa có thì chép sổ của mọi người.
+async fn sao_luu_hang_ngay(so: Arc<so::KhoSo>) {
+    let mut nhip = tokio::time::interval(Duration::from_secs(3600));
+    loop {
+        nhip.tick().await;
+        let so = Arc::clone(&so);
+        let kq = tokio::task::spawn_blocking(move || so.sao_luu(xu_ly::ngay_viet_nam())).await;
+        if let Ok(Err(e)) = kq {
+            xu_ly::log(&format!("ERROR sao lưu sổ: {}", e.kind()));
+        }
+    }
 }
 
 async fn tin_hieu_dung() {

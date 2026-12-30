@@ -108,7 +108,7 @@ Kiểm bằng `node rust/tools/kiem_theme.js --khk-web rust/target/debug/khk-web
 
 - CSP như hiện tại: `script-src 'self'`, `style-src 'self'`, không mã nội tuyến, không `style=""` trong HTML (đặt biến CSS qua JS hoặc lớp). `form-action 'self'`.
 - Mọi chữ do người dùng nhập được thoát khi in ra. Có test cho thoát HTML.
-- Không lưu ngày sinh ở máy chủ; trình duyệt nhớ ở `localStorage` như bản hiện tại (người dùng xóa được).
+- Không lưu ngày sinh ở máy chủ, trừ lá số mà người đã đăng nhập tự bấm lưu vào sổ (mục 23); trình duyệt nhớ ở `localStorage` như bản hiện tại (người dùng xóa được).
 
 ## 4. Hệ thiết kế (theo D2)
 
@@ -318,4 +318,15 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - HTML giống nhau với mọi người xem. `/auth/qid.js` đặt `data-qid="in|out"` trên `<html>`; CSS chọn nút hình người của khách (`qid-out`) hay của người đã đăng nhập (`qid-in`). Nút của khách chỉ có khi `KHK_LOGIN_BUTTON=1`.
 - Khi bật, `Referrer-Policy` là `same-origin` thay cho `no-referrer`. Với `no-referrer`, trình duyệt gửi `Origin: null` theo biểu mẫu Đăng xuất và `qid-client` từ chối (403).
 - Phiên nằm trong RAM; khởi động lại máy chủ thì người đang đăng nhập được đưa vào lại, không phải bấm.
-- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, rồi mở `http://localhost:<cổng>/auth/login`.
+- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, đặt thêm `KHK_STATE_DIR` là một thư mục trống, rồi mở `http://localhost:<cổng>/auth/login`.
+
+Sổ của tôi (`/so-cua-toi`):
+
+- Mỗi người một tệp JSON trong `KHK_STATE_DIR` (không đặt thì `STATE_DIRECTORY` của systemd, trên máy thật là `/var/lib/khk`): `so/<SHA-256 của mã tài khoản>.json`. Tệp không có email và tên trong tài khoản. Bật đăng nhập mà không có thư mục này thì máy chủ dừng lúc khởi động.
+- Ghi ra tệp tạm, `fsync`, rồi đổi tên. Tệp hỏng thì báo lỗi, không ghi đè; người dùng vẫn bấm "Xóa hết" được.
+- Mỗi ngày chép một bản vào `sao-luu/YYYY-MM-DD`, giữ bảy bản. Dữ liệu đã xóa còn trong bản sao tối đa bảy ngày; trang ghi rõ điều này.
+- `GET /api/so-cua-toi` trả sổ của người đang đăng nhập (`?tai=1` là tệp tải về); `POST` nhận một thay đổi: `luu`, `doi-ten`, `xoa`, `xoa-het`. Người là ai do phiên ở máy chủ quyết định. `POST` chỉ nhận yêu cầu từ chính trang. Mọi trả lời `no-store`; log không có nội dung.
+- Giới hạn 30 lá số, tên gợi nhớ 40 ký tự. Lá số được kiểm bằng cùng mã với biểu mẫu Lá số. Người dưới 16 tuổi (tính theo ngày dương lịch, giờ Việt Nam) thì máy chủ từ chối lưu, và kết quả không có nút lưu.
+- Trang không nằm trong `Man` nên không có trong menu và `sitemap.xml`; lối vào là bảng tài khoản. Máy chủ giữ `noindex`.
+- `localStorage` khóa `qm-tk` báo máy này đang nhớ dữ liệu lấy từ tài khoản; đăng xuất hoặc hết phiên thì `core.js` xóa cả `khk.laso`. Lá số nhớ từ lúc chưa đăng nhập thì trang Sổ của tôi hỏi trước, không tự đưa lên.
+- Test dùng người thử qua header `X-KHK-Test-User`, chỉ có ở bản build với `test-hooks` và khi bật đồng hồ thử.

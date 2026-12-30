@@ -4,7 +4,7 @@
 //! `/api/bat-tu`, `/api/van-menh?format=md`.
 
 use khk_bat_tu::can_chi::{CAN_VI, CHI_VI};
-use khk_giao_dien::la_so::{self as trang, Nhap, NhapNgay};
+use khk_giao_dien::la_so::{self as trang, LuuSo, Nhap, NhapNgay};
 use khk_giao_dien::{BoiCanh, Man};
 use khk_lich::am_lich::{LunarDate, lunar_to_solar_1900, solar_to_lunar_1900};
 use khk_lich::thoi_gian::Ngay;
@@ -12,6 +12,7 @@ use serde_json::Value;
 
 use super::{BieuMau, Doan, Phan, ngay_iso};
 use crate::api::{self, ApiError, Loi};
+use crate::so::du_tuoi;
 
 /// `POST /phan/la-so`.
 pub(super) const LA_SO: Phan = Phan {
@@ -48,6 +49,14 @@ fn ngay_sinh_duong(tv: &Value) -> Option<String> {
         "{:04}-{:02}-{:02}",
         that.nam, that.thang, that.ngay
     ))
+}
+
+fn luu_so(ngay_duong: &str, hom_nay: Ngay) -> LuuSo {
+    if ngay_iso(ngay_duong).is_some_and(|sinh| du_tuoi(sinh, hom_nay)) {
+        LuuSo::Duoc
+    } else {
+        LuuSo::ChuaDuTuoi
+    }
 }
 
 /// Một giờ trong mỗi canh, tăng dần; hai đầu chạm hai đầu ngày để bắt được ngày có giờ giao tiết.
@@ -90,7 +99,11 @@ fn khong_gio(f: &BieuMau, bc: &BoiCanh<'_>, hom_nay: Ngay) -> Result<Doan, Loi> 
         CHI_VI[usize::try_from((am.year - 4).rem_euclid(12)).unwrap_or(0)],
     );
     Ok(Doan::ok(trang::ket_qua_khong_gio(
-        bc, &nhap, &dong_am, &mau,
+        bc,
+        &nhap,
+        &dong_am,
+        &mau,
+        luu_so(&ngay_duong, hom_nay),
     )))
 }
 
@@ -111,7 +124,13 @@ fn la_so(f: &BieuMau, bc: &BoiCanh<'_>, hom_nay: Ngay) -> Result<Doan, Loi> {
         "json",
         None,
     )?);
-    Ok(Doan::ok(trang::ket_qua(bc, &nhap, &tv, &bt)))
+    Ok(Doan::ok(trang::ket_qua(
+        bc,
+        &nhap,
+        &tv,
+        &bt,
+        luu_so(&ngay_duong, hom_nay),
+    )))
 }
 
 fn so(f: &BieuMau, _: &BoiCanh<'_>, hom_nay: Ngay) -> Result<Doan, Loi> {

@@ -1,0 +1,28 @@
+/* Sổ của tôi: danh sách lá số đã lưu. Đi cùng css/nen.css; lớp màu trong (.wg), không có hiệu ứng lặp. */
+[hidden]{display:none!important}
+.so-trang h2{margin:0 0 6px;font-size:1rem;font-weight:600}
+.so-trang[aria-busy=true] .so-toi{opacity:.6;pointer-events:none}
+.so-trang p{line-height:var(--lh);max-width:80ch}
+.so-toi{display:grid;gap:var(--gap)}
+:root:not([data-qid=in]) .so-toi,:root:not([data-qid=out]) .so-khach{display:none}
+.so-khach,.so-trong{display:grid;justify-items:start;gap:14px}
+.so-khach .ic{width:32px;height:32px;color:var(--mu)}
+#so-ds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#so-ds:empty,#so-msg:empty{display:none}
+.so-dong{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.so-ai{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.so-ai b{font-weight:600}
+.so-ai small{font-size:.86rem}
+.so-nut{display:flex;flex-wrap:wrap;gap:8px}
+.so-ten{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:4px}
+.so-ten label{flex:1 1 200px;display:grid;gap:6px;max-width:360px}
+.so-ten span{font-size:.8rem;font-weight:500;color:var(--mu)}
+.so-ten input{width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid var(--edge);border-radius:14px;background:var(--tint2);color:var(--tx);font:inherit;font-size:1rem}
+.so-ten input::placeholder{color:var(--mu);opacity:.85}
+.so-chac{display:grid;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--edge)}
+.so-chac p{margin:0}
+.so-rieng ul{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:80ch;color:var(--mu);font-size:.92rem;line-height:var(--lh)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font:inherit;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--spring)}
+.nut:active{transform:scale(.97)}
+.nut.phu{background:var(--tint2);color:var(--tx);box-shadow:var(--rim)}
+.so-trang :is(a,button,input):focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}

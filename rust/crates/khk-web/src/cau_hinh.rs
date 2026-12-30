@@ -4,8 +4,11 @@
 use std::collections::HashMap;
 use std::net::IpAddr;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use qid_client::{Access, Config, Qid};
+
+use crate::so::KhoSo;
 
 /// Thời gian tính tối đa mặc định (giây), như `DEFAULT_TIMEOUT_S` của `khk_api.py`.
 const TIMEOUT_MAC_DINH: &str = "30";
@@ -18,6 +21,8 @@ pub struct DangNhap {
     /// `KHK_LOGIN_BUTTON=1`: khách thấy nút Đăng nhập. Tắt cho tới khi `QHome` mở đăng ký; khi tắt, người
     /// có tài khoản vào bằng `/auth/login`.
     pub(crate) nut_khach: bool,
+    /// Sổ của từng người, trong `KHK_STATE_DIR`; không đặt thì `STATE_DIRECTORY` của systemd.
+    pub(crate) so: Arc<KhoSo>,
 }
 
 impl std::fmt::Debug for DangNhap {
@@ -46,8 +51,17 @@ fn dang_nhap(
     let qid = Config::from_lookup("khk", Access::OpenByDefault, |k| env.get(k).cloned())
         .and_then(Qid::new)
         .map_err(|e| LoiCauHinh(format!("đăng nhập: {e}")))?;
+    let thu_muc = ["KHK_STATE_DIR", "STATE_DIRECTORY"]
+        .iter()
+        .find_map(|k| env.get(*k).filter(|v| !v.is_empty()))
+        .ok_or_else(|| {
+            LoiCauHinh("đăng nhập cần KHK_STATE_DIR: thư mục để lưu sổ của người dùng".to_owned())
+        })?;
+    let so = KhoSo::mo(PathBuf::from(thu_muc))
+        .map_err(|e| LoiCauHinh(format!("không mở được thư mục {thu_muc}: {e}")))?;
     Ok(Some(DangNhap {
         qid,
+        so: Arc::new(so),
         nut_khach: env.get("KHK_LOGIN_BUTTON").map(String::as_str) == Some("1"),
     }))
 }
@@ -568,10 +582,13 @@ mod tests {
 
     #[test]
     fn dang_nhap_tat_san_va_kiem_luc_khoi_dong() {
+        let tam = std::env::temp_dir().join(format!("khk-cau-hinh-{}", std::process::id()));
+        let tam = tam.to_string_lossy().into_owned();
         let du = [
             ("QID_CLIENT_ID", "khk"),
             ("QID_CLIENT_SECRET", "bi-mat-thu"),
             ("QID_REDIRECT_URL", "https://a.vn/auth/callback"),
+            ("STATE_DIRECTORY", tam.as_str()),
         ];
         assert!(CauHinh::tu_env(&env(&[])).unwrap().dang_nhap.is_none());
         let c = CauHinh::tu_env(&env(&du)).unwrap();
@@ -579,15 +596,18 @@ mod tests {
         assert!(!format!("{c:?}").contains("bi-mat-thu"));
         for hong in [
             vec![du[0]],
+            du[..3].to_vec(),
             vec![
                 du[0],
                 du[1],
                 ("QID_REDIRECT_URL", "http://a.vn/auth/callback"),
+                du[3],
             ],
-            vec![du[0], du[1], du[2], ("KHK_BASE_PATH", "/khk")],
+            vec![du[0], du[1], du[2], du[3], ("KHK_BASE_PATH", "/khk")],
         ] {
             let loi = CauHinh::tu_env(&env(&hong)).unwrap_err().to_string();
             assert!(!loi.contains("bi-mat-thu"), "{loi}");
         }
+        std::fs::remove_dir_all(&tam).unwrap();
     }
 }
