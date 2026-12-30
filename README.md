@@ -45,7 +45,7 @@
 |---|---|---|---|
 | 📜 **Mỗi kết quả có sách** | Câu trích lưu cùng sổ nguồn; công cụ của repo tải lại Wikisource để so từng chữ | 99,83% câu trích khớp bản gốc | [`truc_tuyen.rs`](rust/crates/khk-cong-cu/src/truc_tuyen.rs) |
 | ⚖️ **Sách chép khác nhau** | Bảng đối chiếu: mỗi cách có bao nhiêu sách theo, QMystic theo đa số, lệch nhiều thì ghi lý do | 61 điểm, mỗi điểm có câu trích | [`doi_chieu.yaml`](du-lieu/so-nguon/doi_chieu.yaml) |
-| 🌌 **Tiết khí theo thiên văn** | 24 tiết khí 1900–2101 tính từ lịch thiên văn JPL DE440s, lưu giờ UTC | Âm lịch Việt mọi ngày 1900–2100 (94.607 ca) khớp bộ mẫu | [`khk-lich`](rust/crates/khk-lich), [`PROVENANCE-lich.md`](du-lieu/thien-van/PROVENANCE-lich.md) |
+| 🌌 **Tiết khí theo thiên văn** | 24 tiết khí 1900–2101 tính từ lịch thiên văn JPL DE440s, lưu giờ UTC | Âm lịch Việt mọi ngày 1900–2100 (94.607 ca) khớp bộ mẫu; 1901–1967 khớp từng ngày với bảng của Đài thiên văn Hồng Kông | [`khk-lich`](rust/crates/khk-lich), [`PROVENANCE-lich.md`](du-lieu/thien-van/PROVENANCE-lich.md) |
 | 🦀 **Viết lại bằng Rust, kết quả giữ nguyên** | Đóng băng kết quả của bản Python cũ thành bộ ca mẫu, test Rust so từng ca | 16 bộ ca của các môn, 6 hồ sơ API; một lá số Tử Vi từ 92,3 ms xuống 3,1 ms | [`doi_chieu_mau.rs`](rust/crates/khk-cli/tests/doi_chieu_mau.rs) |
 | 📦 **Một tệp chạy, ít RAM** | Trang, dữ liệu, phông nhúng sẵn; build tĩnh musl | 17 MB RAM khi rảnh, đỉnh 70 MB khi 32 người cùng mở Lịch | [`khk-web`](rust/crates/khk-web) |
 | 🪶 **Trang nhẹ có ngưỡng** | Mỗi trang có trần dung lượng HTML, JS, CSS; vượt là test đỏ | Trang chủ gzip: HTML 7,7 KB, JS 19,3 KB, CSS 12,0 KB (đo 23/12/2026) | [`ngan_sach.rs`](rust/crates/khk-web/tests/ngan_sach.rs) |
@@ -65,10 +65,10 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 30/12/2026) |
+| Mục | Hiện tại (ngày 31/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust `v2.6.0` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
-| Bản kế tiếp | `v2.7.0`: sửa giao diện theo audit, đăng nhập và Sổ của tôi (để tắt sẵn); chờ cài |
+| Bản kế tiếp | `v2.7.0`, chờ cài: sửa giao diện theo audit; sửa lỗi trên Safari; sửa âm lịch ba tháng trước 1921 và lá số người trên khoảng 80 tuổi; soát lời Việt của giải mộng, điềm lạ, Lục Hào; đăng nhập và Sổ của tôi (để tắt sẵn) |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
@@ -144,7 +144,7 @@ Rồi ở gốc repo: `node web/tests/tu_dien_tim.cjs` (ô tìm của Từ đi�
 ## ⚠️ Giới hạn
 
 - Công cụ tra cứu cá nhân, chỉ để tham khảo; trang kể lại điều sách cổ viết, không phán tương lai, không thay lời khuyên về sức khỏe, pháp lý, tài chính hay kết cấu nhà.
-- Bản dịch Việt của lời sách do máy dịch và rà lại, chưa có người hiệu đính.
+- Bản dịch Việt của lời sách do máy dịch. Giải mộng, điềm lạ và Lục Hào đã được Claude soát lại với câu Hán; chưa có người hiệu đính.
 - Phong thủy không chấm điểm nhà, không chấm huyệt; Huyền Không theo một sách (Thẩm Thị Huyền Không Học).
 
 ## 📄 Giấy phép

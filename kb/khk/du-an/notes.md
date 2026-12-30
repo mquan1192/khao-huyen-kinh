@@ -13,7 +13,8 @@ Trang viết tay. Ghi quyết định của chủ dự án và điểm còn mở
 
 Kiểm trên máy thật:
 
-- Điện thoại thật, Safari, Firefox, Samsung Internet với bản đang chạy; nhập tệp lịch `.ics` trên điện thoại (22/12, 23/12, 29/12).
+- iPhone thật với bản `v2.7.0`: gõ ngày sinh, nút Chép, la bàn Phong thủy, in PDF. Safari và Firefox mới thử trên máy ảo (30/12).
+- Samsung Internet; nhập tệp lịch `.ics` trên điện thoại (22/12, 23/12, 29/12).
 - IP khách sau Cloudflare và Caddy: `docs/rust/PHAT_HANH.md` mục 7 còn ghi là suy luận (15/12, 20/12).
 - Âm lịch 1901–1967 đã khớp bảng của Đài thiên văn Hồng Kông (30/12); chưa so với một cuốn lịch Việt Nam in thời đó.
 
@@ -28,7 +29,7 @@ Nội dung theo sách:
 
 Việc chờ bên khác hoặc chờ chủ dự án:
 
-- Đăng nhập: cài đặt chờ phần nền của `qhome-network` và chủ dự án chốt (30/12).
+- Đăng nhập: `v2.7.0` để tắt. Trước khi bật: chờ bản QId có khai báo QMystic, chủ dự án chốt (30/12, 31/12).
 - Chuyển hướng tên miền cũ từ 302 sang 301 do `qhome-network` quyết định (29/12).
 - Tiếng Anh, tiếng Nhật chưa có địa chỉ riêng nên công cụ tìm kiếm chưa thấy (23/12).
 
@@ -43,8 +44,9 @@ Cũ hơn 24/12/2026:
 
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
-- 2026-12-30 · Chủ dự án cho soát lịch và lá số với nguồn độc lập. Đã sửa ba lỗi: ba tháng âm lịch trước 1921, người quá 12 đại hạn, đại vận sau vận thứ 8. Cách hiểu của phiên làm: người sinh ở miền Nam 1968–1975 vẫn tính theo UTC+7, chỉ thêm lưu ý. Số liệu: `docs/KIEM_CHUNG.md`.
 - 2026-12-31 · Soát lời Việt giải mộng, điềm lạ, Lục Hào, trang Khoa học với câu Hán. Chỗ 周公解夢 chép sai chữ thì dịch theo 夢解全書 (`chep_sai`, 39 câu); chỗ hai sách nói ngược nhau thì giữ cả hai (`noi_nguoc`, 17 câu). Điềm 大吉, 大凶 dịch là "rất tốt", "rất xấu"; 小吉 không nâng lên.
+- 2026-12-30 · Chủ dự án đồng ý (23:14, "ok cho chạy hết") giữ `v2.7.0` lại đến sáng 31/12, gộp thêm việc làm trong đêm (PR #228 đến #232) rồi cài một lượt. Cùng tối dặn: xong các phiên thì cập nhật KB, README và hình demo theo bản mới nhất.
+- 2026-12-30 · Chủ dự án cho soát lịch và lá số với nguồn độc lập. Đã sửa ba lỗi: ba tháng âm lịch trước 1921, người quá 12 đại hạn, đại vận sau vận thứ 8. Cách hiểu của phiên làm: người sinh ở miền Nam 1968–1975 vẫn tính theo UTC+7, chỉ thêm lưu ý. Số liệu: `docs/KIEM_CHUNG.md`.
 - 2026-12-30 · Chủ dự án cho gộp hết vào hàng chờ deploy: bản `v2.7.0` gồm PR #222 đến #226. Cách hiểu của phiên làm: đăng nhập lên ở trạng thái tắt, vì phía QHome chưa khai báo xong.
 - 2026-12-30 · Chủ dự án cho sửa toàn bộ 26 điểm của đợt audit bằng Q Kit 4.2 (báo cáo ngoài repo). Quy ước giao diện mới: `docs/rust/GIAO_DIEN.md` mục 24. Trang KB này tách quyết định cũ ra `topics/`, trang mã Rust tách theo crate.
 - 2026-12-30 · Chủ dự án chọn "Tự do xem, đăng nhập để lưu": mọi mục xem được không cần đăng nhập; đăng nhập (qua QId, `id.qhome.cloud`) để lưu lá số, lịch sử xem, nhắc ngày và đồng bộ giữa các máy. Cùng ngày duyệt thêm thư viện `qid-client` và chọn không lưu lá số của người dưới 16 tuổi lên tài khoản (vẫn xem bình thường). Cùng ngày đồng ý lưu cả ba loại, riêng lịch sử xem tắt sẵn, ai muốn thì tự bật. Tính năng để tắt sẵn; cách làm: `docs/rust/GIAO_DIEN.md` mục 23. Còn mở: cài đặt chờ phần nền của `qhome-network` và chủ dự án chốt.
