@@ -388,7 +388,7 @@ fn nguon_so(h: &mut Html, d: &Value) {
     h.the("p", &[("class", "mu kh-nho")], |h| {
         lien_ket(h, &d["nguon"]);
         h.chu(" ");
-        h.the_chu("span", &[], "Số liệu theo giờ của ba năm 2022–2024, tính cho cả một vùng rộng. Nhà bên che, hẻm hẹp hay tầng cao đều làm khác đi.");
+        h.the_chu("span", &[], "Số liệu theo giờ của ba năm 2022–2024, tính cho cả một vùng rộng. Nhà bên che, hẻm hẹp hay tầng cao đều làm kết quả khác đi.");
     });
 }
 

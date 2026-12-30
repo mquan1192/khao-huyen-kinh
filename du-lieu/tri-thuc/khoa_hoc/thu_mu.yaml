@@ -11,7 +11,7 @@ cau:
     ten: Dáng người
     loi:
       紫微: "Lưng eo đầy đặn, da trắng hoặc hơi sẫm"
-      天機: "Người cao, đậm người"
+      天機: "Cao, đậm người"
       太陽: "Vóc dáng bệ vệ, mặt vuông tròn đầy đặn"
       武曲: "Vóc nhỏ, tiếng nói to"
       天同: "Người đầy đặn, nét mặt sáng sủa"
@@ -58,7 +58,7 @@ cau:
       天同: "Đông anh chị em, bốn hoặc năm người"
       廉貞: "Hai anh chị em"
       天府: "Năm anh chị em"
-      太陰: "Năm anh chị em trở lên"
+      太陰: "Năm anh chị em"
       貪狼: "Hai anh chị em"
       巨門: "Hai anh chị em, ở xa nhau thì tốt hơn"
       天相: "Hai hoặc ba anh chị em, hòa thuận"
@@ -87,7 +87,7 @@ cau:
       太陰: "Vợ chồng đẹp đôi, cả hai đều tươm tất"
       貪狼: "Hôn nhân khó trọn, có thể cưới lại"
       巨門: "Người kia nên lớn tuổi hơn; hay bất hòa"
-      天相: "Người kia đẹp, hiền; quen biết sẵn từ hai nhà"
+      天相: "Người kia đẹp, hiền; hai nhà vốn là chỗ thân thuộc"
       天梁: "Vợ lớn tuổi hơn, có nhan sắc"
       七殺: "Cưới sớm dễ chia xa; cưới muộn thì tránh được"
       破軍: "Hai người khắc nhau, dễ sống xa nhau"
@@ -110,7 +110,7 @@ cau:
       七殺: "Nhiều nhất một con"
       破軍: "Ba con, tính cứng cỏi"
     ham:
-      太陽: "Ít con"
+      太陽: "Ba con, khó nên người"
       天同: "Ít con"
   - id: tien_bac
     cung: Tài Bạch
@@ -127,7 +127,7 @@ cau:
       貪狼: "Tiền đến bất ngờ, nhiều một lúc"
       巨門: "Tay trắng làm nên, hợp chỗ cạnh tranh"
       天相: "Đủ đầy, ổn định"
-      天梁: "Rất dư dả, được kính trọng"
+      天梁: "Rất dư dả, thuộc hàng giàu sang"
       七殺: "Có tiền nhờ dám làm ở chỗ khó"
       破軍: "Nhiều tiền của tích trữ"
     ham:
@@ -168,15 +168,15 @@ cau:
       天同: "Người dưới tận tâm"
       廉貞: "Gọi là có người"
       天府: "Người dưới một lòng, nói là nghe"
-      太陰: "Người dưới đông, thành hàng lối"
+      太陰: "Người dưới được việc, theo thành đoàn"
       貪狼: "Lúc đầu khó tìm người, gặp người làm hao của"
       巨門: "Khi trẻ khó nhờ ai, hay sinh chuyện"
-      天相: "Về sau mới có người giúp việc tốt"
+      天相: "Về già mới có người giúp việc"
       天梁: "Đông người giúp, việc nhờ đó mà lên"
       七殺: "Người dưới cứng đầu, lấn lướt"
       破軍: "Người dưới được việc"
     ham:
-      天機: "Giúp người rồi lại bị oán"
+      天機: "Người dưới hay oán mình"
       太陽: "Khó giữ người, họ hay bỏ đi"
       廉貞: "Hay bị phản, về già mới có người theo"
       貪狼: "Không có ai giúp"
@@ -189,7 +189,7 @@ cau:
       天機: "Có quyền, hợp việc cần tính toán, chữ nghĩa"
       太陽: "Văn hay võ đều làm được, có tiếng"
       武曲: "Hợp việc cần sức mạnh, kỷ luật như quân đội"
-      天同: "Việc gì cũng hợp, lúc đầu nhỏ rồi lớn dần"
+      天同: "Việc gì cũng hợp, cả chữ nghĩa lẫn sức mạnh"
       廉貞: "Có quyền trong việc kỷ luật, nhưng không lâu"
       天府: "Hợp cả văn lẫn võ, đường công danh êm"
       太陰: "Được trọng, có chức"

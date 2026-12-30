@@ -351,7 +351,7 @@ pub fn ket_qua_mong(tieu_de: &str, diem: &[DiemMong<'_>]) -> String {
                 }
             });
         });
-        nguon(h, "Theo Chu Công Giải Mộng, soát chữ với Mộng Giải Toàn Thư, chỉ nên xem cho biết. Lời Việt là bản dịch tóm, chưa có người hiệu đính. Câu nào nói về bệnh thì vẫn nên đi khám.");
+        nguon(h, "Theo Chu Công Giải Mộng, soát chữ với Mộng Giải Toàn Thư, chỉ nên xem cho biết. Lời Việt là bản dịch tóm, đã đối chiếu lại với câu Hán. Câu nào nói về bệnh thì vẫn nên đi khám.");
     });
     h.xong()
 }
