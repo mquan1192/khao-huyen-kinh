@@ -1286,7 +1286,7 @@ Ngày tốt	Good days	吉日
 Mở	Open	開く
 Xem hết	Show all	すべて表示
 Xóa lịch sử	Clear history	履歴を削除
-Lịch sử giữ 50 lần xem gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.	The history keeps the latest 50 views: the page, which saved chart, and the time. It holds no questions, dreams or birth dates you typed.	履歴には直近50件について、ページ名、どの命盤か、見た時刻だけを残します。入力した質問、夢、生年月日は含みません。
+Lịch sử xem tắt sẵn, chỉ ghi khi bật “Ghi lại mục đã xem”. Sổ giữ 50 lần gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.	The viewing history is off until you turn on “Keep a viewing history”. It keeps the latest 50 views: the page, which saved chart, and the time. It holds no questions, dreams or birth dates you typed.	閲覧履歴は初めはオフで、「閲覧履歴を残す」をオンにしたときだけ記録します。直近50件について、ページ名、どの命盤か、見た時刻だけを残します。入力した質問、夢、生年月日は含みません。
 Danh sách Nhắc ngày chỉ có trong sổ khi bật đồng bộ ở trang Nhắc ngày. Danh sách gồm tên người được giỗ, ngày giỗ, tên việc và ngày đã chọn.	The reminder list is stored only after you turn on sync on the Reminders page. It holds the names and dates of death anniversaries, and the events and dates you chose.	リマインダーのリストは、リマインダーのページで同期をオンにしたときだけ保存します。内容は、法要の相手の名前と命日、用事の名前と選んだ日付です。
 Tên và ngày giỗ chỉ nhớ trên máy này. Máy chủ chỉ lưu khi bật đồng bộ sau khi đăng nhập.	Names and dates stay on this device. The server stores them only if you sign in and turn on sync.	名前と命日はこの端末にだけ残ります。ログインして同期をオンにしたときだけ、サーバーに保存します。
 Đồng bộ qua tài khoản	Sync with your account	アカウントで同期
