@@ -153,7 +153,8 @@ pub(crate) fn dat_canh(
         } else {
             Value::Null
         };
-        let dayun = match dai_van_tai(bazi, d)? {
+        // Lập theo năm của sự kiện nên dãy đại vận đủ dài tới năm ấy.
+        let dayun = match dai_van_tai(if la_ok(r) { r } else { bazi }, d)? {
             Some(dy) => format!(
                 "{} ({})",
                 py::str_py(&dy["vi"]),

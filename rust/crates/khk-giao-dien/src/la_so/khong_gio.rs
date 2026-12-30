@@ -102,7 +102,12 @@ fn gop(mau: &[Value]) -> Value {
         let (it, nhieu) = (so(som).min(so(muon)), so(som).max(so(muon)));
         kq["dayun"]["start_age_vi"] =
             json!(format!("trong khoảng {} đến {}", tuoi(it), tuoi(nhieu)));
-        for (i, v) in ds(muon, "pillars").iter().enumerate() {
+        // Vận thêm cho người trên 80 tuổi có thể chỉ có ở một đầu ngày: giữ phần cả hai đều có.
+        let chung = ds(som, "pillars").len().min(ds(muon, "pillars").len());
+        if let Some(v) = kq["dayun"]["pillars"].as_array_mut() {
+            v.truncate(chung);
+        }
+        for (i, v) in ds(muon, "pillars").iter().take(chung).enumerate() {
             let (dau_ky, cuoi_ky) = (so(&som["pillars"][i]).floor(), so(v).floor());
             if dau_ky < cuoi_ky || cuoi_ky < dau_ky {
                 kq["dayun"]["pillars"][i]["tuoi_vi"] =
