@@ -39,3 +39,9 @@ bo:
   - {han: "諏吉寶鏡圖", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/trach_nhat/README.md, "諏吉寶鏡圖"]}
   - {han: "大六壬秘本", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "liuren_miben"]}
   - {han: "御定六壬直指", ngay_doc: 2026-12-22, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/luc_nham/README.md, "御定六壬直指"]}
+  - {han: "三車一覽命書詳論", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "sanche_yilan"]}
+  - {han: "三世相", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "sanshi_xiang"]}
+  - {han: "羅經解定", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "luojing_jieding"]}
+  - {han: "羅經頂門針", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/so-nguon/doi_chieu.yaml, "luojing_dingmenzhen"]}
+  - {han: "魯班全書", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/phong_thuy/README.md, "魯班全書"]}
+  - {han: "夢占類考", ngay_doc: 2026-12-30, tron: true, phan: "Đọc trọn (chép tay từ ảnh)", chung: [du-lieu/tri-thuc/tap_chiem/README.md, "夢占類考"]}

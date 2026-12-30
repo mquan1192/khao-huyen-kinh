@@ -8,7 +8,7 @@
 
 Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữa các sách; khi các sách lệch nhau nhiều thì suy luận kỹ nên dùng bản nào và ghi lý do. Mỗi sách chỉ tính một phiếu cho một cách, dù nhắc nhiều lần. Sách chép lại cả hai cách thì được ghi ở cả hai bên.
 
-## 61 điểm đối chiếu
+## 62 điểm đối chiếu
 
 | Mã | Môn | Bảng | Câu hỏi | KHK chọn | Suy luận | Mã nguồn |
 |---|---|---|---|---|---|---|
@@ -73,5 +73,6 @@ Chủ nhà dặn ngày 2026-11-26: lấy kết quả trùng nhiều nhất giữ
 | `ln_thuan_nghich` | Lục Nhâm | Chiều xếp mười hai thiên tướng | Khi nào xếp thuận, khi nào xếp nghịch? | A |  | rust/crates/khk-tam-thuc/src/luc_nham.rs (thien_tuong) |
 | `ln_nguyet_tuong` | Lục Nhâm | Ngày đổi nguyệt tướng | Nguyệt tướng đổi lúc nào? | A |  | rust/crates/khk-tam-thuc/src/luc_nham.rs (nguyet_tuong) |
 | `ln_ngay_dem` | Lục Nhâm | Ranh ngày và đêm khi chọn quý nhân | Giờ nào dùng quý nhân ngày, giờ nào dùng quý nhân đêm? | A |  | rust/crates/khk-tam-thuc/src/luc_nham.rs (mat_troi) |
+| `pt_kim` | Phong thủy | Vòng 24 sơn dùng để định hướng (正針, 縫針, 中針) | La bàn có ba vòng 24 sơn lệch nhau nửa sơn; định tọa hướng lấy vòng nào làm chủ? | A |  | du-lieu/tu-dien/tu_dien.yaml (正針); du-lieu/tri-thuc/phong_thuy/nguon.yaml |
 
 Câu trích và lý do từng điểm: `docs/DOI_CHIEU_SACH.md`.

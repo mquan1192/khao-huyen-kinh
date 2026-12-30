@@ -51,3 +51,4 @@
 | Quyết định từ 01/12 đến 19/12/2026 | [`topics/quyet-dinh-2026-12-01-den-19.md`](topics/quyet-dinh-2026-12-01-den-19.md) | viết tay |
 | Quyết định từ 20/12 đến 23/12/2026 | [`topics/quyet-dinh-2026-12-20-den-23.md`](topics/quyet-dinh-2026-12-20-den-23.md) | viết tay |
 | Chín bộ sách ảnh đọc ngày 22/12/2026 | [`topics/sach-anh-2026-12-22.md`](topics/sach-anh-2026-12-22.md) | viết tay |
+| Bảy bộ sách ảnh đọc ngày 30/12/2026 | [`topics/sach-anh-2026-12-30.md`](topics/sach-anh-2026-12-30.md) | viết tay |

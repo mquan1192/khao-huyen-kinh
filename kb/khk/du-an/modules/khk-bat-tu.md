@@ -36,6 +36,8 @@ Lập và giải thích lá số Bát Tự (Tứ Trụ, Tử Bình) theo Khảo 
 | Ngũ Hành Tinh Kỷ | 五行精紀 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Tam Mệnh Chỉ Mê Phú | 三命指迷賦 | PUBLIC_TRANSCRIPTION_LOCATED |
 | Ngũ Hành Đại Nghĩa | 五行大義 | PUBLIC_TRANSCRIPTION_LOCATED |
+| Tam Xa Nhất Lãm Mệnh Thư Tường Luận | 三車一覽命書詳論 | PUBLIC_FACSIMILE_LOCATED |
+| Tam Thế Tướng | 三世相 | PUBLIC_FACSIMILE_LOCATED |
 
 Chi tiết: `du-lieu/so-nguon/works.yaml`.
 

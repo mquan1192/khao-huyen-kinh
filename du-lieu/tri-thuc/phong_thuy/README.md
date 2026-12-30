@@ -53,6 +53,7 @@ echo '{"action":"thuoc_lo_ban","cm":87,"thuoc_tho_cm":29.8}' | khk phong-thuy --
   - Áp bạch: tấc thứ 1, 6, 8 trong mỗi thước thợ là sao Bạch, tốt (slqj, lbk).
   - Ba sách không ghi thước thợ dài bao nhiêu cm. Công cụ nhận số tấc thước thợ, hoặc cm kèm độ dài thước thợ người dùng nhập; không tự chọn số cm.
   - Trên web: nút "Thước cửa" ở bước 3 trang Phong thủy (API `action: thuoc_lo_ban`; không kèm số đo thì trả bảng tám cung). Hai đơn vị là cụm nút cm / Tấc thước thợ; chọn cm thì phải nhập độ dài một thước thợ, trang không điền sẵn.
+  - *Lỗ Ban Toàn Thư* (魯班全書, bản in chữ giản thể thời nay, đọc trọn trên ảnh ngày 30/12/2026): phần thước cửa ở tờ 129 đến 135 cũng ghi 1 thước 4 tấc 4 phân, nhưng nhiều lỗi in và ghi tám cung là 財病離義官却吉本. Không dùng làm chứng.
   - Các thước đang bán ở Việt Nam (52,2 cm, 42,9 cm, 38,8 cm) không có trong ba sách: ghi nhãn "Tục lệ, chưa có sách". Thước 38,8 cm (mười chữ Đinh, Hại, Vượng…) chưa tìm được sách cổ nào.
 - **Phi tinh là một phái**: nguyên long, âm dương, sao thế theo riêng *Thẩm Thị Huyền Không Học*. Âm dương 24 sơn khớp *Thiên Ngọc Kinh* ở 10/24 sơn; các phái khác chia khác, KHK không trộn. Ngưỡng 3° dùng sao thế lấy từ lời Thân Thính Thiền chép ở quyển 5.
 - **Thành môn chính ở bốn hướng góc**: sách chỉ nêu ví dụ cho bốn hướng chính; bốn hướng góc KHK xét theo cùng phép hợp số Hà Đồ và ghi là suy luận.

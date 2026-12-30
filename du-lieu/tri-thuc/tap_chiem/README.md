@@ -14,6 +14,7 @@ Thư mục này là dữ liệu cho phần tra cứu dân gian, trang KHK hiện
 - Mỗi điềm chỉ có một sách làm chứng. Dữ liệu này chưa qua đối chiếu nhiều sách như các bảng trong `du-lieu/so-nguon/doi_chieu.yaml`.
 - Trong 周公解夢 có những điềm trái nhau, vì sách gom nhiều lời truyền. Trang nên hiện đủ các điềm khớp, không chọn hộ người xem.
 - Bản chép 玉匣記 có nhiều chữ sai. Câu Hán giữ nguyên, chỗ phải đoán nghĩa ghi ở `nghi`.
+- 夢占類考 (Mộng Chiêm Loại Khảo, năm 1585, đọc trọn trên ảnh ngày 30/12/2026) là tập truyện mộng trong sử xếp theo loại, không có bảng điềm nào để đối chiếu, nên không thêm hay sửa điềm trong `giai_mong.yaml`.
 - 玉匣記 không nói cách tính tháng nhuận cho Tiểu Lục Nhâm.
 - `nen_an` là các điềm nên ẩn trên trang: nói tới tự làm hại mình mà sách khen, hoặc nói thẳng chuyện phòng the.
 
