@@ -315,7 +315,7 @@ mod tests {
         }
         // Khóa gõ sai sẽ không gắn được vào điềm nào.
         assert_eq!((sai, nguoc), (so("chep_sai"), so("noi_nguoc")));
-        assert_eq!((sai, nguoc), (26, 9));
+        assert_eq!((sai, nguoc), (39, 17));
         // Chữ 剔 chỉ có ở câu đã sửa (bản chép ghi 刷).
         assert!(tim("剔牙").iter().any(|d| d.vi.starts_with("Xỉa răng")));
     }
