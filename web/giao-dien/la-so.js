@@ -5,6 +5,7 @@
    3. Lá số: chạm một ô thì ô ấy, ô đối diện và hai ô tam hợp sáng lên, sky.js nối chúng như chòm sao (qm:cung);
       chế độ Gọn, Đủ sao, Đọc từng ô nhớ ở khóa "khk-laso-full".
    4. Chỉ từng bước trên lá số (template[data-tour]), thẻ hướng dẫn mở sẵn ở lần đầu, tải file Markdown.
+   5. Sổ của tôi (khi máy chủ bật đăng nhập): lấy lá số từ sổ (/la-so?so=<mã>), lưu lá số đang xem.
    Không có vòng lặp chạy mãi. */
 "use strict";
 (() => {
@@ -12,6 +13,8 @@
   const KHOA = "khk.laso", KHOA_CHE_DO = "khk-laso-full";
   const trang = $(".la-so");
   if (!trang) return;
+
+  let moLuu = false;
 
   // ---- 1. biểu mẫu ----
   const form = $(".ls-form", trang);
@@ -27,6 +30,7 @@
     o("leap").checked = !!cu.leap;
     o("kg").checked = !!cu.kg;
     const ty = $(".o-ty", form), late = o("late");
+    if (cu.late) late.value = cu.late;
     const oGio = $$(".o-gio input", form);
     const dongBo = () => {
       // Không rõ giờ: khóa ô giờ để trình duyệt không đòi và không gửi.
@@ -36,12 +40,60 @@
       late.required = on;
     };
     form.addEventListener("input", dongBo);
-    dongBo();
+    // Báo cho ô ngày, ô giờ (ngay.js) soát lại giá trị vừa điền, nếu không trình duyệt chặn gửi.
+    const bao = () => { for (const k of ["d", "t"]) o(k).dispatchEvent(new Event("input", { bubbles: true })); };
+    bao();
     form.addEventListener("submit", () => {
       const cal = form.querySelector('[name="cal"]:checked'), g = form.querySelector('[name="g"]:checked');
       store.set(KHOA, JSON.stringify({ cal: cal ? cal.value : "solar", d: Number(o("d").value), m: Number(o("m").value),
-        y: Number(o("y").value), leap: o("leap").checked, t: o("t").value, kg: o("kg").checked, g: g ? g.value : "nam" }));
+        y: Number(o("y").value), leap: o("leap").checked, t: o("t").value, late: late.value, kg: o("kg").checked, g: g ? g.value : "nam" }));
     });
+
+    // Lá số trong sổ của tài khoản: điền đủ các ô rồi gửi như người dùng bấm Xem.
+    const dien = (n) => {
+      store.set("qm-tk", "1");
+      chon("cal", n.cal);
+      chon("g", n.g);
+      for (const k of ["d", "m", "y", "t", "late"]) o(k).value = n[k] || "";
+      o("utc").value = n.utc || "7";
+      o("leap").checked = !!n.leap;
+      o("kg").checked = !!n.kg;
+      bao();
+      form.requestSubmit();
+    };
+    const q = new URLSearchParams(location.search), so = q.get("so");
+    if (so || q.has("luu")) history.replaceState(history.state, "", location.pathname);
+    if (window.qid) window.qid.then(async (m) => {
+      if (!m.signed_in) return;
+      // Vừa đăng nhập từ nút "Đăng nhập để lưu": mở lại lá số đang xem với ô đặt tên.
+      if (q.has("luu") && cu.y) { moLuu = true; form.requestSubmit(); }
+      const r = await window.QM.so();
+      if (!r.ok || !r.so.la_so.length) return;
+      const ds = r.so.la_so, hop = el("label", "o"), chonSo = el("select");
+      chonSo.append(new Option("(chọn)", ""), ...ds.map((l) => new Option(l.ten, l.id)));
+      hop.append(el("span", "", "Lấy từ sổ"), chonSo);
+      form.prepend(hop);
+      const mo = (id) => { const l = ds.find((x) => String(x.id) === id); if (l) dien(l.nhap); };
+      chonSo.addEventListener("change", () => mo(chonSo.value));
+      if (so) { chonSo.value = so; mo(so); }
+    });
+  }
+
+  // ---- lưu lá số đang xem vào sổ ----
+  function luuSo(hop) {
+    const nut = $("[data-luu]", hop), f = $("form", hop), msg = $(".ls-luu-msg", hop);
+    const mo = () => { f.hidden = false; nut.hidden = true; f.elements.ten.focus({ preventScroll: true }); };
+    nut.addEventListener("click", mo);
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (f.classList.contains("dang-gui")) return;
+      f.classList.add("dang-gui");
+      const r = await window.QM.so({ viec: "luu", ten: f.elements.ten.value, nhap: JSON.parse(hop.dataset.so) });
+      f.classList.remove("dang-gui");
+      msg.textContent = r.ok ? "Đã lưu vào sổ." : r.loi;
+      if (r.ok) { store.set("qm-tk", "1"); f.hidden = true; }
+    });
+    if (moLuu) { moLuu = false; mo(); }
   }
 
   // ---- thẻ hướng dẫn: mở sẵn ở lần đầu vào (trừ điện thoại hẹp), các lần sau gập cho gọn ----
@@ -260,6 +312,8 @@
     });
     const x = $(".xuat-md", kq);
     if (x) xuat(x);
+    const luu = $(".ls-luu[data-so]", kq);
+    if (luu) luuSo(luu);
     huongDan(kq);
     const h = $("#h-kq", kq);
     if (h) { h.focus({ preventScroll: true }); trang.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" }); }

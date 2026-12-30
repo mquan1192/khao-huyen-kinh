@@ -22,7 +22,7 @@ use axum::body::{Body, Bytes};
 use axum::response::Response;
 use khk_giao_dien::phan as doan;
 use khk_giao_dien::trang_chu::{self, TrangChu};
-use khk_giao_dien::{BoiCanh, DangNhap, Man, khung, man_cho};
+use khk_giao_dien::{BoiCanh, DangNhap, Man, khung, man_cho, so_cua_toi};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_ngon_ngu::Ngu;
 use serde_json::Value;
@@ -378,6 +378,11 @@ impl YeuCau<'_> {
             if let Some(p) = duong_dan.strip_prefix("/phan/").and_then(tim_phan) {
                 return Ok(self.chuyen(303, p.man.duong_dan()));
             }
+            if self.cfg().dang_nhap.is_some()
+                && duong_dan.strip_prefix('/') == Some(so_cua_toi::DUONG_DAN)
+            {
+                return Ok(self.gui_trang(200, so_cua_toi::trang(&self.boi_canh())));
+            }
             // Trang của giao diện cũ (`/index.html`, thẻ nhúng `/hom-nay.html`) → Trang chủ. `web/static` còn
             // favicon và `/assets/*` (font, logo cho dashboard qhome.cloud, có CORS).
             if matches!(duong_dan, "/index.html" | "/hom-nay.html") {
@@ -597,10 +602,13 @@ impl YeuCau<'_> {
         }
         let goc = self.cfg().base_path.clone();
         let dia_chi = self.cfg().dia_chi_trang.clone();
+        let dang_nhap = self.kieu_dang_nhap();
         let tinh = phan.tinh;
         let doan = self
             .tinh_gioi_han(move || {
-                let bc = BoiCanh::new(&goc, &BangTaiSan).voi_dia_chi(dia_chi.as_deref());
+                let bc = BoiCanh::new(&goc, &BangTaiSan)
+                    .voi_dia_chi(dia_chi.as_deref())
+                    .voi_dang_nhap(dang_nhap);
                 tinh(&bieu_mau, &bc, hom_nay)
             })
             .await?;

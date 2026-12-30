@@ -49,6 +49,7 @@ Mặc định chỉ nghe ở `127.0.0.1` (chỉ máy này). Máy chủ không gh
 | `KHK_HOM_NAY_FILE` | (trống) | File JSON tính sẵn của `/api/hom-nay`. Đúng canh giờ thì đọc file, sai hoặc hỏng thì tự tính. |
 | `KHK_SITE_URL` | (trống) | Địa chỉ công khai của trang, dùng cho header `Link: …; rel="canonical"`, `robots.txt`, `sitemap.xml` và thẻ chia sẻ liên kết. Có địa chỉ và không đặt `KHK_TOKEN` thì công cụ tìm kiếm được đưa trang vào kết quả. Không đặt thì lấy `QHOME_URL_KHK`. |
 | `QID_CLIENT_ID`, `QID_CLIENT_SECRET`, `QID_REDIRECT_URL` | (trống) | Đăng nhập chung của QHome. Không có `QID_CLIENT_ID` thì trang không có đăng nhập. Có mà thiếu hai biến kia, hoặc `KHK_BASE_PATH` khác trống, thì máy chủ dừng lúc khởi động. Tùy chọn: `QID_IDP_HINT`, `QID_ISSUER`. |
+| `KHK_STATE_DIR` | `STATE_DIRECTORY` của systemd | Thư mục lưu Sổ của tôi và bảy bản sao hằng ngày. Bắt buộc khi có đăng nhập. |
 | `KHK_LOGIN_BUTTON` | (trống) | `1`: khách thấy nút Đăng nhập. Để trống thì chỉ người đã đăng nhập thấy nút tài khoản; vào bằng `/auth/login`. |
 | `KHK_STATIC_DIR` | (trống) | Chỉ khi phát triển: đọc `web/static` từ thư mục này thay cho bản nhúng. |
 

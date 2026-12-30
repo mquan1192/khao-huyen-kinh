@@ -7,7 +7,7 @@
 
 use serde_json::{Value, json};
 
-use super::{NhapNgay, bat_tu, co, dau_kq, ds, loi_tinh, pane, s};
+use super::{LuuSo, NhapNgay, bat_tu, co, dau_kq, ds, loi_tinh, luu, pane, s};
 use crate::html::Html;
 use crate::khung::BoiCanh;
 
@@ -145,12 +145,21 @@ fn can_gio(h: &mut Html, tieu_de: &str, vi_sao: &str) {
 }
 
 /// Đoạn kết quả của `POST /phan/la-so` khi không rõ giờ sinh. `dong_am` là ngày âm lịch; `mau` là kết quả
-/// `/api/bat-tu` ở từng canh trong ngày, giờ tăng dần, hoặc một kết quả `ok: false`.
-pub fn ket_qua(_: &BoiCanh<'_>, nhap: &NhapNgay, dong_am: &str, mau: &[Value]) -> String {
+/// `/api/bat-tu` ở từng canh trong ngày, giờ tăng dần, hoặc một kết quả `ok: false`; `luu_so`
+/// như ở [`super::ket_qua`].
+pub fn ket_qua(
+    bc: &BoiCanh<'_>,
+    nhap: &NhapNgay,
+    dong_am: &str,
+    mau: &[Value],
+    luu_so: LuuSo,
+) -> String {
     let mut h = Html::new();
     let [ngay, gioi] = nhap.tom_tat();
     h.the("div", &[("class", "ls-kq")], |h| {
-        dau_kq(h, &format!("{gioi} · {ngay} · không rõ giờ"), dong_am, "bt");
+        dau_kq(h, &format!("{gioi} · {ngay} · không rõ giờ"), dong_am, "bt", |h| {
+            luu::phan(h, bc, luu_so, nhap.luu());
+        });
         pane(h, "tv", |h| {
             can_gio(
                 h,

@@ -238,6 +238,33 @@ impl Nhap {
         ]
     }
 
+    /// (năm, tháng, ngày) như người nhập, theo loại lịch đã chọn.
+    pub fn ngay_sinh(&self) -> (i32, u32, u32) {
+        (self.nam, self.thang, self.ngay)
+    }
+
+    /// Các ô của biểu mẫu, dạng chữ, để lưu và mở lại; không có năm xem.
+    pub fn luu(&self) -> Map<String, Value> {
+        let mut o = Map::new();
+        let mut dat = |k: &str, v: &str| {
+            o.insert(k.to_owned(), json!(v));
+        };
+        dat("cal", if self.am_lich { "lunar" } else { "solar" });
+        dat("d", &self.ngay.to_string());
+        dat("m", &self.thang.to_string());
+        dat("y", &self.nam.to_string());
+        if self.nhuan {
+            dat("leap", "1");
+        }
+        dat("t", &self.gio);
+        dat("g", self.gioi());
+        if let Some(t) = self.ty_muon {
+            dat("late", t.ma());
+        }
+        dat("utc", &self.mui_gio_json().to_string());
+        o
+    }
+
     /// Các ô ẩn mang lại đúng dữ liệu này (biểu mẫu của Sổ vận mệnh).
     pub fn o_an(&self, h: &mut Html) {
         let mut o = |ten: &'static str, gt: &str| {
@@ -308,6 +335,14 @@ impl NhapNgay {
         gio.clone_into(&mut n.gio);
         n.ty_muon = gio.starts_with("23").then_some(TyMuon::NgayCu);
         n.bat_tu(ngay_duong)
+    }
+
+    /// Như [`Nhap::luu`], với `kg` thay cho giờ sinh.
+    pub fn luu(&self) -> Map<String, Value> {
+        let mut o = self.0.luu();
+        o.remove("t");
+        o.insert("kg".to_owned(), json!("1"));
+        o
     }
 
     /// Ngày sinh và giới tính để in.

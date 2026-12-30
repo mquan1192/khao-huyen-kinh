@@ -14,6 +14,7 @@ mod bat_tu;
 mod giai;
 mod huong_dan;
 mod khong_gio;
+mod luu;
 mod nhap;
 mod so_md;
 mod tu_vi;
@@ -21,6 +22,7 @@ mod tu_vi;
 use serde_json::Value;
 
 pub use khong_gio::ket_qua as ket_qua_khong_gio;
+pub use luu::LuuSo;
 pub use nhap::{NAM_MAX, NAM_MIN, Nhap, NhapNgay, TyMuon};
 
 use crate::dung_chung::bo_ma_may;
@@ -464,7 +466,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, nam_nay: i32, ket_qua: Option<&s
 const THE: [(&str, &str); 3] = [("tv", "Tử Vi"), ("bt", "Bát Tự"), ("so", "Sổ")];
 
 /// Đầu kết quả: dòng người xem, nút Sửa, hàng thẻ (`mo` là thẻ mở sẵn).
-fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str) {
+fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str, luu: impl FnOnce(&mut Html)) {
     h.the("div", &[("class", "ls-dau")], |h| {
         h.the("div", &[("class", "tieu")], |h| {
             h.the_chu(
@@ -480,6 +482,7 @@ fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str) {
             "Sửa",
         );
     });
+    luu(h);
     h.the(
         "div",
         &[
@@ -509,8 +512,9 @@ fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str) {
 }
 
 /// Đoạn kết quả của `POST /phan/la-so`: dòng người xem, ba thẻ (Tử Vi, Bát Tự, Sổ), thanh xuất
-/// Markdown. `tv` là kết quả `/api/tu-vi` (đã `ok`), `bt` là kết quả `/api/bat-tu` (có thể `ok: false`).
-pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value) -> String {
+/// Markdown. `tv` là kết quả `/api/tu-vi` (đã `ok`), `bt` là kết quả `/api/bat-tu` (có thể `ok: false`);
+/// `luu_so`: người này đủ tuổi để lưu lá số vào sổ hay chưa.
+pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value, luu_so: LuuSo) -> String {
     let mut h = Html::new();
     let [ngay, gio, gioi] = nhap.tom_tat();
     let cal = &tv["calendar"];
@@ -528,7 +532,15 @@ pub fn ket_qua(bc: &BoiCanh<'_>, nhap: &Nhap, tv: &Value, bt: &Value) -> String 
         s(cal, "hour_branch_vi")
     );
     h.the("div", &[("class", "ls-kq")], |h| {
-        dau_kq(h, &format!("{gioi} · {ngay} · {gio}"), &dong_am, "tv");
+        dau_kq(
+            h,
+            &format!("{gioi} · {ngay} · {gio}"),
+            &dong_am,
+            "tv",
+            |h| {
+                luu::phan(h, bc, luu_so, nhap.luu());
+            },
+        );
         pane(&mut *h, "tv", |h| tu_vi::pane(h, tv));
         pane(&mut *h, "bt", |h| {
             if co(bt, "ok") {
@@ -731,7 +743,13 @@ mod tests {
             "warnings": [format!("A_B: {x}")]});
         let bt = json!({"ok": false, "error": {"code": "X", "message": x}});
         let bang = [("css/nen.css", "nen.0.css")];
-        let html = super::ket_qua(&crate::BoiCanh::new("/", &bang), &nhap, &tv, &bt);
+        let html = super::ket_qua(
+            &crate::BoiCanh::new("/", &bang),
+            &nhap,
+            &tv,
+            &bt,
+            super::LuuSo::Duoc,
+        );
         assert!(!html.contains("<img"), "chữ lạ lọt ra HTML");
         assert!(html.contains("&lt;img src=x onerror=1&gt;"));
         assert!(!html.contains("onerror=1>") && !html.contains("onerror=1&gt;\"'"));
