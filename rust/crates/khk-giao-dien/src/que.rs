@@ -143,7 +143,11 @@ fn ban_chu(h: &mut Html, ban_chu: &str, mo: bool) {
     };
     h.the("details", tt, |h| {
         h.the_chu("summary", &[], "Bản chữ đầy đủ");
-        h.the_chu("pre", &[], &crate::dung_chung::bo_ma_may(ban_chu));
+        h.the_chu(
+            "pre",
+            &[("tabindex", "0")],
+            &crate::dung_chung::bo_ma_may(ban_chu),
+        );
     });
 }
 
@@ -402,7 +406,7 @@ fn dau_hieu(h: &mut Html, ds: &[Value]) {
         return;
     }
     h.the("section", &[("class", "wg lh-sau")], |h| {
-        h.the_chu("h3", &[], "Dấu hiệu trong quẻ");
+        h.the_chu("h2", &[], "Dấu hiệu trong quẻ");
         h.the("ul", &[], |h| {
             for l in ds {
                 h.the("li", &[], |h| {
@@ -435,7 +439,7 @@ fn ung_ky(h: &mut Html, u: &Value) {
     }
     let l = &u["luat"];
     h.the("section", &[("class", "wg lh-sau")], |h| {
-        h.the("h3", &[], |h| {
+        h.the("h2", &[], |h| {
             h.chu(s(l, "ten"));
             h.chu(" ");
             han(h, s(l, "han"));
@@ -470,7 +474,7 @@ fn ung_ky(h: &mut Html, u: &Value) {
 /// Lời đoán và kết quả của một quẻ chép từ sách.
 fn quai_sach(h: &mut Html, m: &Value) {
     h.the("section", &[("class", "wg lh-sau lh-mau")], |h| {
-        h.the_chu("h3", &[], "Sách đọc quẻ này");
+        h.the_chu("h2", &[], "Sách đọc quẻ này");
         h.the_chu("p", &[], s(m, "y"));
         h.the("p", &[], |h| {
             h.the_chu("b", &[], "Kết quả sách ghi: ");

@@ -116,10 +116,10 @@ Kiểm bằng `node rust/tools/kiem_theme.js --khk-web rust/target/debug/khk-web
 - Icon là icon nét dễ hiểu (sprite SVG như D2: lá số 12 ô, lịch có ngôi sao, tờ lịch, đồng xu, nén nhang, la bàn, sách, lưới, chữ i). Không dùng chữ Hán làm icon. Chữ Hán của mục (命, 擇, 曆, 卦, 祝, 羅) chỉ hiện ở góc ô khi rê chuột, đưa tiêu điểm hoặc giữ tay.
 - Kính: tối đa 3 lớp kính trên một màn (thanh điều hướng và tấm chính của màn, như `lg.js`). Ô dữ liệu là lớp màu trong, không làm mờ nền. Khúc xạ ở mép chỉ bật trên Chromium; trình duyệt khác giữ kính mờ.
 - Trời sao (`sky.js`): canvas cố định dưới cực quang, có Bắc Đẩu và Nam Đẩu, đứng yên. Bấm chuột hoặc chạm không sinh vòng sáng, không làm sao và chòm sao sáng lên (anh Quân bỏ hiệu ứng này ngày 22/12/2026).
-- Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026; ngày 23/12/2026 đổi thành chỉ ở Trang chủ, sát hai mép, mờ hơn): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột nằm trong lề trang, đậm 32%; dưới 1024 px chỉ ló một cột ở mép phải, đậm 20%. Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
+- Kinh luân (`kinh-luan.js`, anh Quân chọn ngày 22/12/2026; ngày 23/12/2026 đổi thành chỉ ở Trang chủ, sát hai mép, mờ hơn): hai canvas cố định ở hai mép, sau nội dung, vẽ trống nét vàng mờ có câu oṃ ma ṇi pa dme hūṃ chữ Tất Đàn. Từ 1024 px có hai cột ở hai mép, mỗi cột khuất một phần ba, đậm 20%; dưới 1024 px chỉ ló một cột ở mép phải, đậm 14% (biến `--kl-mo`). Quay chậm 96 đến 124 giây một vòng, 20 hình mỗi giây, dừng khi trang ẩn, đứng yên khi giảm chuyển động, ẩn khi tương phản cao, `forced-colors` và khi in. Đây là ngoại lệ thứ hai của quy tắc không lặp vô hạn. Anh đã bỏ bản trống đồng tả thực vì trông ghê rợn: giữ nét mảnh, mờ.
 - Thanh menu trên (từ 1024 px) dính ở đầu trang khi cuộn; nền che chỉ hiện dần khi bắt đầu cuộn. Phần nào dính theo trang (tấm kết quả, ô tìm Từ điển) đặt `top` theo biến `--neo` ở `nen.css` để không chui dưới thanh; đổi chiều cao thanh thì đổi `--neo`.
 - Không có vùng sáng theo con trỏ (anh Quân bỏ ngày 22/12/2026).
-- Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng giữ kính trong. `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
+- Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng có nền đục 90% (mục 2). `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
 - Lá số Tử Vi: chạm cung thì tam phương tứ chính nối như chòm sao (`.ls-lines`).
 - Giao diện Sáng, Tối, Tự động là ba nút riêng; cỡ chữ Nhỏ, Vừa, Lớn là ba nút riêng (gu anh ngày 27/11/2026). `boot.js` đặt giao diện trước khi vẽ để không nháy màu. Tự động theo giờ mặt trời mọc và lặn ở TP.HCM như bản cũ và qhome.cloud, không theo cài đặt của máy; trang đang mở tự đổi đúng lúc.
@@ -333,3 +333,28 @@ Sổ của tôi (`/so-cua-toi`):
 - Hợp tuổi có ô "Lấy từ sổ" cho từng người khi sổ có lá số; máy chủ không lưu kết quả Hợp tuổi.
 - `localStorage` khóa `qm-tk` liệt kê các khóa đang giữ dữ liệu lấy từ tài khoản (`khk.laso`, `khk.hoptuoi`, `khk.nhacngay`); đăng xuất hoặc hết phiên thì `core.js` xóa các khóa ấy. Lá số nhớ từ lúc chưa đăng nhập thì trang Sổ của tôi hỏi trước, không tự đưa lên.
 - Test dùng người thử qua header `X-KHK-Test-User`, chỉ có ở bản build với `test-hooks` và khi bật đồng hồ thử.
+
+## 24. Quy ước sau đợt audit Q Kit 4.2 (30/12/2026)
+
+Các biến và kiểu dùng chung nằm ở `css/nen.css`. Trang mới dùng lại, không đặt giá trị riêng.
+
+| Phần | Quy ước |
+|---|---|
+| Cỡ chữ | Tám bậc `--chu-1` đến `--chu-8`. Bậc nhỏ nhất không dưới 11 px và chỉ dùng cho nhãn phụ; chữ cần đọc từ 12 px trở lên |
+| Bo góc | `--r1` 8 px, `--r2` 14 px, `--r3` 20 px, `--r` 24 px cho thẻ, 999 px cho nút |
+| Màu | Màu của tứ hóa, sao lưu, nắng gió, tia sáng là biến ở `:root`, đủ bộ sáng và tối |
+| Nút đang chọn | Nền sáng nổi: chuyển mục, chuyển cách xem. Nền đậm: lựa chọn trong biểu mẫu. Tím đặc: mục đang mở ở menu |
+| Núm trượt | `core.js` đo nút đang chọn và đặt `data-num`, `--nx`; nhóm một hàng có núm trượt, nhóm xuống nhiều hàng đổi màu tại chỗ |
+| Dòng bấm để mở | Mọi `<summary>` có mũi tên chung, xoay khi mở. Trang không tự vẽ mũi tên riêng |
+| Rê chuột | Đặt trong `@media (hover:hover)` để điện thoại không giữ màu sau khi chạm |
+| Chuyển động | Kết quả hiện dần khoảng 0,25 giây, bảng nổi đóng nhanh hơn mở; chép xong nút hiện dấu tích. Giảm chuyển động thì đổi ngay |
+| Ẩn khi có JavaScript | `boot.js` đặt `data-js` trên `<html>` trước khi vẽ. CSS dùng `[data-js]`; script của trang không đặt lại, nếu không trang bị nhảy lúc mở |
+| Ô nhập thiếu | Lỗi hiện dưới ô (`.dp-loi`), không dùng bong bóng của trình duyệt |
+| Tốt, xấu | Kèm hình: tròn là tốt, vuông là trung bình, thoi là xấu |
+
+Lá số Tử Vi:
+
+- Chế độ Gọn trên điện thoại ẩn sao phụ không có tứ hóa, để chữ còn lại to hơn. Đủ sao và Đọc từng ô vẫn hiện hết.
+- Lần xem đầu, hai thẻ hướng dẫn mở sẵn nhưng nằm dưới lá số.
+
+Chưa thử: điện thoại thật, Safari, Firefox.

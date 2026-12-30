@@ -327,7 +327,7 @@ fn buoc_doc(r: &Value) -> Vec<Buoc> {
 fn hop_xung(h: &mut Html, r: &Value) {
     let p = &r["pillars"];
     if r["relations"].is_array() {
-        h.the("h3", &[("class", "divider")], |h| {
+        h.the("h2", &[("class", "divider")], |h| {
             giai::chu(h, "Hợp xung", "Hợp xung");
         });
         let qh = ds(r, "relations");
@@ -348,7 +348,7 @@ fn hop_xung(h: &mut Html, r: &Value) {
                 }
             });
         }
-        h.the("h3", &[("class", "divider")], |h| {
+        h.the("h2", &[("class", "divider")], |h| {
             giai::chu(h, "Thần sát", "Thần sát");
         });
         let mut sat: Vec<Sat<'_>> = Vec::new();
@@ -448,7 +448,7 @@ fn hop_xung(h: &mut Html, r: &Value) {
 fn dai_van(h: &mut Html, r: &Value) {
     let dy = &r["dayun"];
     let ln = &r["liunian"];
-    h.the("h3", &[("class", "divider")], |h| {
+    h.the("h2", &[("class", "divider")], |h| {
         giai::chu(h, "Đại vận", "Đại vận");
     });
     if !dy.is_object() {

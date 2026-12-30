@@ -858,7 +858,6 @@ fn o_ngay(h: &mut Html, d: &Value, iso: &str, n: i64, thang: i64, hom_nay: bool)
             ("href", &href),
             ("class", &lop),
             ("data-d", iso),
-            ("aria-label", &nhan),
             ("title", &nhan),
         ],
         |h| {

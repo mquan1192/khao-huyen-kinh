@@ -43,6 +43,7 @@
   if (t !== "light" && t !== "dark") t = "auto";
   if (f !== "s" && f !== "l") f = "m";
   r.dataset.theme = t;
+  r.dataset.js = "1"; // CSS hiện phần cần JavaScript (.can-js) ngay từ lần vẽ đầu, để nội dung không tụt xuống
 
   // Màu thật sự dùng cho một lựa chọn; core.js dùng chung. Chỉ theo lựa chọn và giờ mặt trời: không dò trình duyệt
   // hay tiện ích có ép tối không (docs/rust/GIAO_DIEN.md § 3.5).

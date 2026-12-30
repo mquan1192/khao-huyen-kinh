@@ -274,11 +274,6 @@ fn buoc(h: &mut Html, so: usize, ten: &str, dan: &str, than: impl FnOnce(&mut Ht
                     let sid = format!("pt-o-t{so}");
                     h.the("span", &[("id", &sid), ("class", "pt-tom pt-slot")], |_| {});
                 });
-                h.the(
-                    "span",
-                    &[("class", "pt-chev"), ("aria-hidden", "true")],
-                    |_| {},
-                );
             });
             h.the("div", &[("class", "pt-b-in")], |h| {
                 goi_y_quet(h, dan);

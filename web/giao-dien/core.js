@@ -243,6 +243,42 @@
     if (b) $$("button", g).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   }));
 
+  // ---- Núm trượt của nhóm nút chọn một (nen.css): đo mục đang chọn, đặt vị trí cho nền trượt tới ----
+  const NHOM = ".sub,.ls-che-do,.chon,.hn-chon,.km-chon,.kh-chon";
+  const DANG = ":scope > :is([aria-pressed=true],[aria-selected=true],[aria-current],label:has(input:checked))";
+  function num(g) {
+    const m = $(DANG, g);
+    if (!m || !m.offsetWidth) { if (!m) delete g.dataset.num; return; }
+    const v = `${m.offsetLeft},${m.offsetTop},${m.offsetWidth},${m.offsetHeight}`;
+    if (g.numV === v && g.dataset.num) return;
+    const dau = !g.dataset.num;
+    if (dau) { g.dataset.num = "0"; } else g.dataset.num = "1";
+    g.numV = v;
+    for (const [k, x] of [["--nx", m.offsetLeft], ["--ny", m.offsetTop], ["--nw", m.offsetWidth], ["--nh", m.offsetHeight]]) g.style.setProperty(k, x + "px");
+  }
+  const coNum = new WeakSet();
+  const doiCo = window.ResizeObserver ? new ResizeObserver((ds) => ds.forEach((d) => { delete d.target.dataset.num; num(d.target); })) : null;
+  const doiNut = new MutationObserver((ds) => new Set(ds.map((d) => d.target.parentElement && d.target.parentElement.closest(NHOM))).forEach((g) => { if (g) num(g); }));
+  function ganNum() {
+    if (!doiCo || !CSS.supports("selector(:has(a))")) return;
+    for (const g of $$(NHOM)) {
+      if (coNum.has(g) || g.closest(".kh-ds")) continue; // phiếu xem nhà: mỗi mức một màu, giữ nền riêng
+      coNum.add(g);
+      doiCo.observe(g);
+      doiNut.observe(g, { subtree: true, attributes: true, attributeFilter: ["aria-pressed", "aria-selected", "aria-current"] });
+    }
+  }
+  ganNum();
+  addEventListener("load", ganNum);
+  document.addEventListener("qm:phan", () => requestAnimationFrame(ganNum));
+  // Ô radio đổi cả khi trang tự điền lại số đã nhớ, nên đo lại sau mỗi lần đổi, sau khi tải và sau khi có kết quả.
+  const doLai = () => requestAnimationFrame(() => $$("[data-num]").forEach(num));
+  document.addEventListener("change", doLai);
+  addEventListener("load", doLai);
+  document.addEventListener("qm:phan", doLai);
+  // Dấu tích ngắn trên nút Chép khi chép xong.
+  QM.tich = (b) => { b.classList.add("da-chep"); setTimeout(() => b.classList.remove("da-chep"), 1600); };
+
   // ---- Biểu mẫu gửi đoạn: form[data-phan] POST tới /phan/<tên>, nhận đoạn HTML rồi chèn vào chỗ kết quả.
   //      Không có JS thì biểu mẫu POST thẳng và máy chủ trả cả trang. Dữ liệu nằm trong thân yêu cầu, không trong URL.
   //      Trình đọc màn hình đọc dòng trạng thái #qm-tt ("Đã có kết quả" hoặc lời báo lỗi), không đọc cả phần kết quả.
@@ -269,6 +305,9 @@
       // Đoạn do chính máy chủ dựng (khk-giao-dien thoát mọi chữ); CSP chặn mọi script nội tuyến.
       tpl.innerHTML = html;
       dest.replaceChildren(tpl.content);
+      // Lá số và lịch chọn ngày có hiệu ứng vào riêng; các kết quả khác mờ dần và trượt lên.
+      dest.classList.remove("kq-vao");
+      if (!$(".ls-kq,.cn-kq", dest)) { void dest.offsetWidth; dest.classList.add("kq-vao"); }
       const loi = res.ok ? null : $(".loi p", dest);
       baoTT(res.ok ? "Đã có kết quả." : (loi ? loi.textContent : "Chưa có kết quả."));
       emit("phan", { form, dest, status: res.status });
@@ -281,6 +320,7 @@
     }
   }
   QM.sendForm = sendForm;
+  document.addEventListener("animationend", (e) => { if (e.animationName === "kq-vao") e.target.classList.remove("kq-vao"); });
   document.addEventListener("submit", (e) => {
     const f = e.target;
     if (f.matches("form[data-ma]")) {

@@ -115,7 +115,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       say(`Đã tải ${r.filename}`);
     } else {
-      try { await navigator.clipboard.writeText(r.text); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
+      try { await navigator.clipboard.writeText(r.text); window.QM.tich(chep); say("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
       catch (x) { say("Máy không cho chép. Dùng nút Tải tệp."); }
     }
   });

@@ -13,7 +13,7 @@ Trang viết tay. Áp dụng cho mọi PR của repo.
 
 1. Sửa mã, dữ liệu, tài liệu như thường.
 2. Chạy trong `rust/`: `cargo run -q -p khk-cong-cu -- sinh`, rồi commit các tệp sinh và thư mục `kb/`.
-3. Có quyết định mới của chủ dự án hoặc điểm còn mở: thêm một dòng vào `kb/khk/du-an/notes.md`.
+3. Có quyết định mới của chủ dự án hoặc điểm còn mở: thêm một dòng vào `kb/khk/du-an/notes.md`. Điểm còn mở đã xong thì xóa khỏi danh sách ở đó. Trang dài quá 12 KB thì chuyển quyết định cũ sang `topics/quyet-dinh-<kỳ>.md`.
 4. Chạy các bước kiểm trong `README.md`. KB lệch với repo thì `cargo test` đỏ (test của `khk-cong-cu`).
 
 `main` có thay đổi mới trong lúc PR đang mở: gộp `main` vào nhánh; `kb/` xung đột thì lấy một bên bất kỳ rồi chạy lại bước 2.

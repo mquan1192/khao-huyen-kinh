@@ -201,7 +201,6 @@ fn o_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, hang: usize, cot: usize, chon:
     let la_chon = chon.is_some_and(|c| s(c, "branch") == chi);
     let doi = ban.map_or("", |b| b.0);
     let hop = ban.map_or_else(String::new, |b| b.1.join(","));
-    let nhan = format!("Ô {ten}, chạm để xem giải thích");
     h.the(
         "button",
         &[
@@ -212,7 +211,6 @@ fn o_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, hang: usize, cot: usize, chon:
             ("data-doi", doi),
             ("data-hop", &hop),
             ("aria-pressed", if la_chon { "true" } else { "false" }),
-            ("aria-label", &nhan),
         ],
         |h| {
             h.the("span", &[("class", "c-top")], |h| {
@@ -495,7 +493,7 @@ fn the_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, i: usize, thu_tu: &[&Value])
                 }
             });
             h.the("header", &[("class", "ct-h")], |h| {
-                h.the("h3", &[("class", "ct-ten")], |h| giai::chu(h, ten, ten));
+                h.the("h2", &[("class", "ct-ten")], |h| giai::chu(h, ten, ten));
                 h.the_chu("span", &[], s(p, "can_chi_vi"));
                 let mk = ctx.nhan(chi);
                 if !mk.is_empty() {
@@ -515,7 +513,7 @@ fn the_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, i: usize, thu_tu: &[&Value])
             if co(p, "triet") {
                 h.the_chu("p", &[("class", "pc-note")], giai::loi("Triệt"));
             }
-            h.the_chu("h4", &[], "Sao chính");
+            h.the_chu("h3", &[], "Sao chính");
             let chinh = ds(p, "main_stars");
             if chinh.is_empty() {
                 h.the_chu("p", &[("class", "pc-hint")], "Ô này không có sao chính.");
@@ -533,7 +531,7 @@ fn the_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, i: usize, thu_tu: &[&Value])
             }
             let phu = ds(p, "aux_stars");
             if !phu.is_empty() {
-                h.the_chu("h4", &[], "Sao phụ");
+                h.the_chu("h3", &[], "Sao phụ");
                 h.the("ul", &[("class", "pc-stars aux")], |h| {
                     for x in phu {
                         sao_trong_the(h, ctx, x, LoaiSao::Phu);
@@ -559,7 +557,7 @@ fn the_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, i: usize, thu_tu: &[&Value])
                     });
                 });
             }
-            h.the_chu("h4", &[], "Vận");
+            h.the_chu("h3", &[], "Vận");
             let dh = &p["dai_han"];
             if dh.is_object() {
                 h.the_chu(
@@ -595,7 +593,7 @@ fn the_cung(h: &mut Html, ctx: &Ctx<'_>, p: &Value, i: usize, thu_tu: &[&Value])
             let tp = &p["tam_phuong_tu_chinh"];
             let doi = s(tp, "doi_cung");
             if !doi.is_empty() {
-                h.the_chu("h4", &[], "Ô xem cùng");
+                h.the_chu("h3", &[], "Ô xem cùng");
                 h.the("p", &[], |h| {
                     h.chu("Sách xét ô này cùng ô đối diện và hai ô tam hợp (");
                     giai::chu(h, "Tam phương tứ chính", "tam phương tứ chính");

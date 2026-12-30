@@ -5,7 +5,6 @@
   const root = document.querySelector(".km");
   if (!root) return;
   const { $, $$, reduce } = window.QM;
-  root.dataset.js = "1";
   const the = $("#km-the"), hinh = $(".km-hinh", root), thanh = $("#km-tuoi"), so = $(".km-tuoi output", root);
   const GAN = 34; // chạm lệch tối đa (px) vẫn tính là chạm điểm
   const CA_MAT = "cung-tuong_mao"; // cung không có hình riêng: chạm chỗ trống trên mặt

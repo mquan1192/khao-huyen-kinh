@@ -57,6 +57,14 @@
       if (hien || !sai) { loi.hidden = !(hien && sai); loi.textContent = hien && sai ? sai[1] : ""; }
       return !sai;
     };
+    // Trình duyệt báo ô sai (lúc gửi, hoặc trang gọi reportValidity): hiện lời báo ngay dưới ô, không dùng bong bóng.
+    for (const i of o) i.addEventListener("invalid", (e) => {
+      e.preventDefault();
+      loi.textContent = i.validationMessage; loi.hidden = false;
+      i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", loi.id);
+      const f = i.form;
+      if (!f || f.querySelector(":is(input,select,textarea):invalid") === i) { i.focus(); i.scrollIntoView({ block: "nearest" }); }
+    });
     o.forEach((i, k) => {
       const toi = (j) => { if (o[j]) { o[j].focus(); o[j].select(); } };
       i.addEventListener("focus", () => i.select());

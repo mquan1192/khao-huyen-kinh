@@ -8,7 +8,6 @@
   const form = root && root.querySelector(".hn-form");
   if (!form) return;
   const QM = window.QM, { $, $$, store, reduce } = QM;
-  root.dataset.js = "1";
   const doc = (k) => { try { return JSON.parse(store.get(k) || "null"); } catch (e) { return null; } };
   const hop = root.classList.contains("ht");
   const KEY = hop ? "khk.hoptuoi" : "khk.nhacngay";

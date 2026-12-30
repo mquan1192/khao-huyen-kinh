@@ -8,7 +8,7 @@
 [![Phát hành](https://img.shields.io/github/v/release/mquan1192/khao-huyen-kinh?style=for-the-badge&label=b%E1%BA%A3n&color=4c2a85)](https://github.com/mquan1192/khao-huyen-kinh/releases)
 [![Giấy phép](https://img.shields.io/badge/Gi%E1%BA%A5y_ph%C3%A9p-Apache_2.0-555?style=for-the-badge)](LICENSE)
 
-<img src="docs/anh/demo-la-so-toi.webp" width="270" alt="Ảnh động: từ trang chủ mở Lá số, lập lá số Tử Vi rồi chạm cung Mệnh để xem ô chiếu" />
+<img src="docs/anh/demo-la-so-toi.webp" width="270" alt="Ảnh động: từ trang chủ mở Lá số, lập lá số Tử Vi rồi chạm cung Quan Lộc để xem ô chiếu và lời giải" />
 <img src="docs/anh/demo-lich-sang.webp" width="270" alt="Ảnh động: chạm từng ngày trên Lịch để xem can chi, giờ hoàng đạo, thần sát" />
 
 <sub>Trang chạy thật trên khung điện thoại, ngày sinh mẫu 15/05/1990 14:30.</sub>

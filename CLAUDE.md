@@ -15,7 +15,7 @@
 
 - Hỏi về dự án (môn nào tính gì, sách nào, quyết định nào, file nào): tra KB trước bằng `/kb-search <câu hỏi>` hoặc `q kb search "<từ khóa>" --top 5`. Mục lục: `kb/khk/du-an/INDEX.md`.
 - Mọi PR có sửa `skills/`, `du-lieu/`, `web/`, `rust/`, `docs/`, `README.md` hoặc `CLAUDE.md`: chạy trong `rust/` lệnh `cargo run -q -p khk-cong-cu -- sinh` rồi commit cả tệp sinh và thư mục `kb/`. `cargo test` đỏ nếu tệp sinh hoặc KB lệch với repo.
-- Quyết định mới của chủ dự án, điểm còn mở: thêm một dòng vào `kb/khk/du-an/notes.md` (trang viết tay) trong cùng PR.
+- Quyết định mới của chủ dự án, điểm còn mở: thêm một dòng vào `kb/khk/du-an/notes.md` (trang viết tay) trong cùng PR. Quyết định cũ nằm ở `kb/khk/du-an/topics/quyet-dinh-*.md`.
 - Không sửa tay `kb/khk/du-an/INDEX.md`, `modules/*.md`, `docs/DOI_CHIEU_SACH.md` và các JSON có ghi chú "sinh bởi khk-cong-cu"; sửa YAML trong `du-lieu/` rồi chạy `sinh`.
 - Chỉ mục tìm kiếm ở `.qkb/cache/` không commit; hook mở phiên tự cập nhật.
 - Chi tiết: `kb/khk/du-an/topics/cap-nhat-kb.md`.

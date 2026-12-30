@@ -470,7 +470,7 @@ fn dau_kq(h: &mut Html, ai: &str, dong_am: &str, mo: &str, luu: impl FnOnce(&mut
     h.the("div", &[("class", "ls-dau")], |h| {
         h.the("div", &[("class", "tieu")], |h| {
             h.the_chu(
-                "h2",
+                "h1",
                 &[("class", "ls-ai"), ("id", "h-kq"), ("tabindex", "-1")],
                 ai,
             );
