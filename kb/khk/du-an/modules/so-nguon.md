@@ -6,7 +6,7 @@
 
 ## Tổng số
 
-- `du-lieu/so-nguon/works.yaml`: 65 bộ KHK đã dùng hoặc đã tìm bản chép.
+- `du-lieu/so-nguon/works.yaml`: 71 bộ KHK đã dùng hoặc đã tìm bản chép.
 - `du-lieu/so-nguon/thu_muc.yaml`: 96 bộ sách nền và sách hay dẫn, chưa đưa vào phép tính.
 - Sổ sách đã đọc (`du-lieu/so-nguon/doc_sach_tong_hop.json`): so_bo_trong_danh_sach = 125, so_bo_da_doc = 91, so_bo_doc_toan_bo = 80, so_bo_doc_doan_trung = 11, chu_da_doc = 6227876, chu_trong_kho = 146527130, so_phieu = 62381, trich_khop = 62274, ty_le_khop = 0.9983, so_diem_doi_chieu_da_lam = 90, so_diem_trong_doi_chieu_yaml = 42.
 
@@ -14,17 +14,17 @@
 
 | Môn | works.yaml | thu_muc.yaml |
 |---|---|---|
-| Bát Tự (`bat_tu`) | 13 | 2 |
+| Bát Tự (`bat_tu`) | 15 | 2 |
 | Kinh sử (`kinh_su`) | 0 | 34 |
 | Kỳ Môn (`ky_mon`) | 6 | 1 |
 | Lục Hào (`luc_hao`) | 5 | 1 |
 | Lục Nhâm (`luc_nham`) | 9 | 0 |
 | Mai Hoa (`mai_hoa`) | 1 | 0 |
 | Sách nền (`nen_tang`) | 0 | 20 |
-| Phong thủy (`phong_thuy`) | 8 | 23 |
+| Phong thủy (`phong_thuy`) | 11 | 23 |
 | Thái Ất (`thai_at`) | 2 | 0 |
 | Thất Chính (`that_chinh`) | 4 | 9 |
-| Trạch Nhật (`trach_nhat`) | 12 | 5 |
+| Trạch Nhật (`trach_nhat`) | 13 | 5 |
 | Tử Vi (`tu_vi`) | 3 | 1 |
 | Tướng pháp (`tuong_phap`) | 2 | 0 |
 
@@ -97,6 +97,12 @@
 | `zouji_baojingtu` | Tưu Cát Bảo Kính Đồ | 諏吉寶鏡圖 | `trach_nhat` | PUBLIC_FACSIMILE_LOCATED |
 | `liuren_miben` | Đại Lục Nhâm Bí Bản | 大六壬秘本 | `luc_nham` | PUBLIC_FACSIMILE_LOCATED |
 | `liuren_zhizhi` | Ngự Định Lục Nhâm Trực Chỉ | 御定六壬直指 | `luc_nham` | PUBLIC_FACSIMILE_LOCATED |
+| `sanche_yilan` | Tam Xa Nhất Lãm Mệnh Thư Tường Luận | 三車一覽命書詳論 | `bat_tu` | PUBLIC_FACSIMILE_LOCATED |
+| `sanshi_xiang` | Tam Thế Tướng | 三世相 | `bat_tu` | PUBLIC_FACSIMILE_LOCATED |
+| `luojing_jieding` | La Kinh Giải Định | 羅經解定 | `phong_thuy` | PUBLIC_FACSIMILE_LOCATED |
+| `luojing_dingmenzhen` | La Kinh Đỉnh Môn Châm | 羅經頂門針 | `phong_thuy` | PUBLIC_FACSIMILE_LOCATED |
+| `luban_quanshu` | Lỗ Ban Toàn Thư | 魯班全書 | `phong_thuy` | PUBLIC_FACSIMILE_LOCATED |
+| `mengzhan_leikao` | Mộng Chiêm Loại Khảo | 夢占類考 | `trach_nhat` | PUBLIC_FACSIMILE_LOCATED |
 
 ## Quy ước
 

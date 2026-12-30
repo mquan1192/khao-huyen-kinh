@@ -45,6 +45,7 @@ Cũ hơn 24/12/2026:
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
 - 2026-12-31 · Soát lời Việt giải mộng, điềm lạ, Lục Hào, trang Khoa học với câu Hán. Chỗ 周公解夢 chép sai chữ thì dịch theo 夢解全書 (`chep_sai`, 39 câu); chỗ hai sách nói ngược nhau thì giữ cả hai (`noi_nguoc`, 17 câu). Điềm 大吉, 大凶 dịch là "rất tốt", "rất xấu"; 小吉 không nâng lên.
+- 2026-12-30 · Đọc trọn bảy bộ sách ảnh còn lại (việc thứ tư trong đêm, chủ dự án cho chạy lúc 23:14). Không đổi phép tính; chỗ sách khác KHK ghi ở [trang sách ảnh 30/12](topics/sach-anh-2026-12-30.md). Phần này không nằm trong bản `v2.7.0`. Còn mở: tiểu vận chưa tính, sách có hai cách khởi.
 - 2026-12-30 · Chủ dự án đồng ý (23:14, "ok cho chạy hết") giữ `v2.7.0` lại đến sáng 31/12, gộp thêm việc làm trong đêm (PR #228 đến #232) rồi cài một lượt. Cùng tối dặn: xong các phiên thì cập nhật KB, README và hình demo theo bản mới nhất.
 - 2026-12-30 · Chủ dự án cho soát lịch và lá số với nguồn độc lập. Đã sửa ba lỗi: ba tháng âm lịch trước 1921, người quá 12 đại hạn, đại vận sau vận thứ 8. Cách hiểu của phiên làm: người sinh ở miền Nam 1968–1975 vẫn tính theo UTC+7, chỉ thêm lưu ý. Số liệu: `docs/KIEM_CHUNG.md`.
 - 2026-12-30 · Chủ dự án cho gộp hết vào hàng chờ deploy: bản `v2.7.0` gồm PR #222 đến #226. Cách hiểu của phiên làm: đăng nhập lên ở trạng thái tắt, vì phía QHome chưa khai báo xong.

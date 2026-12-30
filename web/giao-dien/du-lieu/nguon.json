@@ -55,15 +55,15 @@
   }
  ],
  "doc": {
-  "ngay": "2026-12-22",
-  "bo": 125,
-  "toan_bo": 89,
+  "ngay": "2026-12-30",
+  "bo": 131,
+  "toan_bo": 95,
   "mot_phan": 36,
   "chua_doc": 36,
   "chu": 6227876,
   "phieu": 62381,
   "ty_le_khop": 0.9983,
-  "diem": 61
+  "diem": 62
  },
  "sach": [
   {
@@ -310,6 +310,38 @@
    }
   },
   {
+   "han": "三車一覽命書詳論",
+   "vi": "Tam Xa Nhất Lãm Mệnh Thư Tường Luận",
+   "mon": "bat_tu",
+   "soan": "Tống Phương Khiêm Chi (方謙之), tựa năm 1261",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260506_20260506_1822",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "三世相",
+   "vi": "Tam Thế Tướng",
+   "mon": "bat_tu",
+   "soan": "Đề Viên Thiên Cang (袁天罡)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260506_20260506_1143",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
    "han": "星命溯源",
    "vi": "Tinh Mệnh Tố Nguyên",
    "mon": "bat_tu",
@@ -514,6 +546,22 @@
    }
   },
   {
+   "han": "夢占類考",
+   "vi": "Mộng Chiêm Loại Khảo",
+   "mon": "trach_nhat",
+   "soan": "Minh Trương Phượng Dực (張鳳翼), năm 1585",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260503_20260503_0853",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
    "han": "日書",
    "vi": "Nhật Thư (thẻ tre Thụy Hổ Địa)",
    "mon": "trach_nhat",
@@ -700,6 +748,54 @@
     "chu": 0,
     "phieu": 0,
     "phan": "Đọc hết 1.721 tờ (chép tay từ ảnh), vài bảng lớn chỉ chép quy luật"
+   }
+  },
+  {
+   "han": "羅經解定",
+   "vi": "La Kinh Giải Định",
+   "mon": "phong_thuy",
+   "soan": "Thanh Hồ Quốc Trinh (胡國楨)",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260509_20260509_1006",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "羅經頂門針",
+   "vi": "La Kinh Đỉnh Môn Châm",
+   "mon": "phong_thuy",
+   "soan": "Minh Từ Chi Mạc (徐之鏌), năm 1623",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260509_20260509_1020",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
+   }
+  },
+  {
+   "han": "魯班全書",
+   "vi": "Lỗ Ban Toàn Thư",
+   "mon": "phong_thuy",
+   "soan": "Không rõ người soạn; bản in lại thời nay",
+   "lop": "so",
+   "ban": "co",
+   "url": "https://archive.org/details/20260605_20260605_0631",
+   "noi": "khac",
+   "doc": {
+    "cach": "toan_bo",
+    "chu": 0,
+    "phieu": 0,
+    "phan": "Đọc trọn (chép tay từ ảnh)"
    }
   },
   {

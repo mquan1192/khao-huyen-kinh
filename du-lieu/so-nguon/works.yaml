@@ -12,6 +12,7 @@ works:
     match: [淵海子平]
     editions:
       - {kind: transcription, site: zh.wikisource, title: "淵海子平", url: "https://zh.wikisource.org/wiki/淵海子平"}
+      - {kind: facsimile, site: archive.org, title: "刻京台增補淵海子平大全", url: "https://archive.org/details/20260506_20260506_1149", note: "bản 劉龍田喬山堂 khắc năm 1600, Lý Khâm tăng bổ, sáu quyển, 157 tờ; đọc trọn trên ảnh ngày 2026-12-30"}
     status: PUBLIC_TRANSCRIPTION_LOCATED
     note: "Trang Wikisource ghi tác giả 楊淙 (Minh), gắn nhãn {{No source}} (chưa rõ chép từ bản nào) và chữ chuyển từ giản thể. Skill Bát Tự trích 「又地支藏遁歌」 từ trang này."
   - id: ziping_zhenquan
@@ -711,3 +712,69 @@ works:
       - {kind: facsimile, site: archive.org, title: "御定六壬直指", url: "https://archive.org/details/20260504_20260504_1528", note: "ảnh sách 854 tờ"}
     status: PUBLIC_FACSIMILE_LOCATED
     note: "Đọc trọn trên ảnh ngày 2026-12-22. 720 khóa kèm lời giải từng việc chép ở du-lieu/tri-thuc/luc_nham/truc_chi.json."
+  - id: sanche_yilan
+    han: 三車一覽命書詳論
+    vi: Tam Xa Nhất Lãm Mệnh Thư Tường Luận
+    mon: bat_tu
+    attribution: {text: "Tống Phương Khiêm Chi (方謙之), tựa năm 1261", confidence: traditional}
+    roadmap: GD3
+    match: [三車一覽命書詳論]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "三車一覽命書詳論", url: "https://archive.org/details/20260506_20260506_1822", note: "bản chữ rời Triều Tiên, mười quyển, 293 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Mệnh thư đời Tống: khởi vận, tiểu vận, thần sát có hỏi đáp giải lý, nạp âm."
+  - id: sanshi_xiang
+    han: 三世相
+    vi: Tam Thế Tướng
+    mon: bat_tu
+    attribution: {text: "Đề Viên Thiên Cang (袁天罡)", confidence: uncertain}
+    roadmap: GD3
+    match: [三世相]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "三世相", url: "https://archive.org/details/20260506_20260506_1143", note: "bản in Nhật đời Khánh Trường (慶長), 58 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Sách bói phổ thông: quý nhân, lộc, hợp hôn theo tam nguyên."
+  - id: luojing_jieding
+    han: 羅經解定
+    vi: La Kinh Giải Định
+    mon: phong_thuy
+    attribution: {text: "Thanh Hồ Quốc Trinh (胡國楨)", confidence: established}
+    roadmap: GD6
+    match: [羅經解定]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "羅經解定", url: "https://archive.org/details/20260509_20260509_1006", note: "bản 掃葉山房 khắc năm 1868, bảy quyển, 206 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Giải từng tầng la bàn; phần lớn bàn long mạch và huyệt mộ, KHK không dùng."
+  - id: luojing_dingmenzhen
+    han: 羅經頂門針
+    vi: La Kinh Đỉnh Môn Châm
+    mon: phong_thuy
+    attribution: {text: "Minh Từ Chi Mạc (徐之鏌), năm 1623", confidence: established}
+    roadmap: GD6
+    match: [羅經頂門針]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "羅經頂門針", url: "https://archive.org/details/20260509_20260509_1020", note: "ảnh bản khắc gỗ, 275 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Giải 33 tầng la bàn, chủ trương dùng chính châm; có phần Bát Trạch và bảng cục độn giáp."
+  - id: luban_quanshu
+    han: 魯班全書
+    vi: Lỗ Ban Toàn Thư
+    mon: phong_thuy
+    attribution: {text: "Không rõ người soạn; bản in lại thời nay", confidence: uncertain}
+    roadmap: GD6
+    match: [魯班全書]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "鲁班全书", url: "https://archive.org/details/20260605_20260605_0631", note: "bản in chữ giản thể thời nay, 159 tờ, nhiều lỗi in"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Phần lớn là chú và bùa của thợ, KHK không dùng. Có phần thước cửa và kích thước khung nhà gần với 魯班經 nhưng nhiều lỗi in, nên không tính phiếu."
+  - id: mengzhan_leikao
+    han: 夢占類考
+    vi: Mộng Chiêm Loại Khảo
+    mon: trach_nhat
+    attribution: {text: "Minh Trương Phượng Dực (張鳳翼), năm 1585", confidence: established}
+    roadmap: GD3
+    match: [夢占類考]
+    editions:
+      - {kind: facsimile, site: archive.org, title: "夢占類考", url: "https://archive.org/details/20260503_20260503_0853", note: "ảnh bản khắc gỗ, mười hai quyển, 444 tờ"}
+    status: PUBLIC_FACSIMILE_LOCATED
+    note: "Đọc trọn trên ảnh ngày 2026-12-30. Truyện mộng trong sử và bút ký xếp theo loại, không có bảng điềm."

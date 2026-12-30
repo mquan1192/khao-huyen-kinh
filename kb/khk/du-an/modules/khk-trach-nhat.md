@@ -33,6 +33,7 @@ Chọn ngày giờ tốt cho một việc (cưới gả, chuyển nhà, khai tr�
 | Ngọc Đường Thông Thư | 玉堂通書 | PUBLIC_FACSIMILE_LOCATED |
 | Ngũ Yếu Kỳ Thư | 五要奇書 | PUBLIC_FACSIMILE_LOCATED |
 | Tưu Cát Bảo Kính Đồ | 諏吉寶鏡圖 | PUBLIC_FACSIMILE_LOCATED |
+| Mộng Chiêm Loại Khảo | 夢占類考 | PUBLIC_FACSIMILE_LOCATED |
 
 Chi tiết: `du-lieu/so-nguon/works.yaml`.
 

@@ -33,18 +33,18 @@
 
 ## 📚 Con số
 
-| 125/161 | 6,2 triệu | 62.381 | 99,83% | 61 |
+| 131/167 | 6,2 triệu | 62.381 | 99,83% | 62 |
 |:---:|:---:|:---:|:---:|:---:|
-| bộ cổ thư đã đọc (89 đọc hết) | chữ Hán đã đọc (chưa tính 34 bộ đọc tay) | câu trích nguyên văn (chưa tính 34 bộ đọc tay) | câu trích khớp từng chữ với bản gốc | điểm tính đã đối chiếu nhiều sách |
+| bộ cổ thư đã đọc (95 đọc hết) | chữ Hán đã đọc (chưa tính 40 bộ đọc tay) | câu trích nguyên văn (chưa tính 40 bộ đọc tay) | câu trích khớp từng chữ với bản gốc | điểm tính đã đối chiếu nhiều sách |
 
-<sub>Theo sổ đọc sách ngày 22/12/2026 (<a href="web/giao-dien/du-lieu/nguon.json"><code>nguon.json</code></a>, sinh từ <code>du-lieu/so-nguon/</code>). Lý do chọn ở từng điểm: <a href="docs/DOI_CHIEU_SACH.md"><code>DOI_CHIEU_SACH.md</code></a>.</sub>
+<sub>Theo sổ đọc sách ngày 30/12/2026 (<a href="web/giao-dien/du-lieu/nguon.json"><code>nguon.json</code></a>, sinh từ <code>du-lieu/so-nguon/</code>). Lý do chọn ở từng điểm: <a href="docs/DOI_CHIEU_SACH.md"><code>DOI_CHIEU_SACH.md</code></a>.</sub>
 
 ## 🧠 Kỹ thuật nổi bật
 
 | Bài toán | Cách làm | Kết quả đo được | Mã nguồn |
 |---|---|---|---|
 | 📜 **Mỗi kết quả có sách** | Câu trích lưu cùng sổ nguồn; công cụ của repo tải lại Wikisource để so từng chữ | 99,83% câu trích khớp bản gốc | [`truc_tuyen.rs`](rust/crates/khk-cong-cu/src/truc_tuyen.rs) |
-| ⚖️ **Sách chép khác nhau** | Bảng đối chiếu: mỗi cách có bao nhiêu sách theo, QMystic theo đa số, lệch nhiều thì ghi lý do | 61 điểm, mỗi điểm có câu trích | [`doi_chieu.yaml`](du-lieu/so-nguon/doi_chieu.yaml) |
+| ⚖️ **Sách chép khác nhau** | Bảng đối chiếu: mỗi cách có bao nhiêu sách theo, QMystic theo đa số, lệch nhiều thì ghi lý do | 62 điểm, mỗi điểm có câu trích | [`doi_chieu.yaml`](du-lieu/so-nguon/doi_chieu.yaml) |
 | 🌌 **Tiết khí theo thiên văn** | 24 tiết khí 1900–2101 tính từ lịch thiên văn JPL DE440s, lưu giờ UTC | Âm lịch Việt mọi ngày 1900–2100 (94.607 ca) khớp bộ mẫu; 1901–1967 khớp từng ngày với bảng của Đài thiên văn Hồng Kông | [`khk-lich`](rust/crates/khk-lich), [`PROVENANCE-lich.md`](du-lieu/thien-van/PROVENANCE-lich.md) |
 | 🦀 **Viết lại bằng Rust, kết quả giữ nguyên** | Đóng băng kết quả của bản Python cũ thành bộ ca mẫu, test Rust so từng ca | 16 bộ ca của các môn, 6 hồ sơ API; một lá số Tử Vi từ 92,3 ms xuống 3,1 ms | [`doi_chieu_mau.rs`](rust/crates/khk-cli/tests/doi_chieu_mau.rs) |
 | 📦 **Một tệp chạy, ít RAM** | Trang, dữ liệu, phông nhúng sẵn; build tĩnh musl | 17 MB RAM khi rảnh, đỉnh 70 MB khi 32 người cùng mở Lịch | [`khk-web`](rust/crates/khk-web) |

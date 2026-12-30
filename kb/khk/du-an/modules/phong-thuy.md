@@ -38,3 +38,6 @@
 | Dương Trạch Ái Chúng Thiên | 陽宅愛眾篇 | PUBLIC_FACSIMILE_LOCATED |
 | Dương Trạch Đại Toàn | 陽宅大全 | PUBLIC_FACSIMILE_LOCATED |
 | Dương Trạch Đại Thành | 陽宅大成 | PUBLIC_FACSIMILE_LOCATED |
+| La Kinh Giải Định | 羅經解定 | PUBLIC_FACSIMILE_LOCATED |
+| La Kinh Đỉnh Môn Châm | 羅經頂門針 | PUBLIC_FACSIMILE_LOCATED |
+| Lỗ Ban Toàn Thư | 魯班全書 | PUBLIC_FACSIMILE_LOCATED |
