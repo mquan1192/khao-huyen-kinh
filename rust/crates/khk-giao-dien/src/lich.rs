@@ -342,7 +342,6 @@ fn o_ngay(
         ("href", href.as_str()),
         ("class", lop.as_str()),
         ("data-d", iso),
-        ("aria-label", nhan.as_str()),
         ("title", nhan.as_str()),
     ];
     if iso == ngu.chon {
@@ -676,7 +675,6 @@ fn noi_dung_nam(h: &mut Html, bc: &BoiCanh<'_>, d: &LichNam<'_>) {
     );
 }
 
-#[expect(clippy::too_many_lines, reason = "dựng một khối HTML")]
 fn mini_thang(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, nam: i64, thang: i64, hom_nay: &str) {
     h.the(
         "section",
@@ -743,12 +741,7 @@ fn mini_thang(h: &mut Html, bc: &BoiCanh<'_>, r: &Value, nam: i64, thang: i64, h
                     let href = href_thang(bc, nam, thang, Some(iso));
                     h.the(
                         "a",
-                        &[
-                            ("href", &href),
-                            ("class", &lop),
-                            ("title", &nhan),
-                            ("aria-label", &nhan),
-                        ],
+                        &[("href", &href), ("class", &lop), ("title", &nhan)],
                         |h| {
                             h.the_chu("span", &[("class", "d")], &tach_iso(iso).2.to_string());
                             let ld = so(l, "day");

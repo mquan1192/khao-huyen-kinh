@@ -324,7 +324,7 @@ pub(crate) fn json_tho(h: &mut Html, r: &Value, mo: bool) {
         h.the_chu("summary", &[], "Dữ liệu JSON");
         h.the_chu(
             "pre",
-            &[],
+            &[("tabindex", "0")],
             &serde_json::to_string_pretty(r).unwrap_or_default(),
         );
     });

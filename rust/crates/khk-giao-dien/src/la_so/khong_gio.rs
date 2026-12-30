@@ -125,7 +125,7 @@ fn gop(mau: &[Value]) -> Value {
 /// Lời của thẻ một môn phải có giờ sinh.
 fn can_gio(h: &mut Html, tieu_de: &str, vi_sao: &str) {
     h.the("div", &[("class", "wg ls-can-gio")], |h| {
-        h.the_chu("h3", &[], tieu_de);
+        h.the_chu("h2", &[], tieu_de);
         h.the_chu("p", &[], vi_sao);
         h.the_chu(
             "p",

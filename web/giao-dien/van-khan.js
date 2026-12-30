@@ -6,7 +6,6 @@
   const root = document.querySelector(".vk");
   if (!root) return;
   const { $, $$, el, store, reduce } = window.QM;
-  root.dataset.js = "1";
   const KEY = "khk.vk.";
   const lay = (k) => store.get(KEY + k) || "";
   const phat = () => store.get(KEY + "phat") !== "0";

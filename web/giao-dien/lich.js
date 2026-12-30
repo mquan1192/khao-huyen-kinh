@@ -6,7 +6,6 @@
   const root = document.querySelector(".lv");
   if (!root) return;
   const { $, $$, reduce } = window.QM;
-  root.dataset.js = "1";
   const luoi = $(".lv-luoi", root);
   const bang = $(".lv-cts", root);
   if (!luoi || !bang) return;

@@ -479,10 +479,16 @@ fn trang_kho(ten: &str, tieu: &str, con: &str, mon: &[&str], n: &Nguon) -> Resul
     Ok(t)
 }
 
-fn trang_ma() -> Result<Trang, Loi> {
+/// Mỗi crate một trang, để tìm kiếm trả về đúng phần cần đọc.
+fn trang_ma() -> Result<Vec<Trang>, Loi> {
     let goc_crate = "rust/crates";
-    let mut t = Trang::moi("ma-rust", "Mã Rust", &["rust/"]);
+    let mut ra = Vec::new();
     for c in trong_thu_muc(goc_crate)? {
+        let mut t = Trang::moi(
+            &format!("rust-{c}"),
+            &format!("Mã Rust: {c}"),
+            &[&format!("{goc_crate}/{c}/")],
+        );
         let toml = doc_chu(&format!("{goc_crate}/{c}/Cargo.toml"))?;
         let mo_ta = toml
             .lines()
@@ -502,9 +508,24 @@ fn trang_ma() -> Result<Trang, Loi> {
                 format!("- `{f}`: {y}")
             });
         }
-        t.muc(&c, dong);
+        t.muc("Tệp", dong);
+        ra.push(t);
     }
-    Ok(t)
+    Ok(ra)
+}
+
+/// Link từ `INDEX.md` tới một nguồn: tệp thì tới tệp, thư mục thì tới trang chính của nó nếu có.
+fn link_nguon(nguon: &str) -> String {
+    let duong = nguon.trim_matches('`');
+    let dich = if duong.ends_with('/') {
+        ["SKILL.md", "README.md"]
+            .iter()
+            .map(|t| format!("{duong}{t}"))
+            .find(|d| goc().join(d).is_file())
+    } else {
+        Some(duong.to_owned())
+    };
+    dich.map_or_else(|| nguon.to_owned(), |d| format!("[{nguon}](../../../{d})"))
 }
 
 fn trang_web() -> Result<Trang, Loi> {
@@ -580,13 +601,17 @@ fn muc_luc(trang: &[Trang]) -> Result<String, Loi> {
     for t in trang {
         ra.push(hang(&[
             t.tieu_de(),
-            &format!("`{}`", t.duong),
-            &t.nguon.join(", "),
+            &format!("[`{0}`]({0})", t.duong),
+            &t.nguon
+                .iter()
+                .map(|x| link_nguon(x))
+                .collect::<Vec<_>>()
+                .join(", "),
         ]));
     }
     for t in tay {
         let md = doc_chu(&format!("{}/{t}", duong::KB))?;
-        ra.push(hang(&[tieu_de(&md), &format!("`{t}`"), "viết tay"]));
+        ra.push(hang(&[tieu_de(&md), &format!("[`{t}`]({t})"), "viết tay"]));
     }
     Ok(ghep_dong(&ra))
 }
@@ -639,10 +664,10 @@ pub(crate) fn cac_tep() -> Result<Vec<Tep>, Loi> {
             &[],
             &n,
         )?,
-        trang_ma()?,
         trang_web()?,
         trang_tai_lieu()?,
     ]);
+    trang.extend(trang_ma()?);
     let kb = |ten: &str| format!("{}/{ten}", duong::KB);
     let mut ra = vec![
         Tep {

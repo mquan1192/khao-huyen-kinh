@@ -49,7 +49,10 @@
   function huongDan(goc) {
     for (const d of $$("details[data-help]", goc)) {
       const k = "khk.help." + d.dataset.help;
-      if (store.get(k) === null) { store.set(k, "0"); if (!hep.matches) d.open = true; }
+      if (store.get(k) === null) {
+        store.set(k, "0");
+        if (!hep.matches) { d.open = true; const cap = d.closest(".help-pair"); if (cap) cap.classList.add("lan-dau"); }
+      }
     }
   }
   huongDan(trang);
@@ -174,7 +177,7 @@
     $("[data-xuat-chep]", khung).addEventListener("click", async () => {
       const r = await lay();
       if (!r) return;
-      try { await navigator.clipboard.writeText(r.text); noi("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
+      try { await navigator.clipboard.writeText(r.text); window.QM.tich($("[data-xuat-chep]", khung)); noi("Đã chép nội dung. Dán vào ghi chú hoặc app đọc Markdown."); }
       catch (e) { noi("Máy không cho chép. Dùng nút Tải tệp."); }
     });
   }

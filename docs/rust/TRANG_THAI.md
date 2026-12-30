@@ -1,6 +1,6 @@
 # Tiến độ chuyển KHK sang Rust
 
-Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.4.0`, từ ngày 24/12/2026 (dòng R7i).
+Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.6.0`, từ ngày 29/12/2026 (dòng R7n).
 
 | Chặng | Phần | Trạng thái | Bộ ca mẫu | PR |
 |---|---|---|---|---|

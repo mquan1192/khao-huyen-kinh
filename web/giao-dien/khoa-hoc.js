@@ -6,7 +6,6 @@
   const root = document.querySelector(".kh");
   if (!root) return;
   const { $, $$, reduce, el, store } = window.QM;
-  root.dataset.js = "1";
   const chonO = (ten) => $(`[name=${ten}]:checked`, root);
   const doc = (k, macDinh) => { try { return JSON.parse(store.get(k)) || macDinh; } catch (e) { return macDinh; } };
 

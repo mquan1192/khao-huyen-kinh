@@ -51,7 +51,7 @@ Khi chưa có mục 1 và 2, tag vẫn build và qua `dry-run`; `publish` dừng
 1. Trong một PR, đặt `skills/khao-huyen-kinh/VERSION` thành `X.Y.Z` (tag chỉ nhận ba số; bản Rust đầu tiên là `2.0.0`, trước đó là `1.0.0-candidate`). Merge vào `main` khi `rust.yml` và `release.yml` đạt.
 2. Chủ dự án chốt phát hành thì nộp ngay hồ sơ cài vào repo `qhome-network`: `cho-deploy/khk-vX.Y.Z.md`, theo mẫu `_mau.md` ở đó. Không nộp yêu cầu chỉ gắn tag.
 3. Phiên cài trên máy nhà (QHome-ALLinONE) làm một lượt theo hồ sơ: tạo tag ở đúng commit, chờ `release.yml` đạt, kiểm SHA-256 và minisign, rồi cài. Job `publish` chờ duyệt nếu Environment có người duyệt. Phiên làm việc trên repo này không tự gắn tag.
-4. Có báo cáo cài: ghi một dòng vào `TRANG_THAI.md`, sửa bảng Trạng thái của `README.md`.
+4. Có báo cáo cài: ghi một dòng vào `TRANG_THAI.md`, sửa số bản đang chạy ở đoạn đầu trang đó, sửa bảng Trạng thái của `README.md`.
 
 Chủ dự án chốt quy trình này ngày 29/12/2026, áp dụng cho các bản sau `v2.6.0`. Trước đó tag và gói phải có rồi mới nộp hồ sơ.
 

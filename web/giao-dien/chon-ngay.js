@@ -8,7 +8,6 @@
   const form = root && root.querySelector(".cn-form");
   if (!form) return;
   const { $, $$, el, store, reduce } = window.QM;
-  root.dataset.js = "1";
 
   const KEY = "khk.chonngay";
   const VAI = JSON.parse(form.dataset.vai || "{}");
