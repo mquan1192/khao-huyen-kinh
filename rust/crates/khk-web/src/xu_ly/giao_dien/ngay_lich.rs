@@ -197,6 +197,7 @@ impl YeuCau<'_> {
         let hom_nay = iso(hn);
         let goc = self.cfg().base_path.clone();
         let dia_chi = self.dia_chi_rieng();
+        let dang_nhap = self.kieu_dang_nhap();
         let may = Arc::clone(&self.may_arc);
         let nam: Option<i64> = qs_dau(&self.query, "nam")
             .and_then(|v| v.parse().ok())
@@ -213,7 +214,8 @@ impl YeuCau<'_> {
                     }
                     let ds: Vec<&Value> = thang.iter().map(|t| &**t).collect();
                     let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan)
-                        .voi_dia_chi(dia_chi.as_deref());
+                        .voi_dia_chi(dia_chi.as_deref())
+                        .voi_dang_nhap(dang_nhap);
                     Ok(lich::trang_nam(
                         &bc,
                         &lich::LichNam {
@@ -254,8 +256,9 @@ impl YeuCau<'_> {
         });
         self.tinh_gioi_han(move || {
             let r = lich_thang::thang(n, t, Chay, &may.ghep.lich_thang)?;
-            let bc =
-                BoiCanh::new(&goc, &crate::tai_san::BangTaiSan).voi_dia_chi(dia_chi.as_deref());
+            let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan)
+                .voi_dia_chi(dia_chi.as_deref())
+                .voi_dang_nhap(dang_nhap);
             Ok(lich::trang_thang(
                 &bc,
                 &lich::LichThang {
@@ -272,6 +275,7 @@ impl YeuCau<'_> {
         let hom_nay = self.hom_nay();
         let goc = self.cfg().base_path.clone();
         let dia_chi = self.dia_chi_rieng();
+        let dang_nhap = self.kieu_dang_nhap();
         let may = Arc::clone(&self.may_arc);
         let bai = qs_dau(&self.query, "bai");
         let ngay = qs_dau(&self.query, "ngay");
@@ -280,8 +284,9 @@ impl YeuCau<'_> {
             self.gioi_han(GioiHanLoai::PhepTinh)?;
         }
         chan(move || {
-            let bc =
-                BoiCanh::new(&goc, &crate::tai_san::BangTaiSan).voi_dia_chi(dia_chi.as_deref());
+            let bc = BoiCanh::new(&goc, &crate::tai_san::BangTaiSan)
+                .voi_dia_chi(dia_chi.as_deref())
+                .voi_dang_nhap(dang_nhap);
             let danh_sach = || {
                 ghep::build(
                     "van-khan",

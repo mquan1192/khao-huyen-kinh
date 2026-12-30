@@ -5,8 +5,52 @@ use std::collections::HashMap;
 use std::net::IpAddr;
 use std::path::PathBuf;
 
+use qid_client::{Access, Config, Qid};
+
 /// Thời gian tính tối đa mặc định (giây), như `DEFAULT_TIMEOUT_S` của `khk_api.py`.
 const TIMEOUT_MAC_DINH: &str = "30";
+
+/// Đăng nhập chung của `QHome` (thư viện `qid-client`).
+#[derive(Clone)]
+pub struct DangNhap {
+    /// Phiên và các đường dẫn đăng nhập.
+    pub(crate) qid: Qid,
+    /// `KHK_LOGIN_BUTTON=1`: khách thấy nút Đăng nhập. Tắt cho tới khi `QHome` mở đăng ký; khi tắt, người
+    /// có tài khoản vào bằng `/auth/login`.
+    pub(crate) nut_khach: bool,
+}
+
+impl std::fmt::Debug for DangNhap {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Không in gì của `qid`: bên trong có mã bí mật.
+        f.debug_struct("DangNhap")
+            .field("nut_khach", &self.nut_khach)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Đọc `QID_*`. Không có `QID_CLIENT_ID` thì trang không có đăng nhập; có mà thiếu biến khác hoặc sai địa
+/// chỉ thì máy chủ dừng ngay lúc khởi động.
+fn dang_nhap(
+    env: &HashMap<String, String>,
+    base_path: &str,
+) -> Result<Option<DangNhap>, LoiCauHinh> {
+    if env.get("QID_CLIENT_ID").is_none_or(|v| v.trim().is_empty()) {
+        return Ok(None);
+    }
+    if !base_path.is_empty() {
+        return Err(LoiCauHinh(
+            "QID_CLIENT_ID chỉ dùng được khi KHK_BASE_PATH để trống".to_owned(),
+        ));
+    }
+    let qid = Config::from_lookup("khk", Access::OpenByDefault, |k| env.get(k).cloned())
+        .and_then(Qid::new)
+        .map_err(|e| LoiCauHinh(format!("đăng nhập: {e}")))?;
+    Ok(Some(DangNhap {
+        qid,
+        nut_khach: env.get("KHK_LOGIN_BUTTON").map(String::as_str) == Some("1"),
+    }))
+}
 
 /// Cấu hình máy chủ.
 #[derive(Debug, Clone)]
@@ -62,6 +106,8 @@ pub struct CauHinh {
     /// `QHOME_URL_KHK` (`/etc/qhome/sites.env` của LXC web). Có thì trang HTML kèm
     /// `Link: <…>; rel="canonical"`. Chỉ nhận `https://` hoặc `http://`.
     pub dia_chi_trang: Option<String>,
+    /// Đăng nhập chung (`QID_*`); `None` thì trang không có đăng nhập.
+    pub dang_nhap: Option<DangNhap>,
     /// Đồng hồ thử, chỉ để so với bản Python (`golden_web.py`): bật khi
     /// `KHK_DEBUG_CLOCK=1`. Khi bật, "bây giờ" lấy từ header `X-KHK-Test-Now` của yêu cầu, rồi từ
     /// `KHK_TEST_NOW`, dạng giờ Việt Nam `YYYY-MM-DD HH:MM[:SS]`. Chỉ có khi build với tính năng
@@ -265,6 +311,7 @@ impl CauHinh {
         );
         let base_path = if base == "/" { String::new() } else { base };
         let bo_dem = d.so_nguyen("KHK_RESULT_CACHE", "256")?.max(0);
+        let dang_nhap = dang_nhap(env, &base_path)?;
         Ok(Self {
             host: d.chuoi("KHK_HOST", "127.0.0.1"),
             port,
@@ -298,6 +345,7 @@ impl CauHinh {
                 .filter(|s| !s.is_empty())
                 .map(PathBuf::from),
             dia_chi_trang: dia_chi_trang(&d.chuoi("KHK_SITE_URL", &d.chuoi("QHOME_URL_KHK", ""))),
+            dang_nhap,
             #[cfg(feature = "test-hooks")]
             dong_ho_thu: (env.get("KHK_DEBUG_CLOCK").map(String::as_str) == Some("1")).then(|| {
                 DongHoThu {
@@ -516,5 +564,30 @@ mod tests {
             assert_eq!(c.dia_chi_trang, None, "{xau}");
         }
         assert_eq!(CauHinh::tu_env(&env(&[])).unwrap().dia_chi_trang, None);
+    }
+
+    #[test]
+    fn dang_nhap_tat_san_va_kiem_luc_khoi_dong() {
+        let du = [
+            ("QID_CLIENT_ID", "khk"),
+            ("QID_CLIENT_SECRET", "bi-mat-thu"),
+            ("QID_REDIRECT_URL", "https://a.vn/auth/callback"),
+        ];
+        assert!(CauHinh::tu_env(&env(&[])).unwrap().dang_nhap.is_none());
+        let c = CauHinh::tu_env(&env(&du)).unwrap();
+        assert!(!c.dang_nhap.as_ref().unwrap().nut_khach);
+        assert!(!format!("{c:?}").contains("bi-mat-thu"));
+        for hong in [
+            vec![du[0]],
+            vec![
+                du[0],
+                du[1],
+                ("QID_REDIRECT_URL", "http://a.vn/auth/callback"),
+            ],
+            vec![du[0], du[1], du[2], ("KHK_BASE_PATH", "/khk")],
+        ] {
+            let loi = CauHinh::tu_env(&env(&hong)).unwrap_err().to_string();
+            assert!(!loi.contains("bi-mat-thu"), "{loi}");
+        }
     }
 }

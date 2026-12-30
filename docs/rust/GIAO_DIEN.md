@@ -309,3 +309,13 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Bản đồ khuôn mặt giữ cỡ hình: thu cho vừa màn thì số trong hình nhỏ đi.
 - Cần chữ to hơn thì chọn Cỡ chữ "Lớn" trong bảng Cài đặt (nhớ theo từng máy, khóa `qm-fs`); không có nút "Chữ to" riêng.
 - Sửa khối này thì kiểm 1280×560, 1280×600, 1280×650, sáng và tối, rồi so ảnh trước sau ở 390×844, 768×1024, 1440×900, 1920×960: ngoài khối không được đổi.
+
+## 23. Đăng nhập (30/12/2026)
+
+- Mọi trang xem tự do. Đăng nhập chỉ để lưu dữ liệu riêng của từng người. Tắt sẵn: không có `QID_CLIENT_ID` thì trang, đường dẫn và header giống bản chưa có đăng nhập.
+- Thư viện `qid-client` chép từ repo `qid` vào `rust/vendor/qid-client` bằng `tools/chep-client.sh` của repo đó. Không sửa trong `vendor`; `NGUON.txt` ghi số bản, commit và mã SHA-256.
+- `/auth/login`, `/auth/callback`, `/auth/logout`, `/auth/qid.js`, `/api/me` do `qid-client` trả lời, đi qua `xu_ly_dang_nhap` (`khk-web`) để có cùng giới hạn tần suất, header bảo mật và log.
+- HTML giống nhau với mọi người xem. `/auth/qid.js` đặt `data-qid="in|out"` trên `<html>`; CSS chọn nút hình người của khách (`qid-out`) hay của người đã đăng nhập (`qid-in`). Nút của khách chỉ có khi `KHK_LOGIN_BUTTON=1`.
+- Khi bật, `Referrer-Policy` là `same-origin` thay cho `no-referrer`. Với `no-referrer`, trình duyệt gửi `Origin: null` theo biểu mẫu Đăng xuất và `qid-client` từ chối (403).
+- Phiên nằm trong RAM; khởi động lại máy chủ thì người đang đăng nhập được đưa vào lại, không phải bấm.
+- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, rồi mở `http://localhost:<cổng>/auth/login`.

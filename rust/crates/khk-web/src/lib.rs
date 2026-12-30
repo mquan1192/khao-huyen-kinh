@@ -22,15 +22,27 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use axum::Router;
+use axum::middleware::from_fn_with_state;
 use tokio::net::TcpSocket;
 
 pub use cau_hinh::CauHinh;
 pub use ket_noi::{KetNoi, NhanKetNoi};
 pub use xu_ly::May;
 
-/// Bộ định tuyến: một hàm xử lý cho mọi đường dẫn và phương thức.
+/// Bộ định tuyến: một hàm xử lý cho mọi đường dẫn và phương thức; có khai báo đăng nhập thì thêm các đường
+/// dẫn của `qid-client`.
 pub fn ung_dung(may: Arc<May>) -> Router {
-    Router::new().fallback(xu_ly::xu_ly).with_state(may)
+    let app = Router::new().fallback(xu_ly::xu_ly);
+    let app = match &may.cau_hinh().dang_nhap {
+        // `/auth/*` và `/api/me` của qid-client, đi qua cùng giới hạn, header bảo mật và log của trang.
+        Some(d) => app.merge(
+            d.qid
+                .routes()
+                .layer(from_fn_with_state(Arc::clone(&may), xu_ly::xu_ly_dang_nhap)),
+        ),
+        None => app,
+    };
+    app.with_state(may)
 }
 
 /// Địa chỉ lắng nghe cho `KHK_HOST`, `KHK_PORT`: ưu tiên IPv4 như `HTTPServer` (`AF_INET`) của

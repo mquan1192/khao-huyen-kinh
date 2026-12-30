@@ -131,7 +131,7 @@ KHK chạy ở gốc `/` của `https://mystic.qhome.cloud/` trên LXC `web` (t�
 | `/opt/khk/releases/<tag>` + `current`, quay về một lệnh | `release/install.sh` (§ 5, § 6), gọi kèm `--health http://127.0.0.1:8090/api/health` |
 | Chỉ ghi `/var/lib/khk`, log ra journald | `ProtectSystem=strict` và `StateDirectory=khk`; `khk-web` hiện không ghi tệp nào, log ra stderr |
 | Đọc địa chỉ trang khác từ `/etc/qhome/sites.env` | Chưa đặt `KHK_CORS_ORIGINS` thì lấy `QHOME_URL_DASHBOARD` làm nguồn CORS cho `/api/lich-ngay` và `/assets/*` |
-| Header bảo mật do trang tự phát | CSP (có `frame-ancestors`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` như trước |
+| Header bảo mật do trang tự phát | CSP (có `frame-ancestors`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` (bật đăng nhập thì là `same-origin`, xem `docs/rust/GIAO_DIEN.md` mục 23) |
 | IP khách | `KHK_TRUST_PROXY=1`, `KHK_CLIENT_IP_HEADER=CF-Connecting-IP` (xem lưu ý dưới) |
 | Dịch vụ AI | Không dùng (`ai: []`) |
 

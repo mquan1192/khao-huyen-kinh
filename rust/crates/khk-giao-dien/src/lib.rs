@@ -45,4 +45,4 @@ pub mod van_khan;
 
 pub use dung_chung::bo_ma_may;
 pub use html::Html;
-pub use khung::{BoiCanh, Man, TaiSan};
+pub use khung::{BoiCanh, DangNhap, Man, TaiSan};

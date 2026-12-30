@@ -45,6 +45,12 @@ fn mo() -> u16 {
         ("KHK_HOST", "127.0.0.1"),
         ("KHK_PORT", "0"),
         ("KHK_RATE_PER_MIN", "10000"),
+        // Đo cả phần đăng nhập (nơi đăng nhập không có thật).
+        ("QID_CLIENT_ID", "khk"),
+        ("QID_CLIENT_SECRET", "thu"),
+        ("QID_ISSUER", "http://localhost:1/"),
+        ("QID_REDIRECT_URL", "http://localhost/auth/callback"),
+        ("KHK_LOGIN_BUTTON", "1"),
     ]
     .map(|(k, v)| (k.to_owned(), v.to_owned()))
     .into();

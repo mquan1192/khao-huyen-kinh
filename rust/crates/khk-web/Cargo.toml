@@ -23,6 +23,8 @@ khk-giao-dien.workspace = true
 khk-ngon-ngu.workspace = true
 axum.workspace = true
 tokio.workspace = true
+# Đăng nhập chung (QID_*); không khai báo biến thì không dùng tới.
+qid-client.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 # Nén trang và đoạn HTML lúc gửi theo Accept-Encoding (cùng hai thư viện build.rs dùng để nén sẵn tài sản).

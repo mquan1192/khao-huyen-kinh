@@ -20,11 +20,25 @@ impl<const N: usize> TaiSan for [(&str, &str); N] {
     }
 }
 
+/// Phần đăng nhập trên thanh trên. HTML giống nhau với mọi người xem; `/auth/qid.js` đặt
+/// `<html data-qid="in|out">` và CSS chọn phần được hiện.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum DangNhap {
+    /// Máy chủ không khai báo đăng nhập: trang không có gì thêm.
+    #[default]
+    Tat,
+    /// Người đã đăng nhập thấy nút tài khoản, khách không thấy gì.
+    NguoiDaCo,
+    /// Khách thấy nút Đăng nhập, người đã đăng nhập thấy nút tài khoản.
+    MoiNguoi,
+}
+
 /// Bối cảnh dựng trang: tiền tố đường dẫn (`KHK_BASE_PATH`) và bảng tài sản.
 pub struct BoiCanh<'a> {
     goc: String,
     tai_san: &'a dyn TaiSan,
     dia_chi: Option<&'a str>,
+    dang_nhap: DangNhap,
 }
 
 impl std::fmt::Debug for BoiCanh<'_> {
@@ -51,6 +65,7 @@ impl<'a> BoiCanh<'a> {
             goc,
             tai_san,
             dia_chi: None,
+            dang_nhap: DangNhap::Tat,
         }
     }
 
@@ -59,6 +74,18 @@ impl<'a> BoiCanh<'a> {
     pub fn voi_dia_chi(mut self, dia_chi: Option<&'a str>) -> Self {
         self.dia_chi = dia_chi;
         self
+    }
+
+    /// Đặt phần đăng nhập trên thanh trên.
+    #[must_use]
+    pub fn voi_dang_nhap(mut self, dang_nhap: DangNhap) -> Self {
+        self.dang_nhap = dang_nhap;
+        self
+    }
+
+    /// Phần đăng nhập của trang.
+    pub fn dang_nhap(&self) -> DangNhap {
+        self.dang_nhap
     }
 
     /// Địa chỉ công khai của trang, có `/` cuối; `None` khi máy chủ không khai báo.
@@ -543,6 +570,7 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
                 Thanh::Tren.nut_them(h, man);
             },
         );
+        nut_nguoi(h, bc, man);
         h.the(
             "button",
             &[
@@ -555,6 +583,76 @@ fn thanh_tren(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
             |h| bieu_tuong(h, "i-caidat"),
         );
     });
+}
+
+/// Nút hình người: khách tới trang đăng nhập rồi quay lại đúng trang này; người đã đăng nhập mở bảng
+/// `#tai-khoan`.
+fn nut_nguoi(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
+    if bc.dang_nhap() == DangNhap::Tat {
+        return;
+    }
+    if bc.dang_nhap() == DangNhap::MoiNguoi {
+        let href = format!(
+            "/auth/login?next={}",
+            bc.lien_ket(man.map_or("", Man::duong_dan))
+        );
+        h.the(
+            "a",
+            &[
+                ("class", "nut-tron nut-nguoi qid-out"),
+                ("href", &href),
+                ("rel", "nofollow"),
+                ("aria-label", "Đăng nhập"),
+                ("title", "Đăng nhập"),
+            ],
+            |h| bieu_tuong(h, "i-nguoi"),
+        );
+    }
+    h.the(
+        "button",
+        &[
+            ("type", "button"),
+            ("class", "nut-tron nut-nguoi qid-in"),
+            ("popovertarget", "tai-khoan"),
+            ("aria-label", "Tài khoản"),
+            ("title", "Tài khoản"),
+        ],
+        |h| bieu_tuong(h, "i-nguoi"),
+    );
+}
+
+/// Bảng tài khoản; `core.js` điền tên và email.
+fn bang_tai_khoan(h: &mut Html, bc: &BoiCanh<'_>) {
+    if bc.dang_nhap() == DangNhap::Tat {
+        return;
+    }
+    h.the(
+        "div",
+        &[
+            ("id", "tai-khoan"),
+            ("class", "pop-set lg"),
+            ("popover", "auto"),
+        ],
+        |h| {
+            than_kinh(h);
+            h.the_chu("p", &[("class", "lb")], "Tài khoản");
+            h.the("p", &[("class", "tk-ai"), ("translate", "no")], |h| {
+                h.the_chu("b", &[("id", "tk-ten")], "");
+                h.the_chu("small", &[("id", "tk-mail"), ("class", "mu")], "");
+            });
+            h.the(
+                "form",
+                &[("method", "post"), ("action", "/auth/logout")],
+                |h| {
+                    h.the_chu(
+                        "button",
+                        &[("type", "submit"), ("class", "tk-nut")],
+                        "Đăng xuất",
+                    );
+                },
+            );
+        },
+    );
 }
 
 fn dock(h: &mut Html, bc: &BoiCanh<'_>, man: Option<Man>) {
@@ -694,6 +792,9 @@ fn dung_trang(
             h.chen_html_khong_thoat("<script src=\"");
             h.chu(&boot);
             h.chen_html_khong_thoat("\"></script>");
+            if bc.dang_nhap() != DangNhap::Tat {
+                h.chen_html_khong_thoat("<script src=\"/auth/qid.js\" defer></script>");
+            }
             let kinh_luan = (man == Some(Man::TrangChu)).then_some(JS_KINH_LUAN);
             let ngay = man.is_some_and(Man::co_o_ngay).then_some(JS_NGAY);
             for js in JS.into_iter().chain(kinh_luan).chain(ngay).chain(man.and_then(Man::js)) {
@@ -741,6 +842,7 @@ fn dung_trang(
                 h.the_chu("p", &[("class", "lb")], "Ngôn ngữ");
                 nhom_nut(h, "Ngôn ngữ", "data-set-lang", &NGON_NGU);
             });
+            bang_tai_khoan(h, bc);
             h.the(
                 "div",
                 &[("id", "giai"), ("class", "giai"), ("popover", "auto"), ("role", "dialog"), ("aria-label", "Giải nghĩa")],
