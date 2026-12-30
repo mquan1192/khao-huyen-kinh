@@ -6,7 +6,7 @@ use crate::bieu_mau::kq_cho;
 use crate::dung_chung::lien_ket_van_khan;
 use crate::giai_nghia;
 use crate::html::{Html, ThuocTinh};
-use crate::khung::{self, BoiCanh, Man, bieu_tuong};
+use crate::khung::{self, BoiCanh, DangNhap, Man, bieu_tuong};
 use crate::o_ngay::{ONgay, o_ngay};
 
 /// Một ngày trong bản xem trước.
@@ -219,11 +219,7 @@ fn bieu_mau(h: &mut Html, bc: &BoiCanh<'_>) {
                     "Xem trước",
                 );
             });
-            h.the_chu(
-                "small",
-                &[("class", "mu")],
-                "Tên và ngày giỗ chỉ nhớ trên máy này, máy chủ không lưu.",
-            );
+            noi_luu(h, bc);
         },
     );
     for (id, dong) in [
@@ -232,6 +228,54 @@ fn bieu_mau(h: &mut Html, bc: &BoiCanh<'_>) {
     ] {
         h.the("template", &[("id", id)], dong);
     }
+}
+
+/// Lời ghi danh sách được nhớ ở đâu, kèm phần đồng bộ khi máy chủ bật đăng nhập.
+fn noi_luu(h: &mut Html, bc: &BoiCanh<'_>) {
+    let tat = bc.dang_nhap() == DangNhap::Tat;
+    h.the_chu(
+        "small",
+        &[("class", "mu")],
+        if tat {
+            "Tên và ngày giỗ chỉ nhớ trên máy này, máy chủ không lưu."
+        } else {
+            "Tên và ngày giỗ chỉ nhớ trên máy này. Máy chủ chỉ lưu khi bật đồng bộ sau khi đăng nhập."
+        },
+    );
+    if !tat {
+        dong_bo(h);
+    }
+}
+
+/// Đồng bộ danh sách qua tài khoản; `hop-nhac.js` hiện nút nào tùy sổ và danh sách trên máy này.
+fn dong_bo(h: &mut Html) {
+    h.the("div", &[("class", "nn-tk qid-in"), ("hidden", "")], |h| {
+        h.the_chu("b", &[], "Đồng bộ qua tài khoản");
+        h.the(
+            "p",
+            &[("class", "mu nn-tk-msg"), ("role", "status")],
+            |_| {},
+        );
+        h.the("div", &[("class", "nn-nut")], |h| {
+            for (viec, chu) in [
+                ("bat", "Bật đồng bộ"),
+                ("lay", "Lấy danh sách trong tài khoản"),
+                ("day", "Dùng danh sách trên máy này"),
+                ("tat", "Ngừng và xóa khỏi tài khoản"),
+            ] {
+                h.the_chu(
+                    "button",
+                    &[
+                        ("type", "button"),
+                        ("class", "nut phu"),
+                        ("data-tk", viec),
+                        ("hidden", ""),
+                    ],
+                    chu,
+                );
+            }
+        });
+    });
 }
 
 /// Cách đưa tệp vào lịch của từng loại máy.
@@ -347,7 +391,7 @@ pub fn ket_qua(bc: &BoiCanh<'_>, ds: &[Dong]) -> String {
 #[cfg(test)]
 mod tests {
     use super::{Dong, ket_qua, trang};
-    use crate::khung::BoiCanh;
+    use crate::khung::{BoiCanh, DangNhap};
 
     #[test]
     fn xem_truoc_va_thoat() {
@@ -364,6 +408,9 @@ mod tests {
         assert!(html.contains("10 ngày sẽ nhắc") && html.contains("Xem 2 ngày còn lại"));
         assert!(html.contains("Giỗ &lt;b&gt;") && !html.contains("Giỗ <b>"));
         assert!(html.contains("/khk/van-khan?bai=gio_thuong&amp;ngay=2027-01-15"));
+        assert!(!trang(&bc, None).contains("data-tk"));
+        let co = BoiCanh::new("/khk", &bang).voi_dang_nhap(DangNhap::NguoiDaCo);
+        assert!(trang(&co, None).contains("data-tk=\"bat\""));
         assert!(trang(&bc, None).contains("formaction=\"/khk/phan/nhac-ngay-tep\""));
     }
 }

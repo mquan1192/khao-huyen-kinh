@@ -51,7 +51,7 @@
 
     // Lá số trong sổ của tài khoản: điền đủ các ô rồi gửi như người dùng bấm Xem.
     const dien = (n) => {
-      store.set("qm-tk", "1");
+      window.QM.giuTk(KHOA);
       chon("cal", n.cal);
       chon("g", n.g);
       for (const k of ["d", "m", "y", "t", "late"]) o(k).value = n[k] || "";
@@ -73,7 +73,7 @@
       chonSo.append(new Option("(chọn)", ""), ...ds.map((l) => new Option(l.ten, l.id)));
       hop.append(el("span", "", "Lấy từ sổ"), chonSo);
       form.prepend(hop);
-      const mo = (id) => { const l = ds.find((x) => String(x.id) === id); if (l) dien(l.nhap); };
+      const mo = (id) => { const l = ds.find((x) => String(x.id) === id); if (l) { dien(l.nhap); window.QM.so({ viec: "xem", muc: "la-so", la_so: l.id }); } };
       chonSo.addEventListener("change", () => mo(chonSo.value));
       if (so) { chonSo.value = so; mo(so); }
     });
@@ -91,7 +91,7 @@
       const r = await window.QM.so({ viec: "luu", ten: f.elements.ten.value, nhap: JSON.parse(hop.dataset.so) });
       f.classList.remove("dang-gui");
       msg.textContent = r.ok ? "Đã lưu vào sổ." : r.loi;
-      if (r.ok) { store.set("qm-tk", "1"); f.hidden = true; }
+      if (r.ok) { window.QM.giuTk(KHOA); f.hidden = true; }
     });
     if (moLuu) { moLuu = false; mo(); }
   }

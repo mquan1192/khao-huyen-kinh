@@ -221,6 +221,14 @@ async fn luu_doc_tai_xoa() {
     assert!(than.contains("\"la_so\":[]"), "{than}");
     let (_, dau, than) = gui(port, &format!("{get}?tai=1"), &ai("a")).await;
     assert!(dau.contains("content-disposition: attachment") && than.contains("Mẹ"));
+    // Lịch sử và Nhắc ngày: ghi được, số bản cũ thì bị từ chối.
+    let xem = r#"{"viec":"xem","muc":"la-so","la_so":1}"#;
+    let (_, _, than) = gui_than(port, &gui_viec, &ai("a"), xem).await;
+    assert!(than.contains(r#""muc":"la-so""#), "{than}");
+    let nhac = r#"{"viec":"nhac","ban":0,"o":[["ram","1"],["gten","ông nội"]]}"#;
+    assert_eq!(gui_than(port, &gui_viec, &ai("a"), nhac).await.0, 200);
+    let (ma, _, than) = gui_than(port, &gui_viec, &ai("a"), nhac).await;
+    assert!(ma == 409 && than.contains("STALE"), "{than}");
     for hong in [
         "",
         "{}",

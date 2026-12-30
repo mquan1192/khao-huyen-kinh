@@ -8,6 +8,7 @@
 .kq-cho{display:grid;justify-items:center;align-content:center;gap:12px;min-height:220px;text-align:center}
 .kq-cho .ic{width:44px;height:44px;color:var(--mu)}
 .kq-cach{margin:6px 0 0;padding-left:1.3em;display:grid;gap:8px;text-align:left;max-width:52ch;font-size:.92rem;line-height:1.5}
+.hn [hidden]{display:none!important}
 .hn .can-js{display:none}
 .hn[data-js] .can-js{display:inline-flex}
 .hn small{font-size:.8rem;line-height:1.5}
@@ -81,6 +82,10 @@
 .nn-lc{display:grid;gap:6px;font-size:.88rem;color:var(--mu)}
 .nn-nut{display:flex;flex-wrap:wrap;gap:10px}
 .nn-nut .nut:first-child{flex:1 0 auto}
+.nn-tk{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--edge)}
+.nn-tk b{font-weight:600}
+.nn-tk p{margin:0;font-size:.88rem;line-height:var(--lh)}
+.nn-tk p:empty{display:none}
 .nn-xem{list-style:none;margin:0;padding:0}
 .nn-xem li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--edge)}
 .nn-xem li>div{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
@@ -111,7 +116,7 @@
   .hn .hn-nguoi>legend+*{margin-top:0}
   .hn-wrap:has(.kq-cho) .nn-form{grid-template-columns:minmax(0,2.7fr) minmax(24rem,4.2fr) minmax(0,3.9fr);gap:8px 24px}
   .hn-wrap:has(.kq-cho) .nn-lcs{grid-template-columns:minmax(0,1fr);gap:8px}
-  .hn-wrap:has(.kq-cho) .nn-form>:is(.nn-nhom,.nn-o,.nn-lcs,.nn-nut,small){grid-column:3;align-self:start}
+  .hn-wrap:has(.kq-cho) .nn-form>:is(.nn-nhom,.nn-o,.nn-lcs,.nn-nut,.nn-tk,small){grid-column:3;align-self:start}
   .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(1){grid-area:1/1/span 6}
   .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(2){grid-area:1/2}
   .hn-wrap:has(.kq-cho) .nn-form>.nn-nhom:nth-of-type(3){grid-area:2/2/span 5}

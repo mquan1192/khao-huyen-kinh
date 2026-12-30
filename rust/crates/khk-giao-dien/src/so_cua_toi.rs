@@ -3,7 +3,7 @@
 //! không có trong menu và `sitemap.xml`; máy chủ giữ `noindex`.
 
 use crate::html::Html;
-use crate::khung::{self, BoiCanh, TrangPhu, bieu_tuong};
+use crate::khung::{self, BoiCanh, Man, TrangPhu, bieu_tuong};
 
 /// Đường dẫn của trang, không có `/` đầu.
 pub const DUONG_DAN: &str = "so-cua-toi";
@@ -98,7 +98,7 @@ fn xoa_het(h: &mut Html) {
             h.the_chu(
                 "p",
                 &[],
-                "Xóa mọi lá số trong sổ? Xóa rồi không lấy lại được.",
+                "Xóa mọi lá số, lịch sử xem và danh sách Nhắc ngày trong sổ? Xóa rồi không lấy lại được.",
             );
             h.the("div", &[("class", "so-nut")], |h| {
                 nut(h, "nut", "data-chac", "Xóa hết, tôi chắc chắn");
@@ -106,6 +106,73 @@ fn xoa_het(h: &mut Html) {
             });
         },
     );
+}
+
+/// Danh sách Nhắc ngày đang đồng bộ: số dòng và lối sang trang Nhắc ngày.
+fn nhac(h: &mut Html, bc: &BoiCanh<'_>) {
+    h.the(
+        "section",
+        &[("id", "so-nhac"), ("class", "wg so-dong"), ("hidden", "")],
+        |h| {
+            h.the("div", &[("class", "so-ai")], |h| {
+                h.the_chu("h2", &[], "Nhắc ngày đang đồng bộ");
+                h.the("small", &[("class", "mu")], |h| {
+                    for (i, (ma, chu)) in [("gio", "Giỗ"), ("ngay", "Ngày tốt")]
+                        .into_iter()
+                        .enumerate()
+                    {
+                        if i > 0 {
+                            h.chu(" · ");
+                        }
+                        h.the_chu("span", &[], chu);
+                        h.chu(": ");
+                        h.the_chu("span", &[("data-so", ma)], "0");
+                    }
+                });
+            });
+            let href = bc.lien_ket(Man::NhacNgay.duong_dan());
+            h.the_chu("a", &[("class", "nut"), ("href", &href)], "Mở");
+        },
+    );
+}
+
+/// Lịch sử xem: danh sách do `so.js` điền, tên và đường dẫn từng mục nằm sẵn trong mẫu.
+fn lich_su(h: &mut Html, bc: &BoiCanh<'_>) {
+    h.the(
+        "section",
+        &[("id", "so-lich-su"), ("class", "wg"), ("hidden", "")],
+        |h| {
+            h.the_chu("h2", &[], "Xem gần đây");
+            h.the("label", &[("class", "so-ghi")], |h| {
+                h.the_rong("input", &[("type", "checkbox"), ("id", "so-ghi")]);
+                h.the_chu("span", &[], "Ghi lại mục đã xem");
+            });
+            h.the_chu(
+                "p",
+                &[("id", "so-xem-trong"), ("class", "mu")],
+                "Chưa có mục nào.",
+            );
+            h.the(
+                "ul",
+                &[("id", "so-xem"), ("aria-label", "Xem gần đây")],
+                |_| {},
+            );
+            h.the("div", &[("class", "so-nut")], |h| {
+                nut(h, "nut phu", "data-xem-het", "Xem hết");
+                nut(h, "nut phu", "data-xoa-xem", "Xóa lịch sử");
+            });
+        },
+    );
+    h.the("template", &[("id", "so-muc")], |h| {
+        for m in Man::TAT_CA {
+            if m != Man::TrangChu {
+                let href = bc.lien_ket(m.duong_dan());
+                h.the("a", &[("data-muc", m.ma()), ("href", &href)], |h| {
+                    h.the_chu("span", &[], m.ten());
+                });
+            }
+        }
+    });
 }
 
 /// Trang Sổ của tôi.
@@ -142,6 +209,8 @@ pub fn trang(bc: &BoiCanh<'_>) -> String {
                     });
                     h.the("ul", &[("id", "so-ds"), ("aria-label", "Lá số đã lưu")], |_| {});
                     h.the("p", &[("id", "so-msg"), ("class", "mu"), ("role", "status")], |_| {});
+                    nhac(h, bc);
+                    lich_su(h, bc);
                     h.the("section", &[("id", "so-quan"), ("class", "wg so-quan"), ("hidden", "")], xoa_het);
                 });
                 h.the("section", &[("class", "wg so-rieng")], |h| {
@@ -150,6 +219,8 @@ pub fn trang(bc: &BoiCanh<'_>) -> String {
                         for dong in [
                             "Mỗi lá số gồm tên gợi nhớ, giới tính, ngày giờ sinh và múi giờ. Sổ giữ nhiều nhất 30 lá số.",
                             "Lá số của người dưới 16 tuổi chỉ xem, không lưu vào sổ.",
+                            "Lịch sử giữ 50 lần xem gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.",
+                            "Danh sách Nhắc ngày chỉ có trong sổ khi bật đồng bộ ở trang Nhắc ngày. Danh sách gồm tên người được giỗ, ngày giỗ, tên việc và ngày đã chọn.",
                             "Người vận hành QMystic đọc được dữ liệu này. Trang không gửi dữ liệu này cho bên khác.",
                             "Máy chủ chép dự phòng mỗi ngày và giữ bảy bản gần nhất, nên dữ liệu đã xóa còn trong bản dự phòng thêm khoảng bảy ngày.",
                         ] {
