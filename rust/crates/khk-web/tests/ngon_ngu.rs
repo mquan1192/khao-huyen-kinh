@@ -222,6 +222,12 @@ async fn moi_cau_co_ban_dich() {
         ("la-so", "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=nam&qy=2026"),
         // Sinh trước 1968 (lưu ý âm lịch UTC+8).
         ("la-so", "cal=solar&d=21&m=4&y=1964&t=14%3A00&g=nam&qy=2026"),
+        // Đã hết 12 đại hạn; chưa tới tuổi khởi hạn; ngày mà lịch miền Nam trước 1975 ghi khác.
+        ("la-so", "cal=solar&d=21&m=4&y=1902&t=14%3A00&g=nam&qy=2026"),
+        ("la-so", "cal=solar&d=21&m=4&y=2026&t=14%3A00&g=nam&qy=2026"),
+        ("la-so", "cal=solar&d=30&m=1&y=1968&t=14%3A00&g=nam&qy=2026"),
+        // Người trên 80 tuổi, không rõ giờ sinh: dãy đại vận dài hơn tám vận.
+        ("la-so", "cal=solar&d=21&m=4&y=1930&g=nam&kg=1&qy=2026"),
         // Không rõ giờ sinh: ngày thường và ngày giao tiết (Lập Hạ 06/05/1990).
         ("la-so", "cal=solar&d=21&m=4&y=1990&g=nam&kg=1"),
         ("la-so", "cal=solar&d=21&m=4&y=1990&g=n%E1%BB%AF&kg=1"),

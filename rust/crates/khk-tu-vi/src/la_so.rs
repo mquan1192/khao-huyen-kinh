@@ -21,6 +21,9 @@ const HOI_NGOAI_PHAM_VI: &str = "Năm sinh nằm ngoài phạm vi lịch đã ki
                                  đã được xác nhận từ nguồn khác không?";
 const HOI_NGAY_AM_SAI: &str = "Ngày âm lịch này không tồn tại (hoặc năm đó không có tháng nhuận đó). Anh/chị kiểm tra lại giúp em?";
 
+/// Tuổi mụ lớn nhất nhận ở năm xem: người sinh 1900 xem năm 2100. Quá mức này là gõ nhầm năm.
+const TUOI_TOI_DA: i128 = 201;
+
 /// Đặt một cặp sao theo profile thứ cấp: (đối tượng JSON, profile, hai sao và ô, lưu ý engine).
 type DatSao<'a> = (
     &'a mut Value,
@@ -145,7 +148,7 @@ fn i(v: usize) -> i64 {
 ///
 /// # Errors
 /// [`LoiTuVi::CoMa`] khi lịch ngoài phạm vi, ngày âm không có, năm xem trước năm sinh hoặc quá
-/// 12 đại hạn; [`LoiTuVi::Sap`] ở các ca bản Python sập.
+/// xa năm sinh; [`LoiTuVi::Sap`] ở các ca bản Python sập.
 #[expect(
     clippy::too_many_lines,
     reason = "giữ một mạch như build() của bản Python để dễ đối chiếu thứ tự lưu ý"
@@ -396,20 +399,27 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
                     Loi::new("INVALID_INPUT", "năm xem (query_year) trước năm sinh", &[]).into(),
                 );
             }
+            if tuoi > TUOI_TOI_DA {
+                return Err(Loi::new(
+                    "INVALID_INPUT",
+                    "năm xem (query_year) cách năm sinh quá 200 năm",
+                    &[],
+                )
+                .into());
+            }
             let co_tuoi = tuoi >= i128::from(cuc);
             let dai = if co_tuoi {
                 let span = dai_han
                     .iter()
-                    .find(|s| i128::from(s.age_start) <= tuoi && tuoi <= i128::from(s.age_end))
-                    .ok_or_else(|| {
-                        Loi::new(
-                            "INVALID_INPUT",
-                            "lớp tính hạn không nhận đầu vào này: age outside generated decadal range",
-                            &[],
-                        )
-                    })?;
-                json!({"index": span.index, "age_start": span.age_start, "age_end": span.age_end,
-                       "palace": CHI[span.palace], "palace_vi": ten_theo_chi[span.palace]})
+                    .find(|s| i128::from(s.age_start) <= tuoi && tuoi <= i128::from(s.age_end));
+                // 12 đại hạn đi hết 12 cung ở tuổi mụ 121 đến 125 (tùy cục); sau đó chỉ còn tiểu hạn.
+                span.map_or_else(
+                    || json!({"status": "AFTER_LAST_DAI_HAN"}),
+                    |span| {
+                        json!({"index": span.index, "age_start": span.age_start, "age_end": span.age_end,
+                               "palace": CHI[span.palace], "palace_vi": ten_theo_chi[span.palace]})
+                    },
+                )
             } else {
                 json!({"status": "BEFORE_FIRST_DAI_HAN"})
             };
@@ -520,8 +530,19 @@ pub fn lap_la_so(n: &DauVao) -> Result<Value, LoiTuVi> {
     if truoc_1968 {
         w(
             "LUNAR_PRE1968_UTC8: người sinh trước năm 1968: ngày âm lịch tính theo múi giờ UTC+8, như lịch in ở Việt Nam thời đó; \
-           chưa so từng ngày với lịch in",
+           từ 1901 khớp từng ngày với bảng của Đài thiên văn Hồng Kông",
         );
+    }
+    if let Some(nam) = lich
+        .duong
+        .and_then(|(y, m, d)| am_lich::lich_mien_nam_lech(d, m, y))
+    {
+        w(&format!(
+            "LICH_MIEN_NAM_1968_1975: ngày này theo lịch miền Nam trước 30/04/1975 (múi giờ UTC+8) là ngày \
+             {} tháng {} âm lịch, lệch một ngày với lịch QMystic dùng. Ngày âm ghi trong giấy tờ miền Nam \
+             thời đó thì nên đổi ra ngày dương rồi nhập ngày dương",
+            nam.day, nam.month
+        ));
     }
     if chua_kiem {
         w(
@@ -651,9 +672,51 @@ mod tests {
     }
 
     #[test]
+    fn lich_mien_nam_truoc_1975() {
+        // 30/01/1968: lịch UTC+7 là mùng 2 Tết, lịch miền Nam là mùng 1.
+        let mut n = mau();
+        (n.nam, n.thang, n.ngay) = (1968, 1, 30);
+        let v = lap_la_so(&n).expect("lập được");
+        assert_eq!(v["calendar"]["lunar"]["day"], 2);
+        assert!(
+            v["warnings"]
+                .to_string()
+                .contains("là ngày 1 tháng 1 âm lịch")
+        );
+        n.thang = 5;
+        let v = lap_la_so(&n).expect("lập được");
+        assert!(!v["warnings"].to_string().contains("LICH_MIEN_NAM"));
+    }
+
+    #[test]
     fn nam_xem_truoc_nam_sinh() {
         let mut n = mau();
         n.nam_xem = Some(1980);
         assert!(lap_la_so(&n).is_err());
+        n.nam_xem = Some(2191);
+        assert!(lap_la_so(&n).is_err());
+    }
+
+    #[test]
+    fn qua_muoi_hai_dai_han() {
+        // Mọi người sinh từ 1900 xem được năm 2026 và 2100. Hết 12 đại hạn thì không gán ô nào, tiểu hạn
+        // vẫn đi vòng 12 năm.
+        for nam in 1900..=1912 {
+            for ngay in 1..=28 {
+                let mut n = mau();
+                (n.nam, n.ngay, n.nam_xem) = (nam, ngay, Some(2026));
+                let v = lap_la_so(&n).expect("lập được");
+                let (h, cuc) = (&v["horoscope"], v["chart"]["cuc"]["bureau"].as_i64());
+                let tuoi = h["nominal_age_tuoi_mu"].as_i64().expect("có tuổi");
+                let het = tuoi > cuc.expect("có cục") + 119;
+                assert_eq!(h["dai_han"]["status"] == "AFTER_LAST_DAI_HAN", het);
+                assert_eq!(h["dai_han"]["palace"].is_string(), !het);
+                n.nam_xem = Some(2026 - 12);
+                let truoc = lap_la_so(&n).expect("lập được");
+                assert_eq!(h["tieu_han"], truoc["horoscope"]["tieu_han"]);
+                n.nam_xem = Some(2100);
+                assert!(lap_la_so(&n).is_ok());
+            }
+        }
     }
 }

@@ -3,7 +3,7 @@
 //! Thuật toán trăng mới và tiết khí xấp xỉ theo Hồ Ngọc Đức (dựa trên Meeus), profile
 //! `VN_AMLICH_UTC7_V1`. Ngoài 1968-2100 thì từ chối thay vì đoán; 1900-1967 có profile riêng
 //! tính ở kinh tuyến UTC+8 (`VN_AMLICH_UTC8_1900_1967_V1`). Ngày sinh dùng cặp hàm `*_1900`, tự chọn
-//! profile theo năm.
+//! profile theo năm. Ba tháng trước 1929 lấy theo lịch đã in ([`SOC_THEO_LICH_IN`]).
 //!
 //! Phép tính số thực giữ đúng thứ tự như bản Python để ra cùng kết quả.
 
@@ -22,6 +22,12 @@ pub const MAX_YEAR: i64 = 2100;
 pub const PRE1968_PROFILE_ID: &str = "VN_AMLICH_UTC8_1900_1967_V1";
 /// Năm nhỏ nhất của profile 1900-1967.
 pub const PRE1968_MIN_YEAR: i64 = 1900;
+
+/// Ngày Julius của ba mùng 1 mà múi UTC+8 cho muộn hơn lịch đã in một ngày: 18/11/1914, 04/02/1916,
+/// 11/11/1920. Trước năm 1929 lịch in tính theo giờ Bắc Kinh địa phương (sớm hơn UTC+8 khoảng 14 phút),
+/// Sóc ba tháng này rơi vào khoảng 14 phút đó. Bảng của Đài thiên văn Hồng Kông, lunar-python và lịch
+/// tính ở giờ Hà Nội, Huế đều cho mùng 1 vào ngày trước.
+const SOC_THEO_LICH_IN: [i64; 3] = [2_420_455, 2_420_898, 2_422_640];
 
 const STEMS: [&str; 10] = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
 const BRANCHES: [&str; 12] = [
@@ -151,7 +157,9 @@ fn floor_i64(x: f64) -> i64 {
 }
 
 fn new_moon_day(k: i64, tz: f64) -> i64 {
-    floor_i64(new_moon(k) + 0.5 + tz / 24.0)
+    let ngay = floor_i64(new_moon(k) + 0.5 + tz / 24.0);
+    // Ở UTC+7 ba Sóc này đã rơi vào ngày trước nên không gặp danh sách.
+    ngay - i64::from(SOC_THEO_LICH_IN.contains(&ngay))
 }
 
 fn sun_longitude(jdn: f64) -> f64 {
@@ -218,7 +226,8 @@ pub fn solar_to_lunar(dd: i64, mm: i64, yy: i64) -> Result<LunarDate, AmLichErro
     Ok(solar_to_lunar_tz(dd, mm, yy, TZ))
 }
 
-/// Âm lịch cho ngày dương 1900-1967, tính ở kinh tuyến UTC+8 (profile riêng, chưa đối chiếu lịch in).
+/// Âm lịch cho ngày dương 1900-1967, tính ở kinh tuyến UTC+8 (profile riêng); 1901-1967 khớp từng ngày
+/// với bảng của Đài thiên văn Hồng Kông.
 ///
 /// # Errors
 /// [`AmLichError::NgoaiPhamVi`] ngoài 1900-1967.
@@ -295,6 +304,16 @@ pub fn solar_to_lunar_1900(
         return solar_to_lunar_pre1968(dd, mm, yy).map(|l| (l, PRE1968_PROFILE_ID));
     }
     solar_to_lunar(dd, mm, yy).map(|l| (l, PROFILE_ID))
+}
+
+/// Ngày âm theo lịch miền Nam (UTC+8) từ 1968 tới 30/04/1975, khi khác [`solar_to_lunar`]: 110 ngày
+/// trong khoảng này, gồm Tết 1968 và 1969. `None` khi hai lịch như nhau hoặc ngoài khoảng.
+pub fn lich_mien_nam_lech(dd: i64, mm: i64, yy: i64) -> Option<LunarDate> {
+    if !((MIN_YEAR, 1, 1)..=(1975, 4, 30)).contains(&(yy, mm, dd)) {
+        return None;
+    }
+    let nam = solar_to_lunar_tz(dd, mm, yy, 8.0);
+    (nam != solar_to_lunar_tz(dd, mm, yy, TZ)).then_some(nam)
 }
 
 /// Âm lịch sang dương lịch `(ngày, tháng, năm)`.
@@ -395,8 +414,8 @@ pub fn add_days(dd: i64, mm: i64, yy: i64, n: i64) -> (i64, i64, i64) {
 #[cfg(test)]
 mod tests {
     use super::{
-        AmLichError, LunarDate, PRE1968_PROFILE_ID, PROFILE_ID, add_days, lunar_to_solar,
-        lunar_to_solar_1900, solar_to_lunar, solar_to_lunar_1900,
+        AmLichError, LunarDate, PRE1968_PROFILE_ID, PROFILE_ID, add_days, lich_mien_nam_lech,
+        lunar_to_solar, lunar_to_solar_1900, solar_to_lunar, solar_to_lunar_1900,
     };
 
     #[test]
@@ -413,6 +432,115 @@ mod tests {
             d = add_days(d.0, d.1, d.2, 1);
         }
         assert!(nhuan > 700, "{nhuan}");
+    }
+
+    /// Bảng đổi lịch của Đài thiên văn Hồng Kông (hko.gov.hk, tệp `T1901e.txt` đến `T1967e.txt`), năm âm
+    /// 1901-1966: mùng 1 Tết (tháng x 100 + ngày), tháng nhuận (0 là không), các tháng đủ 30 ngày (bit 0 là
+    /// tháng Giêng, kể cả tháng nhuận theo thứ tự).
+    const BANG_HKO: [(i64, i64, u16); 66] = [
+        (219, 0, 0x0752),
+        (208, 0, 0x0ea5),
+        (129, 5, 0x164a),
+        (216, 0, 0x064b),
+        (204, 0, 0x0a9b),
+        (125, 4, 0x1556),
+        (213, 0, 0x056a),
+        (202, 0, 0x0b59),
+        (122, 2, 0x1752),
+        (210, 0, 0x0752),
+        (130, 6, 0x1b25),
+        (218, 0, 0x0b25),
+        (206, 0, 0x0a4b),
+        (126, 5, 0x14ab),
+        (214, 0, 0x02ad),
+        (203, 0, 0x056b),
+        (123, 2, 0x0b69),
+        (211, 0, 0x0da9),
+        (201, 7, 0x1d92),
+        (220, 0, 0x0e92),
+        (208, 0, 0x0d25),
+        (128, 5, 0x1a4d),
+        (216, 0, 0x0a56),
+        (205, 0, 0x02b6),
+        (124, 4, 0x15b5),
+        (213, 0, 0x06d4),
+        (202, 0, 0x0ea9),
+        (123, 2, 0x1e92),
+        (210, 0, 0x0e92),
+        (130, 6, 0x0d26),
+        (217, 0, 0x052b),
+        (206, 0, 0x0a57),
+        (126, 5, 0x12b6),
+        (214, 0, 0x0b5a),
+        (204, 0, 0x06d4),
+        (124, 3, 0x0ec9),
+        (211, 0, 0x0749),
+        (131, 7, 0x1693),
+        (219, 0, 0x0a93),
+        (208, 0, 0x052b),
+        (127, 6, 0x0a5b),
+        (215, 0, 0x0aad),
+        (205, 0, 0x056a),
+        (125, 4, 0x1b55),
+        (213, 0, 0x0ba4),
+        (202, 0, 0x0b49),
+        (122, 2, 0x1a93),
+        (210, 0, 0x0a95),
+        (129, 7, 0x152d),
+        (217, 0, 0x0536),
+        (206, 0, 0x0aad),
+        (127, 5, 0x15aa),
+        (214, 0, 0x05b2),
+        (203, 0, 0x0da5),
+        (124, 3, 0x1d4a),
+        (212, 0, 0x0d4a),
+        (131, 8, 0x0a95),
+        (218, 0, 0x0a97),
+        (208, 0, 0x0556),
+        (128, 6, 0x0ab5),
+        (215, 0, 0x0ad5),
+        (205, 0, 0x06d2),
+        (125, 4, 0x0ea5),
+        (213, 0, 0x0ea5),
+        (202, 0, 0x064a),
+        (121, 3, 0x0c97),
+    ];
+
+    #[test]
+    fn khop_dai_thien_van_hong_kong_1901_1966() {
+        let mut d = (19, 2, 1901);
+        for ((tet, nhuan, du), nam) in BANG_HKO.into_iter().zip(1901..) {
+            assert_eq!((d.1 * 100 + d.0, d.2), (tet, nam), "mùng 1 Tết");
+            let mut thang: Vec<(i64, bool)> = (1..=12).map(|m| (m, false)).collect();
+            if nhuan > 0 {
+                let sau = usize::try_from(nhuan).expect("tháng nhỏ");
+                thang.insert(sau, (nhuan, true));
+            }
+            for (k, (month, is_leap)) in thang.into_iter().enumerate() {
+                for day in 1..=29 + i64::from(du >> k & 1) {
+                    let (am, _) = solar_to_lunar_1900(d.0, d.1, d.2).expect("trong phạm vi");
+                    let mong = LunarDate {
+                        year: nam,
+                        month,
+                        day,
+                        is_leap,
+                    };
+                    assert_eq!(am, mong, "{d:?}");
+                    d = add_days(d.0, d.1, d.2, 1);
+                }
+            }
+        }
+        assert_eq!(d, (9, 2, 1967));
+    }
+
+    #[test]
+    fn mien_nam_1968_1975() {
+        let (mut d, mut lech) = ((1, 1, 1967), 0);
+        while d.2 <= 1976 {
+            lech += u32::from(lich_mien_nam_lech(d.0, d.1, d.2).is_some());
+            d = add_days(d.0, d.1, d.2, 1);
+        }
+        assert_eq!(lech, 110);
     }
 
     #[test]
