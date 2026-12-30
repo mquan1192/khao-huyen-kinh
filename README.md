@@ -65,9 +65,10 @@ flowchart LR
 
 ## 🚦 Trạng thái
 
-| Mục | Hiện tại (ngày 29/12/2026) |
+| Mục | Hiện tại (ngày 30/12/2026) |
 |---|---|
 | Giai đoạn | Đang chạy bản Rust `v2.6.0` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
+| Bản kế tiếp | `v2.7.0`: sửa giao diện theo audit, đăng nhập và Sổ của tôi (để tắt sẵn); chờ cài |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 
