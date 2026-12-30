@@ -9,7 +9,7 @@ Mọi kết quả từ `khk tu-vi` thuộc tầng `TRADITIONAL_RULE`, tức là 
 ## Profile engine đang dùng
 | Phần | Profile | Ghi chú |
 |---|---|---|
-| Lịch | `VN_AMLICH_UTC7_V1`; ngày dương trước 1968: `VN_AMLICH_UTC8_1900_1967_V1` | Lịch Việt Nam, UTC+7 cho 1968–2100, UTC+8 cho 1900–1967 (output có lưu ý `LUNAR_PRE1968_UTC8`). Có thể lệch một ngày so với lịch Trung Quốc (ví dụ 19/3/2019) |
+| Lịch | `VN_AMLICH_UTC7_V1`; ngày dương trước 1968: `VN_AMLICH_UTC8_1900_1967_V1` | Lịch Việt Nam, UTC+7 cho 1968–2100, UTC+8 cho 1900–1967 (output có lưu ý `LUNAR_PRE1968_UTC8`; 1901–1967 khớp bảng của Đài thiên văn Hồng Kông). Sinh từ 1968 đến 30/04/1975 ở miền Nam: lưu ý `LICH_MIEN_NAM_1968_1975` cho biết ngày âm theo lịch miền Nam khi khác. Có thể lệch một ngày so với lịch Trung Quốc (ví dụ 19/3/2019) |
 | Mệnh, Thân, 12 cung, Cục | `QUANSHU_WIKISOURCE_TRANSCRIPTION` | Theo bản số hóa Toàn Thư, chưa đối chiếu với bản quét gốc |
 | 14 chính tinh | `QUANSHU_TRANSCRIPTION_RECONSTRUCTED_CROSSCHECK_V1` | Ô Mộc tam cục ngày mùng 5 được tái dựng và đối chiếu chéo |
 | Tứ hóa | `QUANSHU_WIKISOURCE_CURRENT` | Dòng Canh: 日武陰同. Dòng Nhâm: 梁紫府武 (Khoa ở Thiên Phủ). Xem phần dị bản bên dưới |
