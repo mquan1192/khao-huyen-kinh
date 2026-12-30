@@ -19,7 +19,7 @@ Kiểm trên máy thật:
 
 Nội dung theo sách:
 
-- OPEN-002: bản dịch thẻ cổ thư chưa có người hiệu đính (`du-lieu/tri-thuc/cards.yaml`). Bản dịch câu sách ở Lục Nhâm, giải mộng, tướng pháp và bản tiếng Anh, tiếng Nhật cũng vậy (22/12, 23/12).
+- OPEN-002: bản dịch thẻ cổ thư chưa có người hiệu đính (`du-lieu/tri-thuc/cards.yaml`). Bản dịch câu sách ở Lục Nhâm, giải mộng, điềm lạ, Lục Hào, tướng pháp và bản tiếng Anh, tiếng Nhật cũng vậy (22/12, 23/12); riêng giải mộng, điềm lạ, Lục Hào và lời thử mù lá số đã được Claude soát lại với câu Hán ngày 31/12/2026.
 - Huyền Không mới theo một sách; cần sách thứ hai như 地理辨正疏 hoặc 宅運新案 (12/12). Còn thiếu bảng nhập tù của đả kiếp, thu sơn xuất sát (11/12).
 - Kỳ Môn chưa tính nhập mộ, vượng suy của cửa và sao, nên hướng dẫn đọc chưa chỉ được (12/12).
 - Lục Nhâm còn sáu khóa 繁昌, 解離, 二煩, 天寇, 迍福, 災厄 và câu gốc cho cách khởi hành niên (22/12).
@@ -43,6 +43,7 @@ Cũ hơn 24/12/2026:
 
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
+- 2026-12-31 · Soát lời Việt giải mộng, điềm lạ, Lục Hào, trang Khoa học với câu Hán. Chỗ 周公解夢 chép sai chữ thì dịch theo 夢解全書 (`chep_sai`, 39 câu); chỗ hai sách nói ngược nhau thì giữ cả hai (`noi_nguoc`, 17 câu). Điềm 大吉, 大凶 dịch là "rất tốt", "rất xấu"; 小吉 không nâng lên.
 - 2026-12-30 · Chủ dự án cho gộp hết vào hàng chờ deploy: bản `v2.7.0` gồm PR #222 đến #226. Cách hiểu của phiên làm: đăng nhập lên ở trạng thái tắt, vì phía QHome chưa khai báo xong.
 - 2026-12-30 · Chủ dự án cho sửa toàn bộ 26 điểm của đợt audit bằng Q Kit 4.2 (báo cáo ngoài repo). Quy ước giao diện mới: `docs/rust/GIAO_DIEN.md` mục 24. Trang KB này tách quyết định cũ ra `topics/`, trang mã Rust tách theo crate.
 - 2026-12-30 · Chủ dự án chọn "Tự do xem, đăng nhập để lưu": mọi mục xem được không cần đăng nhập; đăng nhập (qua QId, `id.qhome.cloud`) để lưu lá số, lịch sử xem, nhắc ngày và đồng bộ giữa các máy. Cùng ngày duyệt thêm thư viện `qid-client` và chọn không lưu lá số của người dưới 16 tuổi lên tài khoản (vẫn xem bình thường). Tính năng để tắt sẵn; cách làm: `docs/rust/GIAO_DIEN.md` mục 23. Còn mở: cài đặt chờ phần nền của `qhome-network` và chủ dự án chốt.

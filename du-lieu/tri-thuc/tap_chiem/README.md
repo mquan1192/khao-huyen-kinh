@@ -17,7 +17,7 @@ Thư mục này là dữ liệu cho phần tra cứu dân gian, trang KHK hiện
 - 玉匣記 không nói cách tính tháng nhuận cho Tiểu Lục Nhâm.
 - `nen_an` là các điềm nên ẩn trên trang: nói tới tự làm hại mình mà sách khen, hoặc nói thẳng chuyện phòng the.
 
-Lời Việt là bản dịch tóm, chưa có người hiệu đính. Với các câu về bệnh tật, trang cần nhắc người đọc đi khám.
+Lời Việt là bản dịch tóm. Ngày 31/12/2026 Claude đã soát lại toàn bộ với câu Hán và với bản chép 夢解全書 (Mộng Giải Toàn Thư); chưa có người đọc duyệt. Với các câu về bệnh tật, trang cần nhắc người đọc đi khám.
 
 ## Kiểm
 

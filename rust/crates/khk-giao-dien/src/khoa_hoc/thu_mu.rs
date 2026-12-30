@@ -203,7 +203,7 @@ fn hinh(h: &mut Html, tong: usize, dung: usize) {
                     h.the_chu(
                         "text",
                         &[("class", "dinh"), ("x", &giua), ("y", &td(130.0 - cao))],
-                        "Bạn",
+                        "Mình",
                     );
                 }
                 h.the_chu("text", &[("x", &giua), ("y", "155")], &k.to_string());
@@ -234,7 +234,7 @@ pub fn ket_qua(cau: &[KetQuaCau<'_>]) -> String {
             "p",
             &[],
             if dung >= DANG_KE {
-                "Cao hơn đoán mò thường gặp. Đáng để ý, nhưng một người thì vẫn có thể là may. Nhờ thêm người làm để biết chắc hơn."
+                "Cao hơn mức đoán mò thường gặp. Đáng để ý, nhưng một người thì vẫn có thể là may. Nhờ thêm người làm để biết chắc hơn."
             } else if dung <= 3 {
                 "Nằm trong mức đoán mò. Lần này lá số không nhận ra mình rõ hơn lá số của người khác."
             } else {
@@ -260,7 +260,7 @@ pub fn ket_qua(cau: &[KetQuaCau<'_>]) -> String {
                     h.the_chu("p", &[], c.cau.loi[c.dung]);
                     if !trung {
                         h.the("p", &[("class", "mu")], |h| {
-                            h.the_chu("span", &[], "Bạn chọn:");
+                            h.the_chu("span", &[], "Mình chọn:");
                             h.chu(" ");
                             h.the_chu("span", &[], c.cau.loi[c.chon]);
                         });

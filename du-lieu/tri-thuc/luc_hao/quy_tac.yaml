@@ -3,7 +3,7 @@
 # từ ảnh bản khắc 1787 trên archive.org, ngày 22/12/2026). 卜筮正宗 chép lại nhiều quẻ mẫu của 增刪卜易, nên hai sách
 # giống nhau ở quẻ mẫu không tính là hai người thử riêng.
 # - may: máy tính được từ quẻ, tháng, ngày (tên dấu hiệu trong crate khk-dich, luc_hao_sau.rs). Rỗng: cần người đọc quẻ chọn.
-# - y: tóm lời sách bằng tiếng Việt, chưa có người hiệu đính. KHK không kết luận tốt xấu thay sách.
+# - y: tóm lời sách bằng tiếng Việt; Claude đã soát lại với nguyên văn ngày 31/12/2026, chưa có người đọc duyệt. KHK không kết luận tốt xấu thay sách.
 version: 1
 luat:
   - id: tien_than
@@ -44,7 +44,7 @@ luat:
     han: 伏吟
     may: [phuc_ngam_trong, phuc_ngam_ngoai, phuc_ngam_ca_hai]
     cach_tinh: "Quẻ trong hoặc quẻ ngoài đổi giữa Càn và Chấn: hào có động nhưng địa chi hóa ra vẫn y như cũ."
-    y: "Muốn động mà không động được, trong lòng bực bội. Phục ngâm ở trong thì mình không toại ý, ở ngoài thì phía bên kia không yên. Sách chờ ngày tháng xung mở."
+    y: "Muốn động mà không động được, trong lòng bực bội. Phục ngâm ở trong thì mình không toại ý, ở ngoài thì phía bên kia không yên. Sách nói chờ năm tháng xung mở: dụng thần vượng thì toại ý, hưu tù thì buồn lo."
     luu_y: "易林補遺 còn gọi tám quẻ thuần là phục ngâm; QMystic không theo nghĩa này."
     nguon:
       - {trang: 增刪卜易/25, han_van: "內伏吟我心不遂，外伏吟他忌不安。"}
@@ -65,7 +65,7 @@ luat:
     han: 動散
     may: [dong_gap_xung]
     cach_tinh: "Hào động bị ngày xung."
-    y: "Có sách coi là tan, hết sức. 增刪卜易 thử nhiều lần thấy hào có khí thì không tan, chỉ đôi khi hào hưu tù mới tan."
+    y: "Có sách coi là tan, mất hết sức. 增刪卜易 thử nhiều lần thấy hào có khí thì không tan, chỉ đôi khi hào hưu tù mới tan."
     luu_y: "Các sách khác nhau, nên chỉ báo là hào động gặp ngày xung."
     nguon:
       - {trang: 增刪卜易/23, han_van: "旺相者沖之不散，有气者沖之不散，休囚者間有沖散，亦千百中之一二也"}
@@ -75,7 +75,7 @@ luat:
     han: 旬空
     may: [tuan_khong]
     cach_tinh: "Hai địa chi vắng trong tuần mười ngày của ngày gieo."
-    y: "Hào vượng, hào động, hào được ngày hoặc hào động sinh thì chỉ là tạm vắng, chờ ra khỏi tuần. Hào yếu, tĩnh, bị khắc, lại gặp nguyệt phá mới là không thật."
+    y: "Hào vượng, hào động, hào được ngày hoặc hào động sinh thì chỉ là tạm vắng, chờ ra khỏi tuần. Hào hưu tù lại tĩnh, bị ngày hoặc hào động khắc, ẩn mà bị khắc, hay tĩnh mà gặp nguyệt phá thì mới là không hẳn (chân không)."
     luu_y: ""
     nguon:
       - {trang: 增刪卜易/26, han_van: "旺不爲空，動不爲空，有日建動爻生扶者不爲空，動而化空、伏而旺相皆不爲空。"}
@@ -107,7 +107,7 @@ luat:
     may: []
     cach_tinh: "Dần Tỵ Thân; Sửu Tuất Mùi; Tý Mão; Thìn, Ngọ, Dậu, Hợi tự hình."
     y: "Một mình tam hình ít nghiệm. Chỉ đáng lo khi dụng thần đã yếu lại bị hào khác khắc."
-    luu_y: "增刪卜易 nói cả đời chỉ nghiệm một quẻ. 卜筮正宗 còn nói lục hại thử không nghiệm nên không chép."
+    luu_y: "增刪卜易 nói xem mấy chục năm chỉ nghiệm một quẻ. 卜筮正宗 còn nói lục hại thử không nghiệm nên không chép."
     nguon:
       - {trang: 增刪卜易/21, han_van: "獨犯三刑得驗者少，占過數十年只驗得一卦。"}
       - {trang: "archive.org/6_20260507, tờ 53", han_van: "卦中三刑俱全不動用神不傷損有生扶從無有驗六害屢試無驗故不錄出"}
@@ -126,8 +126,8 @@ luat:
     han: 獨發 / 獨靜
     may: []
     cach_tinh: "Năm hào tĩnh, một hào động là độc phát. Năm hào động, một hào tĩnh là độc tĩnh."
-    y: "Chỉ dùng để đoán việc nhanh hay chậm. Tốt xấu vẫn phải xem dụng thần."
-    luu_y: ""
+    y: "Chỉ giúp xem việc nhanh hay chậm, thành hay bại. Tốt xấu vẫn phải xem dụng thần."
+    luu_y: "增刪卜易 nói cả thành bại cũng do dụng thần."
     nguon:
       - {trang: 增刪卜易, han_van: "五爻俱動﹐一爻不動﹐謂之獨靜﹔五爻不動﹐一爻獨動﹐謂之獨發。事之成敗﹐由乎用神"}
       - {trang: "archive.org/6_20260507, tờ 55", han_van: "獨靜獨發不過觀事之成敗遲速至于凶吉當推用神"}
@@ -137,7 +137,7 @@ luat:
     may: []
     cach_tinh: "Phép cũ: bỏ hào yếu lấy hào vượng, bỏ hào tĩnh lấy hào động, bỏ hào bị phá, bị không, bị khắc."
     y: "Hai sách thử lại thì thấy ngày ứng thường rơi vào hào đang không vong hoặc nguyệt phá. 卜筮正宗 còn ưu tiên hào trì Thế và hào được ngày tháng."
-    luu_y: "Hai lời ngược nhau về hào không, hào phá."
+    luu_y: "Phép cũ và lời hai sách ngược nhau ở hào không, hào phá."
     nguon:
       - {trang: 增刪卜易, han_van: "捨其休囚﹐用其旺相﹐捨其靜爻﹐而用動爻﹐捨其月破﹐而用不破﹐捨其旬空﹐用其不空﹐捨其被傷﹐用其不傷。此古法也。"}
       - {trang: 增刪卜易, han_van: "得其驗者﹐應乎旬空月破﹐捨其不空﹐而用旬空﹐捨其不破﹐而用月破。"}

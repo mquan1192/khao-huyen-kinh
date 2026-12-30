@@ -911,7 +911,7 @@ Bảng số của tám hướng	Figures for the eight directions	八方位の数
 Hướng	Direction	方位
 Không có	None	なし
 Số liệu theo giờ của ba năm 2022–2024, tính cho cả một vùng rộng	Hourly data for the three years 2022–2024, covering a wide area	2022～2024年の3年間の1時間ごとのデータで、広い地域の値です
-Nhà bên che, hẻm hẹp hay tầng cao đều làm khác đi	Neighbouring houses, narrow alleys and high floors all change the result	隣家の陰、狭い路地、高層階では値が変わります
+Nhà bên che, hẻm hẹp hay tầng cao đều làm kết quả khác đi	Neighbouring houses, narrow alleys and high floors all change the result	隣家の陰、狭い路地、高層階では値が変わります
 Đo được: nắng và gió của hướng này	Measured: sun and wind for this direction	測った数値：この方位の日当たりと風
 Hướng tốt theo sách	Good direction by the book	書物での吉方位
 Xem nắng gió từng giờ, từng tháng	See sun and wind by hour and month	時刻別・月別の日当たりと風を見る
@@ -941,7 +941,6 @@ Số câu đúng (trục ngang), % số người (cột)	Correct answers (horizo
 Đoạn này đúng với mình tới đâu	How well does this describe you	この文章はどれくらい当てはまりますか
 Chấm từ 1 (sai) tới 5 (rất đúng)	Rate from 1 (wrong) to 5 (very true)	1（違う）から5（とても当てはまる）で評価
 Sinh viên 4,26	Students 4.26	学生 4.26
-Bạn	You	あなた
 Kết quả của Forer	Forer's result	フォアの結果
 Ai đọc cũng nhận được đúng đoạn này	Every reader gets this same passage	誰が読んでも同じ文章です
 Năm 1949, Forer phát cho 39 sinh viên cùng một bản mô tả và nói là viết riêng cho từng người	In 1949 Forer gave 39 students the same description and said it was written for each of them	1949年、フォアは39人の学生に同じ説明文を渡し、一人ひとりのために書いたと伝えました
@@ -954,8 +953,8 @@ Tỉ số chênh (OR), khoảng tin cậy 95%	Odds ratio, 95% confidence interva
 Ba nghiên cứu dùng thước đo khác nhau nên không so thanh này với thanh kia	The three studies use different measures, so do not compare one bar with another	三つの研究は尺度が違うので、棒どうしは比べられません
 Đây là điều đi cùng nhau, chưa chắc cái này gây ra cái kia	These things occur together; one does not necessarily cause the other	同時に見られるという結果で、原因とは限りません
 Cây trong nhà có lọc được không khí	Do house plants clean the air	観葉植物は空気をきれいにするか
-Phòng 20 m² cần ít nhất {n} cây mới lọc bằng cách mở cửa thông gió	A 20 m² room needs at least {1} plants to match opening a window	20 m²の部屋で窓を開けるのと同じ効果を得るには、少なくとも{1}鉢が必要です
-Trồng cây cho đẹp thì được, còn không khí sạch thì mở cửa	Grow plants for their looks; for clean air, open a window	植物は眺めて楽しみ、空気の入れ替えは窓を開けましょう
+Phòng 20 m² cần ít nhất {n} cây mới lọc được ngang với mở cửa thông gió	A 20 m² room needs at least {1} plants to match opening a window	20 m²の部屋で窓を開けるのと同じ効果を得るには、少なくとも{1}鉢が必要です
+Trồng cây cho đẹp thì được, muốn không khí sạch thì mở cửa	Grow plants for their looks; for clean air, open a window	植物は眺めて楽しみ、空気の入れ替えは窓を開けましょう
 Tính từ mức 10 đến 1.000 cây trên mỗi mét vuông	From an estimate of 10 to 1,000 plants per square metre	1平方メートルあたり10～1,000鉢という推定から計算
 Đọc tới {n}	Read up to {1}	{1}までに読んだもの
 {n} trong {n} nguồn mới đọc bản tóm tắt	For {1} of {2} sources only the abstract was read	{2}件のうち{1}件は要約のみを読みました
@@ -984,7 +983,7 @@ Trúng {n}/{n} câu	{1} of {2} right	{2}問中{1}問正解
 Cơ hội đoán mò đúng từng số câu	Chance of each score by guessing	当てずっぽうで各正解数になる確率
 Cột: % số lần đoán mò đúng ngần ấy câu	Bars: % of guessing attempts with that score	棒：当てずっぽうでその正解数になる割合%
 Cột đậm là kết quả lần này	The strong bar is your result	濃い棒があなたの結果です
-Cao hơn đoán mò thường gặp	Higher than guessing usually gets	当てずっぽうの普通の結果より高い値です
+Cao hơn mức đoán mò thường gặp	Higher than guessing usually gets	当てずっぽうの普通の結果より高い値です
 Đáng để ý, nhưng một người thì vẫn có thể là may	Worth noting, but for one person it can still be luck	注目に値しますが、一人だけなら偶然もありえます
 Nhờ thêm người làm để biết chắc hơn	Ask more people to be surer	確かめるには、もっと多くの人に試してもらいましょう
 Nằm trong mức đoán mò	Within the range of guessing	当てずっぽうの範囲内です
@@ -992,7 +991,7 @@ Lần này lá số không nhận ra mình rõ hơn lá số của người khá
 Nhỉnh hơn trung bình nhưng đoán mò vẫn hay đạt	A little above average, but guessing often gets there too	平均より少し上ですが、当てずっぽうでもよく出る結果です
 Chưa kết luận được gì	No conclusion can be drawn	まだ結論は出せません
 Xem đáp án từng câu	See the answer to each question	各問の答えを見る
-Bạn chọn	You chose	あなたの選択
+Mình chọn	You chose	あなたの選択
 Lời lấy từ Tử Vi Đẩu Số Toàn Thư quyển 2, theo chính tinh của từng cung, viết gọn lại	Statements come from Zi Wei Dou Shu Quan Shu, volume 2, by the main star of each palace, shortened	文は紫微斗数全書巻二から、各宮の主星ごとに短くまとめたものです
 Cung có hai chính tinh thì lấy sao đứng trước trong sách; cung trống thì mượn sao cung đối diện	With two main stars, the one listed first in the book is used; an empty palace borrows from the opposite one	主星が二つある宮は書物で先に出る星、空宮は対宮の星を使います
 Bài thử chưa xét sao đi kèm và bỏ cung Tật Ách	The test ignores companion stars and leaves out the Health palace	同宮のほかの星は考えず、疾厄宮は除いています

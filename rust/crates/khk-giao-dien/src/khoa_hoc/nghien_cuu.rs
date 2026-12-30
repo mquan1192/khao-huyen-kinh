@@ -155,7 +155,7 @@ fn hinh_cay(h: &mut Html, d: &Value) {
             }
             h.the("path", &[("d", &net)], |_| {});
         });
-        h.the_chu("p", &[], &format!("Phòng 20 m² cần ít nhất {it} cây mới lọc bằng cách mở cửa thông gió. Trồng cây cho đẹp thì được, còn không khí sạch thì mở cửa."));
+        h.the_chu("p", &[], &format!("Phòng 20 m² cần ít nhất {it} cây mới lọc được ngang với mở cửa thông gió. Trồng cây cho đẹp thì được, muốn không khí sạch thì mở cửa."));
         h.the("figcaption", &[], |h| {
             h.the_chu("span", &[], "Tính từ mức 10 đến 1.000 cây trên mỗi mét vuông.");
             h.chu(" ");

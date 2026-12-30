@@ -25,4 +25,4 @@ cargo run -q -p khk-cong-cu -- kiem          # chạy trong rust/
 cargo run -q -p khk-cong-cu -- truc-tuyen    # tải lại các trang, so từng câu Hán
 ```
 
-Phép tính ở crate `khk-dich`; test của crate so với các bảng quẻ in trong sách. Lời tóm bằng tiếng Việt chưa có người hiệu đính.
+Phép tính ở crate `khk-dich`; test của crate so với các bảng quẻ in trong sách. Lời tóm bằng tiếng Việt đã được Claude soát lại với nguyên văn ngày 31/12/2026, chưa có người đọc duyệt.

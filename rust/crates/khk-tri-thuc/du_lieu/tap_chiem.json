@@ -45,7 +45,20 @@
     "狼啖腳者主不得": "狼啖脚者主不行",
     "蝦變魚主失財物": "蝦蟇变魚主失物",
     "蜂蝶交戲事不成": "蝴蝶交戲事不成",
-    "食薤者有重傷至": "食薤者主重喪至"
+    "食薤者有重傷至": "食薤者主重喪至",
+    "天愈鐃益壽命吉": "天光欲曉壽命長",
+    "天地富所求皆得": "天地相合求皆得",
+    "雲霧遮事大吉利": "雲霧遮身主大吉",
+    "雷霆作事官位至": "雷霆作聲官位至",
+    "戴官登車官欲遷": "載冠登車官欲遷",
+    "拾得官帶祿位至": "夢拾冠帶祿位至",
+    "女子著衣平無事": "女人穿彩平無事",
+    "與人著青家人散": "衆人穿青家人散",
+    "死央瓦落婦爭鬥": "鴛鴦瓦落婦爭鬪",
+    "房在井中主見病": "屋在井中主児病",
+    "緩印改遷生貴子": "印綬改還生貴子",
+    "人砍頭腦中二吉": "人砍頭腦中二名",
+    "涓麴必主枉屈事": "酒麯必主枉屈事"
    },
    "noi_nguoc": {
     "修平田地大吉昌": {
@@ -83,6 +96,38 @@
     "買人田宅主進職": {
      "han": "置人田宅主退職",
      "vi": "mất chức"
+    },
+    "群馬奔遠百凶解": {
+     "han": "羣馬奔走百事凶",
+     "vi": "trăm việc xấu"
+    },
+    "法師登座主疾病": {
+     "han": "法師登位三病除",
+     "vi": "khỏi bệnh"
+    },
+    "還人錢物疾病去": {
+     "han": "還人錢穀主病至",
+     "vi": "ốm đau"
+    },
+    "著白衣主有人請": {
+     "han": "着白衣服喪服至",
+     "vi": "có tang"
+    },
+    "人在外呼之招凶": {
+     "han": "人在外招呼大吉",
+     "vi": "rất tốt"
+    },
+    "器皿落井有吉事": {
+     "han": "器血落井主急事",
+     "vi": "có việc gấp"
+    },
+    "病人哭笑疾病除": {
+     "han": "病人哭疾未得痊",
+     "vi": "bệnh chưa khỏi"
+    },
+    "自身白衣人所謀": {
+     "han": "自身白衣主人請",
+     "vi": "có người mời"
     }
    }
   },
@@ -118,7 +163,7 @@
      ],
      [
       "乘龍上天大主貴",
-      "Cưỡi rồng lên trời: rất quý"
+      "Cưỡi rồng lên trời: rất hiển quý"
      ],
      [
       "上天求妻兒女貴",
@@ -146,7 +191,7 @@
      ],
      [
       "天愈鐃益壽命吉",
-      "Trời quang tạnh dần: thêm tuổi thọ, tốt"
+      "Trời sắp sáng: thêm tuổi thọ, tốt"
      ],
      [
       "渡天河主有所吉",
@@ -154,7 +199,7 @@
      ],
      [
       "天地富所求皆得",
-      "Trời đất giàu có: cầu gì cũng được"
+      "Trời đất hợp nhau: cầu gì cũng được"
      ],
      [
       "天公使有大吉祥",
@@ -190,7 +235,7 @@
      ],
      [
       "負抱日月貴侯王",
-      "Ôm, cõng mặt trời, mặt trăng: làm quan lớn"
+      "Ôm, cõng mặt trời, mặt trăng: quý ngang bậc vương hầu"
      ],
      [
       "吞日月當生貴子",
@@ -218,7 +263,7 @@
      ],
      [
       "日入懷貴子月女",
-      "Mặt trời, mặt trăng vào lòng: sinh con quý"
+      "Mặt trời, mặt trăng vào lòng: mặt trời sinh con trai quý, mặt trăng sinh con gái"
      ],
      [
       "拜星月燒香大吉",
@@ -270,7 +315,7 @@
      ],
      [
       "雲霧遮事大吉利",
-      "Mây mù che phủ: việc rất thuận"
+      "Mây mù che mình: rất tốt lành"
      ],
      [
       "黑雲至地時氣病",
@@ -485,7 +530,7 @@
      ],
      [
       "與人分花主分散",
-      "Chia hoa cho người: chia lìa"
+      "Chia hoa cho người khác: chia lìa"
      ],
      [
       "枯木開花子孫興",
@@ -509,7 +554,7 @@
      ],
      [
       "擔木來家得財喜",
-      "Vác gỗ về nhà: được của"
+      "Vác gỗ về nhà: được của, có việc mừng"
      ],
      [
       "砍伐大樹多得財",
@@ -517,7 +562,7 @@
      ],
      [
       "草木茂盛家道興",
-      "Cây cỏ tươi tốt: nhà lên"
+      "Cây cỏ tươi tốt: nhà hưng thịnh"
      ],
      [
       "門中生果樹有子",
@@ -573,7 +618,7 @@
      ],
      [
       "掃地除糞家欲破",
-      "Quét đất, đổ phân: nhà sắp hao"
+      "Quét đất, dọn phân: nhà sắp sa sút"
      ],
      [
       "糞土堆者錢財聚",
@@ -588,7 +633,7 @@
     "diem": [
      [
       "自身白衣人所謀",
-      "Mình mặc áo trắng: bị người mưu tính"
+      "Mình mặc áo trắng: bị người khác mưu tính"
      ],
      [
       "梳頭洗面百憂去",
@@ -604,7 +649,7 @@
      ],
      [
       "身病蟲生得軍職",
-      "Người bệnh sinh sâu bọ: được chức trong quân"
+      "Mình bệnh, sinh giòi bọ: được chức trong quân"
      ],
      [
       "身上蟲行病患安",
@@ -684,7 +729,7 @@
      ],
      [
       "露頭披髮主人謀",
-      "Đầu trần xõa tóc: bị người mưu tính"
+      "Đầu trần xõa tóc: bị người khác mưu tính"
      ],
      [
       "披髮蓋面官訟至",
@@ -743,11 +788,11 @@
      ],
      [
       "拾得官帶祿位至",
-      "Nhặt được đai quan: được chức"
+      "Nhặt được mũ đai: được chức"
      ],
      [
       "與人公服主得職",
-      "Cho người ta áo quan: có chức"
+      "Cho người khác áo quan: được chức"
      ],
      [
       "人與公服加官職",
@@ -755,7 +800,7 @@
      ],
      [
       "女著冠帶主生子",
-      "Con gái đội mũ thắt đai: sinh con trai"
+      "Phụ nữ đội mũ thắt đai: sinh con trai"
      ],
      [
       "洗笏染服新官來",
@@ -771,7 +816,7 @@
      ],
      [
       "與人笏綬主官遷",
-      "Cho người hốt và dải ấn: lên chức"
+      "Cho người khác hốt và dải ấn: lên chức"
      ],
      [
       "腰帶者主官至吉",
@@ -815,7 +860,7 @@
      ],
      [
       "與人衣服主患至",
-      "Cho người quần áo: lo buồn đến"
+      "Cho người khác quần áo: lo buồn đến"
      ],
      [
       "裁衣著孛衣皆吉",
@@ -847,7 +892,7 @@
      ],
      [
       "與人著青家人散",
-      "Cho người áo xanh: người nhà tản đi"
+      "Nhiều người mặc áo xanh: người nhà tản đi"
      ],
      [
       "眾人著白主官事",
@@ -855,7 +900,7 @@
      ],
      [
       "眾人著緋大吉利",
-      "Nhiều người mặc áo đỏ: rất lợi"
+      "Nhiều người mặc áo đỏ: rất tốt lành"
      ],
      [
       "妻著夫衣生貴子",
@@ -863,11 +908,11 @@
      ],
      [
       "女子著衣平無事",
-      "Con gái mặc quần áo: bình yên"
+      "Phụ nữ mặc áo màu: bình yên"
      ],
      [
       "與人共衣妻私情",
-      "Mặc chung áo với người: vợ có tình riêng"
+      "Mặc chung áo với người khác: vợ có tình riêng"
      ],
      [
       "失卻衣服妻難產",
@@ -891,7 +936,7 @@
      ],
      [
       "脫靴束帶主有凶",
-      "Cởi giày tháo đai: xấu"
+      "Cởi giày, thắt đai: xấu"
      ],
      [
       "鞋破子孫妻妾病",
@@ -926,7 +971,7 @@
      ],
      [
       "旌旂有龍大吉利",
-      "Cờ có hình rồng: rất lợi"
+      "Cờ có hình rồng: rất tốt lành"
      ],
      [
       "抱旌節主貴人扶",
@@ -938,7 +983,7 @@
      ],
      [
       "造旌蓋主大吉利",
-      "Làm cờ lọng: rất lợi"
+      "Làm cờ lọng: rất tốt lành"
      ],
      [
       "羽蓋蓋身主富貴",
@@ -958,15 +1003,15 @@
      ],
      [
       "白蓋覆身大吉利",
-      "Lọng trắng che người: rất lợi"
+      "Lọng trắng che người: rất tốt lành"
      ],
      [
       "見做新旌大吉利",
-      "Thấy làm cờ mới: rất lợi"
+      "Thấy làm cờ mới: rất tốt lành"
      ],
      [
       "與人分傘主分散",
-      "Chia dù cho người: chia lìa"
+      "Chia dù cho người khác: chia lìa"
      ],
      [
       "拔刀出行主大吉",
@@ -994,7 +1039,7 @@
      ],
      [
       "刀斧自傷大吉利",
-      "Tự làm mình bị thương vì dao rìu: rất lợi"
+      "Tự làm mình bị thương vì dao rìu: rất tốt lành"
      ],
      [
       "得人刀斧祿位至",
@@ -1018,11 +1063,11 @@
      ],
      [
       "與人刀劍皆主凶",
-      "Cho người đao kiếm: đều xấu"
+      "Cho người khác đao kiếm: đều xấu"
      ],
      [
       "劍在床頭大吉利",
-      "Kiếm đặt đầu giường: rất lợi"
+      "Kiếm đặt đầu giường: rất tốt lành"
      ],
      [
       "女人帶刀大吉慶",
@@ -1105,7 +1150,7 @@
      ],
      [
       "見老君言有仙分",
-      "Thấy Lão Quân nói chuyện: có duyên với đạo"
+      "Thấy Lão Quân nói chuyện: có duyên tiên"
      ],
      [
       "拜佛欲動大有財",
@@ -1113,7 +1158,7 @@
      ],
      [
       "看火上陳事大吉",
-      "Dâng lời lên trên: rất tốt"
+      "Nhìn lửa, trình việc lên trên: rất tốt"
      ],
      [
       "神佛嗔怒皆不吉",
@@ -1121,7 +1166,7 @@
      ],
      [
       "王侯並坐大吉利",
-      "Ngồi ngang với vương hầu: rất lợi"
+      "Ngồi ngang với vương hầu: rất tốt lành"
      ],
      [
       "來見貴人不得凶",
@@ -1133,7 +1178,7 @@
      ],
      [
       "使命入門大吉利",
-      "Sứ giả vào nhà: rất lợi"
+      "Sứ giả vào nhà: rất tốt lành"
      ],
      [
       "白衣召作便死亡",
@@ -1149,7 +1194,7 @@
      ],
      [
       "人云大好者即凶",
-      "Người ta khen mình tốt: là xấu"
+      "Có người khen mình rất tốt: xấu"
      ],
      [
       "人云死者得長命",
@@ -1177,7 +1222,7 @@
      ],
      [
       "身生羽翼飛大吉",
-      "Mình mọc cánh bay: rất lợi"
+      "Mình mọc cánh bay: rất tốt"
      ],
      [
       "身逃去得脫病去",
@@ -1185,7 +1230,7 @@
      ],
      [
       "與人交易主有疾",
-      "Mua bán với người: đau ốm"
+      "Mua bán với người khác: đau ốm"
      ],
      [
       "貧窮兵居主大吉",
@@ -1244,7 +1289,7 @@
      ],
      [
       "家起高樓安穩事",
-      "Nhà dựng lầu cao: việc vững"
+      "Nhà dựng lầu cao: mọi việc yên ổn"
      ],
      [
       "上城為人所拽吉",
@@ -1272,7 +1317,7 @@
      ],
      [
       "蓋城上屋大吉利",
-      "Lợp nhà trên thành: rất lợi"
+      "Lợp nhà trên thành: rất tốt lành"
      ],
      [
       "上屋主富出園吉",
@@ -1316,11 +1361,11 @@
      ],
      [
       "人或典房主官位",
-      "Người ta cho thuê nhà: có chức"
+      "Có người cầm nhà: được chức"
      ],
      [
       "家道貧窮大吉利",
-      "Nhà nghèo túng: lại rất lợi"
+      "Nhà nghèo túng: lại rất tốt lành"
      ],
      [
       "洒掃宅舍遠人來",
@@ -1340,11 +1385,11 @@
      ],
      [
       "踰牆渡宅百事去",
-      "Vượt tường qua nhà: trăm việc xong"
+      "Vượt tường qua nhà: trăm việc qua đi"
      ],
      [
       "與人爭屋主大凶",
-      "Tranh nhà với người: rất xấu"
+      "Tranh nhà với người khác: rất xấu"
      ],
      [
       "與婦人爭屋主吉",
@@ -1360,7 +1405,7 @@
      ],
      [
       "妻男牆下官位至",
-      "Vợ chồng đứng dưới tường: được chức"
+      "Vợ con đứng dưới tường: được chức"
      ],
      [
       "牆上掘土主更政",
@@ -1372,7 +1417,7 @@
      ],
      [
       "死央瓦落婦爭鬥",
-      "Ngói uyên ương rơi: vợ chồng cãi nhau"
+      "Ngói uyên ương rơi: phụ nữ tranh cãi"
      ],
      [
       "屋中生馬男信至",
@@ -1435,7 +1480,7 @@
      ],
      [
       "門戶大開大吉利",
-      "Cửa mở rộng: rất lợi"
+      "Cửa mở rộng: rất tốt lành"
      ],
      [
       "門更新主生貴子",
@@ -1479,7 +1524,7 @@
      ],
      [
       "修移門戶大吉利",
-      "Sửa, dời cửa: rất lợi"
+      "Sửa, dời cửa: rất tốt lành"
      ],
      [
       "石為門戶主壽命",
@@ -1515,7 +1560,7 @@
      ],
      [
       "井枯涸者家財散",
-      "Giếng khô: của nhà tản đi"
+      "Giếng khô: của cải tiêu tán"
      ],
      [
       "井中照身祿位至",
@@ -1527,7 +1572,7 @@
      ],
      [
       "房在井中主見病",
-      "Phòng ở trong giếng: thấy bệnh"
+      "Phòng ở trong giếng: con ốm"
      ],
      [
       "取井水清吉混凶",
@@ -1535,15 +1580,15 @@
      ],
      [
       "井水負泥出財主",
-      "Nước giếng lẫn bùn: ra của"
+      "Nước giếng lẫn bùn: nhà có người giàu"
      ],
      [
       "井中欲乾家欲破",
-      "Giếng sắp cạn: nhà sắp hao"
+      "Giếng sắp cạn: nhà sắp sa sút"
      ],
      [
       "井中有魚身主貴",
-      "Trong giếng có cá: người trở nên quý"
+      "Trong giếng có cá: thân phận cao quý"
      ],
      [
       "窺井有聲口舌生",
@@ -1567,7 +1612,7 @@
      ],
      [
       "淘井造井主大貴",
-      "Khơi giếng, đào giếng: rất quý"
+      "Khơi giếng, đào giếng: rất hiển quý"
      ],
      [
       "器皿落井有吉事",
@@ -1599,7 +1644,7 @@
      ],
      [
       "修造廚灶大吉利",
-      "Sửa bếp: rất lợi"
+      "Sửa bếp: rất tốt lành"
      ],
      [
       "在官廚中得財祿",
@@ -1619,7 +1664,7 @@
      ],
      [
       "廁中屎溢大吉利",
-      "Nhà xí đầy tràn: rất lợi"
+      "Nhà xí đầy tràn: rất tốt lành"
      ],
      [
       "糞中坐者主大凶",
@@ -1642,7 +1687,7 @@
      ],
      [
       "金銀珠玉大吉利",
-      "Vàng bạc, châu ngọc: rất lợi"
+      "Vàng bạc, châu ngọc: rất tốt lành"
      ],
      [
       "金銀杯皿有貴孕",
@@ -1666,7 +1711,7 @@
      ],
      [
       "珠玉滿懷主大凶",
-      "Châu ngọc đầy lòng: rất xấu"
+      "Châu ngọc ôm đầy lòng: rất xấu"
      ],
      [
       "得玉碗器物皆吉",
@@ -1690,7 +1735,7 @@
      ],
      [
       "還人錢物疾病去",
-      "Trả tiền, đồ cho người: khỏi bệnh"
+      "Trả tiền, đồ cho người khác: khỏi bệnh"
      ],
      [
       "拾得錢物皆大吉",
@@ -1702,7 +1747,7 @@
      ],
      [
       "家中分財主離敗",
-      "Trong nhà chia của: chia lìa, hao hụt"
+      "Trong nhà chia của: chia lìa, sa sút"
      ],
      [
       "贈彩帛者主有權",
@@ -1718,7 +1763,7 @@
      ],
      [
       "與人絲帛大凶惡",
-      "Cho người tơ lụa: rất xấu"
+      "Cho người khác tơ lụa: rất xấu"
      ],
      [
       "得他人麻布衣凶",
@@ -1730,7 +1775,7 @@
      ],
      [
       "與人衣服官事至",
-      "Cho người quần áo: dính việc quan"
+      "Cho người khác quần áo: dính việc quan"
      ],
      [
       "尋絲絹主進入口",
@@ -1742,7 +1787,7 @@
      ],
      [
       "經絡者主被人辱",
-      "Mắc sợi dệt: bị người làm nhục"
+      "Mắc sợi dệt: bị người khác làm nhục"
      ],
      [
       "箱器主口舌之事",
@@ -1813,7 +1858,7 @@
      ],
      [
       "人與梳篦得美妾",
-      "Được người cho lược: được vợ đẹp"
+      "Được người khác cho lược: được vợ lẽ đẹp"
      ],
      [
       "牙木梳舊事盡去",
@@ -1860,7 +1905,7 @@
     "diem": [
      [
       "床帳改主官遷移",
-      "Thay giường màn: dời chỗ, lên chức"
+      "Thay giường màn: chuyển chức"
      ],
      [
       "舒展床帳大富貴",
@@ -2008,7 +2053,7 @@
      ],
      [
       "棳盆脫底主財散",
-      "Chậu gỗ thủng đáy: của tản đi"
+      "Chậu gỗ thủng đáy: của cải tiêu tán"
      ],
      [
       "入盆甕器大富貴",
@@ -2040,7 +2085,7 @@
      ],
      [
       "桌架於宅事不成",
-      "Giá bàn trong nhà: việc không thành"
+      "Kê bàn trong nhà: việc không thành"
      ],
      [
       "鋸主有斷決之事",
@@ -2052,7 +2097,7 @@
      ],
      [
       "鎚鑽者主侵害事",
-      "Búa, dùi: bị người lấn hại"
+      "Búa, dùi: bị người khác lấn hại"
      ],
      [
       "鎚欲舉動有人持",
@@ -2060,11 +2105,11 @@
      ],
      [
       "鑿主被人驅使吉",
-      "Đục: bị người sai khiến, tốt"
+      "Đục: bị người khác sai khiến, tốt"
      ],
      [
       "熨斗盛火好事成",
-      "Bàn là than đỏ: việc thành"
+      "Bàn ủi đầy than hồng: việc tốt thành"
      ],
      [
       "燻籠者益增田產",
@@ -2072,7 +2117,7 @@
      ],
      [
       "人與秤者主權位",
-      "Được người cho cân: có quyền vị"
+      "Được người khác cho cân: có quyền, có chức"
      ],
      [
       "繩索主長命大吉",
@@ -2127,11 +2172,11 @@
      ],
      [
       "與人同船主移居",
-      "Đi chung thuyền với người: dời chỗ ở"
+      "Đi chung thuyền với người khác: dời chỗ ở"
      ],
      [
       "乘船風帆大吉利",
-      "Thuyền giương buồm: rất lợi"
+      "Thuyền giương buồm: rất tốt lành"
      ],
      [
       "乘船見舵主安穩",
@@ -2175,7 +2220,7 @@
      ],
      [
       "車輪折倒主破敗",
-      "Bánh xe gãy đổ: hao hụt"
+      "Bánh xe gãy đổ: sa sút"
      ],
      [
       "車載不起厄事去",
@@ -2290,7 +2335,7 @@
      ],
      [
       "夫妻入市主置產",
-      "Vợ chồng đi chợ: tậu của cải"
+      "Vợ chồng đi chợ: tậu thêm tài sản"
      ],
      [
       "見市中無人主凶",
@@ -2412,15 +2457,15 @@
      ],
      [
       "與人飲酒有口舌",
-      "Uống rượu với người: có cãi vã"
+      "Uống rượu với người khác: có cãi vã"
      ],
      [
       "與人吃會富貴至",
-      "Ăn hội với người: giàu sang đến"
+      "Ăn tiệc cùng người khác: giàu sang đến"
      ],
      [
       "筵會客人家欲破",
-      "Mở tiệc đãi khách: nhà sắp hao"
+      "Mở tiệc đãi khách: nhà sắp sa sút"
      ],
      [
       "飲酒者主哭泣事",
@@ -2444,11 +2489,11 @@
      ],
      [
       "與人吃乳尊親至",
-      "Uống sữa với người: bậc trên đến"
+      "Uống sữa với người khác: bậc trên đến"
      ],
      [
       "與人吃蜜大吉利",
-      "Ăn mật với người: rất lợi"
+      "Ăn mật với người khác: rất tốt lành"
      ],
      [
       "嘔吐者病人主瘥",
@@ -2488,7 +2533,7 @@
      ],
      [
       "食鵝肉主妾疾病",
-      "Ăn thịt ngỗng: vợ ốm"
+      "Ăn thịt ngỗng: vợ lẽ ốm"
      ],
      [
       "食雞鴨等肉皆吉",
@@ -2508,7 +2553,7 @@
      ],
      [
       "食餅食飯心不遂",
-      "Ăn bánh, ăn cơm: lòng không toại"
+      "Ăn bánh, ăn cơm: không được như ý"
      ],
      [
       "食瓜子主生貴子",
@@ -2575,7 +2620,7 @@
     "diem": [
      [
       "塚墓高者大吉利",
-      "Mồ mả cao: rất lợi"
+      "Mồ mả cao: rất tốt lành"
      ],
      [
       "新塚棺槨主憂除",
@@ -2694,7 +2739,7 @@
      ],
      [
       "君王隊伍有異名",
-      "Quân của vua xếp hàng: có tiếng lạ"
+      "Quân của vua xếp hàng: có tiếng tăm khác thường"
      ],
      [
       "得大赦者宅舍凶",
@@ -2730,7 +2775,7 @@
      ],
      [
       "緩印改遷生貴子",
-      "Tháo dải ấn: đổi chức, sinh con quý"
+      "Thay ấn và dải ấn: sinh con quý"
      ],
      [
       "碁子主添丁進口",
@@ -2813,7 +2858,7 @@
     "diem": [
      [
       "與人哭泣有慶賀",
-      "Khóc với người: có việc mừng"
+      "Khóc với người khác: có việc mừng"
      ],
      [
       "放聲大哭歡樂至",
@@ -2849,7 +2894,7 @@
      ],
      [
       "與人拍板有口舌",
-      "Cho người phách gõ: có cãi vã"
+      "Cho người khác phách gõ: có cãi vã"
      ],
      [
       "堂上歌樂主喪事",
@@ -2921,7 +2966,7 @@
      ],
      [
       "子死者有添喜事",
-      "Thấy con mất: có việc mừng thêm"
+      "Thấy con mất: có thêm việc mừng"
      ],
      [
       "見先亡尊長大吉",
@@ -2940,7 +2985,7 @@
     "diem": [
      [
       "諸佛菩薩大吉利",
-      "Thấy Phật, Bồ Tát: rất lợi"
+      "Thấy Phật, Bồ Tát: rất tốt lành"
      ],
      [
       "法師登座主疾病",
@@ -2960,7 +3005,7 @@
      ],
      [
       "造旛蓋者大吉利",
-      "Làm phướn lọng: rất lợi"
+      "Làm phướn lọng: rất tốt lành"
      ],
      [
       "僧師教人唸經吉",
@@ -2968,7 +3013,7 @@
      ],
      [
       "道士女冠言語吉",
-      "Đạo sĩ, nữ quan nói chuyện: tốt"
+      "Đạo sĩ, nữ đạo sĩ nói chuyện: tốt"
      ],
      [
       "和尚尼姑看經悶",
@@ -2980,7 +3025,7 @@
      ],
      [
       "堂上神佛大吉利",
-      "Thần Phật trong nhà: rất lợi"
+      "Thần Phật trong nhà: rất tốt lành"
      ],
      [
       "神佛不成形大凶",
@@ -3004,7 +3049,7 @@
      ],
      [
       "祭祀神道大吉利",
-      "Cúng thần: rất lợi"
+      "Cúng thần: rất tốt lành"
      ],
      [
       "身受戒行者子孝",
@@ -3035,7 +3080,7 @@
     "diem": [
      [
       "被人殺害者大吉",
-      "Bị người giết: rất tốt"
+      "Bị người khác giết: rất tốt"
      ],
      [
       "殺死他人大富貴",
@@ -3063,7 +3108,7 @@
      ],
      [
       "砍刺見血主大吉",
-      "Đứt ngón tay thấy máu: rất tốt"
+      "Chém ngón tay thấy máu: rất tốt"
      ],
      [
       "炙身見血流大吉",
@@ -3079,15 +3124,15 @@
      ],
      [
       "人砍頭腦中二吉",
-      "Bị người chém vào đầu: tốt"
+      "Bị người khác chém đầu: thi đỗ hạng nhì"
      ],
      [
       "被人打者主得力",
-      "Bị người đánh: có thêm sức"
+      "Bị người khác đánh: có thêm sức"
      ],
      [
       "被人腳踢主求財",
-      "Bị người đá: đi cầu của"
+      "Bị người khác đá: đi cầu của"
      ],
      [
       "打妻妾者主失力",
@@ -3107,7 +3152,7 @@
      ],
      [
       "兄弟相打大吉利",
-      "Anh em đánh nhau: rất lợi"
+      "Anh em đánh nhau: rất tốt lành"
      ],
      [
       "被妻妾打主凶事",
@@ -3119,7 +3164,7 @@
      ],
      [
       "被人簽刺大吉昌",
-      "Bị người đâm: rất tốt"
+      "Bị người khác đâm: rất tốt"
      ],
      [
       "手措折者主子病",
@@ -3131,19 +3176,19 @@
      ],
      [
       "與人相罵者主吉",
-      "Mắng nhau với người: tốt"
+      "Mắng nhau với người khác: tốt"
      ],
      [
       "被罵佯顛大貴至",
-      "Bị mắng, giả điên: rất quý"
+      "Bị mắng, giả điên: rất hiển quý"
      ],
      [
       "被人凌辱主得財",
-      "Bị người lấn nhục: được của"
+      "Bị người khác lấn nhục: được của"
      ],
      [
       "殺豬豖者大吉利",
-      "Giết heo: rất lợi"
+      "Giết heo: rất tốt lành"
      ],
      [
       "殺羊打羊主病凶",
@@ -3171,7 +3216,7 @@
      ],
      [
       "殺鳥雀妻妾災難",
-      "Giết chim sẻ: vợ gặp nạn"
+      "Giết chim: vợ gặp nạn"
      ],
      [
       "殺雞鵝鴨主大吉",
@@ -3206,7 +3251,7 @@
      ],
      [
       "入牢獄主有大貴",
-      "Vào nhà lao: rất quý"
+      "Vào nhà lao: rất hiển quý"
      ],
      [
       "盜賊自入獄大凶",
@@ -3238,7 +3283,7 @@
      ],
      [
       "繩索繫身大吉利",
-      "Dây buộc người: rất lợi"
+      "Dây buộc người: rất tốt lành"
      ],
      [
       "身被羅網主官事",
@@ -3254,11 +3299,11 @@
      ],
      [
       "被人作賤者大吉",
-      "Bị người chà đạp: rất tốt"
+      "Bị người khác chà đạp: rất tốt"
      ],
      [
       "被人綁住疾病至",
-      "Bị người trói: ốm đau"
+      "Bị người khác trói: ốm đau"
      ],
      [
       "被官打身主孝服",
@@ -3282,11 +3327,11 @@
      ],
      [
       "吏引入司主大吉",
-      "Lại dịch dẫn vào ty: rất tốt"
+      "Nha lại dẫn vào công đường: rất tốt"
      ],
      [
       "為吏所錄有急事",
-      "Bị lại dịch ghi tên: có việc gấp"
+      "Bị nha lại ghi tên: có việc gấp"
      ],
      [
       "貴人走馬官事明",
@@ -3333,7 +3378,7 @@
      ],
      [
       "身在禾中大吉利",
-      "Mình ở trong lúa: rất lợi"
+      "Mình ở trong lúa: rất tốt lành"
      ],
      [
       "破敗田地主大吉",
@@ -3341,7 +3386,7 @@
      ],
      [
       "割收田禾家居安",
-      "Gặt lúa: ở yên"
+      "Gặt lúa: nhà cửa yên ổn"
      ],
      [
       "屋上生禾官位吉",
@@ -3365,7 +3410,7 @@
      ],
      [
       "穀穗齊秀大吉利",
-      "Bông lúa trổ đều: rất lợi"
+      "Bông lúa trổ đều: rất tốt lành"
      ],
      [
       "米谷堆吉散主凶",
@@ -3381,7 +3426,7 @@
      ],
      [
       "米麥相排大吉利",
-      "Gạo và mì xếp cạnh nhau: rất lợi"
+      "Gạo và mì xếp cạnh nhau: rất tốt lành"
      ],
      [
       "坐臥米麥主大吉",
@@ -3397,7 +3442,7 @@
      ],
      [
       "得禾忽失主得志",
-      "Được lúa rồi mất: đắc chí"
+      "Được lúa rồi mất: thỏa chí"
      ],
      [
       "粟米必有獻物至",
@@ -3429,7 +3474,7 @@
      ],
      [
       "麻生如林大吉利",
-      "Cây gai mọc như rừng: rất lợi"
+      "Cây gai mọc như rừng: rất tốt lành"
      ]
     ]
    },
@@ -3456,7 +3501,7 @@
      ],
      [
       "自在水中大吉利",
-      "Tự ở trong nước: rất lợi"
+      "Mình ở trong nước: rất tốt lành"
      ],
      [
       "自跌水中不出凶",
@@ -3472,7 +3517,7 @@
      ],
      [
       "大水澄清大吉利",
-      "Nước lớn trong veo: rất lợi"
+      "Nước lớn trong veo: rất tốt lành"
      ],
      [
       "人家有水兒子亡",
@@ -3520,7 +3565,7 @@
      ],
      [
       "身在火中貴人扶",
-      "Mình ở trong lửa: người quý giúp"
+      "Mình ở trong lửa: được người quý giúp"
      ],
      [
       "火煙黑色主疾病",
@@ -3536,7 +3581,7 @@
      ],
      [
       "宅中火光大吉利",
-      "Trong nhà có ánh lửa: rất lợi"
+      "Trong nhà có ánh lửa: rất tốt lành"
      ],
      [
       "廚中火出有急事",
@@ -3572,11 +3617,11 @@
      ],
      [
       "強賊入宅主家破",
-      "Cướp vào nhà: nhà hao"
+      "Cướp vào nhà: nhà sa sút"
      ],
      [
       "與賊同行大吉利",
-      "Đi cùng kẻ trộm: rất lợi"
+      "Đi cùng kẻ trộm: rất tốt lành"
      ],
      [
       "己身作賊所求得",
@@ -3611,7 +3656,7 @@
      ],
      [
       "廁中乾者主家破",
-      "Nhà xí khô: nhà hao"
+      "Nhà xí khô: nhà sa sút"
      ],
      [
       "架廁屋主有財喜",
@@ -3619,7 +3664,7 @@
      ],
      [
       "挑糞回家大吉利",
-      "Gánh phân về nhà: rất lợi"
+      "Gánh phân về nhà: rất tốt lành"
      ],
      [
       "在泥中所求不成",
@@ -3651,7 +3696,7 @@
      ],
      [
       "被辱罵惹人詞訟",
-      "Bị người mắng nhục: dính kiện tụng"
+      "Bị người khác mắng nhục: dính kiện tụng"
      ]
     ]
    },
@@ -3686,7 +3731,7 @@
      ],
      [
       "龍飛有官位大貴",
-      "Rồng bay: có chức, rất quý"
+      "Rồng bay: có chức, rất hiển quý"
      ],
      [
       "乘龍入市主貴位",
@@ -3702,7 +3747,7 @@
      ],
      [
       "蛇化龍得貴人助",
-      "Rắn hóa rồng: người quý giúp"
+      "Rắn hóa rồng: được người quý giúp"
      ],
      [
       "婦人見龍生貴子",
@@ -3750,7 +3795,7 @@
      ],
      [
       "鳳凰主有貴人助",
-      "Phượng hoàng: người quý giúp"
+      "Phượng hoàng: được người quý giúp"
      ],
      [
       "鳳集掌上母病至",
@@ -3758,7 +3803,7 @@
      ],
      [
       "孔雀者主大吉利",
-      "Chim công: rất lợi"
+      "Chim công: rất tốt lành"
      ],
      [
       "鶴上天主小口災",
@@ -3858,7 +3903,7 @@
      ],
      [
       "白象江豬官位至",
-      "Voi trắng, heo sông: được chức"
+      "Voi trắng, cá heo sông: được chức"
      ],
      [
       "獅子叫吼聲名震",
@@ -3878,7 +3923,7 @@
      ],
      [
       "虎狼不動見官吉",
-      "Cọp, sói không động: thấy quan, tốt"
+      "Cọp, sói không động: gặp quan thì tốt"
      ],
      [
       "豹狼惡狗有盜賊",
@@ -3914,7 +3959,7 @@
      ],
      [
       "白鼠引路人提攜",
-      "Chuột trắng dẫn đường: người dìu dắt"
+      "Chuột trắng dẫn đường: có người dìu dắt"
      ],
      [
       "鼠咬人衣所求得",
@@ -4104,7 +4149,7 @@
      ],
      [
       "張網捕魚大吉利",
-      "Giăng lưới bắt cá: rất lợi"
+      "Giăng lưới bắt cá: rất tốt lành"
      ],
      [
       "人捕魚主食皆吉",
@@ -4116,7 +4161,7 @@
      ],
      [
       "水中釣魚大吉利",
-      "Câu cá dưới nước: rất lợi"
+      "Câu cá dưới nước: rất tốt lành"
      ],
      [
       "林中魚獵事無成",
@@ -4136,7 +4181,7 @@
      ],
      [
       "小魚生子大吉利",
-      "Cá nhỏ đẻ con: rất lợi"
+      "Cá nhỏ đẻ con: rất tốt lành"
      ],
      [
       "乾魚下水命復通",
@@ -4164,7 +4209,7 @@
      ],
      [
       "螺螄主在外不利",
-      "Ốc: ở ngoài không lợi"
+      "Ốc: ra ngoài không lợi"
      ],
      [
       "蛤蜊主老來生子",
@@ -4208,7 +4253,7 @@
      ],
      [
       "蜓蚰主有小財吉",
-      "Ốc sên: có của nhỏ, tốt"
+      "Con sên: có của nhỏ, tốt"
      ],
      [
       "蚯蚓主田宅大吉",
@@ -4251,11 +4296,11 @@
      },
      "寅": {
       "han": "主有客來聚會，大吉。",
-      "vi": "Có khách đến họp mặt, tốt"
+      "vi": "Có khách đến họp mặt, rất tốt"
      },
      "卯": {
       "han": "主有酒食及外人至。",
-      "vi": "Có rượu thịt, người ngoài đến"
+      "vi": "Được mời ăn uống, có người ngoài đến"
      },
      "辰": {
       "han": "主有遠務喜相逢，吉。",
@@ -4267,7 +4312,7 @@
      },
      "午": {
       "han": "主親來相見，命同坐。",
-      "vi": "Người thân đến thăm, ngồi chuyện trò"
+      "vi": "Người thân đến thăm, mời ngồi cùng"
      },
      "未": {
       "han": "主有詞訟口舌是非。",
@@ -4287,7 +4332,7 @@
      },
      "亥": {
       "han": "主官詞訟及不寧事。",
-      "vi": "Có việc giấy tờ, việc không yên"
+      "vi": "Có việc quan, kiện tụng, việc không yên"
      }
     }
    },
@@ -4398,11 +4443,11 @@
      },
      "丑": {
       "han": "主有喜事臨身，大吉。",
-      "vi": "Có việc mừng đến với mình, tốt"
+      "vi": "Có việc mừng đến với mình, rất tốt"
      },
      "寅": {
       "han": "主有酒食相會，大吉。",
-      "vi": "Có tiệc rượu gặp gỡ, tốt"
+      "vi": "Có tiệc rượu gặp gỡ, rất tốt"
      },
      "卯": {
       "han": "主有遠人來相見，吉。",
@@ -4419,7 +4464,7 @@
      },
      "午": {
       "han": "主有喜氣事來，大吉。",
-      "vi": "Có việc vui đến, tốt"
+      "vi": "Có việc vui đến, rất tốt"
      },
      "未": {
       "han": "主有客至相求之事。",
@@ -4543,53 +4588,53 @@
     "gio": {
      "子": {
       "han": "主六畜好安，大吉刊。",
-      "vi": "Gia súc yên lành, tốt",
+      "vi": "Gia súc yên lành, rất tốt",
       "nghi": "chữ 刊 đọc là 利"
      },
      "丑": {
       "han": "主家宅定、富貴，大吉。",
-      "vi": "Nhà cửa yên, giàu sang, tốt"
+      "vi": "Nhà cửa yên, giàu sang, rất tốt"
      },
      "寅": {
       "han": "主家宅凶、怪事，大凶。",
-      "vi": "Nhà có chuyện lạ, xấu"
+      "vi": "Nhà có chuyện xấu, chuyện lạ, rất xấu"
      },
      "卯": {
       "han": "主家門禍事至，大凶。",
-      "vi": "Nhà gặp chuyện không may, xấu"
+      "vi": "Nhà gặp tai họa, rất xấu"
      },
      "辰": {
       "han": "主宜田蠶、有利。大吉。",
-      "vi": "Lợi cho việc ruộng vườn, tốt"
+      "vi": "Lợi cho ruộng và nghề tằm, rất tốt"
      },
      "巳": {
       "han": "主有福至財來，大吉。",
-      "vi": "Phúc đến, của đến, tốt"
+      "vi": "Phúc đến, của đến, rất tốt"
      },
      "午": {
       "han": "主官事消散。大吉昌。",
-      "vi": "Việc quan tan đi, tốt"
+      "vi": "Việc quan tan đi, rất tốt"
      },
      "未": {
       "han": "主有凶禍之事，不利。",
-      "vi": "Có chuyện không may, không lợi"
+      "vi": "Có tai họa, không lợi"
      },
      "申": {
       "han": "立遠人來、昌盛，大吉。",
-      "vi": "Người xa đến, hưng thịnh, tốt",
+      "vi": "Người xa đến, hưng thịnh, rất tốt",
       "nghi": "立 đọc là 主"
      },
      "酉": {
       "han": "主遠行人來，大吉利。",
-      "vi": "Người đi xa về, tốt"
+      "vi": "Người đi xa về, rất tốt"
      },
      "戌": {
       "han": "主有小喜、亨通，大吉。",
-      "vi": "Có việc mừng nhỏ, hanh thông, tốt"
+      "vi": "Có việc mừng nhỏ, hanh thông, rất tốt"
      },
      "亥": {
       "han": "主官事有理。大吉昌。",
-      "vi": "Việc quan được lẽ, tốt"
+      "vi": "Việc quan được lẽ, rất tốt"
      }
     }
    },
@@ -4604,11 +4649,11 @@
      },
      "丑": {
       "han": "女心向外，大不吉利。",
-      "vi": "Người nữ hướng ra ngoài, không lợi"
+      "vi": "Người nữ hướng ra ngoài, rất không lành"
      },
      "寅": {
       "han": "得小喜，平安，大吉利。",
-      "vi": "Có việc mừng nhỏ, bình an, tốt"
+      "vi": "Có việc mừng nhỏ, bình an, rất tốt"
      },
      "卯": {
       "han": "主得財帛、亨退之兆。",
@@ -4617,7 +4662,7 @@
      },
      "辰": {
       "han": "主憂心、損男小口、災。",
-      "vi": "Lo lắng, trẻ nhỏ trong nhà không yên"
+      "vi": "Lo lắng, nam giới và trẻ nhỏ trong nhà gặp nạn"
      },
      "巳": {
       "han": "它有喜事，酒食相逢。",
@@ -4626,7 +4671,7 @@
      },
      "午": {
       "han": "宜相爭、見官、火災事。",
-      "vi": "Có tranh cãi, việc quan, nên phòng lửa"
+      "vi": "Có tranh cãi, việc quan, hỏa hoạn"
      },
      "未": {
       "han": "主得財喜昌盛之兆。",
@@ -4638,7 +4683,7 @@
      },
      "酉": {
       "han": "主有凶事、變報之兆。",
-      "vi": "Có việc xấu, có tin thay đổi"
+      "vi": "Có việc xấu, có tin báo thay đổi"
      },
      "戌": {
       "han": "主憂心、見得理之兆。",
@@ -4666,15 +4711,15 @@
      },
      "寅": {
       "han": "望天，進財，昌，大吉利。",
-      "vi": "Chó ngửa lên trời: có của vào, tốt"
+      "vi": "Chó ngửa lên trời: có của vào, rất tốt"
      },
      "卯": {
       "han": "望天嚎．必得財，大吉。",
-      "vi": "Chó ngửa lên trời: được của, tốt"
+      "vi": "Chó ngửa lên trời: được của, rất tốt"
      },
      "辰": {
       "han": "主喜事至，大亨通，吉。",
-      "vi": "Việc mừng đến, rất hanh thông"
+      "vi": "Việc mừng đến, rất hanh thông, tốt"
      },
      "巳": {
       "han": "生有親人想念，信至。",
@@ -4683,7 +4728,7 @@
      },
      "午": {
       "han": "主逢酒食宴會，大吉。",
-      "vi": "Gặp tiệc rượu, tốt"
+      "vi": "Gặp tiệc rượu, rất tốt"
      },
      "未": {
       "han": "主有家中內外破財。",
@@ -4699,7 +4744,7 @@
      },
      "戌": {
       "han": "主有口舌之事，大凶。",
-      "vi": "Có chuyện cãi vã, xấu"
+      "vi": "Có chuyện cãi vã, rất xấu"
      },
      "亥": {
       "han": "主有官非詞訟之事。",
@@ -4723,7 +4768,7 @@
      },
      "寅": {
       "han": "望夫進財昌，大吉利。",
-      "vi": "Có của vào, hưng thịnh, tốt",
+      "vi": "Có của vào, hưng thịnh, rất tốt",
       "nghi": "望夫 có lẽ là 望天"
      },
      "卯": {
@@ -4740,7 +4785,7 @@
      },
      "午": {
       "han": "主遠人至、得利，大吉。",
-      "vi": "Người xa đến, được lợi, tốt"
+      "vi": "Người xa đến, được lợi, rất tốt"
      },
      "未": {
       "han": "血光之災，化凶為吉。",
@@ -4748,7 +4793,7 @@
      },
      "申": {
       "han": "主得外財，出入大吉。",
-      "vi": "Được của ngoài, ra vào tốt"
+      "vi": "Được của ngoài, ra vào rất tốt"
      },
      "酉": {
       "han": "主有客至、破財，不利。",
@@ -4756,11 +4801,11 @@
      },
      "戌": {
       "han": "主詞訟、得財，大吉。",
-      "vi": "Có việc kiện, được của, tốt"
+      "vi": "Có việc kiện, được của, rất tốt"
      },
      "亥": {
       "han": "主有喜事、得財，大吉。",
-      "vi": "Có việc mừng, được của, tốt"
+      "vi": "Có việc mừng, được của, rất tốt"
      }
     }
    },
@@ -4789,7 +4834,7 @@
      },
      "辰": {
       "han": "主人有酒食，大吉利。",
-      "vi": "Được mời ăn uống, tốt"
+      "vi": "Được mời ăn uống, rất tốt"
      },
      "巳": {
       "han": "主有吉人來求財，喜。",
@@ -4818,7 +4863,7 @@
      },
      "亥": {
       "han": "主有虛驚，反得吉利。",
-      "vi": "Có chuyện hoảng hờ, sau lại tốt"
+      "vi": "Có phen hú vía, sau lại tốt"
      }
     }
    },
@@ -4829,11 +4874,11 @@
     "gio": {
      "子": {
       "han": "主有尊長人來，大吉。",
-      "vi": "Có bậc trên đến, tốt"
+      "vi": "Có bậc trên đến, rất tốt"
      },
      "丑": {
       "han": "主有吉祥臨身，大吉。",
-      "vi": "Có điều lành đến với mình, tốt"
+      "vi": "Có điều lành đến với mình, rất tốt"
      },
      "寅": {
       "han": "主有凶事，化凶為吉。",
@@ -4841,15 +4886,15 @@
      },
      "卯": {
       "han": "主有得財事，大吉利。",
-      "vi": "Được của, tốt"
+      "vi": "Được của, rất tốt"
      },
      "辰": {
       "han": "主有兇惡臨身，大凶。",
-      "vi": "Có chuyện dữ, xấu"
+      "vi": "Có chuyện dữ, rất xấu"
      },
      "巳": {
       "han": "主賓友相見，大吉利。",
-      "vi": "Gặp bạn bè, khách quý, tốt"
+      "vi": "Gặp bạn bè, khách quý, rất tốt"
      },
      "午": {
       "han": "主有憂疑事，自身吉。",
@@ -4857,7 +4902,7 @@
      },
      "未": {
       "han": "主有喜事，占身大吉。",
-      "vi": "Có việc mừng, tốt"
+      "vi": "Có việc mừng, rất tốt"
      },
      "申": {
       "han": "主有口舌，解之則吉。",
@@ -4865,11 +4910,11 @@
      },
      "酉": {
       "han": "主因財起禍事，大凶。",
-      "vi": "Vì tiền của mà sinh chuyện, xấu"
+      "vi": "Vì tiền của mà sinh chuyện, rất xấu"
      },
      "戌": {
       "han": "主有行人遠來，大吉。",
-      "vi": "Người đi xa đến, tốt"
+      "vi": "Người đi xa đến, rất tốt"
      },
      "亥": {
       "han": "主有大吉利、喜之事。",
@@ -4889,11 +4934,11 @@
      },
      "丑": {
       "han": "主有惡事臨門則凶。",
-      "vi": "Có việc xấu đến cửa"
+      "vi": "Có việc dữ đến cửa, xấu"
      },
      "寅": {
       "han": "主有客來，飲食，大吉。",
-      "vi": "Có khách đến, ăn uống, tốt"
+      "vi": "Có khách đến, ăn uống, rất tốt"
      },
      "卯": {
       "han": "主有酒食命，外人來。",
@@ -4902,7 +4947,7 @@
      },
      "辰": {
       "han": "主成名喜事，大吉利。",
-      "vi": "Nên danh, có việc mừng, tốt"
+      "vi": "Nên danh, có việc mừng, rất tốt"
      },
      "巳": {
       "han": "主婦人思多喜事至。",
@@ -4910,11 +4955,11 @@
      },
      "午": {
       "han": "主有酒食自來，大吉。",
-      "vi": "Được mời ăn uống, tốt"
+      "vi": "Được mời ăn uống, rất tốt"
      },
      "未": {
       "han": "主有婦人思念，大吉。",
-      "vi": "Có phụ nữ nhớ đến, tốt"
+      "vi": "Có phụ nữ nhớ đến, rất tốt"
      },
      "申": {
       "han": "主有大喜之事至，吉。",
@@ -4922,15 +4967,15 @@
      },
      "酉": {
       "han": "主有喜信至。大吉慶。",
-      "vi": "Có tin mừng đến, tốt"
+      "vi": "Có tin mừng đến, rất tốt"
      },
      "戌": {
       "han": "主有貴人即至，大吉。",
-      "vi": "Người quý đến ngay, tốt"
+      "vi": "Người quý đến ngay, rất tốt"
      },
      "亥": {
       "han": "主有惡人，占身大凶。",
-      "vi": "Có người ác ý, xấu"
+      "vi": "Có người ác ý, rất xấu"
      }
     }
    },
@@ -4941,11 +4986,11 @@
     "gio": {
      "子": {
       "han": "主有遠親人至，大吉。",
-      "vi": "Bà con xa đến, tốt"
+      "vi": "Bà con xa đến, rất tốt"
      },
      "丑": {
       "han": "主有喜慶之事，大吉。",
-      "vi": "Có việc mừng, tốt"
+      "vi": "Có việc mừng, rất tốt"
      },
      "寅": {
       "han": "主有詞訟之事，小吉。",
@@ -4953,7 +4998,7 @@
      },
      "卯": {
       "han": "主有酒食財喜，大吉。",
-      "vi": "Ăn uống, của cải, việc mừng, tốt"
+      "vi": "Được mời ăn uống, được của, có việc mừng, rất tốt"
      },
      "辰": {
       "han": "主有遠行人至家，吉。",
@@ -4961,12 +5006,12 @@
      },
      "巳": {
       "han": "生有喜事降臨，大吉。",
-      "vi": "Việc mừng đến, tốt",
+      "vi": "Việc mừng đến, rất tốt",
       "nghi": "生 đọc là 主"
      },
      "午": {
       "han": "主有疾病，求神安。吉。",
-      "vi": "Có người ốm, cầu thần thì yên"
+      "vi": "Có người ốm, cầu thần thì yên, tốt"
      },
      "未": {
       "han": "主有六畜不見之事。",
@@ -4974,7 +5019,7 @@
      },
      "申": {
       "han": "主有喜慶事，大吉昌。",
-      "vi": "Có việc mừng, tốt"
+      "vi": "Có việc mừng, rất tốt"
      },
      "酉": {
       "han": "主有坎坷不臨之事。",
@@ -4983,7 +5028,7 @@
      },
      "戌": {
       "han": "主有財帛亨通，大吉。",
-      "vi": "Của cải hanh thông, tốt"
+      "vi": "Của cải hanh thông, rất tốt"
      },
      "亥": {
       "han": "主有口舌爭鬥之事。",
