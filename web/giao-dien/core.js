@@ -11,6 +11,7 @@
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* chế độ riêng tư */ } },
   };
   const emit = (name, detail) => document.dispatchEvent(new CustomEvent("qm:" + name, { detail }));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -78,9 +79,51 @@
   });
 
   // ---- Tài khoản: /auth/qid.js cho biết ai đang đăng nhập (window.qid); máy chủ tắt đăng nhập thì không có ----
+  // Khóa "qm-tk": tên các khóa đang giữ dữ liệu lấy từ sổ của tài khoản; hết đăng nhập thì xóa các khóa ấy.
+  const cua = () => (store.get("qm-tk") || "").split(" ").filter(Boolean);
+  QM.cuaTk = (k) => cua().includes(k);
+  QM.giuTk = (k, co = true) => {
+    const ds = cua().filter((x) => x !== k);
+    if (co) ds.push(k);
+    if (ds.length) store.set("qm-tk", ds.join(" ")); else store.del("qm-tk");
+  };
+  function quen() {
+    const ds = cua();
+    for (const k of ds) { store.del(k); store.del(k + ".cho"); }
+    store.del("qm-tk");
+    return ds.length > 0;
+  }
+  const LOI_SO = {
+    SIGNED_OUT: "Phiên đăng nhập đã hết. Đăng nhập lại rồi thử tiếp.",
+    UNDER_AGE: "Lá số của người dưới 16 tuổi chỉ xem, không lưu vào sổ.",
+    INPUT_INVALID: "Tên gợi nhớ hoặc ngày sinh chưa đúng. Kiểm lại rồi lưu.",
+    FULL: "Sổ đã đủ 30 lá số. Xóa bớt rồi lưu lại.",
+    NOT_FOUND: "Lá số này không còn trong sổ. Tải lại trang.",
+    STALE: "Danh sách đã đổi trên máy khác.",
+  };
+  // Đọc sổ (không tham số) hoặc làm một thay đổi; trả { ok, so } hoặc { ok: false, ma, loi }.
+  QM.so = async (viec) => {
+    try {
+      const r = await fetch("/api/so-cua-toi", viec
+        ? { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(viec) }
+        : { cache: "no-store" });
+      const v = await r.json();
+      return v.ok ? v : { ok: false, ma: v.error.code, loi: LOI_SO[v.error.code] || "Chưa mở được sổ, thử lại sau." };
+    } catch (e) { return { ok: false, loi: "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." }; }
+  };
+  $$('form[action="/auth/logout"]').forEach((f) => f.addEventListener("submit", quen));
   if (window.qid) {
+    const tuSo = new URLSearchParams(location.search).has("so");
     window.qid.then((m) => {
-      if (!m.signed_in || !$("#tk-mail")) return;
+      if (!m.signed_in) {
+        // Biểu mẫu đã điền dữ liệu của tài khoản trước khi biết hết phiên: mở lại trang cho sạch.
+        if (quen()) location.reload();
+        return;
+      }
+      // Lịch sử xem: chỉ gửi tên mục. Mở từ sổ (?so=) thì la-so.js gửi kèm mã lá số.
+      const muc = document.body.dataset.man;
+      if (!["trang-chu", "so-cua-toi"].includes(muc) && !tuSo) QM.so({ viec: "xem", muc, la_so: null });
+      if (!$("#tk-mail")) return;
       $("#tk-ten").textContent = m.name || "";
       $("#tk-mail").textContent = m.email || "";
     });

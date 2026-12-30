@@ -34,6 +34,7 @@ const MAN: &[&str] = &[
     "/khoa-hoc",
     "/cong-cu",
     "/ve",
+    "/so-cua-toi",
 ];
 const HTML_TOI_DA: usize = 60 * 1024;
 const JS_TOI_DA: usize = 60 * 1024;
@@ -51,6 +52,10 @@ fn mo() -> u16 {
         ("QID_ISSUER", "http://localhost:1/"),
         ("QID_REDIRECT_URL", "http://localhost/auth/callback"),
         ("KHK_LOGIN_BUTTON", "1"),
+        (
+            "KHK_STATE_DIR",
+            concat!(env!("CARGO_TARGET_TMPDIR"), "/ngan-sach"),
+        ),
     ]
     .map(|(k, v)| (k.to_owned(), v.to_owned()))
     .into();

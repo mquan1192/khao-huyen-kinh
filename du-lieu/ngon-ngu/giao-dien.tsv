@@ -1264,3 +1264,45 @@ Tìm hiểu	Learn	知る
 Đăng nhập	Sign in	ログイン
 Đăng xuất	Sign out	ログアウト
 Tài khoản	Account	アカウント
+Sổ của tôi	My records	マイ記録
+Sổ của tôi · QMystic	My records · QMystic	マイ記録 · QMystic
+Lá số đã lưu, mở lại được trên mọi máy sau khi đăng nhập.	Saved charts, available on any device after you sign in.	保存した命盤です。ログインすればどの端末でも開けます。
+Đăng nhập để lưu lá số và mở lại sổ của mình. Mọi mục khác vẫn xem được mà không cần đăng nhập.	Sign in to save charts and open your records. Everything else works without signing in.	ログインすると命盤を保存し、自分の記録を開けます。ほかのページはログインなしで使えます。
+Tên gợi nhớ	Name to remember it by	覚えやすい名前
+ví dụ Mẹ	e.g. Mom	例：母
+Đổi tên	Rename	名前を変更
+Lưu tên	Save name	名前を保存
+Máy này đang nhớ một lá số	This device remembers a chart	この端末に命盤が残っています
+Lưu vào sổ	Save to my records	記録に保存
+Không lưu	Don't save	保存しない
+Tải về	Download	ダウンロード
+Xóa hết	Delete all	すべて削除
+Xóa mọi lá số, lịch sử xem và danh sách Nhắc ngày trong sổ? Xóa rồi không lấy lại được.	Delete every chart, the viewing history and the reminder list in your records? This cannot be undone.	記録の命盤、閲覧履歴、リマインダーのリストをすべて削除しますか？削除すると元に戻せません。
+Nhắc ngày đang đồng bộ	Synced reminders	同期中のリマインダー
+Xem gần đây	Recently viewed	最近見たページ
+Ghi lại mục đã xem	Keep a viewing history	閲覧履歴を残す
+Chưa có mục nào.	Nothing yet.	まだありません。
+Ngày tốt	Good days	吉日
+Mở	Open	開く
+Xem hết	Show all	すべて表示
+Xóa lịch sử	Clear history	履歴を削除
+Lịch sử giữ 50 lần xem gần nhất: tên mục, lá số nào trong sổ và lúc xem. Lịch sử không có câu hỏi, giấc mộng hay ngày sinh vừa nhập.	The history keeps the latest 50 views: the page, which saved chart, and the time. It holds no questions, dreams or birth dates you typed.	履歴には直近50件について、ページ名、どの命盤か、見た時刻だけを残します。入力した質問、夢、生年月日は含みません。
+Danh sách Nhắc ngày chỉ có trong sổ khi bật đồng bộ ở trang Nhắc ngày. Danh sách gồm tên người được giỗ, ngày giỗ, tên việc và ngày đã chọn.	The reminder list is stored only after you turn on sync on the Reminders page. It holds the names and dates of death anniversaries, and the events and dates you chose.	リマインダーのリストは、リマインダーのページで同期をオンにしたときだけ保存します。内容は、法要の相手の名前と命日、用事の名前と選んだ日付です。
+Tên và ngày giỗ chỉ nhớ trên máy này. Máy chủ chỉ lưu khi bật đồng bộ sau khi đăng nhập.	Names and dates stay on this device. The server stores them only if you sign in and turn on sync.	名前と命日はこの端末にだけ残ります。ログインして同期をオンにしたときだけ、サーバーに保存します。
+Đồng bộ qua tài khoản	Sync with your account	アカウントで同期
+Bật đồng bộ	Turn on sync	同期をオンにする
+Lấy danh sách trong tài khoản	Use the list in my account	アカウントのリストを使う
+Dùng danh sách trên máy này	Use the list on this device	この端末のリストを使う
+Ngừng và xóa khỏi tài khoản	Stop and delete from account	同期をやめてアカウントから削除
+Xóa hết, tôi chắc chắn	Yes, delete all	はい、すべて削除
+Thôi	Cancel	やめる
+Sổ chưa có lá số nào. Xem một lá số rồi bấm “Lưu vào sổ”.	No saved charts yet. Open a chart, then press “Save to my records”.	保存した命盤はまだありません。命盤を表示して「記録に保存」を押してください。
+Lá số đã lưu	Saved charts	保存した命盤
+Sổ giữ những gì	What is stored	保存される内容
+Mỗi lá số gồm tên gợi nhớ, giới tính, ngày giờ sinh và múi giờ. Sổ giữ nhiều nhất 30 lá số.	Each chart holds the name you gave it, sex, birth date and time, and time zone. Up to 30 charts are kept.	命盤ごとに、付けた名前、性別、生年月日と時刻、タイムゾーンを保存します。上限は30件です。
+Lá số của người dưới 16 tuổi chỉ xem, không lưu vào sổ.	Charts of people under 16 can be viewed but not saved.	16歳未満の方の命盤は表示のみで、保存できません。
+Người vận hành QMystic đọc được dữ liệu này. Trang không gửi dữ liệu này cho bên khác.	The operator of QMystic can read this data. The site does not send it to anyone else.	QMysticの運営者はこのデータを読めます。サイトがほかへ送ることはありません。
+Máy chủ chép dự phòng mỗi ngày và giữ bảy bản gần nhất, nên dữ liệu đã xóa còn trong bản dự phòng thêm khoảng bảy ngày.	The server makes a backup every day and keeps the latest seven, so deleted data stays in backups for about seven more days.	サーバーは毎日バックアップを取り、直近7件を残します。削除したデータも約7日間はバックアップに残ります。
+Đăng nhập để lưu	Sign in to save	ログインして保存
+Lưu	Save	保存
+Xóa	Delete	削除

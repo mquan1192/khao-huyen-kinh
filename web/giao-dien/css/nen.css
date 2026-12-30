@@ -95,10 +95,10 @@ main .lg,.pop-set,.pop-them{--lg-tint:var(--the)}
 .nut-tron:active{transform:scale(.9)}.nut-tron:disabled{opacity:.3}
 /* nút hình người: /auth/qid.js đặt data-qid khi biết người xem đã đăng nhập chưa */
 .nut-nguoi{margin-left:auto}
-.qid-in,:root[data-qid=in] .qid-out{display:none}
-:root[data-qid=in] .qid-in{display:inline-grid}
+:root:not([data-qid=in]) .qid-in,:root[data-qid=in] .qid-out{display:none}
 .tk-ai{display:grid;gap:2px;margin:0 4px 12px;overflow-wrap:anywhere}
 .tk-nut{width:100%;min-height:44px;border:0;border-radius:999px;background:var(--tx);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.tk-so{display:grid;place-items:center;margin-bottom:8px;background:var(--tint2);color:var(--tx);box-shadow:var(--rim);text-decoration:none}
 main{padding:10px var(--le) 28px}
 /* chân trang: số phiên bản; chừa chỗ cho thanh dưới */
 .chan{padding:0 16px 112px;text-align:center;font-size:var(--chu-2);color:var(--mu)}

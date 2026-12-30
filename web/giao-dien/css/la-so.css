@@ -71,6 +71,14 @@
 .ls-dau>.tieu{min-width:0}.ls-dau>.nut-phu{flex:none}
 @media (max-width:559px){.ls-dau{flex-wrap:nowrap}.ls-dau .ls-ai{font-size:var(--chu-7)}}
 .ls-ai:focus{outline:none}
+.ls-luu{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0}
+.ls-luu a{text-decoration:none}
+.ls-luu [hidden],.ls-luu-msg:empty,.ls-kq:not(.js) .ls-luu{display:none}
+.ls-luu-f{display:flex;flex-wrap:wrap;align-items:end;gap:10px;flex:1 1 260px;max-width:460px}
+.ls-luu-f .o{flex:1 1 180px;display:grid;gap:6px;font-size:var(--chu-3);font-weight:500;color:var(--mu)}
+.ls-luu-f input{width:100%;min-width:0;min-height:46px;padding:0 12px;border-radius:var(--r2);border:1px solid var(--edge);background:var(--o-nen);color:var(--tx);font:inherit;font-size:var(--chu-5)}
+.ls-luu-f input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.ls-luu-msg{margin:0;align-self:center;font-size:var(--chu-4)}
 .ls-kq:not(.js) .ls-tab,.ls-kq:not(.js) .xuat-md,.ls-kq:not(.js) [data-sua]{display:none}
 .ls-tab button[aria-selected=true]{background:var(--tint);color:var(--tx);box-shadow:var(--rim),0 4px 12px -6px rgb(0 0 0/.3);font-weight:600}
 .ls-pane{display:flex;flex-direction:column;gap:var(--gap);min-width:0}

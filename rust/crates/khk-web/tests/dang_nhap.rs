@@ -10,11 +10,15 @@ use std::sync::Arc;
 
 use khk_web::{CauHinh, May};
 
-const QID: [(&str, &str); 4] = [
+const QID: [(&str, &str); 5] = [
     ("QID_CLIENT_ID", "khk"),
     ("QID_CLIENT_SECRET", "thu"),
     ("QID_ISSUER", "http://localhost:1/"),
     ("QID_REDIRECT_URL", "http://localhost/auth/callback"),
+    (
+        "KHK_STATE_DIR",
+        concat!(env!("CARGO_TARGET_TMPDIR"), "/dang-nhap"),
+    ),
 ];
 
 fn mo(bien: &[&[(&str, &str)]]) -> u16 {
@@ -33,8 +37,13 @@ fn mo(bien: &[&[(&str, &str)]]) -> u16 {
 
 /// Trả (mã, header viết thường, thân).
 async fn gui(port: u16, dong: &str, them: &str) -> (u16, String, String) {
+    gui_than(port, dong, them, "").await
+}
+
+async fn gui_than(port: u16, dong: &str, them: &str, than: &str) -> (u16, String, String) {
     let yc = format!(
-        "{dong} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\nContent-Length: 0\r\n{them}\r\n"
+        "{dong} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\nContent-Length: {}\r\n{them}\r\n{than}",
+        than.len()
     );
     tokio::task::spawn_blocking(move || {
         let mut s = TcpStream::connect(("127.0.0.1", port)).expect("kết nối");
@@ -55,7 +64,13 @@ async fn tat_thi_nhu_cu() {
     let (_, dau, than) = gui(port, "GET /la-so", "").await;
     assert!(!than.contains("/auth/") && !than.contains("tai-khoan"));
     assert!(dau.contains("referrer-policy: no-referrer"));
-    for d in ["/auth/login", "/auth/qid.js", "/api/me"] {
+    for d in [
+        "/auth/login",
+        "/auth/qid.js",
+        "/api/me",
+        "/so-cua-toi",
+        "/api/so-cua-toi",
+    ] {
         assert_eq!(gui(port, &format!("GET {d}"), "").await.0, 404, "{d}");
     }
 }
@@ -125,4 +140,108 @@ async fn dem_vao_gioi_han_tan_suat() {
     let port = mo(&[&QID, &[("KHK_RATE_PER_MIN", "1")]]);
     assert_eq!(gui(port, "GET /api/me", "").await.0, 200);
     assert_eq!(gui(port, "GET /api/me", "").await.0, 429);
+}
+
+const SO: &str = "/api/so-cua-toi";
+const JSON: &str = "Content-Type: application/json\r\n";
+const GOC: &str = "Origin: http://localhost\r\n";
+
+#[tokio::test(flavor = "multi_thread")]
+async fn so_can_dang_nhap_va_dung_nguon() {
+    let port = mo(&[&QID, &[("KHK_SITE_URL", "https://a.vn")]]);
+    let (ma, dau, than) = gui(port, &format!("GET {SO}"), "").await;
+    assert_eq!(ma, 401);
+    assert!(than.contains("SIGNED_OUT") && dau.contains("cache-control: no-store"));
+    // Bản không có `test-hooks`, hoặc không bật đồng hồ thử, không nhận người thử.
+    let gia = "X-KHK-Test-User: a\r\n";
+    assert_eq!(gui(port, &format!("GET {SO}"), gia).await.0, 401);
+    let xoa = r#"{"viec":"xoa-het"}"#;
+    for (goc, mong) in [
+        ("", 403),
+        ("Origin: https://khac.qhome.cloud\r\n", 403),
+        (GOC, 401),
+    ] {
+        let them = format!("{JSON}{goc}");
+        let (ma, _, _) = gui_than(port, &format!("POST {SO}"), &them, xoa).await;
+        assert_eq!(ma, mong, "{goc}");
+    }
+    // Trang không có dữ liệu của ai và không vào kết quả tìm kiếm, kể cả khi trang mở cho Google.
+    let (ma, dau, than) = gui(port, "GET /so-cua-toi", "").await;
+    assert_eq!(ma, 200);
+    assert!(dau.contains("x-robots-tag: noindex"));
+    assert!(than.contains("id=\"so-mau\""));
+    assert!(!gui(port, "GET /la-so", "").await.1.contains("x-robots-tag"));
+    assert!(
+        !gui(port, "GET /sitemap.xml", "")
+            .await
+            .2
+            .contains("so-cua-toi")
+    );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn ket_qua_la_so_co_nut_luu() {
+    let form = "Content-Type: application/x-www-form-urlencoded\r\nX-KHK-Phan: 1\r\n";
+    let gio = "cal=solar&d=21&m=4&y=1990&t=14%3A00&g=nam";
+    let khong_gio = "cal=solar&d=21&m=4&y=1990&kg=1&g=nam";
+    let tre = "cal=solar&d=21&m=4&y=2020&t=14%3A00&g=nam";
+    let co = mo(&[&QID]);
+    for (than, luu) in [(gio, true), (khong_gio, true), (tre, false)] {
+        let (ma, _, html) = gui_than(co, "POST /phan/la-so", form, than).await;
+        assert_eq!(ma, 200);
+        assert_eq!(html.contains("data-so="), luu, "{than}");
+        assert_eq!(html.contains("dưới 16 tuổi"), !luu, "{than}");
+        assert!(!html.contains("/auth/login"), "khách chưa thấy nút");
+    }
+    let tat = mo(&[]);
+    let (_, _, html) = gui_than(tat, "POST /phan/la-so", form, gio).await;
+    assert!(!html.contains("ls-luu"));
+}
+
+/// Người thử qua header `X-KHK-Test-User`, chỉ có ở bản build với `test-hooks`.
+#[cfg(feature = "test-hooks")]
+#[tokio::test(flavor = "multi_thread")]
+async fn luu_doc_tai_xoa() {
+    let port = mo(&[&QID, &[("KHK_DEBUG_CLOCK", "1")]]);
+    let ai = |a: &str| format!("{JSON}{GOC}X-KHK-Test-User: {a}\r\n");
+    let gui_viec = format!("POST {SO}");
+    let get = format!("GET {SO}");
+    let het = r#"{"viec":"xoa-het"}"#;
+    gui_than(port, &gui_viec, &ai("a"), het).await;
+    let luu = r#"{"viec":"luu","ten":"<b>Mẹ</b>","nhap":{"cal":"solar","d":"21","m":"4","y":"1960","t":"23:10","late":"next_day","g":"nữ"}}"#;
+    let (ma, dau, than) = gui_than(port, &gui_viec, &ai("a"), luu).await;
+    assert_eq!(ma, 200, "{than}");
+    assert!(dau.contains("cache-control: no-store"));
+    let (_, _, than) = gui(port, &get, &ai("a")).await;
+    let v: serde_json::Value = serde_json::from_str(&than).expect("JSON");
+    assert_eq!(v["so"]["la_so"][0]["ten"], "<b>Mẹ</b>");
+    assert_eq!(v["so"]["la_so"][0]["nhap"]["late"], "next_day");
+    // Người khác không thấy.
+    let (_, _, than) = gui(port, &get, &ai("b")).await;
+    assert!(than.contains("\"la_so\":[]"), "{than}");
+    let (_, dau, than) = gui(port, &format!("{get}?tai=1"), &ai("a")).await;
+    assert!(dau.contains("content-disposition: attachment") && than.contains("Mẹ"));
+    // Lịch sử và Nhắc ngày: ghi được, số bản cũ thì bị từ chối.
+    let xem = r#"{"viec":"xem","muc":"la-so","la_so":1}"#;
+    let (_, _, than) = gui_than(port, &gui_viec, &ai("a"), xem).await;
+    assert!(than.contains(r#""muc":"la-so""#), "{than}");
+    let nhac = r#"{"viec":"nhac","ban":0,"o":[["ram","1"],["gten","ông nội"]]}"#;
+    assert_eq!(gui_than(port, &gui_viec, &ai("a"), nhac).await.0, 200);
+    let (ma, _, than) = gui_than(port, &gui_viec, &ai("a"), nhac).await;
+    assert!(ma == 409 && than.contains("STALE"), "{than}");
+    for hong in [
+        "",
+        "{}",
+        r#"{"viec":"la"}"#,
+        r#"{"viec":"xoa","id":1,"sub":"b"}"#,
+    ] {
+        assert_eq!(
+            gui_than(port, &gui_viec, &ai("a"), hong).await.0,
+            400,
+            "{hong}"
+        );
+    }
+    assert_eq!(gui_than(port, &gui_viec, &ai("a"), het).await.0, 200);
+    let (_, _, than) = gui(port, &get, &ai("a")).await;
+    assert!(than.contains("\"la_so\":[]"));
 }

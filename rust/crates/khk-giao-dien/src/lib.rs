@@ -31,6 +31,7 @@ pub mod nhac_ngay;
 mod o_ngay;
 pub mod phan;
 pub mod phong_thuy;
+pub mod so_cua_toi;
 pub mod tieu_luc_nham;
 mod tim_kiem;
 pub mod trang_chu;

@@ -37,8 +37,8 @@ RestartSec=2
 KillSignal=SIGTERM
 TimeoutStopSec=20
 UMask=0077
-# The only writable place (contracts/site.md): /var/lib/khk. khk-web writes
-# nothing today; the folder is there for a later cache.
+# The only writable place (contracts/site.md): /var/lib/khk. with sign-in
+# on, khk-web keeps saved charts (so/) and seven daily copies (sao-luu/) there.
 StateDirectory=khk
 StateDirectoryMode=0750
 

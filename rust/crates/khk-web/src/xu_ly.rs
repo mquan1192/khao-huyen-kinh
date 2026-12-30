@@ -3,6 +3,7 @@
 //! Các trang ở mô-đun con [`giao_dien`].
 
 mod giao_dien;
+mod so_cua_toi;
 mod tim_kiem;
 
 use std::io::Write as _;
@@ -113,7 +114,7 @@ fn gio_log() -> String {
     )
 }
 
-fn log(dong: &str) {
+pub(crate) fn log(dong: &str) {
     let mut err = std::io::stderr().lock();
     // Không ghi được log thì cũng không có cách báo nào khác.
     let _ = writeln!(err, "{} {dong}", gio_log());
@@ -171,6 +172,16 @@ fn gio_he_thong() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| i64::try_from(d.as_micros()).unwrap_or(i64::MAX))
+}
+
+/// Ngày theo giờ Việt Nam của một thời điểm (micro giây UTC).
+pub(crate) fn ngay_luc(us: i64) -> khk_lich::thoi_gian::Ngay {
+    khk_lich::thoi_gian::Moc::tu_micro(us + 7 * US_PER_HOUR).ngay()
+}
+
+/// Ngày hiện tại theo giờ Việt Nam của đồng hồ máy.
+pub(crate) fn ngay_viet_nam() -> khk_lich::thoi_gian::Ngay {
+    ngay_luc(gio_he_thong())
 }
 
 /// Chạy một phép tính chặn (đọc bảng, tính lịch) trên luồng riêng.
@@ -298,7 +309,7 @@ impl<'a> YeuCau<'a> {
 
     /// Ngày hiện tại theo giờ Việt Nam.
     fn hom_nay(&self) -> khk_lich::thoi_gian::Ngay {
-        khk_lich::thoi_gian::Moc::tu_micro(self.bay_gio() + 7 * US_PER_HOUR).ngay()
+        ngay_luc(self.bay_gio())
     }
 
     // ---------- tiện ích ----------
@@ -740,6 +751,11 @@ impl<'a> YeuCau<'a> {
         if duong_dan == "/api/lich-ngay" {
             return self.lich_ngay_api().await;
         }
+        if duong_dan == so_cua_toi::DUONG_DAN
+            && let Some(d) = &self.cfg().dang_nhap
+        {
+            return self.so_get(d).await;
+        }
         self.can_ma()?;
         if duong_dan == "/api/mon" {
             let mon: Vec<Value> = api::MON.iter().map(api::Mon::public).collect();
@@ -811,6 +827,12 @@ impl<'a> YeuCau<'a> {
         if !duong_dan.starts_with("/api/") {
             return Err(ApiError::new(404, "NOT_FOUND", "không có đường dẫn này").into());
         }
+        let may = self.may;
+        if duong_dan == so_cua_toi::DUONG_DAN
+            && let Some(d) = &may.cfg.dang_nhap
+        {
+            return self.so_post(d, than).await;
+        }
         self.can_ma()?;
         let key = duong_dan["/api/".len()..].trim_matches('/').to_owned();
         let mon = api::tim_mon(&key);
@@ -825,7 +847,6 @@ impl<'a> YeuCau<'a> {
         let van_ban = if van_ban.is_empty() { "null" } else { van_ban };
         let payload: Value = serde_json::from_str(van_ban).map_err(|_| json_hong())?;
         let fmt = qs_dau(&self.query, "format").unwrap_or_else(|| "json".to_owned());
-        let may = self.may;
         let khoa = BoDem::khoa(&key, &fmt, &raw);
         if let Some(k) = &khoa
             && let Some((status, than)) = may.bo_dem.lay(k, may.now())
