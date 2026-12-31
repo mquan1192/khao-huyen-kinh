@@ -391,4 +391,4 @@ Khi chụp ảnh tự động: ảnh qua WebDriver của Firefox không có lớ
 - Hai chi đứng ngang nhau trên vòng cùng có người thì nhãn thu hẹp, nhóm từ hai người chỉ ghi số.
 - Màn từ 1600 px: ba cột, "Sắp tới" đứng suốt cột phải, hai tuần nằm một hàng.
 
-Đã xem bằng Chromium ở 390, 768, 1440, 1920, 2560 px, sáng và tối, ba ngôn ngữ, sổ trống, sổ 4 người, sổ 30 người. Chưa thử điện thoại thật, Safari, Firefox và đăng nhập thật.
+Đã xem bằng Chromium ở 390, 768, 1440, 1920, 2560 px, sáng và tối, ba ngôn ngữ, sổ trống, sổ 4 người, sổ 30 người. Ngày 31/12/2026 thử thêm trên Firefox 162 và WebKitGTK 2.52 (1440, 1920 px và cửa sổ hẹp, sáng và tối, đăng nhập giả qua HTTPS): không tràn ngang, không lỗi script, đăng xuất rồi bấm quay lại không hiện dữ liệu cũ. Chưa thử điện thoại thật và đăng nhập thật.
