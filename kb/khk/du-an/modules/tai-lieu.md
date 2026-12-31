@@ -117,6 +117,7 @@
 - 23. Đăng nhập (30/12/2026)
 - 24. Quy ước sau đợt audit Q Kit 4.2 (30/12/2026)
 - 25. Safari và Firefox (30/12/2026)
+- 26. Hôm nay của tôi (31/12/2026)
 
 ## Đề xuất: chuyển QMystic (KHK) sang Rust và làm lại giao diện (`docs/rust/KE_HOACH.md`)
 

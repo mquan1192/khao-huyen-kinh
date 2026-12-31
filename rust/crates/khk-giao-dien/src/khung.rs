@@ -656,12 +656,13 @@ fn bang_tai_khoan(h: &mut Html, bc: &BoiCanh<'_>) {
                 h.the_chu("b", &[("id", "tk-ten")], "");
                 h.the_chu("small", &[("id", "tk-mail"), ("class", "mu")], "");
             });
-            let so = bc.lien_ket(crate::so_cua_toi::DUONG_DAN);
-            h.the_chu(
-                "a",
-                &[("class", "tk-nut tk-so"), ("href", &so)],
-                "Sổ của tôi",
-            );
+            for (duong_dan, ten) in [
+                (crate::hom_nay_cua_toi::DUONG_DAN, "Hôm nay của tôi"),
+                (crate::so_cua_toi::DUONG_DAN, "Sổ của tôi"),
+            ] {
+                let href = bc.lien_ket(duong_dan);
+                h.the_chu("a", &[("class", "tk-nut tk-so"), ("href", &href)], ten);
+            }
             h.the(
                 "form",
                 &[("method", "post"), ("action", "/auth/logout")],

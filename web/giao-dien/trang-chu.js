@@ -50,3 +50,19 @@
     new IntersectionObserver((es) => { for (const e of es) hero.classList.toggle("fx-paused", !e.isIntersecting); }).observe(hero);
   }
 })();
+
+/* Lối vào Hôm nay của tôi: người đã đăng nhập thì thay dòng chung bằng dòng của họ. Lỗi thì giữ dòng chung. */
+(function () {
+  "use strict";
+  const loi = document.querySelector(".hn-loi");
+  if (!loi || !window.qid) return;
+  window.qid.then(async (m) => {
+    if (!m.signed_in) return;
+    try {
+      const r = await fetch("/api/hom-nay-cua-toi?gon=1", { cache: "no-store" });
+      if (!r.ok) return;
+      const a = new DOMParser().parseFromString(await r.text(), "text/html").querySelector(".hn-loi");
+      if (a) loi.replaceWith(a);
+    } catch (e) { /* giữ dòng chung */ }
+  });
+})();

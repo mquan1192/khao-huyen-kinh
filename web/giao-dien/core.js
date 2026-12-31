@@ -122,7 +122,7 @@
       }
       // Lịch sử xem: chỉ gửi tên mục. Mở từ sổ (?so=) thì la-so.js gửi kèm mã lá số.
       const muc = document.body.dataset.man;
-      if (!["trang-chu", "so-cua-toi"].includes(muc) && !tuSo) QM.so({ viec: "xem", muc, la_so: null });
+      if (!["trang-chu", "so-cua-toi", "hom-nay-cua-toi"].includes(muc) && !tuSo) QM.so({ viec: "xem", muc, la_so: null });
       if (!$("#tk-mail")) return;
       $("#tk-ten").textContent = m.name || "";
       $("#tk-mail").textContent = m.email || "";

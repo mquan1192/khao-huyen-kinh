@@ -377,3 +377,18 @@ Thử bản `v2.7.0` bằng Firefox 162 và WebKitGTK 2.52 (cùng bộ máy vớ
 Hai lỗi cuối sửa theo cách iOS hoạt động, máy ảo không tái hiện được. Còn phải thử trên iPhone thật: hai lỗi này, la bàn ở Phong thủy, in ra PDF.
 
 Khi chụp ảnh tự động: ảnh qua WebDriver của Firefox không có lớp làm mờ nền (`backdrop-filter`), nên bảng nổi trông như bị chữ phía sau xuyên qua; chụp cả màn hình thì đúng.
+
+## 26. Hôm nay của tôi (31/12/2026)
+
+`/hom-nay-cua-toi` gom ngày, tuổi của người trong Sổ của tôi và việc sắp tới vào một trang. Mẫu do chủ dự án duyệt ngày 31/12/2026: https://claude.ai/artifact/T2MdekisNz4hAbWAphewtU
+
+- Trang chỉ có khi bật đăng nhập; tắt thì trả 404. Lối vào là bảng tài khoản và một dòng ở thẻ Hôm nay của Trang chủ. Trang không nằm trong `Man`, menu và `sitemap.xml`; máy chủ giữ `noindex`.
+- HTML giống nhau với mọi người xem. Phần riêng do `GET /api/hom-nay-cua-toi` trả dưới dạng đoạn HTML (`?gon=1` là dòng ở Trang chủ), luôn `no-store` và không vào bộ đệm dùng chung. Trang không lưu thêm loại dữ liệu nào.
+- Người trong sổ đứng ở chi năm sinh trên vòng 12 chi. Nối đỏ nét đứt là xung, nối vàng là hợp. Xung, hợp lấy từ phép tính của Chọn ngày, theo can chi năm đổi ở Lập Xuân, nên có thể khác tuổi theo Tết của người sinh giữa hai mốc.
+- Bấm một ngày trong hai tuần tới thì thẻ ngày, vòng và danh sách người đổi theo; máy chủ đã gửi đủ 14 ngày nên không tải thêm.
+- "Sắp tới" gồm việc trong 45 ngày: mùng 1, rằm, lễ, giỗ, ngày đã chọn lấy từ Nhắc ngày đã đồng bộ, và người sang đại hạn mới lúc Tết. Dòng Nhắc ngày đang gõ dở thì bỏ qua.
+- Trang không ghi vận từng ngày theo Tử Vi, vì chưa đủ sách để chọn cách an lưu nguyệt, lưu nhật.
+- Hai chi đứng ngang nhau trên vòng cùng có người thì nhãn thu hẹp, nhóm từ hai người chỉ ghi số.
+- Màn từ 1600 px: ba cột, "Sắp tới" đứng suốt cột phải, hai tuần nằm một hàng.
+
+Đã xem bằng Chromium ở 390, 768, 1440, 1920, 2560 px, sáng và tối, ba ngôn ngữ, sổ trống, sổ 4 người, sổ 30 người. Chưa thử điện thoại thật, Safari, Firefox và đăng nhập thật.

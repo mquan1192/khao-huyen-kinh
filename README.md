@@ -69,6 +69,7 @@ flowchart LR
 |---|---|
 | Giai đoạn | Đang chạy bản Rust `v2.6.0` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
 | Bản kế tiếp | `v2.7.0`, chờ cài: sửa giao diện theo audit; sửa lỗi trên Safari; sửa âm lịch ba tháng trước 1921 và lá số người trên khoảng 80 tuổi; soát lời Việt của giải mộng, điềm lạ, Lục Hào; đăng nhập và Sổ của tôi (để tắt sẵn) |
+| Sau đó | `v2.8.0`: đọc trọn bảy bộ sách ảnh còn lại; trang Hôm nay của tôi (tắt sẵn cùng đăng nhập) |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).
 

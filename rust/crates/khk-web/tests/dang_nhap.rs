@@ -70,6 +70,8 @@ async fn tat_thi_nhu_cu() {
         "/api/me",
         "/so-cua-toi",
         "/api/so-cua-toi",
+        "/hom-nay-cua-toi",
+        "/api/hom-nay-cua-toi",
     ] {
         assert_eq!(gui(port, &format!("GET {d}"), "").await.0, 404, "{d}");
     }
@@ -248,4 +250,74 @@ async fn luu_doc_tai_xoa() {
     assert_eq!(gui_than(port, &gui_viec, &ai("a"), het).await.0, 200);
     let (_, _, than) = gui(port, &get, &ai("a")).await;
     assert!(than.contains("\"la_so\":[]"));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn hom_nay_cua_toi_trang_chung_va_phan_rieng() {
+    let port = mo(&[&QID]);
+    let (ma, dau, than) = gui(port, "GET /hom-nay-cua-toi", "").await;
+    assert_eq!(ma, 200);
+    assert!(dau.contains("x-robots-tag: noindex"));
+    assert_eq!(than.matches("class=\"hn-ngay\"").count(), 14);
+    let co_cookie = gui(
+        port,
+        "GET /hom-nay-cua-toi",
+        "Cookie: __Host-qid_session=x\r\n",
+    )
+    .await;
+    assert_eq!(co_cookie.2, than, "trang giống nhau với mọi người xem");
+    let (ma, _, than) = gui(port, "GET /api/hom-nay-cua-toi", "").await;
+    assert!(ma == 401 && than.contains("SIGNED_OUT"), "{than}");
+}
+
+#[cfg(feature = "test-hooks")]
+#[tokio::test(flavor = "multi_thread")]
+async fn hom_nay_cua_toi_theo_so() {
+    // 05/01/2027 là ngày Giáp Thân.
+    let port = mo(&[
+        &QID,
+        &[
+            ("KHK_DEBUG_CLOCK", "1"),
+            ("KHK_TEST_NOW", "2027-01-05 08:00"),
+        ],
+    ]);
+    let ai = |a: &str| format!("{JSON}{GOC}X-KHK-Test-User: {a}\r\n");
+    let viec = format!("POST {SO}");
+    let get = "GET /api/hom-nay-cua-toi";
+    gui_than(port, &viec, &ai("hn"), r#"{"viec":"xoa-het"}"#).await;
+    let (ma, dau, than) = gui(port, get, &ai("hn")).await;
+    assert!(ma == 200 && dau.contains("cache-control: no-store"));
+    assert!(than.contains("Sổ chưa có ai"), "{than}");
+    for v in [
+        r#"{"viec":"luu","ten":"<i>Vợ</i>","nhap":{"cal":"solar","d":"12","m":"8","y":"1986","t":"09:00","g":"nữ"}}"#,
+        r#"{"viec":"luu","ten":"Ba","nhap":{"cal":"solar","d":"5","m":"5","y":"1964","kg":"1","g":"nam"}}"#,
+        // Dòng giỗ thứ hai đang gõ dở: bỏ qua, không làm hỏng cả danh sách.
+        r#"{"viec":"nhac","ban":0,"o":[["ram","1"],["gten","ông nội"],["gd","12"],["gm","12"],["gten","bà"],["gd","45"],["gm",""]]}"#,
+    ] {
+        let (ma, _, than) = gui_than(port, &viec, &ai("hn"), v).await;
+        assert_eq!(ma, 200, "{than}");
+    }
+    let (_, _, than) = gui(port, get, &ai("hn")).await;
+    for c in [
+        "Hôm nay xung tuổi &lt;i&gt;Vợ&lt;/i&gt;",
+        "Bính Dần · 41 tuổi mụ",
+        "Hợp tuổi Ba",
+        "Giỗ ông nội",
+        "Rằm tháng Chạp",
+        "không có giờ sinh nên không có đại hạn",
+    ] {
+        assert!(than.contains(c), "thiếu {c}: {than}");
+    }
+    assert!(!than.contains("<i>Vợ"));
+    let (_, _, gon) = gui(port, &format!("{get}?gon=1"), &ai("hn")).await;
+    assert!(gon.starts_with("<a class=\"hn-loi qid-in xau\""), "{gon}");
+    let (_, _, khac) = gui(port, get, &ai("hn-khac")).await;
+    assert!(!khac.contains("Vợ"));
+    let en = format!("{}Cookie: qm_lang=en\r\n", ai("hn"));
+    let (_, _, than) = gui(port, get, &en).await;
+    assert!(
+        than.contains("Today clashes with &lt;i&gt;Vợ&lt;/i&gt;"),
+        "{than}"
+    );
+    gui_than(port, &viec, &ai("hn"), r#"{"viec":"xoa-het"}"#).await;
 }

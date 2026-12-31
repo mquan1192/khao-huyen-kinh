@@ -150,18 +150,28 @@ pub(crate) fn du_tuoi(sinh: Ngay, hom_nay: Ngay) -> bool {
     hom_nay.nam - sinh.nam - i32::from(chua_toi) >= TUOI_LUU
 }
 
-/// Kiểm các ô như biểu mẫu Lá số, trả bản chuẩn để lưu.
-fn doc_nhap(nhap: &Map<String, Value>, hom_nay: Ngay) -> Result<Map<String, Value>, Loi> {
+/// Các ô đã đọc của một lá số.
+#[derive(Debug)]
+pub(crate) struct DaDoc {
+    /// Ngày sinh dương lịch.
+    pub(crate) sinh: Ngay,
+    /// Dữ liệu cho Tử Vi; trống khi không rõ giờ sinh.
+    pub(crate) co_gio: Option<Nhap>,
+    chuan: Map<String, Value>,
+}
+
+/// Đọc các ô như biểu mẫu Lá số; `nam_xem` là năm xem của Tử Vi.
+pub(crate) fn doc_o(nhap: &Map<String, Value>, nam_xem: i32) -> Result<DaDoc, Loi> {
     let f: Vec<(String, String)> = nhap
         .iter()
         .map(|(k, v)| (k.clone(), v.as_str().unwrap_or_default().to_owned()))
         .collect();
-    let (ngay_sinh, chuan) = if NhapNgay::da_chon(&f) {
-        let n = NhapNgay::doc(&f, hom_nay.nam).map_err(sai)?;
-        ((n.ngay(), n.am_lich(), n.nhuan()), n.luu())
+    let (ngay_sinh, chuan, co_gio) = if NhapNgay::da_chon(&f) {
+        let n = NhapNgay::doc(&f, nam_xem).map_err(sai)?;
+        ((n.ngay(), n.am_lich(), n.nhuan()), n.luu(), None)
     } else {
-        let n = Nhap::doc(&f, hom_nay.nam).map_err(sai)?;
-        ((n.ngay_sinh(), n.am_lich, n.nhuan), n.luu())
+        let n = Nhap::doc(&f, nam_xem).map_err(sai)?;
+        ((n.ngay_sinh(), n.am_lich, n.nhuan), n.luu(), Some(n))
     };
     let ((nam, thang, ngay), am, nhuan) = ngay_sinh;
     let duong = if am {
@@ -180,7 +190,17 @@ fn doc_nhap(nhap: &Map<String, Value>, hom_nay: Ngay) -> Result<Map<String, Valu
     } else {
         Ngay { nam, thang, ngay }
     };
-    if !du_tuoi(duong, hom_nay) {
+    Ok(DaDoc {
+        sinh: duong,
+        co_gio,
+        chuan,
+    })
+}
+
+/// Kiểm các ô, trả bản chuẩn để lưu.
+fn doc_nhap(nhap: &Map<String, Value>, hom_nay: Ngay) -> Result<Map<String, Value>, Loi> {
+    let d = doc_o(nhap, hom_nay.nam)?;
+    if !du_tuoi(d.sinh, hom_nay) {
         return Err(ApiError::new(
             422,
             "UNDER_AGE",
@@ -188,7 +208,7 @@ fn doc_nhap(nhap: &Map<String, Value>, hom_nay: Ngay) -> Result<Map<String, Valu
         )
         .into());
     }
-    Ok(chuan)
+    Ok(d.chuan)
 }
 
 /// Kiểm các ô của biểu mẫu Nhắc ngày. Dòng đang gõ dở vẫn nhận, vì biểu mẫu tự lưu khi đang sửa.
@@ -214,6 +234,16 @@ fn doc_nhac(o: &[(String, String)]) -> Result<(), Loi> {
 }
 
 impl So {
+    /// Các lá số: mã, tên gợi nhớ, các ô của biểu mẫu.
+    pub(crate) fn cac_la_so(&self) -> impl Iterator<Item = (u64, &str, &Map<String, Value>)> {
+        self.la_so.iter().map(|l| (l.id, l.ten.as_str(), &l.nhap))
+    }
+
+    /// Các ô của biểu mẫu Nhắc ngày; trống khi chưa bật đồng bộ.
+    pub(crate) fn o_nhac(&self) -> Option<&Vec<(String, String)>> {
+        self.nhac.as_ref().map(|n| &n.o)
+    }
+
     /// Ghi một lần xem. Mở lại đúng mục vừa xem thì chỉ đổi giờ; mở mục Lá số rồi chọn một lá số thì là
     /// một lần xem.
     fn xem(&mut self, muc: String, la_so: Option<u64>, us: i64) -> Result<(), Loi> {

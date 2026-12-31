@@ -120,11 +120,27 @@ fn loi_tri_thuc(e: LoiTriThuc) -> Loi {
     }
 }
 
-fn doc_can_nhac(f: &BieuMau) -> Result<CanNhac, Loi> {
+/// Cách xử lý dòng đang gõ dở.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum DongDo {
+    /// Báo lỗi cho người đang gửi biểu mẫu.
+    BaoLoi,
+    /// Bỏ qua: danh sách trong sổ tự lưu khi còn đang sửa.
+    BoQua,
+}
+
+fn doc_can_nhac(f: &BieuMau, dong_do: DongDo) -> Result<CanNhac, Loi> {
     let (gten, gd, gm) = (nhieu(f, "gten"), nhieu(f, "gd"), nhieu(f, "gm"));
     let mut gio = Vec::new();
     for ((ten, d), m) in gten.iter().zip(&gd).zip(&gm) {
         if ten.is_empty() && d.is_empty() && m.is_empty() {
+            continue;
+        }
+        if dong_do == DongDo::BoQua
+            && (ten.is_empty()
+                || !so(d, 2).is_some_and(|n| (1..=30).contains(&n))
+                || !so(m, 2).is_some_and(|n| (1..=12).contains(&n)))
+        {
             continue;
         }
         let (Some(ngay), Some(thang)) = (so(d, 2), so(m, 2)) else {
@@ -143,7 +159,7 @@ fn doc_can_nhac(f: &BieuMau) -> Result<CanNhac, Loi> {
     let mut ngay_tot = Vec::new();
     for (ten, d) in viec.iter().zip(&chon) {
         if d.is_empty() {
-            if ten.is_empty() {
+            if ten.is_empty() || dong_do == DongDo::BoQua {
                 continue;
             }
             return Err(sai("INPUT_INVALID", "Ngày tốt: chọn ngày dương lịch"));
@@ -173,7 +189,16 @@ fn doc_can_nhac(f: &BieuMau) -> Result<CanNhac, Loi> {
 }
 
 fn danh_sach(f: &BieuMau, hom_nay: Ngay) -> Result<Vec<SuKien>, Loi> {
-    nhac_ngay::danh_sach(&doc_can_nhac(f)?, hom_nay).map_err(loi_tri_thuc)
+    nhac_ngay::danh_sach(&doc_can_nhac(f, DongDo::BaoLoi)?, hom_nay).map_err(loi_tri_thuc)
+}
+
+/// Các lần nhắc trong một năm tới của danh sách giữ trong sổ; danh sách trống thì trả trống.
+pub(in crate::xu_ly) fn trong_so(f: &BieuMau, hom_nay: Ngay) -> Vec<SuKien> {
+    let Ok(mut yc) = doc_can_nhac(f, DongDo::BoQua) else {
+        return Vec::new();
+    };
+    yc.so_nam = 1;
+    nhac_ngay::danh_sach(&yc, hom_nay).unwrap_or_default()
 }
 
 fn thu(d: Ngay) -> &'static str {

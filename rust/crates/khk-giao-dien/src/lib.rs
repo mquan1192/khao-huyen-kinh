@@ -16,6 +16,7 @@ pub mod cong_cu;
 mod dung_chung;
 mod giai_nghia;
 pub mod hoi;
+pub mod hom_nay_cua_toi;
 pub mod hop_tuoi;
 pub mod html;
 pub mod khoa_hoc;
