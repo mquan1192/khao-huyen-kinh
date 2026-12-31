@@ -21,7 +21,7 @@ const GIO_CO_DINH: &str = "2026-12-22 12:30";
 
 /// Trang có phần chữ được dịch hết. `/ve` có thư mục sách, để tiếng Việt.
 #[cfg(feature = "test-hooks")]
-const TRANG: [&str; 14] = [
+const TRANG: [&str; 15] = [
     "/la-so",
     "/chon-ngay",
     "/lich",
@@ -36,6 +36,7 @@ const TRANG: [&str; 14] = [
     "/mong-diem",
     "/cong-cu",
     "/so-cua-toi",
+    "/hom-nay-cua-toi",
 ];
 
 fn mo() -> u16 {

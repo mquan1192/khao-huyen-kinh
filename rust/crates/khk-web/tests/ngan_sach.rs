@@ -35,6 +35,7 @@ const MAN: &[&str] = &[
     "/cong-cu",
     "/ve",
     "/so-cua-toi",
+    "/hom-nay-cua-toi",
 ];
 const HTML_TOI_DA: usize = 60 * 1024;
 const JS_TOI_DA: usize = 60 * 1024;

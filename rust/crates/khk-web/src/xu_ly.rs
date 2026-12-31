@@ -3,6 +3,7 @@
 //! Các trang ở mô-đun con [`giao_dien`].
 
 mod giao_dien;
+mod hom_nay_cua_toi;
 mod so_cua_toi;
 mod tim_kiem;
 
@@ -755,6 +756,11 @@ impl<'a> YeuCau<'a> {
             && let Some(d) = &self.cfg().dang_nhap
         {
             return self.so_get(d).await;
+        }
+        if duong_dan == hom_nay_cua_toi::DUONG_DAN
+            && let Some(d) = &self.cfg().dang_nhap
+        {
+            return self.hom_nay_cua_toi_get(d).await;
         }
         self.can_ma()?;
         if duong_dan == "/api/mon" {

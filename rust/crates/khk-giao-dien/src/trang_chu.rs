@@ -13,6 +13,7 @@ use std::fmt::Write as _;
 use serde_json::Value;
 
 use crate::giai_nghia;
+use crate::hom_nay_cua_toi;
 use crate::html::Html;
 use crate::khung::{self, BoiCanh, Man, bieu_tuong, chu_han, thuat_ngu};
 use crate::ngay::{self, NgayDuong};
@@ -281,6 +282,7 @@ pub fn noi_dung(h: &mut Html, bc: &BoiCanh<'_>, d: &TrangChu<'_>) {
                             dau_ngay(h, d, ngay);
                             vong_gio(h, d);
                         });
+                        hom_nay_cua_toi::loi_vao(h, bc);
                     },
                 );
             });
@@ -388,7 +390,7 @@ fn dau_ngay(h: &mut Html, d: &TrangChu<'_>, ngay: Option<NgayDuong>) {
 }
 
 /// Đường viền một ô của vòng 12 giờ (tâm 100,100; bán kính 100 và 78; rộng 26,8 độ).
-fn cung_tron(i: usize) -> String {
+pub(crate) fn cung_tron(i: usize) -> String {
     #[expect(clippy::cast_precision_loss, reason = "i < 12")]
     let giua = (i as f64) * PI / 6.0;
     let nua = 13.4_f64.to_radians();

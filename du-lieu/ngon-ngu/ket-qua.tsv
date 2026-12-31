@@ -3917,3 +3917,36 @@ Sổ vận mệnh cần giờ sinh	The Life record needs the birth time	運命�
 Sổ soạn từ lá số Tử Vi, mà Tử Vi thì phải có giờ sinh	The record is written from the Zi Wei chart, which needs the birth time	記録は紫微の命盤から作るため、出生時刻が必要です
 Chỉ nhớ khoảng giờ cũng được: bấm biểu tượng đồng hồ ở ô giờ rồi chọn canh giờ	A rough time is enough: press the clock icon in the time field and pick a two-hour period	おおよその時間でもかまいません。時刻欄の時計の印を押して刻を選んでください
 Nhập giờ sinh	Enter the birth time	出生時刻を入力
+Hôm nay xung tuổi {t}	Today clashes with {1}	今日は{1}の年と冲
+Ngày này xung tuổi {t}	This day clashes with {1}	この日は{1}の年と冲
+Hôm nay hợp tuổi {t}	Today suits {1}	今日は{1}の年と合
+Ngày này hợp tuổi {t}	This day suits {1}	この日は{1}の年と合
+Hợp tuổi {t}	Suits {1}	{1}の年と合
+Hôm nay xung tuổi {t} và {n} người khác	Today clashes with {1} and {2} others	今日は{1}ほか{2}人の年と冲
+Ngày này xung tuổi {t} và {n} người khác	This day clashes with {1} and {2} others	この日は{1}ほか{2}人の年と冲
+Hôm nay hợp tuổi {t} và {n} người khác	Today suits {1} and {2} others	今日は{1}ほか{2}人の年と合
+Ngày này hợp tuổi {t} và {n} người khác	This day suits {1} and {2} others	この日は{1}ほか{2}人の年と合
+Hợp tuổi {t} và {n} người khác	Suits {1} and {2} others	{1}ほか{2}人の年と合
+Hôm nay không xung, không hợp tuổi ai	Today neither clashes with nor suits anyone	今日は誰の年とも冲も合もありません
+Ngày này không xung, không hợp tuổi ai	This day neither clashes with nor suits anyone	この日は誰の年とも冲も合もありません
+Ngày {x} xung với tuổi {x}	A {1} day clashes with the birth year {2}	{1}の日は{2}の年と冲
+Có người xung nặng: chi xung, can của ngày lại khắc can năm sinh	One clash is strong: the branches clash and the day stem also controls the birth-year stem	強い冲があります：支が冲し、日の干が生まれ年の干を剋します
+Việc lớn của người này nên chọn ngày khác	Choose another day for this person's important matters	この人の大事な用件は別の日を選びましょう
+Không xung tuổi ai trong sổ	It clashes with no one in your records	記録の誰の年とも冲しません
+Có thể xem như ngày bình thường của cả nhà	You can treat it as an ordinary day for the family	家族にとって普通の日と見てよいでしょう
+Thêm lá số của bạn	Add your chart	あなたの命盤を追加
+Có ngày sinh thì biết hôm nay hợp hay xung với tuổi bạn	Your birth date shows whether today suits or clashes with your year	生年月日があれば、今日があなたの年と合か冲かがわかります
+Thêm lá số	Add a chart	命盤を追加
+Chưa tới tuổi khởi hạn, hoặc đã đi hết các đại hạn	Before the first decade period, or past the last one	大限が始まる前、またはすべて終えた後です
+{n}–{n} tuổi, cung {x}	Age {1}–{2}, {3} palace	{1}–{2}歳、{3}宮
+Thái Tuế năm {x}	Tai Sui of the {1} year	{1}年の太歳
+Lá số này không có giờ sinh nên không có đại hạn	This chart has no birth time, so there are no decade periods	出生時刻がないため、大限は出ません
+Sổ chưa có ai. Lưu lá số của bạn trước, rồi thêm người nhà	No one is in your records yet. Save your own chart first, then add family	記録にはまだ誰もいません。まず自分の命盤を保存し、次に家族を追加してください
+Xem thêm {n} người	Show {1} more	ほか{1}人を表示
+{n} lá số chưa tính được ngày xung, hợp	Clash and harmony days could not be worked out for {1} charts	{1}件の命盤は冲と合を計算できませんでした
+ngày tốt đã chọn	your chosen day	選んだ吉日
+{t} sang đại hạn mới	{1} enters a new decade period	{1}が新しい大限に入ります
+Không có việc nào trong {n} ngày tới	Nothing in the next {1} days	これから{1}日間の予定はありません
+Bật đồng bộ ở Nhắc ngày thì giỗ, rằm và mùng 1 hiện ở đây	Turn on sync in Reminders to see death anniversaries, full moons and new moons here	「リマインダー」で同期を有効にすると、忌日と旧暦の一日、十五日がここに出ます
+Thêm lá số để biết ngày hợp, ngày xung	Add a chart to see good days and clash days	命盤を追加すると合う日と冲の日がわかります
+Xem hai tuần tới	See the next two weeks	これから2週間を見る

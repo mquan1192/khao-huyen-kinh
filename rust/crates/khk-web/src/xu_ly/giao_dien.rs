@@ -22,7 +22,7 @@ use axum::body::{Body, Bytes};
 use axum::response::Response;
 use khk_giao_dien::phan as doan;
 use khk_giao_dien::trang_chu::{self, TrangChu};
-use khk_giao_dien::{BoiCanh, DangNhap, Man, khung, man_cho, so_cua_toi};
+use khk_giao_dien::{BoiCanh, DangNhap, Man, hom_nay_cua_toi, khung, man_cho, so_cua_toi};
 use khk_lich::thoi_gian::{Moc, Ngay};
 use khk_ngon_ngu::Ngu;
 use serde_json::Value;
@@ -75,7 +75,7 @@ pub(crate) struct Phan {
     pub(crate) tinh: fn(&BieuMau, &BoiCanh<'_>, Ngay) -> Result<Doan, Loi>,
 }
 
-mod hop_nhac;
+pub(super) mod hop_nhac;
 mod khoa_hoc;
 mod la_so;
 mod phong_thuy;
@@ -225,13 +225,13 @@ fn thanh_cau(s: &str) -> String {
 }
 
 impl YeuCau<'_> {
-    fn boi_canh(&self) -> BoiCanh<'_> {
+    pub(super) fn boi_canh(&self) -> BoiCanh<'_> {
         BoiCanh::new(&self.cfg().base_path, &BangTaiSan)
             .voi_dia_chi(self.dia_chi_mo())
             .voi_dang_nhap(self.kieu_dang_nhap())
     }
 
-    fn kieu_dang_nhap(&self) -> DangNhap {
+    pub(super) fn kieu_dang_nhap(&self) -> DangNhap {
         match &self.cfg().dang_nhap {
             None => DangNhap::Tat,
             Some(d) if d.nut_khach => DangNhap::MoiNguoi,
@@ -322,6 +322,15 @@ impl YeuCau<'_> {
         self.gui_html(status, self.dich(html), "no-store", None)
     }
 
+    /// Đoạn HTML riêng của người đang đăng nhập: như [`Self::gui_doan`] nhưng bản dịch không vào bộ đệm chung.
+    pub(super) fn gui_doan_rieng(&self, html: String) -> (u16, Response) {
+        let html = match self.ngu() {
+            Some(ngu) => khk_ngon_ngu::dich_html(&html, ngu),
+            None => html,
+        };
+        self.gui_html(200, html, "no-store", None)
+    }
+
     /// Trang báo lỗi (404, 429...) cho trình duyệt xin HTML ở giao diện mới.
     pub(super) fn trang_loi(&self, e: Loi) -> (u16, Response) {
         let (status, thong_bao) = match e {
@@ -382,6 +391,11 @@ impl YeuCau<'_> {
                 && duong_dan.strip_prefix('/') == Some(so_cua_toi::DUONG_DAN)
             {
                 return Ok(self.gui_trang(200, so_cua_toi::trang(&self.boi_canh())));
+            }
+            if self.cfg().dang_nhap.is_some()
+                && duong_dan.strip_prefix('/') == Some(hom_nay_cua_toi::DUONG_DAN)
+            {
+                return Ok(self.gui_trang(200, self.trang_hom_nay_cua_toi().await?));
             }
             // Trang của giao diện cũ (`/index.html`, thẻ nhúng `/hom-nay.html`) → Trang chủ. `web/static` còn
             // favicon và `/assets/*` (font, logo cho dashboard qhome.cloud, có CORS).

@@ -281,3 +281,14 @@ button.hk-ch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .tiles{gap:10px}
   .tile{min-height:86px;padding-top:8px;padding-bottom:8px}
 }
+
+/* lối vào Hôm nay của tôi, chỉ hiện khi đã đăng nhập */
+.hn-loi{display:grid;grid-template-columns:14px minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:64px;margin-top:16px;padding:10px 14px;border-radius:var(--r3);background:var(--tint);box-shadow:var(--rim)}
+.hn-loi>span{display:grid;min-width:0;overflow-wrap:anywhere}
+.hn-loi b{font-weight:600}.hn-loi small{font-size:var(--chu-3);color:var(--mu)}
+.hn-loi .ic{width:20px;height:20px}
+.hn-loi-d{width:9px;height:9px;border-radius:2px;background:color-mix(in srgb,var(--tx) 45%,transparent)}
+.hn-loi.xau{background:color-mix(in srgb,var(--rose) 13%,var(--tint))}
+.hn-loi.xau .hn-loi-d{border-radius:1.5px;background:var(--rose);transform:rotate(45deg)}
+.hn-loi.tot{background:color-mix(in srgb,var(--gold) 13%,var(--tint))}
+.hn-loi.tot .hn-loi-d{width:10px;height:10px;border-radius:50%;background:var(--gold)}

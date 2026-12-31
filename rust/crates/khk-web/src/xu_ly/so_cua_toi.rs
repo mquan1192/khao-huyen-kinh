@@ -36,7 +36,7 @@ fn tu_choi(r: &Refused) -> Loi {
 
 impl YeuCau<'_> {
     /// Mã tài khoản của người đang đăng nhập.
-    async fn sub(&self, d: &DangNhap) -> Result<String, Loi> {
+    pub(super) async fn sub(&self, d: &DangNhap) -> Result<String, Loi> {
         // Người thử, cùng điều kiện với đồng hồ thử; bản phát hành không có đoạn này.
         #[cfg(feature = "test-hooks")]
         if self.cfg().dong_ho_thu.is_some()

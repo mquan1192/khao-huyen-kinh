@@ -62,9 +62,15 @@ impl YeuCau<'_> {
         let Some(goc) = &self.cfg().dia_chi_trang else {
             return;
         };
-        // Sổ của tôi là trang riêng của từng người, không có gì để tìm.
+        // Hai trang riêng của từng người, không có gì để tìm.
+        let rieng = [
+            khk_giao_dien::so_cua_toi::DUONG_DAN,
+            khk_giao_dien::hom_nay_cua_toi::DUONG_DAN,
+        ];
         if duong_dan.starts_with("/api/")
-            || duong_dan.strip_prefix('/') == Some(khk_giao_dien::so_cua_toi::DUONG_DAN)
+            || duong_dan
+                .strip_prefix('/')
+                .is_some_and(|d| rieng.contains(&d))
         {
             return;
         }
