@@ -71,7 +71,7 @@
 .emblem{--em:clamp(104px,28vw,136px);position:relative;display:inline-grid;place-items:center;width:var(--em);aspect-ratio:1}
 .emblem img{display:block;position:relative;pointer-events:none;user-select:none}
 .emblem .em-ring{width:100%;height:100%;filter:drop-shadow(0 0 10px var(--g-glow))}
-.emblem .em-core{position:absolute;width:49.22%;height:49.22%}
+.emblem .em-core{position:absolute;width:41.4%;height:41.4%}
 .emblem::before{content:"";position:absolute;inset:-34%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--g-glow),color-mix(in srgb,var(--o1) 40%,transparent) 46%,transparent 72%)}
 /* không đặt filter cùng clip-path ở đây: clip-path cắt mất quầng sáng, còn Safari vẽ quầng thành ô vuông */
 .em-sparks{position:absolute;inset:-46%;pointer-events:none}

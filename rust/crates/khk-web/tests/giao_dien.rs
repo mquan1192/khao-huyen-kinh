@@ -16,6 +16,7 @@ use std::net::TcpStream;
 use std::sync::Arc;
 
 use khk_web::{CauHinh, May};
+use sha2::Digest as _;
 
 const TRANG: [&str; 15] = [
     "/",
@@ -222,7 +223,20 @@ async fn du_trang_moi() {
     assert_eq!(tc.matches("class=\"tile\"").count(), 6);
     assert!(tc.contains("Trong ngày"));
     // Tệp của web/static: icon trang, /assets/* (dashboard qhome.cloud dùng).
-    assert!(tc.contains(r#"rel="apple-touch-icon" href="/apple-touch-icon.png""#));
+    // Mã phiên bản của icon iPhone phải theo tệp: thay hình mà quên đổi mã thì test đỏ.
+    let bam = sha2::Sha256::digest(include_bytes!(
+        "../../../../web/static/apple-touch-icon.png"
+    ));
+    let mut ma_icon = String::new();
+    for b in &bam[..5] {
+        write!(ma_icon, "{b:02x}").expect("ghi chuỗi");
+    }
+    let icon_ios = format!("/apple-touch-icon.png?v={ma_icon}");
+    assert!(
+        tc.contains(&format!(r#"rel="apple-touch-icon" href="{icon_ios}""#)),
+        "ICON_IOS trong khung.rs phải là mã {ma_icon}"
+    );
+    assert_eq!(get(port, &icon_ios, &[]).await.0, 200);
     for tep in [
         "/favicon.ico",
         "/favicon-32.png",
