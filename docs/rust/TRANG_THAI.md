@@ -1,6 +1,6 @@
 # Tiến độ chuyển KHK sang Rust
 
-Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.6.0`, từ ngày 29/12/2026 (dòng R7n).
+Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.md](KHAC_BIET.md). Chủ dự án chọn thứ tự "Rust trước, giao diện sau" và cho tự merge các PR của đợt Rust khi kiểm đạt (19/12/2026). Bản đang chạy trên LXC `web`: `v2.8.0`, từ ngày 31/12/2026 (dòng R7r), đăng nhập bật từ 01/01/2027 (dòng R7s).
 
 | Chặng | Phần | Trạng thái | Bộ ca mẫu | PR |
 |---|---|---|---|---|
@@ -50,7 +50,8 @@ Kế hoạch: [KE_HOACH.md](KE_HOACH.md). Khác biệt có chủ ý: [KHAC_BIET.
 | R7p | Soát lịch và lá số với nguồn độc lập: ba tháng âm lịch 1914, 1916, 1920 theo lịch in; người quá 12 đại hạn vẫn lập được lá Tử Vi; đại vận Bát Tự của người trên khoảng 80 tuổi; lưu ý lịch miền Nam 1968–1975 | Xong, nằm trong `v2.7.0` | KIEM_CHUNG.md, mục Âm lịch, Bát Tự, Tử Vi; KHAC_BIET.md mục 38 đến 41 | #230 |
 | R7q | `v2.8.0`: `v2.7.0` cộng đọc trọn bảy bộ sách ảnh còn lại và phiếu đối chiếu (#234), trang Hôm nay của tôi (tắt sẵn cùng đăng nhập). Chủ dự án duyệt mẫu và cho vào hàng chờ deploy ngày 31/12/2026 | Xong | GIAO_DIEN.md § 26. Sổ 30 người: 0,11 giây ở bản debug. Trang mới đã thử với đăng nhập giả trên WebKitGTK và Firefox (R7s). Chưa thử điện thoại thật |
 | R7r | Deploy `v2.7.0` rồi `v2.8.0` (commit `29e6e433e701`) lên LXC `web`, nâng từ `v2.6.0` | Xong | Theo báo cáo của phiên cài ngày 31/12/2026: `v2.8.0` cài lúc 15:12, chữ ký khớp, K1 đến K13 đạt, đỉnh RAM 56 MB trên giới hạn 128 MB. Đăng nhập tắt. Còn giữ `v2.7.0`, `v2.6.0` trên máy. Chưa thử: điện thoại thật | |
-| R7s | Bật đăng nhập trên `v2.8.0`, chỉ đổi cấu hình. Chủ dự án viết ngày 31/12/2026: "muốn bật luôn login toàn bộ" | Chờ lượt cài | Hồ sơ `khk-dang-nhap-20261231.md` ở `qhome-network`. Trọn vòng với nơi đăng nhập giả đạt trên Firefox 162 và WebKitGTK 2.52; đỉnh RAM 82 MB khi mở 32 năm lịch. Với `id.qhome.cloud` thật: chuyển sang đăng nhập và quay về khi hết phiên đạt. Chưa thử: khóa thật, Google thật, điện thoại thật | |
+| R7s | Bật đăng nhập trên `v2.8.0`, chỉ đổi cấu hình. Chủ dự án viết ngày 31/12/2026: "muốn bật luôn login toàn bộ" | Xong | Theo báo cáo của phiên cài: bật từ 00:02 đến 00:13 ngày 01/01/2027, nút Đăng nhập hiện ở đầu trang (`KHK_LOGIN_BUTTON=1`), K1 đến K8 đạt, chủ dự án đăng nhập được. Hồ sơ `khk-dang-nhap-20261231.md` ở `qhome-network`. Trọn vòng với nơi đăng nhập giả đạt trên Firefox 162 và WebKitGTK 2.52; đỉnh RAM 82 MB khi mở 32 năm lịch. Với `id.qhome.cloud` thật: chuyển sang đăng nhập và quay về khi hết phiên đạt. Chưa thử: lưu lá số bằng tài khoản thật, điện thoại thật | |
+| R7t | `v2.8.1`: `v2.8.0` cộng icon chữ Q có cán kính lúp, giữ âm dương và tám quẻ, thay huy hiệu bát giác ở tab trình duyệt, đầu trang, Trang chủ, icon iPhone và ảnh chia sẻ. Phép tính không đổi. Chủ dự án viết ngày 01/01/2027: "cho các phiên sửa xong deploy luôn" | Chờ lượt cài | GIAO_DIEN.md § 3.2. Giữ nguyên cấu hình đăng nhập đang chạy. Chưa thử: iPhone thật |
 
 ## Số đo
 

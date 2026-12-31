@@ -363,6 +363,10 @@ const SPRITE: &str = include_str!("sprite.svg");
 /// Icon của trang ở cỡ nhỏ (tab trình duyệt, đầu trang): âm dương không có tám quẻ, vẽ cho cỡ dưới 64 px.
 const LOGO: &str = "anh/favicon.svg";
 
+/// Icon trên iPhone, iPad (`web/static`). Đường dẫn cố định nên kèm mã phiên bản: 10 ký tự đầu của
+/// SHA-256, để trình duyệt và Cloudflare không giữ hình cũ. Test `trang_chu` của `khk-web` so mã này với tệp.
+const ICON_IOS: &str = "apple-touch-icon.png?v=ceac568275";
+
 /// Tệp JavaScript của mọi trang, theo thứ tự chạy (`defer`). `boot.js` chạy riêng trong `<head>`.
 pub const JS: [&str; 4] = ["lg.js", "core.js", "fx.js", "sky.js"];
 /// Ô ngày, giờ dùng chung; chạy trước tệp riêng của trang.
@@ -816,7 +820,7 @@ fn dung_trang(
             dau(h);
             let logo = bc.tai_san(LOGO);
             h.the_rong("link", &[("rel", "icon"), ("type", "image/svg+xml"), ("href", &logo)]);
-            let icon_ios = bc.lien_ket("apple-touch-icon.png");
+            let icon_ios = bc.lien_ket(ICON_IOS);
             h.the_rong("link", &[("rel", "apple-touch-icon"), ("href", &icon_ios)]);
             for css in ["css/nen.css", trang.map_or_else(|p| p.css, Man::css)] {
                 let href = bc.tai_san(css);
