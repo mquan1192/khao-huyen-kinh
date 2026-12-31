@@ -29,7 +29,7 @@ Nội dung theo sách:
 
 Việc chờ bên khác hoặc chờ chủ dự án:
 
-- Đăng nhập: `v2.7.0` và `v2.8.0` để tắt. Trước khi bật: chờ bản QId có khai báo QMystic, chủ dự án chốt (30/12, 31/12).
+- Đăng nhập: `v2.8.0` đang chạy, để tắt. QId `v0.5.2` đã bật client `khk` và có phần QMystic ở `/privacy`. Hồ sơ bật đã nộp ở `qhome-network`, chờ lượt cài (31/12).
 - Chuyển hướng tên miền cũ từ 302 sang 301 do `qhome-network` quyết định (29/12).
 - Tiếng Anh, tiếng Nhật chưa có địa chỉ riêng nên công cụ tìm kiếm chưa thấy (23/12).
 
@@ -44,6 +44,7 @@ Cũ hơn 24/12/2026:
 
 Trang này dài quá 12 KB thì chuyển các dòng cũ sang một trang mới trong `topics/` và thêm link ở trên.
 
+- 2026-12-31 · Chủ dự án viết ở project QHome-Network: "muốn bật luôn login toàn bộ". Bật trên `v2.8.0` bằng cấu hình; khách chưa thấy nút Đăng nhập ở đầu trang (`KHK_LOGIN_BUTTON=0`, theo kế hoạch đã duyệt).
 - 2026-12-31 · Chủ dự án duyệt mẫu trang Hôm nay của tôi ("Ok duyệt hêt", "nếu xanh hết thì đưa hàng chờ deploy"). Trang hiện mọi lá số trong Sổ của tôi, không chỉ người đăng nhập; đây là đề xuất đi kèm mẫu, khác lời dặn 25/11 "mỗi cá nhân tự coi". Vào bản `v2.8.0`, tắt sẵn cùng đăng nhập. Cách làm: `docs/rust/GIAO_DIEN.md` mục 26.
 - 2026-12-31 · Soát lời Việt giải mộng, điềm lạ, Lục Hào, trang Khoa học với câu Hán. Chỗ 周公解夢 chép sai chữ thì dịch theo 夢解全書 (`chep_sai`, 39 câu); chỗ hai sách nói ngược nhau thì giữ cả hai (`noi_nguoc`, 17 câu). Điềm 大吉, 大凶 dịch là "rất tốt", "rất xấu"; 小吉 không nâng lên.
 - 2026-12-30 · Đọc trọn bảy bộ sách ảnh còn lại (việc thứ tư trong đêm, chủ dự án cho chạy lúc 23:14). Không đổi phép tính; chỗ sách khác KHK ghi ở [trang sách ảnh 30/12](topics/sach-anh-2026-12-30.md). Phần này không nằm trong bản `v2.7.0`. Còn mở: tiểu vận chưa tính, sách có hai cách khởi.
