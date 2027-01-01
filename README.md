@@ -67,7 +67,7 @@ flowchart LR
 
 | Mục | Hiện tại (ngày 01/01/2027) |
 |---|---|
-| Giai đoạn | Đang chạy bản Rust `v2.8.0` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
+| Giai đoạn | Đang chạy bản Rust `v2.8.1` ở [mystic.qhome.cloud](https://mystic.qhome.cloud/); bản Python cũ đã gỡ khỏi repo |
 | Đăng nhập | Đã bật từ 01/01/2027. Mọi mục vẫn xem tự do; đăng nhập QHome để dùng Sổ của tôi, Hôm nay của tôi và đồng bộ Nhắc ngày |
 
 Chi tiết và việc còn mở: [`docs/rust/TRANG_THAI.md`](docs/rust/TRANG_THAI.md).

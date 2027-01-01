@@ -317,11 +317,13 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 
 - Mọi trang xem tự do. Đăng nhập chỉ để lưu dữ liệu riêng của từng người. Tắt sẵn: không có `QID_CLIENT_ID` thì trang, đường dẫn và header giống bản chưa có đăng nhập.
 - Thư viện `qid-client` chép từ repo `qid` vào `rust/vendor/qid-client` bằng `tools/chep-client.sh` của repo đó. Không sửa trong `vendor`; `NGUON.txt` ghi số bản, commit và mã SHA-256.
-- `/auth/login`, `/auth/callback`, `/auth/logout`, `/auth/qid.js`, `/api/me` do `qid-client` trả lời, đi qua `xu_ly_dang_nhap` (`khk-web`) để có cùng giới hạn tần suất, header bảo mật và log.
+- `/auth/login`, `/auth/callback`, `/auth/silent-done`, `/auth/logout`, `/auth/qid.js`, `/api/me` do `qid-client` trả lời, đi qua `xu_ly_dang_nhap` (`khk-web`) để có cùng giới hạn tần suất, header bảo mật và log.
 - HTML giống nhau với mọi người xem. `/auth/qid.js` đặt `data-qid="in|out"` trên `<html>`; CSS chọn nút "Đăng nhập" của khách (`qid-out`, điện thoại là hình người) hay nút chữ cái đầu của tên (`qid-in`). Lúc chưa biết thì giữ chỗ theo lần trước (`localStorage` khóa `qm-qid`) để thanh trên không xô lệch. Nút của khách chỉ có khi `KHK_LOGIN_BUTTON=1`.
 - Khi bật, `Referrer-Policy` là `same-origin` thay cho `no-referrer`. Với `no-referrer`, trình duyệt gửi `Origin: null` theo biểu mẫu Đăng xuất và `qid-client` từ chối (403).
+- Tự vào không rời trang (`qid-client` 0.3.0, 01/01/2027): người đã đăng nhập ở trang QHome khác thì `qid.js` hỏi nơi đăng nhập trong một khung ẩn rồi đổi nút tại chỗ. CSP vì vậy có `frame-src 'self' <gốc của QID_ISSUER>`, chỉ khi bật đăng nhập; không đè header của `/auth/silent-done`. Nơi đăng nhập chưa có trạm hỏi ngầm, hoặc đặt `QID_SILENT=off`, thì chuyển cả trang như trước.
+- Phần nào của trang đổi theo người đăng nhập thì chờ `window.qid`. `qid.js` chỉ đặt trạng thái một lần cho mỗi lần mở trang: phát `qid:change` ở `document` rồi trả ngay kết quả đó cho `window.qid`. Chờ `window.qid` thì không lỡ sự kiện phát trước khi tệp của trang chạy.
 - Phiên nằm trong RAM; khởi động lại máy chủ thì người đang đăng nhập được đưa vào lại, không phải bấm.
-- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, đặt thêm `KHK_STATE_DIR` là một thư mục trống, rồi mở `http://localhost:<cổng>/auth/login`.
+- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, đặt thêm `KHK_STATE_DIR` là một thư mục trống, rồi mở `http://localhost:<cổng>/auth/login`. Thử tự vào: bật trạm của `qid-fake` bằng `set_station(Station::Here)`, đặt sẵn cookie `qid_sso=1` ở `localhost` rồi mở trang.
 
 Sổ của tôi (`/so-cua-toi`):
 

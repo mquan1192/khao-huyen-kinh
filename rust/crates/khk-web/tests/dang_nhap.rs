@@ -64,6 +64,7 @@ async fn tat_thi_nhu_cu() {
     let (_, dau, than) = gui(port, "GET /la-so", "").await;
     assert!(!than.contains("/auth/") && !than.contains("tai-khoan"));
     assert!(dau.contains("referrer-policy: no-referrer"));
+    assert!(!dau.contains("frame-src"));
     for d in [
         "/auth/login",
         "/auth/qid.js",
@@ -85,6 +86,7 @@ async fn bat_ma_chua_moi_khach() {
     assert!(than.contains("aria-controls=\"tai-khoan\""));
     assert!(!than.contains("/auth/login"), "khách chưa thấy nút");
     assert!(dau.contains("referrer-policy: same-origin"));
+    assert!(dau.contains("; frame-src 'self' http://localhost:1; frame-ancestors"));
     // HTML giữ trong bộ đệm được, nên phải giống nhau với mọi người xem.
     let co_cookie = gui(port, "GET /la-so", "Cookie: __Host-qid_session=x\r\n").await;
     assert_eq!(co_cookie.2, than);
@@ -110,6 +112,13 @@ async fn duong_dan_dang_nhap_qua_lop_bao_ve() {
     assert_eq!(ma, 503);
     assert_eq!(dau.matches("content-security-policy").count(), 1, "{dau}");
     assert_eq!(gui(port, "GET /", "").await.0, 200);
+    // Khung ẩn của `qid.js` dừng ở đây: header của trang không được đè, nếu không khung bị chặn.
+    let (ma, dau, _) = gui(port, "GET /auth/silent-done", "").await;
+    assert_eq!(ma, 200);
+    assert!(
+        dau.contains("content-security-policy: default-src 'none'; frame-ancestors 'self'\r\n")
+    );
+    assert!(dau.contains("x-frame-options: sameorigin"));
     // Đăng xuất chỉ nhận yêu cầu từ chính trang.
     for (goc, mong) in [
         ("http://localhost", 200),
