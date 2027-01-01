@@ -1,4 +1,4 @@
-/* QMystic, phần tương tác dùng chung: giao diện Sáng / Tối / Tự động, cỡ chữ, giải nghĩa khi chạm
+/* QMystic, phần tương tác dùng chung: giao diện Tự động / Sáng / Tối, chữ to, giải nghĩa khi chạm
    (thuật ngữ .term và chữ Hán [data-h], dữ liệu tải lần chạm đầu), vòng 12 giờ, biểu mẫu gửi đoạn
    (/phan/*), tự tải lại khi hết canh giờ. Trang đã dựng sẵn ở máy chủ; không có JS vẫn đọc được.
    Không có vòng lặp chạy mãi. */
@@ -23,9 +23,15 @@
     return v || "";
   };
 
-  // ---- Giao diện: Sáng / Tối / Tự động, mỗi lựa chọn một nút. Tự động theo giờ mặt trời ở TP.HCM (boot.js) ----
+  // ---- Lựa chọn dùng chung cho các trang QHome (cookie qhome_ui, qhome-ui.js). Chỉ ghi khi người xem bấm đổi,
+  //      ghi cả hai giá trị; lựa chọn riêng của trang vẫn nhớ để dùng khi trình duyệt chặn cookie ----
+  let chon = root.dataset.theme || "auto"; // data-theme đổi sau một nhịp khi có hiệu ứng chuyển màu
+  const ghiChung = () => window.qhomeUi.write({ theme: chon, big: root.dataset.fs === "l" });
+
+  // ---- Giao diện: Tự động / Sáng / Tối, mỗi lựa chọn một nút. Tự động theo giờ mặt trời ở TP.HCM (boot.js) ----
   const modeOf = window.qmMau;
   function setTheme(choice, ev) {
+    chon = choice;
     const apply = () => {
       root.dataset.theme = choice;
       window.qmDatMau(modeOf(choice));
@@ -45,7 +51,12 @@
     const g = window.qmTroi.ngay(new Date()), khi = { moc: g.rise, lan: g.set };
     const dang = new Intl.DateTimeFormat("vi", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Ho_Chi_Minh" });
     $$("[data-troi]").forEach((t) => { t.textContent = dang.format(khi[t.dataset.troi]); });
-    $$(".set-troi").forEach((p) => { p.hidden = false; });
+    $$(".set-troi").forEach((p) => {
+      p.hidden = false;
+      // Trên thanh trên chỉ có hình: giờ mọc, lặn nằm trong chú thích khi rê chuột.
+      const chu = [...p.children].map((x) => x.textContent.replace(/(\d\d:)/, " $1")).join(", ");
+      $$(".seg-dau [data-set-theme=auto]").forEach((b) => { b.title = chu; });
+    });
   }
   function theoTroi() {
     clearTimeout(hen);
@@ -55,17 +66,31 @@
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) theoTroi(); });
   addEventListener("pageshow", theoTroi);
-  $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); }));
-  setTheme(root.dataset.theme || "auto");
+  $$("[data-set-theme]").forEach((b) => b.addEventListener("click", (e) => { setTheme(b.dataset.setTheme, e); store.set("qm-theme", b.dataset.setTheme); ghiChung(); }));
+  setTheme(chon);
 
-  // ---- Cỡ chữ: Nhỏ / Vừa / Lớn ----
+  // ---- Chữ to: bật (l) hoặc tắt (m) ----
   function setFs(v) {
     root.dataset.fs = v;
-    $$("[data-set-fs]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setFs === v)));
+    $$("[data-chu-to]").forEach((b) => b.setAttribute("aria-pressed", String(v === "l")));
     emit("fs", v);
   }
-  $$("[data-set-fs]").forEach((b) => b.addEventListener("click", () => { setFs(b.dataset.setFs); store.set("qm-fs", b.dataset.setFs); }));
-  setFs(root.dataset.fs || "m");
+  $$("[data-chu-to]").forEach((b) => b.addEventListener("click", () => {
+    setFs(root.dataset.fs === "l" ? "m" : "l");
+    store.set("qm-fs", root.dataset.fs);
+    ghiChung();
+  }));
+  setFs(root.dataset.fs);
+
+  // Trang khác của QHome vừa đổi lựa chọn: theo ngay khi tab này hiện lại.
+  function theoChung() {
+    const c = window.qhomeUi.read(), q = new URLSearchParams(location.search);
+    if (document.hidden || !c) return;
+    if (!q.has("theme") && c.theme !== chon) setTheme(c.theme);
+    if (!q.has("fs") && c.big !== (root.dataset.fs === "l")) setFs(c.big ? "l" : "m");
+  }
+  document.addEventListener("visibilitychange", theoChung);
+  addEventListener("pageshow", theoChung);
 
   // ---- Ngôn ngữ: máy chủ dịch trang theo cookie qm_lang, nên chọn xong thì tải lại trang ----
   $$("[data-set-lang]").forEach((b) => {
@@ -112,9 +137,12 @@
     } catch (e) { return { ok: false, loi: "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." }; }
   };
   $$('form[action="/auth/logout"]').forEach((f) => f.addEventListener("submit", quen));
+  // Không tải được /auth/qid.js thì coi như khách, để nút Đăng nhập vẫn hiện.
+  if (!window.qid && $(".qid-in")) root.dataset.qid = "out";
   if (window.qid) {
     const tuSo = new URLSearchParams(location.search).has("so");
     window.qid.then((m) => {
+      store.set("qm-qid", m.signed_in ? "in" : "out");
       if (!m.signed_in) {
         // Biểu mẫu đã điền dữ liệu của tài khoản trước khi biết hết phiên: mở lại trang cho sạch.
         if (quen()) location.reload();
@@ -124,6 +152,8 @@
       const muc = document.body.dataset.man;
       if (!["trang-chu", "so-cua-toi", "hom-nay-cua-toi"].includes(muc) && !tuSo) QM.so({ viec: "xem", muc, la_so: null });
       if (!$("#tk-mail")) return;
+      const chu = [...(m.name || m.email || "").trim()][0];
+      if (chu) $("#tk-chu").textContent = chu.toLocaleUpperCase("vi");
       $("#tk-ten").textContent = m.name || "";
       $("#tk-mail").textContent = m.email || "";
     });

@@ -710,7 +710,8 @@ Chỉ lập bảng và giải nghĩa từng chữ	Only sets up the table and exp
 Chỉ xem để học phần hay	Read only to learn from its good parts	良い点を学ぶために閲覧しただけ
 Chọn ngày khớp {n} trên {n} cặp việc và ngày	Date selection matches in {1} of {2} pairs of activity and day	日選びは用事と日の組{2}件中{1}件で一致
 Chỗ lệch đều là dị bản đã ghi	The differences are all recorded variants	相違はすべて記録済みの異説
-Chữ nhỏ quá thì mở nút tròn ở góc trên, chọn cỡ chữ Lớn	If the text is too small, open the round button in the top corner and choose the Large text size	文字が小さいときは、右上の丸いボタンを開いて文字サイズ「大」を選んでください
+Chữ nhỏ quá thì bật Chữ to ở góc trên	If the text is too small, turn on Large text in the top corner	文字が小さいときは、右上の「大きな文字」をオンにしてください
+Màn hẹp thì mở nút bánh răng trước	On a narrow screen, open the gear button first	幅の狭い画面では、先に歯車のボタンを開いてください
 Coi như còn bản quyền, chỉ ghi tên	Treated as still under copyright, listed by name only	著作権が残るものとみなし、書名だけを記載
 Các bài 凡占 về cầu tài, thăng chức, người xem lấy can giờ hay can ngày	The 凡占 passages on seeking wealth and promotion, and on whether the asker takes the hour stem or the day stem	求財、昇進、および占う人に時干と日干のどちらを当てるかを述べた「凡占」の各篇
 Các câu về đắp đất nối mạch, đào ao hội khí	Passages on building up earth to join the vein and digging ponds to gather qi	土を盛って脈をつなぎ、池を掘って気を集める記述
@@ -1234,6 +1235,9 @@ Bấm tên sách để mở bản gốc	Press a book title to open the original	
 Trang này nói QMystic tính theo sách nào, đã đọc tới đâu và có những mục nào	This page tells which books QMystic follows, how far they have been read and what sections there are	QMysticがどの書物に従うか、どこまで読んだか、どんな項目があるかを説明します
 Cài đặt	Settings	設定
 Cài đặt: giao diện, cỡ chữ, ngôn ngữ	Settings: theme, text size, language	設定：表示、文字サイズ、言語
+Chữ to	Large text	大きな文字
+Ngôn ngữ: Tiếng Việt	Language: English	言語：日本語
+VI	EN	JA
 Tự động theo mặt trời	Auto follows the sun	自動の切替時刻
 Sáng từ	Light from	ライトは
 Tối từ	Dark from	ダークは

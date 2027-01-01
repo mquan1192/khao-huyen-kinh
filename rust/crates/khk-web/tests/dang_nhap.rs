@@ -82,7 +82,7 @@ async fn bat_ma_chua_moi_khach() {
     let port = mo(&[&QID]);
     let (_, dau, than) = gui(port, "GET /la-so", "").await;
     assert!(than.contains("<script src=\"/auth/qid.js\" defer></script>"));
-    assert!(than.contains("popovertarget=\"tai-khoan\""));
+    assert!(than.contains("aria-controls=\"tai-khoan\""));
     assert!(!than.contains("/auth/login"), "khách chưa thấy nút");
     assert!(dau.contains("referrer-policy: same-origin"));
     // HTML giữ trong bộ đệm được, nên phải giống nhau với mọi người xem.

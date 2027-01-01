@@ -675,7 +675,7 @@ pub(crate) const VE: GiaiNghia = GiaiNghia {
     dung: &[
         "Bấm một mục ở phần Trong trang có gì để mở mục đó.",
         "Trong Thư tịch, bấm tên môn để lọc sách. Bấm tên sách để mở bản gốc.",
-        "Chữ nhỏ quá thì mở nút tròn ở góc trên, chọn cỡ chữ Lớn.",
+        "Chữ nhỏ quá thì bật Chữ to ở góc trên. Màn hẹp thì mở nút bánh răng trước.",
     ],
     doc: &[
         "Trang nào cũng có thẻ Hướng dẫn và giải nghĩa như thẻ này.",

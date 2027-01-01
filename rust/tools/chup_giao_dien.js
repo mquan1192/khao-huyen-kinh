@@ -99,12 +99,12 @@ async function main() {
             await page.waitForTimeout(200);
             await page.screenshot({ path: path.join(o.ra, `${ten}-${w}-${nen}-dau.png`) });
             // bảng "Thêm": nút của thanh đang hiện (thanh dưới dưới 1024 px, thanh trên từ 1024 px)
-            const them = await page.$(w < 1024 ? ".dock [popovertarget=them]" : ".nav-tren [popovertarget=them]");
+            const them = await page.$(w < 1024 ? ".dock [aria-controls=them-duoi]" : ".nav-tren [aria-controls=them-tren]");
             if (!them || !(await them.isVisible())) ghi("them", "không thấy nút Thêm");
             else {
               await them.click();
               await page.waitForTimeout(450);
-              const mo = await page.evaluate(() => document.getElementById("them").matches(":popover-open"));
+              const mo = await page.evaluate(() => [...document.querySelectorAll(".pop-them")].some((x) => x.checkVisibility()));
               if (!mo) ghi("them", "bảng Thêm không mở");
               await page.screenshot({ path: path.join(o.ra, `${ten}-${w}-${nen}-them.png`) });
               await page.keyboard.press("Escape");
