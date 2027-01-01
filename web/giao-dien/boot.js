@@ -1,5 +1,6 @@
 /* Chạy trong <head>, trước khi vẽ trang.
-   1. Đặt giao diện và cỡ chữ (không nháy màu). ?theme=dark|light|auto, ?fs=s|m|l để chụp ảnh.
+   1. Đặt giao diện và cỡ chữ (không nháy màu). ?theme=dark|light|auto, ?fs=m|l để chụp ảnh.
+      Lựa chọn chung của các trang QHome (cookie qhome_ui, qhome-ui.js) đứng trước lựa chọn cũ nhớ ở trang này.
       "Tự động" theo mặt trời ở TP.HCM: sáng từ lúc mọc tới lúc lặn, tối từ lúc lặn tới sáng hôm sau; không
       theo cài đặt sáng tối của máy. Trình duyệt hay tiện ích ép tối cũng không đổi được. Cùng công thức và tọa độ với web/static/theme-boot.js và qhome.cloud.
    2. Chuyển trang có hướng (View Transitions giữa hai trang): lúc rời trang (pageswap) ghi thứ tự mục của
@@ -39,9 +40,13 @@
   window.qmTroi = sunPhase; // core.js dùng để đổi đúng lúc mặt trời mọc, lặn
 
   var r = document.documentElement, q = new URLSearchParams(location.search), t, f;
-  try { t = q.get("theme") || localStorage.getItem("qm-theme"); f = q.get("fs") || localStorage.getItem("qm-fs"); } catch (e) {}
+  var chung = window.qhomeUi.read(), nho = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  t = q.get("theme") || (chung ? chung.theme : nho("qm-theme"));
+  f = q.get("fs") || (chung ? (chung.big ? "l" : "m") : nho("qm-fs"));
   if (t !== "light" && t !== "dark") t = "auto";
-  if (f !== "s" && f !== "l") f = "m";
+  if (f !== "l") f = "m"; // mức Nhỏ của bản cũ cũng về đây
+  // Lần trước đã đăng nhập thì giữ chỗ cho chữ cái đầu của tên, không thì cho nút Đăng nhập (nen.css).
+  if (nho("qm-qid") === "in") r.dataset.qidCu = "in";
   r.dataset.theme = t;
   r.dataset.js = "1"; // CSS hiện phần cần JavaScript (.can-js) ngay từ lần vẽ đầu, để nội dung không tụt xuống
 

@@ -38,7 +38,10 @@ Thứ tự trong bảng là thứ tự mục từ trái sang phải; hướng ch
 - Dưới 1024 px (điện thoại, tablet dọc): thanh dưới kính lỏng 5 mục Trang chủ, Lá số, Lịch, Chọn ngày, Thêm. "Thêm" mở bảng mười một trang còn lại (lưới 3 cột, icon và tên).
 - Từ 1024 px: thanh trên giống nhau ở mọi bề rộng: Trang chủ, Lá số, Lịch, Chọn ngày, Phong thủy, Văn khấn, "Thêm". "Thêm" mở bảng chín trang còn lại chia bốn nhóm: Xem cho người (Hợp tuổi, Khuôn mặt), Hỏi và điềm (Hỏi một việc, Mộng và điềm), Tiện ích (Nhắc ngày, Công cụ khác), Tìm hiểu (Từ điển, Khoa học, Về QMystic). Anh Quân chọn ngày 27/12/2026, thay bản hiện đủ 15 mục từ 1440 px (25/12/2026) vì quá nhiều. Không có thanh dưới.
 - Thanh trên và thanh dưới có nền đục 90% và viền, chữ màu chính, mục đang mở tô tím đặc (anh Quân yêu cầu tăng tương phản, 23/12/2026).
-- Nút bánh răng ở góc phải mở bảng cài đặt: Giao diện (Sáng, Tối, Tự động, có biểu tượng), Cỡ chữ (Nhỏ, Vừa, Lớn), Ngôn ngữ. Mỗi nhóm là một công tắc gạt, mỗi lựa chọn một nút, núm trượt sang nút đang chọn. Dưới nhóm Giao diện ghi giờ mặt trời mọc và lặn hôm nay ở TP.HCM, là lúc lựa chọn Tự động đổi màu.
+- Cụm nút bên phải theo chuẩn chung của các trang QHome (`contracts/header.md` của `qhome-network`, anh Quân chốt ngày 01/01/2027), thứ tự: Chữ to (`A+`, bật tắt), công tắc Tự động / Sáng / Tối, Ngôn ngữ, Tài khoản. Từ 1280 px bày sẵn cả bốn; hẹp hơn thì ba nút đầu nằm trong bánh răng, nút tài khoản luôn thấy. Giờ mặt trời mọc và lặn hôm nay ở TP.HCM ghi trong bảng cài đặt; trên thanh trên thì là chú thích của nút Tự động.
+- Mốc 1280 px đo bằng tiếng Việt (dài nhất) lúc bật Chữ to, chưa đăng nhập: còn thừa 21 px, đủ cho thanh cuộn 17 px của Windows. Đổi chữ trên thanh hay thêm nút thì đo lại ở 1024, 1280 và 1440 px.
+- "Thêm", ngôn ngữ, bánh răng, tài khoản đều do `menu.js` mở: rê chuột, chạm hoặc bàn phím. Nút và bảng nằm chung một khối `.qh-m`, nên mỗi thanh có bảng "Thêm" riêng. `menu.js` và `qhome-ui.js` chép nguyên từ `qhome-network`, `contracts/header/`; không sửa ở đây.
+- Lựa chọn sáng tối và chữ to dùng chung cho các trang `*.qhome.cloud` qua cookie `qhome_ui`. Có cookie thì theo cookie; chưa có thì theo lựa chọn cũ của trang (`qm-theme`, `qm-fs`). Chỉ ghi cookie khi người xem bấm đổi. Mức Nhỏ của bản trước thành mức thường.
 - Kinh luân ở Trang chủ: mỗi cột khuất một phần ba ngoài mép màn, độ mờ `--kl-mo` .2 (điện thoại .14, chỉ một cột).
 - Chuyển trang: mục mới nằm bên phải mục đang mở thì giọt kính và nội dung cùng trượt sang phải; bên trái thì ngược lại. Một thời lượng, một đường cong cho cả thanh và nội dung (View Transitions; giảm chuyển động thì đổi ngay). Đổi giao diện sáng tối giữ hiệu ứng vòng tròn loang.
 
@@ -122,7 +125,7 @@ Kiểm bằng `node rust/tools/kiem_theme.js --khk-web rust/target/debug/khk-web
 - Mặt thẻ (`--the`, `--the2`) đục khoảng 90% để đọc rõ trên nền sao: tối là xanh đen, sáng là xám tím sẫm hơn bản D2 đầu. Thẻ dữ liệu, ô trang chủ, ô lá số, mục Từ điển, tấm kính trong `<main>` và bảng nổi dùng chung độ đục này; thanh điều hướng có nền đục 90% (mục 2). `--tint`, `--tint2` chỉ dùng cho nút và ô nhỏ nằm trên thẻ.
 - Hiệu ứng trang chủ giữ từ bản cũ (`web/static/home-fx.css`, `home-fx.js`, phần huy hiệu trong `fx.css`): huy hiệu mở 1,6 giây rồi quay chậm, quầng sáng thở, sao lấp lánh, dừng khi cuộn khỏi màn; mỗi ô diễn hình động một lượt khi hiện ra, khi rê chuột hoặc chạm. Đây là ngoại lệ có chủ ý của quy tắc không lặp vô hạn (anh muốn giữ); vẫn dừng khi khuất và khi giảm chuyển động.
 - Lá số Tử Vi: chạm cung thì tam phương tứ chính nối như chòm sao (`.ls-lines`).
-- Giao diện Sáng, Tối, Tự động là ba nút riêng; cỡ chữ Nhỏ, Vừa, Lớn là ba nút riêng (gu anh ngày 27/11/2026). `boot.js` đặt giao diện trước khi vẽ để không nháy màu. Tự động theo giờ mặt trời mọc và lặn ở TP.HCM như bản cũ và qhome.cloud, không theo cài đặt của máy; trang đang mở tự đổi đúng lúc.
+- Giao diện Tự động, Sáng, Tối là ba nút riêng (gu anh ngày 27/11/2026); cỡ chữ còn một nút bật tắt Chữ to (chuẩn chung, 01/01/2027). `boot.js` đặt giao diện trước khi vẽ để không nháy màu. Tự động theo giờ mặt trời mọc và lặn ở TP.HCM như bản cũ và qhome.cloud, không theo cài đặt của máy; trang đang mở tự đổi đúng lúc.
 - Chữ có gạch chấm mở giải nghĩa khi chạm (popover). Chữ Hán chạm để xem âm Hán Việt và nghĩa.
 - Giảm chuyển động, giảm trong suốt, tương phản cao, `forced-colors` đều có nhánh riêng.
 - Chữ trên giao diện ngắn, không lời thừa; theo `writing-style-check` và `references/style-guide-vi.md`.
@@ -268,7 +271,7 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 ## 18. Tiếng Anh và tiếng Nhật (22/12/2026)
 
 - Hàm dựng trang vẫn viết tiếng Việt. Ngay trước khi gửi, `khk-web/src/xu_ly/giao_dien.rs` đưa HTML qua `khk_ngon_ngu::dich_html`, tra bảng ở `du-lieu/ngon-ngu/` (cách ghi: `README.md` trong thư mục đó). Bản dịch nằm trong bộ đệm kết quả.
-- Người xem chọn bằng ba nút "Tiếng Việt", "English", "日本語" trong tấm cài đặt; lựa chọn lưu ở cookie `qm_lang` trên máy họ. Mặc định tiếng Việt, không đoán theo trình duyệt. Trang có `Vary: Cookie`.
+- Người xem chọn bằng ba nút "Tiếng Việt", "English", "日本語" trong menu ngôn ngữ trên thanh trên hoặc trong bảng cài đặt; lựa chọn lưu ở cookie `qm_lang` trên máy họ. Mặc định tiếng Việt, không đoán theo trình duyệt. Trang có `Vary: Cookie`.
 - Tệp JavaScript, từ điển và bảng chữ Hán có bản dịch ở cùng địa chỉ, thêm `?nn=<ngôn ngữ>-<mã băm của bảng>`.
 - Chữ người dùng gõ mang `translate="no"` hoặc đi qua chỗ trống `{t}`, nên không bị dịch.
 - Vẫn tiếng Việt: bài văn khấn, thẻ cổ thư và lời sách trích, nội dung giải mộng, thư mục sách, `/api/*`, bản Markdown của lá số và bài khấn, tệp lịch `.ics` tải về (bản Markdown của trang Phong thủy theo ngôn ngữ đang chọn). Tìm giải mộng phải gõ tiếng Việt.
@@ -305,20 +308,22 @@ Các điểm sửa theo rà soát độc lập R4f, kèm test hoặc cách kiể
 - Màn 1920×1080 zoom 150% có khung nhìn chỉ còn khoảng 1280×600. Mọi chỉnh cho màn này nằm trong đúng một điều kiện, đặt cuối `css/nen.css` và cuối tệp CSS của từng trang:
   `@media (min-width: 1000px) and (max-height: 699px) and (hover: hover) and (pointer: fine)`.
 - Trong khối: bớt khoảng trống, thẻ hướng dẫn đang gập (hoặc cụm nút) lên cùng hàng tiêu đề, biểu mẫu dàn hết bề ngang khi chưa có kết quả. Không thu nhỏ chữ, không dùng `zoom` hay `scale`.
-- Ở 1280×560, cỡ chữ Vừa: Trang chủ thấy đủ sáu ô; Lá số, Chọn ngày, Hỏi một việc, Hợp tuổi, Nhắc ngày, Mộng và điềm thấy nút gửi; Lịch thấy đủ tháng năm tuần (tháng sáu tuần cần cuộn). Văn khấn, Từ điển, Khoa học, Khuôn mặt, Về QMystic và phần kết quả cuộn như thường.
+- Ở 1280×560, chưa bật Chữ to: Trang chủ thấy đủ sáu ô; Lá số, Chọn ngày, Hỏi một việc, Hợp tuổi, Nhắc ngày, Mộng và điềm thấy nút gửi; Lịch thấy đủ tháng năm tuần (tháng sáu tuần cần cuộn). Văn khấn, Từ điển, Khoa học, Khuôn mặt, Về QMystic và phần kết quả cuộn như thường.
 - Bản đồ khuôn mặt giữ cỡ hình: thu cho vừa màn thì số trong hình nhỏ đi.
-- Cần chữ to hơn thì chọn Cỡ chữ "Lớn" trong bảng Cài đặt (nhớ theo từng máy, khóa `qm-fs`); không có nút "Chữ to" riêng.
+- Cần chữ to hơn thì bấm `A+` trên thanh trên (Chữ to, có từ 01/01/2027).
 - Sửa khối này thì kiểm 1280×560, 1280×600, 1280×650, sáng và tối, rồi so ảnh trước sau ở 390×844, 768×1024, 1440×900, 1920×960: ngoài khối không được đổi.
 
 ## 23. Đăng nhập (30/12/2026)
 
 - Mọi trang xem tự do. Đăng nhập chỉ để lưu dữ liệu riêng của từng người. Tắt sẵn: không có `QID_CLIENT_ID` thì trang, đường dẫn và header giống bản chưa có đăng nhập.
 - Thư viện `qid-client` chép từ repo `qid` vào `rust/vendor/qid-client` bằng `tools/chep-client.sh` của repo đó. Không sửa trong `vendor`; `NGUON.txt` ghi số bản, commit và mã SHA-256.
-- `/auth/login`, `/auth/callback`, `/auth/logout`, `/auth/qid.js`, `/api/me` do `qid-client` trả lời, đi qua `xu_ly_dang_nhap` (`khk-web`) để có cùng giới hạn tần suất, header bảo mật và log.
-- HTML giống nhau với mọi người xem. `/auth/qid.js` đặt `data-qid="in|out"` trên `<html>`; CSS chọn nút hình người của khách (`qid-out`) hay của người đã đăng nhập (`qid-in`). Nút của khách chỉ có khi `KHK_LOGIN_BUTTON=1`.
+- `/auth/login`, `/auth/callback`, `/auth/silent-done`, `/auth/logout`, `/auth/qid.js`, `/api/me` do `qid-client` trả lời, đi qua `xu_ly_dang_nhap` (`khk-web`) để có cùng giới hạn tần suất, header bảo mật và log.
+- HTML giống nhau với mọi người xem. `/auth/qid.js` đặt `data-qid="in|out"` trên `<html>`; CSS chọn nút "Đăng nhập" của khách (`qid-out`, điện thoại là hình người) hay nút chữ cái đầu của tên (`qid-in`). Lúc chưa biết thì giữ chỗ theo lần trước (`localStorage` khóa `qm-qid`) để thanh trên không xô lệch. Nút của khách chỉ có khi `KHK_LOGIN_BUTTON=1`.
 - Khi bật, `Referrer-Policy` là `same-origin` thay cho `no-referrer`. Với `no-referrer`, trình duyệt gửi `Origin: null` theo biểu mẫu Đăng xuất và `qid-client` từ chối (403).
+- Tự vào không rời trang (`qid-client` 0.3.0, 01/01/2027): người đã đăng nhập ở trang QHome khác thì `qid.js` hỏi nơi đăng nhập trong một khung ẩn rồi đổi nút tại chỗ. CSP vì vậy có `frame-src 'self' <gốc của QID_ISSUER>`, chỉ khi bật đăng nhập; không đè header của `/auth/silent-done`. Nơi đăng nhập chưa có trạm hỏi ngầm, hoặc đặt `QID_SILENT=off`, thì chuyển cả trang như trước.
+- Phần nào của trang đổi theo người đăng nhập thì chờ `window.qid`. `qid.js` chỉ đặt trạng thái một lần cho mỗi lần mở trang: phát `qid:change` ở `document` rồi trả ngay kết quả đó cho `window.qid`. Chờ `window.qid` thì không lỡ sự kiện phát trước khi tệp của trang chạy.
 - Phiên nằm trong RAM; khởi động lại máy chủ thì người đang đăng nhập được đưa vào lại, không phải bấm.
-- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, đặt thêm `KHK_STATE_DIR` là một thư mục trống, rồi mở `http://localhost:<cổng>/auth/login`.
+- Thử trọn vòng trên máy phát triển: chạy `qid-fake` của repo `qid` (cổng 9100), đặt `QID_ISSUER=http://localhost:9100/auth/v1/`, `QID_CLIENT_ID=qid-admin`, `QID_CLIENT_SECRET=test-client-secret`, `QID_REDIRECT_URL=http://localhost:<cổng>/auth/callback`, đặt thêm `KHK_STATE_DIR` là một thư mục trống, rồi mở `http://localhost:<cổng>/auth/login`. Thử tự vào: bật trạm của `qid-fake` bằng `set_station(Station::Here)`, đặt sẵn cookie `qid_sso=1` ở `localhost` rồi mở trang.
 
 Sổ của tôi (`/so-cua-toi`):
 
@@ -372,7 +377,7 @@ Thử bản `v2.7.0` bằng Firefox 162 và WebKitGTK 2.52 (cùng bộ máy vớ
 | Ô chọn bị phủ lớp xám trên Safari | Safari vẽ kiểu ô chọn của máy đè lên nền | `nen.css` tắt kiểu của máy và vẽ mũi tên cho mọi `select`; trang chỉ đặt màu nền, viền |
 | Bấm vào ô ngày đã có số rồi gõ ngày khác thì năm bị sai trên Safari | Safari bỏ bôi đen lúc nhả chuột, số gõ vào bị nhảy ô | `ngay.js` chặn hành vi mặc định của `mouseup` ở cú bấm đầu vào ô |
 | Nút Chép nội dung có thể bị Safari từ chối | Gọi bộ nhớ tạm sau khi chờ máy chủ, lúc đó Safari không còn tính là cú chạm | Chữ phải chờ máy chủ thì chép bằng `QM.chep(promise)` |
-| iPhone tự phóng to trang khi chạm ô nhập | Ô chữ dưới 16 px: cỡ chữ Nhỏ và ô ở bài văn khấn | Ô nhập trên iOS không dưới 16 px |
+| iPhone tự phóng to trang khi chạm ô nhập | Ô chữ dưới 16 px: ô ở bài văn khấn | Ô nhập trên iOS không dưới 16 px |
 
 Hai lỗi cuối sửa theo cách iOS hoạt động, máy ảo không tái hiện được. Còn phải thử trên iPhone thật: hai lỗi này, la bàn ở Phong thủy, in ra PDF.
 

@@ -254,10 +254,10 @@ async fn moi_cau_co_ban_dich() {
 }
 
 #[cfg(feature = "test-hooks")]
-/// Chữ La-tinh được đứng trong bản Nhật: tên riêng, đơn vị, mã báo lỗi viết hoa có gạch dưới.
+/// Chữ La-tinh được đứng trong bản Nhật: tên riêng, đơn vị, mã báo lỗi viết hoa có gạch dưới, mã ngôn ngữ.
 const LA_TINH: &str = "KHK QMystic GitHub Google Android iPhone Safari Markdown Mermaid Obsidian Typora VS Code \
     md cm kWh dB UTC Tokyo Wikisource iztro calendar google com Tiếng Việt English Khảo Huyền Kinh Nhật Nguyệt \
-    Rust API JPL DE Apache Q Kit";
+    Rust API JPL DE Apache Q Kit JA";
 
 /// Từ La-tinh ngoài [`LA_TINH`] còn trong phần chữ của trang tiếng Nhật.
 #[cfg(feature = "test-hooks")]

@@ -18,6 +18,8 @@ const TIMEOUT_MAC_DINH: &str = "30";
 pub struct DangNhap {
     /// Phiên và các đường dẫn đăng nhập.
     pub(crate) qid: Qid,
+    /// Gốc của nơi đăng nhập, cho `frame-src`: `qid.js` hỏi phiên có sẵn trong một khung ẩn.
+    pub(crate) goc: String,
     /// `KHK_LOGIN_BUTTON=1`: khách thấy nút Đăng nhập. Tắt cho tới khi `QHome` mở đăng ký; khi tắt, người
     /// có tài khoản vào bằng `/auth/login`.
     pub(crate) nut_khach: bool,
@@ -48,9 +50,11 @@ fn dang_nhap(
             "QID_CLIENT_ID chỉ dùng được khi KHK_BASE_PATH để trống".to_owned(),
         ));
     }
-    let qid = Config::from_lookup("khk", Access::OpenByDefault, |k| env.get(k).cloned())
-        .and_then(Qid::new)
-        .map_err(|e| LoiCauHinh(format!("đăng nhập: {e}")))?;
+    let loi = |e| LoiCauHinh(format!("đăng nhập: {e}"));
+    let noi =
+        Config::from_lookup("khk", Access::OpenByDefault, |k| env.get(k).cloned()).map_err(loi)?;
+    let goc = noi.issuer.split('/').take(3).collect::<Vec<_>>().join("/");
+    let qid = Qid::new(noi).map_err(loi)?;
     let thu_muc = ["KHK_STATE_DIR", "STATE_DIRECTORY"]
         .iter()
         .find_map(|k| env.get(*k).filter(|v| !v.is_empty()))
@@ -61,6 +65,7 @@ fn dang_nhap(
         .map_err(|e| LoiCauHinh(format!("không mở được thư mục {thu_muc}: {e}")))?;
     Ok(Some(DangNhap {
         qid,
+        goc,
         so: Arc::new(so),
         nut_khach: env.get("KHK_LOGIN_BUTTON").map(String::as_str) == Some("1"),
     }))

@@ -353,12 +353,16 @@ impl<'a> YeuCau<'a> {
                 "no-referrer"
             }),
         ));
+        let khung = match &self.cfg().dang_nhap {
+            Some(d) => format!("frame-src 'self' {}; ", d.goc),
+            None => String::new(),
+        };
         h.push((
             HeaderName::from_static("content-security-policy"),
             hv(&format!(
                 "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; \
                  connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; \
-                 frame-ancestors {}",
+                 {khung}frame-ancestors {}",
                 self.cfg().frame_ancestors
             )),
         ));
