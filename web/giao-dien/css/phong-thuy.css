@@ -71,7 +71,8 @@
 .pt-ten b{font-size:var(--chu-6);font-weight:600}
 .pt-tom{color:var(--mu);font-size:var(--chu-3);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .pt-b-in{display:grid;gap:18px;padding:0 var(--pad) 22px}
-.pt-buoc[open] .pt-b-in{animation:pt-mo .32s var(--ease) both}
+/* backwards, không dùng both: giữ trạng thái cuối thì Chromium lúc máy bận vẽ trống cả bước */
+.pt-buoc[open] .pt-b-in{animation:pt-mo .32s var(--ease) backwards}
 @keyframes pt-mo{from{opacity:0;transform:translateY(-6px)}}
 .pt-tiep{justify-self:end;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--tint2);box-shadow:var(--rim);color:var(--tx);font-size:var(--chu-3);cursor:pointer}
 .pt-tiep::after{content:" ›"}
